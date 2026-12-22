@@ -10,9 +10,11 @@ Replaced the previously accepted compressed embedded-module Kaggle notebook pack
 
 ### Notebook deliverable
 
+Owner follow-up adjustment: all dependency version checks/comparisons/warnings were removed from Section 2; availability-only diagnostics remain; no `!pip install`/runtime install commands were added.
+
 - Path: `notebooks/k01_ecog_calibration.ipynb`
-- SHA-256: `1a13d5059115114819e90208150d954cfb2752e34039c7025c8f4d9f77fc1269`
-- Size: 303,912 bytes
+- SHA-256: `f815b75906bff130976d3dcd61bf76acb437cb8077c15f0ef8fa2050ece383c2`
+- Size: 303,277 bytes
 - Cells: 43 total — 12 Markdown, 31 plain-Python code cells
 - Code-only: no stored outputs, no execution counts
 - Ten documented Markdown sections in order:
@@ -46,14 +48,14 @@ Exported closure:
 - 175 emitted authoritative source definitions from 10 local source files (176 original definitions minus one identical `ID_PATTERN` source definition shared by `modeling/types.py` and `validation/splits.py`, emitted once and recorded as deduplicated).
 - 4,339 source definition lines, exported verbatim (with readable source comments giving origin file/line range, kind, symbol, and definition SHA-256).
 - Local import alias resolved: `m4_feature_manifest = feature_manifest`.
-- External imports limited to stdlib plus `numpy`/`pandas` (with `scipy`/`lifelines` availability/version diagnostics and `lifelines.CoxPHFitter` imported inside exported `fit_cox_model`); no XGBoost, GPU, or research-only modules.
+- External imports limited to stdlib plus `numpy`/`pandas` (with availability-only diagnostic checking `numpy`, `pandas`, `scipy`, `lifelines`, and `lifelines.CoxPHFitter` imported inside exported `fit_cox_model`); no dependency version checks/comparisons/warnings; no XGBoost, GPU, or research-only modules.
 - Source definitions grouped into sections: Section 1 (16), Section 3 (38), Section 4 (56), Section 5 (30), Section 6 (18), Section 7 (9), Section 8 (1), Section 9 (5), Section 10 (2). Section 2 contains runtime diagnostics/third-party imports; synthetic environment and execution cells are clearly marked as notebook-generated adapters in provenance.
 - No unrelated research definitions (e.g., XGBoost model fit, M5 campaign runner, full M5 dataset wrapper) are exported.
 
 ### Provenance manifest
 
 - Path: `reports/k01_notebook_provenance.json` (schema `k01-notebook-provenance-v2`)
-- SHA-256: `ecee3deda872f2be9dba4cd9a9508d7c5c803bd9bb5d803a617f8a06251d4ae8`
+- SHA-256: `a5d5a8b3d6e09102be5696d7a22fe7ab5979c1b313c0ef55bb134b9c78b5180b`
 - Records: starting repository commit (`d1ccfa8f...`), scientific starting checkpoint (`449abfb3...`), locked config path/SHA-256, M3 validation config SHA-256, notebook SHA-256/size/cell counts, all 10 section Markdown/code cell mappings, generated-adapter cell records, and for every emitted definition: original source file/module, symbols, kind, source line range, source file SHA-256, source definition SHA-256, notebook cell index/id mapping, dependency names, alias bindings, equivalent deduplicated source locations, and source/payload policy scan results.
 - `source_provenance.source_file_hashes_sha256` records the canonical hash over all 10 source file hashes; `source_definition_hashes_sha256` records the hash over all definition locations/hashes.
 - Provenance verification in parity confirmed every source file hash and definition hash against the repository and confirmed each exact source snippet appears verbatim in its mapped notebook cell.
@@ -79,14 +81,14 @@ Regression tests plus generator-time validation perform AST compile checks on ev
 - Internet access remains prohibited; notebook makes no network calls and requires no GitHub/external source artifact.
 - Default competition data root remains exactly `/kaggle/input/competitions/novartis-breastcancer`, validated dynamically for `train.csv`, `test.csv`, `train/` and `test/` plus the eight supplementary table pairs; local overrides `K01_DATA_ROOT`, `K01_INFERENCE_ROOT`, `K01_INFERENCE_SPLIT`, `K01_SUBMISSION_PATH` remain configurable.
 - Dependencies remain documented for Kaggle Notebook Settings → **Install dependencies**: `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`, `lifelines==0.30.3`. No runtime pip installation or custom wheelhouse/offline bundle logic exists.
-- Dependency availability/version diagnostics remain in Section 2 and warn on version mismatch.
+- Section 2 now performs availability-only diagnostics for `numpy`, `pandas`, `scipy` and `lifelines` to confirm importability, prints a simple availability message, and performs **no dependency version checks, comparisons or mismatch warnings** (Owner-directed follow-up to K01.2). No runtime installation commands were added.
 - Dynamic test cohort handling, exact USUBJID string/order preservation, strict `USUBJID,prediction` UTF-8 validation, finite non-Boolean/non-complex prediction checks, sample-submission dynamic alignment, and output `/kaggle/working/submission.csv` are preserved.
 
 ## 4. Three-way verification
 
 Command: `.venv/bin/python scripts/verify_k01_parity.py`
 Evidence: `reports/k01_local_notebook_parity.json` (schema `k01-local-notebook-parity-v2`)
-Evidence SHA-256: `fac49bd680b8f575c876aeb162d9b032cbfbffb9472fd0e8f9374e0b5938ad8e`
+Evidence SHA-256: `16d25223322fcc2f3c5a4875ad0f98c6ab9f779b97c14c30cfe1e03768c00fc9`
 Result: **PASS**
 
 Compared three implementations on identical inputs:
@@ -112,7 +114,7 @@ Additional test execution on the new notebook with a separate 5-row dynamic synt
 ## 5. Tests and resource measurements
 
 - Full command: `.venv/bin/python -m pytest -q`
-- Result: **126 passed, 0 failed, 0 skipped** (52.04 s; `/usr/bin/time` wall 52.52 s, process max RSS 227,416 KiB).
+- Result: **126 passed, 0 failed, 0 skipped** (52.84 s; `/usr/bin/time` wall 53.34 s, process max RSS 223,704 KiB).
 - Focused coverage added/updated in `tests/test_k01_notebook_evidence.py`:
   - readable provenance v2 structure, exact source-slice hashes, cell mapping, alias/dedup records, deterministic regeneration;
   - no encoded/compressed payloads, no embedded modules/runtime reconstruction, no dynamic source execution, no runtime local-project imports, no runtime install/wheelhouse terms, all cell compile checks, ten ordered section headings;
@@ -121,13 +123,13 @@ Additional test execution on the new notebook with a separate 5-row dynamic synt
   - preserved evidence integrity, frozen raw/M3 hashes, no patient identifiers in committed K01 artifacts, locked config unchanged;
   - permanent human-readable architecture phrases recorded in AGENTS.md/docs.
 - Existing `tests/test_k01_support.py` synthetic dynamic-cohort tests remain intact (arbitrary size 1/3/17/137, mixed STUDYTYPE, missing/empty tables, unseen categories, duplicate keys, row order, invalid IDs, extra target columns, strict submission validation).
-- Measured resources (local CPU): notebook generation 1.53 s wall / 156,960 KiB peak RSS (`/usr/bin/time`); three-way parity 9.42 s wall / 175,920 KiB peak RSS including four notebook executions; full test suite 52.04 s / process max RSS 227,416 KiB. Parity report regeneration is deterministic (identical SHA-256 across consecutive runs). Actual Kaggle runtime not measured.
+- Measured resources (local CPU): notebook generation 1.53 s wall / 156,960 KiB peak RSS (`/usr/bin/time`); three-way parity 9.42 s wall / 175,920 KiB peak RSS including four notebook executions; full test suite 52.84 s / process max RSS 223,704 KiB. Parity report regeneration is deterministic (identical SHA-256 across consecutive runs). Actual Kaggle runtime not measured.
 
 ## 6. Evidence hashes and files
 
-- `notebooks/k01_ecog_calibration.ipynb` — `1a13d5059115114819e90208150d954cfb2752e34039c7025c8f4d9f77fc1269` (303,912 bytes; 43 cells)
-- `reports/k01_notebook_provenance.json` — `ecee3deda872f2be9dba4cd9a9508d7c5c803bd9bb5d803a617f8a06251d4ae8`
-- `reports/k01_local_notebook_parity.json` — `fac49bd680b8f575c876aeb162d9b032cbfbffb9472fd0e8f9374e0b5938ad8e`
+- `notebooks/k01_ecog_calibration.ipynb` — `f815b75906bff130976d3dcd61bf76acb437cb8077c15f0ef8fa2050ece383c2` (303,277 bytes; 43 cells)
+- `reports/k01_notebook_provenance.json` — `a5d5a8b3d6e09102be5696d7a22fe7ab5979c1b313c0ef55bb134b9c78b5180b`
+- `reports/k01_local_notebook_parity.json` — `16d25223322fcc2f3c5a4875ad0f98c6ab9f779b97c14c30cfe1e03768c00fc9`
 - `reports/K01_2_readable_notebook.md` — this report
 - Updated source/generator/tests/docs: `src/novartis_pfs/deployment/k01_source_export.py`, `k01_notebook.py`, `k01_parity.py`, `src/novartis_pfs/features/m5_factory.py`, `src/novartis_pfs/deployment/k01_pipeline.py` (source-preserving selection refactor), `scripts/generate_k01_notebook.py`, `scripts/verify_k01_parity.py`, `tests/test_k01_notebook_evidence.py`, `AGENTS.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (ADR-030), `docs/EXPERIMENTS.md`, `docs/STATUS.md`, `docs/VALIDATION.md`, `reports/K01_calibration_readiness.md`, `reports/K01_offline_dependency_report.md`.
 - Frozen scientific references unchanged: `configs/k01_calibration.json` SHA-256 `d912524b25318ea14968b98e8be87e0f69242f23a2c8f6d3533b7ddbd719c021`; M3 manifest `a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210`; M3 config `7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502`; 19/19 raw CSVs and M3/M4/M5 evidence preserved; zero patient IDs embedded in notebook/config/reports.

@@ -186,6 +186,9 @@ def test_k01_notebook_readable_source_provenance_and_regeneration(k01_config: di
     assert prov["source_payload_policy"]["dynamic_exec_of_source_strings"] is False
     assert prov["source_payload_policy"]["obfuscated_python_present"] is False
     assert prov["source_payload_policy"]["runtime_imports_from_local_project_repository"] is False
+    manifest = prov["runtime_dependency_manifest"]
+    assert manifest["dependency_availability_diagnostics"] is True
+    assert manifest["dependency_version_checks_or_warnings_present"] is False
     scan = prov["source_payload_policy"]["notebook_cell_validation_scan"]
     assert scan["no_prohibited_source_mechanisms"] is True
     assert scan["all_ten_section_headings_present"] is True
@@ -392,8 +395,22 @@ def test_k01_notebook_no_encoded_payloads_reconstruction_or_runtime_install() ->
     assert "/kaggle/input/competitions/novartis-breastcancer" in notebook_text
     assert "K01_DATA_ROOT" in notebook_text
     assert "Install dependencies" in notebook_text
-    assert "Dependency diagnostics (python/numpy/pandas/scipy/lifelines):" in notebook_text
-    assert "Dependency diagnostics" in notebook_text
+    assert "Runtime dependency availability check passed: " in notebook_text
+    # Section 2 performs availability-only checks: no dependency version checks or warnings.
+    notebook_doc = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+    diagnostics_cell = next(
+        cell for cell in notebook_doc["cells"] if cell["id"] == "k01-s02-diagnostics"
+    )
+    diagnostics_source = "".join(diagnostics_cell["source"])
+    assert "importlib.import_module" in diagnostics_source
+    for forbidden_version_term in (
+        "__version__",
+        "_REFERENCE_VERSIONS",
+        "_DEPENDENCY_VERSIONS",
+        "versions differ",
+        "WARNING: installed dependency versions",
+    ):
+        assert forbidden_version_term not in diagnostics_source
     assert "rglob('train.csv')" not in notebook_text
     assert "discover_k01_data_root" not in notebook_text
 
@@ -560,8 +577,10 @@ def test_k01_notebook_actual_execution_on_dynamic_synthetic_fixture() -> None:
         assert result.sample_submission_summary["validated"] is True
         assert result.sample_submission_summary["row_count"] == 5
         assert "USUBJID,prediction" not in stdout
-        assert "Dependency diagnostics (python/numpy/pandas/scipy/lifelines):" in stdout
+        assert "Runtime dependency availability check passed: numpy, pandas, scipy, lifelines" in stdout
         assert "Locked K01 and M3 validation configurations verified." in stdout
+        assert "Dependency diagnostics (python" not in stdout
+        assert "WARNING: installed dependency versions differ" not in stdout
 
 
 def test_k01_reports_have_no_patient_ids_and_preserve_frozen_references() -> None:
@@ -622,7 +641,7 @@ def test_k01_11_definitive_kaggle_environment_alignment() -> None:
         "Install dependencies",
         "custom wheelhouses and offline wheel bundles are unnecessary",
         "no runtime pip installation commands",
-        "dependency availability and version diagnostics",
+        "dependency availability diagnostics",
     ):
         assert required in agents, required
     arch = (REPO_ROOT / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
@@ -646,7 +665,8 @@ def test_k01_11_definitive_kaggle_environment_alignment() -> None:
     notebook_text = _notebook_all_text()
     assert "/kaggle/input/competitions/novartis-breastcancer" in notebook_text
     assert notebook_text.count("Install dependencies") >= 2
-    assert "Dependency diagnostics" in notebook_text
+    assert "Runtime dependency availability check passed" in notebook_text
+    assert "WARNING: installed dependency versions differ" not in notebook_text
     # Locked scientific configuration must be unchanged by deployment architecture changes.
     cfg, _ = load_k01_config(REPO_ROOT / "configs" / "k01_calibration.json")
     assert cfg["candidate_id"] == "B_ECOG"

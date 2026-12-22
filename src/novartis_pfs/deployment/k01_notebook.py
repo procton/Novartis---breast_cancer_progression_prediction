@@ -55,10 +55,11 @@ _SECTION_DESCRIPTIONS: dict[int, str] = {
         "Python."
     ),
     2: (
-        "Check availability and print versions for `numpy`, `pandas`, `scipy` and "
-        "`lifelines`, then import the third-party modules used by the authoritative "
-        "definitions. Install dependencies are configured in Kaggle Notebook "
-        "Settings; nothing is installed at runtime."
+        "Check availability of `numpy`, `pandas`, `scipy` and `lifelines`, print a "
+        "simple availability diagnostic (no version checks or warnings), then import "
+        "the third-party modules used by the authoritative definitions. Install "
+        "dependencies are configured in Kaggle Notebook Settings; nothing is installed "
+        "at runtime."
     ),
     3: (
         "Resolve the competition data root (or explicit local path overrides), load "
@@ -432,27 +433,17 @@ def _build_config_cell(
 
 
 def _build_diagnostics_cell(exported: K01ReadableSourceExport) -> str:
-    ref_versions = {
-        spec.split("==")[0]: spec.split("==")[1]
-        for spec in KAGGLE_INSTALL_DEPENDENCIES
-    }
     lines = [
         "from __future__ import annotations",
         "",
         "import importlib",
-        "import json",
-        "import sys",
         "",
         f"_REQUIRED_RUNTIME_MODULES = {list(K01_REQUIRED_RUNTIME_MODULES)!r}",
         f"_KAGGLE_INSTALL_DEPENDENCIES = {list(KAGGLE_INSTALL_DEPENDENCIES)!r}",
-        f"_REFERENCE_VERSIONS = {ref_versions!r}",
         "_MISSING_RUNTIME_DEPENDENCIES = []",
-        "_DEPENDENCY_VERSIONS = {}",
         "for _module_name in _REQUIRED_RUNTIME_MODULES:",
         "    try:",
-        "        _module = importlib.import_module(_module_name)",
-        "        _version = getattr(_module, '__version__', None)",
-        "        _DEPENDENCY_VERSIONS[_module_name] = str(_version) if _version is not None else 'unknown'",
+        "        importlib.import_module(_module_name)",
         "    except Exception as _exc:",
         "        _MISSING_RUNTIME_DEPENDENCIES.append((_module_name, type(_exc).__name__, str(_exc)))",
         "if _MISSING_RUNTIME_DEPENDENCIES:",
@@ -464,14 +455,8 @@ def _build_diagnostics_cell(exported: K01ReadableSourceExport) -> str:
         "        + '. No runtime dependency-installation commands or custom dependency bundles are used.'",
         "    )",
         "print(",
-        "    'Dependency diagnostics (python/numpy/pandas/scipy/lifelines): '",
-        "    + json.dumps({'python': sys.version.split()[0], **_DEPENDENCY_VERSIONS}, sort_keys=True)",
+        "    'Runtime dependency availability check passed: ' + ', '.join(_REQUIRED_RUNTIME_MODULES)",
         ")",
-        "if _REFERENCE_VERSIONS != _DEPENDENCY_VERSIONS:",
-        "    print(",
-        "        'WARNING: installed dependency versions differ from the local-parity reference '",
-        "        + json.dumps(_REFERENCE_VERSIONS, sort_keys=True)",
-        "    )",
         "",
         "# Third-party packages required by the exported authoritative definitions.",
         *exported.external_imports,
@@ -563,7 +548,7 @@ def _build_owner_notes_markdown() -> str:
             "",
             f"1. Configure `{KAGGLE_INSTALL_DEPENDENCIES[0]}`, `{KAGGLE_INSTALL_DEPENDENCIES[1]}`, `{KAGGLE_INSTALL_DEPENDENCIES[2]}` and `{KAGGLE_INSTALL_DEPENDENCIES[3]}` in Kaggle Notebook Settings -> **Install dependencies**. No custom dependencies are needed.",
             f"2. Attach the competition data at `{KAGGLE_COMPETITION_DATA_ROOT}` (structure identical to local `data/`) and select a CPU runtime with internet disabled. Local verification may set `K01_DATA_ROOT` and optional `K01_INFERENCE_ROOT`.",
-            "3. Run all cells from top to bottom. Confirm that cell 2 prints dependency diagnostics, the final cell prints an aggregate-only summary with candidate `B_ECOG`, 974 development patients, 30 raw / 39 encoded features, convergence `converged`, and that `/kaggle/working/submission.csv` passes validation.",
+            "3. Run all cells from top to bottom. Confirm that cell 2 prints the runtime dependency availability check, the final cell prints an aggregate-only summary with candidate `B_ECOG`, 974 development patients, 30 raw / 39 encoded features, convergence `converged`, and that `/kaggle/working/submission.csv` passes validation.",
             "4. Do not modify the locked model configuration, feature blocks or preprocessing policy based on public leaderboard feedback.",
             "5. The notebook contains no runtime dependency-installation commands or custom dependency bundles. If a dependency, convergence or submission validation check fails, stop and report the error; do not install packages at runtime or substitute another model.",
         ]
@@ -625,7 +610,7 @@ def build_k01_notebook(
                 _build_diagnostics_cell(exported),
                 section=section,
                 role="runtime_dependency_diagnostics",
-                description="Runtime dependency availability/version diagnostics and third-party imports.",
+                description="Runtime dependency availability diagnostic (no version checks) and third-party imports.",
             )
         elif section == 3:
             composer.add_code(
@@ -872,7 +857,8 @@ def build_k01_notebook(
             ],
             "kaggle_environment_verified": False,
             "local_environment_verified": "python3.13.7 with pinned local requirements; parity tested",
-            "availability_and_version_diagnostics": True,
+            "dependency_availability_diagnostics": True,
+            "dependency_version_checks_or_warnings_present": False,
             "runtime_dependency_installation_commands_present": False,
             "custom_dependency_bundles_supported": False,
             "runtime_install_attempted": False,

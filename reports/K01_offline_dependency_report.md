@@ -1,7 +1,7 @@
 # K01 — Offline dependency compatibility report (K01.1 Kaggle environment alignment)
 
 Date: 2026-12-22
-Scope: human-readable plain-Python K01.2 notebook (`notebooks/k01_ecog_calibration.ipynb`) and local inference CLI for locked candidate B_ECOG (Ridge Cox, `clinical_baseline + ecog`).
+Scope: human-readable plain-Python K01.2 notebook (`notebooks/k01_ecog_calibration.ipynb`, with availability-only dependency diagnostics and no version checks) and local inference CLI for locked candidate B_ECOG (Ridge Cox, `clinical_baseline + ecog`).
 
 ## Definitive Kaggle execution environment (permanent)
 
@@ -22,8 +22,8 @@ The notebook imports only:
 - Python standard library (`hashlib`, `importlib`, `json`, `math`, `os`, `pathlib`, `re`, `sys`, `warnings`, `dataclasses`, `copy`, `typing`, etc.; no `base64`, `zlib`, `subprocess` or temp-module logic)
 - `numpy`
 - `pandas`
-- `scipy` (availability/version diagnostics)
-- `lifelines` (availability/version diagnostics and `lifelines.CoxPHFitter` inside the exported authoritative `fit_cox_model`)
+- `scipy` (availability-only diagnostic)
+- `lifelines` (availability-only diagnostic and `lifelines.CoxPHFitter` inside the exported authoritative `fit_cox_model`)
 
 `xgboost`, `xgboost-cpu`, GPU libraries, `torch`, `tensorflow` and `scikit-learn` are **not** required or imported by the K01 notebook. The K01 fit/predict path is CPU-only. The notebook contains plain authoritative source definitions with inspectable provenance and no encoded/compressed payloads or runtime reconstruction.
 
@@ -43,7 +43,7 @@ Notes:
 - `lifelines` is the additional dependency beyond the standard Kaggle numeric stack; the pinned set above matches the authoritative local parity environment.
 - `lifelines==0.30.3` metadata requires `pandas<3.0,>=2.1`, so pinning `pandas==2.3.3` avoids a version mismatch; `scipy==1.18.1` and `numpy==2.5.5` are compatible with the local environment.
 - No custom wheelhouse, no offline wheel bundle and no runtime installation are needed or present; dependencies are supplied solely through Kaggle's "Install dependencies" mechanism.
-- The notebook prints explicit dependency availability/version diagnostics at startup and warns if installed versions differ from the pinned reference set.
+- Section 2 performs a simple availability check/print for `numpy`, `pandas`, `scipy` and `lifelines` only. It performs **no dependency version checks, comparisons or mismatch warnings** and does not install packages (Owner-directed follow-up; no `!pip install` commands added).
 
 ## Verified environments and evidence
 
@@ -51,7 +51,7 @@ Notes:
 
 - Python `3.13.7`
 - `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`, `lifelines==0.30.3`
-- Regenerated K01.2 human-readable notebook execution and three-way parity (local authoritative pipeline vs archived K01.1 notebook vs K01.2 readable notebook): **PASS** — raw feature values max abs diff 0.0, missingness masks exact, encoded 39 features max abs diff 0.0, 39 model parameters max abs diff 0.0, predictions max abs diff 0.0, identical ranks/Spearman 1.0, identical submission ID order, 37-row synthetic fixture max abs diff 0.0 across all pairs.
+- Regenerated K01.2 human-readable notebook execution and three-way parity (local authoritative pipeline vs archived K01.1 notebook vs K01.2 readable notebook, latest availability-only version): **PASS** — raw feature values max abs diff 0.0, missingness masks exact, encoded 39 features max abs diff 0.0, 39 model parameters max abs diff 0.0, predictions max abs diff 0.0, identical ranks/Spearman 1.0, identical submission ID order, 37-row synthetic fixture max abs diff 0.0 across all pairs.
 - Local production fit + inference smoke: ~2.4 s wall, peak RSS ~163 MiB.
 
 ### Additional cross-version functional check (not exact parity, not Kaggle)
@@ -78,4 +78,4 @@ Observed: notebook executed end-to-end, converged, generated finite positive pre
 
 ## Operational stop condition
 
-If the Owner's Kaggle execution reports a missing dependency, version/diagnostic warning, import failure, non-convergence or submission validation failure: stop, preserve the diagnostic/version output and aggregate execution details (no patient rows), and report to the Architect/Owner. Configure dependencies only through Kaggle's "Install dependencies" section; do not add wheelhouse logic, do not access the internet and do not modify the locked model/features/preprocessing or substitute another model.
+If the Owner's Kaggle execution reports a missing dependency, diagnostic failure, import failure, non-convergence or submission validation failure: stop, preserve the diagnostic output and aggregate execution details (no patient rows), and report to the Architect/Owner. Configure dependencies only through Kaggle's "Install dependencies" section; do not add wheelhouse logic, do not access the internet and do not modify the locked model/features/preprocessing or substitute another model.
