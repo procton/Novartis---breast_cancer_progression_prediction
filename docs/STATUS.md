@@ -1,18 +1,23 @@
-# Project status — M1 complete, awaiting review
+# Project status — M2 complete, awaiting review
 
-As of 2026-12-22. M0 closed with owner-supplied governance documentation and a private repository containing 19 tracked competition CSV paths.
+As of 2026-12-22. M0 closed; M1 local initialization was architecturally accepted at commit `beccc07bd55d94ee1570f5bb6b0f81c26c1faace`.
 
-M1 (Local project initialization) executed on branch `master` from commit `d867dd14880849f6395d9b1dd07c65c138f1abc4`:
+M2 (Data intelligence and feature governance) completed on branch `master` from `beccc07`:
 
-- Isolated Python 3.13.7 `.venv` created with `uv 0.12.5`; pinned `numpy==2.5.5`, `pandas==3.1.2`, `pytest==9.2.0` (`pyproject.toml`). No global Python changes. `lifelines` deferred to M3.
-- Minimal package `src/novartis_pfs` with deterministic exact-string CSV loader (`dtype=str`, `keep_default_na=False`), aggregate inventory/validator CLI `novartis-pfs inventory`, configurable CPU-first runtime limits, and 17 focused tests covering synthetic fixtures plus a real-data inventory smoke test.
-- All 19 raw files present and unchanged: pre/post SHA-256 and size manifest matches; see `reports/m1_raw_data_manifest.json`.
-- Actual local inventory: train 1,146 patients / 295 columns (`STUDYTYPE=2` only; events 606, censored 540; `PROGRESSDAY` range 100–2515); local test fixture 6 patients / 293 columns (`STUDYTYPE` 3 trial / 3 registry; synthetic placeholders); 8 supplementary headers exact in each split; zero orphan rows, zero feature days >99, zero invalid target values, submission schema valid (6 IDs match test, finite predictions).
-- Non-blocking anomalies: 5 train duplicate-candidate-visit-key warnings (ECG 13, ECOG 1, PriorMED 2, PriorRAD 83, PriorSUR 8 extra rows), preserved without deduplication for M2 semantic review.
-- Tests: `17 passed, 0 failed, 0 skipped` (`pytest -q`). Inventory CLI: `19/19` files, `0` errors, `5` warnings.
-- Evidence: `reports/M1_initialization.md`, `reports/m1_inventory.json`, `reports/m1_raw_data_manifest.json`.
-- Checkpoint: single scoped M1 commit on `master` pushed to `origin/master`; exact commit SHA and push confirmation are in the M1 handoff.
+- **Governance**: "Local-First, GPU-Enabled Development" integrated into `AGENTS.md`, `docs/ARCHITECTURE.md`, and `docs/DECISIONS.md` (ADR-011/012). Local CPU/memory limits apply only locally; configurable CPU/GPU backends for future authorized Kaggle execution; local repo remains single source of truth; no Kaggle notebook generated.
+- **M1 validation correction**: `PROGRESSDAY` blank/whitespace-only defect fixed in `src/novartis_pfs/data/inventory.py` (now finite numeric >99 required for every training subject); 16-char lowercase hex ID format validation and cross-split ID overlap reporting added; regression tests added. Actual data: 0 invalid IDs, 0 cross-split overlap, 0 blank/invalid targets.
+- **Feature audit**: all 293 non-target columns audited in `reports/m2_feature_audit.csv` with documented semantics, encoding, missing/nonmissing counts, distinct counts, constant/near-constant/support status, zero/nonzero statistics, distributions, range checks, structural missingness, cross-domain compatibility and preliminary eligibility. No all-missing columns; **60 zero-support columns** = `THERAPY5` + 59 other fields (56 `CMATC_*` complete constant-zero + 3 `SAEHLG_*` zero-or-missing: 10, 29, 37). Actual schema-absent slots: `SAEHLG_13`, `SAEHLG_22`, `CMATC_65`. No outcome-based feature selection.
+- **Missingness semantics**: structured audit in `reports/m2_missingness_audit.json`. Key finding: `SAECOUNT>0` in 172 patients, but 18 have no nonzero SAE coded detail slot and 15 have all detail slots blank; positive totals must not be converted to zero events. CTC 1/371, MH 1/918 positive patients lack any nonzero detail; 93 CMCOUNT==0 patients have literal `0` in CMATC slots. Unknown/NA codes, structural absence, missing table records, missing measurements, and temporally masked PriorMED fields quantified; no zero imputation.
+- **Longitudinal intelligence**: `reports/m2_longitudinal_audit.json`; VS 4,632 rows/1,120 patients, ECOG 4,311/1,041, ECG 2,324/930, QS1 1,336/889, QS2 1,335/887; all days <=99; baseline/latest/change/slope feasibility, extremes/inconsistencies (e.g. QTCFTIME>600 ms=7; QTINTERCAT mismatch vs QTCFTIME=66 rows, vs QTINTERV=0 rows), deterministic aggregation policies documented. QRSINTERV/PRINTERV marked registry-only due documented trial structural absence.
+- **Duplicate candidate keys**: `reports/m2_duplicate_key_audit.json`; 102 groups / 107 extra rows / 0 exact full-row duplicates: ECG 13, ECOG 1, PriorMED 2, PriorRAD 83 (77 location-differing/multi-location, 1 setting-only ambiguous), PriorSUR 8. All investigated with classifications and deterministic conflict-aware preservation policies; no rows discarded/deduplicated.
+- **Prior treatment history**: `reports/m2_prior_history_audit.json`; PriorMED 1,180 rows/622 patients (6 end<start anomalies, end blank 54, all masked triple blank 30); PriorRAD 738/600 (2 end<start, start blank 25, end blank 44); PriorSUR 909/725 (day blank 6; residual 0/1/98/99/blank distinct). No future/masked values reconstructed.
+- **Survival outcomes**: `reports/m2_survival_audit.json`; 606 events / 540 censored; ties and landmark residual documented; recommended M3 five time strata (`100–365, 366–730, 731–1095, 1096–1460, 1461+`) × event status have minimum joint cell 33 (events 33 / censored 53), feasible for 5-fold repeated scheme; six-strata tail has only 7 events. Subgroup stress-test support candidates documented; no folds frozen, no trial C-index claimed.
+- **Feature spaces**: `reports/m2_feature_space_manifest.json`; preliminary F_SHARED (60 candidate entries), F_REGISTRY (26), F_HARMONIZED (8) with source/temporal/missingness/domain/acquisition-proxy metadata; raw column registry covers all 293 columns; structural incompatibilities and uncertainties documented.
+- **Evidence**: `reports/M2_data_intelligence.md` plus all required JSON/CSV artifacts and supporting `m2_prior_history_audit.json`, `m2_inventory.json`.
+- **Raw data**: 19/19 raw files present with SHA-256/size unchanged pre/post (verified against pre-M2 hashes); raw files untouched.
+- **Tests**: `24 passed, 0 failed, 0 skipped` (`pytest -q`), including 2 new validator regression tests and 5 M2 audit/aggregate/determinism/no-ID-leakage tests.
+- **Checkpoint**: scoped M2 commit on `master` pushed to `origin/master`; exact SHA and push confirmation are in the M2 handoff.
 
-No model has been trained, no metric/CV implemented, no notebook generated, and no Kaggle submission made. Current candidate: none. Local registry CV and Kaggle scores: unavailable.
+No predictive model has been trained, no feature preprocessing fit or model selection performed, no Kaggle notebook generated, and no submission made. Current candidate: none. Local registry CV and Kaggle scores: unavailable.
 
-Next: await Architect review and Owner authorization before starting M2 (data intelligence). No autonomous advance.
+Next: await Architect review and Owner authorization before M3 (metric and validation infrastructure). No autonomous advance.

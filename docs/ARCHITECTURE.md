@@ -1,5 +1,15 @@
 # Architecture — local-first landmark survival ranking
 
+## Local-First, GPU-Enabled Development (mandatory)
+
+Local CPU and memory constraints apply to local execution only. They must not prevent investigation of promising advanced architectures that can run on Kaggle GPUs.
+
+Maintain configurable CPU/GPU backends where applicable. Use reduced-cost local configurations for preliminary verification and full-capacity configurations for authorized Kaggle execution.
+
+The local repository remains the single source of truth. Do not generate any Kaggle notebook during M2.
+
+Local M2 data intelligence gates advanced feature/model work: preliminary candidate spaces (`F_SHARED`, `F_REGISTRY`, `F_HARMONIZED`) and structural domain incompatibilities are recorded in `reports/m2_feature_space_manifest.json`; advanced architectures, including GPU-capable candidates, may be investigated later within configurable backends but require authorized Kaggle execution for full-capacity runs and notebook generation only on explicit approval.
+
 ## Design direction (provisional until evidence)
 A domain-generalized landmark survival ensemble is a research direction, not a validated solution. Prioritize a compact shared clinical model, then evaluate an extended registry branch and harmonized transforms. The 1,146 labeled registry patients support regularized statistical models and low-complexity nonlinear learners; richer longitudinal architectures need evidence before adoption. Explicitly recognize unlabeled clinical trial shift. A single shared model may outperform routing and must remain a comparator.
 

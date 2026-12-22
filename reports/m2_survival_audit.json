@@ -1,0 +1,458 @@
+{
+  "acquisition_availability_strata": {
+    "ECG": {
+      "patients_with_records": 930,
+      "patients_without_records": 216
+    },
+    "ECOG": {
+      "patients_with_records": 1041,
+      "patients_without_records": 105
+    },
+    "QS1": {
+      "patients_with_records": 889,
+      "patients_without_records": 257
+    },
+    "QS2": {
+      "patients_with_records": 887,
+      "patients_without_records": 259
+    },
+    "VS": {
+      "patients_with_records": 1120,
+      "patients_without_records": 26
+    },
+    "note": "Availability of longitudinal tables is a missingness/acquisition proxy, not a clinical stratum by itself; include as predeclared sensitivity stress tests with limitations."
+  },
+  "censoring_time_distribution": {
+    "count": 540,
+    "distinct_times": 478,
+    "extra_events_at_tied_days": 62,
+    "observations_at_tied_days": 118,
+    "quantiles": {
+      "count": 540,
+      "max": 2515.0,
+      "mean": 1226.881481,
+      "median": 1424.0,
+      "min": 100.0,
+      "p01": 111.39,
+      "p05": 138.95,
+      "p25": 576.25,
+      "p75": 1773.75,
+      "p95": 2181.05,
+      "p99": 2380.22,
+      "std": 680.999678
+    },
+    "tied_time_days": 56
+  },
+  "counts": {
+    "censored": 540,
+    "censored_percent": 47.12,
+    "event_percent": 52.88,
+    "events": 606,
+    "observed_event_fraction_descriptive": 0.528796
+  },
+  "event_time_distribution": {
+    "count": 606,
+    "distinct_times": 480,
+    "extra_events_at_tied_days": 126,
+    "observations_at_tied_days": 230,
+    "quantiles": {
+      "count": 606,
+      "max": 2035.0,
+      "mean": 650.470297,
+      "median": 553.5,
+      "min": 100.0,
+      "p01": 103.0,
+      "p05": 123.0,
+      "p25": 293.5,
+      "p75": 915.75,
+      "p95": 1468.5,
+      "p99": 1845.2,
+      "std": 428.489484
+    },
+    "tied_time_days": 104
+  },
+  "follow_up_coverage": {
+    "all_subjects_above_landmark_day_99": true,
+    "landmark_residual_days": {
+      "count": 1146,
+      "max": 2416.0,
+      "maximum": 2416.0,
+      "mean": 823.077661,
+      "median": 673.5,
+      "min": 1.0,
+      "minimum": 1.0,
+      "p01": 5.0,
+      "p05": 34.25,
+      "p25": 261.5,
+      "p75": 1347.0,
+      "p95": 1940.5,
+      "p99": 2207.2,
+      "std": 631.01828
+    },
+    "max_days": 2515.0,
+    "min_days": 100.0,
+    "progressday_quantiles": {
+      "count": 1146,
+      "max": 2515.0,
+      "mean": 922.077661,
+      "median": 772.5,
+      "min": 100.0,
+      "p01": 104.0,
+      "p05": 133.25,
+      "p25": 360.5,
+      "p75": 1446.0,
+      "p95": 2039.5,
+      "p99": 2306.2,
+      "std": 631.01828
+    },
+    "total_observed_follow_up_days": 1056701.0
+  },
+  "m3_validation_feasibility": {
+    "assessment": "Five-fold repeated patient-level validation is feasible on the 1,146 registry subjects. Using five coarsened time strata crossed with event status yields minimum cell counts of 33 events and 53 censored subjects, sufficient to assign >=1 subject per cell per fold with deterministic shuffling and to keep fold sizes near 229. The six-strata descriptive split leaves only 7 events in the longest bin, which is too sparse to recommend as a primary stratification bin without coarsening.",
+    "cautions": [
+      "Repeated folds overlap and are not independent samples; M3 must report repeat-level and per-fold metrics and avoid naive pooled confidence intervals.",
+      "Do not freeze final folds or implement model-specific validation in M2.",
+      "Tune/early-stop/select preprocessing only inside outer-training splits in M3/M4.",
+      "No trial outcome validation is possible locally; trial performance remains unavailable."
+    ],
+    "falls_back_to_event_only_if_needed": "If M3 finds any joint stratum cell <5 during fold construction, explicitly coarsen time strata or fall back to event-only stratification and record the fallback.",
+    "proposed_scheme": {
+      "expected_censored_per_fold": 108.0,
+      "expected_events_per_fold": 121.2,
+      "expected_patients_per_fold": 229.2,
+      "minimum_expected_censored_in_smallest_cell_per_fold": 10.6,
+      "minimum_expected_events_in_smallest_cell_per_fold": 6.6,
+      "minimum_joint_cell_count": 33,
+      "outer_folds": 5,
+      "patient_level_disjoint_partitions": true,
+      "recommended_time_strata": [
+        "100-365",
+        "366-730",
+        "731-1095",
+        "1096-1460",
+        "1461+"
+      ],
+      "repeat_seeds": [
+        2027,
+        2028,
+        2029
+      ],
+      "stratification": "event status x coarsened survival-time strata"
+    }
+  },
+  "schema_version": "m2-survival-audit-v1",
+  "scope": {
+    "event_definition": "PROGRESS=1 observed progression; PROGRESS=0 right-censored.",
+    "n_patients": 1146,
+    "source_split": "train registry only",
+    "test_placeholders_excluded": true,
+    "trial_outcome_validation_available": false,
+    "warning": "Crude observed progression frequency is not a calibrated future progression probability or a trial performance estimate. Censoring is present and must be modeled in M3/M4."
+  },
+  "structural_robustness_stress_definitions_for_m3": [
+    "Mask QRSINTERV/PRINTERV and derived features at inference; compare shared-feature model trained without them.",
+    "Exclude unsupported/zero-only training fields and compare.",
+    "Compare clinical baseline features only against additions of monitoring/missingness/acquisition indicators.",
+    "Evaluate fixed availability scenarios (fewer records / structural missingness) without outcome-based masking decisions.",
+    "Use feasible documented subgroups above as registry robustness proxies; report support and comparable pairs.",
+    "Report paired fold/repeat C-index deltas against champion, never a measured trial C-index."
+  ],
+  "subgroup_stress_test_candidates": [
+    {
+      "censored": 47,
+      "events": 60,
+      "n_patients": 107,
+      "note": "",
+      "subgroup": "age_group_1_lt_50"
+    },
+    {
+      "censored": 98,
+      "events": 159,
+      "n_patients": 257,
+      "note": "",
+      "subgroup": "age_group_2_50_60"
+    },
+    {
+      "censored": 154,
+      "events": 189,
+      "n_patients": 343,
+      "note": "",
+      "subgroup": "age_group_3_60_70"
+    },
+    {
+      "censored": 164,
+      "events": 151,
+      "n_patients": 315,
+      "note": "",
+      "subgroup": "age_group_4_70_80"
+    },
+    {
+      "censored": 77,
+      "events": 47,
+      "n_patients": 124,
+      "note": "",
+      "subgroup": "age_group_5_ge_80"
+    },
+    {
+      "censored": 51,
+      "events": 68,
+      "n_patients": 119,
+      "note": "",
+      "subgroup": "menopausal_pre_peri"
+    },
+    {
+      "censored": 484,
+      "events": 532,
+      "n_patients": 1016,
+      "note": "",
+      "subgroup": "menopausal_post"
+    },
+    {
+      "censored": 5,
+      "events": 6,
+      "n_patients": 11,
+      "note": "",
+      "subgroup": "menopausal_missing"
+    },
+    {
+      "censored": 513,
+      "events": 603,
+      "n_patients": 1116,
+      "note": "",
+      "subgroup": "metastatic_yes"
+    },
+    {
+      "censored": 20,
+      "events": 2,
+      "n_patients": 22,
+      "note": "Schema-supported but very small comparison group; interpret support cautiously.",
+      "subgroup": "metastatic_no"
+    },
+    {
+      "censored": 7,
+      "events": 1,
+      "n_patients": 8,
+      "note": "",
+      "subgroup": "metastatic_missing"
+    },
+    {
+      "censored": 195,
+      "events": 198,
+      "n_patients": 393,
+      "note": "",
+      "subgroup": "initial_stage_IV"
+    },
+    {
+      "censored": 309,
+      "events": 390,
+      "n_patients": 699,
+      "note": "",
+      "subgroup": "initial_stage_below_IV"
+    },
+    {
+      "censored": 36,
+      "events": 18,
+      "n_patients": 54,
+      "note": "",
+      "subgroup": "initial_stage_missing"
+    },
+    {
+      "censored": 21,
+      "events": 2,
+      "n_patients": 23,
+      "note": "Baseline stage <IV is very sparse; descriptive support only.",
+      "subgroup": "baseline_stage_below_IV"
+    },
+    {
+      "censored": 266,
+      "events": 356,
+      "n_patients": 622,
+      "note": "Record presence vs absence in source table; absence is not confirmed clinical absence.",
+      "subgroup": "prior_systemic_therapy_record_present"
+    },
+    {
+      "censored": 274,
+      "events": 250,
+      "n_patients": 524,
+      "note": "No source-table record; collection/missingness proxy, not confirmed absence.",
+      "subgroup": "prior_systemic_therapy_record_absent"
+    },
+    {
+      "censored": 268,
+      "events": 332,
+      "n_patients": 600,
+      "note": "Record presence vs absence in source table; absence is not confirmed clinical absence.",
+      "subgroup": "prior_radiotherapy_record_present"
+    },
+    {
+      "censored": 272,
+      "events": 274,
+      "n_patients": 546,
+      "note": "No source-table record; collection/missingness proxy, not confirmed absence.",
+      "subgroup": "prior_radiotherapy_record_absent"
+    },
+    {
+      "censored": 341,
+      "events": 384,
+      "n_patients": 725,
+      "note": "Record presence vs absence in source table; absence is not confirmed clinical absence.",
+      "subgroup": "prior_surgery_record_present"
+    },
+    {
+      "censored": 199,
+      "events": 222,
+      "n_patients": 421,
+      "note": "No source-table record; collection/missingness proxy, not confirmed absence.",
+      "subgroup": "prior_surgery_record_absent"
+    },
+    {
+      "censored": 258,
+      "events": 271,
+      "n_patients": 529,
+      "note": "Baseline = latest distinct ECOG day <=0; ambiguous same-day conflicts excluded; descriptive support only.",
+      "subgroup": "baseline_ecog_0"
+    },
+    {
+      "censored": 218,
+      "events": 253,
+      "n_patients": 471,
+      "note": "Baseline = latest distinct ECOG day <=0; ambiguous same-day conflicts excluded; descriptive support only.",
+      "subgroup": "baseline_ecog_ge_1"
+    },
+    {
+      "censored": 64,
+      "events": 82,
+      "n_patients": 146,
+      "note": "No unambiguous baseline ECOG observation at Day <=0.",
+      "subgroup": "baseline_ecog_missing_or_ambiguous"
+    }
+  ],
+  "ties": {
+    "censored_at_shared_days": 131,
+    "censored_censored_extra_censored_at_tied_days": 62,
+    "censored_censored_patients_at_tied_days": 118,
+    "censored_censored_tied_days": 56,
+    "event_event_extra_events_at_tied_days": 126,
+    "event_event_patients_at_tied_days": 230,
+    "event_event_tied_days": 104,
+    "events_at_shared_days": 155,
+    "interpretation": "Equal-time observed-event/censor pairs are handled by the reference metric convention; ties are descriptive and do not change stored event times.",
+    "patients_at_shared_event_censor_days": 286,
+    "shared_event_censor_day_values": 118
+  },
+  "time_strata": {
+    "descriptive_six_strata": {
+      "counts": [
+        {
+          "censored": 95,
+          "events": 196,
+          "n_patients": 291,
+          "observed_event_fraction": 0.67354,
+          "stratum": "100-365"
+        },
+        {
+          "censored": 67,
+          "events": 186,
+          "n_patients": 253,
+          "observed_event_fraction": 0.735178,
+          "stratum": "366-730"
+        },
+        {
+          "censored": 53,
+          "events": 119,
+          "n_patients": 172,
+          "observed_event_fraction": 0.69186,
+          "stratum": "731-1095"
+        },
+        {
+          "censored": 77,
+          "events": 72,
+          "n_patients": 149,
+          "observed_event_fraction": 0.483221,
+          "stratum": "1096-1460"
+        },
+        {
+          "censored": 126,
+          "events": 26,
+          "n_patients": 152,
+          "observed_event_fraction": 0.171053,
+          "stratum": "1461-1825"
+        },
+        {
+          "censored": 122,
+          "events": 7,
+          "n_patients": 129,
+          "observed_event_fraction": 0.054264,
+          "stratum": "1826+"
+        }
+      ],
+      "labels": [
+        "100-365",
+        "366-730",
+        "731-1095",
+        "1096-1460",
+        "1461-1825",
+        "1826+"
+      ],
+      "minimum_censored_times_stratum_cell": 53,
+      "minimum_event_times_stratum_cell": 7,
+      "minimum_joint_cell": 7
+    },
+    "recommended_five_strata_for_m3": {
+      "bins_days_right_closed": [
+        "(99,365]",
+        "(365,730]",
+        "(730,1095]",
+        "(1095,1460]",
+        "(1460,inf)"
+      ],
+      "counts": [
+        {
+          "censored": 95,
+          "events": 196,
+          "n_patients": 291,
+          "observed_event_fraction": 0.67354,
+          "stratum": "100-365"
+        },
+        {
+          "censored": 67,
+          "events": 186,
+          "n_patients": 253,
+          "observed_event_fraction": 0.735178,
+          "stratum": "366-730"
+        },
+        {
+          "censored": 53,
+          "events": 119,
+          "n_patients": 172,
+          "observed_event_fraction": 0.69186,
+          "stratum": "731-1095"
+        },
+        {
+          "censored": 77,
+          "events": 72,
+          "n_patients": 149,
+          "observed_event_fraction": 0.483221,
+          "stratum": "1096-1460"
+        },
+        {
+          "censored": 248,
+          "events": 33,
+          "n_patients": 281,
+          "observed_event_fraction": 0.117438,
+          "stratum": "1461+"
+        }
+      ],
+      "labels": [
+        "100-365",
+        "366-730",
+        "731-1095",
+        "1096-1460",
+        "1461+"
+      ],
+      "minimum_censored_times_stratum_cell": 53,
+      "minimum_event_times_stratum_cell": 33,
+      "minimum_joint_cell": 33
+    }
+  }
+}

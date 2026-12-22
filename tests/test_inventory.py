@@ -58,7 +58,7 @@ def test_valid_fixture_inventory_ok(dataset_root: Path) -> None:
 
 def test_variable_test_sizes_and_path_flexibility(tmp_path: Path) -> None:
     for test_count in (1, 5, 9):
-        test_ids = tuple(f"000000000000{index:04x}" for index in range(test_count))
+        test_ids = tuple(f"abcdef012345{index:04x}" for index in range(test_count))
         root = make_valid_dataset(
             tmp_path / f"data_{test_count}",
             train_ids=DEFAULT_TRAIN_IDS,
@@ -407,7 +407,53 @@ def test_real_repository_data_inventory_smoke() -> None:
     assert result["sample_submission"]["header_ok"] is True
     assert result["sample_submission"]["missing_test_ids"] == 0
     assert result["sample_submission"]["extra_ids"] == 0
+    assert result["splits"]["train"]["invalid_id_format_rows"] == 0
+    assert result["splits"]["test"]["invalid_id_format_rows"] == 0
+    assert result["cross_split_id_overlap_count"] == 0
     for split in ("train", "test"):
         assert len(result["splits"][split]["supplementary"]) == 8
         for table in result["splits"][split]["supplementary"].values():
             assert table["available"] is True
+
+
+def test_blank_and_whitespace_progressday_rejected(dataset_root: Path) -> None:
+    train_path = dataset_root / "train.csv"
+    rows = read_csv(train_path)
+    day_index = rows[0].index("PROGRESSDAY")
+    rows[1][day_index] = ""
+    rows[2][day_index] = "   \t  "
+    write_csv(train_path, rows)
+    result = inventory_dataset(dataset_root, expectations=FIXTURE_EXPECTATIONS)
+    assert not result["ok"]
+    assert error_codes(result) == {"progressday_blank"}
+    progressday = result["splits"]["train"]["progressday"]
+    assert progressday["blank"] == 2
+    assert progressday["finite"] == 1
+    assert "progressday_le_99" not in error_codes(result)
+    assert "progressday_non_numeric" not in error_codes(result)
+    assert rows[1][0] not in json.dumps(result["errors"])
+
+
+def test_invalid_id_format_and_cross_split_overlap_reported(dataset_root: Path) -> None:
+    train_path = dataset_root / "train.csv"
+    rows = read_csv(train_path)
+    invalid_id = "000000000000000A"  # uppercase hex fails documented lowercase format
+    rows[1][0] = invalid_id
+    write_csv(train_path, rows)
+    result = inventory_dataset(dataset_root, expectations=FIXTURE_EXPECTATIONS)
+    assert "invalid_id_format" in error_codes(result)
+    assert result["splits"]["train"]["invalid_id_format_rows"] == 1
+    assert invalid_id not in json.dumps(result["errors"])
+
+    overlap_root = make_valid_dataset(dataset_root.parent / "overlap")
+    test_path = overlap_root / "test.csv"
+    test_rows = read_csv(test_path)
+    overlapped_id = test_rows[1][0]
+    test_rows[1][0] = DEFAULT_TRAIN_IDS[0]
+    write_csv(test_path, test_rows)
+    result = inventory_dataset(overlap_root, expectations=FIXTURE_EXPECTATIONS)
+    assert "cross_split_id_overlap" in error_codes(result)
+    assert result["cross_split_id_overlap_count"] == 1
+    serialized = json.dumps(result["errors"])
+    assert DEFAULT_TRAIN_IDS[0] not in serialized
+    assert overlapped_id not in serialized

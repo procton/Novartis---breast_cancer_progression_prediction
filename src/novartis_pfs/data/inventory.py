@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,16 @@ from .schema import (
 )
 
 INVENTORY_SCHEMA_VERSION = "m1-inventory-v1"
+USUBJID_PATTERN = re.compile(r"^[0-9a-f]{16}$")
+
+
+def _invalid_id_format_count(ids: pd.Series, nonblank_ids: pd.Series) -> int:
+    """Count nonblank patient IDs that are not 16-char lowercase hex strings."""
+
+    if not bool(nonblank_ids.any()):
+        return 0
+    valid_format = ids.str.fullmatch(USUBJID_PATTERN.pattern).fillna(False)
+    return int((nonblank_ids & ~valid_format).sum())
 
 
 def _sha256_file(path: Path) -> str:
@@ -189,6 +200,7 @@ def _validate_main_table(
         duplicate_rows = int(
             len(ids.loc[nonblank_ids]) - unique_ids
         )
+        invalid_id_format = _invalid_id_format_count(ids, nonblank_ids)
         id_set = set(ids.loc[nonblank_ids].tolist())
         summary.update(
             {
@@ -196,6 +208,7 @@ def _validate_main_table(
                 "unique_patients": unique_ids,
                 "empty_ids": empty_ids,
                 "duplicate_id_rows": duplicate_rows,
+                "invalid_id_format_rows": invalid_id_format,
             }
         )
         expected_patients = (
@@ -224,6 +237,16 @@ def _validate_main_table(
                 "duplicate_patient_id",
                 label,
                 f"{relpath}: {duplicate_rows} duplicate USUBJID rows (IDs omitted)",
+            )
+        if invalid_id_format:
+            _add_issue(
+                errors,
+                "invalid_id_format",
+                label,
+                (
+                    f"{relpath}: {invalid_id_format} nonblank USUBJID rows are not "
+                    "16-character lowercase hex strings (IDs omitted)"
+                ),
             )
 
     if "STUDYTYPE" in frame.columns:
@@ -299,19 +322,29 @@ def _validate_main_table(
             "le_99": day_le_99,
             **_range_summary(day_finite),
         }
-        if day_le_99:
+        if day_counts["blank"]:
             _add_issue(
                 errors,
-                "progressday_le_99",
+                "progressday_blank",
                 label,
-                f"{relpath}: {day_le_99} rows have PROGRESSDAY <= 99",
+                (
+                    f"{relpath}: {day_counts['blank']} rows have blank or "
+                    "whitespace-only PROGRESSDAY"
+                ),
             )
         if day_counts["non_numeric"] + day_counts["non_finite"]:
             _add_issue(
                 errors,
                 "progressday_non_numeric",
                 label,
-                f"{relpath}: PROGRESSDAY has non-numeric nonblank values",
+                f"{relpath}: PROGRESSDAY has non-numeric or non-finite nonblank values",
+            )
+        if day_le_99:
+            _add_issue(
+                errors,
+                "progressday_le_99",
+                label,
+                f"{relpath}: {day_le_99} rows have PROGRESSDAY <= 99",
             )
 
     return summary, id_set
@@ -354,14 +387,26 @@ def _validate_supplementary_table(
         nonblank = ids.str.strip().ne("")
         empty_ids = int((~nonblank).sum())
         unique_ids = int(ids.loc[nonblank].nunique())
+        invalid_id_format = _invalid_id_format_count(ids, nonblank)
         summary["patients"] = unique_ids
         summary["empty_ids"] = empty_ids
+        summary["invalid_id_format_rows"] = invalid_id_format
         if empty_ids:
             _add_issue(
                 errors,
                 "empty_patient_id",
                 label,
                 f"{relpath}: {empty_ids} rows have an empty USUBJID",
+            )
+        if invalid_id_format:
+            _add_issue(
+                errors,
+                "invalid_id_format",
+                label,
+                (
+                    f"{relpath}: {invalid_id_format} nonblank USUBJID rows are not "
+                    "16-character lowercase hex strings (IDs omitted)"
+                ),
             )
         if split_ids is not None:
             orphan_mask = nonblank & ~ids.isin(split_ids)
@@ -460,12 +505,14 @@ def _validate_submission(
         empty_ids = int((~nonblank).sum())
         unique_ids = int(ids.loc[nonblank].nunique())
         duplicate_rows = int(len(ids.loc[nonblank]) - unique_ids)
+        invalid_id_format = _invalid_id_format_count(ids, nonblank)
         submission_ids = set(ids.loc[nonblank].tolist())
         summary.update(
             {
                 "unique_ids": unique_ids,
                 "empty_ids": empty_ids,
                 "duplicate_id_rows": duplicate_rows,
+                "invalid_id_format_rows": invalid_id_format,
             }
         )
         if empty_ids:
@@ -481,6 +528,16 @@ def _validate_submission(
                 "duplicate_patient_id",
                 label,
                 f"{relpath}: {duplicate_rows} duplicate USUBJID rows (IDs omitted)",
+            )
+        if invalid_id_format:
+            _add_issue(
+                errors,
+                "invalid_id_format",
+                label,
+                (
+                    f"{relpath}: {invalid_id_format} nonblank USUBJID rows are not "
+                    "16-character lowercase hex strings (IDs omitted)"
+                ),
             )
 
     if "prediction" in frame.columns:
@@ -567,6 +624,7 @@ def inventory_dataset(
         summary["supplementary"] = supplementary
         splits[split] = summary
 
+    cross_split_overlap_count: int | None = None
     if "train" in main_frames and "test" in main_frames:
         expected_test_columns = [
             col for col in main_frames["train"].columns if col not in TARGET_COLUMNS
@@ -579,6 +637,18 @@ def inventory_dataset(
                 (
                     "test.csv: header does not match train feature columns "
                     "(train minus target columns)"
+                ),
+            )
+        overlap = split_ids.get("train", set()) & split_ids.get("test", set())
+        cross_split_overlap_count = len(overlap)
+        if overlap:
+            _add_issue(
+                errors,
+                "cross_split_id_overlap",
+                _info_path(data_root, "test.csv"),
+                (
+                    f"{len(overlap)} USUBJID values appear in both train and test "
+                    "(IDs omitted; no linkage attempted)"
                 ),
             )
 
@@ -598,6 +668,7 @@ def inventory_dataset(
         "all_files_present": len(files) == len(planned),
         "files": files,
         "splits": splits,
+        "cross_split_id_overlap_count": cross_split_overlap_count,
         "sample_submission": submission_summary,
         "errors": errors,
         "warnings": warnings,

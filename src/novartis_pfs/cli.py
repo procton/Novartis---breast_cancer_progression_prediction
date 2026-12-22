@@ -94,6 +94,21 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional path to write the raw-file SHA-256 manifest JSON.",
     )
+
+    audit_parser = subparsers.add_parser(
+        "audit-m2",
+        help="Run the reproducible M2 data intelligence and feature governance audits.",
+    )
+    audit_parser.add_argument(
+        "--data-root",
+        default="data",
+        help="Path to the dataset root containing train.csv, test.csv, train/ and test/.",
+    )
+    audit_parser.add_argument(
+        "--reports-dir",
+        default="reports",
+        help="Directory where M2 audit JSON/CSV/markdown evidence is written.",
+    )
     return parser
 
 
@@ -110,6 +125,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             _write_json(args.manifest_output, build_file_manifest(result))
         print(_format_summary(result))
         return 0 if result["ok"] else 1
+    if args.command == "audit-m2":
+        from .audit.runner import run_m2_audits
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        summary = run_m2_audits(args.data_root, args.reports_dir)
+        print(
+            "M2 audit complete: "
+            f"columns={summary['feature_columns_audited']}; "
+            f"zero_support={summary['zero_only_columns']}; "
+            f"duplicate_key_extra_rows={summary['duplicate_key_extra_rows']}; "
+            f"events={summary['events']}; censored={summary['censored']}; "
+            f"inventory_ok={summary['inventory_ok']}"
+        )
+        print(f"Artifacts written to {summary['reports_dir']}: {', '.join(summary['artifact_names'])}")
+        return 0
     parser.error(f"Unknown command: {args.command}")
     return 2
 

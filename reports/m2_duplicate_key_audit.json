@@ -1,0 +1,235 @@
+{
+  "schema_version": "m2-duplicate-key-audit-v1",
+  "scope": {
+    "candidate_keys_are_not_assumed_unique": true,
+    "raw_files_modified": false,
+    "records_silently_discarded": false,
+    "source_split": "train registry only",
+    "tables_investigated": [
+      "ECG",
+      "ECOG",
+      "PriorMED",
+      "PriorRAD",
+      "PriorSUR"
+    ]
+  },
+  "summary": {
+    "conflicting_groups_total": 102,
+    "duplicate_key_groups_total": 102,
+    "exact_full_row_duplicate_extra_rows_total": 0,
+    "extra_candidate_key_rows_total": 107
+  },
+  "tables": {
+    "ECG": {
+      "blank_vs_value_group_counts": {
+        "EGHEARTRAT": 2,
+        "PRINTERV": 3,
+        "QRSINTERV": 1,
+        "QTCFTIME": 1,
+        "QTINTERCAT": 1,
+        "QTINTERV": 1,
+        "RRINTERV": 1
+      },
+      "candidate_key_columns": [
+        "USUBJID",
+        "ECGDAY"
+      ],
+      "candidate_key_is_not_assumed_unique": true,
+      "classification": {
+        "groups_with_any_measurement_difference": 13,
+        "interpretation": "All 13 duplicate-key groups share patient and ECGDAY but differ in one or more ECG measurements; none are exact full-row duplicates. Treat as same-day repeated conflicting measurements, not automatically as duplicate errors or unique visits.",
+        "same_day_repeated_conflicting_measurement_groups": 13
+      },
+      "conflicting_groups": 13,
+      "differing_nonkey_column_group_counts": {
+        "EGHEARTRAT": 7,
+        "PRINTERV": 6,
+        "QRSINTERV": 3,
+        "QTCFTIME": 5,
+        "QTINTERCAT": 2,
+        "QTINTERV": 8,
+        "RRINTERV": 3
+      },
+      "duplicate_group_size_distribution": {
+        "2": 13
+      },
+      "duplicate_key_groups": 13,
+      "exact_full_row_duplicate_extra_rows": 0,
+      "exact_full_row_duplicate_groups": 0,
+      "extra_candidate_key_rows": 13,
+      "group_differing_column_pattern_counts": {
+        "EGHEARTRAT": 4,
+        "PRINTERV": 1,
+        "QTCFTIME|QTINTERV": 1,
+        "QTCFTIME|QTINTERV|PRINTERV|RRINTERV": 1,
+        "QTCFTIME|QTINTERV|QRSINTERV|PRINTERV|RRINTERV|EGHEARTRAT": 1,
+        "QTCFTIME|QTINTERV|QTINTERCAT|PRINTERV": 1,
+        "QTCFTIME|QTINTERV|QTINTERCAT|QRSINTERV|PRINTERV|RRINTERV": 1,
+        "QTINTERV": 1,
+        "QTINTERV|EGHEARTRAT": 1,
+        "QTINTERV|QRSINTERV|PRINTERV|EGHEARTRAT": 1
+      },
+      "patients": 930,
+      "proposed_deterministic_policy": {
+        "feature_aspect": "Emit conflict flags/record counts separately as acquisition-pattern diagnostics; baseline/latest/change use deterministic patient-day aggregates on distinct days; never choose among conflicting records by row order.",
+        "patient_day_measure": "For continuous ECG measurements, aggregate same patient-day finite values by median; for QTINTERCAT, keep a unique valid category or mark patient-day ambiguous/missing with a conflict flag when distinct categories conflict.",
+        "raw_storage": "Preserve all rows unchanged; never silently drop or reorder."
+      },
+      "rows": 2324,
+      "source_table": "train/ECG.csv"
+    },
+    "ECOG": {
+      "blank_vs_value_group_counts": {},
+      "candidate_key_columns": [
+        "USUBJID",
+        "ECOGDAY"
+      ],
+      "candidate_key_is_not_assumed_unique": true,
+      "classification": {
+        "interpretation": "One duplicate-key group shares patient and ECOGDAY but has two different ECOG grades; no exact duplicate. Treat as conflicting same-day ordinal measurements.",
+        "same_day_conflicting_measurement_groups": 1
+      },
+      "conflicting_groups": 1,
+      "differing_nonkey_column_group_counts": {
+        "ECOG": 1
+      },
+      "duplicate_group_size_distribution": {
+        "2": 1
+      },
+      "duplicate_key_groups": 1,
+      "exact_full_row_duplicate_extra_rows": 0,
+      "exact_full_row_duplicate_groups": 0,
+      "extra_candidate_key_rows": 1,
+      "group_differing_column_pattern_counts": {
+        "ECOG": 1
+      },
+      "patients": 1041,
+      "proposed_deterministic_policy": {
+        "feature_aspect": "Expose conflict flag as a quality/acquisition diagnostic rather than a stable clinical predictor; baseline/latest/change handle ambiguity explicitly.",
+        "patient_day_measure": "If same patient-day valid grades agree, use that grade; if they conflict, set patient-day ECOG to missing/ambiguous and emit a conflict flag. A declared max-grade sensitivity analysis may be predeclared later, not chosen post hoc.",
+        "raw_storage": "Preserve both rows; never silently drop or pick by row order."
+      },
+      "rows": 4311,
+      "source_table": "train/ECOG.csv"
+    },
+    "PriorMED": {
+      "blank_vs_value_group_counts": {},
+      "candidate_key_columns": [
+        "USUBJID",
+        "PTMEDNAM",
+        "PTMEDSTARTDAY"
+      ],
+      "candidate_key_is_not_assumed_unique": true,
+      "classification": {
+        "conflicting_treatment_end_day_groups": 2,
+        "interpretation": "Both duplicate-key groups share patient, masked PTMEDNAM and PTMEDSTARTDAY but have different PTMEDENDDAY values; no exact duplicate. Treated as ambiguous treatment-record end-date conflicts rather than unique key violations."
+      },
+      "conflicting_groups": 2,
+      "differing_nonkey_column_group_counts": {
+        "PTMEDENDDAY": 2
+      },
+      "duplicate_group_size_distribution": {
+        "2": 2
+      },
+      "duplicate_key_groups": 2,
+      "exact_full_row_duplicate_extra_rows": 0,
+      "exact_full_row_duplicate_groups": 0,
+      "extra_candidate_key_rows": 2,
+      "group_differing_column_pattern_counts": {
+        "PTMEDENDDAY": 2
+      },
+      "patients": 622,
+      "proposed_deterministic_policy": {
+        "ever_exposure": "Patient-level ever-class / any-prior-systemic-therapy indicators are invariant to duplicate rows and may collapse by candidate key presence.",
+        "raw_storage": "Preserve both rows unchanged.",
+        "record_counts_and_duration": "Count distinct candidate-key groups (not physical rows) for course counts; if a candidate-key group has conflicting endpoints, mark duration/time-since ambiguous/missing for that group and emit a conflict flag; do not choose end date by row order.",
+        "response_reason": "If conflicting response/reason codes occur within a candidate-key group, treat as ambiguous; never infer post-landmark values."
+      },
+      "rows": 1180,
+      "source_table": "train/PriorMED.csv"
+    },
+    "PriorRAD": {
+      "blank_vs_value_group_counts": {
+        "RADIOSET": 1
+      },
+      "candidate_key_columns": [
+        "USUBJID",
+        "RADIOSTARTDAY"
+      ],
+      "candidate_key_is_not_assumed_unique": true,
+      "classification": {
+        "groups_with_any_end_day_difference": 5,
+        "groups_with_any_location_difference": 77,
+        "groups_with_any_setting_difference": 1,
+        "groups_with_location_difference_only": 72,
+        "groups_with_locations_and_end_day_difference": 5,
+        "groups_with_multiple_locations": 77,
+        "groups_with_setting_difference_only": 1,
+        "interpretation": "Most duplicate-key rows share patient and RADIOSTARTDAY but differ in RADIOLOC (with or without RADIOENDDAY), consistent with multiple anatomical locations or multiple courses on the same start day; one group differs only in RADIOSET (including blank) and is ambiguous. No exact full-row duplicates; do not collapse multi-location rows into one."
+      },
+      "conflicting_groups": 78,
+      "differing_nonkey_column_group_counts": {
+        "RADIOENDDAY": 5,
+        "RADIOLOC": 77,
+        "RADIOSET": 1
+      },
+      "duplicate_group_size_distribution": {
+        "2": 73,
+        "3": 5
+      },
+      "duplicate_key_groups": 78,
+      "exact_full_row_duplicate_extra_rows": 0,
+      "exact_full_row_duplicate_groups": 0,
+      "extra_candidate_key_rows": 83,
+      "group_differing_column_pattern_counts": {
+        "RADIOENDDAY|RADIOLOC": 5,
+        "RADIOLOC": 72,
+        "RADIOSET": 1
+      },
+      "patients": 600,
+      "proposed_deterministic_policy": {
+        "duration_time_since": "Aggregate only from known start/end endpoints per row; no endpoint imputation. Where a same-start group has conflicting RADIOSET, mark setting ambiguous; where end dates differ, retain row-level durations and flag conflict; never pick by row order.",
+        "ever_exposure_and_sites": "Patient-level ever-radiotherapy and site indicators use sets across all rows; count distinct candidate-key groups only as a diagnostic, while retaining multiple location rows as distinct procedure aspects.",
+        "raw_storage": "Preserve all rows; do not deduplicate by start day."
+      },
+      "rows": 738,
+      "source_table": "train/PriorRAD.csv"
+    },
+    "PriorSUR": {
+      "blank_vs_value_group_counts": {
+        "SURGERYRESIDIS": 1
+      },
+      "candidate_key_columns": [
+        "USUBJID",
+        "SURGERYDAY"
+      ],
+      "candidate_key_is_not_assumed_unique": true,
+      "classification": {
+        "interpretation": "All 8 duplicate-key groups share patient and SURGERYDAY but differ only in SURGERYRESIDIS; no exact duplicate. Observed conflicts include binary 0 vs 1, binary vs 99 unknown, and blank vs 0; treated as ambiguous same-day residual status.",
+        "same_day_conflicting_residual_status_groups": 8
+      },
+      "conflicting_groups": 8,
+      "differing_nonkey_column_group_counts": {
+        "SURGERYRESIDIS": 8
+      },
+      "duplicate_group_size_distribution": {
+        "2": 8
+      },
+      "duplicate_key_groups": 8,
+      "exact_full_row_duplicate_extra_rows": 0,
+      "exact_full_row_duplicate_groups": 0,
+      "extra_candidate_key_rows": 8,
+      "group_differing_column_pattern_counts": {
+        "SURGERYRESIDIS": 8
+      },
+      "patients": 725,
+      "proposed_deterministic_policy": {
+        "ever_surgery": "Patient-level any-prior-surgery indicator is invariant to duplicate rows.",
+        "raw_storage": "Preserve all rows unchanged.",
+        "residual_status": "Use residual disease indicators only when all nonblank values in a same-day group agree and no blank/unknown conflict exists; otherwise mark patient-day residual ambiguous/missing and emit a conflict flag. Never pick by row order; keep 98 and 99 distinct from binary 0/1."
+      },
+      "rows": 909,
+      "source_table": "train/PriorSUR.csv"
+    }
+  }
+}

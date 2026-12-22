@@ -1,6 +1,6 @@
 # Novartis — Breast Cancer Progression Prediction
 
-Local-first research repository for the Kaggle Day-99 landmark survival ranking task. The local solution is authoritative; competition notebooks are generated only for owner-approved leaderboard campaigns.
+Local-first, **GPU-enabled for authorized Kaggle execution** research repository for the Kaggle Day-99 landmark survival ranking task. Local CPU/memory limits apply to local execution only; configurable CPU/GPU backends are maintained for future advanced architectures, while the local repository remains the single source of truth. Competition notebooks are generated only for owner-approved leaderboard campaigns.
 
 Read AGENTS.md first. See docs/COMPETITION.md, ARCHITECTURE.md, DATA_SCHEMA.md, VALIDATION.md, ROADMAP.md, SECURITY.md, DECISIONS.md, EXPERIMENTS.md and STATUS.md.
 
@@ -30,13 +30,17 @@ uv pip install --python .venv/bin/python -e ".[test]"
   --data-root data \
   --output reports/m1_inventory.json \
   --manifest-output reports/m1_raw_data_manifest.json
+.venv/bin/novartis-pfs audit-m2 --data-root data --reports-dir reports
+.venv/bin/python scripts/run_m2_audit.py
 ```
 
-`inventory` validates all 19 expected CSV files, exact string IDs, schema/header presence, Day-99 feature-day bounds, train target validity, supplemental ID membership and the numeric submission schema fixture. It reports aggregate counts only, never patient IDs, and exits non-zero on errors. Duplicate candidate visit keys are reported as warnings and preserved (not deduplicated).
+`inventory` validates all 19 expected CSV files, exact string IDs (16-character lowercase hex format), schema/header presence, Day-99 feature-day bounds, train target validity/finiteness (`PROGRESS` valid 0/1; `PROGRESSDAY` finite >99), cross-split ID overlap, supplemental ID membership and the numeric submission schema fixture. It reports aggregate counts only, never patient IDs, and exits non-zero on errors. Duplicate candidate visit keys are reported as warnings and preserved (not deduplicated).
+
+`audit-m2` reproduces the M2 data-intelligence evidence (all 293 non-target column audit, missingness semantics, longitudinal availability, duplicate-key investigation, prior-treatment history, survival audit and preliminary feature-space manifest), writing only aggregate/metadata reports and never patient IDs. The six local test rows are synthetic schema fixtures excluded from distribution estimates.
 
 ## Status and next step
 
-M1 initialization is complete and awaiting Architect review / Owner authorization before M2. No model has been trained, no Kaggle notebook has been generated, and no submission has been made. See `reports/M1_initialization.md` and `docs/STATUS.md`.
+M1 initialization and M2 data intelligence are complete and awaiting Architect review / Owner authorization before M3. No model has been trained, no feature preprocessing fit, no Kaggle notebook has been generated, and no submission has been made. See `reports/M1_initialization.md`, `reports/M2_data_intelligence.md` and `docs/STATUS.md`.
 
 ## Roles
 
