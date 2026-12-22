@@ -1,0 +1,152 @@
+{
+  "schema_version": "m4-baselines-config-v1",
+  "starting_checkpoint": "1946fa15e4712a9d0aa60c87bbd1848ccb58fa4a",
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m2_feature_manifest_path": "reports/m2_feature_space_manifest.json",
+    "m2_feature_audit_path": "reports/m2_feature_audit.csv",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json"
+  },
+  "data_root": "data",
+  "local_artifacts_root": "artifacts/m4",
+  "feature_spaces": {
+    "F_CLINICAL_BASELINE": {
+      "description": "Compact documented baseline clinical characteristics (23 raw features).",
+      "raw_feature_count": 23
+    },
+    "F_SHARED_CORE_V1": {
+      "description": "F_CLINICAL_BASELINE plus approved shared-core longitudinal features (68 raw features total); excludes QRSINTERV/PRINTERV and acquisition proxies.",
+      "raw_feature_count": 68
+    }
+  },
+  "preprocessing": {
+    "version": "m4-preprocessing-v1",
+    "min_raw_support": 5,
+    "min_encoded_support": 5,
+    "constant_tolerance": 1e-12,
+    "scale": true
+  },
+  "nested_selection": {
+    "inner_folds": 3,
+    "inner_metric": "mean_inner_validation_fold_registry_c_index",
+    "tie_tolerance": 1e-12,
+    "tie_break": "lowest simplicity_rank (stronger regularization / simpler model first)",
+    "require_all_inner_folds_valid": true,
+    "outer_validation_used_for_selection": false
+  },
+  "models": {
+    "B00": {
+      "name": "Constant risk",
+      "kind": "constant_risk",
+      "feature_space": null,
+      "configs": [
+        {
+          "config_id": "constant_zero",
+          "constant_value": 0.0,
+          "simplicity_rank": 1
+        }
+      ]
+    },
+    "B01": {
+      "name": "Ridge Cox (F_CLINICAL_BASELINE)",
+      "kind": "cox",
+      "method": "ridge_cox",
+      "feature_space": "F_CLINICAL_BASELINE",
+      "library": "lifelines==0.30.3",
+      "configs": [
+        {"config_id": "ridge_pen_1.0", "penalizer": 1.0, "l1_ratio": 0.0, "simplicity_rank": 1},
+        {"config_id": "ridge_pen_0.1", "penalizer": 0.1, "l1_ratio": 0.0, "simplicity_rank": 2},
+        {"config_id": "ridge_pen_0.01", "penalizer": 0.01, "l1_ratio": 0.0, "simplicity_rank": 3}
+      ]
+    },
+    "B02": {
+      "name": "Ridge Cox with shared clinical and longitudinal features (F_SHARED_CORE_V1)",
+      "kind": "cox",
+      "method": "ridge_cox",
+      "feature_space": "F_SHARED_CORE_V1",
+      "library": "lifelines==0.30.3",
+      "configs": [
+        {"config_id": "ridge_pen_1.0", "penalizer": 1.0, "l1_ratio": 0.0, "simplicity_rank": 1},
+        {"config_id": "ridge_pen_0.1", "penalizer": 0.1, "l1_ratio": 0.0, "simplicity_rank": 2},
+        {"config_id": "ridge_pen_0.01", "penalizer": 0.01, "l1_ratio": 0.0, "simplicity_rank": 3}
+      ]
+    },
+    "B03": {
+      "name": "Elastic Net Cox (F_SHARED_CORE_V1)",
+      "kind": "cox",
+      "method": "elastic_net_cox",
+      "feature_space": "F_SHARED_CORE_V1",
+      "library": "lifelines==0.30.3",
+      "configs": [
+        {"config_id": "enet_pen_0.1_l1_0.5", "penalizer": 0.1, "l1_ratio": 0.5, "simplicity_rank": 1},
+        {"config_id": "enet_pen_0.1_l1_0.1", "penalizer": 0.1, "l1_ratio": 0.1, "simplicity_rank": 2},
+        {"config_id": "enet_pen_0.01_l1_0.5", "penalizer": 0.01, "l1_ratio": 0.5, "simplicity_rank": 3},
+        {"config_id": "enet_pen_0.01_l1_0.1", "penalizer": 0.01, "l1_ratio": 0.1, "simplicity_rank": 4}
+      ]
+    },
+    "B04": {
+      "name": "Regularized nonlinear Boosted Cox (XGBoost native survival:cox)",
+      "kind": "xgboost_cox",
+      "feature_space": "F_SHARED_CORE_V1",
+      "library": "xgboost-cpu==3.5.0",
+      "objective": "survival:cox",
+      "label_convention": "positive label = observed event time; negative label = right-censored time",
+      "prediction_semantics": "hazard ratio scale exp(margin); higher = greater progression risk",
+      "fixed_num_boost_round_no_early_stopping": true,
+      "shared_params": {
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0
+      },
+      "configs": [
+        {"config_id": "xgb_d2_eta0.05_n100_mcw5", "max_depth": 2, "eta": 0.05, "num_boost_round": 100, "min_child_weight": 5.0, "subsample": 0.8, "colsample_bytree": 0.8, "simplicity_rank": 1},
+        {"config_id": "xgb_d2_eta0.1_n150_mcw3", "max_depth": 2, "eta": 0.1, "num_boost_round": 150, "min_child_weight": 3.0, "subsample": 0.8, "colsample_bytree": 0.8, "simplicity_rank": 2},
+        {"config_id": "xgb_d3_eta0.05_n100_mcw5", "max_depth": 3, "eta": 0.05, "num_boost_round": 100, "min_child_weight": 5.0, "subsample": 0.8, "colsample_bytree": 0.8, "simplicity_rank": 3},
+        {"config_id": "xgb_d3_eta0.1_n200_mcw3", "max_depth": 3, "eta": 0.1, "num_boost_round": 200, "min_child_weight": 3.0, "subsample": 0.8, "colsample_bytree": 0.8, "simplicity_rank": 4}
+      ]
+    }
+  },
+  "bootstrap": {
+    "n_resamples": 2000,
+    "seed": 3201,
+    "comparisons": [
+      {"candidate": "B01", "champion": "B00"},
+      {"candidate": "B02", "champion": "B00"},
+      {"candidate": "B02", "champion": "B01"},
+      {"candidate": "B03", "champion": "B00"},
+      {"candidate": "B03", "champion": "B01"},
+      {"candidate": "B03", "champion": "B02"},
+      {"candidate": "B04", "champion": "B00"},
+      {"candidate": "B04", "champion": "B01"},
+      {"candidate": "B04", "champion": "B02"}
+    ]
+  },
+  "robustness_evaluation": {
+    "predeclared_protocol": "reports/m3_robustness_protocol.json",
+    "models": ["B01", "B02", "B03", "B04"],
+    "scenarios_evaluated": ["S01", "S02", "S04", "S05"],
+    "deferred_scenarios": ["S03"],
+    "deferral_reason": "S03 expanded acquisition-proxy modeling is deferred to M5/M7 per M4 authorization.",
+    "subgroup_diagnostics": "S06",
+    "subgroup_development_only": true,
+    "subgroup_adequacy_rule": {
+      "n_patients_min": 100,
+      "events_min": 30,
+      "censored_min": 30,
+      "require_positive_comparable_pairs": true
+    },
+    "perturbation_scope": "outer-validation held-out input records only; clean-fitted outer-training preprocessing and model reused; outcomes unchanged; no preprocessing refit on stressed validation",
+    "stress_prediction_rule": "recompute raw features from perturbed validation source tables, apply clean-fitted outer-training preprocessor, predict with clean-fitted outer-training model"
+  },
+  "reporting": {
+    "primary_metric": "mean over repeats of per-repeat mean outer-fold registry C-index",
+    "sensitivity_metric": "comparable-pair-count-weighted within-fold registry C-index",
+    "unavailable_trial_performance": true,
+    "no_empirical_improvement_thresholds_in_m4": true
+  }
+}

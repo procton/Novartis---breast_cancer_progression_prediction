@@ -22,6 +22,16 @@ The model-agnostic validation layer lives in `src/novartis_pfs/validation/` and 
 - `feature_spaces_m3.py`: refines preliminary candidate spaces into F_SHARED_CORE, F_SHARED_EXTENDED, F_REGISTRY and F_HARMONIZED while preserving the M2 manifest.
 - `verification.py` / `m3_runner.py`: deterministic metric verification and reproducible report/evidence generation via `novartis-pfs m3-freeze` or `scripts/run_m3_freeze.py`. Full protocol details are in `docs/VALIDATION.md`.
 
+## Modeling and feature factory (implemented in M4)
+
+The baseline pipeline lives in `src/novartis_pfs/features/` and `src/novartis_pfs/modeling/` with authoritative configuration `configs/m4_baselines.json`:
+
+- `features/factory.py`: deterministic one-row-per-patient validated left-join feature factory producing `F_CLINICAL_BASELINE` (23 raw features) and `F_SHARED_CORE_V1` (68 raw features: clinical baseline + 45 longitudinal baseline/latest/valid-change features; excludes QRSINTERV/PRINTERV and acquisition proxies). Returns physically separate `FeatureDataset` (X, targets, alignment IDs, metadata) plus documented feature manifest.
+- `modeling/types.py`: separated `SurvivalTargets`, `PatientAlignment`, `StudyMetadata`, `FeatureDataset`, `FoldPartition` and strict split helpers; no identifiers/targets/metadata in X.
+- `modeling/preprocessing.py`: `ClinicalPreprocessor` (training-only median imputation, categorical encoding with deterministic unseen/missing handling, constant/low-support/duplicate/linearly-dependent filtering, scaling) and `GuardedClinicalPreprocessor` using `FoldIsolationGuard`/`FoldSafeTransformer`.
+- `modeling/models.py`: constant-risk, lifelines Cox ridge/elastic-net (Efron partial likelihood, Breslow baseline, convergence checks), and XGBoost CPU native `survival:cox` (signed labels negative=censored, fixed boosting budget, hazard-ratio-scale predictions); backends configurable for future GPU-capable work.
+- `modeling/contracts.py`, `bootstrap.py`, `perturbations.py`, `m4_runner.py`: frozen M3 manifest validation, paired patient-level bootstrap, deterministic S01/S02/S04/S05 perturbations, development-only S06 subgroup support, checkpointed resumable nested campaign and aggregate report generation (`novartis-pfs m4-campaign` / `scripts/run_m4_campaign.py`). Patient-level OOF predictions, checkpoints and fitted artifacts remain under ignored `artifacts/m4/`.
+
 No model, OOF predictions, confirmation performance or empirical thresholds are produced by the validation layer; it is designed for CPU-first local use and configurable CPU/GPU model backends in later authorized milestones.
 
 ## Design direction (provisional until evidence)

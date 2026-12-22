@@ -1,0 +1,118 @@
+{
+  "confirmation_partition_accessed": false,
+  "date": "2026-12-22",
+  "no_kaggle_notebook_or_submission": true,
+  "nominal_primary_leader": "B02",
+  "nominal_primary_leader_not_promoted": true,
+  "official_combined_score_claimed": false,
+  "paired_comparisons_full_reference": "reports/m4_paired_comparisons.json",
+  "paired_comparisons_summary": [
+    {
+      "bootstrap_delta_ci_95_high": 0.13962610984848034,
+      "bootstrap_delta_ci_95_low": 0.09068922756967415,
+      "bootstrap_probability_delta_gt_zero": 1.0,
+      "candidate": "B01",
+      "champion": "B00",
+      "observed_primary_delta": 0.11558673943
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.1466585862110232,
+      "bootstrap_delta_ci_95_low": 0.0984624781244106,
+      "bootstrap_probability_delta_gt_zero": 1.0,
+      "candidate": "B02",
+      "champion": "B00",
+      "observed_primary_delta": 0.122172443966
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.02366932604617564,
+      "bootstrap_delta_ci_95_low": -0.010357781732397847,
+      "bootstrap_probability_delta_gt_zero": 0.773,
+      "candidate": "B02",
+      "champion": "B01",
+      "observed_primary_delta": 0.006585704536
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.1397408730583491,
+      "bootstrap_delta_ci_95_low": 0.09323506400282457,
+      "bootstrap_probability_delta_gt_zero": 1.0,
+      "candidate": "B03",
+      "champion": "B00",
+      "observed_primary_delta": 0.116717500201
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.015600074256197251,
+      "bootstrap_delta_ci_95_low": -0.013547709369879637,
+      "bootstrap_probability_delta_gt_zero": 0.5705,
+      "candidate": "B03",
+      "champion": "B01",
+      "observed_primary_delta": 0.001130760772
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.002987689620132979,
+      "bootstrap_delta_ci_95_low": -0.014012077247637953,
+      "bootstrap_probability_delta_gt_zero": 0.101,
+      "candidate": "B03",
+      "champion": "B02",
+      "observed_primary_delta": -0.005454943764
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.13095026923692454,
+      "bootstrap_delta_ci_95_low": 0.08418192702759485,
+      "bootstrap_probability_delta_gt_zero": 1.0,
+      "candidate": "B04",
+      "champion": "B00",
+      "observed_primary_delta": 0.107538267847
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.012646609970612463,
+      "bootstrap_delta_ci_95_low": -0.02987126587604059,
+      "bootstrap_probability_delta_gt_zero": 0.2345,
+      "candidate": "B04",
+      "champion": "B01",
+      "observed_primary_delta": -0.008048471582
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.0013736552368933932,
+      "bootstrap_delta_ci_95_low": -0.03226996509455813,
+      "bootstrap_probability_delta_gt_zero": 0.0405,
+      "candidate": "B04",
+      "champion": "B02",
+      "observed_primary_delta": -0.014634176118
+    }
+  ],
+  "primary_metrics": {
+    "B01": 0.61558673943,
+    "B02": 0.622172443966,
+    "B03": 0.616717500201,
+    "B04": 0.607538267848
+  },
+  "proposed_margins": {
+    "basis": "empirical baseline fold variability and paired bootstrap delta intervals in M4",
+    "median_fold_sd_across_nonconstant_models": 0.0241994450025,
+    "median_paired_bootstrap_delta_ci_width": 0.04251787584665305,
+    "note": "Provisional planning guidance only for subsequent milestones; not an official competition threshold, not retroactive selection, and not a trial-performance claim.",
+    "proposed_practical_improvement_margin": 0.021259,
+    "proposed_robustness_tolerance": 0.024199
+  },
+  "ranking_by_primary": [
+    "B02",
+    "B03",
+    "B01",
+    "B04"
+  ],
+  "rationale_bullets": [
+    "Highest nominal clean primary was B02 (0.622172) vs simpler B01 (0.615587); paired delta=0.006586, bootstrap 95% CI [-0.010358, 0.023669], P(delta>0)=0.7730, fold SD=0.022443, proposed practical margin=0.021259. Because the improvement is below the practical margin, smaller than fold variability, and its paired CI crosses/is near zero, it is not sufficient to promote solely on a negligible/unstable local CV gain.",
+    "B03 clean primary=0.616718; paired delta vs B01=0.001131 (bootstrap 95% CI [-0.013548, 0.015600]); does not provide a clear stable improvement.",
+    "B04 clean primary=0.607538; paired delta vs B01=-0.008048 (bootstrap 95% CI [-0.029871, 0.012647]); does not provide a clear stable improvement.",
+    "B01 vs constant-risk B00: paired delta=0.115587, bootstrap 95% CI [0.090689, 0.139626], P(delta>0)=1.0000 (positive out-of-fold ranking signal).",
+    "B01 uses 23 raw baseline clinical features with 29\u201332 encoded features, fold SD=0.024703, and is invariant (zero degradation) under all evaluated S01/S02/S04/S05 stress scenarios because it does not ingest supplementary longitudinal tables.",
+    "B02 is retained as the primary longitudinal challenger: nominal primary 0.622172, but its worst evaluated stress delta is -0.016448 under S02_75pct."
+  ],
+  "robustness_summary_reference": "reports/m4_robustness_results.json",
+  "schema_version": "m4-champion-v1",
+  "selected_model": "B01",
+  "selected_model_fold_sd": 0.0247033659,
+  "selection_basis": "Predeclared cautionary rule: prioritize valid complete evaluation, clean registry primary, paired bootstrap evidence, stability, robustness and simplicity; do not promote a candidate solely for a negligible/unstable local CV improvement below the provisional practical margin or with paired bootstrap CI not supporting improvement. B01 selected as simpler invariant clinical baseline; B02 retained as longitudinal challenger.",
+  "status": "initial_local_champion_selected_pending_architect_review",
+  "trial_performance_available": false
+}

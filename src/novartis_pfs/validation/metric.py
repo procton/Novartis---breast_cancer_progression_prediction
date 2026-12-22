@@ -86,24 +86,86 @@ def fold_registry_concordance(
     )
 
 
-def _to_float_array(values: Sequence[Any], name: str) -> np.ndarray:
-    raw = np.asarray(values)
-    if raw.ndim != 1:
-        raise MetricInputError(f"{name} must be one-dimensional")
-    if raw.dtype.kind in {"U", "S", "O"}:
+def _to_float_array(
+    values: Sequence[Any],
+    name: str,
+    *,
+    allow_bool: bool = False,
+) -> np.ndarray:
+    """Convert one-dimensional numeric input while rejecting bool/complex leakage.
+
+    Boolean values are rejected unless explicitly allowed for 0/1 event indicators.
+    Complex values are always rejected rather than silently dropping imaginary parts.
+    Original scalar types are inspected before numeric upcasting whenever observable.
+    """
+
+    if isinstance(values, (str, bytes)):
+        raise MetricInputError(f"{name} must be a one-dimensional numeric sequence")
+    if isinstance(values, np.ndarray):
+        raw = values
+        if raw.ndim != 1:
+            raise MetricInputError(f"{name} must be one-dimensional")
+        if np.issubdtype(raw.dtype, np.complexfloating) or raw.dtype.kind == "c":
+            raise MetricInputError(f"{name} must not contain complex values")
+        if raw.dtype == np.bool_ or raw.dtype.kind == "b":
+            if not allow_bool:
+                raise MetricInputError(f"{name} must not contain boolean values")
+            arr = raw.astype(float)
+        elif raw.dtype.kind == "O":
+            arr = _convert_object_items(raw.tolist(), name, allow_bool=allow_bool)
+        elif np.issubdtype(raw.dtype, np.number):
+            arr = raw.astype(float, copy=False)
+        else:
+            arr = _convert_object_items(raw.tolist(), name, allow_bool=allow_bool)
+        if not np.all(np.isfinite(arr)):
+            raise MetricInputError(f"{name} contains NaN or non-finite values")
+        return arr
+    # Non-ndarray sequences (lists, tuples, pandas Series, etc.): materialize original
+    # Python scalar objects before any numeric upcast can hide booleans/complex values.
+    if hasattr(values, "tolist"):
         try:
-            raw = raw.astype(float)
-        except (TypeError, ValueError) as exc:
-            raise MetricInputError(f"{name} must contain finite numeric values") from exc
-    elif raw.dtype == np.bool_:
-        if name == "predictions":
-            raise MetricInputError("predictions must be numeric, not boolean")
-        raw = raw.astype(float)
-    elif not np.issubdtype(raw.dtype, np.number):
-        raise MetricInputError(f"{name} must be numeric")
-    arr = raw.astype(float, copy=False)
+            materialized = values.tolist()
+        except Exception:
+            materialized = list(values)
+    else:
+        materialized = list(values)
+    if not isinstance(materialized, list):
+        raise MetricInputError(f"{name} must be one-dimensional")
+    arr = _convert_object_items(materialized, name, allow_bool=allow_bool)
     if not np.all(np.isfinite(arr)):
         raise MetricInputError(f"{name} contains NaN or non-finite values")
+    return arr
+
+
+def _convert_object_items(
+    items: Sequence[Any],
+    name: str,
+    *,
+    allow_bool: bool,
+) -> np.ndarray:
+    converted: list[float] = []
+    for item in items:
+        if isinstance(item, (list, tuple, dict, set, np.ndarray)):
+            raise MetricInputError(f"{name} must be one-dimensional numeric values")
+        if isinstance(item, (complex, np.complexfloating)):
+            raise MetricInputError(f"{name} must not contain complex values")
+        if isinstance(item, (bool, np.bool_)):
+            if not allow_bool:
+                raise MetricInputError(f"{name} must not contain boolean values")
+            converted.append(float(item))
+            continue
+        try:
+            numeric = float(item)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise MetricInputError(
+                f"{name} must contain finite numeric values"
+            ) from exc
+        if isinstance(numeric, complex):
+            raise MetricInputError(f"{name} must not contain complex values")
+        converted.append(float(numeric))
+    arr = np.asarray(converted, dtype=float)
+    if arr.ndim != 1:
+        raise MetricInputError(f"{name} must be one-dimensional")
     return arr
 
 
@@ -114,9 +176,9 @@ def _validate_core_inputs(
     *,
     minimum_event_time: float = 0.0,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    times = _to_float_array(event_times, "event_times")
-    pred = _to_float_array(predictions, "predictions")
-    observed = _to_float_array(event_observed, "event_observed")
+    times = _to_float_array(event_times, "event_times", allow_bool=False)
+    pred = _to_float_array(predictions, "predictions", allow_bool=False)
+    observed = _to_float_array(event_observed, "event_observed", allow_bool=True)
     lengths = {len(times), len(pred), len(observed)}
     if len(lengths) != 1:
         raise MetricInputError(

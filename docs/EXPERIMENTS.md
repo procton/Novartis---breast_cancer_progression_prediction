@@ -2,9 +2,32 @@
 
 Each record must include experiment ID, date, researcher/executor, hypothesis, authorized milestone, parent commit/champion, data manifest hash, exact code commit/config and dependencies, fixed split IDs, seed(s), feature manifest/version, planned objective/guardrails, commands, actual failures/test summary, per-fold metrics (registry C-index; trial unavailable), robustness proxies with limitations, paired comparison, runtime/peak memory, artifact paths, decision and follow-up. Store patient-level artifacts locally or in approved private scope only; share aggregate reports by default. Use immutable IDs and append results; preserve failed experiments without promoting them. No fictional evidence. Track exploratory vs confirmation experiments distinctly. Do not claim a clinical trial score or combined score locally. Each candidate is one coherent atomic change; after 3 consecutive attempts on the same blocked objective, escalate.
 
-Initial proposed campaigns (not executed/authorized in M1):
-E001 constant risk metric sanity; E002 compact Ridge Cox; E003 elastic net; E004 supported baseline expansion; E005 ECOG; E006 QoL; E007 prior therapy; E008 vitals/ECG; E009 safety/medical counts; E010 CatBoost Cox; E011 XGBoost Cox/AFT; E012 survival forest; E013 missingness robustness; E014 shared domain features; E015 fold-safe rank ensembles. Sequence may change based on M2/M3 findings; no target scores invented.
+## M4 baseline campaign record
 
-| ID | Status | Parent | Registry CV | Trial | Decision |
+- **Campaign ID**: M4-CAMPAIGN-01 (frozen configuration fingerprint `b86bd9ceb06b28b2f0ee3f85735ecaefa8aa3105861028c932424bba459941bf`; config SHA-256 `ea9c0c0ecac0da8a2a08c0934b71598ce9fd7e10aabd2a5263dc8e8ad8834941`).
+- **Date / executor**: 2026-12-22; OpenCode + DeepSeek Executor under Architect review.
+- **Authorized milestone**: M4 only (no confirmation access, no notebook, no submission, no external assets).
+- **Parent checkpoint / prior champion**: M3 accepted commit `1946fa15e4712a9d0aa60c87bbd1848ccb58fa4a`; no prior trained champion existed (M4 B00 is constant risk sanity).
+- **Hypothesis**: Compact documented clinical baseline (B01) carries out-of-fold registry ranking signal beyond constant risk; shared-core longitudinal features (B02/B03) may add incremental value; a shallow regularized nonlinear Cox model (B04) may complement linear models, subject to paired validation and robustness.
+- **Data manifest / frozen splits**: `reports/m3_fold_manifest.json` SHA-256 `a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210`; 19 raw files unchanged; frozen development partition 974 patients; confirmation 172 patients untouched; 5 outer folds × repeat seeds 2027/2028/2029 × 3 inner folds; frozen outer-fold fingerprints validated for every result.
+- **Feature manifest**: `reports/m4_feature_manifest.json` (`m4-feature-manifest-v1`, factory `m4-features-v1`); F_CLINICAL_BASELINE 23 raw features; F_SHARED_CORE_V1 68 raw features; fresh fold-local preprocessing version `m4-preprocessing-v1` with actual feature names/counts recorded for all 75 outer fits.
+- **Dependencies**: Python 3.13.7; `lifelines==0.30.3`, `pandas==2.3.3`, `numpy==2.5.5`, `scipy==1.18.1`, `xgboost-cpu==3.5.0`, `pytest==9.2.0`.
+- **Planned objective / guardrails**: primary = mean over repeats of per-repeat mean outer-fold registry C-index; sensitivity = comparable-pair-weighted within-fold C-index; B00 must equal 0.5 on all folds; all 15 folds complete; no outer-validation tuning; failed/non-converged fits rejected; no global pooled OOF C-index; no confirmation access; deterministic tie-break by simplicity rank; bootstrap B=2000 seed 3201 paired patient-level common weights.
+- **Commands**: `.venv/bin/novartis-pfs m4-campaign --data-root data --reports-dir reports --config configs/m4_baselines.json` (also `scripts/run_m4_campaign.py`); verification `.venv/bin/python -m pytest -q`.
+- **Actual failures / convergence**: none blocking; all B01/B02/B03 Cox fits converged, all B04 fixed budget rounds completed, B00 contract 0.5 exact on 15/15 folds; no candidate blocked.
+- **Per-fold metrics**: all 15 outer-fold C-indices, repeat means, fold variability, selected configs, inner-fold results and feature manifests are in `reports/m4_cv_results.json`, `reports/m4_model_comparison.csv`, and `reports/M4_baseline_campaign.md`.
+- **Comparative summary**: B00 0.500000; B01 0.615587 (SD 0.024703); B02 0.622172 (SD 0.022443); B03 0.616718 (SD 0.023696); B04 0.607538 (SD 0.026039). B02 vs B01 +0.006586 (95% CI [-0.010358, 0.023669], P>0=0.773); B01 vs B00 +0.115587 (CI [0.090689, 0.139626], P>0=1.000); B03/B04 do not clearly improve.
+- **Robustness proxies**: `reports/m4_robustness_results.json`; S01/S02/S04/S05 evaluated on held-out validation records with clean-fitted pipeline/unchanged outcomes; S03 deferred to M5/M7; S06 recalculated on development partition (17 eligible, 5 descriptive-only); all results are registry robustness proxies, not trial performance.
+- **Runtime / peak memory**: full 75-fold campaign 826.79 s wall (13:46.79), 258,976 KiB peak RSS (GNU time); cached checkpoint aggregation/report regeneration 7.35 s wall / 242,428 KiB peak RSS. Model fit runtime totals: B01 30.01 s, B02 99.82 s, B03 485.50 s, B04 83.22 s.
+- **Decision**: **B01 Ridge Cox (F_CLINICAL_BASELINE)** selected as initial local champion pending Architect review under the cautionary no-negligible-unstable-gain rule; **B02** retained as longitudinal challenger; provisional practical improvement margin 0.021259 and robustness tolerance 0.024199 for subsequent milestones (planning guidance only).
+- **Artifacts**: aggregate reports under `reports/`; local patient-level OOF/checkpoints under ignored `artifacts/m4/m4-b86bd9ceb06b28b2/` (not committed); no notebook/submission.
+- **Limitations / follow-up**: registry development-only CV; repeated folds dependent; fixed-OOF bootstrap excludes refitting/selection uncertainty; no trial outcome validation; S03 deferred; subgroup/stress results descriptive only. Next: M5 feature research after Architect review and Owner authorization.
+
+| ID | Status | Parent | Registry CV (primary) | Trial | Decision |
 |---|---|---|---|---|---|
-| — | Not started | — | Not measured | Unavailable | Await M1 then M2/M3 |
+| E001 / M4-B00 | Complete | M3 `1946fa1` | 0.500000 (all 15 folds exactly 0.5) | Unavailable | Constant-risk sanity contract passed; not a champion candidate |
+| E002 / M4-B01 | Complete | M3 `1946fa1` | 0.615587 (SD 0.024703) | Unavailable | **Initial local champion pending review**; simplest clinical baseline, stress-invariant |
+| E003 / M4-B02 | Complete | M3 `1946fa1` | 0.622172 (SD 0.022443) | Unavailable | Nominal primary leader but +0.006586 vs B01 CI crosses zero; retained as longitudinal challenger |
+| E004 / M4-B03 | Complete | M3 `1946fa1` | 0.616718 (SD 0.023696) | Unavailable | No stable improvement over B01/B02; not promoted |
+| E005 / M4-B04 | Complete | M3 `1946fa1` | 0.607538 (SD 0.026039) | Unavailable | Lower clean primary and less stable repeats; not promoted |
+| M4-ROBUSTNESS | Complete (S01/S02/S04/S05; S06 dev-only) | M4 campaign | See robustness report | Unavailable | S03 deferred to M5/M7; stresses are registry proxies only |

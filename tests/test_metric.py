@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 import numpy as np
+import pandas as pd
 import pytest
 from lifelines.utils import concordance_index
 
@@ -311,3 +312,41 @@ def test_aggregation_rejects_invalid_scores() -> None:
     ]
     with pytest.raises(AggregationError):
         summarize_repeated_cv(bad_n)
+
+
+def test_f01_boolean_and_complex_predictions_rejected() -> None:
+    times = [10.0, 20.0]
+    events = [1, 1]
+    invalid_predictions = [
+        [0.1, True],
+        [True, False],
+        np.array([True, False]),
+        np.array([0.1, True], dtype=object),
+        np.array([0.1, np.bool_(True)], dtype=object),
+        pd.Series([0.1, True], dtype=object),
+        pd.Series([True, False]),
+        [1 + 2j, 0.5],
+        np.array([1 + 2j, 0.5]),
+        np.array([1 + 2j, 0.5], dtype=object),
+        pd.Series([1 + 2j, 0.5], dtype=object),
+    ]
+    for predictions in invalid_predictions:
+        with pytest.raises(MetricInputError):
+            within_study_concordance(times, predictions, events)
+        with pytest.raises(MetricInputError):
+            lifelines_concordance_index(times, predictions, events)
+        with pytest.raises(MetricInputError):
+            domain_stratified_competition_score(
+                ["1", "2"], [101.0, 102.0], predictions, [1, 1]
+            )
+    # Complex-valued event times are also rejected rather than silently truncated.
+    with pytest.raises(MetricInputError):
+        within_study_concordance([10 + 1j, 20.0], [0.1, 0.2], [1, 1])
+    # Error messages must not echo patient/values data.
+    with pytest.raises(MetricInputError) as excinfo:
+        within_study_concordance(times, [0.1, True], events)
+    assert "True" not in str(excinfo.value)
+    # Valid numeric/object-numeric inputs still match lifelines exactly.
+    assert within_study_concordance(
+        times, np.array([0.1, 0.2], dtype=object), events
+    ).c_index == lifelines_concordance_index(times, [0.1, 0.2], events)

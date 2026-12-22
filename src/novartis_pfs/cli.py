@@ -126,6 +126,19 @@ def _build_parser() -> argparse.ArgumentParser:
         default="reports/m2_feature_space_manifest.json",
         help="Path to the accepted M2 feature-space manifest for refinement.",
     )
+
+    m4_parser = subparsers.add_parser(
+        "m4-campaign",
+        help="Run the M4 frozen nested survival baseline campaign and write aggregate evidence.",
+    )
+    m4_parser.add_argument("--data-root", default="data")
+    m4_parser.add_argument("--reports-dir", default="reports")
+    m4_parser.add_argument("--config", default="configs/m4_baselines.json")
+    m4_parser.add_argument("--m3-config", default=None)
+    m4_parser.add_argument("--m3-manifest", default=None)
+    m4_parser.add_argument("--m2-audit", default=None)
+    m4_parser.add_argument("--m3-robustness-protocol", default=None)
+    m4_parser.add_argument("--artifacts-root", default=None)
     return parser
 
 
@@ -181,6 +194,30 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(
             f"Evidence written to {summary['reports_dir']}: "
             f"{', '.join(summary['evidence_files'])}"
+        )
+        return 0
+    if args.command == "m4-campaign":
+        from .modeling.m4_runner import run_m4_campaign
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        summary = run_m4_campaign(
+            data_root=args.data_root,
+            reports_dir=args.reports_dir,
+            config_path=args.config,
+            m3_config_path=args.m3_config,
+            m3_manifest_path=args.m3_manifest,
+            m2_audit_path=args.m2_audit,
+            m3_robustness_protocol_path=args.m3_robustness_protocol,
+            artifacts_root=args.artifacts_root,
+        )
+        print(
+            "M4 campaign complete: "
+            f"champion={summary['champion_model_id']}; "
+            f"models={','.join(summary['models_evaluated'])}; "
+            f"folds_computed={summary['folds_computed']}; folds_reused={summary['folds_reused']}; "
+            f"primary={summary['primary_metrics']}; "
+            f"local_artifacts={summary['local_artifacts_dir']}"
         )
         return 0
     parser.error(f"Unknown command: {args.command}")
