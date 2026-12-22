@@ -48,6 +48,14 @@ uv pip install --python .venv/bin/python -e ".[test]"
   --reports-dir reports \
   --config configs/m5_feature_engineering.json
 .venv/bin/python scripts/run_m5_campaign.py
+.venv/bin/novartis-pfs k01-infer \
+  --data-root data --inference-root data --inference-split test \
+  --config configs/k01_calibration.json \
+  --validation-config configs/m3_validation.json \
+  --output artifacts/k01/local_submission.csv
+.venv/bin/python scripts/run_k01_verification.py
+.venv/bin/python scripts/generate_k01_notebook.py
+.venv/bin/python scripts/verify_k01_parity.py
 ```
 
 `inventory` validates all 19 expected CSV files, exact string IDs (16-character lowercase hex format), schema/header presence, Day-99 feature-day bounds, train target validity/finiteness (`PROGRESS` valid 0/1; `PROGRESSDAY` finite >99), cross-split ID overlap, supplemental ID membership and the numeric submission schema fixture. It reports aggregate counts only, never patient IDs, and exits non-zero on errors. Duplicate candidate visit keys are reported as warnings and preserved (not deduplicated).
@@ -62,7 +70,7 @@ uv pip install --python .venv/bin/python -e ".[test]"
 
 ## Status and next step
 
-M1 initialization, M2 data intelligence, M3 validation framework, M4 baseline campaign and M5 advanced feature engineering are complete and awaiting Architect review / Owner authorization before M6. No confirmation performance was accessed, no Kaggle notebook has been generated, and no submission has been made. See `reports/M1_initialization.md`, `reports/M2_data_intelligence.md`, `reports/M3_validation_framework.md`, `reports/M4_baseline_campaign.md`, `reports/M5_feature_engineering.md` and `docs/STATUS.md`.
+M1 initialization, M2 data intelligence, M3 validation framework, M4 baseline campaign, M5 advanced feature engineering and K01 calibration readiness are complete and awaiting Architect review / Owner action. K01 provides the code-only notebook `notebooks/k01_ecog_calibration.ipynb`, local inference CLI `novartis-pfs k01-infer`, fixed-config/robustness/parity evidence, and `reports/K01_calibration_readiness.md`. No confirmation performance was accessed and no Kaggle notebook has been executed on Kaggle or submitted by the Executor. See `reports/M1_initialization.md`, `reports/M2_data_intelligence.md`, `reports/M3_validation_framework.md`, `reports/M4_baseline_campaign.md`, `reports/M5_feature_engineering.md`, `reports/K01_calibration_readiness.md` and `docs/STATUS.md`.
 
 ## Roles
 

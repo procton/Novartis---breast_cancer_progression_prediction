@@ -152,6 +152,17 @@ def _build_parser() -> argparse.ArgumentParser:
     m5_parser.add_argument("--m2-audit", default=None)
     m5_parser.add_argument("--m3-robustness-protocol", default=None)
     m5_parser.add_argument("--artifacts-root", default=None)
+
+    k01_parser = subparsers.add_parser(
+        "k01-infer",
+        help="Fit locked K01 B_ECOG model on development partition and generate validated local inference submission.",
+    )
+    k01_parser.add_argument("--data-root", default="data")
+    k01_parser.add_argument("--inference-root", default=None)
+    k01_parser.add_argument("--inference-split", default="test")
+    k01_parser.add_argument("--config", default="configs/k01_calibration.json")
+    k01_parser.add_argument("--validation-config", default="configs/m3_validation.json")
+    k01_parser.add_argument("--output", default="artifacts/k01/local_submission.csv")
     return parser
 
 
@@ -257,6 +268,38 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"primary={summary['primary_metrics']}; "
             f"local_artifacts={summary['local_artifacts_dir']}"
         )
+        return 0
+    if args.command == "k01-infer":
+        import json
+        from pathlib import Path
+
+        from .deployment.k01_pipeline import (
+            aggregate_run_summary,
+            load_k01_config,
+            load_validation_config_text_file,
+            run_k01_calibration,
+        )
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        k01_config, _ = load_k01_config(args.config)
+        _, _, _m3_sha = load_validation_config_text_file(
+            args.validation_config,
+            expected_sha256=str(k01_config["validation"]["m3_config_sha256"]),
+        )
+        validation_raw = Path(args.validation_config).read_text(encoding="utf-8")
+        result = run_k01_calibration(
+            data_root=args.data_root,
+            k01_config=k01_config,
+            validation_config_raw_text=validation_raw,
+            inference_root=args.inference_root or args.data_root,
+            inference_split=args.inference_split,
+            output_path=args.output,
+            return_artifacts=False,
+        )
+        summary = aggregate_run_summary(result)
+        print("K01 local inference complete:")
+        print(json.dumps(summary, indent=2, sort_keys=True))
         return 0
     parser.error(f"Unknown command: {args.command}")
     return 2

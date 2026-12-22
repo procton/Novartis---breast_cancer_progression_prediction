@@ -290,15 +290,44 @@ class M5FeatureSpec:
 
 
 @dataclass(frozen=True)
-class M5FeatureSources:
-    """Separated raw M5 inputs plus targets/alignment/metadata."""
+class M5SharedFeatureSources:
+    """Shared raw feature-source abstraction for labeled and unlabeled inputs.
+
+    Contains only predictor source tables, patient alignment identifiers and study
+    metadata. Survival targets are deliberately absent from this base so unlabeled
+    inference input never requires or fabricates targets.
+    """
 
     main_source: pd.DataFrame
     supplementary_sources: dict[str, pd.DataFrame]
-    targets: SurvivalTargets
     alignment: PatientAlignment
     metadata: StudyMetadata
+
+
+@dataclass(frozen=True)
+class M5FeatureSources(M5SharedFeatureSources):
+    """Labeled training feature sources: shared raw inputs plus survival targets."""
+
+    targets: SurvivalTargets
     m4_legacy_supplementary_sources: dict[str, pd.DataFrame]
+
+
+@dataclass(frozen=True)
+class M5InferenceSources(M5SharedFeatureSources):
+    """Unlabeled inference feature sources with no survival targets."""
+
+    original_order_ids: tuple[str, ...] | None = None
+
+
+@dataclass(frozen=True)
+class InferenceFeatureMatrix:
+    """Unlabeled inference feature matrix kept separate from identifiers/metadata."""
+
+    X: pd.DataFrame
+    alignment: PatientAlignment
+    metadata: StudyMetadata
+    feature_space: str
+    manifest: dict[str, Any]
 
 
 def _validate_uid_series(series: pd.Series, context: str, *, unique: bool) -> None:
@@ -320,10 +349,48 @@ def _select_columns(frame: pd.DataFrame, columns: Sequence[str], context: str) -
     return frame.loc[:, list(columns)].copy(deep=True)
 
 
-def load_m5_feature_sources(data_root: str | Path) -> M5FeatureSources:
+def _filter_table_by_ids(
+    table: pd.DataFrame, allowed_ids: set[str], context: str
+) -> pd.DataFrame:
+    if table is None or len(table) == 0:
+        return table.copy(deep=True)
+    if "USUBJID" not in table.columns:
+        raise M5FeatureFactoryError(f"{context} missing required USUBJID column")
+    ids = table["USUBJID"].astype(str)
+    return table.loc[ids.isin(allowed_ids)].copy(deep=True)
+
+
+def load_m5_feature_sources(
+    data_root: str | Path,
+    *,
+    include_ids: Iterable[str] | None = None,
+) -> M5FeatureSources:
+    """Load labeled training sources, optionally restricted to a patient subset.
+
+    When include_ids is supplied (e.g. frozen development patients only), rows from
+    outside the subset are excluded before targets, alignment, feature sources or
+    supplementary tables are constructed. This keeps the confirmation partition out
+    of production fitting and preprocessing.
+    """
+
     root = Path(data_root)
     raw_main = load_table(root / "train.csv")
     _validate_uid_series(raw_main["USUBJID"], "train.csv", unique=True)
+    allowed_ids: set[str] | None = None
+    if include_ids is not None:
+        keep = [str(pid) for pid in include_ids]
+        if len(set(keep)) != len(keep):
+            raise M5FeatureFactoryError("include_ids contains duplicate patient identifiers")
+        allowed_ids = set(keep)
+        present = set(raw_main["USUBJID"].astype(str))
+        missing = allowed_ids - present
+        if missing:
+            raise M5FeatureFactoryError(
+                f"include_ids requests {len(missing)} patients absent from train.csv"
+            )
+        raw_main = raw_main.loc[raw_main["USUBJID"].astype(str).isin(allowed_ids)].copy(deep=True)
+        if len(raw_main) != len(allowed_ids):
+            raise M5FeatureFactoryError("include_ids filter produced unexpected row count")
     raw_main = raw_main.sort_values("USUBJID", kind="mergesort").reset_index(drop=True)
     targets = SurvivalTargets.from_raw(raw_main)
     alignment = PatientAlignment(patient_ids=tuple(raw_main["USUBJID"].astype(str)))
@@ -335,6 +402,8 @@ def load_m5_feature_sources(data_root: str | Path) -> M5FeatureSources:
         raw_table = load_table(root / "train" / f"{table}.csv")
         if len(raw_table) > 0:
             _validate_uid_series(raw_table["USUBJID"], f"train/{table}.csv", unique=False)
+        if allowed_ids is not None:
+            raw_table = _filter_table_by_ids(raw_table, allowed_ids, f"train/{table}.csv")
         selected = _select_columns(raw_table, columns, f"train/{table}.csv")
         supplementary[table] = selected
         if table in LONGITUDINAL_COLUMNS:
@@ -348,6 +417,77 @@ def load_m5_feature_sources(data_root: str | Path) -> M5FeatureSources:
         alignment=alignment,
         metadata=metadata,
         m4_legacy_supplementary_sources=legacy_supplementary,
+    )
+
+
+def load_m5_inference_sources(
+    data_root: str | Path,
+    *,
+    split: str = "test",
+    include_ids: Iterable[str] | None = None,
+) -> M5InferenceSources:
+    """Load unlabeled inference sources dynamically without constructing targets.
+
+    Reads `<data_root>/<split>.csv` and `<data_root>/<split>/<table>.csv` for all
+    required supplementary tables. No survival target columns are required or read;
+    target-like extra columns are ignored. Empty/sparse supplementary tables are
+    handled dynamically. Original row order is retained separately in
+    original_order_ids while feature construction uses a deterministic ID-sorted
+    main source; predictions can be emitted in the original input order.
+    """
+
+    root = Path(data_root)
+    split_name = str(split)
+    main_path = root / f"{split_name}.csv"
+    if not main_path.is_file():
+        raise FileNotFoundError(f"Inference main table not found: {main_path.name}")
+    raw_main = load_table(main_path)
+    _validate_uid_series(raw_main["USUBJID"], f"{split_name}.csv", unique=True)
+    if "STUDYTYPE" not in raw_main.columns:
+        raise M5FeatureFactoryError(f"{split_name}.csv missing required STUDYTYPE column")
+    allowed_ids: set[str] | None = None
+    if include_ids is not None:
+        keep = [str(pid) for pid in include_ids]
+        if len(set(keep)) != len(keep):
+            raise M5FeatureFactoryError("include_ids contains duplicate patient identifiers")
+        allowed_ids = set(keep)
+        present = set(raw_main["USUBJID"].astype(str))
+        missing = allowed_ids - present
+        if missing:
+            raise M5FeatureFactoryError(
+                f"include_ids requests {len(missing)} patients absent from {split_name}.csv"
+            )
+        raw_main = raw_main.loc[raw_main["USUBJID"].astype(str).isin(allowed_ids)].copy(deep=True)
+    original_order_ids = tuple(str(pid) for pid in raw_main["USUBJID"].tolist())
+    raw_main = raw_main.sort_values("USUBJID", kind="mergesort").reset_index(drop=True)
+    alignment = PatientAlignment(patient_ids=tuple(raw_main["USUBJID"].astype(str)))
+    metadata = StudyMetadata(study_type=tuple(raw_main["STUDYTYPE"].astype(str).str.strip()))
+    main_source = _select_columns(raw_main, M5_MAIN_COLUMNS, f"{split_name}.csv")
+    allowed_for_supp = set(alignment.patient_ids)
+    supplementary: dict[str, pd.DataFrame] = {}
+    for table, columns in M5_SUPPLEMENTARY_COLUMNS.items():
+        supp_path = root / split_name / f"{table}.csv"
+        if not supp_path.is_file():
+            raise FileNotFoundError(
+                f"Inference supplementary table not found: {split_name}/{table}.csv"
+            )
+        raw_table = load_table(supp_path)
+        if len(raw_table) > 0:
+            _validate_uid_series(raw_table["USUBJID"], f"{split_name}/{table}.csv", unique=False)
+            outside = set(raw_table["USUBJID"].astype(str)) - allowed_for_supp
+            if outside:
+                raise M5FeatureFactoryError(
+                    f"{split_name}/{table}.csv contains {len(outside)} patients absent from {split_name}.csv"
+                )
+        supplementary[table] = _select_columns(
+            raw_table, columns, f"{split_name}/{table}.csv"
+        )
+    return M5InferenceSources(
+        main_source=main_source,
+        supplementary_sources=supplementary,
+        alignment=alignment,
+        metadata=metadata,
+        original_order_ids=original_order_ids,
     )
 
 
@@ -2405,15 +2545,17 @@ def _space_names_for_features(
     return {name: tuple(sorted(v)) for name, v in out.items()}
 
 
-def build_m5_feature_dataset(
-    sources: M5FeatureSources,
+def _build_m5_feature_frame(
+    sources: M5SharedFeatureSources,
     feature_space: str | None = None,
     *,
     blocks: Sequence[str] | None = None,
     acquisition_restricted: bool | None = None,
-) -> FeatureDataset:
-    """Build one-row-per-patient M5 feature matrix plus separated targets/IDs/metadata."""
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Shared deterministic feature construction for labeled and unlabeled sources."""
 
+    if not isinstance(sources, M5SharedFeatureSources):
+        raise M5FeatureFactoryError("Feature sources must be M5FeatureSources or M5InferenceSources")
     patient_ids = list(sources.alignment.patient_ids)
     main = sources.main_source
     if list(main["USUBJID"].astype(str)) != patient_ids:
@@ -2565,9 +2707,55 @@ def build_m5_feature_dataset(
         "feature_specs": feature_specs_payload,
         "one_row_per_patient": int(frame.shape[0]) == len(patient_ids),
     }
+    return frame.reset_index(drop=True), manifest
+
+
+def build_m5_feature_dataset(
+    sources: M5FeatureSources,
+    feature_space: str | None = None,
+    *,
+    blocks: Sequence[str] | None = None,
+    acquisition_restricted: bool | None = None,
+) -> FeatureDataset:
+    """Build one-row-per-patient M5 feature matrix plus separated targets/IDs/metadata."""
+
+    if not isinstance(sources, M5FeatureSources):
+        raise M5FeatureFactoryError("build_m5_feature_dataset requires M5FeatureSources")
+    frame, manifest = _build_m5_feature_frame(
+        sources,
+        feature_space=feature_space,
+        blocks=blocks,
+        acquisition_restricted=acquisition_restricted,
+    )
     return FeatureDataset(
-        X=frame.reset_index(drop=True),
+        X=frame,
         targets=sources.targets,
+        alignment=sources.alignment,
+        metadata=sources.metadata,
+        feature_space=manifest["feature_space"],
+        manifest=manifest,
+    )
+
+
+def build_m5_inference_features(
+    sources: M5InferenceSources,
+    feature_space: str | None = None,
+    *,
+    blocks: Sequence[str] | None = None,
+    acquisition_restricted: bool | None = None,
+) -> InferenceFeatureMatrix:
+    """Build unlabeled inference features using the exact shared M5 construction."""
+
+    if not isinstance(sources, M5InferenceSources):
+        raise M5FeatureFactoryError("build_m5_inference_features requires M5InferenceSources")
+    frame, manifest = _build_m5_feature_frame(
+        sources,
+        feature_space=feature_space,
+        blocks=blocks,
+        acquisition_restricted=acquisition_restricted,
+    )
+    return InferenceFeatureMatrix(
+        X=frame,
         alignment=sources.alignment,
         metadata=sources.metadata,
         feature_space=manifest["feature_space"],
