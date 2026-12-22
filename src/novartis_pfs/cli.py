@@ -153,6 +153,19 @@ def _build_parser() -> argparse.ArgumentParser:
     m5_parser.add_argument("--m3-robustness-protocol", default=None)
     m5_parser.add_argument("--artifacts-root", default=None)
 
+    m6_parser = subparsers.add_parser(
+        "m6-campaign",
+        help="Run the M6 advanced survival modeling campaign and write aggregate evidence.",
+    )
+    m6_parser.add_argument("--data-root", default="data")
+    m6_parser.add_argument("--reports-dir", default="reports")
+    m6_parser.add_argument("--config", default="configs/m6_advanced_survival_modeling.json")
+    m6_parser.add_argument("--m3-config", default=None)
+    m6_parser.add_argument("--m3-manifest", default=None)
+    m6_parser.add_argument("--m2-audit", default=None)
+    m6_parser.add_argument("--m3-robustness-protocol", default=None)
+    m6_parser.add_argument("--artifacts-root", default=None)
+
     k01_parser = subparsers.add_parser(
         "k01-infer",
         help="Fit locked K01 B_ECOG model on development partition and generate validated local inference submission.",
@@ -265,6 +278,32 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"folds_computed={summary['folds_computed']}; "
             f"folds_reused_m5={summary['folds_reused_m5']}; "
             f"folds_materialized_m4_reference={summary['folds_materialized_m4_reference']}; "
+            f"primary={summary['primary_metrics']}; "
+            f"local_artifacts={summary['local_artifacts_dir']}"
+        )
+        return 0
+    if args.command == "m6-campaign":
+        from .modeling.m6_runner import run_m6_campaign
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        summary = run_m6_campaign(
+            data_root=args.data_root,
+            reports_dir=args.reports_dir,
+            config_path=args.config,
+            m3_config_path=args.m3_config,
+            m3_manifest_path=args.m3_manifest,
+            m2_audit_path=args.m2_audit,
+            m3_robustness_protocol_path=args.m3_robustness_protocol,
+            artifacts_root=args.artifacts_root,
+        )
+        print(
+            "M6 campaign complete: "
+            f"complete_candidates={','.join(summary['complete_candidate_ids'])}; "
+            f"failed_candidates={len(summary['failed_candidates'])}; "
+            f"folds_computed={summary['folds_computed']}; "
+            f"folds_reused_m5={summary['folds_reused_m5']}; "
+            f"folds_reused_m6={summary['folds_reused_m6']}; "
             f"primary={summary['primary_metrics']}; "
             f"local_artifacts={summary['local_artifacts_dir']}"
         )

@@ -1,0 +1,691 @@
+{
+  "schema_version": "m6-advanced-survival-modeling-config-v1",
+  "starting_checkpoint": "da841f99e2139490eba547947e251fe305567180",
+  "date": "2026-12-22",
+  "mission": "Develop substantially stronger censoring-aware registry risk-ranking models than K01 Ridge Cox while preserving frozen validation integrity; no Kaggle notebook/submission/M7.",
+  "hypotheses": {
+    "stage_a": "Compact additions to clinical_baseline+ecog (enhancements, prior_med/rad), and a limited spline expansion may improve clean registry ranking over K01 0.628566; prior history may be collection-dependent.",
+    "stage_b": "Direct pairwise survival ranking on exact oracle-comparable training pairs optimizes the concordance surrogate; regularized linear, spline-additive and compact tanh MLP variants are predeclared bounded tests.",
+    "stage_c1": "Right-censored AFT (shallow XGBoost native survival:aft and lognormal parametric) can capture time-scale effects missed by proportional hazards; native AFT predicted survival time is negated for risk.",
+    "stage_c2": "Regularized piecewise-exponential hazard with prespecified post-landmark intervals and optional late-interval ECOG effects; risk = negative restricted mean survival time over horizon 1361 post-landmark days.",
+    "stage_c3": "Survival random forest is predeclared but blocked if no compatible implementation is installed; no environment destabilization or network install.",
+    "stage_d": "Strongly regularized shallow boosted Cox on compact ECOG (new hypothesis vs M4/M5 larger-space XGB) and spline-expanded Cox on the extended transfer representation test limited nonlinearity."
+  },
+  "owner_reported_external_evaluation": {
+    "source": "Owner-reported K01 public leaderboard external evaluation evidence",
+    "recorded_date": "2026-12-22",
+    "candidate": "K01 B_ECOG",
+    "public_score": 0.66,
+    "public_leaderboard_rank": 2926,
+    "best_observed_public_score": 0.72,
+    "gap_to_observed_leader": 0.06,
+    "use_policy": "supplementary external evidence only; never used for tuning/model selection; do not infer individual trial or registry scores from combined leaderboard score"
+  },
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m2_feature_audit_path": "reports/m2_feature_audit.csv",
+    "m2_feature_manifest_path": "reports/m2_feature_space_manifest.json",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json"
+  },
+  "m5_reference": {
+    "config_path": "configs/m5_feature_engineering.json",
+    "artifacts_root": "artifacts/m5/m5-58045279325209fb",
+    "cv_results_path": "reports/m5_cv_results.json",
+    "candidate_checkpoint_map": {
+      "REF_B01": "B01",
+      "REF_B02": "B02",
+      "C_SHARED_TRANSFER_V2": "C_SHARED_TRANSFER_V2"
+    }
+  },
+  "k01_reference": {
+    "config_path": "configs/k01_calibration.json",
+    "fixed_config_cv_path": "reports/k01_fixed_config_cv.json",
+    "fixed_primary_c_index": 0.628566167345,
+    "tolerance": 1e-12
+  },
+  "data_root": "data",
+  "local_artifacts_root": "artifacts/m6",
+  "preprocessing": {
+    "version": "m5-preprocessing-v1",
+    "min_raw_support": 5,
+    "min_encoded_support": 5,
+    "constant_tolerance": 1e-12,
+    "scale": true
+  },
+  "nested_selection": {
+    "inner_folds": 3,
+    "inner_metric": "mean_inner_validation_fold_registry_c_index",
+    "tie_tolerance": 1e-12,
+    "tie_break": "lowest simplicity_rank (stronger regularization/simpler model first)",
+    "require_all_inner_folds_valid": true,
+    "outer_validation_used_for_selection": false
+  },
+  "model_grids": {
+    "cox_k01_fixed": {
+      "model_kind": "cox",
+      "fixed_configuration": true,
+      "configs": [
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 1
+        }
+      ]
+    },
+    "ridge_m4_reference": {
+      "model_kind": "cox",
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 2
+        },
+        {
+          "config_id": "ridge_pen_0.01",
+          "penalizer": 0.01,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 3
+        }
+      ]
+    },
+    "ridge_compact": {
+      "model_kind": "cox",
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "spline_ridge_cox": {
+      "model_kind": "spline_cox",
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 2
+        }
+      ],
+      "spline_columns": [
+        "age_group",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "histologic_grade_ordinal",
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst"
+      ],
+      "spline_quantiles": [
+        0.3333333333333333,
+        0.6666666666666666
+      ]
+    },
+    "spline_ridge_cox_transfer": {
+      "model_kind": "spline_cox",
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 2
+        }
+      ],
+      "spline_columns": [
+        "age_group",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "histologic_grade_ordinal",
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst",
+        "vs_weight_baseline",
+        "vs_bmi_baseline",
+        "ecg_qtcftime_baseline",
+        "qs1_global_health_baseline",
+        "qs2_symptoms_baseline"
+      ],
+      "spline_quantiles": [
+        0.3333333333333333,
+        0.6666666666666666
+      ]
+    },
+    "pairwise_linear": {
+      "model_kind": "pairwise_ranking",
+      "max_iter": 400,
+      "configs": [
+        {
+          "config_id": "rank_l2_1.0",
+          "l2": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "rank_l2_0.1",
+          "l2": 0.1,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "pairwise_spline": {
+      "model_kind": "pairwise_ranking",
+      "max_iter": 400,
+      "spline_columns": [
+        "age_group",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "histologic_grade_ordinal",
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst"
+      ],
+      "spline_quantiles": [
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "configs": [
+        {
+          "config_id": "rank_l2_1.0",
+          "l2": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "rank_l2_0.1",
+          "l2": 0.1,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "pairwise_mlp": {
+      "model_kind": "pairwise_mlp",
+      "max_iter": 500,
+      "configs": [
+        {
+          "config_id": "mlp_h6_l2_0.1",
+          "hidden_size": 6,
+          "l2": 0.1,
+          "seed": 0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "mlp_h6_l2_0.02",
+          "hidden_size": 6,
+          "l2": 0.02,
+          "seed": 0,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "aft_xgb": {
+      "model_kind": "xgboost_aft",
+      "offset_days": 99,
+      "shared_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0,
+        "min_child_weight": 5.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0
+      },
+      "configs": [
+        {
+          "config_id": "aft_d2_eta0.05_n100",
+          "max_depth": 2,
+          "eta": 0.05,
+          "num_boost_round": 100,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "aft_d3_eta0.05_n120",
+          "max_depth": 3,
+          "eta": 0.05,
+          "num_boost_round": 120,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "lognormal_aft": {
+      "model_kind": "lognormal_aft",
+      "offset_days": 99,
+      "configs": [
+        {
+          "config_id": "lognormal_pen_1.0",
+          "penalizer": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "lognormal_pen_0.1",
+          "penalizer": 0.1,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "pwe_static": {
+      "model_kind": "piecewise_exponential",
+      "offset_days": 99,
+      "cutoff_days": [
+        266.0,
+        631.0,
+        996.0
+      ],
+      "horizon_days": 1361.0,
+      "late_interval_start": 2,
+      "configs": [
+        {
+          "config_id": "pwe_pen_1.0",
+          "penalizer": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "pwe_pen_0.1",
+          "penalizer": 0.1,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "pwe_timevary": {
+      "model_kind": "piecewise_exponential",
+      "offset_days": 99,
+      "cutoff_days": [
+        266.0,
+        631.0,
+        996.0
+      ],
+      "horizon_days": 1361.0,
+      "late_interval_start": 2,
+      "time_varying_columns": [
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst",
+        "ecog_improved",
+        "ecog_worsened"
+      ],
+      "configs": [
+        {
+          "config_id": "pwe_tv_pen_1.0",
+          "penalizer": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "pwe_tv_pen_0.1",
+          "penalizer": 0.1,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "xgboost_cox_strong": {
+      "model_kind": "xgboost_cox",
+      "shared_params": {
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "configs": [
+        {
+          "config_id": "xgb_d2_eta0.03_n80_reg5",
+          "max_depth": 2,
+          "eta": 0.03,
+          "num_boost_round": 80,
+          "min_child_weight": 10.0,
+          "reg_lambda": 5.0,
+          "reg_alpha": 0.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "xgb_d2_eta0.05_n100_reg10",
+          "max_depth": 2,
+          "eta": 0.05,
+          "num_boost_round": 100,
+          "min_child_weight": 10.0,
+          "reg_lambda": 10.0,
+          "reg_alpha": 0.0,
+          "simplicity_rank": 2
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "K01_ECOG_FIXED",
+      "stage": "A",
+      "role": "primary_reference",
+      "description": "Locked K01 B_ECOG fixed-configuration reference (clinical_baseline+ecog, clinical_value_focused, Ridge Cox penalizer=0.1 l1_ratio=0.0)",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "cox_k01_fixed"
+    },
+    {
+      "candidate_id": "REF_B01",
+      "stage": "reference",
+      "role": "reference",
+      "description": "M4/M5 B01 reference (F_CLINICAL_BASELINE, m4_compatible Ridge Cox; verified M5 checkpoint reuse)",
+      "feature_space": "F_CLINICAL_BASELINE",
+      "policy": "m4_compatible",
+      "grid_name": "ridge_m4_reference",
+      "reuse_m5_candidate": "B01"
+    },
+    {
+      "candidate_id": "REF_B02",
+      "stage": "reference",
+      "role": "reference",
+      "description": "M4/M5 B02 reference (F_SHARED_CORE_V1, m4_compatible Ridge Cox; verified M5 checkpoint reuse)",
+      "feature_space": "F_SHARED_CORE_V1",
+      "policy": "m4_compatible",
+      "grid_name": "ridge_m4_reference",
+      "reuse_m5_candidate": "B02"
+    },
+    {
+      "candidate_id": "C_SHARED_TRANSFER_V2",
+      "stage": "A",
+      "role": "extended_reference",
+      "description": "Stage A extended transfer reference F_SHARED_TRANSFER_V2, clinical_value_focused Ridge Cox (verified M5 C_SHARED_TRANSFER_V2 checkpoint reuse)",
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "grid_name": "ridge_compact",
+      "reuse_m5_candidate": "C_SHARED_TRANSFER_V2"
+    },
+    {
+      "candidate_id": "A_ECOG_ENHANCEMENTS",
+      "stage": "A",
+      "role": "candidate",
+      "description": "Clinical baseline + ECOG + clinical enhancements, clinical_value_focused Ridge Cox",
+      "blocks": [
+        "clinical_baseline",
+        "ecog",
+        "clinical_enhancements"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "ridge_compact"
+    },
+    {
+      "candidate_id": "A_ECOG_PRIORMED",
+      "stage": "A",
+      "role": "candidate",
+      "description": "Clinical baseline + ECOG + PriorMED, clinical_value_focused Ridge Cox",
+      "blocks": [
+        "clinical_baseline",
+        "ecog",
+        "prior_med"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "ridge_compact"
+    },
+    {
+      "candidate_id": "A_ECOG_PRIORRAD",
+      "stage": "A",
+      "role": "candidate",
+      "description": "Clinical baseline + ECOG + PriorRAD, clinical_value_focused Ridge Cox",
+      "blocks": [
+        "clinical_baseline",
+        "ecog",
+        "prior_rad"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "ridge_compact"
+    },
+    {
+      "candidate_id": "A_ECOG_PRIORMED_RAD",
+      "stage": "A",
+      "role": "candidate",
+      "description": "Clinical baseline + ECOG + PriorMED + PriorRAD, clinical_value_focused Ridge Cox",
+      "blocks": [
+        "clinical_baseline",
+        "ecog",
+        "prior_med",
+        "prior_rad"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "ridge_compact"
+    },
+    {
+      "candidate_id": "A_ECOG_SPLINE_COX",
+      "stage": "A",
+      "role": "candidate",
+      "description": "Clinical baseline + ECOG with bounded two-knot hinge spline expansion (training-fold quantiles), Ridge Cox",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "spline_ridge_cox"
+    },
+    {
+      "candidate_id": "B_RANK_LINEAR_ECOG",
+      "stage": "B",
+      "role": "candidate",
+      "description": "Linear regularized pairwise survival ranking on exact comparable pairs (ECOG blocks)",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "pairwise_linear"
+    },
+    {
+      "candidate_id": "B_RANK_LINEAR_TRANSFER",
+      "stage": "B",
+      "role": "candidate",
+      "description": "Linear regularized pairwise survival ranking on F_SHARED_TRANSFER_V2",
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "grid_name": "pairwise_linear"
+    },
+    {
+      "candidate_id": "B_RANK_SPLINE_ECOG",
+      "stage": "B",
+      "role": "candidate",
+      "description": "Spline-additive regularized pairwise survival ranking on ECOG blocks",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "pairwise_spline"
+    },
+    {
+      "candidate_id": "B_RANK_MLP_ECOG",
+      "stage": "B",
+      "role": "candidate",
+      "description": "Compact one-hidden-layer tanh MLP pairwise survival ranking on ECOG blocks",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "pairwise_mlp"
+    },
+    {
+      "candidate_id": "C1_AFT_XGB_ECOG",
+      "stage": "C",
+      "role": "candidate",
+      "description": "Shallow regularized XGBoost native survival:aft on ECOG blocks, risk = negative predicted survival time",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "aft_xgb"
+    },
+    {
+      "candidate_id": "C1_AFT_LNORMAL_ECOG",
+      "stage": "C",
+      "role": "candidate",
+      "description": "Parametric right-censored lognormal AFT on ECOG blocks, risk = negative predicted log survival time",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "lognormal_aft"
+    },
+    {
+      "candidate_id": "C2_PWE_ECOG",
+      "stage": "C",
+      "role": "candidate",
+      "description": "Regularized piecewise-exponential hazard with prespecified post-landmark intervals, RMST risk on ECOG blocks",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "pwe_static"
+    },
+    {
+      "candidate_id": "C2_PWE_ECOG_TIMEVARY",
+      "stage": "C",
+      "role": "candidate",
+      "description": "Piecewise-exponential hazard with limited late-interval ECOG time-varying effects, RMST risk",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "pwe_timevary"
+    },
+    {
+      "candidate_id": "D_SPLINE_COX_TRANSFER",
+      "stage": "D",
+      "role": "candidate",
+      "description": "Bounded spline-expanded Ridge Cox on strongest extended transfer representation",
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "grid_name": "spline_ridge_cox_transfer"
+    },
+    {
+      "candidate_id": "D_XGB_COX_ECOG_STRONG",
+      "stage": "D",
+      "role": "candidate",
+      "description": "Strongly regularized shallow boosted Cox focused on compact ECOG blocks (new regularization hypothesis)",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "grid_name": "xgboost_cox_strong"
+    }
+  ],
+  "blocked_experiments": {
+    "C3_SURVIVAL_FOREST": {
+      "status": "blocked_dependency_unavailable",
+      "description": "Survival random forest bounded candidate",
+      "required_packages": [
+        "sksurv",
+        "scikit-learn"
+      ],
+      "action": "document dependency blocker; do not install or destabilize environment locally",
+      "evaluated": false
+    }
+  },
+  "bootstrap": {
+    "n_resamples": 2000,
+    "seed": 3201,
+    "reference_champions": [
+      "K01_ECOG_FIXED",
+      "REF_B01",
+      "REF_B02",
+      "C_SHARED_TRANSFER_V2"
+    ],
+    "comparison_policy": "all complete candidates paired against K01 primary reference and B01/B02/C_SHARED_TRANSFER_V2 where not identical; paired patient-level bootstrap with common weights across all models/repeats; fixed OOF predictions only"
+  },
+  "robustness": {
+    "protocol_reference": "reports/m3_robustness_protocol.json",
+    "always_include": [
+      "K01_ECOG_FIXED"
+    ],
+    "best_per_stage": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "scenarios_evaluated": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "subgroup_adequacy_rule": {
+      "n_patients_min": 100,
+      "events_min": 30,
+      "censored_min": 30,
+      "require_positive_comparable_pairs": true
+    },
+    "subgroup_development_only": true,
+    "perturbation_scope": "outer-validation held-out input records only; clean-fitted outer-training preprocessing/model reused; outcomes unchanged; no preprocessing refit on stressed validation"
+  },
+  "complementarity": {
+    "top_k": 8,
+    "always_include": [
+      "K01_ECOG_FIXED"
+    ],
+    "rank_method": "within_fold_spearman",
+    "pairs": "all pairs among top-k plus K01_ECOG_FIXED"
+  },
+  "budget": {
+    "local_workers": 1,
+    "max_total_training_threads": 6,
+    "local_memory_target_gib": 10,
+    "note": "CPU-first local execution; GPU-capable model backends remain configurable for future authorized campaigns; no GPU required"
+  }
+}
