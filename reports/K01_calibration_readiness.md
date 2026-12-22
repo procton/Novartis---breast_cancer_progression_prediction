@@ -9,13 +9,13 @@ Scope: K01 only. No confirmation-partition fitting/evaluation, no Kaggle noteboo
 ## 1. Locked candidate and configuration
 
 - **Candidate:** `B_ECOG`
-- **Model family:** regularized Ridge Cox via `lifelines.CoxPHFitter` (Breslow baseline, Efron partial likelihood ties), CPU-compatible.
+- **Model family:** regularized Ridge Cox via authoritative pure NumPy/SciPy Efron partial-likelihood solver `cox_numpy.py` (K01 Plan B; no lifelines dependency), CPU-compatible.
 - **Feature blocks:** `clinical_baseline` + `ecog` (30 raw features; 39 encoded features on the full 974-patient development fit).
 - **Missingness policy:** `clinical_value_focused`; no generic longitudinal missingness indicators; no acquisition-sensitive raw or encoded features.
 - **Production refit:** locked `penalizer=0.1`, `l1_ratio=0.0`; fresh development-only preprocessing fit and model refit; frozen 974-patient development partition only; no full-1,146 refit.
 - **Prediction semantics:** Cox partial hazard `exp(linear predictor)`; higher risk score = greater progression risk / shorter expected progression-free survival.
 - **Most frequent M5 selected configuration:** `ridge_pen_0.1` selected in **10/15** outer folds (`ridge_pen_1.0` in 5/15), verified from M5 checkpoints.
-- **Configuration file:** `configs/k01_calibration.json` (`sha256 d912524b25318ea14968b98e8be87e0f69242f23a2c8f6d3533b7ddbd719c021`).
+- **Configuration file:** `configs/k01_calibration.json` (`sha256 3c86388f0f9255187c39737cbbe47a77556acb8638ccf935d02916dc6ab5b950`).
 - **Development membership fingerprint:** `f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122` (974 patients; recomputed and verified deterministically in notebook/CLI before fitting).
 - **Confirmation partition:** preserved and untouched; 172 patients, fingerprint `d91d2c9d56883419ff0a9f81347608498a57df15bb07ec946a118b62ed40dc5e`; not used for fitting, preprocessing, selection or evaluation.
 - **M5 nested reference:** 0.626551790741; incumbent B01 0.615586739430; secondary reference C_SHARED_TRANSFER_V2 0.627021732188.
@@ -126,21 +126,21 @@ B_ECOG is more resilient than B02 under 75%/50% observation thinning (B02 stress
 
 ## 5. Local-notebook parity and synthetic dynamic inference tests
 
-- Notebook (K01.2 human-readable): **`notebooks/k01_ecog_calibration.ipynb`**
-  - sha256 `d15390dce8d01e94b6c97d62d2edce75c2d172dabc4337d496de41cb6537a5f0`, 301,416 bytes, 41 cells (11 Markdown, 30 plain-Python code cells) in 9 documented sections; **no outputs, no execution counts**.
-  - Provenance manifest: `reports/k01_notebook_provenance.json` (schema v2; sha256 `1ef25872a7aab9a49d090f3e04aac7b7cb69109d43e9471be1824f62578ac80f`). 175 exported definitions from 10 authoritative source files (176 original definitions minus one identical `ID_PATTERN` duplicate; alias binding `m4_feature_manifest = feature_manifest`; 4,339 source definition lines); each definition mapped to its notebook cell with source line range, symbol/kind, source file/definition SHA-256 and dependencies; starting repository commit `d1ccfa8f7909054848943346e1c97e21b9986816`.
+- Notebook (K01.2 human-readable, Plan B pure NumPy/SciPy Cox): **`notebooks/k01_ecog_calibration.ipynb`**
+  - sha256 `7c64c497271d9f5069148ff85de5375b0e73bd85b48f90a8aabf408d9016f82f`, 313,978 bytes, 42 cells (11 Markdown, 31 plain-Python code cells) in 9 documented sections; **no outputs, no execution counts**.
+  - Provenance manifest: `reports/k01_notebook_provenance.json` (schema v2; sha256 `96b45e688b59d2b6547a9042377840ea53f543de0bae3bac18b4fd1582c6be5a`). 184 exported definitions from 11 authoritative source files (185 original definitions minus one identical `ID_PATTERN` duplicate; alias binding `m4_feature_manifest = feature_manifest`; 4,540 source definition lines); each definition mapped to its notebook cell with source line range, symbol/kind, source file/definition SHA-256 and dependencies; starting repository commit `d1ccfa8f7909054848943346e1c97e21b9986816`.
   - Architecture: ordinary readable Python cells; no Base64-encoded/compressed source payloads, embedded ZIP/modules, runtime module extraction/reconstruction, dynamic `exec()` source execution, obfuscated Python, runtime local-project imports or runtime install commands.
   - Defaults to definitive Kaggle competition root `/kaggle/input/competitions/novartis-breastcancer` (structure identical to local `data/`); preserves configurable local paths (`K01_DATA_ROOT`; optional `K01_INFERENCE_ROOT`, `K01_INFERENCE_SPLIT`, `K01_SUBMISSION_PATH`).
-  - No runtime pip installation commands and no custom wheelhouse/offline-bundle management; no separate runtime dependency diagnostics section; required libraries imported directly in Section 1 without versions/checks/comparisons/warnings; dependencies configured via Kaggle "Install dependencies" section (`numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`, `lifelines==0.30.3`).
+  - No runtime pip installation commands and no custom wheelhouse/offline-bundle management; no separate runtime dependency diagnostics section; required libraries imported directly in Section 1 without versions/checks/comparisons/warnings; dependencies configured via Kaggle "Install dependencies" section (`numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`; no lifelines/autograd-gamma).
   - No raw competition records, patient identifiers, OOF predictions, precomputed test predictions, credentials or tokens embedded; dynamic inference contract has no hardcoded test count/IDs/cohort-size assumptions.
-- Three-way parity evidence: `reports/k01_local_notebook_parity.json` (`parity_status = PASS`; schema v2; sha256 `8a8141a327c1865001bd0aa3e5e0fa0314ddbaaa11172361c06a98b0f693322d`) comparing authoritative local pipeline, archived accepted K01.1 notebook (`d1ccfa8f...`, sha `8711705585671c765b7ff087a9a8211d7144d26460810d7d3a6e7d2c5e7e866b`) and new K01.2 readable notebook:
+- Three-way parity evidence: `reports/k01_local_notebook_parity.json` (`parity_status = PASS`; schema v2; sha256 `1e8cd1ed49d534625a78cc76fed87e50ee72755bb8d7e5085ef04774a659270d`) comparing authoritative local pipeline, archived accepted K01.1 notebook (`d1ccfa8f...`, sha `8711705585671c765b7ff087a9a8211d7144d26460810d7d3a6e7d2c5e7e866b`) and new K01.2 readable notebook:
   - Training patient membership fingerprint equal (974 development; confirmation 172 untouched); split fingerprints verified in all implementations.
   - Raw feature names/order equal; raw feature values max abs diff **0.0**; missingness masks equal; encoded feature names/order equal (39 features); encoded values max abs diff **0.0** (tolerance 1e-12).
   - Model parameter names/order equal; parameter max abs diff **0.0**; all converged.
-  - Inference features exact; prediction max abs diff **0.0**; max relative diff 0.0; prediction ranks identical; Spearman rank correlation 1.0; all predictions finite positive.
+  - Inference features exact; local vs new pure prediction max abs diff **0.0**, archived K01.1 lifelines vs pure **3.89e-15** (relative **5.38e-15**); prediction ranks identical; Spearman rank correlation 1.0; all predictions finite positive.
   - Submission files: exact ID order equal; prediction max abs diff 0.0; all pass submission validation; sample-submission alignment validated dynamically (6-row local fixture).
   - Deterministic notebook regeneration reproduces committed notebook byte-for-byte; provenance definitions match repository source and appear verbatim in mapped cells.
-  - Synthetic 37-row dynamic inference fixture (mixed STUDYTYPE values, unseen categories, missing ECOG records, duplicate ECOG keys, missing optional measurements, extra target columns ignored, dynamic sample submission): all three implementations produce 37 rows, identical ID order, prediction max abs diff **0.0** across all pairs, submission validation PASS.
+  - Synthetic 37-row dynamic inference fixture (mixed STUDYTYPE values, unseen categories, missing ECOG records, duplicate ECOG keys, missing optional measurements, extra target columns ignored, dynamic sample submission): all three implementations produce 37 rows, identical ID order, local-vs-new prediction max abs diff **0.0** and archived-lifelines-vs-new **7.33e-15**, submission validation PASS.
 - Synthetic regression test suite (`tests/test_k01_support.py`, `tests/test_k01_notebook_evidence.py`) covers:
   - arbitrary inference cohort sizes (1, 3, 17, 137 rows), mixed STUDYTYPE, missing ECOG records, empty supplementary tables, unseen categorical values, duplicate candidate visit keys, different row orders (row-order invariance), invalid IDs, missing optional measurements, target columns absent/ignored;
   - strict submission frame/file validation: exact columns, one row per test ID, no duplicates/missing/extra IDs, finite non-boolean numeric predictions, Boolean/complex/non-finite rejection, exact ID string/leading-zero preservation, UTF-8, dynamic sample-submission alignment, no assumed row count;
@@ -150,27 +150,27 @@ B_ECOG is more resilient than B02 under 75%/50% observation thinning (B02 stress
 
 Per Owner/Architect K01.1 authority: **internet access is prohibited**; competition data root is **`/kaggle/input/competitions/novartis-breastcancer`** with directory structure identical to local `data/`; dependencies are configured through **Kaggle's "Install dependencies" section**; custom wheelhouses and offline wheel bundles are unnecessary. The regenerated notebook enforces these requirements (exact default root, configurable local path overrides preserved, no runtime pip/wheelhouse logic, no separate runtime dependency diagnostics section; required third-party libraries imported directly without versions/checks/comparisons/warnings).
 
-**Required packages for Kaggle Notebook Settings → Install dependencies (local-parity reference pins):** `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`, `lifelines==0.30.3`. No XGBoost/GPU/research-only imports. Verified local exact parity under Python 3.13.7 / pinned packages; clean Python 3.12.12 functional smoke with `numpy 2.5.5`, `pandas 3.1.2`, `scipy 1.18.1`, `lifelines 0.30.0` succeeded. **Actual Kaggle environment remains unverified until Owner execution.** See `reports/K01_offline_dependency_report.md`.
+**Required packages for Kaggle Notebook Settings → Install dependencies:** `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`. No `lifelines`/`autograd-gamma`, XGBoost/GPU or research-only imports. Verified local parity under Python 3.13.7 / pinned packages; **actual Kaggle environment remains unverified until Owner execution.** See `reports/K01_offline_dependency_report.md`.
 
 ## 7. Measured resources and tests
 
 - Fixed-configuration 15-fold CV: ~8.33 s wall, peak RSS 248,580 KiB.
 - Robustness/refit verification (includes clean outer refits for new scenarios + 3 new stress scenarios for 3 models and S06): ~78.82 s wall, peak RSS 182,464 KiB.
-- Notebook generation (K01.2 readable): 1.53 s wall, peak RSS 156,960 KiB.
-- Three-way parity (local, archived K01.1, K01.2 real + 37-row synthetic notebook executions): 9.42 s wall, peak RSS 175,920 KiB.
+- K01 verification refresh (pure solver fixed+robustness): 77.38 s wall, peak RSS 246,220 KiB.
+- Notebook generation/three-way parity Plan B values recorded in `reports/K01_2_readable_notebook.md` and `docs/STATUS.md`.
 - Local production fit+inference smoke: ~2.41 s wall, peak RSS 162,556 KiB.
 - Notebook runtime is seconds locally, far below the 9-hour competition limit; actual Kaggle runtime not yet measured. CPU-only.
-- Full test suite result: **126 passed, 0 failed, 0 skipped** (`pytest -q`, 52.51 s; process max RSS 225,112 KiB), including all M1–M5 regression/evidence tests plus K01 shared-source, dynamic inference, submission validation, human-readable notebook prohibited-mechanism/deterministic-regeneration/execution, three-way parity/provenance-source verification, K01.1 environment-alignment and evidence integrity tests.
+- Full test suite result: **129 passed, 0 failed, 0 skipped** (`pytest -q`, 38.10 s; process max RSS 225,524 KiB), including all M1–M5 regression/evidence tests plus K01 shared-source, dynamic inference, submission validation, human-readable notebook prohibited-mechanism/deterministic-regeneration/execution, three-way parity/provenance-source verification, K01.1 environment-alignment and evidence integrity tests.
 
 ## 8. Evidence hashes and paths
 
-- `configs/k01_calibration.json` — `d912524b25318ea14968b98e8be87e0f69242f23a2c8f6d3533b7ddbd719c021`
-- `notebooks/k01_ecog_calibration.ipynb` — `d15390dce8d01e94b6c97d62d2edce75c2d172dabc4337d496de41cb6537a5f0`
-- `reports/k01_notebook_provenance.json` — `1ef25872a7aab9a49d090f3e04aac7b7cb69109d43e9471be1824f62578ac80f`
+- `configs/k01_calibration.json` — `3c86388f0f9255187c39737cbbe47a77556acb8638ccf935d02916dc6ab5b950`
+- `notebooks/k01_ecog_calibration.ipynb` — `7c64c497271d9f5069148ff85de5375b0e73bd85b48f90a8aabf408d9016f82f`
+- `reports/k01_notebook_provenance.json` — `96b45e688b59d2b6547a9042377840ea53f543de0bae3bac18b4fd1582c6be5a`
 - `reports/K01_2_readable_notebook.md` — architecture and verification report
-- `reports/k01_fixed_config_cv.json` — `cea9246e82ff4589cd4bbc7a66c604830e378292f75c8b4b91980625944b6ac8`
-- `reports/k01_robustness_results.json` — `1b222ee3c1d04102a73c8dab3eaf413da1f6bd10d27ae4b38b338e7839ee4784`
-- `reports/k01_local_notebook_parity.json` — `8a8141a327c1865001bd0aa3e5e0fa0314ddbaaa11172361c06a98b0f693322d`
+- `reports/k01_fixed_config_cv.json` — `469cf17bfade99c13865a3fbfe1393bc115d47a3058a49be64e94aab22f7d74e`
+- `reports/k01_robustness_results.json` — `93a989546a7a02742f8dea5dcd010088539430da1a4b3c4929c29e38103d279b`
+- `reports/k01_local_notebook_parity.json` — `1e8cd1ed49d534625a78cc76fed87e50ee72755bb8d7e5085ef04774a659270d`
 - Frozen reference hashes unchanged: M3 manifest `a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210`; M3 validation config `7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502`; 19/19 raw CSVs unchanged; M4/M5 evidence preserved; zero patient IDs in all committed K01 reports/notebook/config.
 - Local ignored artifacts only: `artifacts/k01/fixed_config_oof_predictions.csv`, local dry-run submissions, temporary notebook bundles (not committed).
 
@@ -194,7 +194,7 @@ Per Owner/Architect K01.1 authority: **internet access is prohibited**; competit
 
 1. Import `notebooks/k01_ecog_calibration.ipynb` as a new Kaggle notebook (code-only; do not upload local artifacts, OOF files, fitted models, or local submissions).
 2. Attach competition data at the definitive root `/kaggle/input/competitions/novartis-breastcancer` (structure identical to local `data/`). The notebook defaults to this exact path; local runs may set `K01_DATA_ROOT` separately.
-3. In Kaggle Notebook Settings → **Install dependencies**, configure `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`, `lifelines==0.30.3`. Select a CPU runtime with internet disabled. No custom wheelhouses or offline wheel bundles are needed; the notebook contains no runtime pip/wheelhouse logic and stops with an actionable error if dependencies or data root/structure are invalid.
+3. In Kaggle Notebook Settings → **Install dependencies**, configure `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`. Select a CPU runtime with internet disabled. No custom wheelhouses or offline wheel bundles are needed; the notebook contains no runtime pip/wheelhouse logic and stops with an actionable error if dependencies or data root/structure are invalid.
 4. Run all cells. Confirm the Section 1 imports and final aggregate summary (no patient rows printed): candidate `B_ECOG`, 974 development patients, 30 raw / 39 encoded features, `converged`, finite positive predictions for the dynamic inference cohort, submission contract checks true, and dynamic sample-submission alignment when present.
 5. Verify `/kaggle/working/submission.csv` exists with header exactly `USUBJID,prediction`, one row per dynamic `test.csv` patient, identical ID strings, no duplicates/missing/extra IDs, and finite numeric non-boolean predictions. Do not print or share patient-level rows/IDs.
 6. Submit manually under the competition's daily/final submission limits. Treat public leaderboard score as supplementary evidence only; never tune or switch models based on it. Report aggregate execution status/environment details and public score (if submitted) to the Architect; do not share raw data, IDs, predictions or logs containing patient rows.
@@ -202,7 +202,7 @@ Per Owner/Architect K01.1 authority: **internet access is prohibited**; competit
 
 ## 10. Unresolved risks and limitations
 
-- Actual Kaggle runtime environment remains unverified until Owner execution; dependencies must be configured via Kaggle "Install dependencies" using the documented pinned packages. Required libraries (`numpy`, `pandas`, `scipy`, `lifelines`) are imported directly in Section 1; there is no separate dependency diagnostics section or version checks/comparisons/warnings.
+- Actual Kaggle runtime environment remains unverified until Owner execution; dependencies must be configured via Kaggle "Install dependencies" using the documented pinned packages. Required libraries (`numpy`, `pandas`, `scipy`) are imported directly in Section 1; there is no separate dependency diagnostics section or version checks/comparisons/warnings.
 - No trial outcomes exist locally; all validation/robustness/subgroup evidence is registry development-only and cannot establish trial transportability, clinical utility or causal effects.
 - The six local test rows are synthetic schema fixtures and are not representative of the hidden target cohort; no inference about hidden population or outcomes is made.
 - Fixed-configuration primary improvement vs B01 has bootstrap CI just above zero ([+0.000550, +0.025585]); vs C_SHARED_TRANSFER_V2 the interval crosses zero; B_ECOG selection remains an architectural hypothesis about compact robustness, not proof of superiority.

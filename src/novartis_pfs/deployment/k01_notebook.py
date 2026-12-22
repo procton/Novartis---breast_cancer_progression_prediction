@@ -43,9 +43,8 @@ KAGGLE_INSTALL_DEPENDENCIES: tuple[str, ...] = (
     "numpy==2.5.5",
     "pandas==2.3.3",
     "scipy==1.18.1",
-    "lifelines==0.30.3",
 )
-K01_REQUIRED_RUNTIME_MODULES: tuple[str, ...] = ("numpy", "pandas", "scipy", "lifelines")
+K01_REQUIRED_RUNTIME_MODULES: tuple[str, ...] = ("numpy", "pandas", "scipy")
 
 _SECTION_DESCRIPTIONS: dict[int, str] = {
     1: (
@@ -77,8 +76,9 @@ _SECTION_DESCRIPTIONS: dict[int, str] = {
     ),
     6: (
         "Fit the locked B_ECOG Ridge Cox model (`penalizer=0.1`, `l1_ratio=0.0`) on "
-        "the frozen development partition using `lifelines`, checking convergence "
-        "and fitted coefficient validity."
+        "the frozen development partition using the authoritative pure NumPy/SciPy "
+        "Efron penalized partial-likelihood solver, checking convergence and fitted "
+        "coefficient validity."
     ),
     7: (
         "Predict Cox partial-hazard risk for the dynamic inference cohort, preserving "
@@ -388,7 +388,6 @@ def _build_stdlib_imports_cell(exported: K01ReadableSourceExport) -> str:
     third_party = set(exported.external_imports)
     third_party.update(
         {
-            "import lifelines",
             "import numpy as np",
             "import pandas as pd",
             "import scipy",
@@ -528,7 +527,7 @@ def _build_owner_notes_markdown() -> str:
         [
             "## Owner execution notes",
             "",
-            f"1. Configure `{KAGGLE_INSTALL_DEPENDENCIES[0]}`, `{KAGGLE_INSTALL_DEPENDENCIES[1]}`, `{KAGGLE_INSTALL_DEPENDENCIES[2]}` and `{KAGGLE_INSTALL_DEPENDENCIES[3]}` in Kaggle Notebook Settings -> **Install dependencies**. No custom dependencies are needed.",
+            f"1. Configure {dependencies} in Kaggle Notebook Settings -> **Install dependencies**. No custom dependencies are needed.",
             f"2. Attach the competition data at `{KAGGLE_COMPETITION_DATA_ROOT}` (structure identical to local `data/`) and select a CPU runtime with internet disabled. Local verification may set `K01_DATA_ROOT` and optional `K01_INFERENCE_ROOT`.",
             "3. Run all cells from top to bottom. Confirm that Section 1 imports the required libraries without version checks, the final cell prints an aggregate-only summary with candidate `B_ECOG`, 974 development patients, 30 raw / 39 encoded features, convergence `converged`, and that `/kaggle/working/submission.csv` passes validation.",
             "4. Do not modify the locked model configuration, feature blocks or preprocessing policy based on public leaderboard feedback.",
@@ -823,6 +822,8 @@ def build_k01_notebook(
             + ", ".join(KAGGLE_INSTALL_DEPENDENCIES),
             "configured_via_kaggle_install_dependencies": True,
             "intentionally_absent": [
+                "lifelines",
+                "autograd-gamma",
                 "xgboost",
                 "xgboost-cpu",
                 "torch",

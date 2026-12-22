@@ -209,11 +209,11 @@ def test_k01_notebook_readable_source_provenance_and_regeneration(k01_config: di
         "markdown": sum(1 for c in nb["cells"] if c["cell_type"] == "markdown"),
         "code": sum(1 for c in nb["cells"] if c["cell_type"] == "code"),
     }
-    assert prov["cell_counts"]["total"] == 41
+    assert prov["cell_counts"]["total"] == 42
     assert prov["cell_counts"]["markdown"] == 11
-    assert prov["cell_counts"]["code"] == 30
+    assert prov["cell_counts"]["code"] == 31
 
-    # Ten ordered human-readable Markdown section headings.
+    # Nine ordered human-readable Markdown section headings.
     markdown_cells = [c for c in nb["cells"] if c["cell_type"] == "markdown"]
     expected_titles = [
         "## 1. Configuration and imports",
@@ -245,9 +245,9 @@ def test_k01_notebook_readable_source_provenance_and_regeneration(k01_config: di
     # Every exported source definition maps to a real code cell and exact source slice.
     source_prov = prov["source_provenance"]
     assert source_prov["starting_repository_commit"] == "d1ccfa8f7909054848943346e1c97e21b9986816"
-    assert source_prov["source_file_count"] == 10
-    assert source_prov["source_definition_count"] == 175
-    assert source_prov["original_source_definition_count"] == 176
+    assert source_prov["source_file_count"] == 11
+    assert source_prov["source_definition_count"] == 184
+    assert source_prov["original_source_definition_count"] == 185
     assert source_prov["deduplicated_definition_count"] == 1
     assert source_prov["source_definition_provenance_inspectable"] is True
     assert source_prov["source_file_hashes_sha256"] == hashlib.sha256(
@@ -257,7 +257,7 @@ def test_k01_notebook_readable_source_provenance_and_regeneration(k01_config: di
             separators=(",", ":"),
         ).encode("utf-8")
     ).hexdigest()
-    assert len(prov["source_definitions"]) == 175
+    assert len(prov["source_definitions"]) == 184
     cell_by_id = {cell["id"]: (idx, cell) for idx, cell in enumerate(nb["cells"])}
     seen_symbols = {entry["primary_name"] for entry in prov["source_definitions"]}
     for required_symbol in (
@@ -271,7 +271,9 @@ def test_k01_notebook_readable_source_provenance_and_regeneration(k01_config: di
         "resolve_development_partition",
         "M5ClinicalPreprocessor",
         "GuardedM5Preprocessor",
-        "fit_cox_model",
+        "NUMPY_COX_SOLVER_VERSION",
+        "fit_ridge_cox_numpy",
+        "_efron_values_batch",
         "fit_k01_production_model",
         "predict_k01_inference",
         "validate_submission_frame",
@@ -280,6 +282,7 @@ def test_k01_notebook_readable_source_provenance_and_regeneration(k01_config: di
     ):
         assert required_symbol in seen_symbols
     for unrelated_symbol in (
+        "fit_cox_model",
         "fit_xgboost_cox_model",
         "FittedXGBoostCoxModel",
         "run_m5_campaign",
@@ -341,7 +344,7 @@ def test_k01_notebook_no_encoded_payloads_reconstruction_or_runtime_install() ->
         pytest.skip("local authorized data not present")
     notebook_text = _notebook_all_text()
     code_cells = _notebook_code_cells()
-    assert len(code_cells) == 30
+    assert len(code_cells) == 31
     assert "_MODULE_B64" not in notebook_text
     assert "_BUNDLE_DIR" not in notebook_text
     assert "base64" not in notebook_text.lower()
@@ -388,9 +391,10 @@ def test_k01_notebook_no_encoded_payloads_reconstruction_or_runtime_install() ->
         "numpy==2.5.5",
         "pandas==2.3.3",
         "scipy==1.18.1",
-        "lifelines==0.30.3",
     ):
         assert required_spec in notebook_text
+    assert "lifelines==" not in notebook_text
+    assert "import lifelines" not in notebook_text
     assert "/kaggle/input/competitions/novartis-breastcancer" in notebook_text
     assert "K01_DATA_ROOT" in notebook_text
     assert "Install dependencies" in notebook_text
@@ -407,9 +411,10 @@ def test_k01_notebook_no_encoded_payloads_reconstruction_or_runtime_install() ->
         "import numpy as np",
         "import pandas as pd",
         "import scipy",
-        "import lifelines",
+        "from scipy.linalg import solve as _scipy_solve",
     ):
         assert required_import in imports_source
+    assert "import lifelines" not in imports_source
     for forbidden_version_term in (
         "__version__",
         "_REFERENCE_VERSIONS",
@@ -666,7 +671,7 @@ def test_k01_11_definitive_kaggle_environment_alignment() -> None:
     ):
         assert "/kaggle/input/competitions/novartis-breastcancer" in text, name
         assert "Install dependencies" in text, name
-        assert "lifelines==0.30.3" in text, name
+        assert "scipy==1.18.1" in text, name
     assert "no runtime pip installation commands" in arch.lower()
     assert "custom wheelhouses and offline wheel bundles are unnecessary" in offline.lower()
     assert "no runtime pip installation commands" in offline.lower()
@@ -676,9 +681,12 @@ def test_k01_11_definitive_kaggle_environment_alignment() -> None:
     assert "Runtime dependency diagnostics" not in notebook_text
     assert "Runtime dependency availability check passed" not in notebook_text
     assert "WARNING: installed dependency versions differ" not in notebook_text
+    assert "import lifelines" not in notebook_text
+    assert "lifelines==" not in notebook_text
     # Locked scientific configuration must be unchanged by deployment architecture changes.
     cfg, _ = load_k01_config(REPO_ROOT / "configs" / "k01_calibration.json")
     assert cfg["candidate_id"] == "B_ECOG"
+    assert cfg["model"]["library"] == "numpy_scipy_efron"
     assert cfg["feature_blocks"] == ["clinical_baseline", "ecog"]
     assert cfg["raw_feature_count"] == 30
     assert cfg["missingness_policy"] == "clinical_value_focused"

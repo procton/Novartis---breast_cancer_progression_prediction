@@ -41,7 +41,7 @@ from novartis_pfs.modeling.m4_runner import (
     load_m4_config,
 )
 from novartis_pfs.modeling.m5_runner import load_m5_config
-from novartis_pfs.modeling.models import fit_cox_model
+from novartis_pfs.modeling.cox_numpy import fit_ridge_cox_numpy
 from novartis_pfs.modeling.perturbations import (
     build_development_subgroup_definitions,
     drop_feature_tables,
@@ -274,7 +274,7 @@ def run_k01_fixed_config_cv(
             guarded.fit(outer_train)
             X_train = guarded.transform(outer_train.X)
             X_val = guarded.transform(outer_val.X)
-            fitted = fit_cox_model(
+            fitted = fit_ridge_cox_numpy(
                 X_train,
                 outer_train.targets,
                 model_id="K01_B_ECOG_FIXED",
@@ -748,7 +748,7 @@ def _refit_clean_outer_fold(
         X_train = guarded.transform(train_part.X)
         X_val = guarded.transform(val_part.X)
         entry = _model_entry_m5(context["m5_config"], "ridge_m5_discovery", config_id)
-        fitted = fit_cox_model(
+        fitted = fit_ridge_cox_numpy(
             X_train,
             train_part.targets,
             model_id=candidate_id,
@@ -794,7 +794,7 @@ def _refit_clean_outer_fold(
         X_train = guarded.transform(train_part.X)
         X_val = guarded.transform(val_part.X)
         entry = _model_entry_m5(context["m5_config"], "ridge_m5_discovery", config_id)
-        fitted = fit_cox_model(
+        fitted = fit_ridge_cox_numpy(
             X_train,
             train_part.targets,
             model_id=candidate_id,

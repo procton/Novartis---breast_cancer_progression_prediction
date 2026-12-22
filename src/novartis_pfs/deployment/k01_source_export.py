@@ -140,8 +140,11 @@ K01_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
                 "ModelFitError",
                 "ModelPredictionError",
                 "FittedCoxModel",
-                "fit_cox_model",
             ),
+        ),
+        (
+            "novartis_pfs.modeling.cox_numpy",
+            ("NUMPY_COX_SOLVER_VERSION", "fit_ridge_cox_numpy"),
         ),
         (
             "novartis_pfs.deployment.k01_pipeline",
@@ -907,7 +910,7 @@ def export_k01_readable_source(repo_root: str | Path) -> K01ReadableSourceExport
     external_bindings = dict(exporter.external_imports)
     # Crash/import-free classification: runtime dependencies are only the four
     # pinned packages plus stdlib; unknown external imports require explicit review.
-    pinned_third_party = {"numpy", "pandas", "scipy", "lifelines"}
+    pinned_third_party = {"numpy", "pandas", "scipy"}
     for binding_name, binding in sorted(external_bindings.items()):
         root_module = binding.module.split(".")[0]
         if root_module in pinned_third_party:

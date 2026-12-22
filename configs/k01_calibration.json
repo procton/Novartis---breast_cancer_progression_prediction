@@ -4,14 +4,15 @@
   "candidate_id": "B_ECOG",
   "model": {
     "family": "ridge_cox",
-    "library": "lifelines",
-    "library_pin_local": "lifelines==0.30.3",
+    "library": "numpy_scipy_efron",
+    "library_pin_local": "numpy==2.5.5, scipy==1.18.1, pandas==2.3.3",
     "baseline_estimation_method": "breslow",
-    "tie_handling": "Efron partial likelihood (lifelines CoxPHFitter)",
+    "tie_handling": "Efron partial likelihood (pure NumPy/SciPy Newton-Raphson)",
     "penalizer": 0.1,
     "l1_ratio": 0.0,
     "prediction_scale": "Cox partial hazard exp(linear predictor); higher prediction means greater progression risk / shorter expected progression-free survival",
-    "convergence_required": true
+    "convergence_required": true,
+    "library_note": "Pure NumPy/SciPy Efron penalized partial-likelihood Cox implementation (K01 Plan B); mathematically equivalent to the previously verified Ridge Cox penalizer=0.1 l1_ratio=0.0 model."
   },
   "feature_blocks": [
     "clinical_baseline",
@@ -161,8 +162,7 @@
     "expected_runtime_dependencies": [
       "numpy",
       "pandas",
-      "scipy",
-      "lifelines"
+      "scipy"
     ]
   }
 }

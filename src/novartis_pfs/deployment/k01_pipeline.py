@@ -38,7 +38,8 @@ from novartis_pfs.features.m5_factory import (
     load_m5_inference_sources,
     m5_feature_specs_for_k01_blocks,
 )
-from novartis_pfs.modeling.models import FittedCoxModel, fit_cox_model
+from novartis_pfs.modeling.cox_numpy import fit_ridge_cox_numpy
+from novartis_pfs.modeling.models import FittedCoxModel
 from novartis_pfs.modeling.preprocessing_m5 import (
     M5_PREPROCESSING_VERSION,
     M5ClinicalPreprocessor,
@@ -376,7 +377,7 @@ def fit_k01_production_model(
     guarded.fit(train_partition)
     X_encoded = guarded.transform(dataset.X)
     production = config["production_training"]
-    model = fit_cox_model(
+    model = fit_ridge_cox_numpy(
         X_encoded,
         dataset.targets,
         model_id=K01_MODEL_ID,
