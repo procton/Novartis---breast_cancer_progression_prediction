@@ -187,11 +187,11 @@ def test_k01_notebook_readable_source_provenance_and_regeneration(k01_config: di
     assert prov["source_payload_policy"]["obfuscated_python_present"] is False
     assert prov["source_payload_policy"]["runtime_imports_from_local_project_repository"] is False
     manifest = prov["runtime_dependency_manifest"]
-    assert manifest["dependency_availability_diagnostics"] is True
+    assert manifest["runtime_dependency_diagnostics_section_present"] is False
     assert manifest["dependency_version_checks_or_warnings_present"] is False
     scan = prov["source_payload_policy"]["notebook_cell_validation_scan"]
     assert scan["no_prohibited_source_mechanisms"] is True
-    assert scan["all_ten_section_headings_present"] is True
+    assert scan["all_section_headings_present"] is True
     assert scan["future_annotations_in_every_code_cell"] is True
     assert scan["local_project_import_nodes"] == []
     assert scan["forbidden_import_nodes"] == []
@@ -209,34 +209,33 @@ def test_k01_notebook_readable_source_provenance_and_regeneration(k01_config: di
         "markdown": sum(1 for c in nb["cells"] if c["cell_type"] == "markdown"),
         "code": sum(1 for c in nb["cells"] if c["cell_type"] == "code"),
     }
-    assert prov["cell_counts"]["total"] == 43
-    assert prov["cell_counts"]["markdown"] == 12
-    assert prov["cell_counts"]["code"] == 31
+    assert prov["cell_counts"]["total"] == 41
+    assert prov["cell_counts"]["markdown"] == 11
+    assert prov["cell_counts"]["code"] == 30
 
     # Ten ordered human-readable Markdown section headings.
     markdown_cells = [c for c in nb["cells"] if c["cell_type"] == "markdown"]
     expected_titles = [
         "## 1. Configuration and imports",
-        "## 2. Runtime dependency diagnostics",
-        "## 3. Data loading and validation",
-        "## 4. Feature engineering",
-        "## 5. Frozen development partition reconstruction",
-        "## 6. Fold-verified preprocessing",
-        "## 7. Ridge Cox model training",
-        "## 8. Test inference",
-        "## 9. Submission generation and validation",
-        "## 10. Aggregate execution summary",
+        "## 2. Data loading and validation",
+        "## 3. Feature engineering",
+        "## 4. Frozen development partition reconstruction",
+        "## 5. Fold-verified preprocessing",
+        "## 6. Ridge Cox model training",
+        "## 7. Test inference",
+        "## 8. Submission generation and validation",
+        "## 9. Aggregate execution summary",
     ]
     headings = [
         "".join(cell["source"]).splitlines()[0]
         for cell in markdown_cells
         if "".join(cell["source"]).startswith("## ")
     ]
-    assert headings[:10] == expected_titles
-    assert headings[10:] == ["## Owner execution notes"]
+    assert headings[:9] == expected_titles
+    assert headings[9:] == ["## Owner execution notes"]
     section_payload = prov["notebook_sections"]
-    assert [item["section"] for item in section_payload] == list(range(1, 11))
-    assert len(section_payload) == 10
+    assert [item["section"] for item in section_payload] == list(range(1, 10))
+    assert len(section_payload) == 9
     for item in section_payload:
         assert nb["cells"][item["markdown_cell_index"]]["id"] == item["markdown_cell_id"]
         for idx, cell_id in zip(item["code_cell_indices"], item["code_cell_ids"]):
@@ -342,7 +341,7 @@ def test_k01_notebook_no_encoded_payloads_reconstruction_or_runtime_install() ->
         pytest.skip("local authorized data not present")
     notebook_text = _notebook_all_text()
     code_cells = _notebook_code_cells()
-    assert len(code_cells) == 31
+    assert len(code_cells) == 30
     assert "_MODULE_B64" not in notebook_text
     assert "_BUNDLE_DIR" not in notebook_text
     assert "base64" not in notebook_text.lower()
@@ -395,22 +394,31 @@ def test_k01_notebook_no_encoded_payloads_reconstruction_or_runtime_install() ->
     assert "/kaggle/input/competitions/novartis-breastcancer" in notebook_text
     assert "K01_DATA_ROOT" in notebook_text
     assert "Install dependencies" in notebook_text
-    assert "Runtime dependency availability check passed: " in notebook_text
-    # Section 2 performs availability-only checks: no dependency version checks or warnings.
     notebook_doc = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
-    diagnostics_cell = next(
-        cell for cell in notebook_doc["cells"] if cell["id"] == "k01-s02-diagnostics"
+    assert not any(cell["id"] == "k01-s02-diagnostics" for cell in notebook_doc["cells"])
+    assert "Runtime dependency diagnostics" not in notebook_text
+    assert "Runtime dependency availability check passed" not in notebook_text
+    # Configuration and imports cell imports required libraries directly, without versions.
+    imports_cell = next(
+        cell for cell in notebook_doc["cells"] if cell["id"] == "k01-s01-imports"
     )
-    diagnostics_source = "".join(diagnostics_cell["source"])
-    assert "importlib.import_module" in diagnostics_source
+    imports_source = "".join(imports_cell["source"])
+    for required_import in (
+        "import numpy as np",
+        "import pandas as pd",
+        "import scipy",
+        "import lifelines",
+    ):
+        assert required_import in imports_source
     for forbidden_version_term in (
         "__version__",
         "_REFERENCE_VERSIONS",
         "_DEPENDENCY_VERSIONS",
         "versions differ",
         "WARNING: installed dependency versions",
+        "Dependency diagnostics",
     ):
-        assert forbidden_version_term not in diagnostics_source
+        assert forbidden_version_term not in imports_source
     assert "rglob('train.csv')" not in notebook_text
     assert "discover_k01_data_root" not in notebook_text
 
@@ -577,9 +585,9 @@ def test_k01_notebook_actual_execution_on_dynamic_synthetic_fixture() -> None:
         assert result.sample_submission_summary["validated"] is True
         assert result.sample_submission_summary["row_count"] == 5
         assert "USUBJID,prediction" not in stdout
-        assert "Runtime dependency availability check passed: numpy, pandas, scipy, lifelines" in stdout
         assert "Locked K01 and M3 validation configurations verified." in stdout
         assert "Dependency diagnostics (python" not in stdout
+        assert "Runtime dependency availability check passed" not in stdout
         assert "WARNING: installed dependency versions differ" not in stdout
 
 
@@ -641,7 +649,7 @@ def test_k01_11_definitive_kaggle_environment_alignment() -> None:
         "Install dependencies",
         "custom wheelhouses and offline wheel bundles are unnecessary",
         "no runtime pip installation commands",
-        "dependency availability diagnostics",
+        "import required third-party libraries directly",
     ):
         assert required in agents, required
     arch = (REPO_ROOT / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
@@ -665,7 +673,8 @@ def test_k01_11_definitive_kaggle_environment_alignment() -> None:
     notebook_text = _notebook_all_text()
     assert "/kaggle/input/competitions/novartis-breastcancer" in notebook_text
     assert notebook_text.count("Install dependencies") >= 2
-    assert "Runtime dependency availability check passed" in notebook_text
+    assert "Runtime dependency diagnostics" not in notebook_text
+    assert "Runtime dependency availability check passed" not in notebook_text
     assert "WARNING: installed dependency versions differ" not in notebook_text
     # Locked scientific configuration must be unchanged by deployment architecture changes.
     cfg, _ = load_k01_config(REPO_ROOT / "configs" / "k01_calibration.json")

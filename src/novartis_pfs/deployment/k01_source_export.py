@@ -22,18 +22,17 @@ class K01SourceExportError(RuntimeError):
     """Raised when the readable K01 source export cannot be produced safely."""
 
 
-# Ten human-readable notebook sections required for every Kaggle deployment.
+# Nine human-readable notebook sections required for every Kaggle deployment.
 K01_NOTEBOOK_SECTIONS: tuple[tuple[int, str, str], ...] = (
     (1, "configuration", "Configuration and imports"),
-    (2, "dependencies", "Runtime dependency diagnostics"),
-    (3, "data-loading", "Data loading and validation"),
-    (4, "feature-engineering", "Feature engineering"),
-    (5, "development-partition", "Frozen development partition reconstruction"),
-    (6, "preprocessing", "Fold-verified preprocessing"),
-    (7, "model-training", "Ridge Cox model training"),
-    (8, "inference", "Test inference"),
-    (9, "submission", "Submission generation and validation"),
-    (10, "summary", "Aggregate execution summary"),
+    (2, "data-loading", "Data loading and validation"),
+    (3, "feature-engineering", "Feature engineering"),
+    (4, "development-partition", "Frozen development partition reconstruction"),
+    (5, "preprocessing", "Fold-verified preprocessing"),
+    (6, "model-training", "Ridge Cox model training"),
+    (7, "inference", "Test inference"),
+    (8, "submission", "Submission generation and validation"),
+    (9, "summary", "Aggregate execution summary"),
 )
 
 # Explicit section roots. Dependencies of these definitions are discovered from
@@ -62,7 +61,7 @@ K01_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
             ),
         ),
     ),
-    3: (
+    2: (
         ("novartis_pfs.data.loader", ("load_table",)),
         (
             "novartis_pfs.modeling.types",
@@ -92,7 +91,7 @@ K01_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
             ),
         ),
     ),
-    4: (
+    3: (
         (
             "novartis_pfs.features.m5_factory",
             (
@@ -103,13 +102,13 @@ K01_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
             ),
         ),
     ),
-    5: (
+    4: (
         (
             "novartis_pfs.deployment.k01_pipeline",
             ("resolve_development_partition",),
         ),
     ),
-    6: (
+    5: (
         (
             "novartis_pfs.validation.isolation",
             ("FoldIsolationGuard", "FoldSafeTransformer"),
@@ -132,7 +131,7 @@ K01_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
             ),
         ),
     ),
-    7: (
+    6: (
         (
             "novartis_pfs.modeling.models",
             (
@@ -149,13 +148,13 @@ K01_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
             ("fit_k01_production_model",),
         ),
     ),
-    8: (
+    7: (
         (
             "novartis_pfs.deployment.k01_pipeline",
             ("predict_k01_inference",),
         ),
     ),
-    9: (
+    8: (
         (
             "novartis_pfs.deployment.k01_pipeline",
             (
@@ -167,7 +166,7 @@ K01_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
             ),
         ),
     ),
-    10: (
+    9: (
         (
             "novartis_pfs.deployment.k01_pipeline",
             ("run_k01_calibration", "aggregate_run_summary"),

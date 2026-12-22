@@ -1,7 +1,7 @@
 """Deterministic human-readable K01 Kaggle notebook generation and local execution.
 
 The generated notebook consists of ordinary, plain-Python notebook cells organized
-into ten documented sections. Predictive source definitions are exported verbatim
+into nine documented sections. Predictive source definitions are exported verbatim
 from the authoritative local repository with explicit provenance and dependency
 resolution. No compressed payloads, encoded modules or runtime module
 reconstruction are used.
@@ -34,7 +34,7 @@ from novartis_pfs.deployment.k01_source_export import (
 )
 
 K01_NOTEBOOK_SCHEMA = "k01-notebook-provenance-v2"
-K01_NOTEBOOK_GENERATOR_VERSION = "k01-notebook-generator-v3"
+K01_NOTEBOOK_GENERATOR_VERSION = "k01-notebook-generator-v4"
 K01_SOURCE_EXPORTER_VERSION = "k01-readable-source-exporter-v1"
 K01_2_STARTING_COMMIT = "d1ccfa8f7909054848943346e1c97e21b9986816"
 REPORT_DATE = "2026-12-22"
@@ -49,54 +49,48 @@ K01_REQUIRED_RUNTIME_MODULES: tuple[str, ...] = ("numpy", "pandas", "scipy", "li
 
 _SECTION_DESCRIPTIONS: dict[int, str] = {
     1: (
-        "Import the standard-library utilities, define the locked configuration "
-        "helpers, and verify the embedded locked K01 and M3 configuration JSON "
-        "against their SHA-256 hashes. All code in this notebook is plain readable "
-        "Python."
+        "Import the standard-library and required third-party libraries, define the "
+        "locked configuration helpers, and verify the embedded locked K01 and M3 "
+        "configuration JSON against their SHA-256 hashes. Dependency libraries are "
+        "imported directly without version checks. All code in this notebook is plain "
+        "readable Python."
     ),
     2: (
-        "Check availability of `numpy`, `pandas`, `scipy` and `lifelines`, print a "
-        "simple availability diagnostic (no version checks or warnings), then import "
-        "the third-party modules used by the authoritative definitions. Install "
-        "dependencies are configured in Kaggle Notebook Settings; nothing is installed "
-        "at runtime."
-    ),
-    3: (
         "Resolve the competition data root (or explicit local path overrides), load "
         "CSV tables as exact UTF-8 strings, and validate and align the dynamic "
         "cohort without assuming a fixed patient count or identifier list."
     ),
-    4: (
+    3: (
         "Construct the locked `clinical_baseline + ecog` raw feature frame "
         "(30 features) and its inspectable metadata using authoritative feature "
         "definitions. No acquisition-proxy or extra research blocks are added."
     ),
-    5: (
+    4: (
         "Reconstruct the frozen 974-patient development partition and the untouched "
         "172-patient confirmation partition from `train.csv` and the locked M3 "
         "validation configuration, verifying membership and split fingerprints."
     ),
-    6: (
+    5: (
         "Define fold-local preprocessing for the `clinical_value_focused` policy and "
         "isolation guards. Imputation, encoding, filtering and scaling parameters are "
         "fit only on training rows."
     ),
-    7: (
+    6: (
         "Fit the locked B_ECOG Ridge Cox model (`penalizer=0.1`, `l1_ratio=0.0`) on "
         "the frozen development partition using `lifelines`, checking convergence "
         "and fitted coefficient validity."
     ),
-    8: (
+    7: (
         "Predict Cox partial-hazard risk for the dynamic inference cohort, preserving "
         "input row order, exact identifier strings, and the higher-means-higher-risk "
         "prediction direction."
     ),
-    9: (
+    8: (
         "Validate the strict submission contract (exact header, 16-character "
         "identifiers, finite numeric non-Boolean predictions), write UTF-8 CSV, and "
         "validate dynamic `sample_submission.csv` alignment when present."
     ),
-    10: (
+    9: (
         "Execute the end-to-end K01 pipeline, print only the aggregate execution "
         "summary, and confirm that `/kaggle/working/submission.csv` is ready for "
         "manual submission."
@@ -215,7 +209,7 @@ def validate_readable_notebook_cells(cells: list[dict[str, Any]]) -> dict[str, A
         "forbidden_import_nodes": sorted(set(forbidden_imports)),
         "forbidden_dynamic_call_nodes": sorted(set(forbidden_calls)),
         "forbidden_text_pattern_hits": pattern_hits,
-        "all_ten_section_headings_present": all(section_headings_present.values()),
+        "all_section_headings_present": all(section_headings_present.values()),
         "section_headings_present": section_headings_present,
         "no_prohibited_source_mechanisms": (
             not local_project_imports
@@ -366,13 +360,13 @@ def _build_title_markdown() -> str:
             "**Prediction semantics:** Cox partial hazard `exp(linear predictor)`; higher prediction means greater progression risk / shorter expected progression-free survival.",
             "**Output:** `/kaggle/working/submission.csv` with exactly `USUBJID,prediction`, one finite numeric row per dynamic `test.csv` patient.",
             "",
-            "This notebook contains ordinary, inspectable Python source cells organized into ten sections. It contains no raw competition records, patient identifiers, OOF predictions or precomputed test predictions, and uses no compressed/encoded source payloads or runtime module reconstruction.",
+            "This notebook contains ordinary, inspectable Python source cells organized into nine sections. It contains no raw competition records, patient identifiers, OOF predictions or precomputed test predictions, and uses no compressed/encoded source payloads or runtime module reconstruction.",
             "",
             f"**Kaggle environment (K01.1 contract):** internet access is prohibited; competition data root is `{KAGGLE_COMPETITION_DATA_ROOT}` (directory structure identical to local `data/`). Local runs may set `K01_DATA_ROOT` (and optional `K01_INFERENCE_ROOT`, `K01_INFERENCE_SPLIT`, `K01_SUBMISSION_PATH`).",
             "",
             f"**Required dependencies — configure in Kaggle Notebook Settings -> Install dependencies:** {dependencies} (standard library otherwise; XGBoost/GPU are not required). The notebook contains no runtime dependency-installation commands or custom dependency bundles.",
             "",
-            "Owner: run all cells in order, verify the dependency diagnostics and final printed aggregate summary/submission contract, then submit manually.",
+            "Owner: run all cells in order, verify the imports and final printed aggregate summary/submission contract, then submit manually.",
         ]
     )
 
@@ -388,16 +382,36 @@ def _build_section_markdown(section: int, title: str) -> str:
 
 
 def _build_stdlib_imports_cell(exported: K01ReadableSourceExport) -> str:
-    import_lines = set(exported.stdlib_imports)
-    import_lines.update({"import importlib", "import os", "import sys"})
-    module_lines = sorted(line for line in import_lines if line.startswith("import "))
-    from_lines = sorted(line for line in import_lines if line.startswith("from "))
-    body = "\n".join([*module_lines, *from_lines])
-    return (
-        "from __future__ import annotations\n\n"
-        "# Standard-library imports required by exported definitions and notebook diagnostics.\n"
-        f"{body}\n"
+    stdlib_lines = set(exported.stdlib_imports)
+    stdlib_modules = sorted(line for line in stdlib_lines if line.startswith("import "))
+    stdlib_froms = sorted(line for line in stdlib_lines if line.startswith("from "))
+    third_party = set(exported.external_imports)
+    third_party.update(
+        {
+            "import lifelines",
+            "import numpy as np",
+            "import pandas as pd",
+            "import scipy",
+        }
     )
+    third_party_modules = sorted(
+        line for line in third_party if line.startswith("import ")
+    )
+    third_party_froms = sorted(
+        line for line in third_party if line.startswith("from ")
+    )
+    lines = [
+        "from __future__ import annotations",
+        "",
+        "# Standard-library imports required by authoritative definitions.",
+        *stdlib_modules,
+        *stdlib_froms,
+        "",
+        "# Required third-party imports (direct imports, no version checks).",
+        *third_party_modules,
+        *third_party_froms,
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def _build_config_cell(
@@ -428,38 +442,6 @@ def _build_config_cell(
         "    expected_sha256=_EXPECTED_M3_CONFIG_FILE_SHA256,",
         ")",
         "print('Locked K01 and M3 validation configurations verified.')",
-    ]
-    return "\n".join(lines) + "\n"
-
-
-def _build_diagnostics_cell(exported: K01ReadableSourceExport) -> str:
-    lines = [
-        "from __future__ import annotations",
-        "",
-        "import importlib",
-        "",
-        f"_REQUIRED_RUNTIME_MODULES = {list(K01_REQUIRED_RUNTIME_MODULES)!r}",
-        f"_KAGGLE_INSTALL_DEPENDENCIES = {list(KAGGLE_INSTALL_DEPENDENCIES)!r}",
-        "_MISSING_RUNTIME_DEPENDENCIES = []",
-        "for _module_name in _REQUIRED_RUNTIME_MODULES:",
-        "    try:",
-        "        importlib.import_module(_module_name)",
-        "    except Exception as _exc:",
-        "        _MISSING_RUNTIME_DEPENDENCIES.append((_module_name, type(_exc).__name__, str(_exc)))",
-        "if _MISSING_RUNTIME_DEPENDENCIES:",
-        "    raise RuntimeError(",
-        "        'Missing required runtime dependencies: '",
-        "        + ', '.join(name + ' (' + error_type + ': ' + message[:120] + ')' for name, error_type, message in _MISSING_RUNTIME_DEPENDENCIES)",
-        "        + '. Configure them in Kaggle Notebook Settings -> Install dependencies: '",
-        "        + ', '.join(_KAGGLE_INSTALL_DEPENDENCIES)",
-        "        + '. No runtime dependency-installation commands or custom dependency bundles are used.'",
-        "    )",
-        "print(",
-        "    'Runtime dependency availability check passed: ' + ', '.join(_REQUIRED_RUNTIME_MODULES)",
-        ")",
-        "",
-        "# Third-party packages required by the exported authoritative definitions.",
-        *exported.external_imports,
     ]
     return "\n".join(lines) + "\n"
 
@@ -548,7 +530,7 @@ def _build_owner_notes_markdown() -> str:
             "",
             f"1. Configure `{KAGGLE_INSTALL_DEPENDENCIES[0]}`, `{KAGGLE_INSTALL_DEPENDENCIES[1]}`, `{KAGGLE_INSTALL_DEPENDENCIES[2]}` and `{KAGGLE_INSTALL_DEPENDENCIES[3]}` in Kaggle Notebook Settings -> **Install dependencies**. No custom dependencies are needed.",
             f"2. Attach the competition data at `{KAGGLE_COMPETITION_DATA_ROOT}` (structure identical to local `data/`) and select a CPU runtime with internet disabled. Local verification may set `K01_DATA_ROOT` and optional `K01_INFERENCE_ROOT`.",
-            "3. Run all cells from top to bottom. Confirm that cell 2 prints the runtime dependency availability check, the final cell prints an aggregate-only summary with candidate `B_ECOG`, 974 development patients, 30 raw / 39 encoded features, convergence `converged`, and that `/kaggle/working/submission.csv` passes validation.",
+            "3. Run all cells from top to bottom. Confirm that Section 1 imports the required libraries without version checks, the final cell prints an aggregate-only summary with candidate `B_ECOG`, 974 development patients, 30 raw / 39 encoded features, convergence `converged`, and that `/kaggle/working/submission.csv` passes validation.",
             "4. Do not modify the locked model configuration, feature blocks or preprocessing policy based on public leaderboard feedback.",
             "5. The notebook contains no runtime dependency-installation commands or custom dependency bundles. If a dependency, convergence or submission validation check fails, stop and report the error; do not install packages at runtime or substitute another model.",
         ]
@@ -593,8 +575,8 @@ def build_k01_notebook(
                 "k01-s01-imports",
                 _build_stdlib_imports_cell(exported),
                 section=section,
-                role="stdlib_imports",
-                description="Standard-library imports required by exported source definitions and diagnostics.",
+                role="stdlib_and_third_party_imports",
+                description="Standard-library and required third-party imports (no version checks).",
             )
             _add_exported_section_cells(composer, section, exported.sections.get(section, []))
             composer.add_code(
@@ -606,15 +588,7 @@ def build_k01_notebook(
             )
         elif section == 2:
             composer.add_code(
-                "k01-s02-diagnostics",
-                _build_diagnostics_cell(exported),
-                section=section,
-                role="runtime_dependency_diagnostics",
-                description="Runtime dependency availability diagnostic (no version checks) and third-party imports.",
-            )
-        elif section == 3:
-            composer.add_code(
-                "k01-s03-environment",
+                "k01-s02-environment",
                 _build_environment_cell(),
                 section=section,
                 role="environment_and_input_root_adapter",
@@ -623,9 +597,9 @@ def build_k01_notebook(
             _add_exported_section_cells(composer, section, exported.sections.get(section, []))
         else:
             _add_exported_section_cells(composer, section, exported.sections.get(section, []))
-            if section == 10:
+            if section == 9:
                 composer.add_code(
-                    "k01-s10-execute",
+                    "k01-s09-execute",
                     _build_execution_cell(),
                     section=section,
                     role="pipeline_execution_and_aggregate_summary",
@@ -857,7 +831,7 @@ def build_k01_notebook(
             ],
             "kaggle_environment_verified": False,
             "local_environment_verified": "python3.13.7 with pinned local requirements; parity tested",
-            "dependency_availability_diagnostics": True,
+            "runtime_dependency_diagnostics_section_present": False,
             "dependency_version_checks_or_warnings_present": False,
             "runtime_dependency_installation_commands_present": False,
             "custom_dependency_bundles_supported": False,
