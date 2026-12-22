@@ -1,0 +1,3 @@
+# Leaderboard submission log
+
+No Kaggle submissions yet. Notebook generation requires a separately approved K-campaign. Record: submission campaign ID, verified local commit, candidate/feature/config/split IDs, local registry CV + uncertainty and stress results (trial unavailable), notebook hash/commit and equivalence evidence, offline environment, measured runtime/memory, submission contract validation, owner authorization and date, public score, final-selection decision and private score when released. Maximum 3 submissions/day and 2 final submissions. Never use public scores as the sole acceptance evidence.
