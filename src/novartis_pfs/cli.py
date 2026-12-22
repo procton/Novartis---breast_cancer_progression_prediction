@@ -139,6 +139,19 @@ def _build_parser() -> argparse.ArgumentParser:
     m4_parser.add_argument("--m2-audit", default=None)
     m4_parser.add_argument("--m3-robustness-protocol", default=None)
     m4_parser.add_argument("--artifacts-root", default=None)
+
+    m5_parser = subparsers.add_parser(
+        "m5-campaign",
+        help="Run the M5 staged feature-engineering campaign and write aggregate evidence.",
+    )
+    m5_parser.add_argument("--data-root", default="data")
+    m5_parser.add_argument("--reports-dir", default="reports")
+    m5_parser.add_argument("--config", default="configs/m5_feature_engineering.json")
+    m5_parser.add_argument("--m3-config", default=None)
+    m5_parser.add_argument("--m3-manifest", default=None)
+    m5_parser.add_argument("--m2-audit", default=None)
+    m5_parser.add_argument("--m3-robustness-protocol", default=None)
+    m5_parser.add_argument("--artifacts-root", default=None)
     return parser
 
 
@@ -216,6 +229,31 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"champion={summary['champion_model_id']}; "
             f"models={','.join(summary['models_evaluated'])}; "
             f"folds_computed={summary['folds_computed']}; folds_reused={summary['folds_reused']}; "
+            f"primary={summary['primary_metrics']}; "
+            f"local_artifacts={summary['local_artifacts_dir']}"
+        )
+        return 0
+    if args.command == "m5-campaign":
+        from .modeling.m5_runner import run_m5_campaign
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        summary = run_m5_campaign(
+            data_root=args.data_root,
+            reports_dir=args.reports_dir,
+            config_path=args.config,
+            m3_config_path=args.m3_config,
+            m3_manifest_path=args.m3_manifest,
+            m2_audit_path=args.m2_audit,
+            m3_robustness_protocol_path=args.m3_robustness_protocol,
+            artifacts_root=args.artifacts_root,
+        )
+        print(
+            "M5 campaign complete: "
+            f"candidates={','.join(summary['candidate_ids'])}; "
+            f"folds_computed={summary['folds_computed']}; "
+            f"folds_reused_m5={summary['folds_reused_m5']}; "
+            f"folds_materialized_m4_reference={summary['folds_materialized_m4_reference']}; "
             f"primary={summary['primary_metrics']}; "
             f"local_artifacts={summary['local_artifacts_dir']}"
         )

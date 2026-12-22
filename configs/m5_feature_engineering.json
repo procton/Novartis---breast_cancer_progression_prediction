@@ -1,0 +1,596 @@
+{
+  "schema_version": "m5-feature-engineering-config-v1",
+  "starting_checkpoint": "a37a0e027be0d7fdf448bf13f5d154b6b1499699",
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m2_feature_audit_path": "reports/m2_feature_audit.csv",
+    "m2_feature_manifest_path": "reports/m2_feature_space_manifest.json",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json"
+  },
+  "m4_reference": {
+    "config_path": "configs/m4_baselines.json",
+    "cv_results_path": "reports/m4_cv_results.json",
+    "robustness_results_path": "reports/m4_robustness_results.json",
+    "artifacts_root": "artifacts/m4/m4-b86bd9ceb06b28b2",
+    "experiment_fingerprint": "b86bd9ceb06b28b2f0ee3f85735ecaefa8aa3105861028c932424bba459941bf"
+  },
+  "data_root": "data",
+  "local_artifacts_root": "artifacts/m5",
+  "preprocessing": {
+    "version": "m5-preprocessing-v1",
+    "min_raw_support": 5,
+    "min_encoded_support": 5,
+    "constant_tolerance": 1e-12,
+    "scale": true
+  },
+  "nested_selection": {
+    "inner_folds": 3,
+    "inner_metric": "mean_inner_validation_fold_registry_c_index",
+    "tie_tolerance": 1e-12,
+    "tie_break": "lowest simplicity_rank (stronger regularization/simpler model first)",
+    "require_all_inner_folds_valid": true,
+    "outer_validation_used_for_selection": false
+  },
+  "model_grids": {
+    "ridge_default": {
+      "model_kind": "cox",
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 2
+        },
+        {
+          "config_id": "ridge_pen_0.01",
+          "penalizer": 0.01,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 3
+        }
+      ]
+    },
+    "ridge_reference_m4": {
+      "model_kind": "cox",
+      "configs": [
+        {
+          "config_id": "constant_zero",
+          "constant_value": 0.0,
+          "simplicity_rank": 1
+        }
+      ]
+    },
+    "xgboost_stage_d": {
+      "model_kind": "xgboost_cox",
+      "library": "xgboost-cpu==3.5.0",
+      "objective": "survival:cox",
+      "label_convention": "positive label = observed event time; negative label = right-censored time",
+      "prediction_semantics": "hazard ratio scale exp(margin); higher = greater progression risk",
+      "fixed_num_boost_round_no_early_stopping": true,
+      "shared_params": {
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "configs": [
+        {
+          "config_id": "xgb_d2_eta0.05_n100_mcw5",
+          "max_depth": 2,
+          "eta": 0.05,
+          "num_boost_round": 100,
+          "min_child_weight": 5.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "xgb_d3_eta0.05_n100_mcw5",
+          "max_depth": 3,
+          "eta": 0.05,
+          "num_boost_round": 100,
+          "min_child_weight": 5.0,
+          "simplicity_rank": 2
+        }
+      ]
+    },
+    "ridge_m5_discovery": {
+      "model_kind": "cox",
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "l1_ratio": 0.0,
+          "simplicity_rank": 2
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "B01",
+      "stage": "A",
+      "description": "M4 incumbent reference: Ridge Cox on exact F_CLINICAL_BASELINE (m4_compatible; verified checkpoint reuse)",
+      "model_kind": "cox",
+      "feature_space": "F_CLINICAL_BASELINE",
+      "blocks": null,
+      "policy": "m4_compatible",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_default",
+      "reuse_m4_model": "B01"
+    },
+    {
+      "candidate_id": "B02",
+      "stage": "A",
+      "description": "M4 longitudinal challenger reference: Ridge Cox on exact F_SHARED_CORE_V1 (m4_compatible; verified checkpoint reuse)",
+      "model_kind": "cox",
+      "feature_space": "F_SHARED_CORE_V1",
+      "blocks": null,
+      "policy": "m4_compatible",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_default",
+      "reuse_m4_model": "B02"
+    },
+    {
+      "candidate_id": "A_B01_CLINICAL_VALUE",
+      "stage": "A",
+      "description": "B01 clinical baseline under clinical_value_focused missingness policy",
+      "model_kind": "cox",
+      "feature_space": "F_CLINICAL_BASELINE",
+      "blocks": null,
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_default"
+    },
+    {
+      "candidate_id": "A_B01_ACQUISITION_AWARE",
+      "stage": "A",
+      "description": "B01 clinical baseline under explicit acquisition_aware missingness policy",
+      "model_kind": "cox",
+      "feature_space": "F_CLINICAL_BASELINE",
+      "blocks": null,
+      "policy": "acquisition_aware",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_default"
+    },
+    {
+      "candidate_id": "A_B02_CLINICAL_VALUE",
+      "stage": "A",
+      "description": "B02 legacy shared core under clinical_value_focused policy (no generic longitudinal missing indicators)",
+      "model_kind": "cox",
+      "feature_space": "F_SHARED_CORE_V1",
+      "blocks": null,
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_default"
+    },
+    {
+      "candidate_id": "A_B02_ACQUISITION_AWARE",
+      "stage": "A",
+      "description": "B02 legacy shared core under explicit acquisition_aware policy",
+      "model_kind": "cox",
+      "feature_space": "F_SHARED_CORE_V1",
+      "blocks": null,
+      "policy": "acquisition_aware",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_default"
+    },
+    {
+      "candidate_id": "B_ECOG",
+      "stage": "B",
+      "description": "Clinical baseline + ECOG block",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_VITALS",
+      "stage": "B",
+      "description": "Clinical baseline + vital signs block",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "vitals"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_QS1",
+      "stage": "B",
+      "description": "Clinical baseline + general QoL QS1 block",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "qs1"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_QS2",
+      "stage": "B",
+      "description": "Clinical baseline + breast-cancer-specific QoL QS2 block",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "qs2"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_ECG",
+      "stage": "B",
+      "description": "Clinical baseline + shared ECG block",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "ecg"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_PRIORMED",
+      "stage": "B",
+      "description": "Clinical baseline + PriorMED conflict-aware block",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "prior_med"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_PRIORRAD",
+      "stage": "B",
+      "description": "Clinical baseline + PriorRAD conflict-aware block",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "prior_rad"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_PRIORSUR",
+      "stage": "B",
+      "description": "Clinical baseline + PriorSUR conflict-aware block",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "prior_sur"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_SAFETY",
+      "stage": "B",
+      "description": "Clinical baseline + compact SAE/CTC safety summary block (explicit acquisition-sensitive)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "safety"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_MEDICAL_HISTORY",
+      "stage": "B",
+      "description": "Clinical baseline + compact medical history summary block (explicit acquisition-sensitive)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "medical_history"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_CONCOMITANT_MED",
+      "stage": "B",
+      "description": "Clinical baseline + compact concomitant medication summary block (explicit acquisition-sensitive)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "concomitant_med"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "B_CLINICAL_ENHANCEMENTS",
+      "stage": "B",
+      "description": "Clinical baseline + clinical baseline enhancements (F_CLINICAL_V2)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "C_LONGITUDINAL_V2",
+      "stage": "C",
+      "description": "Combined clinical + value-focused longitudinal representation (F_LONGITUDINAL_VALUE_V2)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "vitals",
+        "qs1",
+        "qs2",
+        "ecg"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "C_PRIOR_HISTORY_V1",
+      "stage": "C",
+      "description": "Combined clinical + prior treatment history representation (F_PRIOR_HISTORY_V1)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "prior_med",
+        "prior_rad",
+        "prior_sur"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "C_SHARED_TRANSFER_V2",
+      "stage": "C",
+      "description": "Combined transfer-oriented clinical-value representation (F_SHARED_TRANSFER_V2, clinical_value_focused)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "vitals",
+        "qs1",
+        "qs2",
+        "ecg",
+        "prior_med",
+        "prior_rad",
+        "prior_sur"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "C_SAFETY_HISTORY_V1",
+      "stage": "C",
+      "description": "Combined clinical + explicit acquisition-sensitive safety/medical-history/concomitant-med representation (F_SAFETY_HISTORY_V1, acquisition_aware)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "safety",
+        "medical_history",
+        "concomitant_med"
+      ],
+      "policy": "acquisition_aware",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "C_ACQUISITION_EXTENDED_V1",
+      "stage": "C",
+      "description": "Combined extended acquisition-aware representation (F_ACQUISITION_EXTENDED_V1, acquisition_aware; diagnostic space)",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "vitals",
+        "qs1",
+        "qs2",
+        "ecg",
+        "prior_med",
+        "prior_rad",
+        "prior_sur",
+        "safety",
+        "medical_history",
+        "concomitant_med",
+        "acquisition"
+      ],
+      "policy": "acquisition_aware",
+      "winsorize_quantiles": null,
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "C_SHARED_TRANSFER_WINSORIZED",
+      "stage": "C",
+      "description": "F_SHARED_TRANSFER_V2 with fold-local training 1%/99% numeric winsorization sensitivity",
+      "model_kind": "cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "vitals",
+        "qs1",
+        "qs2",
+        "ecg",
+        "prior_med",
+        "prior_rad",
+        "prior_sur"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": [
+        0.01,
+        0.99
+      ],
+      "grid_name": "ridge_m5_discovery"
+    },
+    {
+      "candidate_id": "D_XGB_LONGITUDINAL_V2",
+      "stage": "D",
+      "description": "Limited regularized XGBoost native survival:cox cross-check on F_LONGITUDINAL_VALUE_V2 (clinical_value_focused)",
+      "model_kind": "xgboost_cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "vitals",
+        "qs1",
+        "qs2",
+        "ecg"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "xgboost_stage_d"
+    },
+    {
+      "candidate_id": "D_XGB_SHARED_TRANSFER_V2",
+      "stage": "D",
+      "description": "Limited regularized XGBoost native survival:cox cross-check on F_SHARED_TRANSFER_V2 (clinical_value_focused)",
+      "model_kind": "xgboost_cox",
+      "feature_space": null,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "vitals",
+        "qs1",
+        "qs2",
+        "ecg",
+        "prior_med",
+        "prior_rad",
+        "prior_sur"
+      ],
+      "policy": "clinical_value_focused",
+      "winsorize_quantiles": null,
+      "grid_name": "xgboost_stage_d"
+    }
+  ],
+  "bootstrap": {
+    "n_resamples": 2000,
+    "seed": 3201,
+    "comparison_policy": "all complete candidates paired against B01 and B02 where applicable; B02 vs B01 explicitly included; common patient weights across all candidates/repeats; fixed OOF predictions only"
+  },
+  "robustness": {
+    "models": [
+      "B01",
+      "B02",
+      "A_B01_CLINICAL_VALUE",
+      "A_B01_ACQUISITION_AWARE",
+      "A_B02_CLINICAL_VALUE",
+      "A_B02_ACQUISITION_AWARE",
+      "C_LONGITUDINAL_V2",
+      "C_PRIOR_HISTORY_V1",
+      "C_SHARED_TRANSFER_V2",
+      "C_SAFETY_HISTORY_V1",
+      "C_ACQUISITION_EXTENDED_V1",
+      "C_SHARED_TRANSFER_WINSORIZED",
+      "D_XGB_LONGITUDINAL_V2",
+      "D_XGB_SHARED_TRANSFER_V2"
+    ],
+    "scenarios_evaluated": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent"
+    ],
+    "S03": {
+      "status": "evaluated_separately_as_input_ablation_and_retrained_without_acquisition",
+      "input_ablation": "clean-fitted model/preprocessing; acquisition/availability-sensitive encoded columns set to training mean (0 scaled) on held-out validation inputs",
+      "retrained_without_acquisition_pairs": [
+        [
+          "A_B01_CLINICAL_VALUE",
+          "A_B01_ACQUISITION_AWARE"
+        ],
+        [
+          "A_B02_CLINICAL_VALUE",
+          "A_B02_ACQUISITION_AWARE"
+        ],
+        [
+          "C_SHARED_TRANSFER_V2",
+          "C_ACQUISITION_EXTENDED_V1"
+        ]
+      ]
+    },
+    "subgroup_adequacy_rule": {
+      "n_patients_min": 100,
+      "events_min": 30,
+      "censored_min": 30,
+      "require_positive_comparable_pairs": true
+    },
+    "subgroup_development_only": true,
+    "perturbation_scope": "outer-validation held-out input records only; clean-fitted outer-training preprocessing/model reused; outcomes unchanged; no preprocessing refit on stressed validation",
+    "protocol_reference": "reports/m3_robustness_protocol.json"
+  },
+  "reporting": {
+    "primary_metric": "mean over repeats of per-repeat mean outer-fold registry C-index",
+    "sensitivity_metric": "comparable-pair-count-weighted within-fold registry C-index",
+    "unavailable_trial_performance": true,
+    "no_mandatory_promotion_threshold": true
+  }
+}

@@ -43,6 +43,11 @@ uv pip install --python .venv/bin/python -e ".[test]"
   --reports-dir reports \
   --config configs/m4_baselines.json
 .venv/bin/python scripts/run_m4_campaign.py
+.venv/bin/novartis-pfs m5-campaign \
+  --data-root data \
+  --reports-dir reports \
+  --config configs/m5_feature_engineering.json
+.venv/bin/python scripts/run_m5_campaign.py
 ```
 
 `inventory` validates all 19 expected CSV files, exact string IDs (16-character lowercase hex format), schema/header presence, Day-99 feature-day bounds, train target validity/finiteness (`PROGRESS` valid 0/1; `PROGRESSDAY` finite >99), cross-split ID overlap, supplemental ID membership and the numeric submission schema fixture. It reports aggregate counts only, never patient IDs, and exits non-zero on errors. Duplicate candidate visit keys are reported as warnings and preserved (not deduplicated).
@@ -53,9 +58,11 @@ uv pip install --python .venv/bin/python -e ".[test]"
 
 `m4-campaign` runs the checkpointed M4 nested survival baseline campaign on the frozen M3 development partition only: deterministic `F_CLINICAL_BASELINE` / `F_SHARED_CORE_V1` feature factory, fold-local preprocessing, B00 constant risk, B01/B02 Ridge Cox, B03 Elastic Net Cox and B04 XGBoost native Cox. Patient-level OOF predictions/checkpoints stay in ignored `artifacts/m4/`; committed evidence is aggregate only (`reports/M4_baseline_campaign.md`, comparison/CV/paired/robustness/feature/champion JSON/CSV). The reserved confirmation partition is not accessed.
 
+`m5-campaign` runs the checkpointed M5 staged feature-engineering campaign on the same frozen development partition: modular M5 feature blocks/versioned spaces, `m4_compatible` / `clinical_value_focused` / `acquisition_aware` missingness policies, Stage A policy comparisons, Stage B block ablations, Stage C bounded combinations, Stage D limited XGBoost cross-check, paired patient-level bootstrap vs B01/B02, robustness and separate S03 input-ablation vs retrained-without-acquisition diagnostics, and S06 subgroup diagnostics. It reuses verified M4 B01/B02 checkpoints after checksum/fingerprint verification. Patient-level OOF/checkpoints stay in ignored `artifacts/m5/`; committed evidence is aggregate only (`reports/M5_feature_engineering.md`, manifests/comparisons/paired/robustness/recommendations JSON/CSV). The confirmation partition is not accessed and B01 remains incumbent pending Architect review.
+
 ## Status and next step
 
-M1 initialization, M2 data intelligence, M3 validation framework and M4 baseline campaign are complete and awaiting Architect review / Owner authorization before M5. No confirmation performance was accessed, no Kaggle notebook has been generated, and no submission has been made. See `reports/M1_initialization.md`, `reports/M2_data_intelligence.md`, `reports/M3_validation_framework.md`, `reports/M4_baseline_campaign.md` and `docs/STATUS.md`.
+M1 initialization, M2 data intelligence, M3 validation framework, M4 baseline campaign and M5 advanced feature engineering are complete and awaiting Architect review / Owner authorization before M6. No confirmation performance was accessed, no Kaggle notebook has been generated, and no submission has been made. See `reports/M1_initialization.md`, `reports/M2_data_intelligence.md`, `reports/M3_validation_framework.md`, `reports/M4_baseline_campaign.md`, `reports/M5_feature_engineering.md` and `docs/STATUS.md`.
 
 ## Roles
 
