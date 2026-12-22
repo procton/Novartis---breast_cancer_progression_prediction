@@ -1,65 +1,80 @@
-# K01 — Offline dependency compatibility report
+# K01 — Offline dependency compatibility report (K01.1 Kaggle environment alignment)
 
 Date: 2026-12-22
 Scope: code-only K01 notebook (`notebooks/k01_ecog_calibration.ipynb`) and local inference CLI for locked candidate B_ECOG (Ridge Cox, `clinical_baseline + ecog`).
 
+## Definitive Kaggle execution environment (permanent)
+
+Per Owner/Architect K01.1 authority, the Kaggle runtime contract is:
+
+1. **Internet access is prohibited.**
+2. **Competition data root:** `/kaggle/input/competitions/novartis-breastcancer`.
+3. Its directory structure is identical to the local repository's `data/` directory (`train.csv`, `test.csv`, `train/` and `test/` with the eight supplementary table pairs).
+4. **Dependencies are configured through Kaggle's "Install dependencies" section.**
+5. **Custom wheelhouses and offline wheel bundles are unnecessary.**
+
+The generated notebook defaults to that exact competition data root. Local runs preserve configurable local data paths via `K01_DATA_ROOT` (and optional `K01_INFERENCE_ROOT`, `K01_INFERENCE_SPLIT`, `K01_SUBMISSION_PATH`). The notebook contains **no runtime pip installation commands and no wheelhouse/dependency-bundle management**; it makes no network calls. If a required package is unavailable, it stops with an actionable error instructing configuration in Kaggle's "Install dependencies" section.
+
 ## Minimum runtime imports used by the notebook
 
-The notebook intentionally imports only:
+The notebook imports only:
 
-- Python standard library (`base64`, `hashlib`, `json`, `os`, `pathlib`, `shutil`, `subprocess`, `sys`, `tempfile`, `zlib`, etc.)
+- Python standard library (`base64`, `hashlib`, `importlib`, `json`, `os`, `pathlib`, `sys`, `tempfile`, `zlib`, etc.)
 - `numpy`
 - `pandas`
 - `scipy`
 - `lifelines` (specifically `lifelines.CoxPHFitter` via the bundled authoritative `models.py`)
 
-Research/modeling-only dependencies such as `xgboost`, `xgboost-cpu`, GPU libraries, `torch`, `tensorflow` and `scikit-learn` are **not** required or imported by the K01 notebook. The K01 fit/predict path is CPU-only and does not need a GPU.
+`xgboost`, `xgboost-cpu`, GPU libraries, `torch`, `tensorflow` and `scikit-learn` are **not** required or imported by the K01 notebook. The K01 fit/predict path is CPU-only.
 
-## Verified local environment (authoritative parity environment)
+## Dependencies required in Kaggle's "Install dependencies" section
+
+Configure these packages in Kaggle Notebook Settings → **Install dependencies** (exact local-parity reference pins):
+
+```text
+numpy==2.5.5
+pandas==2.3.3
+scipy==1.18.1
+lifelines==0.30.3
+```
+
+Notes:
+
+- `lifelines` is the additional dependency beyond the standard Kaggle numeric stack; the pinned set above matches the authoritative local parity environment.
+- `lifelines==0.30.3` metadata requires `pandas<3.0,>=2.1`, so pinning `pandas==2.3.3` avoids a version mismatch; `scipy==1.18.1` and `numpy==2.5.5` are compatible with the local environment.
+- No custom wheelhouse, no offline wheel bundle and no runtime installation are needed or present; dependencies are supplied solely through Kaggle's "Install dependencies" mechanism.
+- The notebook prints explicit dependency availability/version diagnostics at startup and warns if installed versions differ from the pinned reference set.
+
+## Verified environments and evidence
+
+### Authoritative local parity environment
 
 - Python `3.13.7`
-- `numpy==2.5.5`
-- `pandas==2.3.3`
-- `scipy==1.18.1`
-- `lifelines==0.30.3`
-- Local notebook cell execution and local-vs-notebook parity: **PASS**, with raw feature values exact (max abs diff 0.0), missingness masks exact, encoded feature values max abs diff 0.0, model parameter max abs diff 0.0, prediction max abs diff 0.0, identical prediction ranks, identical submission file IDs/order, and a 37-row dynamic synthetic inference fixture max abs diff 0.0.
-- Local production fit + inference smoke test: ~2.4 s wall, peak RSS ~163 MiB (measured on the local host).
+- `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`, `lifelines==0.30.3`
+- Regenerated K01.1 notebook local execution and local-vs-notebook parity: **PASS** — raw feature values max abs diff 0.0, missingness masks exact, encoded features max abs diff 0.0, model parameters max abs diff 0.0, predictions max abs diff 0.0, identical ranks, identical submission ID order, 37-row synthetic fixture max abs diff 0.0. Predictions are identical to the pre-K01.1 notebook under the same runtime environment.
+- Local production fit + inference smoke: ~2.4 s wall, peak RSS ~163 MiB.
 
-## Additional cross-version functional compatibility check
+### Additional cross-version functional check (not exact parity, not Kaggle)
 
-A clean Python `3.12.12` virtual environment was created and installed with only the minimum runtime dependency families; the notebook was executed unchanged with internet-independent embedded source code and real local training/test files:
+Clean Python `3.12.12` virtual environment with only the minimum runtime dependency families:
 
-- `numpy==2.5.5`
-- `pandas==3.1.2`
-- `scipy==1.18.1`
-- `lifelines==0.30.0`
-- Transitive pure-Python dependencies installed by `lifelines`: `autograd`, `autograd-gamma`, `formulaic`, `interface-meta`, `matplotlib`.
+- `numpy==2.5.5`, `pandas==3.1.2`, `scipy==1.18.1`, `lifelines==0.30.0` (transitive `autograd`, `autograd-gamma`, `formulaic`, `interface-meta`, `matplotlib`).
 
-Observed result: the notebook executed end-to-end, fitted the locked B_ECOG model convergently, generated finite positive predictions for the dynamic test cohort, wrote a valid submission file and printed the aggregate summary. This is a **functional smoke test**, not a claim of exact local-parity or Kaggle verification. Note: `lifelines==0.30.0` metadata declares `pandas<3.0,>=2.1`, while the clean Python 3.12 environment resolved `pandas==3.1.2`; execution succeeded, but this version mismatch reinforces that actual Kaggle compatibility must be verified by the Owner's manual execution.
+Observed: notebook executed end-to-end, converged, generated finite positive predictions and passed submission validation. This is a functional smoke test only; the `lifelines 0.30.0` metadata declares `pandas<3.0` while pandas 3.1.2 was installed, reinforcing the recommendation to use the pinned Kaggle dependency set above.
 
-## Expected versus actually verified Kaggle compatibility
-
-| Item | Expected on Kaggle | Actually verified here |
+| Item | Definitive Kaggle contract | Actually verified here |
 |---|---|---|
-| Python | Kaggle default Python 3.12 image | Local Python 3.13.7 (exact parity) and clean Python 3.12.12 (functional smoke only) |
-| `numpy`, `pandas`, `scipy` | Expected preinstalled in Kaggle base image | Preinstalled/verified in local environments only |
-| `lifelines` | May or may not be preinstalled in the current Kaggle base image | Verified locally in both clean environments; **not verified on Kaggle** |
-| `xgboost` / GPU | Not required | Notebook deliberately does not import them |
-| Internet access | Disabled during competition execution | Notebook makes no network calls and does not attempt internet installation |
-| Runtime budget | Competition allows up to 9 hours | Local production fit+inference is seconds; actual Kaggle runtime not yet measured |
+| Internet | Prohibited; no network calls | Notebook contains no network calls; no runtime installer |
+| Data root | `/kaggle/input/competitions/novartis-breastcancer` | Default string/contract tested; local parity uses `K01_DATA_ROOT` override |
+| Directory structure | Identical to local `data/` | Local `data/` structure verified; notebook validates required files/dirs dynamically |
+| Dependencies | Kaggle "Install dependencies" section | Local pinned env exact parity; clean Python 3.12 functional smoke only |
+| Wheelhouses / offline bundles | Unnecessary; not present | No wheelhouse/offline-bundle code present in notebook |
+| `lifelines` availability | Supplied via Install dependencies | Verified locally in both Python 3.13 and 3.12 envs; **actual Kaggle runtime not verified** |
+| `xgboost` / GPU | Not required | Intentionally not imported |
+| Runtime | 9-hour competition limit | Local fit+inference seconds; actual Kaggle runtime unverified |
 
 **No claim of actual Kaggle environment verification is made until the Owner executes the notebook there.**
 
-## Offline dependency fallback mechanism (Owner authorization required)
-
-The notebook begins with a dependency check. If `numpy`, `pandas`, `scipy` and `lifelines` import successfully, no installation occurs. If one is missing (most likely `lifelines`), the notebook:
-
-1. Checks for an Owner-approved local wheelhouse directory at `K01_OFFLINE_WHEEL_DIR` or default `/kaggle/input/k01-offline-wheels`.
-2. If present, runs only an offline install command (`python -m pip install --no-index --find-links <wheelhouse> <missing packages>`), with no internet lookup.
-3. If absent, fails loudly with an actionable message; it does not attempt network installation or substitute another algorithm/model.
-
-No external wheelhouse dataset has been adopted, downloaded into the repository, or attached to a Kaggle notebook by this milestone. If the current Kaggle image lacks `lifelines`, the Owner/Architect must explicitly authorize a compliant offline wheelhouse (e.g., a private/approved Kaggle input dataset containing compatible `lifelines` and required transitive wheels for Kaggle's Python version, respecting competition rules and licensing, especially any sponsor internal business-use constraints). The required likely wheel set is `lifelines` plus any missing transitive packages (`autograd`, `autograd-gamma`, `formulaic`, `interface-meta`, `matplotlib`; `numpy`/`pandas`/`scipy` only if absent), matched to Kaggle's Python ABI/version. Do not use public external datasets without documented eligibility, licensing, provenance, overlap/leakage assessment and Owner approval.
-
 ## Operational stop condition
 
-If the Owner's Kaggle execution reports a missing dependency, incompatible package error, failed convergence or submission validation failure: stop, preserve the error message and runtime environment details (aggregate/technical only, no patient rows), and report to the Architect/Owner. Do not modify the model configuration, feature blocks, preprocessing policy, or attempt internet installation.
+If the Owner's Kaggle execution reports a missing dependency, version/diagnostic warning, import failure, non-convergence or submission validation failure: stop, preserve the diagnostic/version output and aggregate execution details (no patient rows), and report to the Architect/Owner. Configure dependencies only through Kaggle's "Install dependencies" section; do not add wheelhouse logic, do not access the internet and do not modify the locked model/features/preprocessing or substitute another model.

@@ -187,15 +187,66 @@ def test_k01_notebook_provenance_code_only_and_regeneration(k01_config: dict) ->
     assert policy["credentials_or_tokens_embedded"] is False
     assert policy["external_internet_runtime_access_required"] is False
     dynamic = prov["dynamic_inference_contract"]
+    assert dynamic["default_kaggle_competition_data_root"] == (
+        "/kaggle/input/competitions/novartis-breastcancer"
+    )
+    assert dynamic["local_data_root_override_env"] == "K01_DATA_ROOT"
+    assert dynamic["local_inference_root_override_env"] == "K01_INFERENCE_ROOT"
     assert dynamic["test_patient_count_hardcoded"] is False
     assert dynamic["patient_identities_hardcoded"] is False
     assert dynamic["hidden_test_cohort_size_assumed"] is False
     assert dynamic["supplementary_tables_read_dynamically"] is True
+    assert dynamic["exact_id_string_preservation"] is True
+    assert dynamic["internet_access_prohibited"] is True
     manifest = prov["runtime_dependency_manifest"]
-    assert set(manifest["required"]) == {"numpy", "pandas", "scipy", "lifelines"}
-    assert "xgboost" in manifest["intentionally_absent"]
-    assert manifest["internet_install_attempted"] is False
+    assert set(manifest["required_packages"]) == {"numpy", "pandas", "scipy", "lifelines"}
+    assert manifest["pinned_versions_reference"] == {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "lifelines": "0.30.3",
+    }
+    assert manifest["configured_via_kaggle_install_dependencies"] is True
+    assert manifest["availability_and_version_diagnostics"] is True
+    assert manifest["runtime_dependency_installation_commands_present"] is False
+    assert manifest["custom_dependency_bundles_supported"] is False
+    assert manifest["runtime_install_attempted"] is False
+    assert manifest["internet_access_required"] is False
     assert manifest["kaggle_environment_verified"] is False
+    assert "lifelines==0.30.3" in manifest["kaggle_install_dependencies_documentation"]
+    # Generated notebook uses exact Kaggle root by default, preserves local override,
+    # documents Install dependencies, prints diagnostics, and has no runtime installer.
+    non_module_text = "\n".join(
+        "".join(cell["source"])
+        for cell in nb["cells"]
+        if "_MODULE_B64" not in "".join(cell["source"])
+    )
+    assert "/kaggle/input/competitions/novartis-breastcancer" in non_module_text
+    assert "K01_DATA_ROOT" in non_module_text
+    assert "K01_INFERENCE_ROOT" in non_module_text
+    assert "Install dependencies" in non_module_text
+    assert "Dependency diagnostics" in non_module_text
+    for required_spec in (
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "scipy==1.18.1",
+        "lifelines==0.30.3",
+    ):
+        assert required_spec in non_module_text
+    for forbidden in (
+        "pip install",
+        "python -m pip",
+        "--find-links",
+        "--no-index",
+        "subprocess",
+        "wheelhouse",
+        "offline_wheel",
+        "K01_OFFLINE_WHEEL_DIR",
+    ):
+        assert forbidden.lower() not in non_module_text.lower(), forbidden
+    # The only recursive root search is removed; out-of-root search is not present.
+    assert "rglob('train.csv')" not in non_module_text
+    assert "discover_k01_data_root" not in non_module_text
     # Regeneration is deterministic and matches committed notebook byte-for-byte.
     with tempfile.TemporaryDirectory(prefix="k01_regen_") as tmp:
         nb_tmp = Path(tmp) / "nb.ipynb"
@@ -220,6 +271,10 @@ def test_k01_local_notebook_parity_evidence() -> None:
     assert parity["schema_version"] == "k01-local-notebook-parity-v1"
     assert parity["parity_status"] == "PASS"
     assert parity["provenance_sha256_matches_notebook"] is True
+    prov = json.loads(
+        (REPORTS / "k01_notebook_provenance.json").read_text(encoding="utf-8")
+    )
+    assert parity["notebook_sha256"] == prov["notebook_sha256"] == sha256_file(NOTEBOOK)
     assert parity["all_embedded_module_hashes_match"] is True
     assert parity["training_membership_parity"]["development_patients"] == 974
     assert parity["training_membership_parity"]["development_membership_sha256_equal"] is True
@@ -360,3 +415,55 @@ def test_k01_reports_have_no_patient_ids_and_preserve_frozen_references() -> Non
     assert m5_cv["models"]["B_ECOG"]["summary"]["primary_mean_outer_fold_c_index"] == pytest.approx(
         0.626551790741, abs=1e-12
     )
+
+
+def test_k01_11_definitive_kaggle_environment_alignment() -> None:
+    if not (DATA_ROOT / "train.csv").is_file():
+        pytest.skip("local authorized competition data not present")
+    agents = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    for required in (
+        "/kaggle/input/competitions/novartis-breastcancer",
+        "Internet access is prohibited",
+        "Install dependencies",
+        "custom wheelhouses and offline wheel bundles are unnecessary",
+        "no runtime pip installation commands",
+        "dependency availability and version diagnostics",
+    ):
+        assert required in agents, required
+    arch = (REPO_ROOT / "docs" / "ARCHITECTURE.md").read_text(encoding="utf-8")
+    decisions = (REPO_ROOT / "docs" / "DECISIONS.md").read_text(encoding="utf-8")
+    validation = (REPO_ROOT / "docs" / "VALIDATION.md").read_text(encoding="utf-8")
+    offline = (REPORTS / "K01_offline_dependency_report.md").read_text(encoding="utf-8")
+    readiness = (REPORTS / "K01_calibration_readiness.md").read_text(encoding="utf-8")
+    for name, text in (
+        ("ARCHITECTURE", arch),
+        ("DECISIONS", decisions),
+        ("VALIDATION", validation),
+        ("offline report", offline),
+        ("readiness report", readiness),
+    ):
+        assert "/kaggle/input/competitions/novartis-breastcancer" in text, name
+        assert "Install dependencies" in text, name
+        assert "lifelines==0.30.3" in text, name
+    assert "no runtime pip installation commands" in arch.lower()
+    assert "custom wheelhouses and offline wheel bundles are unnecessary" in offline.lower()
+    assert "no runtime pip installation commands" in offline.lower()
+    nb = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+    non_module_text = "\n".join(
+        "".join(cell["source"])
+        for cell in nb["cells"]
+        if "_MODULE_B64" not in "".join(cell["source"])
+    )
+    assert "/kaggle/input/competitions/novartis-breastcancer" in non_module_text
+    assert non_module_text.count("Install dependencies") >= 2
+    assert "Dependency diagnostics" in non_module_text
+    # Locked scientific configuration must be unchanged by K01.1 environment alignment.
+    cfg, _ = load_k01_config(REPO_ROOT / "configs" / "k01_calibration.json")
+    assert cfg["candidate_id"] == "B_ECOG"
+    assert cfg["feature_blocks"] == ["clinical_baseline", "ecog"]
+    assert cfg["raw_feature_count"] == 30
+    assert cfg["missingness_policy"] == "clinical_value_focused"
+    assert cfg["model"]["penalizer"] == 0.1
+    assert cfg["model"]["l1_ratio"] == 0.0
+    assert cfg["production_training"]["fit_partition"] == "frozen_development_partition"
+    assert cfg["validation"]["development_partition_size"] == 974

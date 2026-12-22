@@ -3,10 +3,10 @@
   "date": "2026-12-22",
   "starting_checkpoint": "449abfb3bef342ba986bf9b76cce438da8c066f4",
   "candidate_id": "B_ECOG",
-  "generator_version": "k01-notebook-generator-v1",
+  "generator_version": "k01-notebook-generator-v2",
   "notebook_path": "notebooks/k01_ecog_calibration.ipynb",
-  "notebook_sha256": "5a5a22679fd6a5c8327c0cb567a4bfab980ded13e83d52a0c7c651f00de65506",
-  "notebook_size_bytes": 168375,
+  "notebook_sha256": "8711705585671c765b7ff087a9a8211d7144d26460810d7d3a6e7d2c5e7e866b",
+  "notebook_size_bytes": 170775,
   "code_only": true,
   "notebook_has_outputs": false,
   "execution_counts_present": false,
@@ -146,21 +146,36 @@
     "external_internet_runtime_access_required": false
   },
   "dynamic_inference_contract": {
+    "default_kaggle_competition_data_root": "/kaggle/input/competitions/novartis-breastcancer",
+    "competition_data_root_structure": "identical to local data/ directory (train.csv, test.csv, train/ and test/ each with eight supplementary table pairs)",
+    "local_data_root_override_env": "K01_DATA_ROOT",
+    "local_inference_root_override_env": "K01_INFERENCE_ROOT",
+    "local_inference_split_override_env": "K01_INFERENCE_SPLIT",
+    "local_submission_path_override_env": "K01_SUBMISSION_PATH",
     "test_patient_count_hardcoded": false,
     "patient_identities_hardcoded": false,
     "hidden_test_cohort_size_assumed": false,
     "supplementary_tables_read_dynamically": true,
     "empty_or_sparse_tables_supported": true,
     "exact_id_string_preservation": true,
-    "output_path": "/kaggle/working/submission.csv"
+    "output_path": "/kaggle/working/submission.csv",
+    "internet_access_prohibited": true
   },
   "runtime_dependency_manifest": {
-    "required": [
+    "required_packages": [
       "numpy",
       "pandas",
       "scipy",
       "lifelines"
     ],
+    "pinned_versions_reference": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "lifelines": "0.30.3"
+    },
+    "kaggle_install_dependencies_documentation": "Configure in Kaggle Notebook Settings -> Install dependencies: numpy==2.5.5, pandas==2.3.3, scipy==1.18.1, lifelines==0.30.3",
+    "configured_via_kaggle_install_dependencies": true,
     "intentionally_absent": [
       "xgboost",
       "xgboost-cpu",
@@ -169,10 +184,12 @@
       "sklearn"
     ],
     "kaggle_environment_verified": false,
-    "local_environment_verified": "python3.13.7 with pinned local requirements; offline mechanism tested",
-    "offline_wheelhouse_fallback_dir_env": "K01_OFFLINE_WHEEL_DIR",
-    "offline_wheelhouse_default_path": "/kaggle/input/k01-offline-wheels",
-    "internet_install_attempted": false
+    "local_environment_verified": "python3.13.7 with pinned local requirements; parity tested",
+    "availability_and_version_diagnostics": true,
+    "runtime_dependency_installation_commands_present": false,
+    "custom_dependency_bundles_supported": false,
+    "runtime_install_attempted": false,
+    "internet_access_required": false
   },
   "source_provenance": {
     "repository_commit": "449abfb3bef342ba986bf9b76cce438da8c066f4",
