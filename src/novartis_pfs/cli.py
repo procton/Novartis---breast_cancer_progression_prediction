@@ -176,6 +176,17 @@ def _build_parser() -> argparse.ArgumentParser:
     k01_parser.add_argument("--config", default="configs/k01_calibration.json")
     k01_parser.add_argument("--validation-config", default="configs/m3_validation.json")
     k01_parser.add_argument("--output", default="artifacts/k01/local_submission.csv")
+
+    k02_parser = subparsers.add_parser(
+        "k02-infer",
+        help="Fit locked K02 C1_AFT_XGB_ECOG model on development partition and generate validated local inference submission.",
+    )
+    k02_parser.add_argument("--data-root", default="data")
+    k02_parser.add_argument("--inference-root", default=None)
+    k02_parser.add_argument("--inference-split", default="test")
+    k02_parser.add_argument("--config", default="configs/k02_calibration.json")
+    k02_parser.add_argument("--validation-config", default="configs/m3_validation.json")
+    k02_parser.add_argument("--output", default="artifacts/k02/local_submission.csv")
     return parser
 
 
@@ -338,6 +349,37 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         summary = aggregate_run_summary(result)
         print("K01 local inference complete:")
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+    if args.command == "k02-infer":
+        import json
+        from pathlib import Path
+
+        from .deployment.k02_pipeline import (
+            aggregate_run_summary,
+            load_k02_config,
+            load_validation_config_text_file,
+            run_k02_calibration,
+        )
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        k02_config, _ = load_k02_config(args.config)
+        _, _, _m3_sha = load_validation_config_text_file(
+            args.validation_config,
+            expected_sha256=str(k02_config["validation"]["m3_config_sha256"]),
+        )
+        validation_raw = Path(args.validation_config).read_text(encoding="utf-8")
+        result = run_k02_calibration(
+            data_root=args.data_root,
+            k02_config=k02_config,
+            validation_config_raw_text=validation_raw,
+            inference_root=args.inference_root or args.data_root,
+            inference_split=args.inference_split,
+            output_path=args.output,
+        )
+        summary = aggregate_run_summary(result)
+        print("K02 local inference complete:")
         print(json.dumps(summary, indent=2, sort_keys=True))
         return 0
     parser.error(f"Unknown command: {args.command}")

@@ -1,0 +1,251 @@
+{
+  "schema_version": "k02-calibration-config-v1",
+  "starting_checkpoint": "3a44841ddb71db028fb52d0e19cbd43dce128482",
+  "candidate_id": "C1_AFT_XGB_ECOG",
+  "locked_configuration_id": "aft_d2_eta0.05_n100",
+  "model": {
+    "family": "xgboost_aft",
+    "library": "xgboost-cpu",
+    "library_version": "3.5.0",
+    "library_module": "xgboost",
+    "library_pin_local": "numpy==2.5.5, pandas==2.3.3, scipy==1.18.1, xgboost-cpu==3.5.0",
+    "runtime_packages": [
+      "numpy==2.5.5",
+      "pandas==2.3.3",
+      "scipy==1.18.1",
+      "xgboost-cpu==3.5.0"
+    ],
+    "locked_configuration_id": "aft_d2_eta0.05_n100",
+    "m6_grid_name": "aft_xgb",
+    "objective": "survival:aft",
+    "eval_metric": "aft-nloglik",
+    "aft_loss_distribution": "normal",
+    "aft_loss_distribution_scale": 1.0,
+    "max_depth": 2,
+    "eta": 0.05,
+    "num_boost_round": 100,
+    "min_child_weight": 5.0,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.0,
+    "tree_method": "hist",
+    "device": "cpu",
+    "seed": 0,
+    "nthread": 2,
+    "verbosity": 0,
+    "time_offset_days": 99.0,
+    "target_transform": "tau = PROGRESSDAY - 99; observed progression: label_lower_bound=label_upper_bound=tau; right-censored: label_lower_bound=tau, label_upper_bound=+inf",
+    "censoring_handling": "event: label_lower_bound=label_upper_bound=tau; right-censored: label_lower_bound=tau, label_upper_bound=+inf",
+    "label_bound_convention": "lower=observed follow-up tau; upper=tau for events and +inf for right-censored",
+    "prediction_semantics": "prediction = -predicted_survival_time; higher prediction means greater progression risk; predictions are finite numeric and may be negative or positive",
+    "prediction_formula": "risk = -booster.predict(DMatrix(encoded_features))",
+    "negative_predictions_allowed": true,
+    "early_stopping_used": false,
+    "fixed_train_budget": true,
+    "booster_parameter_keys": [
+      "max_depth",
+      "eta",
+      "min_child_weight",
+      "subsample",
+      "colsample_bytree",
+      "reg_lambda",
+      "reg_alpha",
+      "seed",
+      "nthread"
+    ],
+    "convergence_requirement": "completed_fixed_rounds",
+    "library_note": "Native XGBoost CPU survival:aft training interface; no lifelines/scikit-survival/scikit-learn runtime dependency; CPU-only for initial calibration equivalence with M6."
+  },
+  "feature_blocks": [
+    "clinical_baseline",
+    "ecog"
+  ],
+  "raw_feature_count": 30,
+  "raw_feature_columns": [
+    "age_group",
+    "menopausal_status",
+    "ethnicity",
+    "stage_initial",
+    "stage_baseline",
+    "time_since_initial_diagnosis_days",
+    "metastatic_indicator",
+    "locoregional_indicator",
+    "metastatic_location_slot_1",
+    "metastatic_location_slot_2",
+    "metastatic_location_slot_3",
+    "metastatic_location_slot_4",
+    "metastatic_location_slot_5",
+    "metastatic_location_slot_6",
+    "receptor_status_slot_1",
+    "receptor_status_slot_2",
+    "receptor_status_slot_3",
+    "histologic_grade_ordinal",
+    "histologic_grade_unknown",
+    "therapy_class_serd",
+    "therapy_class_nsai",
+    "therapy_class_sai",
+    "therapy_class_chemotherapy",
+    "ecog_baseline",
+    "ecog_latest",
+    "ecog_change",
+    "ecog_best",
+    "ecog_worst",
+    "ecog_improved",
+    "ecog_worsened"
+  ],
+  "missingness_policy": "clinical_value_focused",
+  "feature_factory_version": "m5-features-v1",
+  "preprocessing": {
+    "version": "m5-preprocessing-v1",
+    "min_raw_support": 5,
+    "min_encoded_support": 5,
+    "constant_tolerance": 1e-12,
+    "scale": true,
+    "winsorize_quantiles": null
+  },
+  "validation": {
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "development_partition_size": 974,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "confirmation_partition_size": 172,
+    "confirmation_partition_sha256": "d91d2c9d56883419ff0a9f81347608498a57df15bb07ec946a118b62ed40dc5e",
+    "outer_fold_sha256": {
+      "2027:0": "e1d85c95b41efbbcc27c84d9d702928de7c47476f53534a6d863da1ba02b3342",
+      "2027:1": "cff7b28abd7cdc07f36e252964f44264fd58408a91b3eb1cf39e2cbe007e8d4f",
+      "2027:2": "d917d4eb569f57cfd919f1fedf3e701b8b7508cc5d685d43d2959101a3d2d5ec",
+      "2027:3": "f22a65b406ff2bb0dcbbaf749430c03dfd01cd0854319a07b5b3970c4edc291c",
+      "2027:4": "35d685484f3995c8afaece24ef7f1d8d97b188e92a0b7d0df55d5ee6ef1bb3b1",
+      "2028:0": "fb590502a9c70ae1d143d533440cf3781e783a2a1c6019d92e856021e2db6b54",
+      "2028:1": "b7d4eebbb0028388da1274431a27006881d478e87ae6f9b87aa726e242bbbfa3",
+      "2028:2": "62bc9b12531464647a2e0f3ce73b8c7eff0d61ce1d126ca6a792fcce5f600ee3",
+      "2028:3": "c855b2b150bca848ec1b9adc86c5cf4d12347942d6f3fec32d0dae26df46ae9b",
+      "2028:4": "18acbe8d30dcfb2428e2d0617222b3def51aaa9326404625502456388f72a8f4",
+      "2029:0": "4814c9c6e890bc68c64426a74840bee1dfe358edcdbe23ee62f172a5142f5f4c",
+      "2029:1": "2c30b785c62da55012bf8a05d3586dd1e0a92c6b90a21af8475fcd9c3a111b85",
+      "2029:2": "1be0b6b64d56e4cc201d1a92bba4594382b06797b90d7f1ec267edaffbe03980",
+      "2029:3": "3ee7e81cd592e15b12334913ef025b9613d80b995271de599f3db9f9c375487d",
+      "2029:4": "3801041af3f4b4befe325da8a0311a65b386742f986ddd9bebcb36229bb932be"
+    },
+    "outer_repeat_sha256": {
+      "2027": "da8be7afc47b49ed0d0d3fd53e553bd17ba85cd2afadaa3355f78a95be3fe355",
+      "2028": "2bd9243731b74d5c49e4bfc69c6167515075adc9da5d6614abc9aeccbbe8f4be",
+      "2029": "08aa667153b9ea60f92a177015520d2f5e60ac42c65c461866eef1124222f073"
+    },
+    "confirmation_partition_used_for_modeling": false
+  },
+  "production_training": {
+    "fit_partition": "frozen_development_partition",
+    "fit_grid_search": false,
+    "config_id": "aft_d2_eta0.05_n100",
+    "selected_in_m6_outer_folds": 10,
+    "m6_total_outer_folds": 15,
+    "m6_selected_config_counts": {
+      "aft_d2_eta0.05_n100": 10,
+      "aft_d3_eta0.05_n120": 5
+    },
+    "m6_nested_reference_primary_c_index": 0.639916980237,
+    "m6_nested_delta_vs_k01": 0.011350812892,
+    "m6_nested_bootstrap_ci95": [
+      -0.00411949301,
+      0.026219422526
+    ],
+    "m6_nested_fold_improvements_vs_k01": "13/15",
+    "m6_nested_all_repeat_means_improved": true,
+    "m6_nested_worst_stressed_c_index": 0.636013807897,
+    "k01_fixed_primary_reference": 0.628566167345,
+    "k01_fixed_worst_stressed_reference": 0.620932570469,
+    "k01_fixed_worst_stressed_scenario": "K01_S_ECOG_BASELINE_ONLY",
+    "full_1146_refit_authorized": false
+  },
+  "m6_reference": {
+    "config_path": "configs/m6_advanced_survival_modeling.json",
+    "config_sha256": "69b7df8bd98a82866846ae664f9ea5c03ced05565bfd209f985f1f39529bf3bb",
+    "candidate_id": "C1_AFT_XGB_ECOG",
+    "model_kind": "xgboost_aft",
+    "grid_name": "aft_xgb",
+    "locked_config_id": "aft_d2_eta0.05_n100",
+    "cv_results_path": "reports/m6_cv_results.json",
+    "paired_comparisons_path": "reports/m6_paired_comparisons.json",
+    "robustness_results_path": "reports/m6_robustness_results.json",
+    "artifacts_root": "artifacts/m6/m6-3299f44ea21768cd",
+    "experiment_fingerprint": "3299f44ea21768cd32bc8e7feaac4a5a703db7d13295f81993d4220592aa4916",
+    "k01_alternative_stress_reference_nested": 0.619377,
+    "note": "M6 nested candidate selected aft_d2_eta0.05_n100 in 10/15 outer folds and aft_d3_eta0.05_n120 in 5/15; K02 freezes aft_d2_eta0.05_n100 on all 15 folds."
+  },
+  "fixed_configuration_guardrails": {
+    "k01_fixed_primary_reference": 0.628566167345,
+    "require_clean_primary_greater_than_k01": true,
+    "k01_fixed_worst_stressed_reference": 0.620932570469,
+    "k01_fixed_worst_stressed_scenario": "K01_S_ECOG_BASELINE_ONLY",
+    "require_worst_stressed_at_least_k01_worst_reference": true,
+    "require_no_invalid_predictions_or_failed_fits": true,
+    "scenario_tradeoff_investigation_delta_threshold": -0.005,
+    "heuristic_only": true,
+    "not_official_competition_threshold": true,
+    "action_on_breach": "stop_for_architect_review_do_not_silently_switch_model"
+  },
+  "robustness": {
+    "protocol_reference": "reports/m3_robustness_protocol.json",
+    "scenarios_evaluated": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "comparison_model_ids": [
+      "K01_ECOG_FIXED",
+      "K02_C1_AFT_XGB_ECOG_FIXED"
+    ],
+    "clean_fitted_outer_training_preprocessing_and_model_reused": true,
+    "outcomes_unchanged": true,
+    "preprocessing_refit_on_stressed_validation": false,
+    "additional_robustness_scenarios": {
+      "K01_S_ECOG_DROPOUT": {
+        "kind": "drop_ecog",
+        "rule": "Remove all rows from the held-out validation ECOG table for the validation patients; preserve ECOG table columns and all other tables/main covariates/outcomes; recompute features with the exact M5 feature construction; apply unchanged clean-fitted outer-training preprocessing/model."
+      },
+      "K01_S_ECOG_BASELINE_ONLY": {
+        "kind": "ecog_baseline_only",
+        "rule": "Retain only held-out validation ECOG rows with numeric ECOGDAY <= 0 (Day 0 included; negative values are prior history); drop rows with ECOGDAY > 0; preserve columns and deterministic order; recompute features with exact M5 functions; apply unchanged clean-fitted outer-training preprocessing/model."
+      },
+      "K01_S_ECOG_FOLLOWUP_ONLY": {
+        "kind": "ecog_followup_only",
+        "rule": "Retain only held-out validation ECOG rows with numeric 0 < ECOGDAY <= 99; drop rows with ECOGDAY <= 0; preserve columns and deterministic order; recompute features with exact M5 functions; apply unchanged clean-fitted outer-training preprocessing/model."
+      }
+    },
+    "additional_robustness_scenarios_sha256": "cd690f8e98da113280832e834517d87b1c8240fb4000d8c376738957b013bf59"
+  },
+  "notebook": {
+    "path": "notebooks/k02_xgb_aft_ecog.ipynb",
+    "submission_path": "/kaggle/working/submission.csv",
+    "code_only": true,
+    "expected_runtime_dependencies": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "xgboost"
+    ],
+    "runtime_install_packages": [
+      "numpy==2.5.5",
+      "pandas==2.3.3",
+      "scipy==1.18.1",
+      "xgboost-cpu==3.5.0"
+    ],
+    "default_kaggle_competition_data_root": "/kaggle/input/competitions/novartis-breastcancer",
+    "runtime_dependency_diagnostics_section": false,
+    "runtime_install_commands_allowed": false
+  }
+}
