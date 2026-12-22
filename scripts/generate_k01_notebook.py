@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the deterministic code-only K01 Kaggle calibration notebook and provenance."""
+"""Generate the deterministic human-readable K01 Kaggle calibration notebook and provenance."""
 
 from __future__ import annotations
 
@@ -16,11 +16,14 @@ def main() -> int:
         notebook_path="notebooks/k01_ecog_calibration.ipynb",
         provenance_path="reports/k01_notebook_provenance.json",
     )
+    source_info = provenance["source_provenance"]
     print(
-        "K01 notebook generated: "
+        "K01.2 readable notebook generated: "
         f"path={provenance['notebook_path']}; sha256={provenance['notebook_sha256']}; "
         f"bytes={provenance['notebook_size_bytes']}; cells={provenance['cell_counts']}; "
-        f"embedded_modules={provenance['embedded_module_count']}"
+        f"source_definitions={source_info['source_definition_count']}; "
+        f"source_files={source_info['source_file_count']}; "
+        f"source_lines={source_info['exported_source_line_count']}"
     )
     return 0
 

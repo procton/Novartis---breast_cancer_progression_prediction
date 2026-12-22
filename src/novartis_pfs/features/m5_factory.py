@@ -739,7 +739,10 @@ def _legacy_baseline_specs(specs: _SpecCollector) -> None:
         )
 
 
-def _legacy_longitudinal_specs(specs: _SpecCollector) -> None:
+def _legacy_longitudinal_specs(
+    specs: _SpecCollector,
+    allowed_blocks: set[str] | None = None,
+) -> None:
     m4_manifest = m4_feature_manifest(SPACE_SHARED)
     baseline_names = set(BASELINE_FEATURE_NAMES)
     for entry in m4_manifest["features"]:
@@ -758,6 +761,8 @@ def _legacy_longitudinal_specs(specs: _SpecCollector) -> None:
             block = BLOCK_ECG
         else:
             raise M5FeatureFactoryError(f"Unexpected legacy longitudinal feature: {name}")
+        if allowed_blocks is not None and block not in allowed_blocks:
+            continue
         specs.add(
             name=name,
             block=block,
@@ -773,6 +778,45 @@ def _legacy_longitudinal_specs(specs: _SpecCollector) -> None:
             cross_domain_applicability="transfer_oriented",
             acquisition_proxy_class="none",
             acquisition_sensitive=False,
+        )
+
+
+def _add_ecog_m5_specs(specs: _SpecCollector) -> None:
+    """Register new M5 ECOG summary/direction metadata (authoritative source)."""
+
+    for suffix, meaning in (
+        ("best", "minimum valid patient-day ECOG grade through Day 99 (lower/better)"),
+        ("worst", "maximum valid patient-day ECOG grade through Day 99 (higher/worse)"),
+    ):
+        specs.add(
+            name=f"ecog_{suffix}",
+            block=BLOCK_ECOG,
+            source_table="ECOG.csv",
+            source_columns=["ECOGDAY", "ECOG"],
+            raw_kind="numeric",
+            units_semantics=f"ECOG grade 0-4 {meaning}",
+            direction_semantics="higher ECOG worse; descriptive trajectory summary",
+            construction=f"Across unambiguous patient-day ECOG grades <=99, take {suffix}.",
+            temporal_eligibility="All valid patient-day grades <=99; no future data.",
+            missingness_handling="NaN when no unambiguous ECOG grade; fold-local median imputation only.",
+            duplicate_policy=LONG_DUP_POLICY,
+        )
+    for name, direction, comparison in (
+        ("ecog_improved", "1 if valid follow-up change < 0 (ECOG grade decreased = improvement)", "negative change"),
+        ("ecog_worsened", "1 if valid follow-up change > 0 (ECOG grade increased = deterioration)", "positive change"),
+    ):
+        specs.add(
+            name=name,
+            block=BLOCK_ECOG,
+            source_table="ECOG.csv",
+            source_columns=["ECOGDAY", "ECOG"],
+            raw_kind="numeric",
+            units_semantics="binary direction indicator for valid ECOG baseline-to-follow-up change",
+            direction_semantics=direction,
+            construction=f"Derived from valid change requiring baseline <=0 and follow-up >0; 1 for {comparison}, 0 for opposite/zero, NaN when change unavailable.",
+            temporal_eligibility="Baseline <=0 and follow-up >0 through Day 99 on distinct days.",
+            missingness_handling="NaN unless valid change exists; 0 is a genuine non-improved/non-worsened value for observed change.",
+            duplicate_policy=LONG_DUP_POLICY,
         )
 
 
@@ -833,41 +877,7 @@ def _add_m5_block_specs(specs: _SpecCollector) -> None:
         duplicate_policy="One row per patient.",
     )
 
-    # --- ECOG new features ---
-    for suffix, meaning in (
-        ("best", "minimum valid patient-day ECOG grade through Day 99 (lower/better)"),
-        ("worst", "maximum valid patient-day ECOG grade through Day 99 (higher/worse)"),
-    ):
-        specs.add(
-            name=f"ecog_{suffix}",
-            block=BLOCK_ECOG,
-            source_table="ECOG.csv",
-            source_columns=["ECOGDAY", "ECOG"],
-            raw_kind="numeric",
-            units_semantics=f"ECOG grade 0-4 {meaning}",
-            direction_semantics="higher ECOG worse; descriptive trajectory summary",
-            construction=f"Across unambiguous patient-day ECOG grades <=99, take {suffix}.",
-            temporal_eligibility="All valid patient-day grades <=99; no future data.",
-            missingness_handling="NaN when no unambiguous ECOG grade; fold-local median imputation only.",
-            duplicate_policy=LONG_DUP_POLICY,
-        )
-    for name, direction, comparison in (
-        ("ecog_improved", "1 if valid follow-up change < 0 (ECOG grade decreased = improvement)", "negative change"),
-        ("ecog_worsened", "1 if valid follow-up change > 0 (ECOG grade increased = deterioration)", "positive change"),
-    ):
-        specs.add(
-            name=name,
-            block=BLOCK_ECOG,
-            source_table="ECOG.csv",
-            source_columns=["ECOGDAY", "ECOG"],
-            raw_kind="numeric",
-            units_semantics="binary direction indicator for valid ECOG baseline-to-follow-up change",
-            direction_semantics=direction,
-            construction=f"Derived from valid change requiring baseline <=0 and follow-up >0; 1 for {comparison}, 0 for opposite/zero, NaN when change unavailable.",
-            temporal_eligibility="Baseline <=0 and follow-up >0 through Day 99 on distinct days.",
-            missingness_handling="NaN unless valid change exists; 0 is a genuine non-improved/non-worsened value for observed change.",
-            duplicate_policy=LONG_DUP_POLICY,
-        )
+    _add_ecog_m5_specs(specs)
 
     # --- Vitals new features ---
     for name, source_cols, units, direction in (
@@ -1715,6 +1725,27 @@ def m5_feature_spec(name: str) -> M5FeatureSpec:
     return specs[name]
 
 
+def m5_feature_specs_for_k01_blocks(blocks: Sequence[str]) -> dict[str, M5FeatureSpec]:
+    """Return readable feature specs only for the locked K01 blocks.
+
+    Restricted to the K01 candidate blocks (clinical_baseline + ecog); the full
+    M5 factory metadata remains authoritative for research campaigns.
+    """
+
+    block_set = {str(b) for b in blocks}
+    supported = {BLOCK_CLINICAL_BASELINE, BLOCK_ECOG}
+    if not block_set or not block_set.issubset(supported):
+        raise M5FeatureFactoryError("K01 spec selector supports only clinical_baseline and ecog")
+    collector = _SpecCollector()
+    _legacy_baseline_specs(collector)
+    legacy_blocks = block_set & {BLOCK_ECOG}
+    if legacy_blocks:
+        _legacy_longitudinal_specs(collector, allowed_blocks=legacy_blocks)
+    if BLOCK_ECOG in block_set:
+        _add_ecog_m5_specs(collector)
+    return collector.specs()
+
+
 def _parse_day_prior(series: pd.Series, column: str) -> pd.Series:
     text = _clean_strings(series)
     parsed = pd.to_numeric(text, errors="coerce")
@@ -1767,13 +1798,18 @@ def _build_clinical_enhancements(
     return pd.DataFrame(out, index=base.index)
 
 
-def _build_ecog_block(
+def _ecog_features_from_legacy_series(
     patient_ids: Sequence[str],
     supp: Mapping[str, pd.DataFrame],
-    legacy_long: pd.DataFrame,
+    baseline_series: Sequence[float],
+    latest_series: Sequence[float],
+    change_series: Sequence[float],
 ) -> pd.DataFrame:
-    legacy_cols = ["ecog_baseline", "ecog_latest", "ecog_change"]
-    out = {name: legacy_long[name].reset_index(drop=True) for name in legacy_cols}
+    out = {
+        "ecog_baseline": pd.Series(baseline_series, dtype=float).reset_index(drop=True),
+        "ecog_latest": pd.Series(latest_series, dtype=float).reset_index(drop=True),
+        "ecog_change": pd.Series(change_series, dtype=float).reset_index(drop=True),
+    }
     points = _day_series_map(
         supp["ECOG"], "ECOGDAY", "ECOG", "ordinal_conflict", allowed_values={"0", "1", "2", "3", "4"}
     )
@@ -1784,6 +1820,38 @@ def _build_ecog_block(
     out["ecog_improved"] = [1.0 if np.isfinite(v) and v < 0 else (0.0 if np.isfinite(v) else np.nan) for v in change]
     out["ecog_worsened"] = [1.0 if np.isfinite(v) and v > 0 else (0.0 if np.isfinite(v) else np.nan) for v in change]
     return pd.DataFrame(out, index=pd.RangeIndex(len(patient_ids)))
+
+
+def _build_ecog_block(
+    patient_ids: Sequence[str],
+    supp: Mapping[str, pd.DataFrame],
+    legacy_long: pd.DataFrame,
+) -> pd.DataFrame:
+    legacy_cols = ["ecog_baseline", "ecog_latest", "ecog_change"]
+    return _ecog_features_from_legacy_series(
+        patient_ids,
+        supp,
+        legacy_long["ecog_baseline"].reset_index(drop=True),
+        legacy_long["ecog_latest"].reset_index(drop=True),
+        legacy_long["ecog_change"].reset_index(drop=True),
+    )
+
+
+def _build_ecog_block_direct(
+    patient_ids: Sequence[str],
+    supp: Mapping[str, pd.DataFrame],
+) -> pd.DataFrame:
+    points = _day_series_map(
+        supp["ECOG"], "ECOGDAY", "ECOG", "ordinal_conflict", allowed_values={"0", "1", "2", "3", "4"}
+    )
+    trajectory = _trajectory(patient_ids, points)
+    return _ecog_features_from_legacy_series(
+        patient_ids,
+        supp,
+        trajectory["baseline"],
+        trajectory["latest"],
+        trajectory["change"],
+    )
 
 
 def _build_vitals_block(
@@ -2545,6 +2613,75 @@ def _space_names_for_features(
     return {name: tuple(sorted(v)) for name, v in out.items()}
 
 
+def _finalize_m5_feature_frame(
+    frame: pd.DataFrame,
+    block_list: Sequence[str],
+    restricted: bool,
+    feature_space: str | None,
+    patient_ids: Sequence[str],
+    all_specs: Mapping[str, M5FeatureSpec],
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    # Validate columns & metadata coverage.
+    if frame.shape[0] != len(patient_ids):
+        raise M5FeatureFactoryError("M5 feature matrix row count mismatch")
+    if len(set(frame.columns)) != len(frame.columns):
+        raise M5FeatureFactoryError("M5 feature matrix contains duplicate columns")
+    for column in frame.columns:
+        if column not in all_specs:
+            raise M5FeatureFactoryError(f"M5 feature lacks documented metadata: {column}")
+    assert_no_forbidden_feature_columns(frame.columns)
+    # Enforce acquisition restriction: restricted space must contain no acquisition-sensitive raw feature.
+    acquisition_sensitive_features = sorted(
+        c for c in frame.columns if all_specs[c].acquisition_sensitive
+    )
+    if restricted and acquisition_sensitive_features:
+        raise M5FeatureFactoryError(
+            "Acquisition-sensitive features cannot enter a restricted feature space: "
+            + ", ".join(acquisition_sensitive_features)
+        )
+    # JSON-serializable metadata.
+    feature_blocks = {}
+    feature_specs_payload = {}
+    for column in frame.columns:
+        spec = all_specs[column]
+        # Record blocks actually selected (a feature belongs to one block).
+        feature_blocks[column] = spec.blocks[0]
+        feature_specs_payload[column] = {
+            "feature_spaces": list(
+                _space_names_for_features(block_list, all_specs, frame.columns).get(column, ())
+            ),
+            "blocks": list(spec.blocks),
+            "source_table": spec.source_table,
+            "source_columns": list(spec.source_columns),
+            "raw_kind": spec.raw_kind,
+            "units_semantics": spec.units_semantics,
+            "direction_semantics": spec.direction_semantics,
+            "construction": spec.construction,
+            "temporal_eligibility": spec.temporal_eligibility,
+            "missingness_handling": spec.missingness_handling,
+            "support_requirements": spec.support_requirements,
+            "duplicate_policy": spec.duplicate_policy,
+            "cross_domain_applicability": spec.cross_domain_applicability,
+            "acquisition_proxy_class": spec.acquisition_proxy_class,
+            "acquisition_sensitive": spec.acquisition_sensitive,
+            "version": spec.version,
+        }
+    manifest = {
+        "schema_version": M5_FEATURE_MANIFEST_VERSION,
+        "factory_version": M5_FEATURE_FACTORY_VERSION,
+        "feature_space": feature_space or "CUSTOM_BLOCKS:" + "+".join(block_list),
+        "blocks": list(block_list),
+        "acquisition_restricted": restricted,
+        "feature_count": int(frame.shape[1]),
+        "raw_feature_columns": list(frame.columns),
+        "feature_blocks": feature_blocks,
+        "acquisition_sensitive_features": acquisition_sensitive_features,
+        "feature_specs": feature_specs_payload,
+        "one_row_per_patient": int(frame.shape[0]) == len(patient_ids),
+    }
+    return frame.reset_index(drop=True), manifest
+
+
 def _build_m5_feature_frame(
     sources: M5SharedFeatureSources,
     feature_space: str | None = None,
@@ -2649,65 +2786,14 @@ def _build_m5_feature_frame(
                 _build_acquisition_block(patient_ids, sources.supplementary_sources, {}).reset_index(drop=True)
             )
         frame = pd.concat(pieces, axis=1)
-    # Validate columns & metadata coverage.
-    if frame.shape[0] != len(patient_ids):
-        raise M5FeatureFactoryError("M5 feature matrix row count mismatch")
-    if len(set(frame.columns)) != len(frame.columns):
-        raise M5FeatureFactoryError("M5 feature matrix contains duplicate columns")
-    for column in frame.columns:
-        if column not in all_specs:
-            raise M5FeatureFactoryError(f"M5 feature lacks documented metadata: {column}")
-    assert_no_forbidden_feature_columns(frame.columns)
-    # Enforce acquisition restriction: restricted space must contain no acquisition-sensitive raw feature.
-    acquisition_sensitive_features = sorted(
-        c for c in frame.columns if all_specs[c].acquisition_sensitive
+    return _finalize_m5_feature_frame(
+        frame,
+        block_list,
+        restricted,
+        feature_space,
+        patient_ids,
+        all_specs,
     )
-    if restricted and acquisition_sensitive_features:
-        raise M5FeatureFactoryError(
-            "Acquisition-sensitive features cannot enter a restricted feature space: "
-            + ", ".join(acquisition_sensitive_features)
-        )
-    # JSON-serializable metadata.
-    feature_blocks = {}
-    feature_specs_payload = {}
-    for column in frame.columns:
-        spec = all_specs[column]
-        # Record blocks actually selected (a feature belongs to one block).
-        feature_blocks[column] = spec.blocks[0]
-        feature_specs_payload[column] = {
-            "feature_spaces": list(
-                _space_names_for_features(block_list, all_specs, frame.columns).get(column, ())
-            ),
-            "blocks": list(spec.blocks),
-            "source_table": spec.source_table,
-            "source_columns": list(spec.source_columns),
-            "raw_kind": spec.raw_kind,
-            "units_semantics": spec.units_semantics,
-            "direction_semantics": spec.direction_semantics,
-            "construction": spec.construction,
-            "temporal_eligibility": spec.temporal_eligibility,
-            "missingness_handling": spec.missingness_handling,
-            "support_requirements": spec.support_requirements,
-            "duplicate_policy": spec.duplicate_policy,
-            "cross_domain_applicability": spec.cross_domain_applicability,
-            "acquisition_proxy_class": spec.acquisition_proxy_class,
-            "acquisition_sensitive": spec.acquisition_sensitive,
-            "version": spec.version,
-        }
-    manifest = {
-        "schema_version": M5_FEATURE_MANIFEST_VERSION,
-        "factory_version": M5_FEATURE_FACTORY_VERSION,
-        "feature_space": feature_space or "CUSTOM_BLOCKS:" + "+".join(block_list),
-        "blocks": block_list,
-        "acquisition_restricted": restricted,
-        "feature_count": int(frame.shape[1]),
-        "raw_feature_columns": list(frame.columns),
-        "feature_blocks": feature_blocks,
-        "acquisition_sensitive_features": acquisition_sensitive_features,
-        "feature_specs": feature_specs_payload,
-        "one_row_per_patient": int(frame.shape[0]) == len(patient_ids),
-    }
-    return frame.reset_index(drop=True), manifest
 
 
 def build_m5_feature_dataset(
@@ -2753,6 +2839,69 @@ def build_m5_inference_features(
         feature_space=feature_space,
         blocks=blocks,
         acquisition_restricted=acquisition_restricted,
+    )
+    return InferenceFeatureMatrix(
+        X=frame,
+        alignment=sources.alignment,
+        metadata=sources.metadata,
+        feature_space=manifest["feature_space"],
+        manifest=manifest,
+    )
+
+
+def _build_k01_ecog_frame(
+    main_source: pd.DataFrame,
+    supplementary_sources: Mapping[str, pd.DataFrame],
+    patient_ids: Sequence[str],
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Authoritative locked B_ECOG frame: clinical baseline + ECOG block only."""
+
+    block_list = [BLOCK_CLINICAL_BASELINE, BLOCK_ECOG]
+    all_specs = m5_feature_specs_for_k01_blocks(block_list)
+    baseline_frame = _build_baseline_features(main_source).reset_index(drop=True)
+    ecog_frame = _build_ecog_block_direct(
+        patient_ids, supplementary_sources
+    ).reset_index(drop=True)
+    frame = pd.concat([baseline_frame, ecog_frame], axis=1)
+    return _finalize_m5_feature_frame(
+        frame,
+        block_list,
+        True,
+        "CUSTOM_BLOCKS:" + "+".join(block_list),
+        patient_ids,
+        all_specs,
+    )
+
+
+def build_k01_ecog_feature_dataset(sources: M5FeatureSources) -> FeatureDataset:
+    """Build locked K01 development features using authoritative M5 definitions."""
+
+    if not isinstance(sources, M5FeatureSources):
+        raise M5FeatureFactoryError("build_k01_ecog_feature_dataset requires M5FeatureSources")
+    frame, manifest = _build_k01_ecog_frame(
+        sources.main_source,
+        sources.supplementary_sources,
+        list(sources.alignment.patient_ids),
+    )
+    return FeatureDataset(
+        X=frame,
+        targets=sources.targets,
+        alignment=sources.alignment,
+        metadata=sources.metadata,
+        feature_space=manifest["feature_space"],
+        manifest=manifest,
+    )
+
+
+def build_k01_ecog_inference_features(sources: M5InferenceSources) -> InferenceFeatureMatrix:
+    """Build locked K01 unlabeled inference features with the same M5 definitions."""
+
+    if not isinstance(sources, M5InferenceSources):
+        raise M5FeatureFactoryError("build_k01_ecog_inference_features requires M5InferenceSources")
+    frame, manifest = _build_k01_ecog_frame(
+        sources.main_source,
+        sources.supplementary_sources,
+        list(sources.alignment.patient_ids),
     )
     return InferenceFeatureMatrix(
         X=frame,

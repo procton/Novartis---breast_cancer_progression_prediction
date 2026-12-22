@@ -26,15 +26,17 @@ import pandas as pd
 
 from novartis_pfs.data.loader import load_table
 from novartis_pfs.features.m5_factory import (
+    BLOCK_CLINICAL_BASELINE,
+    BLOCK_ECOG,
     M5_FEATURE_FACTORY_VERSION,
     M5_FEATURE_MANIFEST_VERSION,
     M5FeatureSources,
     M5InferenceSources,
-    build_m5_feature_dataset,
-    build_m5_inference_features,
+    build_k01_ecog_feature_dataset,
+    build_k01_ecog_inference_features,
     load_m5_feature_sources,
     load_m5_inference_sources,
-    m5_feature_specs,
+    m5_feature_specs_for_k01_blocks,
 )
 from novartis_pfs.modeling.models import FittedCoxModel, fit_cox_model
 from novartis_pfs.modeling.preprocessing_m5 import (
@@ -288,7 +290,7 @@ def _build_preprocessing_config(
 
 
 def _feature_kinds_for_columns(columns: Sequence[str]) -> dict[str, str]:
-    specs = m5_feature_specs()
+    specs = m5_feature_specs_for_k01_blocks((BLOCK_CLINICAL_BASELINE, BLOCK_ECOG))
     kinds: dict[str, str] = {}
     for col in columns:
         if col not in specs:
@@ -343,7 +345,7 @@ def fit_k01_production_model(
         raise K01PipelineError("Development source alignment mismatch after filtering")
     if set(sources.alignment.patient_ids) & set(confirm_ids):
         raise K01PipelineError("Confirmation patient leaked into K01 training sources")
-    dataset = build_m5_feature_dataset(sources, blocks=config["feature_blocks"])
+    dataset = build_k01_ecog_feature_dataset(sources)
     _verify_locked_feature_frame(dataset.manifest, config, context="training features")
     raw_columns = tuple(str(col) for col in dataset.X.columns)
     kinds = _feature_kinds_for_columns(raw_columns)
@@ -428,9 +430,7 @@ def load_k01_inference_inputs(
     inference_sources = load_m5_inference_sources(
         inference_root, split=inference_split
     )
-    inference_features = build_m5_inference_features(
-        inference_sources, blocks=config["feature_blocks"]
-    )
+    inference_features = build_k01_ecog_inference_features(inference_sources)
     _verify_locked_feature_frame(
         inference_features.manifest, config, context="inference features"
     )
@@ -444,9 +444,7 @@ def predict_k01_inference(
     inference_split: str = "test",
 ) -> K01InferenceResult:
     inference_sources = load_m5_inference_sources(inference_root, split=inference_split)
-    inference_features = build_m5_inference_features(
-        inference_sources, blocks=artifact.config["feature_blocks"]
-    )
+    inference_features = build_k01_ecog_inference_features(inference_sources)
     _verify_locked_feature_frame(
         inference_features.manifest, artifact.config, context="inference features"
     )

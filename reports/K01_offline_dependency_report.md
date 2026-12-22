@@ -1,7 +1,7 @@
 # K01 — Offline dependency compatibility report (K01.1 Kaggle environment alignment)
 
 Date: 2026-12-22
-Scope: code-only K01 notebook (`notebooks/k01_ecog_calibration.ipynb`) and local inference CLI for locked candidate B_ECOG (Ridge Cox, `clinical_baseline + ecog`).
+Scope: human-readable plain-Python K01.2 notebook (`notebooks/k01_ecog_calibration.ipynb`) and local inference CLI for locked candidate B_ECOG (Ridge Cox, `clinical_baseline + ecog`).
 
 ## Definitive Kaggle execution environment (permanent)
 
@@ -19,13 +19,13 @@ The generated notebook defaults to that exact competition data root. Local runs 
 
 The notebook imports only:
 
-- Python standard library (`base64`, `hashlib`, `importlib`, `json`, `os`, `pathlib`, `sys`, `tempfile`, `zlib`, etc.)
+- Python standard library (`hashlib`, `importlib`, `json`, `math`, `os`, `pathlib`, `re`, `sys`, `warnings`, `dataclasses`, `copy`, `typing`, etc.; no `base64`, `zlib`, `subprocess` or temp-module logic)
 - `numpy`
 - `pandas`
-- `scipy`
-- `lifelines` (specifically `lifelines.CoxPHFitter` via the bundled authoritative `models.py`)
+- `scipy` (availability/version diagnostics)
+- `lifelines` (availability/version diagnostics and `lifelines.CoxPHFitter` inside the exported authoritative `fit_cox_model`)
 
-`xgboost`, `xgboost-cpu`, GPU libraries, `torch`, `tensorflow` and `scikit-learn` are **not** required or imported by the K01 notebook. The K01 fit/predict path is CPU-only.
+`xgboost`, `xgboost-cpu`, GPU libraries, `torch`, `tensorflow` and `scikit-learn` are **not** required or imported by the K01 notebook. The K01 fit/predict path is CPU-only. The notebook contains plain authoritative source definitions with inspectable provenance and no encoded/compressed payloads or runtime reconstruction.
 
 ## Dependencies required in Kaggle's "Install dependencies" section
 
@@ -51,7 +51,7 @@ Notes:
 
 - Python `3.13.7`
 - `numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`, `lifelines==0.30.3`
-- Regenerated K01.1 notebook local execution and local-vs-notebook parity: **PASS** — raw feature values max abs diff 0.0, missingness masks exact, encoded features max abs diff 0.0, model parameters max abs diff 0.0, predictions max abs diff 0.0, identical ranks, identical submission ID order, 37-row synthetic fixture max abs diff 0.0. Predictions are identical to the pre-K01.1 notebook under the same runtime environment.
+- Regenerated K01.2 human-readable notebook execution and three-way parity (local authoritative pipeline vs archived K01.1 notebook vs K01.2 readable notebook): **PASS** — raw feature values max abs diff 0.0, missingness masks exact, encoded 39 features max abs diff 0.0, 39 model parameters max abs diff 0.0, predictions max abs diff 0.0, identical ranks/Spearman 1.0, identical submission ID order, 37-row synthetic fixture max abs diff 0.0 across all pairs.
 - Local production fit + inference smoke: ~2.4 s wall, peak RSS ~163 MiB.
 
 ### Additional cross-version functional check (not exact parity, not Kaggle)
@@ -66,6 +66,7 @@ Observed: notebook executed end-to-end, converged, generated finite positive pre
 |---|---|---|
 | Internet | Prohibited; no network calls | Notebook contains no network calls; no runtime installer |
 | Data root | `/kaggle/input/competitions/novartis-breastcancer` | Default string/contract tested; local parity uses `K01_DATA_ROOT` override |
+| Notebook source | Plain human-readable Python cells, 10 sections | Verified: no encoded/compressed payloads, runtime reconstruction or local-project imports |
 | Directory structure | Identical to local `data/` | Local `data/` structure verified; notebook validates required files/dirs dynamically |
 | Dependencies | Kaggle "Install dependencies" section | Local pinned env exact parity; clean Python 3.12 functional smoke only |
 | Wheelhouses / offline bundles | Unnecessary; not present | No wheelhouse/offline-bundle code present in notebook |

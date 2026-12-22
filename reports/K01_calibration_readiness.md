@@ -126,20 +126,21 @@ B_ECOG is more resilient than B02 under 75%/50% observation thinning (B02 stress
 
 ## 5. Local-notebook parity and synthetic dynamic inference tests
 
-- Notebook (K01.1 regenerated): **`notebooks/k01_ecog_calibration.ipynb`**
-  - sha256 `8711705585671c765b7ff087a9a8211d7144d26460810d7d3a6e7d2c5e7e866b`, 170,775 bytes, 25 cells (2 markdown, 23 code), 19 embedded authoritative local source modules with per-module sha256 verification, code-only, **no outputs, no execution counts**.
-  - Provenance manifest: `reports/k01_notebook_provenance.json` (sha256 `924bbb24aff2dc71bcb68834c1339a2aee961be9cd76f43fb9ab70aef8e53542`).
+- Notebook (K01.2 human-readable): **`notebooks/k01_ecog_calibration.ipynb`**
+  - sha256 `1a13d5059115114819e90208150d954cfb2752e34039c7025c8f4d9f77fc1269`, 303,912 bytes, 43 cells (12 Markdown, 31 plain-Python code cells) in 10 documented sections; **no outputs, no execution counts**.
+  - Provenance manifest: `reports/k01_notebook_provenance.json` (schema v2; sha256 `ecee3deda872f2be9dba4cd9a9508d7c5c803bd9bb5d803a617f8a06251d4ae8`). 175 exported definitions from 10 authoritative source files (176 original definitions minus one identical `ID_PATTERN` duplicate; alias binding `m4_feature_manifest = feature_manifest`; 4,339 source definition lines); each definition mapped to its notebook cell with source line range, symbol/kind, source file/definition SHA-256 and dependencies; starting repository commit `d1ccfa8f7909054848943346e1c97e21b9986816`.
+  - Architecture: ordinary readable Python cells; no Base64-encoded/compressed source payloads, embedded ZIP/modules, runtime module extraction/reconstruction, dynamic `exec()` source execution, obfuscated Python, runtime local-project imports or runtime install commands.
   - Defaults to definitive Kaggle competition root `/kaggle/input/competitions/novartis-breastcancer` (structure identical to local `data/`); preserves configurable local paths (`K01_DATA_ROOT`; optional `K01_INFERENCE_ROOT`, `K01_INFERENCE_SPLIT`, `K01_SUBMISSION_PATH`).
   - No runtime pip installation commands and no custom wheelhouse/offline-bundle management; explicit dependency availability/version diagnostics retained; dependencies configured via Kaggle "Install dependencies" section (`numpy==2.5.5`, `pandas==2.3.3`, `scipy==1.18.1`, `lifelines==0.30.3`).
   - No raw competition records, patient identifiers, OOF predictions, precomputed test predictions, credentials or tokens embedded; dynamic inference contract has no hardcoded test count/IDs/cohort-size assumptions.
-- Parity evidence: `reports/k01_local_notebook_parity.json` (`parity_status = PASS`; sha256 `0705bab455509d92b1c038b745cdb8636b5855274f97d905a6f980e33b25d3fb`); the K01.1 revised notebook produces identical predictions under the same runtime environment:
-  - Training patient membership fingerprint equal (974 development; confirmation 172 untouched); split fingerprints verified in both local and notebook paths.
+- Three-way parity evidence: `reports/k01_local_notebook_parity.json` (`parity_status = PASS`; schema v2; sha256 `fac49bd680b8f575c876aeb162d9b032cbfbffb9472fd0e8f9374e0b5938ad8e`) comparing authoritative local pipeline, archived accepted K01.1 notebook (`d1ccfa8f...`, sha `8711705585671c765b7ff087a9a8211d7144d26460810d7d3a6e7d2c5e7e866b`) and new K01.2 readable notebook:
+  - Training patient membership fingerprint equal (974 development; confirmation 172 untouched); split fingerprints verified in all implementations.
   - Raw feature names/order equal; raw feature values max abs diff **0.0**; missingness masks equal; encoded feature names/order equal (39 features); encoded values max abs diff **0.0** (tolerance 1e-12).
-  - Model parameter names/order equal; parameter max abs diff **0.0**; both converged.
+  - Model parameter names/order equal; parameter max abs diff **0.0**; all converged.
   - Inference features exact; prediction max abs diff **0.0**; max relative diff 0.0; prediction ranks identical; Spearman rank correlation 1.0; all predictions finite positive.
-  - Local and notebook submission files: exact ID order equal; prediction max abs diff 0.0; both pass submission validation; sample submission alignment validated dynamically (6-row local fixture).
-  - Deterministic notebook regeneration reproduces committed notebook byte-for-byte; all 19 embedded module hashes match current repository source.
-  - Synthetic 37-row dynamic inference fixture (mixed STUDYTYPE values, unseen categories, missing ECOG records, duplicate ECOG keys, missing optional measurements, extra target columns ignored, dynamic sample submission): notebook row count 37, IDs/order equal, prediction max abs diff vs local **0.0**, submission validation PASS.
+  - Submission files: exact ID order equal; prediction max abs diff 0.0; all pass submission validation; sample-submission alignment validated dynamically (6-row local fixture).
+  - Deterministic notebook regeneration reproduces committed notebook byte-for-byte; provenance definitions match repository source and appear verbatim in mapped cells.
+  - Synthetic 37-row dynamic inference fixture (mixed STUDYTYPE values, unseen categories, missing ECOG records, duplicate ECOG keys, missing optional measurements, extra target columns ignored, dynamic sample submission): all three implementations produce 37 rows, identical ID order, prediction max abs diff **0.0** across all pairs, submission validation PASS.
 - Synthetic regression test suite (`tests/test_k01_support.py`, `tests/test_k01_notebook_evidence.py`) covers:
   - arbitrary inference cohort sizes (1, 3, 17, 137 rows), mixed STUDYTYPE, missing ECOG records, empty supplementary tables, unseen categorical values, duplicate candidate visit keys, different row orders (row-order invariance), invalid IDs, missing optional measurements, target columns absent/ignored;
   - strict submission frame/file validation: exact columns, one row per test ID, no duplicates/missing/extra IDs, finite non-boolean numeric predictions, Boolean/complex/non-finite rejection, exact ID string/leading-zero preservation, UTF-8, dynamic sample-submission alignment, no assumed row count;
@@ -155,20 +156,21 @@ Per Owner/Architect K01.1 authority: **internet access is prohibited**; competit
 
 - Fixed-configuration 15-fold CV: ~8.33 s wall, peak RSS 248,580 KiB.
 - Robustness/refit verification (includes clean outer refits for new scenarios + 3 new stress scenarios for 3 models and S06): ~78.82 s wall, peak RSS 182,464 KiB.
-- Notebook generation: ~0.93 s wall, peak RSS 144,252 KiB.
-- Local-notebook parity (including real and 37-row synthetic notebook executions): ~5.54 s wall, peak RSS 174,876 KiB.
+- Notebook generation (K01.2 readable): 1.53 s wall, peak RSS 156,960 KiB.
+- Three-way parity (local, archived K01.1, K01.2 real + 37-row synthetic notebook executions): 9.42 s wall, peak RSS 175,920 KiB.
 - Local production fit+inference smoke: ~2.41 s wall, peak RSS 162,556 KiB.
 - Notebook runtime is seconds locally, far below the 9-hour competition limit; actual Kaggle runtime not yet measured. CPU-only.
-- Full test suite result: **124 passed, 0 failed, 0 skipped** (`pytest -q`, 41.54 s), including all M1–M5 regression/evidence tests plus K01 shared-source, dynamic inference, submission validation, notebook execution/provenance/parity, K01.1 environment-alignment and evidence integrity tests.
+- Full test suite result: **126 passed, 0 failed, 0 skipped** (`pytest -q`, 52.04 s; process max RSS 227,416 KiB), including all M1–M5 regression/evidence tests plus K01 shared-source, dynamic inference, submission validation, human-readable notebook prohibited-mechanism/deterministic-regeneration/execution, three-way parity/provenance-source verification, K01.1 environment-alignment and evidence integrity tests.
 
 ## 8. Evidence hashes and paths
 
 - `configs/k01_calibration.json` — `d912524b25318ea14968b98e8be87e0f69242f23a2c8f6d3533b7ddbd719c021`
-- `notebooks/k01_ecog_calibration.ipynb` — `8711705585671c765b7ff087a9a8211d7144d26460810d7d3a6e7d2c5e7e866b`
-- `reports/k01_notebook_provenance.json` — `924bbb24aff2dc71bcb68834c1339a2aee961be9cd76f43fb9ab70aef8e53542`
+- `notebooks/k01_ecog_calibration.ipynb` — `1a13d5059115114819e90208150d954cfb2752e34039c7025c8f4d9f77fc1269`
+- `reports/k01_notebook_provenance.json` — `ecee3deda872f2be9dba4cd9a9508d7c5c803bd9bb5d803a617f8a06251d4ae8`
+- `reports/K01_2_readable_notebook.md` — architecture and verification report
 - `reports/k01_fixed_config_cv.json` — `cea9246e82ff4589cd4bbc7a66c604830e378292f75c8b4b91980625944b6ac8`
 - `reports/k01_robustness_results.json` — `1b222ee3c1d04102a73c8dab3eaf413da1f6bd10d27ae4b38b338e7839ee4784`
-- `reports/k01_local_notebook_parity.json` — `0705bab455509d92b1c038b745cdb8636b5855274f97d905a6f980e33b25d3fb`
+- `reports/k01_local_notebook_parity.json` — `fac49bd680b8f575c876aeb162d9b032cbfbffb9472fd0e8f9374e0b5938ad8e`
 - Frozen reference hashes unchanged: M3 manifest `a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210`; M3 validation config `7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502`; 19/19 raw CSVs unchanged; M4/M5 evidence preserved; zero patient IDs in all committed K01 reports/notebook/config.
 - Local ignored artifacts only: `artifacts/k01/fixed_config_oof_predictions.csv`, local dry-run submissions, temporary notebook bundles (not committed).
 
