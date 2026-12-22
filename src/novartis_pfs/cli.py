@@ -109,6 +109,23 @@ def _build_parser() -> argparse.ArgumentParser:
         default="reports",
         help="Directory where M2 audit JSON/CSV/markdown evidence is written.",
     )
+
+    m3_parser = subparsers.add_parser(
+        "m3-freeze",
+        help="Freeze M3 confirmation/nested-CV splits and generate validation evidence.",
+    )
+    m3_parser.add_argument("--data-root", default="data")
+    m3_parser.add_argument("--reports-dir", default="reports")
+    m3_parser.add_argument(
+        "--config",
+        default="configs/m3_validation.json",
+        help="Path to the authoritative M3 validation configuration JSON.",
+    )
+    m3_parser.add_argument(
+        "--m2-manifest",
+        default="reports/m2_feature_space_manifest.json",
+        help="Path to the accepted M2 feature-space manifest for refinement.",
+    )
     return parser
 
 
@@ -140,6 +157,31 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"inventory_ok={summary['inventory_ok']}"
         )
         print(f"Artifacts written to {summary['reports_dir']}: {', '.join(summary['artifact_names'])}")
+        return 0
+    if args.command == "m3-freeze":
+        from .validation.m3_runner import run_m3_freeze
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        summary = run_m3_freeze(
+            data_root=args.data_root,
+            reports_dir=args.reports_dir,
+            config_path=args.config,
+            m2_manifest_path=args.m2_manifest,
+        )
+        print(
+            "M3 freeze complete: "
+            f"confirmation={summary['confirmation_patients']} "
+            f"development={summary['development_patients']} "
+            f"outer_folds={summary['outer_fold_count']} inner_folds={summary['inner_fold_count']} "
+            f"metric_verification={summary['metric_verification_status']} "
+            f"({summary['deterministic_cases']} deterministic cases); "
+            f"scenarios={','.join(summary['robustness_scenarios'])}"
+        )
+        print(
+            f"Evidence written to {summary['reports_dir']}: "
+            f"{', '.join(summary['evidence_files'])}"
+        )
         return 0
     parser.error(f"Unknown command: {args.command}")
     return 2

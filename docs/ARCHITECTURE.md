@@ -10,6 +10,20 @@ The local repository remains the single source of truth. Do not generate any Kag
 
 Local M2 data intelligence gates advanced feature/model work: preliminary candidate spaces (`F_SHARED`, `F_REGISTRY`, `F_HARMONIZED`) and structural domain incompatibilities are recorded in `reports/m2_feature_space_manifest.json`; advanced architectures, including GPU-capable candidates, may be investigated later within configurable backends but require authorized Kaggle execution for full-capacity runs and notebook generation only on explicit approval.
 
+## Validation infrastructure (implemented in M3)
+
+The model-agnostic validation layer lives in `src/novartis_pfs/validation/` and is driven by frozen `configs/m3_validation.json`:
+
+- `metric.py`: official domain-stratified Harrell C-index via pinned `lifelines==0.30.3` (`pandas==2.3.3`, `numpy==2.5.5`, `scipy==1.18.1`), independent transparent O(n²) pairwise oracle, comparable-pair diagnostics, ID alignment, direction/landmark contracts. Official combined scoring fails explicitly when either study stratum is missing or lacks comparable pairs; local registry scoring is separate and never labeled combined/trial score.
+- `splits.py`: frozen 172-patient confirmation partition (seed 2030; 974 development) and repeated nested CV on development (5 outer folds × seeds 2027/2028/2029 × 3 inner folds; event × five observed-time strata with non-integer boundaries and explicit event-only fallback if sparse). Patient-level membership is recomputed locally; only aggregate metadata, raw-file SHA-256 and split fingerprints are committed (`reports/m3_fold_manifest.json`, `reports/m3_fold_balance.csv`, `reports/m3_confirmation_partition_summary.json`).
+- `aggregation.py`: repeat/fold summary and paired candidate-champion fold deltas; primary metric is mean over repeats of per-repeat mean outer-fold registry C-index; pair-count-weighted within-fold sensitivity; no pooled global OOF C-index; repeated folds treated as dependent with predeclared paired patient-level bootstrap protocol.
+- `isolation.py`: reusable fold-isolation and leakage guards for all data-dependent preprocessing, feature selection, tuning, early stopping, representation learning and ensemble weights; forbidden predictors `USUBJID`, `STUDYTYPE`, `PROGRESS`, `PROGRESSDAY`.
+- `robustness.py`: predeclared outcome-independent registry stress scenarios S01–S06 (structural ECG masking, seeded observation thinning, acquisition-proxy sensitivity, unsupported/unseen handling, modality dropout, subgroup support diagnostics); all reuse frozen folds and never estimate parameters from outcomes or synthetic test placeholders.
+- `feature_spaces_m3.py`: refines preliminary candidate spaces into F_SHARED_CORE, F_SHARED_EXTENDED, F_REGISTRY and F_HARMONIZED while preserving the M2 manifest.
+- `verification.py` / `m3_runner.py`: deterministic metric verification and reproducible report/evidence generation via `novartis-pfs m3-freeze` or `scripts/run_m3_freeze.py`. Full protocol details are in `docs/VALIDATION.md`.
+
+No model, OOF predictions, confirmation performance or empirical thresholds are produced by the validation layer; it is designed for CPU-first local use and configurable CPU/GPU model backends in later authorized milestones.
+
 ## Design direction (provisional until evidence)
 A domain-generalized landmark survival ensemble is a research direction, not a validated solution. Prioritize a compact shared clinical model, then evaluate an extended registry branch and harmonized transforms. The 1,146 labeled registry patients support regularized statistical models and low-complexity nonlinear learners; richer longitudinal architectures need evidence before adoption. Explicitly recognize unlabeled clinical trial shift. A single shared model may outperform routing and must remain a comparator.
 

@@ -6,12 +6,12 @@ Read AGENTS.md first. See docs/COMPETITION.md, ARCHITECTURE.md, DATA_SCHEMA.md, 
 
 Existing dataset root: `data/`. The 19 CSV paths are tracked in the private repository and remain unchanged. Do not redistribute competition data.
 
-## Verified local environment (M1, 2026-12-22)
+## Verified local environment (M1–M3, 2026-12-22)
 
-- Host: Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic x86_64; Intel Core i7-1165G7 (4 physical / 8 logical CPUs); 14 GiB visible RAM; 11 GiB swap; no NVIDIA GPU detected. CPU-first.
+- Host: Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic x86_64; Intel Core i7-1165G7 (4 physical / 8 logical CPUs); 14 GiB visible RAM; 11 GiB swap; no NVIDIA GPU detected. CPU-first locally; GPU-enabled backend configurable for future authorized Kaggle execution.
 - System Python: `/usr/bin/python3` 3.14.4 (no global pip/pandas); `/usr/bin/python3.13` 3.13.7 selected for the isolated project environment.
 - Project environment: `.venv/` (Python 3.13.7) created with `uv 0.12.5`. No global Python configuration was changed.
-- Direct pinned dependencies (`pyproject.toml`): `numpy==2.5.5`, `pandas==3.1.2`; test extra: `pytest==9.2.0`.
+- Direct pinned dependencies (`pyproject.toml`): `lifelines==0.30.3`, `numpy==2.5.5`, `pandas==2.3.3`; test extra: `pytest==9.2.0`. Lifelines 0.30.3 required compatible pandas 2.3.3 (resolved with `scipy==1.18.1`); documented in ADR-013.
 - Runtime limits (`src/novartis_pfs/config.py`): default 4 workers, 6 computation threads, 10 GiB process-tree target; overridable with `NOVARTIS_PFS_MAX_WORKERS`, `NOVARTIS_PFS_MAX_THREADS`, `NOVARTIS_PFS_MEMORY_LIMIT_GIB`.
 
 ## Setup (tested commands)
@@ -32,15 +32,23 @@ uv pip install --python .venv/bin/python -e ".[test]"
   --manifest-output reports/m1_raw_data_manifest.json
 .venv/bin/novartis-pfs audit-m2 --data-root data --reports-dir reports
 .venv/bin/python scripts/run_m2_audit.py
+.venv/bin/novartis-pfs m3-freeze \
+  --data-root data \
+  --reports-dir reports \
+  --config configs/m3_validation.json \
+  --m2-manifest reports/m2_feature_space_manifest.json
+.venv/bin/python scripts/run_m3_freeze.py
 ```
 
 `inventory` validates all 19 expected CSV files, exact string IDs (16-character lowercase hex format), schema/header presence, Day-99 feature-day bounds, train target validity/finiteness (`PROGRESS` valid 0/1; `PROGRESSDAY` finite >99), cross-split ID overlap, supplemental ID membership and the numeric submission schema fixture. It reports aggregate counts only, never patient IDs, and exits non-zero on errors. Duplicate candidate visit keys are reported as warnings and preserved (not deduplicated).
 
 `audit-m2` reproduces the M2 data-intelligence evidence (all 293 non-target column audit, missingness semantics, longitudinal availability, duplicate-key investigation, prior-treatment history, survival audit and preliminary feature-space manifest), writing only aggregate/metadata reports and never patient IDs. The six local test rows are synthetic schema fixtures excluded from distribution estimates.
 
+`m3-freeze` reproduces the M3 validation framework evidence: official lifelines metric verification and independent oracle checks, frozen 172/974 confirmation partition and repeated nested CV splits on development (seeds/fingerprints/balance only; patient-level membership kept local), refined feature spaces, and predeclared robustness scenarios S01–S06. It trains no model and evaluates no confirmation performance.
+
 ## Status and next step
 
-M1 initialization and M2 data intelligence are complete and awaiting Architect review / Owner authorization before M3. No model has been trained, no feature preprocessing fit, no Kaggle notebook has been generated, and no submission has been made. See `reports/M1_initialization.md`, `reports/M2_data_intelligence.md` and `docs/STATUS.md`.
+M1 initialization, M2 data intelligence and M3 validation framework are complete and awaiting Architect review / Owner authorization before M4. No model has been trained, no feature preprocessing fit, no confirmation performance measured, no Kaggle notebook generated, and no submission made. See `reports/M1_initialization.md`, `reports/M2_data_intelligence.md`, `reports/M3_validation_framework.md` and `docs/STATUS.md`.
 
 ## Roles
 

@@ -1,0 +1,296 @@
+{
+  "authoritative_reference": "lifelines.utils.concordance_index(event_times=event_times, predicted_scores=-prediction, event_observed=event_observed)",
+  "dependencies": {
+    "lifelines": "0.30.3",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "python": "3.13.7",
+    "scipy": "1.18.1"
+  },
+  "deterministic_all_passed": true,
+  "deterministic_case_count": 21,
+  "deterministic_cases": [
+    {
+      "category": "core_pairs",
+      "details": {
+        "c_index": 1.0,
+        "comparable_pairs": 1,
+        "expected": "Two observed events at different times: higher risk on earlier event -> 1.0"
+      },
+      "name": "two_events_different_times_concordant",
+      "passed": true
+    },
+    {
+      "category": "core_pairs",
+      "details": {
+        "c_index": 0.0,
+        "comparable_pairs": 1,
+        "expected": "Two observed events at different times: higher risk on later event -> 0.0"
+      },
+      "name": "two_events_different_times_discordant",
+      "passed": true
+    },
+    {
+      "category": "censoring",
+      "details": {
+        "c_index": 1.0,
+        "comparable_pairs": 1,
+        "expected": "Earlier event + later censor comparable; higher risk on event -> 1.0; tied risk -> 0.5",
+        "tie_c_index": 0.5
+      },
+      "name": "earlier_event_later_censor",
+      "passed": true
+    },
+    {
+      "category": "censoring",
+      "details": {
+        "comparable_pairs": 0,
+        "expected": "Earlier censor and later event are not comparable; fail explicitly",
+        "explicit_error": "NoComparablePairsError",
+        "lifelines_error_translated": "NoComparablePairsError"
+      },
+      "name": "earlier_censor_later_event",
+      "passed": true
+    },
+    {
+      "category": "ties",
+      "details": {
+        "comparable_pairs": 1,
+        "concordant_c_index": 1.0,
+        "discordant_c_index": 0.0,
+        "expected": "Equal-time observed event/censor is comparable; censor treated as longer survivor",
+        "tied_c_index": 0.5
+      },
+      "name": "equal_time_event_and_censor",
+      "passed": true
+    },
+    {
+      "category": "ties",
+      "details": {
+        "comparable_pairs": 0,
+        "expected": "Equal-time observed events excluded from comparable pairs; explicit failure",
+        "explicit_error": "NoComparablePairsError"
+      },
+      "name": "equal_time_events_excluded",
+      "passed": true
+    },
+    {
+      "category": "censoring",
+      "details": {
+        "comparable_pairs": 0,
+        "expected": "Two censored observations have no comparable pairs",
+        "explicit_error": "NoComparablePairsError"
+      },
+      "name": "two_censored_observations",
+      "passed": true
+    },
+    {
+      "category": "ties",
+      "details": {
+        "c_index": 0.5,
+        "comparable_pairs": 3,
+        "expected": "All tied predictions -> 0.5 when comparable pairs exist",
+        "tied_pairs": 3
+      },
+      "name": "tied_predictions",
+      "passed": true
+    },
+    {
+      "category": "ranking",
+      "details": {
+        "expected": "Higher risk on earlier events -> 1.0; reversed ranking -> 0.0",
+        "perfect_c_index": 1.0,
+        "reversed_c_index": 0.0
+      },
+      "name": "perfect_and_reversed_ranking",
+      "passed": true
+    },
+    {
+      "category": "ranking",
+      "details": {
+        "c_index": 0.5,
+        "comparable_pairs": 2,
+        "expected": "Constant prediction with comparable pairs -> 0.5"
+      },
+      "name": "constant_prediction",
+      "passed": true
+    },
+    {
+      "category": "direction",
+      "details": {
+        "c_index_negated_risk": 0.75,
+        "c_index_risk": 0.25,
+        "expected": "Negating risk flips C-index (no ties -> sum 1.0)",
+        "sum": 1.0
+      },
+      "name": "prediction_direction_sign",
+      "passed": true
+    },
+    {
+      "category": "domain_stratification",
+      "details": {
+        "expected": "Official combined score fails when trial stratum missing; registry-only remains available",
+        "official_error": "DomainStratificationError",
+        "registry_only_c_index": 1.0
+      },
+      "name": "missing_study_stratum",
+      "passed": true
+    },
+    {
+      "category": "domain_stratification",
+      "details": {
+        "expected": "Combined score fails explicitly when trial stratum has no comparable pairs",
+        "official_error": "DomainStratificationError",
+        "registry_only_c_index": 1.0
+      },
+      "name": "stratum_without_comparable_pairs",
+      "passed": true
+    },
+    {
+      "category": "input_validation",
+      "details": {
+        "errors": {
+          "blank_string": "MetricInputError",
+          "nan": "MetricInputError",
+          "negative": "MetricInputError",
+          "value_2": "MetricInputError"
+        },
+        "expected": "Invalid event indicators rejected explicitly"
+      },
+      "name": "invalid_event_indicators",
+      "passed": true
+    },
+    {
+      "category": "input_validation",
+      "details": {
+        "errors": {
+          "boolean_prediction": "MetricInputError",
+          "inf_prediction": "MetricInputError",
+          "inf_time": "MetricInputError",
+          "nan_prediction": "MetricInputError",
+          "nan_time": "MetricInputError"
+        },
+        "expected": "Non-finite times/predictions and boolean predictions rejected"
+      },
+      "name": "non_finite_and_boolean_inputs",
+      "passed": true
+    },
+    {
+      "category": "identifier_alignment",
+      "details": {
+        "aligned_values": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "duplicate_error": "MetricInputError",
+        "expected": "IDs aligned by string key; duplicates/mismatches fail with count-only messages",
+        "ids_omitted_from_errors": true,
+        "mismatch_error": "MetricInputError",
+        "reference_duplicate_error": "MetricInputError"
+      },
+      "name": "duplicate_and_mismatched_identifiers",
+      "passed": true
+    },
+    {
+      "category": "invariance",
+      "details": {
+        "base_c_index": 0.9,
+        "comparable_pairs": 10,
+        "expected": "Row-order permutation preserves C-index and pair diagnostics",
+        "permuted_c_index": 0.9
+      },
+      "name": "patient_row_order_invariance",
+      "passed": true
+    },
+    {
+      "category": "invariance",
+      "details": {
+        "base": {
+          "combined": 0.9,
+          "registry": 1.0,
+          "trial": 0.8
+        },
+        "expected": "Strictly increasing transformations within each study preserve C-indices and combined score",
+        "transformed": {
+          "combined": 0.9,
+          "registry": 1.0,
+          "trial": 0.8
+        }
+      },
+      "name": "within_study_monotonic_transformation_invariance",
+      "passed": true
+    },
+    {
+      "category": "domain_stratification",
+      "details": {
+        "combined_score": 0.5,
+        "expected": "Equal 50/50 domain weighting independent of unequal population sizes",
+        "n_registry": 20,
+        "n_trial": 2,
+        "registry_c_index": 0.0,
+        "trial_c_index": 1.0
+      },
+      "name": "equal_50_50_domain_weighting",
+      "passed": true
+    },
+    {
+      "category": "pair_diagnostics",
+      "details": {
+        "expected": {
+          "c_index": 0.6666666666666666,
+          "comparable_pairs": 3,
+          "concordant_pairs": 2,
+          "discordant_pairs": 1,
+          "tied_pairs": 0
+        },
+        "observed": {
+          "c_index": 0.6666666666666666,
+          "comparable_pairs": 3,
+          "concordant_pairs": 2,
+          "discordant_pairs": 1,
+          "tied_pairs": 0
+        }
+      },
+      "name": "comparable_pair_diagnostics_known_example",
+      "passed": true
+    },
+    {
+      "category": "input_validation",
+      "details": {
+        "error": "MetricInputError",
+        "expected": "Official competition scorer rejects event times <=99 (requires landmark >99)"
+      },
+      "name": "official_landmark_time_requirement",
+      "passed": true
+    }
+  ],
+  "deterministic_passed_count": 21,
+  "floating_tolerance": 1e-12,
+  "oracle_scope_note": "Independent O(n^2) pairwise oracle checked against lifelines on synthetic arrays only; official lifelines implementation remains authoritative for all reported metrics. No real patient identifiers or patient-level rows are included.",
+  "prediction_direction": "higher prediction means higher progression risk / earlier event",
+  "randomized_differential": {
+    "domain_evaluated": 64,
+    "domain_failures": 0,
+    "domain_max_abs_diff": 0.0,
+    "domain_missing_or_no_pair_cases": 16,
+    "domain_passed": true,
+    "domain_seed_range": [
+      5000,
+      5079
+    ],
+    "domain_trials": 80,
+    "within_study_evaluated": 200,
+    "within_study_failures": 0,
+    "within_study_max_abs_diff": 0.0,
+    "within_study_no_comparable_pair_cases": 0,
+    "within_study_passed": true,
+    "within_study_seed_range": [
+      4000,
+      4199
+    ],
+    "within_study_trials": 200
+  },
+  "schema_version": "m3-metric-verification-v1",
+  "status": "passed"
+}
