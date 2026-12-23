@@ -1,0 +1,2726 @@
+{
+  "cell_counts": {
+    "code": 23,
+    "markdown": 8,
+    "total": 31
+  },
+  "code_only": true,
+  "config_path": "configs/m8b_gpu_research.json",
+  "config_sha256": "c35c425ba8fc22a5b33413b071d41c4c152c2ebe5d0a3611e34dfcfc3193a9ef",
+  "date": "2026-12-23",
+  "embedded_data_policy": {
+    "credentials_or_tokens_embedded": false,
+    "external_internet_runtime_access_required": false,
+    "patient_identifiers_embedded": false,
+    "patient_level_oof_predictions_embedded": false,
+    "precomputed_test_predictions_embedded": false,
+    "raw_competition_records_embedded": false,
+    "test_data_accessed_by_research_pipeline": false
+  },
+  "embedded_inputs": [
+    {
+      "constant_name": "CONFIG_RAW_TEXT",
+      "path": "configs/m8b_gpu_research.json",
+      "sha256": "c35c425ba8fc22a5b33413b071d41c4c152c2ebe5d0a3611e34dfcfc3193a9ef",
+      "size_bytes": 80387
+    },
+    {
+      "constant_name": "INPUT_MANIFEST_RAW_TEXT",
+      "path": "reports/m8b_kaggle_input_manifest.json",
+      "sha256": "e8ddccfde62c8a4fd1331a03251c6c8922ac0b04a469b298757607f722d557c9",
+      "size_bytes": 11460
+    }
+  ],
+  "execution_counts_present": false,
+  "execution_defaults": {
+    "confirmation_partition_used": false,
+    "data_root_aliases": [
+      "/kaggle/input/competitions/novartis-breastcancer"
+    ],
+    "data_root_override_env": "M8B_DATA_ROOT",
+    "default_kaggle_competition_data_root": "/kaggle/input/competitions/novartisbreastcancer",
+    "default_model_root": "/kaggle/input/m8b-approved-models",
+    "default_results_root": "/kaggle/working/m8b_results",
+    "internet_access_prohibited": true,
+    "model_root_override_env": "M8B_MODEL_ROOT",
+    "notebook_default_phase": "stage_b_screen",
+    "notebook_phase_env": "M8B_PHASE",
+    "notebook_phase_options": [
+      "stage_b_screen",
+      "stage_c_validation",
+      "stage_d_robustness"
+    ],
+    "results_root_override_env": "M8B_RESULTS_ROOT",
+    "test_data_access_prohibited": true
+  },
+  "extra": {
+    "preflight_representative_model_kinds": [
+      "mitra_zero_shot",
+      "mitra_finetune",
+      "mitra_ensemble",
+      "tabicl_zero_shot",
+      "tabicl_finetune",
+      "native_discrete_time"
+    ]
+  },
+  "generated_cells": [
+    {
+      "cell_id": "m8b-preflight-s01-imports",
+      "cell_index": 2,
+      "description": "Standard-library and pinned third-party direct imports.",
+      "role": "direct_imports",
+      "section": 1,
+      "source_kind": "notebook_generated_utility"
+    },
+    {
+      "cell_id": "m8b-preflight-s01-embedded-inputs",
+      "cell_index": 3,
+      "description": "Locked configuration and input/dependency manifests with SHA-256 verification.",
+      "role": "embedded_locked_inputs",
+      "section": 1,
+      "source_kind": "notebook_generated_utility"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-01",
+      "cell_index": 5,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-02",
+      "cell_index": 6,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-03",
+      "cell_index": 7,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-04",
+      "cell_index": 8,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-05",
+      "cell_index": 9,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-06",
+      "cell_index": 10,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-07",
+      "cell_index": 11,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-08",
+      "cell_index": 12,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-09",
+      "cell_index": 13,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-10",
+      "cell_index": 14,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-11",
+      "cell_index": 15,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-12",
+      "cell_index": 16,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-13",
+      "cell_index": 17,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-14",
+      "cell_index": 18,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-15",
+      "cell_index": 19,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-16",
+      "cell_index": 20,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-17",
+      "cell_index": 21,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s02-src-18",
+      "cell_index": 22,
+      "description": "Verbatim authoritative local repository source definitions in dependency order.",
+      "role": "exported_source_definitions",
+      "section": 2,
+      "source_kind": "authoritative_repository_definitions"
+    },
+    {
+      "cell_id": "m8b-preflight-s03-runtime-verification",
+      "cell_index": 24,
+      "description": "Run pinned dependency, Python and CUDA GPU verification; detect GPU environment; resolve training-only data and model roots.",
+      "role": "runtime_gpu_dependency_verification",
+      "section": 3,
+      "source_kind": "notebook_generated_utility"
+    },
+    {
+      "cell_id": "m8b-preflight-s04-execute",
+      "cell_index": 26,
+      "description": "Execute deterministic synthetic preflight suite for representative executable GPU model kinds.",
+      "role": "synthetic_preflight_execution",
+      "section": 4,
+      "source_kind": "notebook_generated_utility"
+    },
+    {
+      "cell_id": "m8b-preflight-s05-export",
+      "cell_index": 28,
+      "description": "Build and write checksum-verifiable preflight bundle without patient-level data.",
+      "role": "preflight_result_bundle_export",
+      "section": 5,
+      "source_kind": "notebook_generated_utility"
+    }
+  ],
+  "generator_version": "m8b-research-notebook-generator-v1",
+  "milestone": "M8B.1",
+  "notebook_has_outputs": false,
+  "notebook_kind": "preflight",
+  "notebook_path": "notebooks/research/m8b_gpu_preflight.ipynb",
+  "notebook_sections": [
+    {
+      "code_cell_ids": [
+        "m8b-preflight-s01-imports",
+        "m8b-preflight-s01-embedded-inputs"
+      ],
+      "code_cell_indices": [
+        2,
+        3
+      ],
+      "key": "configuration",
+      "markdown_cell_id": "m8b-preflight-s01-heading",
+      "markdown_cell_index": 1,
+      "section": 1,
+      "source_definition_count": 0,
+      "title": "Configuration, imports and locked inputs"
+    },
+    {
+      "code_cell_ids": [
+        "m8b-preflight-s02-src-01",
+        "m8b-preflight-s02-src-01",
+        "m8b-preflight-s02-src-02",
+        "m8b-preflight-s02-src-02",
+        "m8b-preflight-s02-src-03",
+        "m8b-preflight-s02-src-03",
+        "m8b-preflight-s02-src-04",
+        "m8b-preflight-s02-src-04",
+        "m8b-preflight-s02-src-05",
+        "m8b-preflight-s02-src-05",
+        "m8b-preflight-s02-src-06",
+        "m8b-preflight-s02-src-06",
+        "m8b-preflight-s02-src-07",
+        "m8b-preflight-s02-src-07",
+        "m8b-preflight-s02-src-08",
+        "m8b-preflight-s02-src-08",
+        "m8b-preflight-s02-src-09",
+        "m8b-preflight-s02-src-09",
+        "m8b-preflight-s02-src-10",
+        "m8b-preflight-s02-src-10",
+        "m8b-preflight-s02-src-11",
+        "m8b-preflight-s02-src-11",
+        "m8b-preflight-s02-src-12",
+        "m8b-preflight-s02-src-12",
+        "m8b-preflight-s02-src-13",
+        "m8b-preflight-s02-src-13",
+        "m8b-preflight-s02-src-14",
+        "m8b-preflight-s02-src-14",
+        "m8b-preflight-s02-src-15",
+        "m8b-preflight-s02-src-15",
+        "m8b-preflight-s02-src-16",
+        "m8b-preflight-s02-src-16",
+        "m8b-preflight-s02-src-17",
+        "m8b-preflight-s02-src-17",
+        "m8b-preflight-s02-src-18",
+        "m8b-preflight-s02-src-18"
+      ],
+      "code_cell_indices": [
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        14,
+        14,
+        15,
+        15,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        19,
+        19,
+        20,
+        20,
+        21,
+        21,
+        22,
+        22
+      ],
+      "key": "authoritative-source",
+      "markdown_cell_id": "m8b-preflight-s02-heading",
+      "markdown_cell_index": 4,
+      "section": 2,
+      "source_definition_count": 110,
+      "title": "Authoritative runtime, adapter, native model and preflight source"
+    },
+    {
+      "code_cell_ids": [
+        "m8b-preflight-s03-runtime-verification"
+      ],
+      "code_cell_indices": [
+        24
+      ],
+      "key": "runtime-verification",
+      "markdown_cell_id": "m8b-preflight-s03-heading",
+      "markdown_cell_index": 23,
+      "section": 3,
+      "source_definition_count": 0,
+      "title": "Runtime dependency, GPU and data-root verification"
+    },
+    {
+      "code_cell_ids": [
+        "m8b-preflight-s04-execute"
+      ],
+      "code_cell_indices": [
+        26
+      ],
+      "key": "synthetic-preflight",
+      "markdown_cell_id": "m8b-preflight-s04-heading",
+      "markdown_cell_index": 25,
+      "section": 4,
+      "source_definition_count": 0,
+      "title": "Synthetic preflight execution and profiling"
+    },
+    {
+      "code_cell_ids": [
+        "m8b-preflight-s05-export"
+      ],
+      "code_cell_indices": [
+        28
+      ],
+      "key": "result-export",
+      "markdown_cell_id": "m8b-preflight-s05-heading",
+      "markdown_cell_index": 27,
+      "section": 5,
+      "source_definition_count": 0,
+      "title": "Checksum-verifiable result export"
+    },
+    {
+      "code_cell_ids": [],
+      "code_cell_indices": [],
+      "key": "owner-notes",
+      "markdown_cell_id": "m8b-preflight-s06-heading",
+      "markdown_cell_index": 29,
+      "section": 6,
+      "source_definition_count": 0,
+      "title": "Owner execution notes"
+    }
+  ],
+  "notebook_sha256": "2d04ab445c13d931f7b34a967f3b83946f3d0ec65fbe54e042076def392c7d45",
+  "notebook_size_bytes": 327885,
+  "runtime_dependency_manifest": {
+    "cpu_fallback_prohibited": true,
+    "gpu_required": true,
+    "kaggle_install_dependencies": [
+      "numpy==2.5.5",
+      "pandas==2.3.3",
+      "scipy==1.18.1",
+      "scikit-learn==1.9.1",
+      "torch==2.13.0",
+      "mitra-finetune==0.3.0",
+      "autogluon.tabular[mitra]==1.6.4",
+      "tabarena==0.1.0",
+      "tabicl==2.2.1",
+      "lifelines==0.30.3"
+    ],
+    "pinned_packages": {
+      "autogluon.tabular": "1.6.4",
+      "lifelines": "0.30.3",
+      "mitra-finetune": "0.3.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "tabarena": "0.1.0",
+      "tabicl": "2.2.1",
+      "torch": "2.13.0"
+    },
+    "python_requires": ">=3.11,<3.14",
+    "required_import_modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "sklearn",
+      "torch",
+      "mitra_finetune",
+      "tabicl",
+      "autogluon",
+      "lifelines"
+    ],
+    "runtime_install_commands_present": false,
+    "runtime_verification_at_startup": true
+  },
+  "schema_version": "m8b-research-notebook-provenance-v1",
+  "source_definitions": [
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "M8B_CONFIG_SCHEMA",
+      "source_definition_sha256": "dbdd3b146ba7c4ce34404d19706507338c412549dc08cc4f002ec5f381da88c4",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 10,
+      "source_line_start": 10,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "M8B_CONFIG_SCHEMA"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "M8B_STARTING_CHECKPOINT",
+      "source_definition_sha256": "a5005e54c69f7b1830122361c88b195ab8d8c6a4316a729d61f286dd20d7ec82",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 11,
+      "source_line_start": 11,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "M8B_STARTING_CHECKPOINT"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "M8B_K03_CONFIG_SHA256",
+      "source_definition_sha256": "0d07071786c0ab9d98028d787569951f1360bb89904ddd1012180d0e05d81f13",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 12,
+      "source_line_start": 12,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "M8B_K03_CONFIG_SHA256"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "M8B_M3_CONFIG_SHA256",
+      "source_definition_sha256": "c0bcfc928157fc83848a71698b79290a7a737b42ff692a55bdd2f348196c9489",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 13,
+      "source_line_start": 13,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "M8B_M3_CONFIG_SHA256"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "M8B_M3_MANIFEST_SHA256",
+      "source_definition_sha256": "fc4e7f184cb209afd447fb6e870d9c674897a6938313f2fa4972480ff6f6c3b5",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 14,
+      "source_line_start": 14,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "M8B_M3_MANIFEST_SHA256"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "M8B_ROBUSTNESS_PROTOCOL_SHA256",
+      "source_definition_sha256": "78a9338a4b2f23fe1b985652e368b744c8abd22475686f6b152a0389f5d85aa2",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 15,
+      "source_line_start": 15,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "M8B_ROBUSTNESS_PROTOCOL_SHA256"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "SUPPORTED_MODEL_KINDS",
+      "source_definition_sha256": "72d8dfce8a310228c17f71eacf078c2d67055cca0bdf1a87be3bc00786fcc298",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 31,
+      "source_line_start": 20,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "SUPPORTED_MODEL_KINDS"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "GPU_MODEL_KINDS",
+      "source_definition_sha256": "ef0cd1192c030edd2c605add189cadf795cd3830ed99a6088a525ed327892255",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 39,
+      "source_line_start": 32,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "GPU_MODEL_KINDS"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "CPU_MODEL_KINDS",
+      "source_definition_sha256": "f258d8a32b4cfe18acd7b8f0bad529577c85719640f944e9d676243d9022f2d6",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 45,
+      "source_line_start": 40,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "CPU_MODEL_KINDS"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "GPU_FAMILIES",
+      "source_definition_sha256": "3deb8bd6fb54a14d3e7350fb3461c4583f3067191fb95aeb2b55269b7065b46d",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 46,
+      "source_line_start": 46,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "GPU_FAMILIES"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "CPU_FAMILIES",
+      "source_definition_sha256": "0d98906b8d6ed5e7ee200dc44ea8b976dc255f24fb5bd5f703421d65a98cfc53",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 51,
+      "source_line_start": 47,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "CPU_FAMILIES"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "BLOCKED_FAMILIES",
+      "source_definition_sha256": "201d2c308a2d321ed01b53f681135d08341b31448c06e94e87b648bf9c4176e3",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 58,
+      "source_line_start": 52,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "BLOCKED_FAMILIES"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "ALLOWED_HORIZONS",
+      "source_definition_sha256": "a3c8c14cfcf0f26bdf2d29d1335c7f026b2bf03e3425eb213eb19d35ab20ccc3",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 59,
+      "source_line_start": 59,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "ALLOWED_HORIZONS"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "REQUIRED_GPU_DEPENDENCIES",
+      "source_definition_sha256": "6bf10a89fba00d88f26f88783fc8ff9ec7a20e7ba991410f3140190524b0865c",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 71,
+      "source_line_start": 60,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "REQUIRED_GPU_DEPENDENCIES"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "M8B_KAGGLE_INSTALL_DEPENDENCIES",
+      "source_definition_sha256": "367ff02f2e388372e262f2d13d78dfd20c68b22921e5ad861a44d6249a2b1c3c",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 83,
+      "source_line_start": 72,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "M8B_KAGGLE_INSTALL_DEPENDENCIES"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "REQUIRED_ASSET_PINS",
+      "source_definition_sha256": "d8d1ec87ca5d609f48e95c7ddfb0b3786337a9b33d6b74cafd7b1a8ae6d4a3cc",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 98,
+      "source_line_start": 84,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "REQUIRED_ASSET_PINS"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "BLOCKED_ASSET_PINS",
+      "source_definition_sha256": "52c27cb0acc74b535ee6f71a55f8f6411f5b5e28b6221e6517ccd79151b0d6ea",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 128,
+      "source_line_start": 99,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "BLOCKED_ASSET_PINS"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "M8BConfigError",
+      "source_definition_sha256": "ef433b5da4bd2e831a9f2086296f9ee96677477536643699917d73e85b326cbf",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 132,
+      "source_line_start": 131,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "M8BConfigError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [
+        {
+          "kind": "function",
+          "source_definition_sha256": "fc2d8ac95320f85f429b9d2a0559365636858ee49cc4400932419cf3e1df6a94",
+          "source_file": "src/novartis_pfs/m8b/results.py",
+          "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+          "source_line_end": 42,
+          "source_line_start": 41,
+          "source_module": "novartis_pfs.m8b.results",
+          "symbols": [
+            "sha256_bytes"
+          ]
+        }
+      ],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "sha256_bytes",
+      "source_definition_sha256": "fc2d8ac95320f85f429b9d2a0559365636858ee49cc4400932419cf3e1df6a94",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 136,
+      "source_line_start": 135,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "sha256_bytes"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [
+        {
+          "kind": "function",
+          "source_definition_sha256": "07dce8c562031b2d26d5326766ec13390dbaa84cfddee509a441e1b7fabcfaf8",
+          "source_file": "src/novartis_pfs/m8b/runtime.py",
+          "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+          "source_line_end": 31,
+          "source_line_start": 26,
+          "source_module": "novartis_pfs.m8b.runtime",
+          "symbols": [
+            "sha256_file"
+          ]
+        }
+      ],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "sha256_file",
+      "source_definition_sha256": "07dce8c562031b2d26d5326766ec13390dbaa84cfddee509a441e1b7fabcfaf8",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 144,
+      "source_line_start": 139,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "sha256_file"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-01",
+      "notebook_cell_index": 5,
+      "notebook_section": 2,
+      "primary_name": "canonical_json",
+      "source_definition_sha256": "8c4a280a35ba71841ba352bc3e44c46e1c68e5087b83858779b987b285843daf",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 148,
+      "source_line_start": 147,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "canonical_json"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-02",
+      "notebook_cell_index": 6,
+      "notebook_section": 2,
+      "primary_name": "load_m8b_config",
+      "source_definition_sha256": "f0a815b97847e774c1d70271176ee462c0cc977aa30ccd7b8dd0567ed1a57c16",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 485,
+      "source_line_start": 151,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "load_m8b_config"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "candidate_by_id",
+      "source_definition_sha256": "4e814be04cc95beaf8db8b654811c8326605fabea5af41a6ee5379e325730c64",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 492,
+      "source_line_start": 488,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "candidate_by_id"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "assert_candidate_executable",
+      "source_definition_sha256": "1486f08f184a7468c12e3f65b65860448cb02dd74887e39781d4179d14526ad9",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 503,
+      "source_line_start": 495,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "assert_candidate_executable"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "select_stage_candidates",
+      "source_definition_sha256": "c8175a3ccb05a17137bda3d123928b4bcdd9856fd0fb55068dcaef450ba56af3",
+      "source_file": "src/novartis_pfs/m8b/config.py",
+      "source_file_sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+      "source_group": 1,
+      "source_line_end": 520,
+      "source_line_start": 506,
+      "source_module": "novartis_pfs.m8b.config",
+      "symbols": [
+        "select_stage_candidates"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "M8B_REQUIRED_SUPPLEMENTARY_TABLES",
+      "source_definition_sha256": "a3ca9c586c67b6a2cd2e3fc1952bf6e69f2935166812143ebc83fb26b5b4f473",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 19,
+      "source_line_start": 19,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "M8B_REQUIRED_SUPPLEMENTARY_TABLES"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "M8BRuntimeError",
+      "source_definition_sha256": "3150ec99d85bc1d61dd11fd6a1d47585d7d388fc2b625534777159880bb189cd",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 23,
+      "source_line_start": 22,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "M8BRuntimeError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "canonical_json_sha256",
+      "source_definition_sha256": "5f83aef79a11bfffa2a43003e578a7d567f80492d25c3754d6b45b576408fc31",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 36,
+      "source_line_start": 34,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "canonical_json_sha256"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "parse_version_tuple",
+      "source_definition_sha256": "a2557a1e8fe85fcfdb226be47c251e32b7fa3fb34999285a9b511c788f725cc2",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 50,
+      "source_line_start": 39,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "parse_version_tuple"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "version_satisfies",
+      "source_definition_sha256": "2b6716240f02c765834727b875600ea9f6f2ee43c6ccd43f2f4e2681dffdad58",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 78,
+      "source_line_start": 53,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "version_satisfies"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "validate_training_only_data_root",
+      "source_definition_sha256": "9eb0279613f2400dc47498a4b8b96e0a24f16d61123f293912771756d5cc5c39",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 101,
+      "source_line_start": 81,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "validate_training_only_data_root"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "resolve_competition_data_root",
+      "source_definition_sha256": "b1839b2d76ae1ad863f9f434e8ebf0ab99604766b6a0e88167ac682bc8212180",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 136,
+      "source_line_start": 104,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "resolve_competition_data_root"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "verify_checkpoint_file",
+      "source_definition_sha256": "a0f008d16b55255f85de79f3f6b1761d92d5640ed61768b204d10ffb35f04c51",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 159,
+      "source_line_start": 139,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "verify_checkpoint_file"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-03",
+      "notebook_cell_index": 7,
+      "notebook_section": 2,
+      "primary_name": "resolve_asset_root",
+      "source_definition_sha256": "d8c9d773967157514abeec6ede630bbce1d68efb25a27a45024971484ea6552d",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 176,
+      "source_line_start": 162,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "resolve_asset_root"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "verify_runtime_dependencies",
+      "source_definition_sha256": "b7ceccd021b4cf49b3308f2b604de8a8fd14c53d0166e86e801907d3d38e20a1",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 228,
+      "source_line_start": 179,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "verify_runtime_dependencies"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "assert_research_path_allowed",
+      "source_definition_sha256": "d16dccfcd417500ff76cc84fbf419bd11d63dd6085e766a8021708e3656da969",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 243,
+      "source_line_start": 231,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "assert_research_path_allowed"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "source_text_references_hidden_test",
+      "source_definition_sha256": "cff401ed154e2389b5a4e54174361e2efcb372275ccf1445bc85029271a2df0d",
+      "source_file": "src/novartis_pfs/m8b/runtime.py",
+      "source_file_sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+      "source_group": 2,
+      "source_line_end": 253,
+      "source_line_start": 246,
+      "source_module": "novartis_pfs.m8b.runtime",
+      "symbols": [
+        "source_text_references_hidden_test"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "ModelAdapterError",
+      "source_definition_sha256": "06e87238606f93e76bebb10dab3a0b33ec6032d6a819e69b53e6eba7b57c5403",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 39,
+      "source_line_start": 38,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "ModelAdapterError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "BlockedModelError",
+      "source_definition_sha256": "fd349349450c5b521bf2f37d81da950c411da4a899a943a0885327ac9090a8de",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 43,
+      "source_line_start": 42,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "BlockedModelError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "AdapterDependencyError",
+      "source_definition_sha256": "6281ab53f829b59338a7527e502b6f216f8933ed4d44a1b32736e339dfdeef4d",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 47,
+      "source_line_start": 46,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "AdapterDependencyError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "_validate_risk_array",
+      "source_definition_sha256": "0e4b72c2bf3ae4d252e75c80c2128a34c5537ca44419d9ce46b81744ef78a303",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 56,
+      "source_line_start": 50,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "_validate_risk_array"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "_as_frame",
+      "source_definition_sha256": "444aa8dcc0cf1c7875e630689f1419fb6a8182ef9befa08daa6b54dddf9e23f2",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 67,
+      "source_line_start": 59,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "_as_frame"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "_gpu_memory_snapshot",
+      "source_definition_sha256": "d01878eed568006e38e402a95a2d73fc5141feed0e594ca3b386b0896397ef62",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 83,
+      "source_line_start": 70,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "_gpu_memory_snapshot"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "_reset_gpu_peak_memory",
+      "source_definition_sha256": "0d57d6c3421ffaaa5f011633ec31d8c1e01f2b596a1585bd59561b7cbcdad094",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 94,
+      "source_line_start": 86,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "_reset_gpu_peak_memory"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-04",
+      "notebook_cell_index": 8,
+      "notebook_section": 2,
+      "primary_name": "_temporary_env",
+      "source_definition_sha256": "af727490d96bebee43f0ef29a1dd0db19e88f861482ff69ea4727322bacbf57f",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 110,
+      "source_line_start": 97,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "_temporary_env"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-05",
+      "notebook_cell_index": 9,
+      "notebook_section": 2,
+      "primary_name": "verify_candidate_asset_files",
+      "source_definition_sha256": "52b77e4ec356941c3cbebe376165558a1a5e6783693ad6aa58c35d908afbd32d",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 191,
+      "source_line_start": 113,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "verify_candidate_asset_files"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-05",
+      "notebook_cell_index": 9,
+      "notebook_section": 2,
+      "primary_name": "OfficialMitraBackend",
+      "source_definition_sha256": "1496930d72b7fc17b8bd33f2f02fdbe1b9bda705d06aeff887387ba915364824",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 269,
+      "source_line_start": 194,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "OfficialMitraBackend"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-06",
+      "notebook_cell_index": 10,
+      "notebook_section": 2,
+      "primary_name": "OfficialTabICLBackend",
+      "source_definition_sha256": "60ed224cc4e57bec36cd352e35c7ca7338f4767508b12c2363600a9b573f63ce",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 353,
+      "source_line_start": 272,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "OfficialTabICLBackend"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-07",
+      "notebook_cell_index": 11,
+      "notebook_section": 2,
+      "primary_name": "MitraV2Adapter",
+      "source_definition_sha256": "fa0151ce3f72f0d6a19b4eefbfe38fedc2a92b54a0c98e722f6fe537aed201a1",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 512,
+      "source_line_start": 360,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "MitraV2Adapter"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-07",
+      "notebook_cell_index": 11,
+      "notebook_section": 2,
+      "primary_name": "_deterministic_bag_indices",
+      "source_definition_sha256": "7526cc84e71e2dc4c333ddd30d74efb66a6c6027745d924e91993de0d242baab",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 522,
+      "source_line_start": 515,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "_deterministic_bag_indices"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-08",
+      "notebook_cell_index": 12,
+      "notebook_section": 2,
+      "primary_name": "TabICLV2Adapter",
+      "source_definition_sha256": "0a2da8fd1e0bcd71963b50c9136dfc2554df84d552a3a367c8cbde364d36d6d1",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 681,
+      "source_line_start": 525,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "TabICLV2Adapter"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-08",
+      "notebook_cell_index": 12,
+      "notebook_section": 2,
+      "primary_name": "NativeSurvivalError",
+      "source_definition_sha256": "c9833b1350286dc0d4b51c07eada136f6a7d50a3ed9bb62bfdef621578d6ce17",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 40,
+      "source_line_start": 39,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "NativeSurvivalError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-08",
+      "notebook_cell_index": 12,
+      "notebook_section": 2,
+      "primary_name": "_clip_hazards",
+      "source_definition_sha256": "5dc0a4fb386d018a95235671dc2792a6fd2b4eea0dd9f4cd7c087de5ca5d4add",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 60,
+      "source_line_start": 54,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "_clip_hazards"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-09",
+      "notebook_cell_index": 13,
+      "notebook_section": 2,
+      "primary_name": "predict_rmst_from_hazards_numpy",
+      "source_definition_sha256": "0a9369fec0ef556fb0f34a52d2eaa6e0583aa841d343b5809bb2872931f99a4a",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 189,
+      "source_line_start": 146,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "predict_rmst_from_hazards_numpy"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-09",
+      "notebook_cell_index": 13,
+      "notebook_section": 2,
+      "primary_name": "risk_from_interval_hazards_numpy",
+      "source_definition_sha256": "431a315b490b14f9db9c60753065398284afb578ca2d158f6605c63f03a003d8",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 197,
+      "source_line_start": 192,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "risk_from_interval_hazards_numpy"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-09",
+      "notebook_cell_index": 13,
+      "notebook_section": 2,
+      "primary_name": "_torch_rmst_from_hazards",
+      "source_definition_sha256": "4cf3f82a353568fa0f40658045e64ebce834b09748f5f47c9f7e9f4d2950ad7a",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 307,
+      "source_line_start": 281,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "_torch_rmst_from_hazards"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-09",
+      "notebook_cell_index": 13,
+      "notebook_section": 2,
+      "primary_name": "torch_discrete_time_loss",
+      "source_definition_sha256": "dfa947fa8474771991ad75c1593f9c9e582160b3f7faab9bb05aec7ee87b7252",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 345,
+      "source_line_start": 310,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "torch_discrete_time_loss"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-09",
+      "notebook_cell_index": 13,
+      "notebook_section": 2,
+      "primary_name": "build_native_survival_model",
+      "source_definition_sha256": "1238a189895380724b98af6c24dc144c9b79fbc4f6e2eec47a3104f5c14a5ad5",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 414,
+      "source_line_start": 348,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "build_native_survival_model"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-10",
+      "notebook_cell_index": 14,
+      "notebook_section": 2,
+      "primary_name": "fit_predict_native_torch",
+      "source_definition_sha256": "bb2ef8732576cd86e276588a3946f0747f13a95fdf69dbc650638cb1e2df653a",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 547,
+      "source_line_start": 417,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "fit_predict_native_torch"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-11",
+      "notebook_cell_index": 15,
+      "notebook_section": 2,
+      "primary_name": "NativeSurvivalAdapter",
+      "source_definition_sha256": "6edd439e2738f4470789adedcc3d1377a6ed5a880d5d15ea17a8b4d247f2ebdb",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 776,
+      "source_line_start": 684,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "NativeSurvivalAdapter"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-11",
+      "notebook_cell_index": 15,
+      "notebook_section": 2,
+      "primary_name": "CpuSurvivalError",
+      "source_definition_sha256": "7c47a2a9d8b7d12e787a5e8f165c07cf83fbfcb4d30d083aa44c142d130e616f",
+      "source_file": "src/novartis_pfs/m8b/cpu_survival.py",
+      "source_file_sha256": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274",
+      "source_group": 3,
+      "source_line_end": 17,
+      "source_line_start": 16,
+      "source_module": "novartis_pfs.m8b.cpu_survival",
+      "symbols": [
+        "CpuSurvivalError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-11",
+      "notebook_cell_index": 15,
+      "notebook_section": 2,
+      "primary_name": "_validate_native_arrays",
+      "source_definition_sha256": "d7dab9ead435409bc43a28e232401fecbfe4e459fe04969b1e0a03973ff9c0e4",
+      "source_file": "src/novartis_pfs/m8b/cpu_survival.py",
+      "source_file_sha256": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274",
+      "source_group": 3,
+      "source_line_end": 44,
+      "source_line_start": 20,
+      "source_module": "novartis_pfs.m8b.cpu_survival",
+      "symbols": [
+        "_validate_native_arrays"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-11",
+      "notebook_cell_index": 15,
+      "notebook_section": 2,
+      "primary_name": "fit_predict_catboost_cox",
+      "source_definition_sha256": "5120a9a6688a886d94ba9edbd8b82d2716d115d8dd93bcd85a04171b1220d0aa",
+      "source_file": "src/novartis_pfs/m8b/cpu_survival.py",
+      "source_file_sha256": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274",
+      "source_group": 3,
+      "source_line_end": 89,
+      "source_line_start": 47,
+      "source_module": "novartis_pfs.m8b.cpu_survival",
+      "symbols": [
+        "fit_predict_catboost_cox"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-12",
+      "notebook_cell_index": 16,
+      "notebook_section": 2,
+      "primary_name": "fit_predict_catboost_aft",
+      "source_definition_sha256": "739281af18978bfc46fba0551b9927ee2d1208696fa008aacdf95c42f062473e",
+      "source_file": "src/novartis_pfs/m8b/cpu_survival.py",
+      "source_file_sha256": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274",
+      "source_group": 3,
+      "source_line_end": 139,
+      "source_line_start": 92,
+      "source_module": "novartis_pfs.m8b.cpu_survival",
+      "symbols": [
+        "fit_predict_catboost_aft"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-12",
+      "notebook_cell_index": 16,
+      "notebook_section": 2,
+      "primary_name": "fit_predict_survival_forest",
+      "source_definition_sha256": "5007e045ea306dabdd3bcea8d40c616da766c09aa554c3be5a0084c0311cd00c",
+      "source_file": "src/novartis_pfs/m8b/cpu_survival.py",
+      "source_file_sha256": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274",
+      "source_group": 3,
+      "source_line_end": 189,
+      "source_line_start": 142,
+      "source_module": "novartis_pfs.m8b.cpu_survival",
+      "symbols": [
+        "fit_predict_survival_forest"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-12",
+      "notebook_cell_index": 16,
+      "notebook_section": 2,
+      "primary_name": "predict_cpu_candidate",
+      "source_definition_sha256": "ca6485a7cd6242eef9b0381f1ad7df755422d81353e0fc6d3843e2ca4a9a70cf",
+      "source_file": "src/novartis_pfs/m8b/cpu_survival.py",
+      "source_file_sha256": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274",
+      "source_group": 3,
+      "source_line_end": 207,
+      "source_line_start": 192,
+      "source_module": "novartis_pfs.m8b.cpu_survival",
+      "symbols": [
+        "predict_cpu_candidate"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-12",
+      "notebook_cell_index": 16,
+      "notebook_section": 2,
+      "primary_name": "CpuCandidateAdapter",
+      "source_definition_sha256": "75999b488685d924d08a03c2405af5e6e07c7a8302d2e7cdb3f613d2bdab7a1b",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 822,
+      "source_line_start": 779,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "CpuCandidateAdapter"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-12",
+      "notebook_cell_index": 16,
+      "notebook_section": 2,
+      "primary_name": "build_candidate_adapter",
+      "source_definition_sha256": "aa94b24bbd19a748ad0ae397e0ec325b22876e4a626b2e7939652fb92a6d8b75",
+      "source_file": "src/novartis_pfs/m8b/adapters.py",
+      "source_file_sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+      "source_group": 3,
+      "source_line_end": 862,
+      "source_line_start": 825,
+      "source_module": "novartis_pfs.m8b.adapters",
+      "symbols": [
+        "build_candidate_adapter"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "NATIVE_BLOCK_ORDER",
+      "source_definition_sha256": "916b82114d7958bb7057482194093e389e433b6343fe1cdad612bc820578e94c",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 36,
+      "source_line_start": 22,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "NATIVE_BLOCK_ORDER"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "assign_time_bins",
+      "source_definition_sha256": "f4ab23a4a29603be98a0fb36fbbfc161dd6a0a462f8991f4ccc4951d300f07ba",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 51,
+      "source_line_start": 43,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "assign_time_bins"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "discrete_time_negative_log_likelihood_numpy",
+      "source_definition_sha256": "061a85fe617a0bcb37cbe705ef85af1a05a6306eb1f5fa42e5a857f9498e54db",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 96,
+      "source_line_start": 63,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "discrete_time_negative_log_likelihood_numpy"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "comparable_pair_mask",
+      "source_definition_sha256": "3ba849b8603353f8b69c7fe33e7d93d52a935ab07e2205790b62bd60c65208ab",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 106,
+      "source_line_start": 99,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "comparable_pair_mask"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "pairwise_ranking_loss_numpy",
+      "source_definition_sha256": "1d245d6b84597b0eb213c962e03367dd19e1aabfd35eb1e420abd3f6dd8350c0",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 127,
+      "source_line_start": 109,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "pairwise_ranking_loss_numpy"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "discrete_time_objective_numpy",
+      "source_definition_sha256": "f4905421a0663990bbdebde0f8c013caffa0e2a3aadf51c4aa363292489c7b14",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 143,
+      "source_line_start": 130,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "discrete_time_objective_numpy"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "encoded_column_block_map",
+      "source_definition_sha256": "62ff71cdc465fe1669d77208647e0ad267c78e5980f85e3346d8a636c4b1c2e6",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 230,
+      "source_line_start": 200,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "encoded_column_block_map"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "build_block_layout",
+      "source_definition_sha256": "07bf98c79df76cacdb2cacd39a8574b8a6390b18a81db400a935aee68ac86a62",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 250,
+      "source_line_start": 233,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "build_block_layout"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "compute_block_presence_masks",
+      "source_definition_sha256": "f5ecc8acf21233bbc7a945d97d5095a7abad3df08af0b3ad9d791431dc0382fe",
+      "source_file": "src/novartis_pfs/m8b/native_survival.py",
+      "source_file_sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+      "source_group": 3,
+      "source_line_end": 278,
+      "source_line_start": 253,
+      "source_module": "novartis_pfs.m8b.native_survival",
+      "symbols": [
+        "compute_block_presence_masks"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "PREFLIGHT_SPEC_VERSION",
+      "source_definition_sha256": "d15d1a51f813345137e300e4dfba58edd11a725cc1966415d5010db42622a05c",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 30,
+      "source_line_start": 30,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "PREFLIGHT_SPEC_VERSION"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "PREFLIGHT_TOLERANCE",
+      "source_definition_sha256": "36417189633b900f51880c2b8533b6470a1eb822e314c5b361c69965437d4413",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 31,
+      "source_line_start": 31,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "PREFLIGHT_TOLERANCE"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "PREFLIGHT_SEED",
+      "source_definition_sha256": "e4473b28c9d80e637605b29fc612b8476abceffae34b70a2cb45fe757440f292",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 32,
+      "source_line_start": 32,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "PREFLIGHT_SEED"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-13",
+      "notebook_cell_index": 17,
+      "notebook_section": 2,
+      "primary_name": "PreflightError",
+      "source_definition_sha256": "b35784294a703f8ff19e28dd6c2862ea983e7ef7b9ae04aa41cf89f72c8d14c7",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 36,
+      "source_line_start": 35,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "PreflightError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-14",
+      "notebook_cell_index": 18,
+      "notebook_section": 2,
+      "primary_name": "make_synthetic_preflight_fixture",
+      "source_definition_sha256": "5914edecff37b1c522112b9614a34038b66fabf406bfbe4cd8e45efebeb5fa14",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 120,
+      "source_line_start": 39,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "make_synthetic_preflight_fixture"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-14",
+      "notebook_cell_index": 18,
+      "notebook_section": 2,
+      "primary_name": "_rankdata",
+      "source_definition_sha256": "041c7c031a5eed7575226ce2df4c03c39fd7528972b22035e066df0ab14869e4",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 136,
+      "source_line_start": 123,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "_rankdata"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-14",
+      "notebook_cell_index": 18,
+      "notebook_section": 2,
+      "primary_name": "spearman_correlation",
+      "source_definition_sha256": "efbc46304d4e0eb3270e1207d837b8e3cf6bdfd43a8a1107e85f83147d0d60af",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 153,
+      "source_line_start": 139,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "spearman_correlation"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-14",
+      "notebook_cell_index": 18,
+      "notebook_section": 2,
+      "primary_name": "_preflight_adapter_inputs",
+      "source_definition_sha256": "0f4a3b5bf7463a6793cd6cab68521b7d742246b62aa6b9ddd4e905afe9a01ebf",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 163,
+      "source_line_start": 156,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "_preflight_adapter_inputs"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-14",
+      "notebook_cell_index": 18,
+      "notebook_section": 2,
+      "primary_name": "_max_abs_diff",
+      "source_definition_sha256": "c874aa2efba4fa9c6f75da4895ac547c400a27f58846cc375277d3dbc7a81a88",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 171,
+      "source_line_start": 166,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "_max_abs_diff"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-15",
+      "notebook_cell_index": 19,
+      "notebook_section": 2,
+      "primary_name": "run_preflight_for_candidate",
+      "source_definition_sha256": "53cb68ad17a72b23c25a5d0abaabc0aa01e52e87cea13643c920a407f0f69fb3",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 323,
+      "source_line_start": 174,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "run_preflight_for_candidate"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-15",
+      "notebook_cell_index": 19,
+      "notebook_section": 2,
+      "primary_name": "collect_gpu_environment",
+      "source_definition_sha256": "6a4c8bfa5d18ebc17627743d26e4d84b2b60822c6dfd460c67e426f5bd8152eb",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 351,
+      "source_line_start": 326,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "collect_gpu_environment"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-15",
+      "notebook_cell_index": 19,
+      "notebook_section": 2,
+      "primary_name": "representative_preflight_candidates",
+      "source_definition_sha256": "b640744b160c3884a6944eb23018086720a081164de3dead36cd5795a02db671",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 371,
+      "source_line_start": 354,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "representative_preflight_candidates"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "run_preflight_suite",
+      "source_definition_sha256": "369555e2a6da7e4f2ed0076fc93dfbce91b4052f1a0e5dc19b90ea1c13a69ed9",
+      "source_file": "src/novartis_pfs/m8b/preflight.py",
+      "source_file_sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+      "source_group": 4,
+      "source_line_end": 424,
+      "source_line_start": 374,
+      "source_module": "novartis_pfs.m8b.preflight",
+      "symbols": [
+        "run_preflight_suite"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "RESULT_BUNDLE_SCHEMA",
+      "source_definition_sha256": "2ea2f87984e38c5a683c7a9e786455ad8c26eeac3e1d2b9493ddb56b0c1168f6",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 23,
+      "source_line_start": 23,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "RESULT_BUNDLE_SCHEMA"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "RESULT_BUNDLE_TYPES",
+      "source_definition_sha256": "7197603376893b353ab261ad5c344e0723080009470168f69c909a3d6bcc8298",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 24,
+      "source_line_start": 24,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "RESULT_BUNDLE_TYPES"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "RESULT_WRITER_VERSION",
+      "source_definition_sha256": "eac2c625ba4818d2fb6bf0da492c179d30f5286b94ad6d8bde61f3e4893a8601",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 25,
+      "source_line_start": 25,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "RESULT_WRITER_VERSION"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "_FORBIDDEN_PAYLOAD_KEYS",
+      "source_definition_sha256": "467bd83813ede1fac133a8396c0f4f3c343d55a1c76872a5fb57d697735fea04",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 29,
+      "source_line_start": 26,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_FORBIDDEN_PAYLOAD_KEYS"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "constant",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "_REQUIRED_COMMON_KEYS",
+      "source_definition_sha256": "4a906d54eabc58160ee17c87ede7602eaa90e441550732e1ec094351003b4f9f",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 34,
+      "source_line_start": 30,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_REQUIRED_COMMON_KEYS"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "class",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "ResultBundleError",
+      "source_definition_sha256": "2bfc9fd52c33c6b00ca14d8691a9c4bc3b12da6e51df1c30f787e7e24d5a94ff",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 38,
+      "source_line_start": 37,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "ResultBundleError"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "canonical_json_bytes",
+      "source_definition_sha256": "420e1050e1a20caf9f087b6072dbf68d0dd6ebb34c5cc89b1b971cafca50de3f",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 54,
+      "source_line_start": 53,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "canonical_json_bytes"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "payload_digest",
+      "source_definition_sha256": "cf9e0c5ed426554e204d5db6cde6ac654f220c46708da56fa82e6bfa8f23afcc",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 61,
+      "source_line_start": 57,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "payload_digest"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "_scan_forbidden_keys",
+      "source_definition_sha256": "0d1526a1b147f0cb27660558d727ab5905261b3397edeaeea542608821993a96",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 73,
+      "source_line_start": 64,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_scan_forbidden_keys"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "_is_finite_number",
+      "source_definition_sha256": "34cc0a71bcb8e78f04a9173b3a988f1606d3917e34b0a76f17abd4f4d0c8ee7c",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 77,
+      "source_line_start": 76,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_is_finite_number"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "_valid_hex_digest",
+      "source_definition_sha256": "07318d86f0f2949e2fa950153e559e05d44ac3fc8dedce67844b38e41de21a47",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 82,
+      "source_line_start": 80,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_valid_hex_digest"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "_validate_fold_record",
+      "source_definition_sha256": "ca20fce9294b1f5687845ad35e5d738158a57daf37b90147bcf51d349d1d4894",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 151,
+      "source_line_start": 132,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_validate_fold_record"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-16",
+      "notebook_cell_index": 20,
+      "notebook_section": 2,
+      "primary_name": "_validate_candidate_record",
+      "source_definition_sha256": "25d78da54b4bf5b85c4a46b8faf59613e49afb0ac36ca0b740e8120e58269780",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 222,
+      "source_line_start": 154,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_validate_candidate_record"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-17",
+      "notebook_cell_index": 21,
+      "notebook_section": 2,
+      "primary_name": "_validate_bundle_type_specific",
+      "source_definition_sha256": "915280cd9a82e2ec398fe0b7de3712b85b0275ada813b35de60b8a82d96ccb41",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 242,
+      "source_line_start": 225,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_validate_bundle_type_specific"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-17",
+      "notebook_cell_index": 21,
+      "notebook_section": 2,
+      "primary_name": "validate_public_payload",
+      "source_definition_sha256": "c1800bb0c1cc7277ad1534bfed79465e2f93916f1a43a2424d8cb102aba777ee",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 129,
+      "source_line_start": 85,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "validate_public_payload"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-17",
+      "notebook_cell_index": 21,
+      "notebook_section": 2,
+      "primary_name": "build_result_bundle_payload",
+      "source_definition_sha256": "765b512d8ec2f0b2c210e42e490b54a787972f0730adac48466a10bc98b7e7e6",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 302,
+      "source_line_start": 245,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "build_result_bundle_payload"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-17",
+      "notebook_cell_index": 21,
+      "notebook_section": 2,
+      "primary_name": "wrap_bundle_file",
+      "source_definition_sha256": "bf8461536254dea16b2cf05d53e0f89ae10347823524dd995df7979e30c1b843",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 312,
+      "source_line_start": 305,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "wrap_bundle_file"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-17",
+      "notebook_cell_index": 21,
+      "notebook_section": 2,
+      "primary_name": "write_result_bundle",
+      "source_definition_sha256": "2df1bd879cd09f7a12c834a41cc19c77aacaeda76c5c71abd68912730bc74451",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 341,
+      "source_line_start": 315,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "write_result_bundle"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-17",
+      "notebook_cell_index": 21,
+      "notebook_section": 2,
+      "primary_name": "_read_expected_sidecar_sha",
+      "source_definition_sha256": "9e9d5d1a0e1a6786879976caae95b353bd6a5bfd2fda99eb6bcec4d82b2583f7",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 355,
+      "source_line_start": 344,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "_read_expected_sidecar_sha"
+      ]
+    },
+    {
+      "aliases": [],
+      "equivalent_source_definitions": [],
+      "kind": "function",
+      "notebook_cell_id": "m8b-preflight-s02-src-18",
+      "notebook_cell_index": 22,
+      "notebook_section": 2,
+      "primary_name": "verify_result_bundle_file",
+      "source_definition_sha256": "d6c20f271f974aef5e6c0b7bf88cd6b2da3ce367d9ad6635d523a194e46d0575",
+      "source_file": "src/novartis_pfs/m8b/results.py",
+      "source_file_sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+      "source_group": 5,
+      "source_line_end": 387,
+      "source_line_start": 358,
+      "source_module": "novartis_pfs.m8b.results",
+      "symbols": [
+        "verify_result_bundle_file"
+      ]
+    }
+  ],
+  "source_exporter_version": "m8b-readable-source-exporter-v1",
+  "source_payload_policy": {
+    "automatic_model_downloads_present": false,
+    "compressed_source_payloads_present": false,
+    "dynamic_exec_of_source_strings": false,
+    "embedded_archive_modules_present": false,
+    "encoded_source_present": false,
+    "hosted_inference_present": false,
+    "leaderboard_output_present": false,
+    "notebook_cell_validation_scan": {
+      "all_code_cells_compile": true,
+      "all_section_headings_present": true,
+      "code_cell_count": 23,
+      "execution_counts_present": false,
+      "forbidden_dynamic_call_nodes": [],
+      "forbidden_import_nodes": [],
+      "forbidden_text_pattern_hits": {},
+      "future_annotations_in_every_code_cell": true,
+      "local_project_import_nodes": [],
+      "markdown_cell_count": 8,
+      "no_prohibited_source_mechanisms": true,
+      "plain_readable_python_source": true,
+      "section_headings_present": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "stored_outputs_present": false
+    },
+    "plain_readable_python_cells": true,
+    "runtime_imports_from_local_project_repository": false,
+    "runtime_module_extraction_or_reconstruction": false,
+    "runtime_package_install_commands_present": false
+  },
+  "source_provenance": {
+    "alias_bindings": {},
+    "deduplicated_definition_count": 2,
+    "deduplicated_definitions": [
+      {
+        "canonical_source_file": "src/novartis_pfs/m8b/config.py",
+        "canonical_source_line_end": 136,
+        "canonical_source_line_start": 135,
+        "reason": "identical source definition; emitted once",
+        "source_definition_sha256": "fc2d8ac95320f85f429b9d2a0559365636858ee49cc4400932419cf3e1df6a94",
+        "source_file": "src/novartis_pfs/m8b/results.py",
+        "source_line_end": 42,
+        "source_line_start": 41,
+        "symbols": [
+          "sha256_bytes"
+        ]
+      },
+      {
+        "canonical_source_file": "src/novartis_pfs/m8b/config.py",
+        "canonical_source_line_end": 144,
+        "canonical_source_line_start": 139,
+        "reason": "identical source definition; emitted once",
+        "source_definition_sha256": "07dce8c562031b2d26d5326766ec13390dbaa84cfddee509a441e1b7fabcfaf8",
+        "source_file": "src/novartis_pfs/m8b/runtime.py",
+        "source_line_end": 31,
+        "source_line_start": 26,
+        "symbols": [
+          "sha256_file"
+        ]
+      }
+    ],
+    "definition_kind_counts": {
+      "class": 15,
+      "constant": 27,
+      "function": 68
+    },
+    "exported_source_line_count": 2859,
+    "exporter_version": "m8b-readable-source-exporter-v1",
+    "original_source_definition_count": 112,
+    "section_definition_counts": {
+      "1": 25,
+      "2": 12,
+      "3": 40,
+      "4": 13,
+      "5": 20
+    },
+    "source_closure_sha256": "a003ec62b51d455a50f0de6eb2d5b26512642880c7ea0ee8756e0a6f2fbef5a1",
+    "source_definition_count": 110,
+    "source_definition_hashes_sha256": "a003ec62b51d455a50f0de6eb2d5b26512642880c7ea0ee8756e0a6f2fbef5a1",
+    "source_definition_provenance_inspectable": true,
+    "source_file_count": 7,
+    "source_file_hashes_sha256": "7f8a4bdb79e93ff352c5cb50d3a40a42681521a4bfca9c1cddf938ca530d123f",
+    "source_files": [
+      {
+        "module": "novartis_pfs.m8b.adapters",
+        "path": "src/novartis_pfs/m8b/adapters.py",
+        "sha256": "9173a50e6d9f3fbd35230aa53bc90943cd5c6400524196e2ccc74ba6e8fae57c",
+        "size_bytes": 40007
+      },
+      {
+        "module": "novartis_pfs.m8b.config",
+        "path": "src/novartis_pfs/m8b/config.py",
+        "sha256": "04a1fe53c30e77b40a73d6b3ac36b4759b0e2f98276f49b987b8824e9979465d",
+        "size_bytes": 28604
+      },
+      {
+        "module": "novartis_pfs.m8b.cpu_survival",
+        "path": "src/novartis_pfs/m8b/cpu_survival.py",
+        "sha256": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274",
+        "size_bytes": 9224
+      },
+      {
+        "module": "novartis_pfs.m8b.native_survival",
+        "path": "src/novartis_pfs/m8b/native_survival.py",
+        "sha256": "13ca5c8287ae3839de02fb92cd8ddeddf55140fabd71324515dbf82095b8117a",
+        "size_bytes": 23144
+      },
+      {
+        "module": "novartis_pfs.m8b.preflight",
+        "path": "src/novartis_pfs/m8b/preflight.py",
+        "sha256": "cb690af9ea886d3c61cf0b88d263d3f73aa9c0cabc1e95619863b73ac586a7b3",
+        "size_bytes": 18337
+      },
+      {
+        "module": "novartis_pfs.m8b.results",
+        "path": "src/novartis_pfs/m8b/results.py",
+        "sha256": "a3810b973ba267ce5798dc88158c794dab5f6fc609903104b1028d9421b0462d",
+        "size_bytes": 26973
+      },
+      {
+        "module": "novartis_pfs.m8b.runtime",
+        "path": "src/novartis_pfs/m8b/runtime.py",
+        "sha256": "b1a9da953299fdea1771525a45044ce552e55236fff56a404901c7c584db75d3",
+        "size_bytes": 10080
+      }
+    ],
+    "source_root": "src",
+    "stdlib_imports": [
+      "import contextlib",
+      "import hashlib",
+      "import importlib.metadata as importlib_metadata",
+      "import json",
+      "import os",
+      "import re",
+      "import time",
+      "from pathlib import Path",
+      "from typing import Mapping"
+    ],
+    "third_party_imports": [
+      "import numpy as np",
+      "import pandas as pd"
+    ]
+  },
+  "starting_checkpoint": "d4d9b300bf73448ab7defeb9762c6d48b1520081",
+  "starting_repository_commit": "d4d9b300bf73448ab7defeb9762c6d48b1520081"
+}

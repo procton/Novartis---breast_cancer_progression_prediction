@@ -1,0 +1,1381 @@
+"""Deterministic generator and provenance verifier for M8B research notebooks.
+
+Generated notebooks contain ordinary plain-Python source cells exported from
+authoritative local modules. They are research-only: no leaderboard output
+file, no hosted inference, no runtime package installation, no automatic model
+download and no internet access are permitted.
+"""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+from novartis_pfs.m8b.config import load_m8b_config, sha256_bytes, sha256_file
+from novartis_pfs.m8b.results import RESULT_WRITER_VERSION
+from novartis_pfs.m8b.source_export import export_m8b_readable_source
+
+NOTEBOOK_SCHEMA = "m8b-research-notebook-provenance-v1"
+GENERATOR_VERSION = "m8b-research-notebook-generator-v1"
+SOURCE_EXPORTER_VERSION = "m8b-readable-source-exporter-v1"
+DATE = "2026-12-23"
+PREFLIGHT_NOTEBOOK_NAME = "m8b_gpu_preflight.ipynb"
+SCREENING_NOTEBOOK_NAME = "m8b_gpu_foundation_screening.ipynb"
+
+PREFLIGHT_SECTIONS: tuple[tuple[int, str, str], ...] = (
+    (1, "configuration", "Configuration, imports and locked inputs"),
+    (2, "authoritative-source", "Authoritative runtime, adapter, native model and preflight source"),
+    (3, "runtime-verification", "Runtime dependency, GPU and data-root verification"),
+    (4, "synthetic-preflight", "Synthetic preflight execution and profiling"),
+    (5, "result-export", "Checksum-verifiable result export"),
+    (6, "owner-notes", "Owner execution notes"),
+)
+
+SCREENING_SECTIONS: tuple[tuple[int, str, str], ...] = (
+    (1, "configuration", "Configuration, imports and locked inputs"),
+    (2, "authoritative-source", "Authoritative feature, target, adapter and protocol source"),
+    (3, "runtime-verification", "Runtime dependency, GPU, data-root and checkpoint verification"),
+    (4, "frozen-validation", "Frozen M3 validation reconstruction check"),
+    (5, "campaign-execution", "Resumable research campaign execution"),
+    (6, "result-export", "Checksum-verifiable result export"),
+    (7, "owner-notes", "Owner execution notes"),
+)
+
+_PREFLIGHT_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
+    1: (
+        (
+            "novartis_pfs.m8b.config",
+            (
+                "M8B_CONFIG_SCHEMA", "M8B_STARTING_CHECKPOINT", "M8B_K03_CONFIG_SHA256",
+                "M8B_M3_CONFIG_SHA256", "M8B_M3_MANIFEST_SHA256", "M8B_ROBUSTNESS_PROTOCOL_SHA256",
+                "SUPPORTED_MODEL_KINDS", "GPU_MODEL_KINDS", "CPU_MODEL_KINDS", "GPU_FAMILIES",
+                "CPU_FAMILIES", "BLOCKED_FAMILIES", "REQUIRED_ASSET_PINS", "BLOCKED_ASSET_PINS",
+                "M8BConfigError", "sha256_bytes", "sha256_file", "canonical_json", "load_m8b_config",
+                "candidate_by_id", "assert_candidate_executable", "select_stage_candidates",
+            ),
+        ),
+    ),
+    2: (
+        (
+            "novartis_pfs.m8b.runtime",
+            (
+                "M8B_REQUIRED_SUPPLEMENTARY_TABLES", "M8BRuntimeError", "sha256_file",
+                "canonical_json_sha256", "parse_version_tuple", "version_satisfies",
+                "validate_training_only_data_root", "resolve_competition_data_root",
+                "verify_checkpoint_file", "resolve_asset_root", "verify_runtime_dependencies",
+                "assert_research_path_allowed", "source_text_references_hidden_test",
+            ),
+        ),
+    ),
+    3: (
+        (
+            "novartis_pfs.m8b.adapters",
+            (
+                "ModelAdapterError", "BlockedModelError", "AdapterDependencyError",
+                "verify_candidate_asset_files", "OfficialMitraBackend", "OfficialTabICLBackend",
+                "MitraV2Adapter", "TabICLV2Adapter", "NativeSurvivalAdapter", "CpuCandidateAdapter",
+                "build_candidate_adapter",
+            ),
+        ),
+        (
+            "novartis_pfs.m8b.native_survival",
+            (
+                "NativeSurvivalError", "assign_time_bins", "discrete_time_negative_log_likelihood_numpy",
+                "comparable_pair_mask", "pairwise_ranking_loss_numpy", "discrete_time_objective_numpy",
+                "predict_rmst_from_hazards_numpy", "risk_from_interval_hazards_numpy",
+                "encoded_column_block_map", "build_block_layout", "compute_block_presence_masks",
+                "build_native_survival_model", "fit_predict_native_torch",
+            ),
+        ),
+    ),
+    4: (
+        (
+            "novartis_pfs.m8b.preflight",
+            (
+                "PREFLIGHT_SPEC_VERSION", "PREFLIGHT_TOLERANCE", "PREFLIGHT_SEED", "PreflightError",
+                "make_synthetic_preflight_fixture", "spearman_correlation",
+                "run_preflight_for_candidate", "collect_gpu_environment",
+                "representative_preflight_candidates", "run_preflight_suite",
+            ),
+        ),
+    ),
+    5: (
+        (
+            "novartis_pfs.m8b.results",
+            (
+                "RESULT_BUNDLE_SCHEMA", "RESULT_BUNDLE_TYPES", "RESULT_WRITER_VERSION", "ResultBundleError",
+                "canonical_json_bytes", "payload_digest", "validate_public_payload",
+                "build_result_bundle_payload", "wrap_bundle_file", "write_result_bundle",
+                "verify_result_bundle_file",
+            ),
+        ),
+    ),
+}
+
+_SCREENING_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
+    1: _PREFLIGHT_SECTION_ROOTS[1],
+    2: _PREFLIGHT_SECTION_ROOTS[2],
+    4: (
+        (
+            "novartis_pfs.m8b.protocol",
+            (
+                "PROTOCOL_VERSION", "CHECKPOINT_SCHEMA", "CLEAN_REFIT_TOLERANCE",
+                "ResearchProtocolError", "FrozenResearchProtocol", "build_frozen_scenario_specs",
+                "build_s06_subgroup_records", "load_frozen_research_protocol",
+                "load_training_only_feature_bases", "prepare_fold_representation",
+                "build_adapter_context_for_fold", "score_predictions_for_fold",
+                "build_stress_queries_for_fold", "run_research_phase",
+                "compute_cross_fitted_training_references_for_fold",
+            ),
+        ),
+    ),
+    5: _PREFLIGHT_SECTION_ROOTS[5],
+}
+
+_FORBIDDEN_IMPORTS = frozenset(
+    {
+        "base64", "zlib", "subprocess", "zipimport", "novartis_pfs", "tabpfn", "tabfm", "tabdpt",
+        "requests", "urllib", "http", "socket",
+    }
+)
+_FORBIDDEN_RUNTIME_CALLS = frozenset({"exec", "eval", "compile", "__import__"})
+_FORBIDDEN_TEXT_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("encoded_source_literal", r"\bbase64\b"),
+    ("compressed_source_payload", r"\bzlib\b"),
+    ("embedded_zip_or_module_reconstruction", r"\b(?:zipfile|zipimport|spec_from_file_location|exec_module)\b"),
+    ("dynamic_source_execution", r"(?<![A-Za-z0-9_\.])(?:exec|eval)\s*\("),
+    ("runtime_package_install", r"wheelhouse|find-links|pip\s+install|python\s+-m\s+pip"),
+    ("long_encoded_payload_literal", r"[A-Za-z0-9+/]{500,}={0,2}"),
+    ("leaderboard_output", r"submission\.csv|kaggle\s+competitions\s+submit|\.submit\s*\("),
+    ("automatic_model_download", r"hf_hub_download|snapshot_download|allow_auto_download\s*=\s*True|from_pretrained\s*\("),
+)
+
+
+def _cell_markdown(cell_id: str, text: str) -> dict[str, Any]:
+    return {
+        "cell_type": "markdown",
+        "id": cell_id,
+        "metadata": {},
+        "source": text.splitlines(keepends=True),
+    }
+
+
+def _cell_code(cell_id: str, source: str) -> dict[str, Any]:
+    return {
+        "cell_type": "code",
+        "execution_count": None,
+        "id": cell_id,
+        "metadata": {},
+        "outputs": [],
+        "source": source.rstrip("\n").splitlines(keepends=True) if source.strip() else [],
+    }
+
+
+def _raw_string_assignment(name: str, raw_text: str) -> str:
+    if '"""' not in raw_text and "\x00" not in raw_text and not raw_text.endswith("\\"):
+        prefix = "r" if "\\" in raw_text else ""
+        return f'{name} = {prefix}"""{raw_text}"""'
+    return f"{name} = {raw_text!r}"
+
+
+def _add_exported_cells(composer: "_Composer", entries: Sequence[dict[str, Any]], notebook_section: int, prefix: str) -> None:
+    if not entries:
+        return
+    chunks: list[list[tuple[dict[str, Any], str]]] = []
+    current: list[tuple[dict[str, Any], str]] = []
+    current_lines = 0
+    for entry in entries:
+        comment = (
+            f"# Authoritative source: {entry['source_file']}:{entry['source_line_start']}-{entry['source_line_end']} | "
+            f"{entry['kind']} {', '.join(entry['symbols'])} | definition sha256 {entry['source_definition_sha256'][:16]}"
+        )
+        block = comment + "\n" + entry["source"]
+        if entry.get("aliases"):
+            block += "\n# Resolved local import aliases:\n" + "\n".join(entry["aliases"])
+        block_lines = block.count("\n") + 1
+        if current and current_lines + block_lines > 200:
+            chunks.append(current)
+            current = []
+            current_lines = 0
+        current.append((entry, block))
+        current_lines += block_lines
+    if current:
+        chunks.append(current)
+    for chunk_no, chunk in enumerate(chunks, start=1):
+        cell_id = f"{prefix}-s{notebook_section:02d}-src-{chunk_no:02d}"
+        parts = ["from __future__ import annotations", "", f"# Authoritative exported definitions for research notebook section {notebook_section}."]
+        for _entry, block in chunk:
+            parts.append(block)
+        source = "\n\n".join(parts) + "\n"
+        index = composer.add_code(
+            cell_id,
+            source,
+            section=notebook_section,
+            role="exported_source_definitions",
+            description="Verbatim authoritative local repository source definitions in dependency order.",
+        )
+        composer.section_code.setdefault(notebook_section, []).append((index, cell_id))
+        for entry, _block in chunk:
+            composer.node_cell[entry["key"]] = (index, cell_id)
+
+
+class _Composer:
+    def __init__(self) -> None:
+        self.cells: list[dict[str, Any]] = []
+        self.generated_cells: list[dict[str, Any]] = []
+        self.section_markdown: dict[int, tuple[int, str]] = {}
+        self.section_code: dict[int, list[tuple[int, str]]] = {}
+        self.node_cell: dict[tuple[str, int, int], tuple[int, str]] = {}
+
+    @property
+    def next_index(self) -> int:
+        return len(self.cells)
+
+    def add_markdown(self, cell_id: str, text: str, *, section: int | None = None) -> int:
+        index = self.next_index
+        self.cells.append(_cell_markdown(cell_id, text))
+        if section is not None:
+            self.section_markdown[section] = (index, cell_id)
+        return index
+
+    def add_code(self, cell_id: str, source: str, *, section: int, role: str, description: str) -> int:
+        index = self.next_index
+        self.cells.append(_cell_code(cell_id, source))
+        self.generated_cells.append(
+            {
+                "cell_index": index,
+                "cell_id": cell_id,
+                "section": section,
+                "role": role,
+                "description": description,
+                "source_kind": "authoritative_repository_definitions" if role == "exported_source_definitions" else "notebook_generated_utility",
+            }
+        )
+        self.section_code.setdefault(section, []).append((index, cell_id))
+        return index
+
+
+def validate_research_notebook_cells(cells: Sequence[Mapping[str, Any]], sections: Sequence[tuple[int, str, str]]) -> dict[str, Any]:
+    code_cells = [cell for cell in cells if cell["cell_type"] == "code"]
+    markdown_text = "\n".join("".join(cell["source"]) for cell in cells if cell["cell_type"] == "markdown")
+    local_project_imports: list[str] = []
+    forbidden_imports: list[str] = []
+    forbidden_calls: list[str] = []
+    future_annotations_every_cell = True
+    stored_outputs_present = any(bool(cell.get("outputs")) for cell in code_cells)
+    execution_counts_present = any(cell.get("execution_count") is not None for cell in code_cells)
+    for cell in code_cells:
+        source = "".join(cell["source"])
+        try:
+            compile(source, f"<{cell['id']}>", "exec")
+        except SyntaxError as exc:
+            raise RuntimeError(f"Generated research code cell does not compile: {cell['id']}") from exc
+        tree = ast.parse(source)
+        has_future = bool(tree.body) and isinstance(tree.body[0], ast.ImportFrom) and tree.body[0].module == "__future__" and any(alias.name == "annotations" for alias in tree.body[0].names)
+        if not has_future:
+            future_annotations_every_cell = False
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    top = alias.name.split(".")[0]
+                    if top == "novartis_pfs":
+                        local_project_imports.append(alias.name)
+                    if top in _FORBIDDEN_IMPORTS:
+                        forbidden_imports.append(alias.name)
+            elif isinstance(node, ast.ImportFrom):
+                module_name = node.module or ""
+                if node.level > 0 or module_name == "novartis_pfs" or module_name.startswith("novartis_pfs."):
+                    local_project_imports.append(module_name or f"relative:{node.level}")
+                top = module_name.split(".")[0]
+                if top in _FORBIDDEN_IMPORTS:
+                    forbidden_imports.append(module_name)
+            elif isinstance(node, ast.Call):
+                if isinstance(node.func, ast.Name) and node.func.id in _FORBIDDEN_RUNTIME_CALLS:
+                    forbidden_calls.append(node.func.id)
+    full_text = "\n".join("".join(cell["source"]) for cell in code_cells)
+    pattern_hits: dict[str, int] = {}
+    for name, pattern in _FORBIDDEN_TEXT_PATTERNS:
+        hits = re.findall(pattern, full_text, flags=re.IGNORECASE)
+        if hits:
+            pattern_hits[name] = len(hits)
+    section_headings = {str(section): f"## {section}. {title}" in markdown_text for section, _key, title in sections}
+    all_sections = all(section_headings.values())
+    passed = (
+        not local_project_imports
+        and not forbidden_imports
+        and not forbidden_calls
+        and not pattern_hits
+        and all_sections
+        and future_annotations_every_cell
+        and not stored_outputs_present
+        and not execution_counts_present
+    )
+    scan = {
+        "code_cell_count": len(code_cells),
+        "markdown_cell_count": len(cells) - len(code_cells),
+        "all_code_cells_compile": True,
+        "future_annotations_in_every_code_cell": future_annotations_every_cell,
+        "plain_readable_python_source": True,
+        "stored_outputs_present": stored_outputs_present,
+        "execution_counts_present": execution_counts_present,
+        "local_project_import_nodes": sorted(set(local_project_imports)),
+        "forbidden_import_nodes": sorted(set(forbidden_imports)),
+        "forbidden_dynamic_call_nodes": sorted(set(forbidden_calls)),
+        "forbidden_text_pattern_hits": pattern_hits,
+        "all_section_headings_present": all_sections,
+        "section_headings_present": section_headings,
+        "no_prohibited_source_mechanisms": passed,
+    }
+    if not passed:
+        raise RuntimeError("Generated research notebook failed readable-source policy validation: " + json.dumps(scan, sort_keys=True))
+    return scan
+
+
+def _imports_cell(exported: Any, required_modules: Sequence[str]) -> str:
+    third = set(exported.external_imports)
+    third.update(
+        {
+            "import numpy as np",
+            "import pandas as pd",
+            "import scipy",
+            "import sklearn",
+            "import torch",
+            "import mitra_finetune",
+            "import tabicl",
+            "import autogluon",
+            "import autogluon.tabular",
+            "import lifelines",
+            "from lifelines.utils import concordance_index",
+        }
+    )
+    third_modules = sorted(line for line in third if line.startswith("import "))
+    third_froms = sorted(line for line in third if line.startswith("from "))
+    lines = [
+        "from __future__ import annotations",
+        "",
+        "# Standard-library imports required by authoritative research definitions.",
+        *sorted(exported.stdlib_imports),
+        "import platform",
+        "import sys",
+        "import time",
+        "",
+        "# Required pinned third-party direct imports configured via Kaggle Install dependencies.",
+        *third_modules,
+        *third_froms,
+        "",
+        "print('RESEARCH_NOTEBOOK_IMPORTS_READY', platform.python_version(), sys.platform)",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _module_versions_cell() -> str:
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            "def _research_module_version(module, distribution):",
+            "    value = getattr(module, '__version__', None)",
+            "    if value is None:",
+            "        value = importlib_metadata.version(distribution)",
+            "    return str(value)",
+            "",
+            "_MODULE_VERSIONS = {",
+            "    'numpy': _research_module_version(np, 'numpy'),",
+            "    'pandas': _research_module_version(pd, 'pandas'),",
+            "    'scipy': _research_module_version(scipy, 'scipy'),",
+            "    'sklearn': _research_module_version(sklearn, 'scikit-learn'),",
+            "    'torch': _research_module_version(torch, 'torch'),",
+            "    'mitra_finetune': _research_module_version(mitra_finetune, 'mitra-finetune'),",
+            "    'autogluon': _research_module_version(autogluon, 'autogluon.tabular'),",
+            "    'tabicl': _research_module_version(tabicl, 'tabicl'),",
+            "    'lifelines': _research_module_version(lifelines, 'lifelines'),",
+            "}",
+            "print('LOADED_RESEARCH_MODULE_VERSIONS', json.dumps(_MODULE_VERSIONS, sort_keys=True))",
+        ]
+    ) + "\n"
+
+
+def _embedded_inputs_cell(embedded: Sequence[Mapping[str, Any]]) -> str:
+    lines = ["from __future__ import annotations", "", "# Embedded locked plain-text inputs (verified by SHA-256)."]
+    for item in embedded:
+        lines.append(_raw_string_assignment(str(item["constant_name"]), str(item["raw_text"])))
+    for item in embedded:
+        name = str(item["constant_name"])
+        expected = str(item["sha256"])
+        lines.extend(
+            [
+                f"if hashlib.sha256({name}.encode('utf-8')).hexdigest() != {expected!r}:",
+                f"    raise RuntimeError('Embedded input SHA-256 mismatch: {item['path']}')",
+            ]
+        )
+    lines.append("print('EMBEDDED_LOCKED_INPUTS_VERIFIED')")
+    return "\n".join(lines) + "\n"
+
+
+def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: str) -> str:
+    if notebook_kind == "preflight":
+        title = "# M8B.1 — GPU Research Preflight Notebook"
+        purpose = (
+            "This is a **research-only** notebook for private Kaggle GPU preflight and profiling. "
+            "It verifies pinned dependencies, CUDA availability and attached checkpoint hashes; runs deterministic "
+            "synthetic examples; measures GPU memory/runtime; checks risk direction, query-order, batch-composition, "
+            "repeat and bounded CPU/GPU parity; and exports a checksum-verifiable preflight bundle. It never produces a leaderboard output file."
+        )
+        run_note = "Run Section 1 through Section 5 top-to-bottom on a private GPU runtime with internet disabled."
+    else:
+        title = "# M8B.1 — GPU Foundation Model Research Screening Notebook"
+        purpose = (
+            "This is a **research-only** notebook for resumable Kaggle GPU screening/validation/robustness on the frozen M3 "
+            "development partitions. It reads training data only, never accesses hidden test inputs, reconstructs frozen splits "
+            "from `train.csv`, fits only on training partitions and exports aggregate/checksum-verifiable bundles. "
+            "It never produces a leaderboard output file."
+        )
+        run_note = (
+            "Run top-to-bottom on a private GPU runtime with internet disabled. Default phase is `stage_b_screen`; "
+            "the phase selector cell supports `stage_c_validation` and `stage_d_robustness` for resumable follow-up in the same working directory."
+        )
+    deps = ", ".join(f"`{spec}`" for spec in config["gpu_runtime_dependencies"]["kaggle_install_dependencies"])
+    return "\n".join(
+        [
+            title,
+            "",
+            f"**Status:** M8B.1 research infrastructure from accepted starting checkpoint `{config['starting_checkpoint']}`; "
+            "K03 (`ENS_K02_XGBCOX_RANK`) remains the unchanged reference deployment champion.",
+            f"**Locked configuration:** `configs/m8b_gpu_research.json` SHA-256 `{config_sha}`.",
+            "",
+            purpose,
+            "",
+            "**Research-only policy:** plain readable Python cells; no encoded/compressed source; no runtime code reconstruction; "
+            "no runtime package installation commands; no hosted inference; no automatic model downloads; no internet access; "
+            "no leaderboard prediction output. Blocked models (TabPFN 3.5/3.5-Fast, TabPFN v2 fallback, TabFM, TabDPT) remain disabled.",
+            "",
+            "**Data root:** `/kaggle/input/competitions/novartisbreastcancer` (documented alternate spelling `/kaggle/input/competitions/novartis-breastcancer`); "
+            "override `M8B_DATA_ROOT`. **Model attachment root:** `/kaggle/input/m8b-approved-models`; override `M8B_MODEL_ROOT`. "
+            "**Results root:** `/kaggle/working/m8b_results`; override `M8B_RESULTS_ROOT`.",
+            "",
+            "**Dependencies (configure in Kaggle Notebook Settings -> Install dependencies; verified at runtime, never installed by this notebook):** " + deps + ".",
+            "",
+            run_note,
+        ]
+    )
+
+
+def _section_heading(section: int, title: str, description: str) -> str:
+    return f"## {section}. {title}\n\n{description}"
+
+
+def _exported_sections(exported: Any) -> list[dict[str, Any]]:
+    entries: list[dict[str, Any]] = []
+    for source_group in sorted(exported.sections):
+        for entry in exported.sections[source_group]:
+            item = dict(entry)
+            item["source_group"] = source_group
+            entries.append(item)
+    return entries
+
+
+def _provenance_and_notebook(
+    *,
+    root: Path,
+    notebook_kind: str,
+    notebook_path: Path,
+    provenance_path: Path,
+    config_path: Path,
+    config: Mapping[str, Any],
+    config_sha: str,
+    embedded_specs: Sequence[tuple[str, str, Path]],
+    exported: Any,
+    composer: _Composer,
+    validation_scan: Mapping[str, Any],
+    sections: Sequence[tuple[int, str, str]],
+    notes_markdown: str,
+    extra_metadata: Mapping[str, Any],
+) -> dict[str, Any]:
+    section_titles = {section: title for section, _key, title in sections}
+    section_keys = {section: key for section, key, _title in sections}
+    source_definitions: list[dict[str, Any]] = []
+    for entry in _exported_sections(exported):
+        cell_index, cell_id = composer.node_cell[entry["key"]]
+        source_definitions.append(
+            {
+                "notebook_cell_index": cell_index,
+                "notebook_cell_id": cell_id,
+                "notebook_section": 2,
+                "source_group": entry["source_group"],
+                "source_file": entry["source_file"],
+                "source_module": entry["source_module"],
+                "symbols": entry["symbols"],
+                "primary_name": entry["primary_name"],
+                "kind": entry["kind"],
+                "source_line_start": entry["source_line_start"],
+                "source_line_end": entry["source_line_end"],
+                "source_file_sha256": entry["source_file_sha256"],
+                "source_definition_sha256": entry["source_definition_sha256"],
+                "equivalent_source_definitions": entry["equivalent_source_definitions"],
+                "aliases": entry["aliases"],
+            }
+        )
+    file_map = {path: meta["sha256"] for path, meta in sorted(exported.source_files.items())}
+    file_hashes_sha = sha256_bytes(json.dumps(file_map, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+    definition_rows = sorted(
+        (item["source_file"], item["source_line_start"], item["primary_name"], item["source_definition_sha256"])
+        for item in source_definitions
+    )
+    definition_hashes_sha = sha256_bytes(json.dumps(definition_rows, separators=(",", ":")).encode("utf-8"))
+    section_payload = []
+    for section, key, title in sections:
+        md_index, md_id = composer.section_markdown[section]
+        code_cells = composer.section_code.get(section, [])
+        section_payload.append(
+            {
+                "section": section,
+                "key": key,
+                "title": title,
+                "markdown_cell_index": md_index,
+                "markdown_cell_id": md_id,
+                "code_cell_indices": [index for index, _cid in code_cells],
+                "code_cell_ids": [cid for _index, cid in code_cells],
+                "source_definition_count": sum(1 for item in source_definitions if item["notebook_section"] == section),
+            }
+        )
+    kind_counts: dict[str, int] = {}
+    for item in source_definitions:
+        kind_counts[item["kind"]] = kind_counts.get(item["kind"], 0) + 1
+    notebook = {
+        "cells": composer.cells,
+        "metadata": {
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "language_info": {"name": "python"},
+            "m8b_research": {
+                "milestone": "M8B.1",
+                "notebook_kind": notebook_kind,
+                "schema_version": NOTEBOOK_SCHEMA,
+                "generator_version": GENERATOR_VERSION,
+                "source_exporter_version": SOURCE_EXPORTER_VERSION,
+                "plain_readable_source": True,
+                "contains_patient_data": False,
+                "code_only": True,
+            },
+        },
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
+    notebook_path.parent.mkdir(parents=True, exist_ok=True)
+    notebook_text = json.dumps(notebook, indent=1, ensure_ascii=False) + "\n"
+    notebook_path.write_text(notebook_text, encoding="utf-8")
+    notebook_bytes = notebook_path.read_bytes()
+    provenance = {
+        "schema_version": NOTEBOOK_SCHEMA,
+        "date": DATE,
+        "milestone": "M8B.1",
+        "notebook_kind": notebook_kind,
+        "starting_repository_commit": config["starting_checkpoint"],
+        "starting_checkpoint": config["starting_checkpoint"],
+        "config_path": _rel(root, config_path),
+        "config_sha256": config_sha,
+        "notebook_path": _rel(root, notebook_path),
+        "notebook_sha256": sha256_bytes(notebook_bytes),
+        "notebook_size_bytes": len(notebook_bytes),
+        "generator_version": GENERATOR_VERSION,
+        "source_exporter_version": SOURCE_EXPORTER_VERSION,
+        "code_only": True,
+        "notebook_has_outputs": False,
+        "execution_counts_present": False,
+        "cell_counts": {
+            "total": len(composer.cells),
+            "markdown": sum(1 for c in composer.cells if c["cell_type"] == "markdown"),
+            "code": sum(1 for c in composer.cells if c["cell_type"] == "code"),
+        },
+        "notebook_sections": section_payload,
+        "generated_cells": composer.generated_cells,
+        "source_definitions": source_definitions,
+        "source_provenance": {
+            "source_root": "src",
+            "exporter_version": SOURCE_EXPORTER_VERSION,
+            "source_file_count": len(exported.source_files),
+            "source_files": [{"path": path, **meta} for path, meta in sorted(exported.source_files.items())],
+            "source_file_hashes_sha256": file_hashes_sha,
+            "source_definition_count": len(source_definitions),
+            "original_source_definition_count": exported.summary["original_definition_count"],
+            "deduplicated_definition_count": exported.summary["deduplicated_definition_count"],
+            "deduplicated_definitions": exported.deduplicated_definitions,
+            "source_definition_hashes_sha256": definition_hashes_sha,
+            "source_closure_sha256": definition_hashes_sha,
+            "definition_kind_counts": kind_counts,
+            "section_definition_counts": exported.summary["section_definition_counts"],
+            "exported_source_line_count": exported.summary["source_definition_lines"],
+            "alias_bindings": exported.local_aliases,
+            "stdlib_imports": exported.stdlib_imports,
+            "third_party_imports": exported.external_imports,
+            "source_definition_provenance_inspectable": True,
+        },
+        "embedded_inputs": [
+            {"path": _rel(root, path), "constant_name": constant_name, "sha256": sha256_file(path), "size_bytes": path.stat().st_size}
+            for constant_name, _key, path in embedded_specs
+        ],
+        "source_payload_policy": {
+            "plain_readable_python_cells": True,
+            "encoded_source_present": False,
+            "compressed_source_payloads_present": False,
+            "embedded_archive_modules_present": False,
+            "runtime_module_extraction_or_reconstruction": False,
+            "dynamic_exec_of_source_strings": False,
+            "runtime_imports_from_local_project_repository": False,
+            "runtime_package_install_commands_present": False,
+            "automatic_model_downloads_present": False,
+            "hosted_inference_present": False,
+            "leaderboard_output_present": False,
+            "notebook_cell_validation_scan": dict(validation_scan),
+        },
+        "embedded_data_policy": {
+            "raw_competition_records_embedded": False,
+            "patient_identifiers_embedded": False,
+            "patient_level_oof_predictions_embedded": False,
+            "precomputed_test_predictions_embedded": False,
+            "credentials_or_tokens_embedded": False,
+            "external_internet_runtime_access_required": False,
+            "test_data_accessed_by_research_pipeline": False,
+        },
+        "runtime_dependency_manifest": {
+            "python_requires": config["gpu_runtime_dependencies"]["python_requires"],
+            "pinned_packages": dict(config["gpu_runtime_dependencies"]["pinned_packages"]),
+            "kaggle_install_dependencies": list(config["gpu_runtime_dependencies"]["kaggle_install_dependencies"]),
+            "required_import_modules": list(config["gpu_runtime_dependencies"]["required_import_modules"]),
+            "runtime_verification_at_startup": True,
+            "runtime_install_commands_present": False,
+            "gpu_required": True,
+            "cpu_fallback_prohibited": True,
+        },
+        "execution_defaults": {
+            "default_kaggle_competition_data_root": config["gpu_runtime"]["default_kaggle_competition_data_root"],
+            "data_root_aliases": list(config["gpu_runtime"]["kaggle_competition_data_root_aliases"]),
+            "data_root_override_env": config["gpu_runtime"]["data_root_override_env"],
+            "default_model_root": config["gpu_runtime"]["default_kaggle_model_root"],
+            "model_root_override_env": config["gpu_runtime"]["model_root_override_env"],
+            "default_results_root": config["gpu_runtime"]["default_kaggle_results_root"],
+            "results_root_override_env": config["gpu_runtime"]["results_root_override_env"],
+            "notebook_phase_env": config["gpu_runtime"]["notebook_phase_env"],
+            "notebook_default_phase": config["gpu_runtime"]["notebook_default_phase"],
+            "notebook_phase_options": list(config["gpu_runtime"]["notebook_phase_options"]),
+            "internet_access_prohibited": True,
+            "confirmation_partition_used": False,
+            "test_data_access_prohibited": True,
+        },
+        "extra": dict(extra_metadata),
+    }
+    provenance_path.parent.mkdir(parents=True, exist_ok=True)
+    provenance_path.write_text(json.dumps(provenance, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    return provenance
+
+
+def _rel(root: Path, path: Path) -> str:
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def _notes_markdown(kind: str, config: Mapping[str, Any]) -> str:
+    if kind == "preflight":
+        points = [
+            "Configure the exact pinned dependencies in Kaggle Notebook Settings -> Install dependencies; dependencies are verified at startup and never installed by this notebook.",
+            "Attach private verified checkpoints under `/kaggle/input/m8b-approved-models` (`mitra-v2/model.safetensors`, `mitra-v2/config.json`, `tabicl-v2/tabicl-regressor-v2-20260212.ckpt`) or set `M8B_MODEL_ROOT`; never attach blocked checkpoints.",
+            "Run on a private GPU runtime with internet disabled. The notebook fails loudly if CUDA, a pinned dependency or a checkpoint hash/size check fails.",
+            "Inspect the synthetic preflight summary: finite predictions, positive risk direction, order/batch/repeat stability, measured peak allocated/reserved GPU memory and bounded CPU/GPU parity status for each representative model kind.",
+            "Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar, then run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md`.",
+            "Do not publish private outputs or modify locked configurations. Return results for Architect review; no leaderboard action.",
+        ]
+    else:
+        points = [
+            "Configure the exact pinned dependencies in Kaggle Notebook Settings -> Install dependencies; dependencies are verified at startup and never installed by this notebook.",
+            "Attach private verified checkpoints under `/kaggle/input/m8b-approved-models` or set `M8B_MODEL_ROOT`; never attach blocked checkpoints. Run on a private GPU runtime with internet disabled.",
+            "Only training inputs are read and the frozen M3 splits are verified dynamically before fitting; hidden test inputs are never accessed.",
+            "Default phase is `stage_b_screen`. For resumable follow-up in the same Kaggle working directory, set the documented phase selector cell to `stage_c_validation` then `stage_d_robustness` and rerun top-to-bottom; checkpoints are keyed by locked config SHA-256 and fold fingerprint.",
+            "No outcome-based tuning: outer-validation outcomes only score locked predictions; fine-tune early stopping uses inner-training partitions only; stress phases reuse clean-fitted pipelines unchanged.",
+            "Download `/kaggle/working/m8b_results/m8b_research_results_<selected_phase>.json` (for example `m8b_research_results_stage_b_screen.json`) and its `.sha256` sidecar, run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md`; keep checkpoints and any private patient-level artifacts private under ignored local artifact roots and never publish or commit them.",
+            "Return aggregate bundles for Architect review. K03 remains the reference deployment champion; no leaderboard action.",
+        ]
+    lines = ["## Owner execution notes", ""]
+    for i, point in enumerate(points, start=1):
+        lines.append(f"{i}. {point}")
+    return "\n".join(lines)
+
+
+def build_gpu_preflight_notebook(
+    *,
+    repo_root: str | Path,
+    config_path: str | Path = "configs/m8b_gpu_research.json",
+    input_manifest_path: str | Path = "reports/m8b_kaggle_input_manifest.json",
+    dependency_manifest_path: str | Path = "reports/m8b_gpu_dependency_manifest.json",
+    notebook_path: str | Path = "notebooks/research/m8b_gpu_preflight.ipynb",
+    provenance_path: str | Path = "reports/m8b_gpu_preflight_notebook_provenance.json",
+) -> dict[str, Any]:
+    root = Path(repo_root).resolve()
+    config_file = Path(config_path) if Path(config_path).is_absolute() else root / config_path
+    config, config_sha = load_m8b_config(config_file)
+    input_path = Path(input_manifest_path) if Path(input_manifest_path).is_absolute() else root / input_manifest_path
+    dep_path = Path(dependency_manifest_path) if Path(dependency_manifest_path).is_absolute() else root / dependency_manifest_path
+    if not input_path.is_file():
+        raise RuntimeError(f"Missing M8B Kaggle input manifest: {input_path}")
+    if not dep_path.is_file():
+        raise RuntimeError(f"Missing M8B dependency manifest: {dep_path}")
+    exported = export_m8b_readable_source(root, _PREFLIGHT_SECTION_ROOTS)
+    embedded_specs = [
+        ("CONFIG_RAW_TEXT", "configs/m8b_gpu_research.json", config_file),
+        ("INPUT_MANIFEST_RAW_TEXT", "reports/m8b_kaggle_input_manifest.json", input_path),
+    ]
+    embedded = [
+        {"constant_name": name, "path": _rel(root, path), "raw_text": path.read_text(encoding="utf-8"), "sha256": sha256_file(path)}
+        for name, _key, path in embedded_specs
+    ]
+    composer = _Composer()
+    composer.add_markdown("m8b-preflight-title", _title_markdown("preflight", config, config_sha))
+    section_descriptions = {
+        1: "Import pinned third-party libraries directly, load embedded locked configuration/manifests with SHA-256 verification, and verify runtime dependency versions.",
+        2: "Verbatim authoritative local source definitions exported in dependency order; no local-project imports remain in notebook code.",
+        3: "Verify pinned dependency versions and Python range, detect actual GPU/CUDA capabilities, resolve training-only data and approved model attachment roots, and print verification metadata.",
+        4: "Run deterministic synthetic preflight on every executable GPU model kind: checkpoint hash verification, finite outputs, risk direction, order/batch/repeat stability, measured GPU memory and bounded CPU/GPU parity.",
+        5: "Assemble and write the checksum-verifiable preflight result bundle under the results root; only aggregate/synthetic-derived evidence is exported.",
+        6: "Owner execution, attachment and local import instructions.",
+    }
+    for section, _key, title in PREFLIGHT_SECTIONS:
+        composer.add_markdown(f"m8b-preflight-s{section:02d}-heading", _section_heading(section, title, section_descriptions[section]), section=section)
+        if section == 1:
+            composer.add_code("m8b-preflight-s01-imports", _imports_cell(exported, config["gpu_runtime_dependencies"]["required_import_modules"]), section=1, role="direct_imports", description="Standard-library and pinned third-party direct imports.")
+            composer.add_code("m8b-preflight-s01-embedded-inputs", _embedded_inputs_cell(embedded), section=1, role="embedded_locked_inputs", description="Locked configuration and input/dependency manifests with SHA-256 verification.")
+        if section == 2:
+            _add_exported_cells(composer, _exported_sections(exported), 2, "m8b-preflight")
+        if section == 3:
+            composer.add_code(
+                "m8b-preflight-s03-runtime-verification",
+                _preflight_runtime_cell(),
+                section=3,
+                role="runtime_gpu_dependency_verification",
+                description="Run pinned dependency, Python and CUDA GPU verification; detect GPU environment; resolve training-only data and model roots.",
+            )
+        if section == 4:
+            composer.add_code(
+                "m8b-preflight-s04-execute",
+                _preflight_execute_cell(),
+                section=4,
+                role="synthetic_preflight_execution",
+                description="Execute deterministic synthetic preflight suite for representative executable GPU model kinds.",
+            )
+        if section == 5:
+            composer.add_code(
+                "m8b-preflight-s05-export",
+                _preflight_export_cell(exported, config),
+                section=5,
+                role="preflight_result_bundle_export",
+                description="Build and write checksum-verifiable preflight bundle without patient-level data.",
+            )
+    composer.add_markdown("m8b-preflight-owner-notes", _notes_markdown("preflight", config))
+    validation_scan = validate_research_notebook_cells(composer.cells, PREFLIGHT_SECTIONS)
+    nb_path = Path(notebook_path) if Path(notebook_path).is_absolute() else root / notebook_path
+    prov_path = Path(provenance_path) if Path(provenance_path).is_absolute() else root / provenance_path
+    return _provenance_and_notebook(
+        root=root,
+        notebook_kind="preflight",
+        notebook_path=nb_path,
+        provenance_path=prov_path,
+        config_path=config_file,
+        config=config,
+        config_sha=config_sha,
+        embedded_specs=embedded_specs,
+        exported=exported,
+        composer=composer,
+        validation_scan=validation_scan,
+        sections=PREFLIGHT_SECTIONS,
+        notes_markdown=_notes_markdown("preflight", config),
+        extra_metadata={"preflight_representative_model_kinds": ["mitra_zero_shot", "mitra_finetune", "mitra_ensemble", "tabicl_zero_shot", "tabicl_finetune", "native_discrete_time"]},
+    )
+
+
+def _preflight_runtime_cell() -> str:
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            "def _research_module_version(module, distribution):",
+            "    value = getattr(module, '__version__', None)",
+            "    if value is None:",
+            "        value = importlib_metadata.version(distribution)",
+            "    return str(value)",
+            "",
+            "_MODULE_VERSIONS = {",
+            "    'numpy': _research_module_version(np, 'numpy'),",
+            "    'pandas': _research_module_version(pd, 'pandas'),",
+            "    'scipy': _research_module_version(scipy, 'scipy'),",
+            "    'sklearn': _research_module_version(sklearn, 'scikit-learn'),",
+            "    'torch': _research_module_version(torch, 'torch'),",
+            "    'mitra_finetune': _research_module_version(mitra_finetune, 'mitra-finetune'),",
+            "    'autogluon': _research_module_version(autogluon, 'autogluon.tabular'),",
+            "    'tabicl': _research_module_version(tabicl, 'tabicl'),",
+            "    'lifelines': _research_module_version(lifelines, 'lifelines'),",
+            "}",
+            "",
+            "CONFIG = json.loads(CONFIG_RAW_TEXT)",
+            "_VALIDATED_CONFIG, _CONFIG_CANONICAL_SHA256 = load_m8b_config(CONFIG)",
+            "INPUT_MANIFEST = json.loads(INPUT_MANIFEST_RAW_TEXT)",
+            "_CUDA_AVAILABLE = bool(torch.cuda.is_available())",
+            "_GPU_NAME = torch.cuda.get_device_name(0) if _CUDA_AVAILABLE else None",
+            "_RUNTIME_VERIFICATION = verify_runtime_dependencies(",
+            "    pinned_packages=CONFIG['gpu_runtime_dependencies']['pinned_packages'],",
+            "    python_requires=CONFIG['gpu_runtime_dependencies']['python_requires'],",
+            "    python_version=platform.python_version(),",
+            "    module_versions=_MODULE_VERSIONS,",
+            "    require_gpu=bool(CONFIG['gpu_runtime']['require_cuda_for_research_notebooks']),",
+            "    torch_cuda_available=_CUDA_AVAILABLE,",
+            "    gpu_name=_GPU_NAME,",
+            ")",
+            "GPU_ENVIRONMENT = collect_gpu_environment()",
+            "_DATA_ROOT_INFO = resolve_competition_data_root(",
+            "    default_root=CONFIG['gpu_runtime']['default_kaggle_competition_data_root'],",
+            "    alternate_roots=tuple(CONFIG['gpu_runtime']['kaggle_competition_data_root_aliases']),",
+            "    override_env=CONFIG['gpu_runtime']['data_root_override_env'],",
+            ")",
+            "DATA_ROOT = Path(_DATA_ROOT_INFO['root'])",
+            "MODEL_ROOT = resolve_asset_root(",
+            "    default_root=CONFIG['gpu_runtime']['default_kaggle_model_root'],",
+            "    override_env=CONFIG['gpu_runtime']['model_root_override_env'],",
+            ")",
+            "_RESULTS_ROOT = Path(os.environ.get(CONFIG['gpu_runtime']['results_root_override_env'], CONFIG['gpu_runtime']['default_kaggle_results_root']))",
+            "RESULTS_ROOT = _RESULTS_ROOT",
+            "RESULTS_ROOT.mkdir(parents=True, exist_ok=True)",
+            "print(json.dumps({'runtime_verification': _RUNTIME_VERIFICATION, 'gpu_environment': GPU_ENVIRONMENT, 'data_root': _DATA_ROOT_INFO, 'model_root': str(MODEL_ROOT), 'results_root': str(RESULTS_ROOT)}, indent=2, sort_keys=True))",
+        ]
+    ) + "\n"
+
+
+def _preflight_execute_cell() -> str:
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            "_PREFLIGHT_RUN = run_preflight_suite(",
+            "    CONFIG,",
+            "    model_root=MODEL_ROOT,",
+            "    device='cuda',",
+            "    skip_asset_verification=False,",
+            "    check_cpu_parity=True,",
+            ")",
+            "_PREFLIGHT_SUMMARY = {",
+            "    'status': _PREFLIGHT_RUN['status'],",
+            "    'synthetic_only': _PREFLIGHT_RUN['synthetic_only'],",
+            "    'candidate_ids': _PREFLIGHT_RUN['candidate_ids'],",
+            "    'wall_seconds': _PREFLIGHT_RUN['wall_seconds'],",
+            "    'failures': sorted(_PREFLIGHT_RUN['failures']),",
+            "    'candidates': {",
+            "        cid: {",
+            "            'status': rec.get('status'),",
+            "            'checks': rec.get('checks', {}),",
+            "            'direction_spearman': rec.get('direction_spearman'),",
+            "            'order_max_abs_diff': rec.get('order_max_abs_diff'),",
+            "            'batch_composition_max_abs_diff': rec.get('batch_composition_max_abs_diff'),",
+            "            'repeat_max_abs_diff': rec.get('repeat_max_abs_diff'),",
+            "            'resources': rec.get('resources', {}),",
+            "            'cpu_gpu_parity': rec.get('cpu_gpu_parity', {}),",
+            "            'error': rec.get('error'),",
+            "        }",
+            "        for cid, rec in _PREFLIGHT_RUN['preflight_candidates'].items()",
+            "    },",
+            "}",
+            "print(json.dumps(_PREFLIGHT_SUMMARY, indent=2, sort_keys=True))",
+            "if _PREFLIGHT_RUN['status'] != 'PASS':",
+            "    raise RuntimeError('GPU preflight failed; inspect printed checks and resolve before proceeding to campaign screening.')",
+            "print('GPU_PREFLIGHT_PASS')",
+        ]
+    ) + "\n"
+
+
+def _preflight_export_cell(exported: Any, config: Mapping[str, Any]) -> str:
+    closure_sha = getattr(exported, "summary", {}).get("source_definition_hashes_sha256")
+    # Recompute closure hash exactly as provenance builder does.
+    definition_rows = []
+    for entry in _exported_sections(exported):
+        definition_rows.append((entry["source_file"], entry["source_line_start"], entry["primary_name"], entry["source_definition_sha256"]))
+    definition_rows_sorted = sorted(definition_rows)
+    closure_sha = sha256_bytes(json.dumps(definition_rows_sorted, separators=(",", ":")).encode("utf-8"))
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            f"_SOURCE_CLOSURE_SHA256 = {closure_sha!r}",
+            f"_GENERATOR_VERSION = {GENERATOR_VERSION!r}",
+            f"_SOURCE_EXPORTER_VERSION = {SOURCE_EXPORTER_VERSION!r}",
+            f"_WRITER_VERSION = {RESULT_WRITER_VERSION!r}",
+            "_CODE_PROVENANCE = {",
+            "    'notebook_name': 'm8b_gpu_preflight.ipynb',",
+            "    'notebook_sha256': 'verified_by_committed_provenance_report',",
+            "    'notebook_sha256_resolution': 'reports/m8b_gpu_preflight_notebook_provenance.json',",
+            "    'starting_checkpoint': CONFIG['starting_checkpoint'],",
+            "    'writer_version': _WRITER_VERSION,",
+            "    'generator_version': _GENERATOR_VERSION,",
+            "    'source_exporter_version': _SOURCE_EXPORTER_VERSION,",
+            "    'source_closure_sha256': _SOURCE_CLOSURE_SHA256,",
+            "    'embedded_config_sha256': CONFIG_FILE_SHA256,",
+            "    'library_versions': dict(_MODULE_VERSIONS),",
+            "}",
+            "_CHECKPOINT_FINGERPRINTS = {}",
+            "for _cid, _rec in _PREFLIGHT_RUN['preflight_candidates'].items():",
+            "    _ck = _rec.get('checkpoint_verification')",
+            "    if isinstance(_ck, dict) and 'checkpoint' in _ck:",
+            "        _CHECKPOINT_FINGERPRINTS[_cid] = {'asset_id': _ck.get('asset_id'), 'checkpoint': _ck.get('checkpoint'), 'config_json': _ck.get('config_json'), 'offline_loading_enforced': _ck.get('offline_loading_enforced')}",
+            "    else:",
+            "        _CHECKPOINT_FINGERPRINTS[_cid] = {'external_checkpoint_required': False}",
+            "_RUNTIME_ENVIRONMENT = {",
+            "    'python_version': platform.python_version(),",
+            "    'platform': platform.platform(),",
+            "    'packages': dict(_MODULE_VERSIONS),",
+            "    'gpu_environment': GPU_ENVIRONMENT,",
+            "    'device': 'cuda',",
+            "    'internet_access_prohibited': True,",
+            "    'test_data_accessed': False,",
+            "    'runtime_package_install_performed': False,",
+            "    'model_download_performed': False,",
+            "}",
+            "_PREFLIGHT_BUNDLE_DATA = {",
+            "    'bundle_type': 'gpu_preflight',",
+            "    'checkpoint_fingerprints': _CHECKPOINT_FINGERPRINTS,",
+            "    'candidates': _PREFLIGHT_RUN['preflight_candidates'],",
+            "    'failures': _PREFLIGHT_RUN['failures'],",
+            "    'aggregate_metrics': {'synthetic_only': True, 'candidate_count': len(_PREFLIGHT_RUN['preflight_candidates']), 'all_status_pass': _PREFLIGHT_RUN['status'] == 'PASS'},",
+            "    'resume_status': {'phase': 'phase_1_preflight', 'synthetic_only': True, 'budget_stop': False},",
+            "    'blocked_models': _PREFLIGHT_RUN['blocked_models_not_executed'],",
+            "    'preflight_metrics': {'wall_seconds': _PREFLIGHT_RUN['wall_seconds']},",
+            "    'notes': ['Synthetic-only GPU preflight; no real patient data embedded or transmitted.'],",
+            "}",
+            "_PREFLIGHT_PAYLOAD = build_result_bundle_payload(",
+            "    _PREFLIGHT_BUNDLE_DATA,",
+            "    config=CONFIG,",
+            "    config_sha256=CONFIG_FILE_SHA256,",
+            "    code_provenance=_CODE_PROVENANCE,",
+            "    runtime_environment=_RUNTIME_ENVIRONMENT,",
+            ")",
+            "_PREFLIGHT_BUNDLE_PATH = RESULTS_ROOT / 'm8b_preflight_results.json'",
+            "_PREFLIGHT_EXPORT = write_result_bundle(_PREFLIGHT_PAYLOAD, _PREFLIGHT_BUNDLE_PATH)",
+            "print(json.dumps({'bundle_export': _PREFLIGHT_EXPORT, 'status': 'PASS'}, indent=2, sort_keys=True))",
+            "print('RESEARCH_PREFLIGHT_BUNDLE_READY', str(_PREFLIGHT_BUNDLE_PATH))",
+        ]
+    ) + "\n"
+
+
+def build_gpu_screening_notebook(
+    *,
+    repo_root: str | Path,
+    config_path: str | Path = "configs/m8b_gpu_research.json",
+    input_manifest_path: str | Path = "reports/m8b_kaggle_input_manifest.json",
+    dependency_manifest_path: str | Path = "reports/m8b_gpu_dependency_manifest.json",
+    m3_config_path: str | Path = "configs/m3_validation.json",
+    m3_manifest_path: str | Path = "reports/m3_fold_manifest.json",
+    robustness_protocol_path: str | Path = "reports/m3_robustness_protocol.json",
+    m2_feature_audit_path: str | Path = "reports/m2_feature_audit.csv",
+    notebook_path: str | Path = "notebooks/research/m8b_gpu_foundation_screening.ipynb",
+    provenance_path: str | Path = "reports/m8b_gpu_foundation_screening_notebook_provenance.json",
+) -> dict[str, Any]:
+    root = Path(repo_root).resolve()
+    def _abs(p: str | Path) -> Path:
+        return Path(p) if Path(p).is_absolute() else root / p
+    config_file = _abs(config_path)
+    config, config_sha = load_m8b_config(config_file)
+    input_path = _abs(input_manifest_path)
+    dep_path = _abs(dependency_manifest_path)
+    m3_cfg_path = _abs(m3_config_path)
+    m3_man_path = _abs(m3_manifest_path)
+    rob_path = _abs(robustness_protocol_path)
+    audit_path = _abs(m2_feature_audit_path)
+    m3_ref_path = _abs("reports/m8b_locked_m3_validation_reference.json")
+    for path in (input_path, dep_path, m3_cfg_path, m3_man_path, rob_path, audit_path, m3_ref_path):
+        if not path.is_file():
+            raise RuntimeError(f"Missing M8B screening input file: {path}")
+    exported = export_m8b_readable_source(root, _SCREENING_SECTION_ROOTS)
+    embedded_specs = [
+        ("CONFIG_RAW_TEXT", "configs/m8b_gpu_research.json", config_file),
+        ("INPUT_MANIFEST_RAW_TEXT", "reports/m8b_kaggle_input_manifest.json", input_path),
+        ("M3_CONFIG_RAW_TEXT", "configs/m3_validation.json", m3_cfg_path),
+        ("M3_LOCKED_REFERENCE_RAW_TEXT", "reports/m8b_locked_m3_validation_reference.json", m3_ref_path),
+        ("ROBUSTNESS_PROTOCOL_RAW_TEXT", "reports/m3_robustness_protocol.json", rob_path),
+        ("M2_FEATURE_AUDIT_CSV_TEXT", "reports/m2_feature_audit.csv", audit_path),
+    ]
+    embedded = [
+        {"constant_name": name, "path": _rel(root, path), "raw_text": path.read_text(encoding="utf-8"), "sha256": sha256_file(path)}
+        for name, _key, path in embedded_specs
+    ]
+    composer = _Composer()
+    composer.add_markdown("m8b-screening-title", _title_markdown("screening", config, config_sha))
+    section_descriptions = {
+        1: "Import pinned third-party libraries directly and load embedded locked configuration, provenance manifests and frozen M3 validation inputs with SHA-256 verification.",
+        2: "Verbatim authoritative local source definitions exported in dependency order: feature factory/preprocessing, pseudo-target layer, adapters/native model, frozen protocol, robustness/S06 and result bundle helpers.",
+        3: "Verify pinned dependencies and Python range, require CUDA GPU, detect environment, resolve training-only data/approved model/results roots, and verify frozen input fingerprints.",
+        4: "Reconstruct frozen M3 splits from `train.csv` only and verify 974 development patients, 15 outer folds and untouched 172 confirmation partition before any model fitting.",
+        5: "Run the predeclared resumable research phase (`stage_b_screen` default; `stage_c_validation`/`stage_d_robustness` selectable) with strict train-only fitting and private checkpoints.",
+        6: "Build and write checksum-verifiable aggregate result bundle under results root; patient-level checkpoints remain private and are not included in public bundle JSON.",
+        7: "Owner execution, attachment, phase continuation and local import instructions.",
+    }
+    for section, _key, title in SCREENING_SECTIONS:
+        composer.add_markdown(f"m8b-screening-s{section:02d}-heading", _section_heading(section, title, section_descriptions[section]), section=section)
+        if section == 1:
+            composer.add_code("m8b-screening-s01-imports", _imports_cell(exported, config["gpu_runtime_dependencies"]["required_import_modules"]), section=1, role="direct_imports", description="Standard-library and pinned third-party direct imports.")
+            composer.add_code("m8b-screening-s01-embedded-inputs", _embedded_inputs_cell(embedded), section=1, role="embedded_locked_inputs", description="Locked configuration, manifests and frozen M3 inputs embedded as plain text with SHA-256 verification.")
+        if section == 2:
+            _add_exported_cells(composer, _exported_sections(exported), 2, "m8b-screening")
+        if section == 3:
+            composer.add_code("m8b-screening-s03-runtime-verification", _screening_runtime_cell(), section=3, role="runtime_gpu_dependency_verification", description="Verify dependencies and CUDA GPU; resolve training-only data/model/results roots.")
+        if section == 4:
+            composer.add_code("m8b-screening-s04-frozen-validation", _screening_validation_cell(), section=4, role="frozen_m3_reconstruction_verification", description="Reconstruct and fingerprint-verify frozen M3 development/confirmation splits from train.csv only.")
+        if section == 5:
+            composer.add_code("m8b-screening-s05-select-phase", _screening_phase_selector_cell(), section=5, role="phase_selection", description="Select predeclared resumable research phase (default stage_b_screen).")
+            composer.add_code("m8b-screening-s05-execute", _screening_execute_cell(), section=5, role="resumable_campaign_execution", description="Execute selected predeclared GPU research phase with training-only fitting and private checkpoints.")
+        if section == 6:
+            composer.add_code("m8b-screening-s06-export", _screening_export_cell(exported), section=6, role="campaign_result_bundle_export", description="Build and write checksum-verifiable aggregate campaign result bundle.")
+    composer.add_markdown("m8b-screening-owner-notes", _notes_markdown("screening", config))
+    validation_scan = validate_research_notebook_cells(composer.cells, SCREENING_SECTIONS)
+    nb_path = _abs(notebook_path)
+    prov_path = _abs(provenance_path)
+    return _provenance_and_notebook(
+        root=root,
+        notebook_kind="screening",
+        notebook_path=nb_path,
+        provenance_path=prov_path,
+        config_path=config_file,
+        config=config,
+        config_sha=config_sha,
+        embedded_specs=embedded_specs,
+        exported=exported,
+        composer=composer,
+        validation_scan=validation_scan,
+        sections=SCREENING_SECTIONS,
+        notes_markdown=_notes_markdown("screening", config),
+        extra_metadata={
+            "phase_selector_default": config["gpu_runtime"]["notebook_default_phase"],
+            "phase_options": list(config["gpu_runtime"]["notebook_phase_options"]),
+            "frozen_development_partition_size": config["validation"]["development_partition_size"],
+            "frozen_confirmation_partition_size": config["validation"]["confirmation_partition_size"],
+            "frozen_outer_fold_count": 15,
+        },
+    )
+
+
+def _screening_runtime_cell() -> str:
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            "def _research_module_version(module, distribution):",
+            "    value = getattr(module, '__version__', None)",
+            "    if value is None:",
+            "        value = importlib_metadata.version(distribution)",
+            "    return str(value)",
+            "",
+            "_MODULE_VERSIONS = {",
+            "    'numpy': _research_module_version(np, 'numpy'),",
+            "    'pandas': _research_module_version(pd, 'pandas'),",
+            "    'scipy': _research_module_version(scipy, 'scipy'),",
+            "    'sklearn': _research_module_version(sklearn, 'scikit-learn'),",
+            "    'torch': _research_module_version(torch, 'torch'),",
+            "    'mitra_finetune': _research_module_version(mitra_finetune, 'mitra-finetune'),",
+            "    'autogluon': _research_module_version(autogluon, 'autogluon.tabular'),",
+            "    'tabicl': _research_module_version(tabicl, 'tabicl'),",
+            "    'lifelines': _research_module_version(lifelines, 'lifelines'),",
+            "}",
+            "",
+            "CONFIG = json.loads(CONFIG_RAW_TEXT)",
+            "_VALIDATED_CONFIG, _CONFIG_CANONICAL_SHA256 = load_m8b_config(CONFIG)",
+            "INPUT_MANIFEST = json.loads(INPUT_MANIFEST_RAW_TEXT)",
+            "_CUDA_AVAILABLE = bool(torch.cuda.is_available())",
+            "_GPU_NAME = torch.cuda.get_device_name(0) if _CUDA_AVAILABLE else None",
+            "_RUNTIME_VERIFICATION = verify_runtime_dependencies(",
+            "    pinned_packages=CONFIG['gpu_runtime_dependencies']['pinned_packages'],",
+            "    python_requires=CONFIG['gpu_runtime_dependencies']['python_requires'],",
+            "    python_version=platform.python_version(),",
+            "    module_versions=_MODULE_VERSIONS,",
+            "    require_gpu=bool(CONFIG['gpu_runtime']['require_cuda_for_research_notebooks']),",
+            "    torch_cuda_available=_CUDA_AVAILABLE,",
+            "    gpu_name=_GPU_NAME,",
+            ")",
+            "_DATA_ROOT_INFO = resolve_competition_data_root(",
+            "    default_root=CONFIG['gpu_runtime']['default_kaggle_competition_data_root'],",
+            "    alternate_roots=tuple(CONFIG['gpu_runtime']['kaggle_competition_data_root_aliases']),",
+            "    override_env=CONFIG['gpu_runtime']['data_root_override_env'],",
+            ")",
+            "DATA_ROOT = Path(_DATA_ROOT_INFO['root'])",
+            "MODEL_ROOT = resolve_asset_root(",
+            "    default_root=CONFIG['gpu_runtime']['default_kaggle_model_root'],",
+            "    override_env=CONFIG['gpu_runtime']['model_root_override_env'],",
+            ")",
+            "RESULTS_ROOT = Path(os.environ.get(CONFIG['gpu_runtime']['results_root_override_env'], CONFIG['gpu_runtime']['default_kaggle_results_root']))",
+            "RESULTS_ROOT.mkdir(parents=True, exist_ok=True)",
+            "CHECKPOINT_ROOT = RESULTS_ROOT / 'checkpoints'",
+            "CHECKPOINT_ROOT.mkdir(parents=True, exist_ok=True)",
+            "_GPU_ENVIRONMENT = {",
+            "    'torch_version': str(torch.__version__),",
+            "    'cuda_version': getattr(torch.version, 'cuda', None),",
+            "    'cuda_available': _CUDA_AVAILABLE,",
+            "    'device_count': int(torch.cuda.device_count()) if _CUDA_AVAILABLE else 0,",
+            "    'device_name': _GPU_NAME,",
+            "    'compute_capability': [int(x) for x in torch.cuda.get_device_capability(0)] if _CUDA_AVAILABLE else None,",
+            "    'total_memory_bytes': int(torch.cuda.get_device_properties(0).total_memory) if _CUDA_AVAILABLE else None,",
+            "    'bf16_assumed': False,",
+            "    'flash_attention_assumed': False,",
+            "}",
+            "print(json.dumps({'runtime_verification': _RUNTIME_VERIFICATION, 'gpu_environment': _GPU_ENVIRONMENT, 'data_root': _DATA_ROOT_INFO, 'model_root': str(MODEL_ROOT), 'results_root': str(RESULTS_ROOT)}, indent=2, sort_keys=True))",
+        ]
+    ) + "\n"
+
+
+def _screening_validation_cell() -> str:
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            "_FROZEN_PROTOCOL = load_frozen_research_protocol(",
+            "    data_root=DATA_ROOT,",
+            "    config=CONFIG,",
+            "    config_sha=CONFIG_FILE_SHA256,",
+            "    m3_config_raw_text=M3_CONFIG_RAW_TEXT,",
+            "    m3_manifest_raw_text=M3_LOCKED_REFERENCE_RAW_TEXT,",
+            "    robustness_protocol_raw_text=ROBUSTNESS_PROTOCOL_RAW_TEXT,",
+            "    m2_feature_audit_csv_text=M2_FEATURE_AUDIT_CSV_TEXT,",
+            ")",
+            "_FROZEN_VALIDATION_SUMMARY = {",
+            "    'development_partition_size': len(_FROZEN_PROTOCOL.dev_ids),",
+            "    'confirmation_partition_size': len(_FROZEN_PROTOCOL.confirm_ids),",
+            "    'development_membership_sha256': CONFIG['validation']['development_membership_sha256'],",
+            "    'confirmation_partition_sha256': CONFIG['validation']['confirmation_partition_sha256'],",
+            "    'outer_fold_count': len(_FROZEN_PROTOCOL.expected_folds),",
+            "    'stage_b_repeat_seed': CONFIG['validation']['stage_b']['repeat_seed'],",
+            "    'stage_b_outer_folds': CONFIG['validation']['stage_b']['outer_folds'],",
+            "    'stage_c_repeat_seeds': CONFIG['validation']['stage_c']['repeat_seeds'],",
+            "    'stage_d_scenario_count': len(_FROZEN_PROTOCOL.scenario_specs),",
+            "    'zero_support_column_count': len(_FROZEN_PROTOCOL.zero_support_columns),",
+            "    'confirmation_partition_used_for_modeling': False,",
+            "    'test_data_accessed': False,",
+            "}",
+            "print(json.dumps(_FROZEN_VALIDATION_SUMMARY, indent=2, sort_keys=True))",
+            "print('FROZEN_M3_VALIDATION_RECONSTRUCTED_AND_VERIFIED')",
+        ]
+    ) + "\n"
+
+
+def _screening_phase_selector_cell() -> str:
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            "# To continue in a resumable follow-up inside the same Kaggle working session, set",
+            "# this override to 'stage_c_validation' or 'stage_d_robustness' and rerun top-to-bottom.",
+            "M8B_PHASE_OVERRIDE = ''",
+            "PHASE = M8B_PHASE_OVERRIDE.strip() or os.environ.get(CONFIG['gpu_runtime']['notebook_phase_env'], CONFIG['gpu_runtime']['notebook_default_phase'])",
+            "if PHASE not in CONFIG['gpu_runtime']['notebook_phase_options']:",
+            "    raise RuntimeError('Unknown M8B research phase: ' + repr(PHASE))",
+            "_CANDIDATE_IDS_ENV = os.environ.get(CONFIG['gpu_runtime']['notebook_candidate_subset_env'], '').strip()",
+            "CANDIDATE_IDS = [item.strip() for item in _CANDIDATE_IDS_ENV.split(',') if item.strip()] or None",
+            "_BUDGET_ENV = os.environ.get(CONFIG['gpu_runtime']['notebook_budget_env'], '').strip()",
+            "TIME_BUDGET_SECONDS = float(_BUDGET_ENV) if _BUDGET_ENV else float(CONFIG['gpu_runtime']['target_conservative_stage_wall_seconds'])",
+            "print(json.dumps({'selected_phase': PHASE, 'candidate_ids_override': CANDIDATE_IDS, 'time_budget_seconds': TIME_BUDGET_SECONDS}, indent=2, sort_keys=True))",
+        ]
+    ) + "\n"
+
+
+def _screening_execute_cell() -> str:
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            "_CAMPAIGN_DATA = run_research_phase(",
+            "    data_root=DATA_ROOT,",
+            "    config=CONFIG,",
+            "    config_sha=CONFIG_FILE_SHA256,",
+            "    m3_config_raw_text=M3_CONFIG_RAW_TEXT,",
+            "    m3_manifest_raw_text=M3_LOCKED_REFERENCE_RAW_TEXT,",
+            "    robustness_protocol_raw_text=ROBUSTNESS_PROTOCOL_RAW_TEXT,",
+            "    m2_feature_audit_csv_text=M2_FEATURE_AUDIT_CSV_TEXT,",
+            "    phase=PHASE,",
+            "    checkpoint_root=CHECKPOINT_ROOT,",
+            "    model_root=MODEL_ROOT,",
+            "    device='cuda',",
+            "    candidate_ids=CANDIDATE_IDS,",
+            "    time_budget_seconds=TIME_BUDGET_SECONDS,",
+            ")",
+            "_CAMPAIGN_SUMMARY = {",
+            "    'phase': PHASE,",
+            "    'phase_status': _CAMPAIGN_DATA['phase_status'],",
+            "    'resume_status': _CAMPAIGN_DATA['resume_status'],",
+            "    'aggregate_metrics': _CAMPAIGN_DATA['aggregate_metrics'],",
+            "    'budget': _CAMPAIGN_DATA['budget'],",
+            "    'failure_count': len(_CAMPAIGN_DATA['failures']),",
+            "    'candidates': {",
+            "        cid: {",
+            "            'status': rec.get('status'),",
+            "            'fold_count_completed': rec.get('fold_count_completed'),",
+            "            'aggregate_metrics': rec.get('aggregate_metrics'),",
+            "            'scenario_count': len(rec.get('scenarios', {})) if isinstance(rec.get('scenarios'), dict) else 0,",
+            "        }",
+            "        for cid, rec in _CAMPAIGN_DATA['candidates'].items()",
+            "    },",
+            "}",
+            "print(json.dumps(_CAMPAIGN_SUMMARY, indent=2, sort_keys=True))",
+            "print('RESEARCH_PHASE_COMPLETED', PHASE, _CAMPAIGN_DATA['phase_status'])",
+        ]
+    ) + "\n"
+
+
+def _screening_export_cell(exported: Any) -> str:
+    definition_rows = sorted(
+        (entry["source_file"], entry["source_line_start"], entry["primary_name"], entry["source_definition_sha256"])
+        for entry in _exported_sections(exported)
+    )
+    closure_sha = sha256_bytes(json.dumps(definition_rows, separators=(",", ":")).encode("utf-8"))
+    return "\n".join(
+        [
+            "from __future__ import annotations",
+            "",
+            f"_SOURCE_CLOSURE_SHA256 = {closure_sha!r}",
+            f"_GENERATOR_VERSION = {GENERATOR_VERSION!r}",
+            f"_SOURCE_EXPORTER_VERSION = {SOURCE_EXPORTER_VERSION!r}",
+            f"_WRITER_VERSION = {RESULT_WRITER_VERSION!r}",
+            "_CODE_PROVENANCE = {",
+            "    'notebook_name': 'm8b_gpu_foundation_screening.ipynb',",
+            "    'notebook_sha256': 'verified_by_committed_provenance_report',",
+            "    'notebook_sha256_resolution': 'reports/m8b_gpu_foundation_screening_notebook_provenance.json',",
+            "    'starting_checkpoint': CONFIG['starting_checkpoint'],",
+            "    'writer_version': _WRITER_VERSION,",
+            "    'generator_version': _GENERATOR_VERSION,",
+            "    'source_exporter_version': _SOURCE_EXPORTER_VERSION,",
+            "    'source_closure_sha256': _SOURCE_CLOSURE_SHA256,",
+            "    'embedded_config_sha256': CONFIG_FILE_SHA256,",
+            "    'library_versions': dict(_MODULE_VERSIONS),",
+            "}",
+            "_RUNTIME_ENVIRONMENT = {",
+            "    'python_version': platform.python_version(),",
+            "    'platform': platform.platform(),",
+            "    'packages': dict(_MODULE_VERSIONS),",
+            "    'gpu_environment': _GPU_ENVIRONMENT,",
+            "    'device': 'cuda',",
+            "    'internet_access_prohibited': True,",
+            "    'test_data_accessed': False,",
+            "    'runtime_package_install_performed': False,",
+            "    'model_download_performed': False,",
+            "}",
+            "_CAMPAIGN_PAYLOAD = build_result_bundle_payload(",
+            "    _CAMPAIGN_DATA,",
+            "    config=CONFIG,",
+            "    config_sha256=CONFIG_FILE_SHA256,",
+            "    code_provenance=_CODE_PROVENANCE,",
+            "    runtime_environment=_RUNTIME_ENVIRONMENT,",
+            ")",
+            "_CAMPAIGN_BUNDLE_PATH = RESULTS_ROOT / ('m8b_research_results_' + PHASE + '.json')",
+            "_CAMPAIGN_EXPORT = write_result_bundle(_CAMPAIGN_PAYLOAD, _CAMPAIGN_BUNDLE_PATH)",
+            "print(json.dumps({'bundle_export': _CAMPAIGN_EXPORT, 'phase': PHASE, 'phase_status': _CAMPAIGN_PAYLOAD['phase_status']}, indent=2, sort_keys=True))",
+            "print('RESEARCH_CAMPAIGN_BUNDLE_READY', str(_CAMPAIGN_BUNDLE_PATH))",
+        ]
+    ) + "\n"
+
+
+def verify_research_notebook_policy(notebook_path: str | Path) -> dict[str, Any]:
+    nb_path = Path(notebook_path)
+    notebook = json.loads(nb_path.read_text(encoding="utf-8"))
+    meta = notebook.get("metadata", {}).get("m8b_research", {})
+    kind = meta.get("notebook_kind")
+    if kind == "preflight":
+        sections = PREFLIGHT_SECTIONS
+    elif kind == "screening":
+        sections = SCREENING_SECTIONS
+    else:
+        raise RuntimeError(f"Unknown M8B research notebook kind: {kind!r}")
+    scan = validate_research_notebook_cells(notebook["cells"], sections)
+    full_text = nb_path.read_text(encoding="utf-8")
+    if "submission.csv" in full_text.lower():
+        raise RuntimeError("Research notebook contains a prohibited leaderboard output filename literal")
+    return {
+        "notebook_path": str(nb_path),
+        "notebook_kind": kind,
+        "policy_scan": scan,
+        "leaderboard_output_filename_absent": True,
+    }
+
+
+def verify_research_notebook_provenance(
+    notebook_path: str | Path,
+    provenance_path: str | Path,
+    *,
+    repo_root: str | Path | None = None,
+) -> dict[str, Any]:
+    nb_path = Path(notebook_path)
+    prov_path = Path(provenance_path)
+    root = Path(repo_root).resolve() if repo_root is not None else Path(__file__).resolve().parents[3]
+    provenance = json.loads(prov_path.read_text(encoding="utf-8"))
+    if provenance.get("schema_version") != NOTEBOOK_SCHEMA:
+        raise RuntimeError("Notebook provenance schema mismatch")
+    if not nb_path.is_file():
+        raise RuntimeError(f"Notebook not found: {nb_path}")
+    actual_sha = sha256_file(nb_path)
+    if actual_sha != provenance.get("notebook_sha256"):
+        raise RuntimeError("Notebook SHA-256 differs from provenance record")
+    if provenance.get("generator_version") != GENERATOR_VERSION or provenance.get("source_exporter_version") != SOURCE_EXPORTER_VERSION:
+        raise RuntimeError("Notebook generator/source-exporter version mismatch")
+    policy = verify_research_notebook_policy(nb_path)
+    if policy["policy_scan"] != provenance["source_payload_policy"]["notebook_cell_validation_scan"]:
+        raise RuntimeError("Notebook policy scan differs from provenance record")
+    notebook = json.loads(nb_path.read_text(encoding="utf-8"))
+    cells = notebook["cells"]
+    source_defs = provenance.get("source_definitions", [])
+    if not source_defs:
+        raise RuntimeError("Provenance has no source definitions")
+    for item in source_defs:
+        cell_idx = int(item["notebook_cell_index"])
+        if cell_idx < 0 or cell_idx >= len(cells):
+            raise RuntimeError("Source definition maps to invalid notebook cell index")
+        cell_source = "".join(cells[cell_idx]["source"])
+        if item["primary_name"] not in cell_source:
+            raise RuntimeError(f"Source definition primary name missing from mapped cell: {item['primary_name']}")
+        source_file = root / item["source_file"]
+        if not source_file.is_file():
+            raise RuntimeError(f"Provenance source file missing: {item['source_file']}")
+        if sha256_file(source_file) != item["source_file_sha256"]:
+            raise RuntimeError(f"Source file SHA-256 changed since notebook generation: {item['source_file']}")
+        lines = source_file.read_text(encoding="utf-8").splitlines()
+        start = int(item["source_line_start"])
+        end = int(item["source_line_end"])
+        if start < 1 or end < start or end > len(lines):
+            raise RuntimeError(f"Invalid source line range for {item['primary_name']}")
+        # Reconstruct source snippet and verify definition hash.
+        snippet = "\n".join(lines[start - 1 : end])
+        if sha256_bytes(snippet.encode("utf-8")) != item["source_definition_sha256"]:
+            raise RuntimeError(f"Source definition content changed since generation: {item['source_file']}:{item['primary_name']}")
+        # The exported block should contain the exact source snippet in the mapped cell.
+        if snippet not in cell_source and _normalize_whitespace(snippet) not in _normalize_whitespace(cell_source):
+            raise RuntimeError(f"Source definition snippet not found in mapped notebook cell: {item['primary_name']}")
+    definition_rows = sorted(
+        (item["source_file"], item["source_line_start"], item["primary_name"], item["source_definition_sha256"])
+        for item in source_defs
+    )
+    expected_closure = sha256_bytes(json.dumps(definition_rows, separators=(",", ":")).encode("utf-8"))
+    if provenance["source_provenance"]["source_closure_sha256"] != expected_closure:
+        raise RuntimeError("Provenance source closure SHA-256 inconsistent")
+    for item in provenance.get("embedded_inputs", []):
+        path = root / item["path"]
+        if not path.is_file() or sha256_file(path) != item["sha256"]:
+            raise RuntimeError(f"Embedded input file SHA-256 changed: {item['path']}")
+    extra = provenance.get("extra", {})
+    if extra.get("ready_for_kaggle_gpu_execution") is True:
+        raise RuntimeError("Local preparation must not claim Kaggle GPU execution")
+    return {
+        "status": "PASS",
+        "notebook_path": str(nb_path),
+        "provenance_path": str(prov_path),
+        "notebook_sha256": actual_sha,
+        "source_definition_count": len(source_defs),
+        "source_file_count": provenance["source_provenance"]["source_file_count"],
+        "policy_scan": policy["policy_scan"],
+        "local_only_no_kaggle_execution_claim": True,
+    }
+
+
+def _normalize_whitespace(text: str) -> str:
+    return "\n".join(line.rstrip() for line in text.splitlines())

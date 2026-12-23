@@ -1,0 +1,555 @@
+from __future__ import annotations
+
+import ast
+import csv
+import hashlib
+import json
+import re
+import shutil
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from novartis_pfs.m8b.analysis import aggregate_repeat_means, fold_spearman_complementarity, subgroup_fold_c_index
+from novartis_pfs.m8b.config import candidate_by_id, load_m8b_config
+from novartis_pfs.m8b.notebook import (
+    GENERATOR_VERSION,
+    NOTEBOOK_SCHEMA,
+    SCREENING_SECTIONS,
+    PREFLIGHT_SECTIONS,
+    build_gpu_preflight_notebook,
+    build_gpu_screening_notebook,
+    verify_research_notebook_policy,
+    verify_research_notebook_provenance,
+)
+from novartis_pfs.m8b.protocol import (
+    ResearchProtocolError,
+    build_adapter_context_for_fold,
+    build_frozen_scenario_specs,
+    build_s06_subgroup_records,
+    build_stress_queries_for_fold,
+    compute_cross_fitted_training_references_for_fold,
+    load_frozen_research_protocol,
+    load_training_only_feature_bases,
+    prepare_fold_representation,
+    run_research_phase,
+)
+from novartis_pfs.m8b.results import build_result_bundle_payload, validate_public_payload
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REPORTS = REPO_ROOT / "reports"
+CONFIG_PATH = REPO_ROOT / "configs" / "m8b_gpu_research.json"
+PREFLIGHT_NB = REPO_ROOT / "notebooks" / "research" / "m8b_gpu_preflight.ipynb"
+SCREENING_NB = REPO_ROOT / "notebooks" / "research" / "m8b_gpu_foundation_screening.ipynb"
+PREFLIGHT_PROV = REPORTS / "m8b_gpu_preflight_notebook_provenance.json"
+SCREENING_PROV = REPORTS / "m8b_gpu_foundation_screening_notebook_provenance.json"
+DATA_ROOT = REPO_ROOT / "data"
+
+
+class FakeAdapter:
+    def __init__(self) -> None:
+        self.contexts: list[dict] = []
+
+    def predict_cases(self, context: dict) -> dict:
+        self.contexts.append(context)
+        preds = {}
+        for case_id, qinfo in context["queries"].items():
+            arr = np.asarray(qinfo.get("X_inner", qinfo["X"]), dtype=float)
+            preds[case_id] = arr[:, 0].copy() if arr.ndim == 2 and arr.shape[1] > 0 else np.zeros(len(arr))
+        return {
+            "case_predictions": preds,
+            "metadata": {"fake_adapter": True, "query_case_count": len(context["queries"])},
+            "resources": {"wall_seconds": 0.01, "gpu_peak_allocated_bytes": None, "gpu_peak_reserved_bytes": None},
+        }
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _load(name: str) -> dict:
+    return json.loads((REPORTS / name).read_text(encoding="utf-8"))
+
+
+def _all_real_ids() -> set[str]:
+    ids: set[str] = set()
+    for filename in ("train.csv", "test.csv"):
+        with (DATA_ROOT / filename).open(newline="", encoding="utf-8") as handle:
+            reader = csv.reader(handle)
+            next(reader)
+            for row in reader:
+                ids.add(row[0])
+    return ids
+
+
+def _protocol_inputs() -> dict[str, str]:
+    return {
+        "m3_config_raw_text": (REPO_ROOT / "configs" / "m3_validation.json").read_text(encoding="utf-8"),
+        "m3_manifest_raw_text": (REPORTS / "m8b_locked_m3_validation_reference.json").read_text(encoding="utf-8"),
+        "robustness_protocol_raw_text": (REPORTS / "m3_robustness_protocol.json").read_text(encoding="utf-8"),
+        "m2_feature_audit_csv_text": (REPORTS / "m2_feature_audit.csv").read_text(encoding="utf-8"),
+    }
+
+
+def test_committed_research_notebooks_policy_provenance_and_deterministic_regeneration(tmp_path: Path) -> None:
+    assert PREFLIGHT_NB.is_file() and SCREENING_NB.is_file()
+    assert sorted(p.name for p in (REPO_ROOT / "notebooks" / "research").glob("*.ipynb")) == [
+        "m8b_gpu_foundation_screening.ipynb", "m8b_gpu_preflight.ipynb",
+    ]
+    assert sorted(p.name for p in (REPO_ROOT / "notebooks").glob("*.ipynb")) == [
+        "k01_ecog_calibration.ipynb", "k02_xgb_aft_ecog.ipynb", "k03_three_family_ensemble.ipynb",
+    ]
+    for nb, prov, sections in (
+        (PREFLIGHT_NB, PREFLIGHT_PROV, PREFLIGHT_SECTIONS),
+        (SCREENING_NB, SCREENING_PROV, SCREENING_SECTIONS),
+    ):
+        policy = verify_research_notebook_policy(nb)
+        assert policy["policy_scan"]["no_prohibited_source_mechanisms"] is True
+        assert policy["policy_scan"]["all_code_cells_compile"] is True
+        assert policy["policy_scan"]["all_section_headings_present"] is True
+        assert policy["policy_scan"]["forbidden_import_nodes"] == []
+        assert policy["policy_scan"]["forbidden_dynamic_call_nodes"] == []
+        assert policy["policy_scan"]["local_project_import_nodes"] == []
+        assert policy["policy_scan"]["stored_outputs_present"] is False
+        verified = verify_research_notebook_provenance(nb, prov)
+        assert verified["status"] == "PASS"
+        assert verified["local_only_no_kaggle_execution_claim"] is True
+        provenance = json.loads(prov.read_text(encoding="utf-8"))
+        assert provenance["schema_version"] == NOTEBOOK_SCHEMA
+        assert provenance["generator_version"] == GENERATOR_VERSION
+        assert provenance["notebook_has_outputs"] is False and provenance["execution_counts_present"] is False
+        assert provenance["embedded_data_policy"]["patient_identifiers_embedded"] is False
+        assert provenance["source_payload_policy"]["runtime_package_install_commands_present"] is False
+        assert provenance["source_payload_policy"]["automatic_model_downloads_present"] is False
+        assert provenance["source_payload_policy"]["leaderboard_output_present"] is False
+        assert provenance["runtime_dependency_manifest"]["gpu_required"] is True
+        assert provenance["execution_defaults"]["test_data_access_prohibited"] is True
+        notebook = json.loads(nb.read_text(encoding="utf-8"))
+        all_code = "\n".join("".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code")
+        assert "submission.csv" not in nb.read_text(encoding="utf-8").lower()
+        assert "import tabpfn" not in all_code and "import tabfm" not in all_code and "import tabdpt" not in all_code
+        assert "allow_auto_download=True" not in all_code.replace(" ", "")
+        assert "import torch" in all_code and "import tabicl" in all_code and "import mitra_finetune" in all_code
+        assert "import autogluon" in all_code and "import lifelines" in all_code
+        assert f"## 1. {sections[0][2]}" in nb.read_text(encoding="utf-8")
+
+    # Deterministic regeneration of both notebooks (byte-exact) into temporary paths.
+    tmp1 = tmp_path / "one"
+    tmp2 = tmp_path / "two"
+    for root_out in (tmp1, tmp2):
+        root_out.mkdir(parents=True, exist_ok=True)
+    p1 = build_gpu_preflight_notebook(
+        repo_root=REPO_ROOT,
+        notebook_path=tmp1 / "preflight.ipynb",
+        provenance_path=tmp1 / "preflight_prov.json",
+    )
+    p2 = build_gpu_preflight_notebook(
+        repo_root=REPO_ROOT,
+        notebook_path=tmp2 / "preflight.ipynb",
+        provenance_path=tmp2 / "preflight_prov.json",
+    )
+    assert (tmp1 / "preflight.ipynb").read_bytes() == PREFLIGHT_NB.read_bytes() == (tmp2 / "preflight.ipynb").read_bytes()
+    s1 = build_gpu_screening_notebook(
+        repo_root=REPO_ROOT,
+        notebook_path=tmp1 / "screening.ipynb",
+        provenance_path=tmp1 / "screening_prov.json",
+    )
+    s2 = build_gpu_screening_notebook(
+        repo_root=REPO_ROOT,
+        notebook_path=tmp2 / "screening.ipynb",
+        provenance_path=tmp2 / "screening_prov.json",
+    )
+    assert (tmp1 / "screening.ipynb").read_bytes() == SCREENING_NB.read_bytes() == (tmp2 / "screening.ipynb").read_bytes()
+    assert p1["notebook_sha256"] == p2["notebook_sha256"] == _sha(PREFLIGHT_NB)
+    assert s1["notebook_sha256"] == s2["notebook_sha256"] == _sha(SCREENING_NB)
+    assert verify_research_notebook_provenance(tmp1 / "preflight.ipynb", tmp1 / "preflight_prov.json")["status"] == "PASS"
+    assert verify_research_notebook_provenance(tmp1 / "screening.ipynb", tmp1 / "screening_prov.json")["status"] == "PASS"
+
+
+def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
+    cfg, config_sha = load_m8b_config(CONFIG_PATH)
+    prov = _load("m8b_model_provenance_registry.json")
+    assert prov["schema_version"] == "m8b-model-provenance-registry-v1"
+    assert prov["config_sha256"] == config_sha
+    assert prov["gpu_runtime_measured"] is False and prov["local_gpu_absent"] is True
+    assert prov["model_families"]["MITRA_V2"]["status"] == "ELIGIBLE_APACHE_2_0_AWAITING_OWNER_ATTACHMENT"
+    assert prov["model_families"]["TABICL_V2"]["status"] == "ELIGIBLE_BSD_3_CLAUSE_LOCAL_CHECKPOINT_VERIFIED"
+    assert prov["model_families"]["MITRA_V2"]["licensing"]["source_code_license"] == "Apache-2.0"
+    assert prov["model_families"]["TABICL_V2"]["licensing"]["checkpoint_license"] == "BSD-3-Clause"
+    assert prov["model_families"]["NATIVE_CENSORING_SURVIVAL"]["execution_enabled"] is True
+    assert prov["model_families"]["CPU_SURVIVAL_FOREST"]["status"] == "ELIGIBLE_LOCAL_CPU_RECOVERED_TOOLCHAIN"
+    expected_blocked = {"TABPFN_3_5", "TABPFN_V2_FALLBACK", "TABFM", "TABDPT"}
+    assert set(prov["blocked_or_disabled_models"]) == expected_blocked
+    for label in expected_blocked:
+        entry = prov["blocked_or_disabled_models"][label]
+        assert "BLOCKED" in entry["status"]
+        assert entry["execution_enabled"] is False
+        assert entry["download_or_execution_performed"] is False
+        assert entry["files"]
+    approval_ids = {r["request_id"] for r in prov["owner_approval_requests"]}
+    assert approval_ids == {
+        "M8B-OWNER-APPROVAL-TABPFN-3.5", "M8B-OWNER-APPROVAL-TABPFN-V2-FALLBACK",
+        "M8B-OWNER-APPROVAL-TABFM", "M8B-OWNER-APPROVAL-TABDPT",
+    }
+    for req in prov["owner_approval_requests"]:
+        assert req["specific_questions"]
+    for family in prov["model_families"].values():
+        if "gpu_requirements_estimate" in family:
+            assert family["gpu_requirements_estimate"]["status"] == "UNVERIFIED_ESTIMATE_NO_LOCAL_GPU"
+
+    dep = _load("m8b_gpu_dependency_manifest.json")
+    assert dep["schema_version"] == "m8b-gpu-dependency-manifest-v1"
+    assert dep["config_sha256"] == config_sha
+    assert dep["pinned_packages"]["torch"] == "2.13.0"
+    assert dep["pinned_packages"]["lifelines"] == "0.30.3"
+    assert "torch==2.13.0" in dep["kaggle_install_dependencies"]
+    assert dep["runtime_verification"]["runtime_pip_install_commands_present"] is False
+    assert dep["runtime_verification"]["internet_required_during_execution"] is False
+    assert dep["blocked_or_conditional_packages"]["installed_by_default"] is False
+    assert all(v["installed"] is False and v["downloaded"] is False for v in dep["blocked_or_conditional_packages"]["blocked_model_packages"].values())
+    assert dep["local_cpu_isolated_environment"]["packages"]["scikit-survival"] == "0.28.0"
+    assert dep["verification_status"]["kaggle_gpu_environment_verified"] is False
+
+    inp = _load("m8b_kaggle_input_manifest.json")
+    assert inp["schema_version"] == "m8b-kaggle-input-manifest-v1"
+    assert inp["config_sha256"] == config_sha
+    assert inp["competition_data_input"]["default_kaggle_competition_data_root"] == "/kaggle/input/competitions/novartisbreastcancer"
+    assert "/kaggle/input/competitions/novartis-breastcancer" in inp["competition_data_input"]["alternate_spelling_documented"]
+    assert inp["competition_data_input"]["test_data_access_prohibited"] is True
+    assets = {a["attachment_id"]: a for a in inp["model_attachment_input"]["attachment_assets"]}
+    assert assets["mitra_v2"]["attachment_enabled"] is True and assets["tabicl_v2"]["attachment_enabled"] is True
+    for blocked in ("tabpfn_3_5", "tabpfn_v2_fallback", "tabfm", "tabdpt"):
+        assert assets[blocked]["attachment_enabled"] is False
+        assert assets[blocked]["do_not_attach_or_load_until_owner_approved"] is True
+    mitra_files = {f["filename"]: f for f in assets["mitra_v2"]["files"]}
+    assert mitra_files["model.safetensors"]["sha256"] == "8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c"
+    assert mitra_files["model.safetensors"]["expected_size_bytes"] == 306776952
+    assert mitra_files["config.json"]["sha256"] == "f760c38c8884757f6141c1fd2e841e93a470be052dc5a4b489790097a002f0e6"
+    tab_file = assets["tabicl_v2"]["files"][0]
+    assert tab_file["sha256"] == "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a"
+    assert tab_file["expected_size_bytes"] == 114324594
+    assert tab_file["expected_kaggle_input_path"].startswith("/kaggle/input/m8b-approved-models/")
+
+    readiness = (REPORTS / "M8B_1_gpu_research_readiness.md").read_text(encoding="utf-8")
+    plan = (REPORTS / "m8b_gpu_campaign_plan.md").read_text(encoding="utf-8")
+    for token in (
+        "COMPLETE LOCALLY", "READY_FOR_ARCHITECT_REVIEW_AND_OWNER_MANUAL_KAGGLE_EXECUTION",
+        "0.649927529242", "0.642222758886", "0.647185483631",
+        "BLOCKED_PENDING_OWNER_APPROVAL", "BLOCKED_PENDING_APPROVAL",
+        "novartis-pfs m8b-import-results", "torch==2.13.0", "m8b_gpu_preflight.ipynb",
+        "m8b_gpu_foundation_screening.ipynb", "unverified", "K03 reference deployment champion: **unchanged**",
+    ):
+        assert token in readiness, token
+    for token in (
+        "Phase 1", "Phase 2", "Phase 3", "Phase 4", "13 frozen scenarios",
+        "RESUMABLE_BUDGET_STOP", "unverified", "M9",
+    ):
+        assert token in plan, token
+
+    ref = _load("m8b_locked_m3_validation_reference.json")
+    src_manifest = _load("m3_fold_manifest.json")
+    assert ref["source_m3_manifest_sha256"] == _sha(REPORTS / "m3_fold_manifest.json")
+    assert ref["repeats"] == src_manifest["repeats"]
+    assert ref["split_fingerprints"] == src_manifest["split_fingerprints"]
+    assert ref["confirmation_partition"] == src_manifest["confirmation_partition"]
+    assert "raw_data_fingerprints" not in ref
+
+    # Accepted K03/raw/M3 preservation.
+    assert _sha(REPO_ROOT / "configs" / "k03_calibration.json") == "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4"
+    assert _sha(REPO_ROOT / "notebooks" / "k03_three_family_ensemble.ipynb") == "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421"
+    assert _sha(REPO_ROOT / "configs" / "m3_validation.json") == "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502"
+    assert _sha(REPORTS / "m3_fold_manifest.json") == "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210"
+    assert not (REPO_ROOT / "submission.csv").exists()
+
+    # No real patient IDs in any committed M8B artifact/docs.
+    m8b_files = [
+        CONFIG_PATH,
+        REPO_ROOT / "AGENTS.md",
+        REPO_ROOT / "README.md",
+        *[REPO_ROOT / "docs" / name for name in ("ARCHITECTURE.md", "STATUS.md", "DECISIONS.md", "EXPERIMENTS.md", "VALIDATION.md", "ROADMAP.md")],
+        REPORTS / "M8B_1_gpu_research_readiness.md",
+        REPORTS / "m8b_gpu_campaign_plan.md",
+        REPORTS / "m8b_model_provenance_registry.json",
+        REPORTS / "m8b_gpu_dependency_manifest.json",
+        REPORTS / "m8b_kaggle_input_manifest.json",
+        REPORTS / "m8b_locked_m3_validation_reference.json",
+        PREFLIGHT_NB, SCREENING_NB, PREFLIGHT_PROV, SCREENING_PROV,
+    ]
+    if (DATA_ROOT / "train.csv").is_file() and (DATA_ROOT / "test.csv").is_file():
+        ids = _all_real_ids()
+        assert len(ids) == 1152
+        for path in m8b_files:
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8")
+            tokens = set(re.findall(r"\b[0-9a-f]{16}\b", text))
+            assert not (tokens & ids), path.name
+
+
+def _make_train_only_root(tmp_path: Path) -> Path:
+    root = tmp_path / "train_only_data"
+    (root / "train").mkdir(parents=True)
+    shutil.copy2(DATA_ROOT / "train.csv", root / "train.csv")
+    for table in ("ECG", "ECOG", "VS", "QS1", "QS2", "PriorMED", "PriorRAD", "PriorSUR"):
+        shutil.copy2(DATA_ROOT / "train" / f"{table}.csv", root / "train" / f"{table}.csv")
+    return root
+
+
+def test_frozen_protocol_reconstructs_from_train_only_without_test_inputs(tmp_path: Path) -> None:
+    if not (DATA_ROOT / "train.csv").is_file():
+        pytest.skip("local authorized competition data not present")
+    train_only = _make_train_only_root(tmp_path)
+    assert not (train_only / "test.csv").exists() and not (train_only / "test").exists()
+    cfg, sha = load_m8b_config(CONFIG_PATH)
+    inputs = _protocol_inputs()
+    protocol = load_frozen_research_protocol(data_root=train_only, config=cfg, config_sha=sha, **inputs)
+    assert len(protocol.dev_ids) == 974 and len(protocol.confirm_ids) == 172
+    assert not (set(protocol.dev_ids) & set(protocol.confirm_ids))
+    assert len(protocol.expected_folds) == 15 and len(protocol.fold_objects) == 15
+    assert len(protocol.scenario_specs) == 13
+    assert len(protocol.zero_support_columns) == 60
+    assert set(protocol.scenario_specs) == set(cfg["validation"]["stage_d"]["scenarios"])
+    for repeat_seed in (2027, 2028, 2029):
+        for fold in range(5):
+            key = (repeat_seed, fold)
+            assert protocol.fold_objects[key].fingerprint == cfg["validation"]["outer_fold_sha256"][f"{repeat_seed}:{fold}"]
+            assert protocol.expected_folds[key]["fingerprint"] == protocol.fold_objects[key].fingerprint
+            assert set(str(v) for v in protocol.fold_objects[key].validation_ids).issubset(set(protocol.dev_ids))
+    bases = load_training_only_feature_bases(protocol, train_only)
+    assert len(bases["compact"]["dataset"].X.columns) == 30
+    assert len(bases["transfer"]["dataset"].X.columns) == 146
+    assert set(protocol.confirm_ids) & set(str(v) for v in bases["sources"].alignment.patient_ids) == set()
+
+    # Tampering locked reference identity fails loudly.
+    bad_ref = json.loads(inputs["m3_manifest_raw_text"])
+    bad_ref["source_m3_manifest_sha256"] = "0" * 64
+    bad_inputs = dict(inputs)
+    bad_inputs["m3_manifest_raw_text"] = json.dumps(bad_ref)
+    with pytest.raises(ResearchProtocolError):
+        load_frozen_research_protocol(data_root=train_only, config=cfg, config_sha=sha, **bad_inputs)
+
+
+def test_stage_b_resume_tamper_budget_stop_and_finetune_context(tmp_path: Path) -> None:
+    if not (DATA_ROOT / "train.csv").is_file():
+        pytest.skip("local authorized competition data not present")
+    cfg, sha = load_m8b_config(CONFIG_PATH)
+    inputs = _protocol_inputs()
+    adapter = FakeAdapter()
+    cid = "TABICL_V2_PSEUDO_RMST730_COMPACT"
+    ckpt_root = tmp_path / "ckpt"
+    result = run_research_phase(
+        data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+        checkpoint_root=ckpt_root, model_root=None, device="cpu", candidate_ids=[cid],
+        adapter_factory=lambda c: adapter, skip_asset_verification=True, **inputs,
+    )
+    assert result["phase_status"] == "PASS"
+    assert result["candidates"][cid]["status"] == "PASS"
+    assert len(result["candidates"][cid]["folds"]) == 5
+    assert result["resume_status"]["computed_new_folds"] == 5
+    assert result["resume_status"]["reused_checkpoints"] == 0
+    assert result["candidates"][cid]["aggregate_metrics"]["fold_count"] == 5
+    assert result["resume_status"]["test_data_accessed"] is False
+    assert not result["failures"]
+    # Check the bundle payload schema validates with aggregate-only metrics.
+    payload = build_result_bundle_payload(
+        result, config=cfg, config_sha256=sha,
+        code_provenance={
+            "notebook_name": "m8b_gpu_foundation_screening.ipynb",
+            "notebook_sha256": "verified_by_committed_provenance_report",
+            "writer_version": "m8b-result-bundle-writer-v1",
+            "starting_checkpoint": cfg["starting_checkpoint"],
+            "library_versions": {"numpy": "2.5.5"},
+        },
+        runtime_environment={"python_version": "3.13.7"},
+    )
+    validate_public_payload(payload)
+
+    # Resume reuses all five valid checkpoints without invoking adapter.
+    adapter2 = FakeAdapter()
+    resumed = run_research_phase(
+        data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+        checkpoint_root=ckpt_root, model_root=None, device="cpu", candidate_ids=[cid],
+        adapter_factory=lambda c: adapter2, skip_asset_verification=True, **inputs,
+    )
+    assert resumed["phase_status"] == "PASS"
+    assert resumed["resume_status"]["reused_checkpoints"] == 5
+    assert resumed["resume_status"]["computed_new_folds"] == 0
+    assert len(adapter2.contexts) == 0
+
+    # Tampered checkpoint prediction/score fails loudly on resume (never silently reused/recomputed).
+    ckpt_file = ckpt_root / "checkpoints" / "clean" / cid / "fold_2027_0.json"
+    original = json.loads(ckpt_file.read_text(encoding="utf-8"))
+    tampered = json.loads(json.dumps(original))
+    tampered["fold_score"]["c_index"] = float(tampered["fold_score"]["c_index"]) + 0.1
+    ckpt_file.write_text(json.dumps(tampered), encoding="utf-8")
+    with pytest.raises(ResearchProtocolError):
+        run_research_phase(
+            data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+            checkpoint_root=ckpt_root, model_root=None, device="cpu", candidate_ids=[cid],
+            adapter_factory=lambda c: FakeAdapter(), skip_asset_verification=True, **inputs,
+        )
+    ckpt_file.write_text(json.dumps(original), encoding="utf-8")
+
+    # Tiny budget stops before fitting and reports resumable status; larger budget then resumes.
+    budget_root = tmp_path / "budget_ckpt"
+    stopped = run_research_phase(
+        data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+        checkpoint_root=budget_root, model_root=None, device="cpu", candidate_ids=[cid],
+        adapter_factory=lambda c: FakeAdapter(), skip_asset_verification=True,
+        time_budget_seconds=0.0, **inputs,
+    )
+    assert stopped["phase_status"] == "RESUMABLE_BUDGET_STOP"
+    assert stopped["resume_status"]["budget_stop"] is True
+    assert stopped["resume_status"]["computed_new_folds"] == 0
+    assert stopped["resume_status"]["pending_fold_count"] == 5
+    assert stopped["candidates"][cid]["status"] == "RESUMABLE_BUDGET_STOP"
+    resumed_after_budget = run_research_phase(
+        data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+        checkpoint_root=budget_root, model_root=None, device="cpu", candidate_ids=[cid],
+        adapter_factory=lambda c: FakeAdapter(), skip_asset_verification=True,
+        time_budget_seconds=600.0, **inputs,
+    )
+    assert resumed_after_budget["phase_status"] == "PASS"
+    assert resumed_after_budget["resume_status"]["computed_new_folds"] == 5
+
+    # One fold context for a fine-tune candidate proves strict inner partition use.
+    protocol = load_frozen_research_protocol(data_root=DATA_ROOT, config=cfg, config_sha=sha, **inputs)
+    bases = load_training_only_feature_bases(protocol, DATA_ROOT)
+    ft_cand = candidate_by_id(cfg, "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT")
+    raw_cache: dict = {}
+    rep = prepare_fold_representation(protocol, bases, ft_cand, 2027, 0, raw_cache)
+    context, feature_meta = build_adapter_context_for_fold(protocol, ft_cand, rep)
+    assert len(rep["train_ids"]) == 774
+    assert context["full_train"]["X"] is None
+    assert 0 < context["inner_train"]["X"].shape[0] < 774
+    assert context["inner_val"]["X"].shape[0] > 0
+    assert context["queries"]["clean"]["X"].shape[0] == len(rep["val_ids"]) == 200
+    assert context["queries"]["clean"]["X_inner"].shape == context["queries"]["clean"]["X"].shape
+    assert feature_meta["preprocessing_fit_on_training_partition_only"] is True
+    assert feature_meta["pseudo_target"]["applied"] is True
+    assert feature_meta["pseudo_target"]["horizon_days"] == 730.0
+    # Outer training and validation partitions are disjoint and confirmation not used.
+    assert set(rep["train_ids"]) & set(rep["val_ids"]) == set()
+    assert set(rep["val_ids"]) & set(protocol.confirm_ids) == set()
+
+
+def test_stage_d_not_ready_stress_queries_s06_and_cross_fitted_references(tmp_path: Path) -> None:
+    if not (DATA_ROOT / "train.csv").is_file():
+        pytest.skip("local authorized competition data not present")
+    cfg, sha = load_m8b_config(CONFIG_PATH)
+    inputs = _protocol_inputs()
+    cid = "NATIVE_SURVIVAL_BLOCK_RMST1095_TRANSFER"
+
+    # Stage D with no clean checkpoints explicitly reports NOT_READY without fitting.
+    not_ready = run_research_phase(
+        data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_d_robustness",
+        checkpoint_root=tmp_path / "no_ckpt", model_root=None, device="cpu", candidate_ids=[cid],
+        adapter_factory=lambda c: FakeAdapter(), skip_asset_verification=True, **inputs,
+    )
+    assert not_ready["candidates"][cid]["status"] == "NOT_READY_FOR_ROBUSTNESS"
+    assert not_ready["candidates"][cid]["scenarios"] == {}
+    assert not_ready["phase_status"] == "PARTIAL"
+    validate_public_payload(
+        build_result_bundle_payload(
+            not_ready, config=cfg, config_sha256=sha,
+            code_provenance={
+                "notebook_name": "m8b_gpu_foundation_screening.ipynb",
+                "notebook_sha256": "verified_by_committed_provenance_report",
+                "writer_version": "m8b-result-bundle-writer-v1",
+                "starting_checkpoint": cfg["starting_checkpoint"],
+                "library_versions": {"numpy": "2.5.5"},
+            },
+            runtime_environment={"python_version": "3.13.7"},
+        )
+    )
+
+    protocol = load_frozen_research_protocol(data_root=DATA_ROOT, config=cfg, config_sha=sha, **inputs)
+    bases = load_training_only_feature_bases(protocol, DATA_ROOT)
+    raw_cache: dict = {}
+    native_cand = candidate_by_id(cfg, cid)
+    rep = prepare_fold_representation(protocol, bases, native_cand, 2027, 0, raw_cache)
+    stress_queries, scenario_meta, summary = build_stress_queries_for_fold(bases["sources"], protocol, native_cand, rep)
+    assert len(scenario_meta) == 13
+    assert set(scenario_meta) == set(cfg["validation"]["stage_d"]["scenarios"])
+    assert scenario_meta["S01"]["uses_clean_predictions"] is True
+    assert scenario_meta["S04"]["uses_clean_predictions"] is True
+    assert scenario_meta["S04"]["extra"]["zero_support_columns_excluded_count"] == 60
+    assert summary["scenario_count"] == 13
+    assert summary["nonclean_case_count"] == len(stress_queries)
+    n_blocks = len(build_adapter_context_for_fold(protocol, native_cand, rep)[0]["feature_block_layout"]["block_names"])
+    for sid, meta in scenario_meta.items():
+        if meta["uses_clean_predictions"]:
+            assert sid not in stress_queries
+        else:
+            assert sid in stress_queries
+            assert np.isfinite(np.asarray(stress_queries[sid]["X"], dtype=float)).all()
+            assert stress_queries[sid]["presence"].shape[1] == n_blocks
+    # All stressed query matrices finite and no outcome leakage inputs in context.
+    context, _meta = build_adapter_context_for_fold(protocol, native_cand, rep)
+    assert context["feature_block_layout"]["block_dims"]
+    assert context["full_train"]["presence"].shape[1] == len(context["feature_block_layout"]["block_names"])
+    assert context["queries"]["clean"]["presence"].shape == (len(rep["val_ids"]), len(context["feature_block_layout"]["block_names"]))
+
+    # Cross-fitted training references never use the query fold outcomes in context.
+    zero_cand = candidate_by_id(cfg, "TABICL_V2_PSEUDO_RMST730_COMPACT")
+    zero_adapter = FakeAdapter()
+    cross = compute_cross_fitted_training_references_for_fold(
+        protocol=protocol, base_store=bases, candidate=zero_cand, seed=2027, fold=0,
+        model_root=None, device="cpu", adapter_factory=lambda c: zero_adapter, skip_asset_verification=True,
+    )
+    assert cross["metadata"]["query_own_outcome_in_context"] is False
+    assert cross["metadata"]["inner_fold_count"] == 3
+    assert len(cross["predictions_by_id"]) == len(protocol.fold_objects[(2027, 0)].training_ids)
+    assert all(np.isfinite(v) for v in cross["predictions_by_id"].values())
+    assert len(zero_adapter.contexts) == 3
+
+
+def test_analysis_helpers_and_local_k03_reference_if_available(tmp_path: Path) -> None:
+    folds = [(2027, f) for f in range(5)] + [(2028, f) for f in range(5)] + [(2029, f) for f in range(5)]
+    scores = {key: 0.6 + 0.01 * (i % 5) for i, key in enumerate(folds)}
+    summary = aggregate_repeat_means(scores, folds)
+    assert summary["fold_count"] == 15 and summary["repeat_count"] == 3
+    manual = np.mean([np.mean([scores[k] for k in folds if k[0] == seed]) for seed in (2027, 2028, 2029)])
+    assert summary["primary_mean_outer_fold_c_index"] == pytest.approx(manual)
+    with pytest.raises(Exception):
+        aggregate_repeat_means({folds[0]: 0.5}, folds)
+    a = {(i, j): np.array([0.1, 0.2, 0.3, 0.4]) + i + j for i in range(3) for j in range(5)}
+    b = {(i, j): np.array([0.1, 0.2, 0.3, 0.4]) + i + j for i in range(3) for j in range(5)}
+    comp = fold_spearman_complementarity(a, b)
+    assert comp["fold_count"] == 15 and comp["mean_spearman_rho"] == pytest.approx(1.0)
+    b_rev = {k: -v for k, v in b.items()}
+    assert fold_spearman_complementarity(a, b_rev)["mean_spearman_rho"] == pytest.approx(-1.0)
+    diag = subgroup_fold_c_index([2.0, 1.0, 0.0], [110.0, 120.0, 130.0], [1, 1, 1], [True, True, False])
+    assert diag["status"] == "computed" and diag["c_index"] == pytest.approx(1.0)
+    assert subgroup_fold_c_index([2.0, 1.0], [110.0, 120.0], [1, 1], [False, False])["status"] == "no_subgroup_patients_in_fold"
+
+    # Accepted local K03 reconstruction/complementarity if ignored artifacts are available.
+    if (REPO_ROOT / "artifacts" / "m7" / "m7-33d263d3d59c027d").is_dir() and (DATA_ROOT / "train.csv").is_file():
+        from novartis_pfs.m8b.local_analysis import (
+            foldwise_complementarity_against_k03,
+            load_accepted_k03_reference,
+        )
+
+        ref = load_accepted_k03_reference(REPO_ROOT)
+        assert len(ref) == 15
+        candidate = {k: v["ensemble_predictions"] for k, v in ref.items()}
+        comp = foldwise_complementarity_against_k03(candidate, ref, candidate_id="K03_ENS_K02_XGBCOX_RANK")
+        assert comp["k03_ensemble_mean_spearman"] == pytest.approx(1.0)
+        assert set(comp["references"]) == {
+            "k03_ensemble", "component_a_aft_ecog", "component_b_xgbcox_ecog", "component_c_rank_transfer",
+        }
+        from novartis_pfs.m8b.local_analysis import paired_bootstrap_vs_k03
+
+        boot = paired_bootstrap_vs_k03(
+            candidate_id="K03_ENS_K02_XGBCOX_RANK",
+            candidate_predictions_by_fold=candidate,
+            k03_reference=ref,
+            repo_root=REPO_ROOT,
+            n_resamples=20,
+            seed=3201,
+        )
+        assert boot["aggregate_only"] is True and boot["patient_level_predictions_included"] is False
+        assert boot["candidate_primary_mean_outer_fold_c_index"] == pytest.approx(0.6499275292421289, abs=1e-12)
+        assert boot["paired_bootstrap"]["valid_replicates"] == 20

@@ -1,0 +1,520 @@
+"""M8B.1 GPU-first research configuration contract."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, Mapping
+
+M8B_CONFIG_SCHEMA = "m8b-gpu-research-config-v1"
+M8B_STARTING_CHECKPOINT = "d4d9b300bf73448ab7defeb9762c6d48b1520081"
+M8B_K03_CONFIG_SHA256 = "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4"
+M8B_M3_CONFIG_SHA256 = "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502"
+M8B_M3_MANIFEST_SHA256 = "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210"
+M8B_ROBUSTNESS_PROTOCOL_SHA256 = "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d"
+M8B_K03_CLEAN_PRIMARY = 0.6499275292421289
+M8B_K03_WORST_STRESSED = 0.6422227588859797
+M8B_K03_MEAN_STRESSED = 0.647185483631395
+
+SUPPORTED_MODEL_KINDS = (
+    "mitra_zero_shot",
+    "mitra_finetune",
+    "mitra_ensemble",
+    "tabicl_zero_shot",
+    "tabicl_finetune",
+    "native_discrete_time",
+    "catboost_cox",
+    "catboost_survival_aft",
+    "random_survival_forest",
+    "extra_survival_trees",
+)
+GPU_MODEL_KINDS = (
+    "mitra_zero_shot",
+    "mitra_finetune",
+    "mitra_ensemble",
+    "tabicl_zero_shot",
+    "tabicl_finetune",
+    "native_discrete_time",
+)
+CPU_MODEL_KINDS = (
+    "catboost_cox",
+    "catboost_survival_aft",
+    "random_survival_forest",
+    "extra_survival_trees",
+)
+GPU_FAMILIES = ("mitra_v2", "tabicl_v2", "native_censoring_survival")
+CPU_FAMILIES = (
+    "cpu_catboost_cox",
+    "cpu_catboost_aft",
+    "cpu_survival_forest",
+)
+BLOCKED_FAMILIES = (
+    "tabpfn_3_5",
+    "tabpfn_3_5_fast",
+    "tabpfn_v2_fallback",
+    "tabfm",
+    "tabdpt",
+)
+ALLOWED_HORIZONS = (365, 730, 1095)
+REQUIRED_GPU_DEPENDENCIES = {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.13.0",
+    "mitra-finetune": "0.3.0",
+    "autogluon.tabular": "1.6.4",
+    "tabarena": "0.1.0",
+    "tabicl": "2.2.1",
+    "lifelines": "0.30.3",
+}
+M8B_KAGGLE_INSTALL_DEPENDENCIES = (
+    "numpy==2.5.5",
+    "pandas==2.3.3",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "torch==2.13.0",
+    "mitra-finetune==0.3.0",
+    "autogluon.tabular[mitra]==1.6.4",
+    "tabarena==0.1.0",
+    "tabicl==2.2.1",
+    "lifelines==0.30.3",
+)
+REQUIRED_ASSET_PINS = {
+    "mitra_v2": {
+        "filename": "model.safetensors",
+        "sha256": "8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c",
+        "size_bytes": 306776952,
+        "config_sha256": "f760c38c8884757f6141c1fd2e841e93a470be052dc5a4b489790097a002f0e6",
+        "license": "Apache-2.0",
+    },
+    "tabicl_v2": {
+        "filename": "tabicl-regressor-v2-20260212.ckpt",
+        "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "size_bytes": 114324594,
+        "license": "BSD-3-Clause",
+    },
+}
+BLOCKED_ASSET_PINS = {
+    "tabpfn_3_5": {
+        "tabpfn-v3.5-20260909.safetensors": (
+            "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+            876027932,
+        ),
+        "tabpfn-v3.5-fast-20260909.safetensors": (
+            "14e0b81285bca7a6d1ef121169f27f651f76dff49cad6c0b8779d5c836018550",
+            334181708,
+        ),
+    },
+    "tabpfn_v2_fallback": {
+        "tabpfn-v2-regressor-v2_default.ckpt": (
+            "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+            44390977,
+        )
+    },
+    "tabfm": {
+        "regression/model.safetensors": (
+            "6b75cf04d5ace29209dde0106c7969233fda9808983a145b3a742aaee0903d0e",
+            824695714,
+        )
+    },
+    "tabdpt": {
+        "tabdpt1_3.safetensors": (
+            "97dc3b60bfad6b42ec1a07b7e121d86b0fc7c9fd67c8d2eaac3d815da197eacb",
+            252233296,
+        )
+    },
+}
+
+
+class M8BConfigError(RuntimeError):
+    """Invalid M8B.1 research configuration contract."""
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def canonical_json(payload: Mapping[str, Any]) -> str:
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dict[str, Any], str]:
+    if isinstance(config_or_path, Mapping):
+        config = json.loads(json.dumps(config_or_path))
+        config_sha = sha256_bytes(canonical_json(config).encode("utf-8"))
+    else:
+        path = Path(config_or_path)
+        if not path.is_file():
+            raise M8BConfigError(f"M8B configuration not found: {path}")
+        raw = path.read_bytes()
+        config_sha = sha256_bytes(raw)
+        try:
+            config = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise M8BConfigError("M8B configuration is not valid UTF-8 JSON") from exc
+    if not isinstance(config, dict):
+        raise M8BConfigError("M8B configuration must be a JSON object")
+    if config.get("schema_version") != M8B_CONFIG_SCHEMA:
+        raise M8BConfigError("M8B configuration schema_version mismatch")
+    if config.get("starting_checkpoint") != M8B_STARTING_CHECKPOINT:
+        raise M8BConfigError("M8B starting_checkpoint mismatch")
+    if config.get("milestone") != "M8B.1":
+        raise M8BConfigError("M8B milestone must be M8B.1")
+    for key in (
+        "scope", "owner_reported_external_evaluation", "k03_reference", "validation",
+        "preprocessing", "feature_representations", "pseudo_observation_adaptation",
+        "model_compliance", "asset_pins", "candidates", "blocked_candidate_configurations",
+        "gpu_runtime", "gpu_runtime_dependencies", "campaign_priority_order",
+        "result_bundle", "notebooks", "reports",
+    ):
+        if key not in config:
+            raise M8BConfigError(f"M8B configuration missing key: {key}")
+    if "K03 reference" not in str(config["scope"]) and "K03" not in str(config["scope"]):
+        raise M8BConfigError("M8B configuration must document K03 reference preservation")
+    ext = config["owner_reported_external_evaluation"]
+    if ext.get("status") != "supplementary_external_evidence_only_not_tuning_oracle":
+        raise M8BConfigError("Owner-reported external evidence must remain supplementary only")
+    if ext.get("k03_public_score") != 0.7 or ext.get("k03_public_leaderboard_position") != 2068:
+        raise M8BConfigError("K03 Owner-reported external evidence mismatch")
+    k03 = config["k03_reference"]
+    if k03.get("candidate_id") != "ENS_K02_XGBCOX_RANK":
+        raise M8BConfigError("K03 reference candidate_id mismatch")
+    if k03.get("config_sha256") != M8B_K03_CONFIG_SHA256:
+        raise M8BConfigError("K03 locked config SHA-256 mismatch")
+    if abs(float(k03.get("clean_primary_c_index_reference", -1)) - 0.649927529242) > 1e-12:
+        raise M8BConfigError("K03 clean primary reference mismatch")
+    if abs(float(k03.get("worst_stressed_c_index_reference", -1)) - 0.642222758886) > 1e-12:
+        raise M8BConfigError("K03 worst stressed reference mismatch")
+    if abs(float(k03.get("mean_stressed_c_index_reference", -1)) - 0.647185483631) > 1e-12:
+        raise M8BConfigError("K03 mean stressed reference mismatch")
+    if k03.get("notebook_sha256") != "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421":
+        raise M8BConfigError("K03 notebook SHA-256 mismatch")
+
+    val = config["validation"]
+    if val.get("m3_config_sha256") != M8B_M3_CONFIG_SHA256:
+        raise M8BConfigError("M3 config SHA-256 mismatch")
+    if val.get("m3_manifest_sha256") != M8B_M3_MANIFEST_SHA256:
+        raise M8BConfigError("M3 manifest SHA-256 mismatch")
+    if val.get("m3_robustness_protocol_sha256") != M8B_ROBUSTNESS_PROTOCOL_SHA256:
+        raise M8BConfigError("M3 robustness protocol SHA-256 mismatch")
+    if int(val.get("development_partition_size", -1)) != 974:
+        raise M8BConfigError("M3 development partition must remain 974")
+    if int(val.get("confirmation_partition_size", -1)) != 172:
+        raise M8BConfigError("M3 confirmation partition must remain 172")
+    if len(val.get("outer_fold_sha256", {})) != 15:
+        raise M8BConfigError("M8B must lock all 15 frozen outer fold fingerprints")
+    if val.get("confirmation_partition_used_for_modeling") is not False:
+        raise M8BConfigError("Confirmation partition must remain untouched")
+    if val.get("test_data_access_prohibited") is not True:
+        raise M8BConfigError("Test data access must be explicitly prohibited")
+    sb = val["stage_b"]
+    if int(sb.get("repeat_seed", -1)) != 2027 or list(sb.get("outer_folds", [])) != [0, 1, 2, 3, 4]:
+        raise M8BConfigError("Stage B must use frozen repeat 2027 folds 0-4")
+    sc = val["stage_c"]
+    if list(sc.get("repeat_seeds", [])) != [2027, 2028, 2029] or int(sc.get("total_folds", -1)) != 15:
+        raise M8BConfigError("Stage C must use all 15 frozen folds")
+    sd = val["stage_d"]
+    expected_scenarios = [
+        "S01", "S02_75pct", "S02_50pct", "S04", "S05a_ecg_absent",
+        "S05b_qol_absent", "S05c_ecg_and_qol_absent", "S05d_longitudinal_absent",
+        "S05e_prior_history_absent", "S03_input_ablation", "K01_S_ECOG_DROPOUT",
+        "K01_S_ECOG_BASELINE_ONLY", "K01_S_ECOG_FOLLOWUP_ONLY",
+    ]
+    if list(sd.get("scenarios", [])) != expected_scenarios or int(sd.get("scenario_count", -1)) != 13:
+        raise M8BConfigError("Stage D must lock all 13 frozen scenarios")
+    if sd.get("outcomes_unchanged") is not True or sd.get("preprocessing_refit_on_stress") is not False:
+        raise M8BConfigError("Stage D robustness contract mismatch")
+    if sd.get("clean_fitted_pipeline_reused") is not True:
+        raise M8BConfigError("Stage D must reuse clean-fitted pipelines")
+    if sd.get("paired_bootstrap_B") != 2000 or sd.get("paired_bootstrap_seed") != 3201:
+        raise M8BConfigError("Stage D paired bootstrap protocol mismatch")
+    if sd.get("training_reference_cross_fitting_queries_use_own_outcomes") is not False:
+        raise M8BConfigError("Training reference cross-fitting must never use query's own outcome")
+
+    pseudo = config["pseudo_observation_adaptation"]
+    if pseudo.get("horizons_days") != [365, 730, 1095] or int(pseudo.get("primary_horizon_days", -1)) != 730:
+        raise M8BConfigError("M8B pseudo horizons mismatch")
+    if pseudo.get("prioritized_horizons_days") != [730, 1095, 365]:
+        raise M8BConfigError("M8B prioritized horizons mismatch")
+    if "never clip" not in str(pseudo.get("clipping", "")):
+        raise M8BConfigError("Pseudo-observation clipping policy must forbid clipping")
+    if pseudo.get("support_policy", {}).get("min_at_risk_at_horizon") != 50 or pseudo.get("support_policy", {}).get("min_observed_events_at_or_before_horizon") != 20:
+        raise M8BConfigError("Frozen pseudo-observation support policy mismatch")
+    ipcw = pseudo.get("ipcw_alternative", {})
+    if ipcw.get("adopted_as_default") is not False:
+        raise M8BConfigError("IPCW alternative must remain investigated/not adopted by default")
+    for key in ("cross_fitting", "positivity", "weight_stabilization", "integration_convention", "extreme_target_behavior"):
+        if not str(ipcw.get(key, "")).strip():
+            raise M8BConfigError(f"IPCW investigation documentation missing key: {key}")
+
+    reps = config["feature_representations"]
+    for required in ("compact_encoded", "transfer_encoded", "transfer_blocks"):
+        if required not in reps:
+            raise M8BConfigError(f"Missing M8B feature representation: {required}")
+    if reps["compact_encoded"].get("blocks") != ["clinical_baseline", "ecog"]:
+        raise M8BConfigError("Compact representation blocks mismatch")
+    if reps["transfer_encoded"].get("feature_space") != "F_SHARED_TRANSFER_V2":
+        raise M8BConfigError("Transfer representation feature space mismatch")
+    if reps["transfer_blocks"].get("feature_space") != "F_SHARED_TRANSFER_V2":
+        raise M8BConfigError("Native block representation must use acquisition-restricted transfer space")
+
+    # Compliance coverage for every model family.
+    compliance = config["model_compliance"]
+    for family in (
+        "mitra_v2", "tabicl_v2", "tabpfn_3_5", "tabpfn_v2_fallback", "tabfm", "tabdpt",
+        "native_censoring_survival", "cpu_catboost_cox", "cpu_catboost_aft", "cpu_survival_forest",
+    ):
+        if family not in compliance:
+            raise M8BConfigError(f"Missing model compliance record: {family}")
+    for blocked in BLOCKED_FAMILIES:
+        entry = compliance.get(blocked, {})
+        if entry.get("execution_enabled") is not False or entry.get("owner_approval_required") is not True:
+            raise M8BConfigError(f"Blocked model must remain disabled pending Owner approval: {blocked}")
+        if "BLOCKED" not in str(entry.get("status", "")):
+            raise M8BConfigError(f"Blocked model status invalid: {blocked}")
+        if not str(entry.get("required_action", "")).strip():
+            raise M8BConfigError(f"Blocked model missing required Owner action: {blocked}")
+    for blocked_id in ("tabpfn_3_5", "tabpfn_v2_fallback", "tabfm", "tabdpt"):
+        pins = config["asset_pins"].get(blocked_id, {})
+        files = pins.get("files", [])
+        if not files:
+            raise M8BConfigError(f"Blocked asset pins missing files: {blocked_id}")
+        for f in files:
+            exp = BLOCKED_ASSET_PINS[blocked_id].get(str(f.get("filename")))
+            if exp is None or f.get("sha256") != exp[0] or int(f.get("size_bytes", -1)) != exp[1]:
+                raise M8BConfigError(f"Blocked asset pin mismatch: {blocked_id}:{f.get('filename')}")
+    for asset_id, expected in REQUIRED_ASSET_PINS.items():
+        pin = config["asset_pins"].get(asset_id, {})
+        if (
+            pin.get("checkpoint_filename") != expected["filename"]
+            or pin.get("checkpoint_sha256") != expected["sha256"]
+            or int(pin.get("checkpoint_size_bytes", -1)) != expected["size_bytes"]
+            or pin.get("license") != expected["license"]
+        ):
+            raise M8BConfigError(f"Asset pin mismatch: {asset_id}")
+    if config["asset_pins"]["mitra_v2"].get("config_sha256") != REQUIRED_ASSET_PINS["mitra_v2"]["config_sha256"]:
+        raise M8BConfigError("Mitra config.json SHA-256 pin mismatch")
+
+    cands = config["candidates"]
+    if not isinstance(cands, list) or not cands:
+        raise M8BConfigError("M8B candidates must be a non-empty list")
+    seen: set[str] = set()
+    active_ids: list[str] = []
+    for cand in cands:
+        cid = str(cand.get("candidate_id", ""))
+        if not cid or cid in seen:
+            raise M8BConfigError(f"Missing or duplicate candidate_id: {cid!r}")
+        seen.add(cid)
+        active_ids.append(cid)
+        kind = str(cand.get("model_kind", ""))
+        if kind not in SUPPORTED_MODEL_KINDS:
+            raise M8BConfigError(f"Unsupported M8B model_kind for {cid}: {kind}")
+        family = str(cand.get("family", ""))
+        if family in BLOCKED_FAMILIES:
+            raise M8BConfigError(f"Blocked model family cannot appear as active candidate: {cid}")
+        rep = str(cand.get("feature_representation", ""))
+        if rep not in reps:
+            raise M8BConfigError(f"{cid}: unknown feature representation {rep}")
+        scope = str(cand.get("execution_scope", ""))
+        if kind in GPU_MODEL_KINDS:
+            if scope != "kaggle_gpu_research" or cand.get("device") != "cuda":
+                raise M8BConfigError(f"{cid}: GPU research candidate must use cuda/kaggle_gpu_research")
+            if cand.get("included_in_gpu_notebook") is not True:
+                raise M8BConfigError(f"{cid}: GPU candidate must be included in GPU notebook")
+            if family not in GPU_FAMILIES:
+                raise M8BConfigError(f"{cid}: GPU candidate family mismatch")
+            mc = cand.get("model_config", {})
+            if mc.get("allow_auto_download") is not False:
+                raise M8BConfigError(f"{cid}: GPU candidate must disable auto download")
+            if family == "mitra_v2" and kind != "mitra_ensemble":
+                if mc.get("checkpoint_sha256") != REQUIRED_ASSET_PINS["mitra_v2"]["sha256"]:
+                    raise M8BConfigError(f"{cid}: Mitra checkpoint SHA-256 mismatch")
+                if mc.get("config_sha256") != REQUIRED_ASSET_PINS["mitra_v2"]["config_sha256"]:
+                    raise M8BConfigError(f"{cid}: Mitra config SHA-256 mismatch")
+            if family == "tabicl_v2" and mc.get("checkpoint_sha256") != REQUIRED_ASSET_PINS["tabicl_v2"]["sha256"]:
+                raise M8BConfigError(f"{cid}: TabICL checkpoint SHA-256 mismatch")
+            if family in {"mitra_v2", "tabicl_v2"}:
+                horizon = cand.get("pseudo_horizon_days")
+                if int(horizon) not in ALLOWED_HORIZONS:
+                    raise M8BConfigError(f"{cid}: invalid RMST pseudo horizon {horizon}")
+                if cand.get("target_kind") != "kaplan_meier_jackknife_rmst_pseudo":
+                    raise M8BConfigError(f"{cid}: foundation candidate must use accepted KM pseudo target")
+                if cand.get("risk_conversions") != ["neg_predicted_pseudo_rmst"]:
+                    raise M8BConfigError(f"{cid}: risk sign/direction contract mismatch")
+                if kind == "tabicl_zero_shot" and int(mc.get("n_estimators", 0)) not in {8, 16, 32}:
+                    raise M8BConfigError(f"{cid}: TabICL zero-shot estimators must be 8/16/32")
+            if kind == "mitra_ensemble":
+                comps = mc.get("components", [])
+                if len(comps) != 2 or mc.get("fit_weights_on_validation") is not False:
+                    raise M8BConfigError(f"{cid}: Mitra ensemble must be predeclared equal-weight no validation fitting")
+                for comp in comps:
+                    cmc = comp.get("model_config", {})
+                    if cmc.get("allow_auto_download") is not False:
+                        raise M8BConfigError(f"{cid}: Mitra ensemble component must disable auto download")
+            if kind == "native_discrete_time":
+                tc = cand.get("model_key") if False else ""
+                mc = cand.get("model_config", {})
+                if cand.get("target_kind") != "native_observed_survival_discrete_time":
+                    raise M8BConfigError(f"{cid}: native model must use observed survival targets")
+                if list(mc.get("bins_days", [])) != [0, 90, 180, 365, 545, 730, 910, 1095, 1275, 1460, 1825, 2555, 3650]:
+                    raise M8BConfigError(f"{cid}: native model bins mismatch")
+                if mc.get("seed_ensemble_rule") != "average_interval_hazards_before_rmst_conversion":
+                    raise M8BConfigError(f"{cid}: native seed ensemble rule mismatch")
+                if rep != "transfer_blocks":
+                    raise M8BConfigError(f"{cid}: native model must use transfer_blocks representation")
+                if cand.get("risk_conversions") != ["neg_predicted_rmst_1095_from_interval_hazards"]:
+                    raise M8BConfigError(f"{cid}: native risk conversion mismatch")
+            else:
+                pass
+        elif kind in CPU_MODEL_KINDS:
+            if scope != "local_cpu_isolated" or cand.get("device") != "cpu":
+                raise M8BConfigError(f"{cid}: CPU candidate must use local_cpu_isolated/cpu")
+            if cand.get("included_in_gpu_notebook") is not False:
+                raise M8BConfigError(f"{cid}: CPU candidate must not be in GPU notebook")
+            if family not in CPU_FAMILIES:
+                raise M8BConfigError(f"{cid}: CPU candidate family mismatch")
+            if cand.get("target_kind") != "native_observed_survival":
+                raise M8BConfigError(f"{cid}: CPU survival candidate must use observed survival targets")
+            mc = cand.get("model_config", {})
+            if kind.startswith("catboost") and mc.get("risk_conversion") not in {
+                "catboost_cox_native_margin",
+                "catboost_survival_aft_negative_predicted_time",
+            }:
+                raise M8BConfigError(f"{cid}: CatBoost risk conversion mismatch")
+            if kind in {"random_survival_forest", "extra_survival_trees"} and mc.get("risk_conversion") != "sksurv_native_risk_score_higher_is_higher_risk":
+                raise M8BConfigError(f"{cid}: survival forest risk conversion mismatch")
+        else:
+            raise M8BConfigError(f"Unhandled candidate kind: {kind}")
+        if cand.get("stage_b_planned") and cand.get("stage_c_planned") and not cand.get("stage_d_planned"):
+            # permitted; not all complete candidates need robustness shortlist
+            pass
+        if not any(cand.get(f"stage_{s}_planned", False) for s in ("b", "c", "d")):
+            raise M8BConfigError(f"{cid}: no predeclared stage")
+    if len(set(active_ids)) != len(cands):
+        raise M8BConfigError("Duplicate active candidate IDs")
+    for required_kind in SUPPORTED_MODEL_KINDS:
+        if not any(c.get("model_kind") == required_kind for c in cands):
+            raise M8BConfigError(f"M8B requires at least one candidate with model_kind={required_kind}")
+    for cid in config["campaign_priority_order"]:
+        if cid not in seen:
+            raise M8BConfigError(f"Campaign priority order references unknown candidate: {cid}")
+    if len(config["blocked_candidate_configurations"]) != 5:
+        raise M8BConfigError("Blocked candidate configurations must cover five conditional checkpoints")
+    for bc in config["blocked_candidate_configurations"]:
+        if bc.get("execution_enabled") is not False or "BLOCKED" not in str(bc.get("status", "")):
+            raise M8BConfigError("Blocked candidate configuration must remain disabled")
+        if bc.get("model_config", {}).get("allow_auto_download") is not False:
+            raise M8BConfigError("Blocked candidate must disable auto download")
+        if bc.get("candidate_id") in seen:
+            raise M8BConfigError("Blocked candidate cannot also be active")
+
+    gr = config["gpu_runtime"]
+    if gr.get("internet_access_prohibited") is not True or gr.get("no_hosted_inference") is not True:
+        raise M8BConfigError("GPU runtime must prohibit internet and hosted inference")
+    if gr.get("no_runtime_model_download") is not True or gr.get("no_runtime_pip_install") is not True:
+        raise M8BConfigError("GPU runtime must prohibit runtime downloads/install")
+    if gr.get("no_submission_output") is not True or gr.get("test_data_access_prohibited") is not True:
+        raise M8BConfigError("GPU runtime must prohibit submission output and test access")
+    if gr.get("require_cuda_for_research_notebooks") is not True or gr.get("allow_cpu_fallback_for_gpu_notebooks") is not False:
+        raise M8BConfigError("GPU notebooks must require CUDA without silent CPU fallback")
+    if int(gr.get("kaggle_runtime_limit_hours", 0)) != 9:
+        raise M8BConfigError("Kaggle runtime limit must remain 9 hours")
+    if int(gr.get("target_conservative_stage_wall_seconds", 0)) >= 9 * 3600:
+        raise M8BConfigError("Conservative stage budget must be below 9 hours")
+    if gr.get("default_kaggle_competition_data_root") != "/kaggle/input/competitions/novartisbreastcancer":
+        raise M8BConfigError("Default Kaggle competition data root mismatch")
+    if gr.get("notebook_default_phase") != "stage_b_screen":
+        raise M8BConfigError("Notebook default phase mismatch")
+    if list(gr.get("notebook_phase_options", [])) != ["stage_b_screen", "stage_c_validation", "stage_d_robustness"]:
+        raise M8BConfigError("Notebook phase options mismatch")
+    if gr.get("phases", {}) == {}:
+        raise M8BConfigError("Notebook phases must be documented")
+    if len(gr.get("phases", {})) != 4:
+        raise M8BConfigError("M8B must document four campaign phases")
+
+    dep = config["gpu_runtime_dependencies"]
+    if tuple(dep.get("kaggle_install_dependencies", [])) != M8B_KAGGLE_INSTALL_DEPENDENCIES:
+        raise M8BConfigError("Kaggle install dependency pins mismatch")
+    if dep.get("pinned_packages") != REQUIRED_GPU_DEPENDENCIES:
+        raise M8BConfigError("Pinned GPU research package versions mismatch")
+    if dep.get("python_requires") != ">=3.11,<3.14":
+        raise M8BConfigError("GPU research Python range mismatch")
+    if dep.get("blocked_packages_not_installed") != {"tabpfn": None, "tabfm": None, "tabdpt": None}:
+        raise M8BConfigError("Blocked packages must not be installed in default GPU environment")
+    if not str(dep.get("torch_pin_rationale", "")).strip():
+        raise M8BConfigError("torch pin rationale required")
+    if dep.get("local_cpu_isolated_env", {}).get("packages", {}).get("scikit-survival") != "0.28.0":
+        raise M8BConfigError("Local CPU isolated environment pins mismatch")
+
+    rb = config["result_bundle"]
+    if rb.get("schema_version") != "m8b-research-result-bundle-v1":
+        raise M8BConfigError("Result bundle schema mismatch")
+    if rb.get("private_oof_default") is not False or rb.get("public_bundle_must_not_contain_patient_level_oof") is not True:
+        raise M8BConfigError("Result bundle privacy default mismatch")
+    nb = config["notebooks"]
+    if "research" not in str(nb.get("research_directory", "")):
+        raise M8BConfigError("Research notebooks must live under notebooks/research")
+    if not str(nb.get("preflight", {}).get("path", "")).startswith("notebooks/research/"):
+        raise M8BConfigError("Preflight notebook must be in notebooks/research")
+    if not str(nb.get("screening", {}).get("path", "")).startswith("notebooks/research/"):
+        raise M8BConfigError("Screening notebook must be in notebooks/research")
+    if nb.get("plain_readable_python_cells") is not True:
+        raise M8BConfigError("Research notebooks must use plain readable Python cells")
+    for prohibited in ("encoded_source_literal", "compressed_source_payload", "runtime_module_reconstruction", "runtime_package_install", "runtime_model_download", "leaderboard_output"):
+        if prohibited not in nb.get("prohibited_mechanisms", []):
+            raise M8BConfigError(f"Research notebook policy missing prohibited mechanism: {prohibited}")
+    for key, expected in (
+        ("readiness", "reports/M8B_1_gpu_research_readiness.md"),
+        ("provenance_registry", "reports/m8b_model_provenance_registry.json"),
+        ("dependency_manifest", "reports/m8b_gpu_dependency_manifest.json"),
+        ("input_manifest", "reports/m8b_kaggle_input_manifest.json"),
+        ("campaign_plan", "reports/m8b_gpu_campaign_plan.md"),
+    ):
+        if config["reports"].get(key) != expected:
+            raise M8BConfigError(f"M8B required report path mismatch: {key}")
+    return config, config_sha
+
+
+def candidate_by_id(config: Mapping[str, Any], candidate_id: str) -> dict[str, Any]:
+    for cand in config["candidates"]:
+        if cand["candidate_id"] == candidate_id:
+            return dict(cand)
+    raise M8BConfigError(f"Unknown M8B candidate: {candidate_id}")
+
+
+def assert_candidate_executable(candidate: Mapping[str, Any], config: Mapping[str, Any]) -> None:
+    family = str(candidate.get("family", ""))
+    if family in BLOCKED_FAMILIES:
+        raise M8BConfigError(f"Blocked model family cannot execute: {family}")
+    compliance = config["model_compliance"].get(family, {})
+    if compliance.get("execution_enabled") is not True or "BLOCKED" in str(compliance.get("status", "")):
+        raise M8BConfigError(f"Model family is not enabled: {family}")
+    if candidate.get("execution_enabled", True) is False:
+        raise M8BConfigError(f"Candidate is disabled: {candidate.get('candidate_id')}")
+
+
+def select_stage_candidates(config: Mapping[str, Any], stage_key: str) -> list[dict[str, Any]]:
+    if stage_key not in {"stage_b_screen", "stage_c_validation", "stage_d_robustness"}:
+        raise M8BConfigError(f"Unknown M8B research phase: {stage_key}")
+    flag = {
+        "stage_b_screen": "stage_b_planned",
+        "stage_c_validation": "stage_c_planned",
+        "stage_d_robustness": "stage_d_planned",
+    }[stage_key]
+    selected = [
+        dict(c) for c in config["candidates"]
+        if c.get("included_in_gpu_notebook") is True and c.get(flag) is True
+    ]
+    order = {cid: i for i, cid in enumerate(config["campaign_priority_order"])}
+    selected.sort(key=lambda c: (order.get(c["candidate_id"], 10**6), c["candidate_id"]))
+    return selected

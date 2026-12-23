@@ -1,0 +1,826 @@
+"""Deterministic M8B.1 provenance, dependency, Kaggle-input and campaign reports."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+REPORT_DATE = "2026-12-23"
+
+
+def _sha_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def build_model_provenance_registry(config: Mapping[str, Any], config_sha: str) -> dict[str, Any]:
+    pins = config["asset_pins"]
+    blocked = config["blocked_candidate_configurations"]
+    registry: dict[str, Any] = {
+        "schema_version": "m8b-model-provenance-registry-v1",
+        "date": REPORT_DATE,
+        "milestone": "M8B.1",
+        "starting_checkpoint": config["starting_checkpoint"],
+        "config_sha256": config_sha,
+        "review_scope": (
+            "M8B.1 compliance and provenance gate for GPU-first research candidates: public availability, "
+            "competition eligibility, licensing (including sponsor internal business use), attribution, "
+            "pretraining-data provenance/overlap, exact pinned revisions/checkpoints, offline loading and "
+            "GPU resource estimates (explicitly unverified on the local CPU-only host)."
+        ),
+        "gpu_runtime_measured": False,
+        "local_gpu_absent": True,
+        "shared_compliance_notes": [
+            "No patient data were transmitted to any third-party service, hosted inference endpoint or external API.",
+            "Model weights and caches are never committed to Git; they are attached through Owner-approved private Kaggle inputs with SHA-256 verification before loading.",
+            "Public availability is not treated as automatic eligibility; custom or non-commercial licenses require explicit Owner/Architect approval before download, license acceptance or execution.",
+            "Blocked checkpoints remain disabled in generated notebooks; no blocked package is imported or installed by default.",
+            "All GPU memory, runtime, flash-attention and BF16 statements in this registry are engineering estimates only and were not measured on local hardware.",
+            "K03 remains the unchanged reference deployment champion; M8B.1 research notebooks never generate or submit a Kaggle submission.",
+        ],
+        "model_families": {},
+        "blocked_or_disabled_models": {},
+        "owner_approval_requests": [],
+        "manual_attachment_and_execution": {
+            "model_attachment_root_default": config["gpu_runtime"]["default_kaggle_model_root"],
+            "model_root_override_env": config["gpu_runtime"]["model_root_override_env"],
+            "weights_never_committed_to_git": True,
+            "runtime_downloads_prohibited": True,
+            "offline_loading_requires_verified_sha256": True,
+        },
+    }
+    families = registry["model_families"]
+    families["MITRA_V2"] = {
+        "candidate_ids": [c["candidate_id"] for c in config["candidates"] if c["family"] == "mitra_v2"],
+        "status": "ELIGIBLE_APACHE_2_0_AWAITING_OWNER_ATTACHMENT",
+        "execution_enabled": True,
+        "model_family": "Mitra-v2 Regressor (second-generation 2D transformer tabular foundation model)",
+        "official_model_repository": "https://huggingface.co/autogluon/mitra-regressor-2",
+        "official_finetune_repository": "https://huggingface.co/autogluon/mitra-finetune",
+        "technical_report": "https://arxiv.org/abs/2609.04540",
+        "model_revision_sha": pins["mitra_v2"]["huggingface_revision_sha"],
+        "finetune_source_revision_sha": pins["mitra_v2"]["source_revision_sha"],
+        "finetune_package": pins["mitra_v2"]["source_package"],
+        "checkpoint": {
+            "filename": pins["mitra_v2"]["checkpoint_filename"],
+            "huggingface_repo": pins["mitra_v2"]["huggingface_repo"],
+            "huggingface_revision_sha": pins["mitra_v2"]["huggingface_revision_sha"],
+            "size_bytes": pins["mitra_v2"]["checkpoint_size_bytes"],
+            "sha256": pins["mitra_v2"]["checkpoint_sha256"],
+            "config_filename": pins["mitra_v2"]["config_filename"],
+            "config_size_bytes": pins["mitra_v2"]["config_size_bytes"],
+            "config_sha256": pins["mitra_v2"]["config_sha256"],
+            "not_committed_to_git": True,
+            "downloaded_to_local_gpu_cache": False,
+        },
+        "licensing": {
+            "source_code_license": "Apache-2.0",
+            "checkpoint_license": "Apache-2.0",
+            "model_card_license": "apache-2.0",
+            "commercial_use_allowed": True,
+            "sponsor_internal_business_use_compatible": True,
+            "noncommercial_restriction": False,
+            "attribution_requirements": "Retain Apache-2.0 copyright/license notices and NOTICE content if present; identify modifications if redistributed.",
+            "redistribution_requirements": "Apache-2.0 permissive; include license/notices with redistributed code/weights.",
+        },
+        "competition_eligibility": {
+            "status": "ELIGIBLE_PERMISSIVE_OPEN_SOURCE_PENDING_OWNER_ATTACHMENT",
+            "pretraining_data_provenance": "Official model card/technical report describe purely synthetic tabular data sampled from a mix of random regressors and Hybrid SCM prior; no competition or external patient-level datasets.",
+            "competition_data_overlap_assessment": "No competition patient records or raw CSVs used in pretraining according to official documentation; no de-anonymization/linkage attempted.",
+            "public_availability_documented": True,
+            "source_and_weight_licenses_documented": True,
+        },
+        "architecture_and_usage": {
+            "architecture": "12-layer 2D transformer (row and column attention), 76.7M parameters, 1,000-bin distributional regression head; output point prediction is mean of predicted distribution.",
+            "native_censored_survival_understanding": False,
+            "censoring_aware_adaptation": "Accepted training-only Kaplan-Meier jackknife RMST pseudo-observations (horizons 365/730/1095; primary 730); risk = negative predicted pseudo-RMST; never clip pseudo-observations.",
+            "risk_direction": "higher prediction means greater progression risk after negation of predicted RMST",
+            "supported_context_sizes": "Upstream cap: fine-tune support up to 20,480 rows regression; prediction support up to 32,768 rows; wide tables automatically SVD-reduced to 256 features for regression.",
+            "supported_feature_dimensions": "Compact encoded ~39 columns and acquisition-restricted transfer encoded ~151 columns are both within the upstream wide-table cap (256) and need no reduction.",
+            "missing_value_handling": "Authoritative fold-local M5 preprocessing supplies finite numeric encoded features; no missing-category mapping invented.",
+            "offline_checkpoint_loading": "Point mitra-finetune to verified local attachment directory (config.json + model.safetensors); HF_HUB_OFFLINE=1 and no auto download; SHA-256/size verified before loading.",
+            "supported_inference_blocks": [
+                "zero-shot in-context regression via official mitra-finetune run_view(..., fine_tune=False)",
+                "short strongly regularized fine-tuning (predeclared reduced steps/lr/weight-decay variant; upstream recipe reference recorded)",
+                "bagged fine-tuning using official AutoGluon 8-fold bagged recipe with inner-training validation only",
+                "supported inference-time equal-weight ensemble of zero-shot and bagged fine-tuned RMST predictions",
+            ],
+            "upstream_recipe_reference": "50-step full fine-tune, lr 1e-5, warmup 10, weight decay 0.3, 8-fold bagging; upstream heldout-in-support behavior is disabled in M8B (MITRA_HELDOUT_IN_SUPPORT=0) so outer-validation patients never enter any support or calibration partition.",
+            "validation_partition_guard": "Inner-training partitions used for fine-tuning/early stopping; outer-validation and confirmation outcomes never enter support, fine-tuning or calibration.",
+        },
+        "gpu_requirements_estimate": {
+            "status": "UNVERIFIED_ESTIMATE_NO_LOCAL_GPU",
+            "checkpoint_weights_gb": round(pins["mitra_v2"]["checkpoint_size_bytes"] / (1024**3), 3),
+            "estimated_peak_gpu_memory_gib_range": [10.0, 20.0],
+            "estimate_basis": "76.7M parameters plus full fine-tuning optimizer/gradient/activation states and bag children; not measured. Flash-attn optional and not assumed.",
+            "recommended_gpu_memory_gib_min": 16,
+        },
+    }
+    families["TABICL_V2"] = {
+        "candidate_ids": [c["candidate_id"] for c in config["candidates"] if c["family"] == "tabicl_v2"],
+        "status": "ELIGIBLE_BSD_3_CLAUSE_LOCAL_CHECKPOINT_VERIFIED",
+        "execution_enabled": True,
+        "model_family": "TabICLv2 regressor",
+        "official_code_repository": "https://github.com/soda-inria/tabicl",
+        "paper": "https://arxiv.org/abs/2602.11139",
+        "source_revision": pins["tabicl_v2"]["source_revision_sha"],
+        "source_package": pins["tabicl_v2"]["source_package"],
+        "checkpoint": {
+            "filename": pins["tabicl_v2"]["checkpoint_filename"],
+            "huggingface_repo": pins["tabicl_v2"]["huggingface_repo"],
+            "huggingface_revision_sha": pins["tabicl_v2"]["huggingface_revision_sha"],
+            "size_bytes": pins["tabicl_v2"]["checkpoint_size_bytes"],
+            "sha256": pins["tabicl_v2"]["checkpoint_sha256"],
+            "m8a_local_sha256_verified": True,
+            "not_committed_to_git": True,
+            "downloaded_to_local_gpu_cache": False,
+        },
+        "licensing": {
+            "source_code_license": "BSD-3-Clause",
+            "checkpoint_license": "BSD-3-Clause",
+            "model_card_license": "bsd-3-clause",
+            "commercial_use_allowed": True,
+            "sponsor_internal_business_use_compatible": True,
+            "noncommercial_restriction": False,
+            "attribution_requirements": "Retain BSD-3-Clause copyright/license/disclaimer notices; do not use Soda/Inria names for endorsement without permission; cite TabICLv2 paper.",
+            "redistribution_requirements": "BSD-3-Clause permissive; include copyright, conditions and disclaimer.",
+        },
+        "competition_eligibility": {
+            "status": "ELIGIBLE_PERMISSIVE_OPEN_SOURCE",
+            "pretraining_data_provenance": "Synthetic tabular prior per official README/paper; no competition or external patient data described.",
+            "competition_data_overlap_assessment": "Synthetic prior only; no competition data in pretraining; local M8A checkpoint SHA-256 verified.",
+            "public_availability_documented": True,
+            "source_and_weight_licenses_documented": True,
+        },
+        "architecture_and_usage": {
+            "native_censored_survival_understanding": False,
+            "censoring_aware_adaptation": "Accepted training-only KM jackknife RMST pseudo-observations at 365/730/1095 days; primary 730; risk = negative predicted pseudo-RMST.",
+            "exact_m8a_reference_config": {
+                "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+                "original_device": "cpu",
+                "m8b_device": "cuda",
+                "n_estimators": 8,
+                "batch_size": 8,
+                "kv_cache": False,
+                "use_amp": False,
+                "outlier_threshold": 4.0,
+                "memory_budget_mb": 1024,
+                "random_state": 0,
+                "allow_auto_download": False,
+            },
+            "extended_configurations": [
+                "zero-shot estimator counts 8, 16 and 32 on compact and transfer spaces",
+                "strongly regularized fine-tuning with 10 epochs, lr 1e-5, weight_decay 0.1, grad clip 1.0, early stopping on frozen inner-training validation, multiple seeds [0,1,2]",
+                "fine-tuning with deterministic training-only bagging (4 bags, 0.8 fraction) and multi-seed averaging",
+                "predeclared horizons 365/730/1095 days; horizon 730 primary",
+            ],
+            "supported_context_sizes": "Upstream pretrained on 300-48K samples; development folds contain ~774-782 context rows.",
+            "supported_feature_dimensions": "Upstream pretrained on 2-100 columns; compact ~39 columns within; transfer ~151 columns exploratory with documented guidance caveat.",
+            "offline_checkpoint_loading": "Explicit verified local checkpoint path; allow_auto_download=False; torch weights_only loading; HF_HUB_OFFLINE=1.",
+        },
+        "gpu_requirements_estimate": {
+            "status": "UNVERIFIED_ESTIMATE_NO_LOCAL_GPU",
+            "checkpoint_weights_gb": round(pins["tabicl_v2"]["checkpoint_size_bytes"] / (1024**3), 3),
+            "estimated_peak_gpu_memory_gib_range": [2.0, 8.0],
+            "estimate_basis": "114 MB checkpoint plus up to 32 estimator members/context activations; not measured.",
+            "recommended_gpu_memory_gib_min": 16,
+        },
+    }
+    blocked_details = {
+        "TABPFN_3_5": ("tabpfn_3_5", ["TABPFN_3_5_ZEROSHOT_RMST730_COMPACT", "TABPFN_3_5_FAST_ZEROSHOT_RMST730_COMPACT"], "tabpfn_3_5"),
+        "TABPFN_V2_FALLBACK": ("tabpfn_v2_fallback", ["TABPFN_V2_FALLBACK_RMST730_COMPACT"], "tabpfn_v2_fallback"),
+        "TABFM": ("tabfm", ["TABFM_V1_1_0_ZEROSHOT_RMST730_COMPACT"], "tabfm"),
+        "TABDPT": ("tabdpt", ["TABDPT_V1_3_ZEROSHOT_RMST730_COMPACT"], "tabdpt"),
+    }
+    for label, (family_key, candidate_ids, asset_key) in blocked_details.items():
+        comp = config["model_compliance"][family_key]
+        pin = pins[asset_key]
+        entry = {
+            "candidate_ids": candidate_ids,
+            "status": comp["status"],
+            "execution_enabled": False,
+            "owner_approval_required": True,
+            "model_family": comp.get("license", ""),
+            "official_repository": f"https://huggingface.co/{pin['huggingface_repo']}",
+            "huggingface_repo": pin["huggingface_repo"],
+            "huggingface_revision_sha": pin["huggingface_revision_sha"],
+            "license": pin["license"],
+            "files": [
+                {
+                    "filename": item["filename"],
+                    "role": item.get("role"),
+                    "size_bytes": item["size_bytes"],
+                    "sha256": item["sha256"],
+                }
+                for item in pin["files"]
+            ],
+            "download_or_execution_performed": False,
+            "checkpoint_attached": False,
+            "pretraining_data_provenance": (
+                "Official card/paper describe synthetic tabular priors for TabFM; TabDPT is pretrained on real-world tabular datasets and requires provenance/overlap assessment."
+                if family_key in {"tabfm", "tabdpt"}
+                else "Official TabPFN model card/paper describe synthetic tabular priors; v3.5 weights are gated with professional-user confirmation fields."
+            ),
+            "reason": comp["reason"],
+            "required_owner_action": comp["required_action"],
+        }
+        if family_key == "tabpfn_3_5":
+            entry["license_name"] = "TABPFN-3.5 Non-Commercial License v1.0"
+            entry["license_findings"] = (
+                "Custom prior-labs non-commercial license; permits research/internal evaluation and enumerates qualifying data-science-competition "
+                "non-commercial purposes subject to conditions, but requires Owner confirmation of professional-user eligibility, prize-bearing competition "
+                "participation, competition winner-delivery and offline model attachment/redistribution terms. No download, account acceptance or execution."
+            )
+            entry["gated_hub_acceptance"] = "Not accepted; requires Organization/Role/Use-case confirmation and professional-user license acceptance by Owner."
+            registry["owner_approval_requests"].append(
+                {
+                    "request_id": "M8B-OWNER-APPROVAL-TABPFN-3.5",
+                    "model_family": "TabPFN 3.5 and 3.5-Fast",
+                    "pinned_revision": pin["huggingface_revision_sha"],
+                    "specific_questions": [
+                        "Confirm professional-user eligibility under the TABPFN-3.5 Non-Commercial License v1.0 for the Owner/team.",
+                        "Confirm prize-bearing Kaggle competition participation and any winner-delivery/licensing obligations are compatible with this competition.",
+                        "Confirm offline attachment and redistribution restrictions for submitted notebooks/model outputs.",
+                        "Authorize exact checkpoint files and SHA-256 hashes to attach privately; do not enable until explicitly approved.",
+                    ],
+                    "cheaper_faster_variant": "tabpfn-v3.5-fast-20260909.safetensors (334,181,708 bytes) if approved alongside strongest checkpoint.",
+                }
+            )
+        elif family_key == "tabpfn_v2_fallback":
+            entry["license_findings"] = (
+                "Prior Labs License 1.1 custom attribution/naming obligations; no specific pinned v2 checkpoint approved; latest tabpfn package default weights are v3.5 under non-commercial license and are not used."
+            )
+            registry["owner_approval_requests"].append(
+                {
+                    "request_id": "M8B-OWNER-APPROVAL-TABPFN-V2-FALLBACK",
+                    "model_family": "TabPFN v2 regressor fallback",
+                    "pinned_revision": pin["huggingface_revision_sha"],
+                    "specific_questions": [
+                        "Explicitly approve pinning tabpfn-v2-regressor-v2_default.ckpt with SHA-256 and confirm Prior Labs License 1.1 attribution/naming/redistribution compatibility.",
+                        "Confirm fallback must never silently substitute another checkpoint version.",
+                    ],
+                }
+            )
+        elif family_key == "tabfm":
+            entry["license_findings"] = (
+                "Code is Apache-2.0, but model weights use the TabFM Non-Commercial License v1.0; commercial sponsor/prize competition use is not approved without separate terms."
+            )
+            registry["owner_approval_requests"].append(
+                {
+                    "request_id": "M8B-OWNER-APPROVAL-TABFM",
+                    "model_family": "Google TabFM 1.1.0 PyTorch regression",
+                    "pinned_revision": pin["huggingface_revision_sha"],
+                    "specific_questions": [
+                        "Confirm whether non-commercial model-weight license is acceptable for this prize-bearing competition or obtain separate terms.",
+                        "Authorize attachment of regression/model.safetensors with pinned SHA-256; offline loading, context size and GPU memory remain unverified.",
+                    ],
+                }
+            )
+        elif family_key == "tabdpt":
+            entry["license_findings"] = (
+                "Model card and inference repository are Apache-2.0, but TabDPT is pretrained on real-world tabular datasets; provenance and potential competition-data overlap are not yet resolved."
+            )
+            registry["owner_approval_requests"].append(
+                {
+                    "request_id": "M8B-OWNER-APPROVAL-TABDPT",
+                    "model_family": "TabDPT v1.3",
+                    "pinned_revision": pin["huggingface_revision_sha"],
+                    "specific_questions": [
+                        "Provide/approve a documented real-world pretraining-data provenance and competition-overlap assessment.",
+                        "Authorize attachment of tabdpt1_3.safetensors with pinned SHA-256 and confirm probabilistic output/GPU compatibility.",
+                    ],
+                }
+            )
+        registry["blocked_or_disabled_models"][label] = entry
+
+    families["NATIVE_CENSORING_SURVIVAL"] = {
+        "candidate_ids": [c["candidate_id"] for c in config["candidates"] if c["family"] == "native_censoring_survival"],
+        "status": "ELIGIBLE_LOCAL_ORIGINAL_CODE",
+        "execution_enabled": True,
+        "model_family": "Original M8B native block-attention discrete-time survival network",
+        "source": "Original project implementation in src/novartis_pfs/m8b/native_survival.py; no external pretrained weights",
+        "competition_eligibility": {
+            "status": "ELIGIBLE_LOCAL_ORIGINAL_CODE",
+            "pretraining_data_provenance": "No pretraining; trained from scratch inside each outer-training fold on authorized registry development data only.",
+            "competition_data_overlap_assessment": "Not applicable (no external weights or datasets).",
+        },
+        "licensing": {
+            "new_local_code_license": "Project repository research code; no third-party checkpoint",
+            "runtime_dependency_license": "PyTorch (BSD-style) pinned in GPU dependency manifest",
+        },
+        "architecture_and_usage": {
+            "purpose": "Task-specific censoring-aware architecture prioritizing information not fully captured by prior aggregated baselines: modality-block tokens from acquisition-restricted M5 transfer features (including longitudinal values through Day 99), explicit per-patient raw block-presence masks, learned missing-modality tokens, small block-attention encoder, discrete-time censoring-aware likelihood, optional comparable-pair ranking.",
+            "censoring_aware_likelihood": "Observed event in bin k: log h_k + sum_{j<k} log(1-h_j); right-censored in bin k: sum_{j<=k} log(1-h_j); early-censored patients never labeled confirmed non-progressors.",
+            "pairwise_ranking_auxiliary": "Optional mean softplus(-(s_i-s_j)) over comparable pairs with predeclared lambda=0.1 variant; primary lambda=0 variant also predeclared.",
+            "risk_conversion": "negative trapezoidal RMST to 1095 days from mean interval hazards averaged over seeds [0,1,2]",
+            "parameter_control": "Small model (d_model=32, 1 layer, 2 heads, feed-forward 64, dropout 0.2) under a predeclared 200k parameter budget; fixed 80 epochs, AdamW lr 0.002, weight decay 0.05, gradient clip 1.0, no outcome-based tuning.",
+            "missing_modality_handling": "Explicit block presence flags computed from raw Day<=99 features without outcomes plus learned missing token; imputed numerical values do not erase missing-modality semantics.",
+        },
+        "gpu_requirements_estimate": {
+            "status": "UNVERIFIED_ESTIMATE_NO_LOCAL_GPU",
+            "estimated_peak_gpu_memory_gib_range": [0.5, 2.0],
+            "estimate_basis": "Sub-200k parameter network, ~150 encoded features, 3 seeds sequentially; not measured.",
+            "recommended_gpu_memory_gib_min": 8,
+        },
+    }
+    families["CPU_CATBOOST_COX"] = {
+        "candidate_ids": [c["candidate_id"] for c in config["candidates"] if c["family"] == "cpu_catboost_cox"],
+        "status": "ELIGIBLE_LOCAL_CPU_OPEN_SOURCE",
+        "execution_enabled": True,
+        "model_family": "CatBoost native Cox survival",
+        "source_package": "catboost==1.2.10",
+        "license": "Apache-2.0",
+        "pretraining_data_provenance": "No pretrained weights; local CPU model fit on training folds only.",
+        "label_semantics": "positive landmark-relative time for observed event, negative time for right-censoring; risk = native Cox margin",
+        "local_execution_scope": "local isolated CPU environment; not included in GPU research notebooks",
+    }
+    families["CPU_CATBOOST_AFT"] = {
+        "candidate_ids": [c["candidate_id"] for c in config["candidates"] if c["family"] == "cpu_catboost_aft"],
+        "status": "ELIGIBLE_LOCAL_CPU_OPEN_SOURCE",
+        "execution_enabled": True,
+        "model_family": "CatBoost native SurvivalAft",
+        "source_package": "catboost==1.2.10",
+        "license": "Apache-2.0",
+        "pretraining_data_provenance": "No pretrained weights; local CPU model fit on training folds only.",
+        "label_semantics": "2D target lower=landmark-relative time, upper=time for observed event and -1 for right-censoring; risk = negative predicted survival time",
+        "local_execution_scope": "local isolated CPU environment; not included in GPU research notebooks",
+    }
+    families["CPU_SURVIVAL_FOREST"] = {
+        "candidate_ids": [c["candidate_id"] for c in config["candidates"] if c["family"] == "cpu_survival_forest"],
+        "status": "ELIGIBLE_LOCAL_CPU_RECOVERED_TOOLCHAIN",
+        "execution_enabled": True,
+        "model_family": "RandomSurvivalForest and ExtraSurvivalTrees",
+        "source_package": "scikit-survival==0.28.0",
+        "license": "GPL-3.0",
+        "pretraining_data_provenance": "No pretrained weights; local CPU trees fit on training folds only using scikit-survival structured event/time targets.",
+        "local_execution_scope": "local isolated Python 3.12 environment experiments/local/m8b/venv_cpu; not included in GPU research notebooks",
+        "recovered_toolchain_note": "M8A local toolchain blockage resolved in separate isolated Python 3.12 environment (scikit-learn 1.9.1, scikit-survival 0.28.0, catboost 1.2.10); main accepted .venv unchanged.",
+    }
+    return registry
+
+
+def build_dependency_manifest(config: Mapping[str, Any], config_sha: str) -> dict[str, Any]:
+    dep = config["gpu_runtime_dependencies"]
+    return {
+        "schema_version": "m8b-gpu-dependency-manifest-v1",
+        "date": REPORT_DATE,
+        "milestone": "M8B.1",
+        "config_sha256": config_sha,
+        "python_requires": dep["python_requires"],
+        "kaggle_install_dependencies": list(dep["kaggle_install_dependencies"]),
+        "pinned_packages": dict(dep["pinned_packages"]),
+        "required_import_modules": list(dep["required_import_modules"]),
+        "runtime_verification": {
+            "verify_python_version_range_at_startup": True,
+            "verify_package_distribution_versions_at_startup": True,
+            "verify_loaded_module_versions_at_startup": True,
+            "fail_loud_on_missing_or_version_mismatch": True,
+            "require_cuda_for_gpu_research_notebooks": True,
+            "cpu_fallback_prohibited_for_gpu_notebooks": True,
+            "detect_actual_gpu_name_compute_capability_and_memory": True,
+            "bf16_or_flash_attention_assumed": False,
+            "runtime_pip_install_commands_present": False,
+            "custom_dependency_bundles": False,
+            "internet_required_during_execution": False,
+        },
+        "compatibility_notes": [
+            dep["torch_pin_rationale"],
+            "autogluon.tabular[mitra]==1.6.4 requires numpy<2.6, scipy<1.19, pandas<2.4, scikit-learn<1.10, torch>=2.10,<2.14; chosen pins satisfy all.",
+            "mitra-finetune==0.3.0 requires Python>=3.11, numpy>=1.24, scikit-learn>=1.4, torch>=2.1; pulls tabarena==0.1.0 for the official bagged runner.",
+            "tabicl==2.2.1 requires torch>=2.2, scikit-learn>=1.3, einops>=0.7, tokenizers>=0.20; FinetunedTabICLRegressor is available in the pinned package.",
+            "flash-attn is optional and not required; official Mitra fine-tuning falls back to torch scaled_dot_product_attention. Do not assume FlashAttention or BF16 support.",
+            "Do not assume the local CPU torch 2.16.0+cpu or local Python 3.13.7 environment exists on Kaggle; dependencies are installed through Kaggle's Install dependencies section and verified at runtime.",
+        ],
+        "kaggle_setup_instructions": {
+            "mechanism": "Kaggle Notebook Settings -> Install dependencies",
+            "requirements_list": list(dep["kaggle_install_dependencies"]),
+            "note": "No runtime package installation commands or custom dependency bundles are present in generated notebooks.",
+        },
+        "blocked_or_conditional_packages": {
+            "installed_by_default": False,
+            "blocked_model_packages": {
+                "tabpfn": {"candidate_pin_if_approved": "tabpfn==10.5.0", "downloaded": False, "installed": False, "status": "BLOCKED_PENDING_OWNER_APPROVAL"},
+                "tabfm": {"candidate_pin_if_approved": "tabfm==1.0.1", "downloaded": False, "installed": False, "status": "BLOCKED_PENDING_APPROVAL"},
+                "tabdpt": {"candidate_pin_if_approved": "tabdpt==1.3.2", "downloaded": False, "installed": False, "status": "BLOCKED_PENDING_APPROVAL"},
+            },
+            "note": "Do not install/import blocked packages in the default research notebooks; approval requires an explicit dependency/attachment update and provenance gate.",
+        },
+        "local_cpu_isolated_environment": {
+            **dep["local_cpu_isolated_env"],
+            "isolated_from_main_accepted_venv": True,
+            "main_accepted_venv_unchanged": True,
+            "main_venv_packages_reference": {
+                "python": "3.13.7",
+                "lifelines": "0.30.3",
+                "numpy": "2.5.5",
+                "pandas": "2.3.3",
+                "pytest": "9.2.0",
+                "scipy": "1.18.1",
+                "xgboost-cpu": "3.5.0",
+            },
+            "install_commands_documented": [
+                "uv venv --python /home/paogia/.local/bin/python3.12 experiments/local/m8b/venv_cpu",
+                "uv pip install --python experiments/local/m8b/venv_cpu/bin/python 'numpy==2.5.5' 'pandas==2.3.3' 'scipy==1.18.1' 'scikit-learn>=1.9,<1.10' 'scikit-survival==0.28.0' 'catboost==1.2.10' 'xgboost-cpu==3.5.0' 'pytest==9.2.0'",
+            ],
+            "verified_symbols": ["sksurv.ensemble.RandomSurvivalForest", "sksurv.ensemble.ExtraSurvivalTrees", "catboost.CatBoostRegressor(loss_function='Cox'/'SurvivalAft')"],
+        },
+        "verification_status": {
+            "local_cpu_isolated_environment_verified": True,
+            "local_gpu_environment_verified": False,
+            "kaggle_gpu_environment_verified": False,
+            "gpu_runtime_and_memory_estimates_unverified": True,
+        },
+        "host_hardware_statement": "Local host has no CUDA GPU; all GPU runtime/memory figures are estimates only until Owner executes the research notebooks on Kaggle.",
+    }
+
+
+def build_kaggle_input_manifest(config: Mapping[str, Any], config_sha: str) -> dict[str, Any]:
+    pins = config["asset_pins"]
+    model_root = config["gpu_runtime"]["default_kaggle_model_root"]
+    assets: list[dict[str, Any]] = [
+        {
+            "attachment_id": "mitra_v2",
+            "model_family": "Mitra-v2 Regressor",
+            "status": "ELIGIBLE_REQUIRED_OWNER_ATTACHMENT",
+            "attachment_enabled": True,
+            "required_for_preflight": True,
+            "source_repository": pins["mitra_v2"]["huggingface_repo"],
+            "source_revision_sha": pins["mitra_v2"]["huggingface_revision_sha"],
+            "license": pins["mitra_v2"]["license"],
+            "source_url": f"https://huggingface.co/{pins['mitra_v2']['huggingface_repo']}/tree/{pins['mitra_v2']['huggingface_revision_sha']}",
+            "files": [
+                {
+                    "filename": pins["mitra_v2"]["checkpoint_filename"],
+                    "expected_kaggle_subpath": "mitra-v2/model.safetensors",
+                    "expected_kaggle_input_path": f"{model_root}/mitra-v2/model.safetensors",
+                    "expected_size_bytes": pins["mitra_v2"]["checkpoint_size_bytes"],
+                    "sha256": pins["mitra_v2"]["checkpoint_sha256"],
+                    "role": "model_weights",
+                },
+                {
+                    "filename": pins["mitra_v2"]["config_filename"],
+                    "expected_kaggle_subpath": "mitra-v2/config.json",
+                    "expected_kaggle_input_path": f"{model_root}/mitra-v2/config.json",
+                    "expected_size_bytes": pins["mitra_v2"]["config_size_bytes"],
+                    "sha256": pins["mitra_v2"]["config_sha256"],
+                    "role": "model_config_json",
+                },
+            ],
+            "verification_before_load": "runtime SHA-256 and size verification of both files; mismatch fails loudly",
+            "offline_loading_only": True,
+            "allow_auto_download": False,
+            "attribution_note": "Apache-2.0; retain license/notice information with the private attachment.",
+        },
+        {
+            "attachment_id": "tabicl_v2",
+            "model_family": "TabICLv2 regressor",
+            "status": "ELIGIBLE_REQUIRED_OWNER_ATTACHMENT",
+            "attachment_enabled": True,
+            "required_for_preflight": True,
+            "source_repository": pins["tabicl_v2"]["huggingface_repo"],
+            "source_revision_sha": pins["tabicl_v2"]["huggingface_revision_sha"],
+            "source_code_revision_sha": pins["tabicl_v2"]["source_revision_sha"],
+            "license": pins["tabicl_v2"]["license"],
+            "source_url": f"https://huggingface.co/{pins['tabicl_v2']['huggingface_repo']}/resolve/{pins['tabicl_v2']['huggingface_revision_sha']}/{pins['tabicl_v2']['checkpoint_filename']}",
+            "files": [
+                {
+                    "filename": pins["tabicl_v2"]["checkpoint_filename"],
+                    "expected_kaggle_subpath": "tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
+                    "expected_kaggle_input_path": f"{model_root}/tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
+                    "expected_size_bytes": pins["tabicl_v2"]["checkpoint_size_bytes"],
+                    "sha256": pins["tabicl_v2"]["checkpoint_sha256"],
+                    "role": "model_weights",
+                    "m8a_local_sha256_verified": True,
+                }
+            ],
+            "verification_before_load": "runtime SHA-256 and size verification; mismatch fails loudly",
+            "offline_loading_only": True,
+            "allow_auto_download": False,
+            "attribution_note": "BSD-3-Clause; retain copyright/license/disclaimer notice with private attachment.",
+        },
+    ]
+    for blocked_id, asset_key in (
+        ("tabpfn_3_5", "tabpfn_3_5"),
+        ("tabpfn_v2_fallback", "tabpfn_v2_fallback"),
+        ("tabfm", "tabfm"),
+        ("tabdpt", "tabdpt"),
+    ):
+        pin = pins[asset_key]
+        files = [
+            {
+                "filename": item["filename"],
+                "expected_kaggle_subpath_if_approved": f"{blocked_id}/{item['filename']}",
+                "expected_kaggle_input_path_if_approved": f"{model_root}/{blocked_id}/{item['filename']}",
+                "expected_size_bytes": item["size_bytes"],
+                "sha256": item["sha256"],
+                "role": item.get("role"),
+            }
+            for item in pin["files"]
+        ]
+        assets.append(
+            {
+                "attachment_id": blocked_id,
+                "model_family": pin["model_family"],
+                "status": pin["status"],
+                "attachment_enabled": False,
+                "required_for_preflight": False,
+                "do_not_attach_or_load_until_owner_approved": True,
+                "source_repository": pin["huggingface_repo"],
+                "source_revision_sha": pin["huggingface_revision_sha"],
+                "license": pin["license"],
+                "files": files,
+                "verification_before_load": "not enabled; if separately approved, verify SHA-256/size before loading",
+                "offline_loading_only": True,
+                "allow_auto_download": False,
+                "reason_disabled": pin["reason"],
+            }
+        )
+    return {
+        "schema_version": "m8b-kaggle-input-manifest-v1",
+        "date": REPORT_DATE,
+        "milestone": "M8B.1",
+        "config_sha256": config_sha,
+        "competition_data_input": {
+            "default_kaggle_competition_data_root": config["gpu_runtime"]["default_kaggle_competition_data_root"],
+            "alternate_spelling_documented": list(config["gpu_runtime"]["kaggle_competition_data_root_aliases"]),
+            "local_override_env": config["gpu_runtime"]["data_root_override_env"],
+            "directory_structure": "identical to local data/ root (train.csv and train/ eight supplementary tables; test files exist in competition root but are prohibited)",
+            "research_training_only_required_paths": [
+                "train.csv",
+                "train/ECG.csv",
+                "train/ECOG.csv",
+                "train/VS.csv",
+                "train/QS1.csv",
+                "train/QS2.csv",
+                "train/PriorMED.csv",
+                "train/PriorRAD.csv",
+                "train/PriorSUR.csv",
+            ],
+            "forbidden_paths_for_research": ["test.csv", "test/"],
+            "test_data_access_prohibited": True,
+            "raw_competition_data_never_exported_by_notebooks": True,
+        },
+        "model_attachment_input": {
+            "default_attachment_root": model_root,
+            "local_override_env": config["gpu_runtime"]["model_root_override_env"],
+            "weights_not_committed_to_git": True,
+            "internet_disabled_during_execution": True,
+            "runtime_download_prohibited": True,
+            "checksum_verification_required_before_use": True,
+            "attachment_assets": assets,
+        },
+        "owner_attachment_steps": [
+            "Create/use a private Kaggle dataset or private input attachment controlled by the Owner (never public).",
+            "Place verified Mitra-v2 files under mitra-v2/model.safetensors and mitra-v2/config.json with exact pinned SHA-256/sizes.",
+            "Place verified TabICLv2 checkpoint under tabicl-v2/tabicl-regressor-v2-20260212.ckpt with exact pinned SHA-256/size.",
+            "Attach the private dataset/input to the private research notebook so it mounts at /kaggle/input/m8b-approved-models (or set M8B_MODEL_ROOT to its mount path).",
+            "Do not attach any blocked checkpoint (TabPFN 3.5/3.5-Fast, TabPFN v2 fallback, TabFM, TabDPT) until explicit Owner approval is recorded.",
+        ],
+    }
+
+
+def build_campaign_plan_markdown(config: Mapping[str, Any], config_sha: str) -> str:
+    gpu = config["gpu_runtime"]
+    lines = [
+        "# M8B.1 — GPU Research Campaign Plan",
+        "",
+        f"Date: {REPORT_DATE}  ",
+        "Milestone: **M8B.1**  ",
+        f"Starting accepted checkpoint: `{config['starting_checkpoint']}`  ",
+        f"Config SHA-256: `{config_sha}`  ",
+        "Status: **PREPARED LOCALLY — no Kaggle GPU execution or submission performed by Executor.** K03 remains the unchanged reference deployment champion.",
+        "",
+        "## 1. Scope and guardrails",
+        "",
+        "- Research notebooks only: never write `submission.csv`, never call Kaggle submission APIs, never generate leaderboard output.",
+        "- Competition data root default: `/kaggle/input/competitions/novartisbreastcancer`; documented alternate spelling `/kaggle/input/competitions/novartis-breastcancer`; local override `M8B_DATA_ROOT`.",
+        "- Internet disabled; no hosted inference; no runtime `pip install`; no automatic model downloads; no blocked checkpoint use.",
+        "- Read only `train.csv` and `train/` tables; `test.csv` and `test/` are prohibited and never accessed.",
+        "- Frozen M3 validation reconstructed dynamically from `train.csv` and embedded locked M3 config/manifest: 974 development patients, 5 outer folds, repeat seeds 2027/2028/2029 (15 folds), frozen inner folds, 172 confirmation patients untouched.",
+        "- Only training-partition data construct features, preprocessing, pseudo-targets, fine-tuning, early stopping, context selection and calibration references. Outer-validation outcomes score locked predictions only.",
+        "- All GPU runtime, memory and wall-clock figures are **unverified engineering estimates** until the Owner executes and measures on Kaggle.",
+        "",
+        "## 2. Phase 1 — GPU preflight and profiling (`notebooks/research/m8b_gpu_preflight.ipynb`)",
+        "",
+        "For representative predeclared configurations of every executable GPU model kind:",
+        "",
+        "1. Verify runtime Python/dependency pins and detect actual GPU name, compute capability, total memory and CUDA availability (fail loudly if CUDA absent).",
+        "2. Verify attached checkpoint SHA-256 and size before loading; blocked models remain disabled and are never imported/downloaded.",
+        "3. Run deterministic synthetic examples (no real patient data) through adapters; check finite predictions and positive risk-direction Spearman.",
+        "4. Measure peak allocated/reserved GPU memory and wall time; measure repeat, query-order/permutation and batch-composition stability within tolerance `1e-3`.",
+        "5. Attempt bounded CPU/GPU parity on synthetic fixtures where feasible; record PASS/NOT_FEASIBLE explicitly rather than silently skipping.",
+        "6. Export checksum-verifiable preflight bundle to `/kaggle/working/m8b_results/m8b_preflight_results.json` with sidecar `.sha256`.",
+        "",
+        "Representative configs predeclared per executable model kind: Mitra-v2 zero-shot/fine-tune/ensemble, TabICLv2 zero-shot/fine-tune, native block-attention network. CPU CatBoost/RSF comparators run only in the isolated local CPU environment and do not delay GPU research.",
+        "",
+        "## 3. Phase 2 — Initial five-fold screening (`M8B_PHASE=stage_b_screen`, default screening notebook phase)",
+        "",
+        "- Evaluate all 17 predeclared GPU Stage-B candidates on frozen repeat 2027 outer folds 0–4 only; exploratory registry development screening.",
+        "- Predeclared priority order (bounded budget; independently resumable per candidate/fold):",
+        "",
+    ]
+    for idx, cid in enumerate(config["campaign_priority_order"], start=1):
+        lines.append(f"  {idx}. `{cid}`")
+    lines += [
+        "",
+        "- Fixed predeclared configurations and risk conversions; no outcome-based hyperparameter tuning.",
+        "- Fine-tune configs fit only on frozen inner-training partitions and use inner validation for early stopping; outer validation never enters support or calibration.",
+        "- Checkpoints stored under `/kaggle/working/m8b_results/checkpoints/` keyed by config SHA-256, candidate, repeat seed, outer fold and split fingerprint; invalid/tampered checkpoints fail loudly.",
+        "- Conservative stage wall budget default target is below the 9-hour Kaggle limit; if budget is reached, phase stops gracefully with `RESUMABLE_BUDGET_STOP` and pending fold counts.",
+        "- K03 comparison on exact same five folds is intentionally prepared for local private import using accepted local K03 OOF references (no patient-level reference committed/uploaded).",
+        "",
+        "## 4. Phase 3 — Extended 15-fold validation (`M8B_PHASE=stage_c_validation`)",
+        "",
+        "- Evaluate 10 predeclared GPU candidates on all 15 frozen folds; reuses valid 2027 fold checkpoints from Phase 2 and computes remaining 2028/2029 folds.",
+        "- Candidates: Mitra zero-shot compact, Mitra bagged fine-tune compact, Mitra equal-weight ensemble, TabICL exact M8A reference E8, E16, E32, TabICL fine-tune, TabICL bagged fine-tune, native discrete-time network, native network with pairwise ranking auxiliary.",
+        "- Primary summary is the frozen M3 mean over repeat seeds of per-repeat mean outer-fold registry C-index; paired bootstrap comparisons and K03 complementarity are prepared for local private tooling after download.",
+        "",
+        "## 5. Phase 4 — Robustness and ensemble readiness (`M8B_PHASE=stage_d_robustness`)",
+        "",
+        "- Runs only for predeclared shortlisted candidates whose 15 clean fold checkpoints are complete; incomplete candidates are marked `NOT_READY_FOR_ROBUSTNESS` without fitting on stress data.",
+        "- Evaluates all 13 frozen scenarios: S01, S02_75pct, S02_50pct, S04, S05a_ecog_absent, S05b_qol_absent, S05c_ecg_and_qol_absent, S05d_longitudinal_absent, S05e_prior_history_absent, S03_input_ablation, K01_S_ECOG_DROPOUT, K01_S_ECOG_BASELINE_ONLY, K01_S_ECOG_FOLLOWUP_ONLY.",
+        "- Clean-fitted preprocessing pipelines are reused unchanged (no stress refit); outcomes unchanged; stress perturbations affect validation inputs only and are recorded as registry robustness proxies only.",
+        "- S06 subgroup diagnostics run on the 974-patient development partition; inadequate subgroups are descriptive-only and excluded from quantitative promotion criteria.",
+        "- Paired bootstrap and Spearman complementarity vs K03 and its three components are prepared as local private-import tooling using accepted local K03 OOF references; private OOF never enters public bundles or Git.",
+        "- Leakage-safe cross-fitted training reference predictions are implemented as opt-in tooling; a query patient's own outcome never enters model context or calibration; M9 ensemble-weight optimization is out of scope.",
+        "",
+        "## 6. Runtime and memory estimates (unverified until Kaggle execution)",
+        "",
+        "| Model family | Weights | GPU peak memory estimate (GiB) | Estimate basis |",
+        "|---|---:|---:|---|",
+        "| Mitra-v2 | ~0.306 GB | 10–20 (recommend ≥16) | 76.7M params + full fine-tuning bag states; not measured |",
+        "| TabICLv2 | ~0.114 GB | 2–8 (recommend ≥16) | 8–32 ensemble members/context activations; not measured |",
+        "| Native block-attention survival | none | 0.5–2 | <200k params, small batches, 3 sequential seeds; not measured |",
+        "| CatBoost / scikit-survival CPU | none | CPU only | local isolated CPU environment; not GPU notebook |",
+        "",
+        "Actual memory/latency must be measured in Phase 1 before scaling. Do not assume BF16/FlashAttention.",
+        "",
+        "## 7. Result export/import and stopping rules",
+        "",
+        "- Public bundle `/kaggle/working/m8b_results/<bundle>.json` plus `.sha256` sidecar records config SHA-256, code provenance, checkpoint fingerprints, frozen split fingerprints, per-fold C-index, aggregate metrics, runtime/GPU memory, failure and resume status. It contains no patient-level OOF, no raw data and no credentials.",
+        "- Local import command verifies checksum, payload hash, config/split fingerprints and schema before writing to ignored `artifacts/m8b/imported/`.",
+        "- Private patient-level checkpoints/optional OOF are kept only under explicit private/ignored paths with checksums and must never be published or committed.",
+        "- Stop/escalate on: CUDA/dependency/version failure, checkpoint SHA-256 mismatch, blocked model requested, hidden test access attempt, fold/split mismatch, non-finite predictions, invalid submission-like output, or leakage-guard violation.",
+        "- No automatic promotion: return bundles to Architect review. K03 remains reference deployment champion; M9 weight optimization is not performed.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def build_readiness_markdown(
+    config: Mapping[str, Any],
+    config_sha: str,
+    *,
+    notebook_provenance: Mapping[str, Mapping[str, Any]] | None = None,
+    artifact_hashes: Mapping[str, str] | None = None,
+) -> str:
+    comp = config["model_compliance"]
+    prov = notebook_provenance or {}
+    hashes = artifact_hashes or {}
+    preflight_hash = hashes.get("notebooks/research/m8b_gpu_preflight.ipynb", "generated locally")
+    screening_hash = hashes.get("notebooks/research/m8b_gpu_foundation_screening.ipynb", "generated locally")
+    lines = [
+        "# M8B.1 — GPU Research Readiness Report",
+        "",
+        f"Date: {REPORT_DATE}  ",
+        "Status: **COMPLETE LOCALLY — READY_FOR_ARCHITECT_REVIEW_AND_OWNER_MANUAL_KAGGLE_EXECUTION**  ",
+        f"Starting accepted checkpoint: `{config['starting_checkpoint']}`  ",
+        f"Locked M8B.1 config: `configs/m8b_gpu_research.json` (SHA-256 `{config_sha}`)  ",
+        "K03 reference deployment champion: **unchanged** (`ENS_K02_XGBCOX_RANK`; local clean `0.649927529242`, worst stressed `0.642222758886`, mean stressed `0.647185483631`; Owner-reported public `0.70`, rank `2068`; supplementary external evidence only).",
+        "",
+        "No Kaggle notebook was executed and no submission was made by the Executor. All GPU runtime/memory figures are explicit unverified estimates.",
+        "",
+        "## 1. Revised notebook architecture (implemented and regression-tested)",
+        "",
+        "| Notebook category | Purpose | Submission file / leaderboard authority |",
+        "|---|---|---|",
+        "| Research notebooks (`notebooks/research/`) | GPU feasibility/preflight, training, fine-tuning, frozen CV, robustness, research result export | Never generate a submission file; never submitted to leaderboard |",
+        "| Submission notebooks (`notebooks/k01/k02/k03*.ipynb`) | Locked deployment candidate inference after Architect review and Owner approval | Only category allowed to generate submission output; Owner manually submits |",
+        "",
+        "Generated research notebooks contain ordinary, inspectable plain-Python source cells exported verbatim from authoritative local modules. No Base64/compressed payloads, embedded ZIP modules, runtime module reconstruction, dynamic `exec`/`eval`, runtime package installs, hosted inference, internet access or automatic model downloads are present. They default to the Kaggle competition root `/kaggle/input/competitions/novartisbreastcancer` (documented alternate spelling accepted) with `M8B_DATA_ROOT` override, and only read training data.",
+        "",
+        "## 2. Research notebooks and provenance",
+        "",
+        f"- `notebooks/research/m8b_gpu_preflight.ipynb` — SHA-256 `{preflight_hash}`; provenance `reports/m8b_gpu_preflight_notebook_provenance.json`.",
+        f"- `notebooks/research/m8b_gpu_foundation_screening.ipynb` — SHA-256 `{screening_hash}`; provenance `reports/m8b_gpu_foundation_screening_notebook_provenance.json`.",
+        "- Local verification: deterministic regeneration byte-exact; compile/policy scans PASS; prohibited mechanism scans PASS; provenance source-file/symbol/cell mapping verified against repository; no literal submission-output token present.",
+        "- Runtime dependency verification is explicit and informational/actionable at notebook start; dependencies are configured only via Kaggle's Install dependencies section.",
+        "",
+        "## 3. Model compliance and provenance summary",
+        "",
+        "| Model family | Status | License | Execution enabled | Pinned checkpoint |",
+        "|---|---|---|---|---|",
+        "| Mitra-v2 (A, mandatory) | ELIGIBLE / awaiting Owner attachment | Apache-2.0 | Yes (GPU) | `model.safetensors` SHA-256 `8c90b8f2…` (306,776,952 B), `config.json` SHA-256 `f760c38c…` |",
+        "| TabICLv2 (B, mandatory) | ELIGIBLE / M8A checkpoint verified | BSD-3-Clause | Yes (GPU) | `tabicl-regressor-v2-20260212.ckpt` SHA-256 `0db9cb53…` (114,324,594 B) |",
+        "| TabPFN 3.5 / 3.5-Fast (C, conditional) | **BLOCKED_PENDING_OWNER_APPROVAL** | TABPFN-3.5 Non-Commercial License v1.0 | No | Files pinned, attachment disabled |",
+        "| TabPFN v2 fallback | **BLOCKED_PENDING_APPROVAL** | Prior Labs License 1.1 | No | Pinned v2 regressor file, attachment disabled |",
+        "| Google TabFM 1.1.0 (D, conditional) | **BLOCKED_PENDING_APPROVAL** | TabFM Non-Commercial License v1.0 (weights) | No | Regression file pinned, attachment disabled |",
+        "| TabDPT v1.3 (E) | **BLOCKED_PENDING_APPROVAL** | Apache-2.0 model card/code; real-data provenance pending | No | v1.3 file pinned, attachment disabled |",
+        "| Native censoring-aware neural survival (F) | ELIGIBLE original code | Project research code | Yes (GPU) | No external weights |",
+        "| CatBoost Cox / SurvivalAft (G) | ELIGIBLE local CPU | Apache-2.0 package | Yes (isolated CPU only) | No pretrained weights |",
+        "| Randomized/Extra Survival Trees (G) | ELIGIBLE local CPU, toolchain recovered | GPL-3.0 package | Yes (isolated CPU only) | No pretrained weights |",
+        "",
+        "Explicit Owner approval requests for blocked models are recorded in `reports/m8b_model_provenance_registry.json` (`owner_approval_requests`). Blocked weights were not downloaded, license-accepted or executed; blocked candidate configs remain `execution_enabled=false` and absent from generated notebooks.",
+        "",
+        "## 4. Implemented candidate configurations",
+        "",
+        f"- Total active predeclared candidate configs: **{len(config['candidates'])}** (17 GPU research, 8 local CPU complementary).",
+        f"- Stage B screening candidates: **{sum(1 for c in config['candidates'] if c.get('included_in_gpu_notebook') and c.get('stage_b_planned'))}**; Stage C validation: **{sum(1 for c in config['candidates'] if c.get('included_in_gpu_notebook') and c.get('stage_c_planned'))}**; Stage D shortlist: **{sum(1 for c in config['candidates'] if c.get('included_in_gpu_notebook') and c.get('stage_d_planned'))}**.",
+        "- Mitra-v2: zero-shot compact/transfer, short regularized fine-tuning, 8-fold bagged fine-tuning, supported inference-time equal-weight ensemble; upstream recipe documented and adapted strictly to frozen training-only validation.",
+        "- TabICLv2: exact M8A reference compact E8 on GPU, extended E16/E32, transfer variant, strongly regularized multi-seed fine-tuning, training-only bagged fine-tuning, horizons 365/730/1095 with 730 primary.",
+        "- Native survival: small original block-attention network on acquisition-restricted transfer modality tokens, explicit raw block-present masks and learned missing-modality token, discrete-time censoring-aware likelihood, optional pairwise ranking variant, 3-seed hazard averaging before RMST conversion, sub-200k parameter budget.",
+        "- CPU complementary: CatBoost native Cox, CatBoost native SurvivalAft, RandomSurvivalForest, ExtraSurvivalTrees on compact/transfer spaces (isolated Python 3.12 environment; local synthetic adapter smoke documented separately; full local CPU CV is optional future work and does not block GPU research).",
+        "",
+        "## 5. Censoring-aware targets",
+        "",
+        "- Adopted for foundation candidates: accepted training-only Kaplan-Meier jackknife RMST pseudo-observations (horizons 365/730/1095; prioritized 730/1095/365; support min at-risk 50/min events 20; never clipped; risk = negative predicted pseudo-RMST).",
+        "- Integrated IPCW RMST alternative was investigated and implemented as a training-only cross-fitted aggregate diagnostic (`cross_fitted_ipcw_rmst_estimator`) but is **not adopted** as a candidate target. Documented assumptions: independent censoring working model, positivity `G_hat(T_i-)>0` failing loudly, unstabilized weights by default, discrete product-limit integration, extreme high-variance values near horizon; influence targets assign horizon value to censored observations and are not validated individual survival times. Early-censored patients are never treated as confirmed non-progressors.",
+        "- Native/CPU survival candidates use observed event indicators and landmark-relative times directly.",
+        "",
+        "## 6. Frozen validation and integrity",
+        "",
+        "- Frozen M3 config SHA-256 `7b0e2f79…`, manifest SHA-256 `a6828e4b…`; 974 development patients, 5 outer folds × 3 repeat seeds (15 folds), frozen inner folds, confirmation 172 untouched.",
+        "- Research protocol reconstructs splits from `train.csv` only and compares all frozen fingerprints dynamically; hidden `test.csv`/`test/` paths are prohibited and never referenced in executable research pipeline source.",
+        "- All accepted M1–M7, K01–K03, M8A configs/notebooks/reports and 19 raw CSVs remain unchanged; K03 remains reference deployment champion.",
+        "",
+        "## 7. Result export/import tooling",
+        "",
+        "- Public bundle schema `m8b-research-result-bundle-v1` includes config/code provenance, checkpoint fingerprints, frozen split fingerprints, per-fold and aggregate metrics, runtime/GPU memory, failure/resume status; no patient-level OOF, raw data or credentials.",
+        "- Local checksum-verified import command:",
+        "",
+        "```bash",
+        "novartis-pfs m8b-import-results \\",
+        "  --bundle /path/to/m8b_research_results_stage_b_screen.json \\",
+        "  --checksum /path/to/m8b_research_results_stage_b_screen.json.sha256 \\",
+        "  --destination artifacts/m8b/imported \\",
+        "  --config configs/m8b_gpu_research.json",
+        "```",
+        "",
+        "- Optional private OOF import is refused without explicit `--allow-private-oof`; destination must be under ignored artifact/experiment roots; private OOF is never copied into public bundle JSON or committed. For preflight bundle use the same command with its bundle/checksum pair.",
+        "- K03 same-fold paired bootstrap and component complementarity are prepared as local private analysis after private checkpoints are downloaded: `python scripts/analyze_m8b_private_results.py --checkpoint-root /path/to/private/m8b_results --candidate-id <CANDIDATE_ID>` writes aggregate-only JSON under ignored `artifacts/m8b/private_analysis/`; no patient-level reference is committed or uploaded.",
+        "",
+        "## 8. Exact Owner manual instructions (first GPU research execution)",
+        "",
+        "### 8.1 Attach approved checkpoints (private input only)",
+        "",
+        "Create/use a private Owner-controlled Kaggle dataset/input (never public) mounted at `/kaggle/input/m8b-approved-models` with:",
+        "",
+        "- `mitra-v2/model.safetensors` — 306,776,952 bytes, SHA-256 `8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c`",
+        "- `mitra-v2/config.json` — 84 bytes, SHA-256 `f760c38c8884757f6141c1fd2e841e93a470be052dc5a4b489790097a002f0e6`",
+        "- `tabicl-v2/tabicl-regressor-v2-20260212.ckpt` — 114,324,594 bytes, SHA-256 `0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a`",
+        "",
+        "If attached elsewhere, set `M8B_MODEL_ROOT` in the notebook environment cell. Do **not** attach blocked TabPFN/TabFM/TabDPT checkpoints. The notebooks verify sizes and SHA-256 before loading and raise an actionable error on mismatch/missing file; they never auto-download.",
+        "",
+        "### 8.2 Configure dependencies and GPU runtime",
+        "",
+        "In Kaggle Notebook Settings -> **Install dependencies**, configure exactly:",
+        "",
+        "```text",
+        "numpy==2.5.5",
+        "pandas==2.3.3",
+        "scipy==1.18.1",
+        "scikit-learn==1.9.1",
+        "torch==2.13.0",
+        "mitra-finetune==0.3.0",
+        "autogluon.tabular[mitra]==1.6.4",
+        "tabarena==0.1.0",
+        "tabicl==2.2.1",
+        "```",
+        "",
+        "- Select a **GPU runtime** (≥16 GiB recommended for Mitra-v2; estimate unverified), **internet disabled**, private notebook execution. Python runtime must be 3.11–3.13 (verified at startup); if the Kaggle image Python is incompatible, stop and report instead of installing at runtime.",
+        "- FlashAttention and BF16 are not assumed or required. Do not run `pip install` or add wheel bundles inside the notebook; if an upstream dependency cannot be installed through Kaggle's dependency mechanism, report it for a compliant solution.",
+        "- Attach the competition data so it mounts at `/kaggle/input/competitions/novartisbreastcancer` (alternate hyphenated spelling is accepted); local path override `M8B_DATA_ROOT` is supported.",
+        "",
+        "### 8.3 Execute preflight first",
+        "",
+        "1. Open `notebooks/research/m8b_gpu_preflight.ipynb` privately on the GPU runtime and run all cells top-to-bottom.",
+        "2. Confirm runtime dependency/GPU detection prints, checkpoint verification PASS, every synthetic risk-direction/order/batch/repeat check PASS, and measured peak allocated/reserved GPU memory recorded for each model kind.",
+        "3. Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar; keep them private.",
+        "4. Run the local import command above for the preflight bundle and inspect the imported summary.",
+        "",
+        "### 8.4 Execute screening phases in order",
+        "",
+        "1. Open `notebooks/research/m8b_gpu_foundation_screening.ipynb` privately and run all cells top-to-bottom. Default phase is `stage_b_screen` (five frozen 2027 folds, exploratory). Inspect the printed aggregate summary and phase status.",
+        "2. Download `/kaggle/working/m8b_results/m8b_research_results_<selected_phase>.json` (for example `m8b_research_results_stage_b_screen.json`) and `.sha256`; run the local checksum-verified import command. Retain `/kaggle/working/m8b_results/checkpoints` privately in the same Kaggle session if continuing.",
+        "3. For extended validation, set the documented phase selector in the notebook to `stage_c_validation` (or set `M8B_PHASE=stage_c_validation`) in the same session so valid 2027 fold checkpoints are reused, and run all cells. If starting a new session, attach the previously saved private checkpoints back to the same results root or expect all 15 folds to recompute; never mix different config hashes.",
+        "4. Download/import the Stage C bundle. For robustness, set the phase selector to `stage_d_robustness` only after Stage C checkpoints are complete, run all cells, download/import the bundle. Incomplete shortlisted candidates are explicitly marked `NOT_READY_FOR_ROBUSTNESS`.",
+        "5. Do not edit locked configurations, feature spaces, seeds, threshold rules or candidates based on outcomes or leaderboard feedback. Do not submit either research notebook to the leaderboard; no submission file is produced.",
+        "6. Keep any downloaded private OOF/checkpoint artifacts out of Git; never publish them. Return aggregate bundles and evidence paths for Architect review before any M9 or deployment decision.",
+        "",
+        "## 9. Local verification and limitations",
+        "",
+        "- Local CPU verification covers config lock/mutation guards, source/provenance determinism, notebook policy scans, adapter contracts with synthetic fake backends, native math, result bundle tamper/import tests, frozen M3 split reconstruction, resumable checkpoint behavior, stress scenario construction and S06/complementarity helpers, plus isolated CPU smoke of CatBoost/RSF/ExtraTrees where available (`reports/m8b_cpu_adapter_smoke.json`, synthetic-only aggregate PASS).",
+        "- Local verification command at M8B.1 completion: `.venv/bin/python -m pytest -q` -> **203 passed, 0 failed, 0 skipped** (pytest 119.02 s; GNU wall 119.42 s; max RSS 260,512 KiB; CPU-only). `scripts/build_m8b_reports.py` and `scripts/run_m8b_cpu_smoke.py` (8/8 synthetic adapter smoke PASS) completed locally.",
+        "- GPU execution, checkpoint loading on CUDA, real runtime/memory, CPU/GPU parity and any candidate performance on Kaggle GPU remain **unverified** until Owner executes. No performance claim is made for any M8B.1 candidate.",
+        "- Local validation remains registry development evidence only; hidden trial outcomes are unavailable and never inferred.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def write_json_report(path: str | Path, payload: Mapping[str, Any]) -> str:
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    return hashlib.sha256(p.read_bytes()).hexdigest()

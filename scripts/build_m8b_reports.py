@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Build M8B.1 manifests, deterministic research notebooks/provenance and readiness reports."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from novartis_pfs.m8b.config import load_m8b_config, sha256_file  # noqa: E402
+from novartis_pfs.m8b.notebook import (  # noqa: E402
+    build_gpu_preflight_notebook,
+    build_gpu_screening_notebook,
+    verify_research_notebook_policy,
+    verify_research_notebook_provenance,
+)
+from novartis_pfs.m8b.provenance import (  # noqa: E402
+    build_campaign_plan_markdown,
+    build_dependency_manifest,
+    build_kaggle_input_manifest,
+    build_model_provenance_registry,
+    build_readiness_markdown,
+    write_json_report,
+)
+
+
+def main() -> int:
+    config_path = REPO_ROOT / "configs" / "m8b_gpu_research.json"
+    config, config_sha = load_m8b_config(config_path)
+    reports = config["reports"]
+    provenance_registry = build_model_provenance_registry(config, config_sha)
+    write_json_report(REPO_ROOT / reports["provenance_registry"], provenance_registry)
+    dependency_manifest = build_dependency_manifest(config, config_sha)
+    write_json_report(REPO_ROOT / reports["dependency_manifest"], dependency_manifest)
+    input_manifest = build_kaggle_input_manifest(config, config_sha)
+    write_json_report(REPO_ROOT / reports["input_manifest"], input_manifest)
+
+    # Build a trimmed locked M3 validation reference (aggregate only; omits raw test-file hashes)
+    # used inside the readable screening notebook source; source manifest SHA-256 is pinned.
+    import json as _json
+    from novartis_pfs.m8b.config import sha256_file as _sha256_file
+    m3_manifest_path = REPO_ROOT / "reports" / "m3_fold_manifest.json"
+    m3_manifest = _json.loads(m3_manifest_path.read_text(encoding="utf-8"))
+    locked_ref = {
+        "schema_version": "m8b-locked-m3-validation-reference-v1",
+        "source_m3_manifest_path": "reports/m3_fold_manifest.json",
+        "source_m3_manifest_sha256": _sha256_file(m3_manifest_path),
+        "confirmation_partition": m3_manifest["confirmation_partition"],
+        "repeats": m3_manifest["repeats"],
+        "split_fingerprints": m3_manifest["split_fingerprints"],
+        "inner_seed_derivation": m3_manifest["inner_seed_derivation"],
+        "cohort": m3_manifest["cohort"],
+        "configuration": m3_manifest["configuration"],
+        "invariant_checks": m3_manifest["invariant_checks"],
+        "record_columns_never_split": m3_manifest["record_columns_never_split"],
+        "split_fingerprints_format": m3_manifest["split_fingerprints_format"],
+    }
+    (REPO_ROOT / "reports" / "m8b_locked_m3_validation_reference.json").write_text(
+        _json.dumps(locked_ref, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+    preflight_prov = build_gpu_preflight_notebook(repo_root=REPO_ROOT)
+    screening_prov = build_gpu_screening_notebook(repo_root=REPO_ROOT)
+    preflight_nb = REPO_ROOT / config["notebooks"]["preflight"]["path"]
+    screening_nb = REPO_ROOT / config["notebooks"]["screening"]["path"]
+    preflight_prov_path = REPO_ROOT / config["notebooks"]["preflight"]["provenance_path"]
+    screening_prov_path = REPO_ROOT / config["notebooks"]["screening"]["provenance_path"]
+    verify_research_notebook_policy(preflight_nb)
+    verify_research_notebook_policy(screening_nb)
+    verify_research_notebook_provenance(preflight_nb, preflight_prov_path, repo_root=REPO_ROOT)
+    verify_research_notebook_provenance(screening_nb, screening_prov_path, repo_root=REPO_ROOT)
+
+    campaign_plan = build_campaign_plan_markdown(config, config_sha)
+    (REPO_ROOT / reports["campaign_plan"]).write_text(campaign_plan + "\n", encoding="utf-8")
+    artifact_hashes = {
+        "notebooks/research/m8b_gpu_preflight.ipynb": sha256_file(preflight_nb),
+        "notebooks/research/m8b_gpu_foundation_screening.ipynb": sha256_file(screening_nb),
+        "reports/m8b_gpu_preflight_notebook_provenance.json": sha256_file(preflight_prov_path),
+        "reports/m8b_gpu_foundation_screening_notebook_provenance.json": sha256_file(screening_prov_path),
+        "reports/m8b_model_provenance_registry.json": sha256_file(REPO_ROOT / reports["provenance_registry"]),
+        "reports/m8b_gpu_dependency_manifest.json": sha256_file(REPO_ROOT / reports["dependency_manifest"]),
+        "reports/m8b_kaggle_input_manifest.json": sha256_file(REPO_ROOT / reports["input_manifest"]),
+    }
+    readiness = build_readiness_markdown(
+        config,
+        config_sha,
+        notebook_provenance={"preflight": preflight_prov, "screening": screening_prov},
+        artifact_hashes=artifact_hashes,
+    )
+    (REPO_ROOT / reports["readiness"]).write_text(readiness + "\n", encoding="utf-8")
+    print("M8B reports built:")
+    print(f"config_sha256={config_sha}")
+    for name, digest in artifact_hashes.items():
+        print(f"{digest}  {name}")
+    print(f"notebook_cells=preflight:{preflight_prov['cell_counts']} screening:{screening_prov['cell_counts']}")
+    print(f"source_defs=preflight:{preflight_prov['source_provenance']['source_definition_count']} screening:{screening_prov['source_provenance']['source_definition_count']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,145 @@
+{
+  "blocked_or_conditional_packages": {
+    "blocked_model_packages": {
+      "tabdpt": {
+        "candidate_pin_if_approved": "tabdpt==1.3.2",
+        "downloaded": false,
+        "installed": false,
+        "status": "BLOCKED_PENDING_APPROVAL"
+      },
+      "tabfm": {
+        "candidate_pin_if_approved": "tabfm==1.0.1",
+        "downloaded": false,
+        "installed": false,
+        "status": "BLOCKED_PENDING_APPROVAL"
+      },
+      "tabpfn": {
+        "candidate_pin_if_approved": "tabpfn==10.5.0",
+        "downloaded": false,
+        "installed": false,
+        "status": "BLOCKED_PENDING_OWNER_APPROVAL"
+      }
+    },
+    "installed_by_default": false,
+    "note": "Do not install/import blocked packages in the default research notebooks; approval requires an explicit dependency/attachment update and provenance gate."
+  },
+  "compatibility_notes": [
+    "torch==2.13.0 satisfies autogluon.tabular[mitra]==1.6.4 (>=2.10,<2.14), mitra-finetune==0.3.0 (>=2.1) and tabicl==2.2.1 (>=2.2); do not assume local CPU torch 2.16.0+cpu on Kaggle GPU.",
+    "autogluon.tabular[mitra]==1.6.4 requires numpy<2.6, scipy<1.19, pandas<2.4, scikit-learn<1.10, torch>=2.10,<2.14; chosen pins satisfy all.",
+    "mitra-finetune==0.3.0 requires Python>=3.11, numpy>=1.24, scikit-learn>=1.4, torch>=2.1; pulls tabarena==0.1.0 for the official bagged runner.",
+    "tabicl==2.2.1 requires torch>=2.2, scikit-learn>=1.3, einops>=0.7, tokenizers>=0.20; FinetunedTabICLRegressor is available in the pinned package.",
+    "flash-attn is optional and not required; official Mitra fine-tuning falls back to torch scaled_dot_product_attention. Do not assume FlashAttention or BF16 support.",
+    "Do not assume the local CPU torch 2.16.0+cpu or local Python 3.13.7 environment exists on Kaggle; dependencies are installed through Kaggle's Install dependencies section and verified at runtime."
+  ],
+  "config_sha256": "c35c425ba8fc22a5b33413b071d41c4c152c2ebe5d0a3611e34dfcfc3193a9ef",
+  "date": "2026-12-23",
+  "host_hardware_statement": "Local host has no CUDA GPU; all GPU runtime/memory figures are estimates only until Owner executes the research notebooks on Kaggle.",
+  "kaggle_install_dependencies": [
+    "numpy==2.5.5",
+    "pandas==2.3.3",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "torch==2.13.0",
+    "mitra-finetune==0.3.0",
+    "autogluon.tabular[mitra]==1.6.4",
+    "tabarena==0.1.0",
+    "tabicl==2.2.1",
+    "lifelines==0.30.3"
+  ],
+  "kaggle_setup_instructions": {
+    "mechanism": "Kaggle Notebook Settings -> Install dependencies",
+    "note": "No runtime package installation commands or custom dependency bundles are present in generated notebooks.",
+    "requirements_list": [
+      "numpy==2.5.5",
+      "pandas==2.3.3",
+      "scipy==1.18.1",
+      "scikit-learn==1.9.1",
+      "torch==2.13.0",
+      "mitra-finetune==0.3.0",
+      "autogluon.tabular[mitra]==1.6.4",
+      "tabarena==0.1.0",
+      "tabicl==2.2.1",
+      "lifelines==0.30.3"
+    ]
+  },
+  "local_cpu_isolated_environment": {
+    "install_commands_documented": [
+      "uv venv --python /home/paogia/.local/bin/python3.12 experiments/local/m8b/venv_cpu",
+      "uv pip install --python experiments/local/m8b/venv_cpu/bin/python 'numpy==2.5.5' 'pandas==2.3.3' 'scipy==1.18.1' 'scikit-learn>=1.9,<1.10' 'scikit-survival==0.28.0' 'catboost==1.2.10' 'xgboost-cpu==3.5.0' 'pytest==9.2.0'"
+    ],
+    "isolated_from_main_accepted_venv": true,
+    "main_accepted_venv_unchanged": true,
+    "main_venv_packages_reference": {
+      "lifelines": "0.30.3",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "python": "3.13.7",
+      "scipy": "1.18.1",
+      "xgboost-cpu": "3.5.0"
+    },
+    "packages": {
+      "catboost": "1.2.10",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "scikit-learn": "1.9.1",
+      "scikit-survival": "0.28.0",
+      "scipy": "1.18.1",
+      "xgboost-cpu": "3.5.0"
+    },
+    "purpose": "isolated local CPU recovery for CatBoost/RSF/ExtraSurvivalTrees complementary candidates; main accepted .venv unchanged",
+    "python_executable": "experiments/local/m8b/venv_cpu/bin/python",
+    "python_version": "3.12.12",
+    "verified_symbols": [
+      "sksurv.ensemble.RandomSurvivalForest",
+      "sksurv.ensemble.ExtraSurvivalTrees",
+      "catboost.CatBoostRegressor(loss_function='Cox'/'SurvivalAft')"
+    ]
+  },
+  "milestone": "M8B.1",
+  "pinned_packages": {
+    "autogluon.tabular": "1.6.4",
+    "lifelines": "0.30.3",
+    "mitra-finetune": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "tabarena": "0.1.0",
+    "tabicl": "2.2.1",
+    "torch": "2.13.0"
+  },
+  "python_requires": ">=3.11,<3.14",
+  "required_import_modules": [
+    "numpy",
+    "pandas",
+    "scipy",
+    "sklearn",
+    "torch",
+    "mitra_finetune",
+    "tabicl",
+    "autogluon",
+    "lifelines"
+  ],
+  "runtime_verification": {
+    "bf16_or_flash_attention_assumed": false,
+    "cpu_fallback_prohibited_for_gpu_notebooks": true,
+    "custom_dependency_bundles": false,
+    "detect_actual_gpu_name_compute_capability_and_memory": true,
+    "fail_loud_on_missing_or_version_mismatch": true,
+    "internet_required_during_execution": false,
+    "require_cuda_for_gpu_research_notebooks": true,
+    "runtime_pip_install_commands_present": false,
+    "verify_loaded_module_versions_at_startup": true,
+    "verify_package_distribution_versions_at_startup": true,
+    "verify_python_version_range_at_startup": true
+  },
+  "schema_version": "m8b-gpu-dependency-manifest-v1",
+  "verification_status": {
+    "gpu_runtime_and_memory_estimates_unverified": true,
+    "kaggle_gpu_environment_verified": false,
+    "local_cpu_isolated_environment_verified": true,
+    "local_gpu_environment_verified": false
+  }
+}

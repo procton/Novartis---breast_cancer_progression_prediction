@@ -207,6 +207,18 @@ def _build_parser() -> argparse.ArgumentParser:
     m7_parser.add_argument("--reports-dir", default="reports")
     m7_parser.add_argument("--config", default="configs/m7_domain_generalization.json")
     m7_parser.add_argument("--artifacts-root", default=None)
+
+    m8b_import_parser = subparsers.add_parser(
+        "m8b-import-results",
+        help="Checksum-verify and import an M8B research result bundle into ignored local artifacts.",
+    )
+    m8b_import_parser.add_argument("--bundle", required=True, help="Path to downloaded m8b research result bundle JSON.")
+    m8b_import_parser.add_argument("--checksum", default=None, help="Path to .sha256 sidecar (defaults to <bundle>.sha256).")
+    m8b_import_parser.add_argument("--destination", default="artifacts/m8b/imported")
+    m8b_import_parser.add_argument("--config", default="configs/m8b_gpu_research.json")
+    m8b_import_parser.add_argument("--allow-private-oof", action="store_true")
+    m8b_import_parser.add_argument("--private-oof-file", default=None)
+    m8b_import_parser.add_argument("--private-oof-sha256", default=None)
     return parser
 
 
@@ -432,6 +444,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         summary = aggregate_run_summary(result)
         print("K03 local inference complete:")
         print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+    if args.command == "m8b-import-results":
+        import json
+        from .m8b.results import ResultBundleError, import_result_bundle
+
+        try:
+            result = import_result_bundle(
+                args.bundle,
+                destination=args.destination,
+                checksum_path=args.checksum,
+                config_path=args.config,
+                allow_private_oof=bool(args.allow_private_oof),
+                private_oof_file=args.private_oof_file,
+                private_oof_sha256=args.private_oof_sha256,
+            )
+        except ResultBundleError as exc:
+            print(f"M8B result import failed: {exc}")
+            return 1
+        print("M8B research result bundle imported successfully:")
+        print(json.dumps(result["summary"], indent=2, sort_keys=True))
         return 0
     if args.command == "m7-campaign":
         from .modeling.m7_runner import run_m7_campaign
