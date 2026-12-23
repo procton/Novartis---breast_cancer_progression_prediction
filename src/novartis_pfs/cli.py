@@ -188,6 +188,17 @@ def _build_parser() -> argparse.ArgumentParser:
     k02_parser.add_argument("--validation-config", default="configs/m3_validation.json")
     k02_parser.add_argument("--output", default="artifacts/k02/local_submission.csv")
 
+    k03_parser = subparsers.add_parser(
+        "k03-infer",
+        help="Fit locked K03 three-component ensemble on development partition and generate validated local inference submission.",
+    )
+    k03_parser.add_argument("--data-root", default="data")
+    k03_parser.add_argument("--inference-root", default=None)
+    k03_parser.add_argument("--inference-split", default="test")
+    k03_parser.add_argument("--config", default="configs/k03_calibration.json")
+    k03_parser.add_argument("--validation-config", default="configs/m3_validation.json")
+    k03_parser.add_argument("--output", default="artifacts/k03/local_submission.csv")
+
     m7_parser = subparsers.add_parser(
         "m7-campaign",
         help="Run the M7 domain generalization and robust survival learning campaign.",
@@ -389,6 +400,37 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         summary = aggregate_run_summary(result)
         print("K02 local inference complete:")
+        print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+    if args.command == "k03-infer":
+        import json
+        from pathlib import Path
+
+        from .deployment.k03_pipeline import (
+            aggregate_run_summary,
+            load_k03_config,
+            load_validation_config_text_file,
+            run_k03_calibration,
+        )
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        k03_config, _ = load_k03_config(args.config)
+        _, _, _m3_sha = load_validation_config_text_file(
+            args.validation_config,
+            expected_sha256=str(k03_config["validation"]["m3_config_sha256"]),
+        )
+        validation_raw = Path(args.validation_config).read_text(encoding="utf-8")
+        result = run_k03_calibration(
+            data_root=args.data_root,
+            k03_config=k03_config,
+            validation_config_raw_text=validation_raw,
+            inference_root=args.inference_root or args.data_root,
+            inference_split=args.inference_split,
+            output_path=args.output,
+        )
+        summary = aggregate_run_summary(result)
+        print("K03 local inference complete:")
         print(json.dumps(summary, indent=2, sort_keys=True))
         return 0
     if args.command == "m7-campaign":

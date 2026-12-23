@@ -1,0 +1,1508 @@
+{
+  "accepted_m7_reference": {
+    "evidence_consistency_checks": {
+      "m7_ensemble_mean_primary_matches_config": true,
+      "m7_ensemble_primary_matches_config": true,
+      "m7_ensemble_worst_primary_matches_config": true,
+      "m7_ensemble_worst_scenario_matches_config": true
+    },
+    "expected_results": {
+      "clean_primary_c_index": 0.649927529242,
+      "clean_primary_exact": 0.649927529242,
+      "delta_versus_fixed_k02": 0.007061499988,
+      "delta_versus_fixed_k02_exact": 0.007061499987999986,
+      "ensemble_id": "ENS_K02_XGBCOX_RANK",
+      "fixed_k02_clean_primary": 0.642866029254,
+      "mean_stressed_c_index": 0.647185483631,
+      "mean_stressed_exact": 0.647185483631395,
+      "numerical_parity_tolerance": 1e-12,
+      "pairwise_bootstrap_vs_fixed_k02": {
+        "bootstrap_replicates": 2000,
+        "delta_ci_95_high": 0.01570538387919652,
+        "delta_ci_95_low": -0.0008208380910566859,
+        "observed_delta": 0.007061499987999986,
+        "seed": 3201
+      },
+      "worst_stress_scenario": "S05d_longitudinal_absent",
+      "worst_stressed_c_index": 0.642222758886,
+      "worst_stressed_exact": 0.6422227588859797
+    },
+    "source_evidence_paths": {
+      "cv_results": "reports/m7_cv_results.json",
+      "ensemble_pilot": "reports/m7_ensemble_pilot.json",
+      "paired_comparisons": "reports/m7_paired_comparisons.json",
+      "robustness_results": "reports/m7_robustness_results.json"
+    }
+  },
+  "candidate_id": "ENS_K02_XGBCOX_RANK",
+  "component_config_verification": {
+    "all_components_match_accepted_m7_config": true,
+    "components": {
+      "component_a_aft_ecog": {
+        "augmentation_plan": {
+          "k03_value": "clean",
+          "m7_value": "clean",
+          "match": true
+        },
+        "blocks": {
+          "k03_value": [
+            "clinical_baseline",
+            "ecog"
+          ],
+          "m7_value": [
+            "clinical_baseline",
+            "ecog"
+          ],
+          "match": true
+        },
+        "candidate_id": {
+          "k03_value": "REF_K02_AFT_ECOG_CLEAN",
+          "m7_value": "REF_K02_AFT_ECOG_CLEAN",
+          "match": true
+        },
+        "family": {
+          "k03_value": "xgboost_aft",
+          "m7_value": "xgboost_aft",
+          "match": true
+        },
+        "feature_space": {
+          "k03_value": null,
+          "m7_value": null,
+          "match": true
+        },
+        "model_kind": {
+          "k03_value": "xgboost_aft",
+          "m7_value": "xgboost_aft",
+          "match": true
+        },
+        "model_params": {
+          "k03_value": {
+            "aft_loss_distribution": "normal",
+            "aft_loss_distribution_scale": 1.0,
+            "colsample_bytree": 0.8,
+            "device": "cpu",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 5.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "seed": 0,
+            "subsample": 0.8,
+            "tree_method": "hist",
+            "verbosity": 0
+          },
+          "m7_value": {
+            "aft_loss_distribution": "normal",
+            "aft_loss_distribution_scale": 1.0,
+            "colsample_bytree": 0.8,
+            "device": "cpu",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 5.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "seed": 0,
+            "subsample": 0.8,
+            "tree_method": "hist",
+            "verbosity": 0
+          },
+          "match": true
+        },
+        "policy": {
+          "k03_value": "clinical_value_focused",
+          "m7_value": "clinical_value_focused",
+          "match": true
+        },
+        "training_mode": {
+          "k03_value": "clean",
+          "m7_value": "clean",
+          "match": true
+        }
+      },
+      "component_b_xgbcox_ecog": {
+        "augmentation_plan": {
+          "k03_value": "clean",
+          "m7_value": "clean",
+          "match": true
+        },
+        "blocks": {
+          "k03_value": [
+            "clinical_baseline",
+            "ecog"
+          ],
+          "m7_value": [
+            "clinical_baseline",
+            "ecog"
+          ],
+          "match": true
+        },
+        "candidate_id": {
+          "k03_value": "M7_XGBCOX_ECOG_CLEAN",
+          "m7_value": "M7_XGBCOX_ECOG_CLEAN",
+          "match": true
+        },
+        "family": {
+          "k03_value": "xgboost_cox",
+          "m7_value": "xgboost_cox",
+          "match": true
+        },
+        "feature_space": {
+          "k03_value": null,
+          "m7_value": null,
+          "match": true
+        },
+        "model_kind": {
+          "k03_value": "xgboost_cox",
+          "m7_value": "xgboost_cox",
+          "match": true
+        },
+        "model_params": {
+          "k03_value": {
+            "colsample_bytree": 0.8,
+            "device": "cpu",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 10.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "reg_alpha": 0.0,
+            "reg_lambda": 10.0,
+            "seed": 0,
+            "subsample": 0.8,
+            "tree_method": "hist",
+            "verbosity": 0
+          },
+          "m7_value": {
+            "colsample_bytree": 0.8,
+            "device": "cpu",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 10.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "reg_alpha": 0.0,
+            "reg_lambda": 10.0,
+            "seed": 0,
+            "subsample": 0.8,
+            "tree_method": "hist",
+            "verbosity": 0
+          },
+          "match": true
+        },
+        "policy": {
+          "k03_value": "clinical_value_focused",
+          "m7_value": "clinical_value_focused",
+          "match": true
+        },
+        "training_mode": {
+          "k03_value": "clean",
+          "m7_value": "clean",
+          "match": true
+        }
+      },
+      "component_c_rank_transfer": {
+        "augmentation_plan": {
+          "k03_value": "clean",
+          "m7_value": "clean",
+          "match": true
+        },
+        "blocks": {
+          "k03_value": null,
+          "m7_value": null,
+          "match": true
+        },
+        "candidate_id": {
+          "k03_value": "M7_RANK_TRANSFER_CLEAN",
+          "m7_value": "M7_RANK_TRANSFER_CLEAN",
+          "match": true
+        },
+        "family": {
+          "k03_value": "pairwise_ranking",
+          "m7_value": "pairwise_ranking",
+          "match": true
+        },
+        "feature_space": {
+          "k03_value": "F_SHARED_TRANSFER_V2",
+          "m7_value": "F_SHARED_TRANSFER_V2",
+          "match": true
+        },
+        "model_kind": {
+          "k03_value": "pairwise_ranking",
+          "m7_value": "pairwise_ranking",
+          "match": true
+        },
+        "model_params": {
+          "k03_value": {
+            "l2": 1.0,
+            "max_iter": 400
+          },
+          "m7_value": {
+            "l2": 1.0,
+            "max_iter": 400
+          },
+          "match": true
+        },
+        "policy": {
+          "k03_value": "clinical_value_focused",
+          "m7_value": "clinical_value_focused",
+          "match": true
+        },
+        "training_mode": {
+          "k03_value": "clean",
+          "m7_value": "clean",
+          "match": true
+        }
+      }
+    }
+  },
+  "date": "2026-12-23",
+  "ensemble_id": "ENS_K02_XGBCOX_RANK",
+  "execution": {
+    "local_checkpoint_root": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/artifacts/m7/m7-33d263d3d59c027d",
+    "wall_seconds": 35.37396254600026
+  },
+  "k03_config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+  "m7_config_sha256": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+  "m7_experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+  "paired_bootstrap_vs_fixed_k02": {
+    "accepted_m7_bootstrap": {
+      "bootstrap_delta_ci_95_high": 0.01570538387919652,
+      "bootstrap_delta_ci_95_low": -0.0008208380910566859,
+      "bootstrap_delta_mean": 0.0072004108269672785,
+      "bootstrap_delta_sd": 0.004063835166407233,
+      "bootstrap_probability_delta_gt_zero": 0.962,
+      "candidate": "ENS_K02_XGBCOX_RANK",
+      "champion": "REF_K02_AFT_ECOG_CLEAN",
+      "direction": "candidate_minus_champion",
+      "observed_primary_delta": 0.007061499987999986
+    },
+    "bootstrap_replicates": 2000,
+    "common_weights_across_models_and_repeats": true,
+    "comparison": {
+      "bootstrap_delta_ci_95_high": 0.01570538387919652,
+      "bootstrap_delta_ci_95_low": -0.0008208380910566859,
+      "bootstrap_delta_mean": 0.0072004108269672785,
+      "bootstrap_delta_sd": 0.004063835166407233,
+      "bootstrap_probability_delta_gt_zero": 0.962,
+      "candidate": "ENS_K02_XGBCOX_RANK",
+      "champion": "REF_K02_AFT_ECOG_CLEAN",
+      "direction": "candidate_minus_champion",
+      "observed_primary_delta": 0.007061499987999986
+    },
+    "fixed_oof_resampling_not_refitting_or_selection": true,
+    "limitations": [
+      "Fixed-OOF-prediction resampling does not include model refitting, hyperparameter-selection or preprocessing-estimation uncertainty.",
+      "Repeated folds overlap and bootstrap resamples cannot make repeated-fold scores independent.",
+      "Intervals do not address trial transportability, measurement shift, model misspecification or residual confounding.",
+      "Confirmation partition is excluded from development resampling.",
+      "Bootstrap intervals are descriptive uncertainty summaries, not causal or clinical evidence."
+    ],
+    "reproduction_diffs": {
+      "bootstrap_delta_ci_95_high": {
+        "abs_diff": 0.0,
+        "accepted_m7": 0.01570538387919652,
+        "reproduced": 0.01570538387919652
+      },
+      "bootstrap_delta_ci_95_low": {
+        "abs_diff": 0.0,
+        "accepted_m7": -0.0008208380910566859,
+        "reproduced": -0.0008208380910566859
+      },
+      "bootstrap_delta_mean": {
+        "abs_diff": 0.0,
+        "accepted_m7": 0.0072004108269672785,
+        "reproduced": 0.0072004108269672785
+      },
+      "bootstrap_probability_delta_gt_zero": {
+        "abs_diff": 0.0,
+        "accepted_m7": 0.962,
+        "reproduced": 0.962
+      },
+      "observed_primary_delta": {
+        "abs_diff": 0.0,
+        "accepted_m7": 0.007061499987999986,
+        "reproduced": 0.007061499987999986
+      }
+    },
+    "seed": 3201,
+    "skipped_degenerate_replicates": 0,
+    "status": "PASS",
+    "valid_replicates": 2000
+  },
+  "production_fit": {
+    "runtime_seconds": 6.293821410001328,
+    "summary": {
+      "candidate_id": "ENS_K02_XGBCOX_RANK",
+      "component_inference_stats": {
+        "component_a_aft_ecog": {
+          "encoded_feature_count": 39,
+          "normalized_prediction_max": 0.9774127310061602,
+          "normalized_prediction_min": 0.23613963039014374,
+          "normalized_predictions_finite": true,
+          "raw_feature_count": 30,
+          "raw_prediction_max": -241.19361877441406,
+          "raw_prediction_min": -1074.9952392578125
+        },
+        "component_b_xgbcox_ecog": {
+          "encoded_feature_count": 39,
+          "normalized_prediction_max": 0.9856262833675564,
+          "normalized_prediction_min": 0.4856262833675565,
+          "normalized_predictions_finite": true,
+          "raw_feature_count": 30,
+          "raw_prediction_max": 2.8888988494873047,
+          "raw_prediction_min": 0.9611124396324158
+        },
+        "component_c_rank_transfer": {
+          "encoded_feature_count": 151,
+          "normalized_prediction_max": 0.9948665297741273,
+          "normalized_prediction_min": 0.10369609856262833,
+          "normalized_predictions_finite": true,
+          "raw_feature_count": 146,
+          "raw_prediction_max": 0.9852721835632194,
+          "raw_prediction_min": -0.4372573430385839
+        }
+      },
+      "component_order": [
+        "component_a_aft_ecog",
+        "component_b_xgbcox_ecog",
+        "component_c_rank_transfer"
+      ],
+      "component_summaries": {
+        "component_a_aft_ecog": {
+          "blocks": [
+            "clinical_baseline",
+            "ecog"
+          ],
+          "component_id": "component_a_aft_ecog",
+          "encoded_feature_count": 39,
+          "encoded_feature_names_sha256": "464fa9c275c65de6417be92fd745ae5e0ed98e64e9ad476f02a188eb87ea4a96",
+          "encoded_training_matrix_sha256": "77e81d81699b47b8eade43c64af73ee7efac1028b21c5ac2bdc5e282529531b6",
+          "family": "xgboost_aft",
+          "feature_space": null,
+          "m7_candidate_id": "REF_K02_AFT_ECOG_CLEAN",
+          "model_diagnostics": {
+            "aft_loss_distribution": "normal",
+            "aft_loss_distribution_scale": 1.0,
+            "build_use_cuda": false,
+            "convergence_status": "completed_fixed_rounds",
+            "device": "cpu",
+            "early_stopping_used": false,
+            "fixed_train_budget_no_early_stopping": true,
+            "label_bound_convention": "lower=observed follow-up tau; upper=tau for events and +inf for right-censored",
+            "library": "xgboost-cpu",
+            "library_version": "3.5.0",
+            "model_params": {
+              "colsample_bytree": 0.8,
+              "eta": 0.05,
+              "max_depth": 2,
+              "min_child_weight": 5.0,
+              "nthread": 2,
+              "reg_alpha": 0.0,
+              "reg_lambda": 1.0,
+              "seed": 0,
+              "subsample": 0.8
+            },
+            "model_version": "m6-survival-models-v1",
+            "n_censored": 459,
+            "n_events": 515,
+            "n_features": 39,
+            "n_rows": 974,
+            "num_boost_round": 100,
+            "objective": "survival:aft",
+            "prediction_semantics": "native AFT predicts survival time; risk = negative predicted survival time; higher = greater progression risk",
+            "time_offset_days": 99.0,
+            "time_transform": "tau = PROGRESSDAY - 99",
+            "tree_method": "hist",
+            "warnings": [],
+            "wrapper_version": "m4-models-v1"
+          },
+          "model_fingerprint": "082de1fdd83ef7eadcfcea20608b9d9f7a5799e3d0caf024fba0959a762749b6",
+          "model_kind": "xgboost_aft",
+          "model_params": {
+            "aft_loss_distribution": "normal",
+            "aft_loss_distribution_scale": 1.0,
+            "colsample_bytree": 0.8,
+            "config_id": "REF_K02_AFT_ECOG_CLEAN_fixed",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 5.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "objective": "survival:aft",
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "seed": 0,
+            "subsample": 0.8,
+            "time_offset_days": 99.0
+          },
+          "normalizer_metadata": {
+            "fitted_on_training_only": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "method": "training_reference_empirical_cdf_midrank",
+            "monotonic_nondecreasing": true,
+            "reference_max": -54.02820587158203,
+            "reference_mean": -843.1847238716894,
+            "reference_min": -2824.1357421875,
+            "reference_size": 974
+          },
+          "policy": "clinical_value_focused",
+          "raw_feature_count": 30,
+          "training_reference_fingerprint": "f7e4c4d45ec84c2874047d04c997f035e932a910896fed67e964d114b23fe74a",
+          "training_reference_stats": {
+            "count": 974,
+            "max": -54.02820587158203,
+            "mean": -843.1847238716894,
+            "min": -2824.1357421875,
+            "sha256_float64_little_endian_training_order": "f7e4c4d45ec84c2874047d04c997f035e932a910896fed67e964d114b23fe74a",
+            "std_ddof0": 360.5050415099892,
+            "ties_present": true,
+            "unique_count": 918
+          }
+        },
+        "component_b_xgbcox_ecog": {
+          "blocks": [
+            "clinical_baseline",
+            "ecog"
+          ],
+          "component_id": "component_b_xgbcox_ecog",
+          "encoded_feature_count": 39,
+          "encoded_feature_names_sha256": "464fa9c275c65de6417be92fd745ae5e0ed98e64e9ad476f02a188eb87ea4a96",
+          "encoded_training_matrix_sha256": "77e81d81699b47b8eade43c64af73ee7efac1028b21c5ac2bdc5e282529531b6",
+          "family": "xgboost_cox",
+          "feature_space": null,
+          "m7_candidate_id": "M7_XGBCOX_ECOG_CLEAN",
+          "model_diagnostics": {
+            "build_use_cuda": false,
+            "convergence_status": "completed_fixed_rounds",
+            "device": "cpu",
+            "early_stopping_used": false,
+            "fixed_train_budget_no_early_stopping": true,
+            "label_convention": "positive label = observed event time; negative label = right-censored time",
+            "library": "xgboost-cpu",
+            "library_version": "3.5.0",
+            "model_params": {
+              "colsample_bytree": 0.8,
+              "eta": 0.05,
+              "max_depth": 2,
+              "min_child_weight": 10.0,
+              "nthread": 2,
+              "reg_alpha": 0.0,
+              "reg_lambda": 10.0,
+              "seed": 0,
+              "subsample": 0.8
+            },
+            "n_features": 39,
+            "n_rows": 974,
+            "num_boost_round": 100,
+            "objective": "survival:cox",
+            "prediction_scale": "hazard ratio scale exp(margin); higher = greater progression risk",
+            "tree_method": "hist",
+            "warnings": [],
+            "wrapper_version": "m4-models-v1"
+          },
+          "model_fingerprint": "1728a0f470f50f15451f4e6b72333a9de9c214f6109efa8e4e84b48972b329a7",
+          "model_kind": "xgboost_cox",
+          "model_params": {
+            "colsample_bytree": 0.8,
+            "config_id": "M7_XGBCOX_ECOG_CLEAN_fixed",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 10.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "objective": "survival:cox",
+            "reg_alpha": 0.0,
+            "reg_lambda": 10.0,
+            "seed": 0,
+            "subsample": 0.8
+          },
+          "normalizer_metadata": {
+            "fitted_on_training_only": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "method": "training_reference_empirical_cdf_midrank",
+            "monotonic_nondecreasing": true,
+            "reference_max": 4.569609642028809,
+            "reference_mean": 1.1225334422115918,
+            "reference_min": 0.3457587659358978,
+            "reference_size": 974
+          },
+          "policy": "clinical_value_focused",
+          "raw_feature_count": 30,
+          "training_reference_fingerprint": "51434583d7f5c18cce428d9be30490d41c10d425203e42c254994946fc67c03e",
+          "training_reference_stats": {
+            "count": 974,
+            "max": 4.569609642028809,
+            "mean": 1.1225334422115918,
+            "min": 0.3457587659358978,
+            "sha256_float64_little_endian_training_order": "51434583d7f5c18cce428d9be30490d41c10d425203e42c254994946fc67c03e",
+            "std_ddof0": 0.5427003133530508,
+            "ties_present": true,
+            "unique_count": 892
+          }
+        },
+        "component_c_rank_transfer": {
+          "blocks": [],
+          "component_id": "component_c_rank_transfer",
+          "encoded_feature_count": 151,
+          "encoded_feature_names_sha256": "89b5dd847344491ffa3a764fc722c1c3840e5475b1e968681992ca01aeca4ade",
+          "encoded_training_matrix_sha256": "2aeb3002b78ddbbbceba5a6692fcdba6f4bd97eb6dc09739dfdce19e39003bd3",
+          "family": "pairwise_ranking",
+          "feature_space": "F_SHARED_TRANSFER_V2",
+          "m7_candidate_id": "M7_RANK_TRANSFER_CLEAN",
+          "model_diagnostics": {
+            "convergence_status": "converged",
+            "iterations": 14,
+            "l2": 1.0,
+            "library": "numpy_scipy_pairwise_ranking",
+            "library_version": "m6-survival-models-v1",
+            "model_version": "m6-survival-models-v1",
+            "n_features": 151,
+            "n_pairs": 306938,
+            "n_rows": 974,
+            "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2",
+            "optimizer_success": true,
+            "pair_construction": "all exact oracle-comparable training pairs; deterministic row-major order; no sampling",
+            "pair_weighting": "uniform_unweighted_official_metric_pairs",
+            "prediction_scale": "linear risk score; higher = greater progression risk"
+          },
+          "model_fingerprint": "da15257c29df2626e76e70b5aca70cd5e0c09beea10745f1f7b051adc1f1a763",
+          "model_kind": "pairwise_ranking",
+          "model_params": {
+            "config_id": "M7_RANK_TRANSFER_CLEAN_fixed",
+            "l2": 1.0,
+            "max_iter": 400,
+            "n_features": 151,
+            "n_pairs": 306938,
+            "objective": "pairwise_survival_ranking_mean_softplus",
+            "pair_weighting": "uniform_unweighted_official_metric_pairs"
+          },
+          "normalizer_metadata": {
+            "fitted_on_training_only": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "method": "training_reference_empirical_cdf_midrank",
+            "monotonic_nondecreasing": true,
+            "reference_max": 1.4294148401938302,
+            "reference_mean": -6.747967459734011e-17,
+            "reference_min": -1.6217779741083669,
+            "reference_size": 974
+          },
+          "policy": "clinical_value_focused",
+          "raw_feature_count": 146,
+          "training_reference_fingerprint": "450c73062846dadab8fe3c3fe4f96d3c9a993faaac20000a377364b90d856a50",
+          "training_reference_stats": {
+            "count": 974,
+            "max": 1.4294148401938302,
+            "mean": -6.747967459734011e-17,
+            "min": -1.6217779741083669,
+            "sha256_float64_little_endian_training_order": "450c73062846dadab8fe3c3fe4f96d3c9a993faaac20000a377364b90d856a50",
+            "std_ddof0": 0.38038195438132694,
+            "ties_present": false,
+            "unique_count": 974
+          }
+        }
+      },
+      "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+      "development_patients": 974,
+      "ensemble": {
+        "equal_weights": true,
+        "higher_is_higher_risk": true,
+        "method": "equal_weight_average_of_training_reference_ecdf_midrank_normalized_component_risks",
+        "normalization": {
+          "fit_on_test_or_validation_data": false,
+          "formula": "F(r) = (number of reference scores below r + 0.5 * number of reference scores equal to r) / number of reference scores",
+          "higher_is_higher_risk": true,
+          "method": "training_reference_empirical_cdf_midrank",
+          "reference": "each component clean model predictions on the same authorized training partition (frozen development partition for production fit)"
+        },
+        "weights": {
+          "component_a_aft_ecog": 0.3333333333333333,
+          "component_b_xgbcox_ecog": 0.3333333333333333,
+          "component_c_rank_transfer": 0.3333333333333333
+        }
+      },
+      "ensemble_id": "ENS_K02_XGBCOX_RANK",
+      "ensemble_prediction_stats": {
+        "finite": true,
+        "max": 0.9770704996577687,
+        "mean": 0.6160164271047227,
+        "min": 0.2785763175906913,
+        "normalized_risk_in_unit_interval": true,
+        "unique_count": 6
+      },
+      "inference_patients": 6,
+      "pipeline_version": "k03-pipeline-v1",
+      "sample_submission_summary": {
+        "assumed_row_count": false,
+        "ids_match_test": true,
+        "row_count": 6,
+        "sample_order_matches_test": true,
+        "sample_submission_present": true,
+        "validated": true
+      },
+      "split_fingerprints_verified": true,
+      "starting_checkpoint": "ab03bcc2cb661a1e32278737f254800d61f0da33",
+      "submission_path": null,
+      "submission_summary": {
+        "columns_exact": true,
+        "ids_exact_string_preserved": true,
+        "ids_match_test": true,
+        "ids_unique": true,
+        "predictions_boolean_rejected": true,
+        "predictions_complex_rejected": true,
+        "predictions_finite_numeric": true,
+        "predictions_normalized_risk_in_unit_interval": true,
+        "row_count": 6,
+        "row_order_matches_input": true,
+        "validation_only_without_write": true
+      },
+      "training_target_counts": {
+        "censored": 459,
+        "events": 515,
+        "n_patients": 974
+      }
+    }
+  },
+  "reproduced_ensemble": {
+    "all_15_outer_folds_complete": true,
+    "checkpoint_and_evidence_diff": {
+      "max_ensemble_fold_c_index_diff": 0.0,
+      "max_ensemble_scenario_fold_c_index_diff": 0.0,
+      "tolerance": 1e-12
+    },
+    "clean_primary_c_index": 0.649927529242,
+    "component_refit_reproduction": {
+      "M7_RANK_TRANSFER_CLEAN": {
+        "c_index_max_abs_diff": 0.0,
+        "fold_details": [
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6319190346438303,
+            "m7_evidence_c_index": 0.6319190346438303,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6319190346438303,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6558939969297891,
+            "m7_evidence_c_index": 0.6558939969297891,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6558939969297891,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6557200761022417,
+            "m7_evidence_c_index": 0.6557200761022417,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6557200761022417,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6463843321057917,
+            "m7_evidence_c_index": 0.6463843321057917,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6463843321057917,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6051902242378433,
+            "m7_evidence_c_index": 0.6051902242378433,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6051902242378433,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6259376691671178,
+            "m7_evidence_c_index": 0.6259376691671178,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6259376691671178,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6477674269193704,
+            "m7_evidence_c_index": 0.6477674269193704,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6477674269193704,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6125316559104649,
+            "m7_evidence_c_index": 0.6125316559104649,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6125316559104649,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6312032630863358,
+            "m7_evidence_c_index": 0.6312032630863358,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6312032630863358,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6366562208859151,
+            "m7_evidence_c_index": 0.6366562208859151,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6366562208859151,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6527398861953387,
+            "m7_evidence_c_index": 0.6527398861953387,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6527398861953387,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6247588424437299,
+            "m7_evidence_c_index": 0.6247588424437299,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6247588424437299,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6134151329243354,
+            "m7_evidence_c_index": 0.6134151329243354,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6134151329243354,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6170843210294615,
+            "m7_evidence_c_index": 0.6170843210294615,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6170843210294615,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.5905604719764012,
+            "m7_evidence_c_index": 0.5905604719764012,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.5905604719764012,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          }
+        ],
+        "passed": true,
+        "prediction_max_abs_diff": 0.0,
+        "refit_folds": 15,
+        "tolerance": 1e-12,
+        "train_ref_max_abs_diff": 0.0
+      },
+      "M7_XGBCOX_ECOG_CLEAN": {
+        "c_index_max_abs_diff": 0.0,
+        "fold_details": [
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6291553133514987,
+            "m7_evidence_c_index": 0.6291553133514987,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6291553133514987,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6448654762866607,
+            "m7_evidence_c_index": 0.6448654762866607,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6448654762866607,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.66196542311192,
+            "m7_evidence_c_index": 0.66196542311192,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.66196542311192,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.668814864412454,
+            "m7_evidence_c_index": 0.668814864412454,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.668814864412454,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6241706559166876,
+            "m7_evidence_c_index": 0.6241706559166876,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6241706559166876,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6369576985538629,
+            "m7_evidence_c_index": 0.6369576985538629,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6369576985538629,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6623835528429168,
+            "m7_evidence_c_index": 0.6623835528429168,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6623835528429168,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6144514337063965,
+            "m7_evidence_c_index": 0.6144514337063965,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6144514337063965,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6428874915023793,
+            "m7_evidence_c_index": 0.6428874915023793,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6428874915023793,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6449563818074023,
+            "m7_evidence_c_index": 0.6449563818074023,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6449563818074023,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6643541975212409,
+            "m7_evidence_c_index": 0.6643541975212409,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6643541975212409,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6414389067524116,
+            "m7_evidence_c_index": 0.6414389067524116,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6414389067524116,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6292842535787321,
+            "m7_evidence_c_index": 0.6292842535787321,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6292842535787321,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6265238740264139,
+            "m7_evidence_c_index": 0.6265238740264139,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6265238740264139,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6248630425621576,
+            "m7_evidence_c_index": 0.6248630425621576,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6248630425621576,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          }
+        ],
+        "passed": true,
+        "prediction_max_abs_diff": 0.0,
+        "refit_folds": 15,
+        "tolerance": 1e-12,
+        "train_ref_max_abs_diff": 0.0
+      },
+      "REF_K02_AFT_ECOG_CLEAN": {
+        "c_index_max_abs_diff": 0.0,
+        "fold_details": [
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6159595173219151,
+            "m7_evidence_c_index": 0.6159595173219151,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6159595173219151,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.644905873798174,
+            "m7_evidence_c_index": 0.644905873798174,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.644905873798174,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6587807097361238,
+            "m7_evidence_c_index": 0.6587807097361238,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6587807097361238,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6831687311683964,
+            "m7_evidence_c_index": 0.6831687311683964,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6831687311683964,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6099353321575544,
+            "m7_evidence_c_index": 0.6099353321575544,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6099353321575544,
+            "repeat_seed": 2027,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.648828396875725,
+            "m7_evidence_c_index": 0.648828396875725,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.648828396875725,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6728236427883071,
+            "m7_evidence_c_index": 0.6728236427883071,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6728236427883071,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6226615472592109,
+            "m7_evidence_c_index": 0.6226615472592109,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6226615472592109,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6529996600951734,
+            "m7_evidence_c_index": 0.6529996600951734,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6529996600951734,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6469467265181672,
+            "m7_evidence_c_index": 0.6469467265181672,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6469467265181672,
+            "repeat_seed": 2028,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6710967339621171,
+            "m7_evidence_c_index": 0.6710967339621171,
+            "outer_fold": 0,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6710967339621171,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6464228295819936,
+            "m7_evidence_c_index": 0.6464228295819936,
+            "outer_fold": 1,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6464228295819936,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6042535787321064,
+            "m7_evidence_c_index": 0.6042535787321064,
+            "outer_fold": 2,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6042535787321064,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.6286403657297663,
+            "m7_evidence_c_index": 0.6286403657297663,
+            "outer_fold": 3,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.6286403657297663,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          },
+          {
+            "c_index_abs_diff": 0.0,
+            "checkpoint_c_index": 0.635566793088917,
+            "m7_evidence_c_index": 0.635566793088917,
+            "outer_fold": 4,
+            "prediction_max_abs_diff": 0.0,
+            "refit_c_index": 0.635566793088917,
+            "repeat_seed": 2029,
+            "train_reference_max_abs_diff": 0.0
+          }
+        ],
+        "passed": true,
+        "prediction_max_abs_diff": 0.0,
+        "refit_folds": 15,
+        "tolerance": 1e-12,
+        "train_ref_max_abs_diff": 0.0
+      }
+    },
+    "delta_versus_fixed_k02": 0.007061499987999986,
+    "fixed_k02_clean_primary_c_index": 0.642866029254,
+    "fold_count": 15,
+    "fold_max_c_index": 0.6798269545560839,
+    "fold_min_c_index": 0.6232310838445808,
+    "fold_results": [
+      {
+        "c_index": 0.6370961463604515,
+        "censored": 94,
+        "checkpoint_ensemble_c_index": 0.6370961463604515,
+        "comparable_pairs": 12845,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6319190346438303,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6291553133514987,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6159595173219151
+        },
+        "events": 106,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6370961463604515,
+        "n_patients": 200,
+        "outer_fold": 0,
+        "repeat_index": 0,
+        "repeat_seed": 2027,
+        "split_fingerprint": "e1d85c95b41efbbcc27c84d9d702928de7c47476f53534a6d863da1ba02b3342"
+      },
+      {
+        "c_index": 0.664902641997253,
+        "censored": 92,
+        "checkpoint_ensemble_c_index": 0.664902641997253,
+        "comparable_pairs": 12377,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6558939969297891,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6448654762866607,
+          "REF_K02_AFT_ECOG_CLEAN": 0.644905873798174
+        },
+        "events": 104,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.664902641997253,
+        "n_patients": 196,
+        "outer_fold": 1,
+        "repeat_index": 0,
+        "repeat_seed": 2027,
+        "split_fingerprint": "cff7b28abd7cdc07f36e252964f44264fd58408a91b3eb1cf39e2cbe007e8d4f"
+      },
+      {
+        "c_index": 0.6762345934320456,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.6762345934320456,
+        "comparable_pairs": 12089,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6557200761022417,
+          "M7_XGBCOX_ECOG_CLEAN": 0.66196542311192,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6587807097361238
+        },
+        "events": 103,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6762345934320456,
+        "n_patients": 194,
+        "outer_fold": 2,
+        "repeat_index": 0,
+        "repeat_seed": 2027,
+        "split_fingerprint": "d917d4eb569f57cfd919f1fedf3e701b8b7508cc5d685d43d2959101a3d2d5ec"
+      },
+      {
+        "c_index": 0.6794024104452628,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.6794024104452628,
+        "comparable_pairs": 11948,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6463843321057917,
+          "M7_XGBCOX_ECOG_CLEAN": 0.668814864412454,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6831687311683964
+        },
+        "events": 101,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6794024104452628,
+        "n_patients": 192,
+        "outer_fold": 3,
+        "repeat_index": 0,
+        "repeat_seed": 2027,
+        "split_fingerprint": "f22a65b406ff2bb0dcbbaf749430c03dfd01cd0854319a07b5b3970c4edc291c"
+      },
+      {
+        "c_index": 0.6249265138154027,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.6249265138154027,
+        "comparable_pairs": 11907,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6051902242378433,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6241706559166876,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6099353321575544
+        },
+        "events": 101,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6249265138154027,
+        "n_patients": 192,
+        "outer_fold": 4,
+        "repeat_index": 0,
+        "repeat_seed": 2027,
+        "split_fingerprint": "35d685484f3995c8afaece24ef7f1d8d97b188e92a0b7d0df55d5ee6ef1bb3b1"
+      },
+      {
+        "c_index": 0.6460830562214832,
+        "censored": 94,
+        "checkpoint_ensemble_c_index": 0.6460830562214832,
+        "comparable_pairs": 12931,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6259376691671178,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6369576985538629,
+          "REF_K02_AFT_ECOG_CLEAN": 0.648828396875725
+        },
+        "events": 106,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6460830562214832,
+        "n_patients": 200,
+        "outer_fold": 0,
+        "repeat_index": 1,
+        "repeat_seed": 2028,
+        "split_fingerprint": "fb590502a9c70ae1d143d533440cf3781e783a2a1c6019d92e856021e2db6b54"
+      },
+      {
+        "c_index": 0.6737873433986509,
+        "censored": 92,
+        "checkpoint_ensemble_c_index": 0.6737873433986509,
+        "comparable_pairs": 12452,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6477674269193704,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6623835528429168,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6728236427883071
+        },
+        "events": 104,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6737873433986509,
+        "n_patients": 196,
+        "outer_fold": 1,
+        "repeat_index": 1,
+        "repeat_seed": 2028,
+        "split_fingerprint": "b7d4eebbb0028388da1274431a27006881d478e87ae6f9b87aa726e242bbbfa3"
+      },
+      {
+        "c_index": 0.6284617269830897,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.6284617269830897,
+        "comparable_pairs": 12241,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6125316559104649,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6144514337063965,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6226615472592109
+        },
+        "events": 103,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6284617269830897,
+        "n_patients": 194,
+        "outer_fold": 2,
+        "repeat_index": 1,
+        "repeat_seed": 2028,
+        "split_fingerprint": "62bc9b12531464647a2e0f3ce73b8c7eff0d61ce1d126ca6a792fcce5f600ee3"
+      },
+      {
+        "c_index": 0.652192386131883,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.652192386131883,
+        "comparable_pairs": 11768,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6312032630863358,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6428874915023793,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6529996600951734
+        },
+        "events": 101,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.652192386131883,
+        "n_patients": 192,
+        "outer_fold": 3,
+        "repeat_index": 1,
+        "repeat_seed": 2028,
+        "split_fingerprint": "c855b2b150bca848ec1b9adc86c5cf4d12347942d6f3fec32d0dae26df46ae9b"
+      },
+      {
+        "c_index": 0.6540188024053527,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.6540188024053527,
+        "comparable_pairs": 11807,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6366562208859151,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6449563818074023,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6469467265181672
+        },
+        "events": 101,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6540188024053527,
+        "n_patients": 192,
+        "outer_fold": 4,
+        "repeat_index": 1,
+        "repeat_seed": 2028,
+        "split_fingerprint": "18acbe8d30dcfb2428e2d0617222b3def51aaa9326404625502456388f72a8f4"
+      },
+      {
+        "c_index": 0.6798269545560839,
+        "censored": 94,
+        "checkpoint_ensemble_c_index": 0.6798269545560839,
+        "comparable_pairs": 12829,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6527398861953387,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6643541975212409,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6710967339621171
+        },
+        "events": 106,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6798269545560839,
+        "n_patients": 200,
+        "outer_fold": 0,
+        "repeat_index": 2,
+        "repeat_seed": 2029,
+        "split_fingerprint": "4814c9c6e890bc68c64426a74840bee1dfe358edcdbe23ee62f172a5142f5f4c"
+      },
+      {
+        "c_index": 0.6515675241157556,
+        "censored": 92,
+        "checkpoint_ensemble_c_index": 0.6515675241157556,
+        "comparable_pairs": 12440,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6247588424437299,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6414389067524116,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6464228295819936
+        },
+        "events": 104,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6515675241157556,
+        "n_patients": 196,
+        "outer_fold": 1,
+        "repeat_index": 2,
+        "repeat_seed": 2029,
+        "split_fingerprint": "2c30b785c62da55012bf8a05d3586dd1e0a92c6b90a21af8475fcd9c3a111b85"
+      },
+      {
+        "c_index": 0.6232310838445808,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.6232310838445808,
+        "comparable_pairs": 12225,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6134151329243354,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6292842535787321,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6042535787321064
+        },
+        "events": 103,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6232310838445808,
+        "n_patients": 194,
+        "outer_fold": 2,
+        "repeat_index": 2,
+        "repeat_seed": 2029,
+        "split_fingerprint": "1be0b6b64d56e4cc201d1a92bba4594382b06797b90d7f1ec267edaffbe03980"
+      },
+      {
+        "c_index": 0.6313494751100576,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.6313494751100576,
+        "comparable_pairs": 11812,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.6170843210294615,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6265238740264139,
+          "REF_K02_AFT_ECOG_CLEAN": 0.6286403657297663
+        },
+        "events": 101,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6313494751100576,
+        "n_patients": 192,
+        "outer_fold": 3,
+        "repeat_index": 2,
+        "repeat_seed": 2029,
+        "split_fingerprint": "3ee7e81cd592e15b12334913ef025b9613d80b995271de599f3db9f9c375487d"
+      },
+      {
+        "c_index": 0.6258322798145807,
+        "censored": 91,
+        "checkpoint_ensemble_c_index": 0.6258322798145807,
+        "comparable_pairs": 11865,
+        "component_refit_c_indices": {
+          "M7_RANK_TRANSFER_CLEAN": 0.5905604719764012,
+          "M7_XGBCOX_ECOG_CLEAN": 0.6248630425621576,
+          "REF_K02_AFT_ECOG_CLEAN": 0.635566793088917
+        },
+        "events": 101,
+        "fresh_vs_checkpoint_prediction_max_abs_diff": 0.0,
+        "m7_c_index_abs_diff": 0.0,
+        "m7_evidence_c_index": 0.6258322798145807,
+        "n_patients": 192,
+        "outer_fold": 4,
+        "repeat_index": 2,
+        "repeat_seed": 2029,
+        "split_fingerprint": "3801041af3f4b4befe325da8a0311a65b386742f986ddd9bebcb36229bb932be"
+      }
+    ],
+    "fold_sd_ddof1": 0.021004403327,
+    "numerical_tolerances": {
+      "bootstrap_reproduction_vs_m7_evidence": 1e-09,
+      "component_fold_c_index_vs_checkpoint_and_m7_evidence": 1e-12,
+      "component_prediction_refit_vs_checkpoint": 1e-12,
+      "component_training_reference_refit_vs_checkpoint": 1e-12,
+      "ensemble_fold_c_index_vs_m7_evidence": 1e-12,
+      "ensemble_scenario_fold_c_index_vs_m7_evidence": 1e-12,
+      "rounded_reference_values_vs_exact_evidence": 1e-09
+    },
+    "pair_count_weighted_sensitivity": 0.650063202859,
+    "repeat_means": [
+      {
+        "fold_max_c_index": 0.6794024104452628,
+        "fold_min_c_index": 0.6249265138154027,
+        "mean_outer_fold_c_index": 0.65651246121,
+        "repeat_index": 0,
+        "repeat_seed": 2027,
+        "sd_outer_fold_c_index_ddof1": 0.024279480864
+      },
+      {
+        "fold_max_c_index": 0.6737873433986509,
+        "fold_min_c_index": 0.6284617269830897,
+        "mean_outer_fold_c_index": 0.650908663028,
+        "repeat_index": 1,
+        "repeat_seed": 2028,
+        "sd_outer_fold_c_index_ddof1": 0.016293452261
+      },
+      {
+        "fold_max_c_index": 0.6798269545560839,
+        "fold_min_c_index": 0.6232310838445808,
+        "mean_outer_fold_c_index": 0.642361463488,
+        "repeat_index": 2,
+        "repeat_seed": 2029,
+        "sd_outer_fold_c_index_ddof1": 0.023711093393
+      }
+    ]
+  },
+  "schema_version": "k03-fixed-config-cv-v1",
+  "starting_checkpoint": "ab03bcc2cb661a1e32278737f254800d61f0da33",
+  "status": "PASS",
+  "verification_version": "k03-verification-v1"
+}
