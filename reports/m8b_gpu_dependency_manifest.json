@@ -1,4 +1,18 @@
 {
+  "additional_kaggle_install_dependencies": [
+    "mitra-finetune==0.3.0",
+    "autogluon.tabular[mitra]==1.6.4",
+    "tabarena==0.1.0",
+    "tabicl==2.2.1",
+    "lifelines==0.30.3"
+  ],
+  "additional_packages": {
+    "autogluon.tabular": "1.6.4",
+    "lifelines": "0.30.3",
+    "mitra-finetune": "0.3.0",
+    "tabarena": "0.1.0",
+    "tabicl": "2.2.1"
+  },
   "blocked_or_conditional_packages": {
     "blocked_model_packages": {
       "tabdpt": {
@@ -23,75 +37,151 @@
     "installed_by_default": false,
     "note": "Do not install/import blocked packages in the default research notebooks; approval requires an explicit dependency/attachment update and provenance gate."
   },
+  "compatibility_evidence": {
+    "direct_dependency_constraints": {
+      "autogluon.tabular[mitra]==1.6.4": "requires_python>=3.10,<3.14; numpy<2.6,>=1.25, scipy<1.19,>=1.5.4, pandas<2.4,>=2.0, scikit-learn<1.10,>=1.4, torch>=2.10,<2.14 for mitra extra; all satisfied",
+      "lifelines==0.30.3": "requires_python>=3.11; numpy>=1.14, scipy>=1.7, pandas<3.0,>=2.1; all satisfied",
+      "mitra-finetune==0.3.0": "requires_python>=3.11; numpy>=1.24, scikit-learn>=1.4, torch>=2.1; satisfied",
+      "numpy==2.1.3": "requires_python>=3.10; cp313 manylinux x86_64 wheel available",
+      "pandas==2.3.3": "requires_python>=3.9; numpy>=1.26 for Python>=3.12; satisfied by numpy 2.1.3",
+      "scikit-learn==1.6.1": "requires_python>=3.9; numpy>=1.19.5, scipy>=1.6.0, joblib>=1.2, threadpoolctl>=3.1; all satisfied",
+      "scipy==1.16.3": "requires_python>=3.11; numpy<2.6,>=1.25.2; satisfied by numpy 2.1.3",
+      "tabarena==0.1.0": "requires_python>=3.11,<3.14; autogluon.tabular<1.7,>=1.6, autogluon.core[ray]<1.7,>=1.6; resolves cleanly with proposed pins",
+      "tabicl==2.2.1": "requires_python>=3.10; torch>=2.2, scikit-learn>=1.3, einops>=0.7, tokenizers>=0.20; satisfied; top-level module does not expose __version__",
+      "torch==2.11.0+cu130": "requires_python>=3.10; cp313 linux x86_64 wheel metadata Version 2.11.0+cu130; CUDA toolkit 13.0.2 deps; no BF16/FlashAttention requirement"
+    },
+    "external_owner_observed_gpu_evidence": {
+      "fresh_process_import_and_cuda_tensor_operation": "REPORTED_SUCCESSFUL",
+      "gpu": "NVIDIA Tesla T4",
+      "post_kernel_restart_failure_observed_before_m8b1b": "M8BRuntimeError: Research dependency version mismatch: numpy expected 2.5.5, installed 2.1.3",
+      "status": "OWNER_REPORTED_EXTERNAL_OBSERVATION_NOT_LOCAL_EXECUTION"
+    },
+    "platform": "x86_64-manylinux_2_28",
+    "python_version": "3.13",
+    "resolution_command": "UV_CACHE_DIR=/tmp/opencode/uvcache uv pip compile /tmp/opencode/m8b1b_requirements.in --python-version 3.13 --python-platform x86_64-manylinux_2_28 --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cu130 --no-header",
+    "resolution_status": "CLEAN_NO_CONFLICTS",
+    "resolved_package_count": 151,
+    "resolver": "uv pip compile",
+    "resolver_clean": true,
+    "selected_key_transitives": {
+      "autogluon-common": "1.6.4",
+      "autogluon-core": "1.6.4",
+      "autogluon-features": "1.6.4",
+      "autograd": "1.9.1",
+      "bencheval": "0.1.0",
+      "cuda-toolkit": "13.0.2",
+      "einops": "0.8.2",
+      "einx": "0.4.3",
+      "formulaic": "1.2.2",
+      "huggingface-hub": "1.33.0",
+      "joblib": "1.6.0",
+      "loguru": "0.8.0",
+      "omegaconf": "2.4.0",
+      "openml": "0.15.2",
+      "pyarrow": "26.0.1",
+      "ray": "2.58.2",
+      "safetensors": "0.8.0",
+      "threadpoolctl": "3.8.0",
+      "tokenizers": "0.23.3",
+      "transformers": "5.24.1",
+      "triton": "3.6.0"
+    },
+    "torch_wheel_metadata": {
+      "cuda_toolkit_pin": "13.0.2",
+      "filename": "torch-2.11.0+cu130-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "metadata_url": "https://download.pytorch.org/whl/cu130/torch-2.11.0%2Bcu130-cp313-cp313-manylinux_2_28_x86_64.whl.metadata",
+      "requires_python": ">=3.10",
+      "version": "2.11.0+cu130"
+    },
+    "verified_date": "2026-12-24",
+    "wheel_availability": {
+      "all_native_wheels_present": true,
+      "note": "numpy 2.1.3, pandas 2.3.3, scipy 1.16.3, scikit-learn 1.6.1 and torch 2.11.0+cu130 provide cp313 manylinux x86_64 wheels; additional packages ship pure-python wheels.",
+      "platform": "x86_64 Linux",
+      "python": "3.13"
+    }
+  },
   "compatibility_notes": [
-    "torch==2.13.0 satisfies autogluon.tabular[mitra]==1.6.4 (>=2.10,<2.14), mitra-finetune==0.3.0 (>=2.1) and tabicl==2.2.1 (>=2.2); do not assume local CPU torch 2.16.0+cpu on Kaggle GPU.",
-    "autogluon.tabular[mitra]==1.6.4 requires numpy<2.6, scipy<1.19, pandas<2.4, scikit-learn<1.10, torch>=2.10,<2.14; chosen pins satisfy all.",
-    "mitra-finetune==0.3.0 requires Python>=3.11, numpy>=1.24, scikit-learn>=1.4, torch>=2.1; pulls tabarena==0.1.0 for the official bagged runner.",
-    "tabicl==2.2.1 requires torch>=2.2, scikit-learn>=1.3, einops>=0.7, tokenizers>=0.20; FinetunedTabICLRegressor is available in the pinned package.",
-    "flash-attn is optional and not required; official Mitra fine-tuning falls back to torch scaled_dot_product_attention. Do not assume FlashAttention or BF16 support.",
-    "Do not assume the local CPU torch 2.16.0+cpu or local Python 3.13.7 environment exists on Kaggle; dependencies are installed through Kaggle's Install dependencies section and verified at runtime."
+    "torch==2.11.0+cu130 matches Kaggle native CUDA 13.0 build and satisfies autogluon.tabular[mitra]==1.6.4 (>=2.10,<2.14), mitra-finetune==0.3.0 (>=2.1), tabicl==2.2.1 (>=2.2); explicit +cu130 local version suffix verified; do not replace with local CPU torch 2.16.0+cpu or PyPI torch==2.11.0 without required suffix.",
+    "Python 3.13 native profile uses Kaggle-native numpy==2.1.3, pandas==2.3.3, scipy==1.16.3, scikit-learn==1.6.1, torch==2.11.0+cu130; these packages must be verified in place and not replaced via Kaggle Install dependencies.",
+    "Additional Kaggle Install dependencies are limited to mitra-finetune==0.3.0, autogluon.tabular[mitra]==1.6.4, tabarena==0.1.0, tabicl==2.2.1 and lifelines==0.30.3; none pins or upgrades a native scientific/CUDA package.",
+    "autogluon.tabular[mitra]==1.6.4 constrains numpy<2.6, scipy<1.19, pandas<2.4, scikit-learn<1.10, torch>=2.10,<2.14; the native profile satisfies every constraint.",
+    "tabarena==0.1.0 pulls autogluon.core[ray] and transitive packages (e.g. ray) but all direct constraints are satisfied by the native profile; resolver selected 151 packages cleanly with zero conflicts.",
+    "tabicl==2.2.1 and tabarena==0.1.0 top-level modules do not expose __version__; their installed distribution metadata is strictly verified while the module import is verified by fresh-process diagnostics. All other pinned modules expose __version__ and are verified separately from distribution metadata.",
+    "Torch 2.11.0+cu130 local PEP 440 CUDA build suffix is verified explicitly for distribution metadata and imported torch.__version__; base-only or other CUDA suffixes fail loudly without silent stripping.",
+    "Tesla T4 compatibility does not require BF16 or FlashAttention; GPU tensor execution is verified on CUDA and the profile records runtime BF16 support without requiring it.",
+    "Do not assume the local CPU torch 2.16.0+cpu or local accepted .venv numpy 2.5.5 environment exists on Kaggle; local .venv remains unchanged and is not the Kaggle runtime profile."
   ],
-  "config_sha256": "7c2c135b39026e081d18633f0d19171a565a09298510d3a43725f4ee3a198664",
-  "date": "2026-12-23",
-  "host_hardware_statement": "Local host has no CUDA GPU; all GPU runtime/memory figures are estimates only until Owner executes the research notebooks on Kaggle.",
+  "config_sha256": "c5c0ccaa344cfaca3fde9fda85c78dc8e675307e88dd628911d4cc5214a29cf7",
+  "date": "2026-12-24",
+  "fresh_process_import_diagnostics": {
+    "description": "Spawn a fresh Python interpreter, import every required direct module, report distribution metadata and module __version__ separately, verify CUDA availability and run a real CUDA tensor operation; catches post-kernel-restart import failures.",
+    "enabled": true,
+    "offline_env": {
+      "HF_DATASETS_OFFLINE": "1",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "required_in_preflight": true,
+    "timeout_seconds": 300
+  },
+  "host_hardware_statement": "Local host has no CUDA GPU; all GPU runtime/memory figures are estimates only until Owner executes the research notebooks on Kaggle. Owner-reported fresh-process T4 observation is external evidence only; final verification occurs in Stage A preflight on Kaggle.",
   "kaggle_environment_contract": {
+    "additional_dependencies_only_via_kaggle_install_dependencies": true,
     "approved_checksum_verified_pretrained_checkpoints_only": true,
     "blocked_models_never_downloaded_or_executed": true,
-    "dependencies_configured_only_via_kaggle_install_dependencies": true,
+    "checkpoint_runtime_profile_invalidation": true,
     "encoded_modules_or_dynamic_source_reconstruction_prohibited": true,
     "exact_default_competition_data_root": "/kaggle/input/competitions/novartis-breastcancer",
+    "fresh_process_import_diagnostics_required_in_preflight": true,
     "internet_access_prohibited": true,
     "legacy_alternate_data_root_aliases": [],
     "local_data_root_override_env": "M8B_DATA_ROOT",
+    "native_runtime_packages_not_replaced": true,
     "plain_human_readable_python_notebooks": true,
     "research_notebooks_must_not_access_competition_test_cohort_or_create_submission_file": true,
+    "runtime_profile_id": "m8b-kaggle-native-python313-torch211-cu130-v1",
     "stage_a_preflight_required_before_stage_b": true,
     "stage_c_and_stage_d_require_explicit_architect_owner_authorization_after_stage_b_review": true
   },
-  "kaggle_install_dependencies": [
-    "numpy==2.5.5",
-    "pandas==2.3.3",
-    "scipy==1.18.1",
-    "scikit-learn==1.9.1",
-    "torch==2.13.0",
-    "mitra-finetune==0.3.0",
-    "autogluon.tabular[mitra]==1.6.4",
-    "tabarena==0.1.0",
-    "tabicl==2.2.1",
-    "lifelines==0.30.3"
+  "kaggle_native_package_names_protected": [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "torch"
   ],
+  "kaggle_native_package_reinstall_prohibited": true,
   "kaggle_setup_instructions": {
-    "mechanism": "Kaggle Notebook Settings -> Install dependencies",
-    "note": "No runtime package installation commands or custom dependency bundles are present in generated notebooks.",
-    "requirements_list": [
-      "numpy==2.5.5",
-      "pandas==2.3.3",
-      "scipy==1.18.1",
-      "scikit-learn==1.9.1",
-      "torch==2.13.0",
+    "additional_requirements_list_only": [
       "mitra-finetune==0.3.0",
       "autogluon.tabular[mitra]==1.6.4",
       "tabarena==0.1.0",
       "tabicl==2.2.1",
       "lifelines==0.30.3"
-    ]
-  },
-  "local_cpu_isolated_environment": {
-    "install_commands_documented": [
-      "uv venv --python /home/paogia/.local/bin/python3.12 experiments/local/m8b/venv_cpu",
-      "uv pip install --python experiments/local/m8b/venv_cpu/bin/python 'numpy==2.5.5' 'pandas==2.3.3' 'scipy==1.18.1' 'scikit-learn>=1.9,<1.10' 'scikit-survival==0.28.0' 'catboost==1.2.10' 'xgboost-cpu==3.5.0' 'pytest==9.2.0'"
     ],
+    "do_not_add_to_install_dependencies": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "scikit-learn",
+      "torch"
+    ],
+    "mechanism": "Kaggle Notebook Settings -> Install dependencies",
+    "native_packages_do_not_reinstall": true,
+    "native_runtime_package_versions_expected_preexisting": {
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "torch": "2.11.0+cu130"
+    },
+    "note": "Configure only additional_kaggle_install_dependencies; no runtime package installation commands or custom dependency bundles are present in generated notebooks. Native Python 3.13 scientific/CUDA packages must remain untouched."
+  },
+  "kaggle_setup_policy": "Native Kaggle Python 3.13 scientific/CUDA packages are verified in place and must not be replaced or upgraded through Kaggle Install dependencies; configure only additional_kaggle_install_dependencies.",
+  "local_cpu_isolated_environment": {
     "isolated_from_main_accepted_venv": true,
     "main_accepted_venv_unchanged": true,
-    "main_venv_packages_reference": {
-      "lifelines": "0.30.3",
-      "numpy": "2.5.5",
-      "pandas": "2.3.3",
-      "pytest": "9.2.0",
-      "python": "3.13.7",
-      "scipy": "1.18.1",
-      "xgboost-cpu": "3.5.0"
-    },
     "packages": {
       "catboost": "1.2.10",
       "numpy": "2.5.5",
@@ -111,20 +201,60 @@
       "catboost.CatBoostRegressor(loss_function='Cox'/'SurvivalAft')"
     ]
   },
+  "local_research_environment_preserved": {
+    "description": "Existing accepted local project .venv remains unchanged and is not the Kaggle GPU runtime profile.",
+    "main_accepted_venv_unchanged": true,
+    "not_a_kaggle_runtime_profile": true,
+    "not_modified_by_m8b1b": true,
+    "packages": {
+      "lifelines": "0.30.3",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "scipy": "1.18.1"
+    },
+    "preserved_unchanged": true,
+    "python_executable": ".venv/bin/python",
+    "python_version": "3.13.7"
+  },
   "milestone": "M8B.1",
+  "module_version_probes": {
+    "autogluon.tabular": "autogluon.tabular",
+    "lifelines": "lifelines",
+    "mitra-finetune": "mitra_finetune",
+    "numpy": "numpy",
+    "pandas": "pandas",
+    "scikit-learn": "sklearn",
+    "scipy": "scipy",
+    "tabarena": "tabarena",
+    "tabicl": "tabicl",
+    "torch": "torch"
+  },
+  "modules_without_exposed_version": [
+    "tabarena",
+    "tabicl"
+  ],
+  "native_runtime_packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
+    "torch": "2.11.0+cu130"
+  },
   "pinned_packages": {
     "autogluon.tabular": "1.6.4",
     "lifelines": "0.30.3",
     "mitra-finetune": "0.3.0",
-    "numpy": "2.5.5",
+    "numpy": "2.1.3",
     "pandas": "2.3.3",
-    "scikit-learn": "1.9.1",
-    "scipy": "1.18.1",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
     "tabarena": "0.1.0",
     "tabicl": "2.2.1",
-    "torch": "2.13.0"
+    "torch": "2.11.0+cu130"
   },
-  "python_requires": ">=3.11,<3.14",
+  "python_requires": ">=3.13,<3.14",
+  "python_version_series": "3.13",
   "required_import_modules": [
     "numpy",
     "pandas",
@@ -132,29 +262,70 @@
     "sklearn",
     "torch",
     "mitra_finetune",
-    "tabicl",
     "autogluon",
+    "autogluon.tabular",
+    "tabarena",
+    "tabicl",
     "lifelines"
   ],
+  "runtime_profile_id": "m8b-kaggle-native-python313-torch211-cu130-v1",
+  "runtime_profile_milestone": "M8B.1b",
+  "runtime_profile_version": "1.0",
   "runtime_verification": {
     "bf16_or_flash_attention_assumed": false,
+    "checkpoint_runtime_profile_invalidation": true,
     "cpu_fallback_prohibited_for_gpu_notebooks": true,
     "custom_dependency_bundles": false,
     "detect_actual_gpu_name_compute_capability_and_memory": true,
+    "distinguish_distribution_metadata_from_imported_module_versions": true,
     "fail_loud_on_missing_or_version_mismatch": true,
+    "fresh_process_diagnostics_required_for_stage_b_gate": true,
     "internet_required_during_execution": false,
     "require_cuda_for_gpu_research_notebooks": true,
+    "run_fresh_process_import_diagnostics_in_preflight": true,
     "runtime_pip_install_commands_present": false,
-    "verify_loaded_module_versions_at_startup": true,
-    "verify_package_distribution_versions_at_startup": true,
-    "verify_python_version_range_at_startup": true
+    "verify_actual_gpu_tensor_execution": true,
+    "verify_imported_module_versions_at_startup": true,
+    "verify_package_distribution_metadata_versions_at_startup": true,
+    "verify_python_version_range_at_startup": true,
+    "verify_pytorch_cuda_availability": true,
+    "verify_torch_cuda_build_suffix_explicitly": true
   },
-  "schema_version": "m8b-gpu-dependency-manifest-v1",
+  "schema_version": "m8b-gpu-dependency-manifest-v2",
+  "target_environment": "Kaggle native Python 3.13 GPU runtime (NVIDIA Tesla T4 compatible; BF16 and FlashAttention not required)",
+  "target_gpu_hardware": {
+    "compatibility_note": "Profile verified for Tesla T4 (sm_75, 16 GiB) without requiring BF16 or FlashAttention; GPU-dependent adapters keep optional fallbacks.",
+    "minimum_compute_capability": [
+      7,
+      5
+    ],
+    "name": "NVIDIA Tesla T4",
+    "recommended_memory_bytes": 17179869184,
+    "requires_bf16": false,
+    "requires_flash_attention": false,
+    "typical_memory_bytes": 17179869184
+  },
+  "torch_cuda_build_policy": {
+    "allow_base_version_without_suffix": false,
+    "allow_silent_suffix_stripping": false,
+    "base_version": "2.11.0",
+    "comparison_rule": "Explicit PEP 440 local CUDA build suffix +cu130 required with exact base 2.11.0 for both installed distribution metadata and imported torch.__version__; mismatches raise distinct actionable errors; no silent stripping or substitution.",
+    "cuda_runtime_version": "13.0",
+    "expected_version": "2.11.0+cu130",
+    "local_version_suffix": "+cu130",
+    "package": "torch",
+    "requires_bf16": false,
+    "requires_cuda_gpu_tensor_execution": true,
+    "requires_flash_attention": false
+  },
   "verification_status": {
     "gpu_runtime_and_memory_estimates_unverified": true,
     "kaggle_gpu_environment_verified": false,
     "local_cpu_isolated_environment_verified": true,
     "local_gpu_environment_verified": false,
+    "local_research_environment_preserved": true,
+    "owner_reported_t4_fresh_process_observation_external_only": true,
+    "profile_compatibility_static_resolution_verified": true,
     "stage_a_preflight_resource_measurement_required_before_scaling": true
   }
 }

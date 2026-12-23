@@ -40,7 +40,7 @@ from novartis_pfs.m8b.protocol import (
     run_research_phase,
     verify_preflight_execution_gate,
 )
-from novartis_pfs.m8b.results import build_result_bundle_payload, validate_public_payload, write_result_bundle
+from novartis_pfs.m8b.results import build_result_bundle_payload, validate_public_payload, verify_result_bundle_file, write_result_bundle
 from novartis_pfs.m8b.targets import add_one_validation_pseudo_targets, build_candidate_pseudo_targets
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -165,11 +165,33 @@ def _write_test_preflight_bundle(
             "notebook_sha256": "a" * 64,
             "writer_version": "m8b-result-bundle-writer-v1",
             "starting_checkpoint": config["starting_checkpoint"],
-            "library_versions": {"numpy": "2.5.5"},
+            "library_versions": dict(config["gpu_runtime_dependencies"]["pinned_packages"]),
+            "runtime_profile_id": config["gpu_runtime_dependencies"]["runtime_profile_id"],
+            "runtime_profile_version": config["gpu_runtime_dependencies"]["runtime_profile_version"],
+            "distribution_metadata_versions": dict(config["gpu_runtime_dependencies"]["pinned_packages"]),
+            "imported_module_versions": dict(config["gpu_runtime_dependencies"]["pinned_packages"]),
         },
         runtime_environment={
             "python_version": "3.13.7",
             "device": "cuda",
+            "runtime_profile_id": config["gpu_runtime_dependencies"]["runtime_profile_id"],
+            "runtime_profile_version": config["gpu_runtime_dependencies"]["runtime_profile_version"],
+            "distribution_metadata_versions": dict(config["gpu_runtime_dependencies"]["pinned_packages"]),
+            "imported_module_versions": dict(config["gpu_runtime_dependencies"]["pinned_packages"]),
+            "fresh_process_import_diagnostics": {
+                "status": "PASS",
+                "distribution_metadata_verified": True,
+                "imported_module_versions_verified": True,
+                "cuda_tensor_execution_passed": True,
+                "offline_env_enforced": True,
+            },
+            "torch_cuda_tensor_execution": {
+                "status": "PASS",
+                "tensor_execution_passed": True,
+                "cuda_available": True,
+                "device_name": "TEST_GPU",
+                "compute_capability": [7, 5],
+            },
             "gpu_environment": {"cuda_available": True, "device_name": "TEST_GPU", "total_memory_bytes": 16 * 1024**3},
         },
     )
@@ -217,7 +239,15 @@ def test_committed_research_notebooks_policy_provenance_and_deterministic_regene
         assert "import tabpfn" not in all_code and "import tabfm" not in all_code and "import tabdpt" not in all_code
         assert "allow_auto_download=True" not in all_code.replace(" ", "")
         assert "import torch" in all_code and "import tabicl" in all_code and "import mitra_finetune" in all_code
-        assert "import autogluon" in all_code and "import lifelines" in all_code
+        assert "import autogluon" in all_code and "import lifelines" in all_code and "import tabarena" in all_code
+        assert "verify_torch_cuda_tensor_execution" in all_code
+        assert "run_fresh_process_import_diagnostics" in all_code
+        assert "import subprocess" in all_code
+        assert "shell=True" not in all_code.replace(" ", "") and "os.system(" not in all_code.replace(" ", "")
+        assert "pip install" not in all_code.lower()
+        assert "numpy==2.1.3" in nb.read_text(encoding="utf-8")
+        assert "torch==2.11.0+cu130" in nb.read_text(encoding="utf-8")
+        assert "mitra-finetune==0.3.0" in nb.read_text(encoding="utf-8")
         assert f"## 1. {sections[0][2]}" in nb.read_text(encoding="utf-8")
         assert "novartisbreastcancer" not in nb.read_text(encoding="utf-8")
         assert "/kaggle/input/competitions/novartis-breastcancer" in nb.read_text(encoding="utf-8")
@@ -289,21 +319,46 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
             assert family["gpu_requirements_estimate"]["status"] == "UNVERIFIED_ESTIMATE_NO_LOCAL_GPU"
 
     dep = _load("m8b_gpu_dependency_manifest.json")
-    assert dep["schema_version"] == "m8b-gpu-dependency-manifest-v1"
+    cfg_dep = cfg["gpu_runtime_dependencies"]
+    assert dep["schema_version"] == "m8b-gpu-dependency-manifest-v2"
     assert dep["config_sha256"] == config_sha
-    assert dep["pinned_packages"]["torch"] == "2.13.0"
+    assert dep["runtime_profile_id"] == cfg_dep["runtime_profile_id"]
+    assert dep["runtime_profile_version"] == cfg_dep["runtime_profile_version"]
+    assert dep["pinned_packages"]["torch"] == "2.11.0+cu130"
+    assert dep["pinned_packages"]["numpy"] == "2.1.3"
     assert dep["pinned_packages"]["lifelines"] == "0.30.3"
-    assert "torch==2.13.0" in dep["kaggle_install_dependencies"]
+    assert dep["native_runtime_packages"] == cfg_dep["native_runtime_packages"]
+    assert dep["additional_packages"] == cfg_dep["additional_packages"]
+    assert dep["additional_kaggle_install_dependencies"] == list(cfg_dep["additional_kaggle_install_dependencies"])
+    assert "kaggle_install_dependencies" not in dep
+    assert all("torch" not in s and "numpy" not in s and "pandas" not in s and "scipy" not in s and "scikit-learn" not in s for s in dep["additional_kaggle_install_dependencies"])
+    assert dep["torch_cuda_build_policy"]["local_version_suffix"] == "+cu130"
+    assert dep["target_gpu_hardware"]["requires_bf16"] is False and dep["target_gpu_hardware"]["requires_flash_attention"] is False
+    assert dep["fresh_process_import_diagnostics"]["enabled"] is True
+    assert dep["runtime_verification"]["distinguish_distribution_metadata_from_imported_module_versions"] is True
+    assert dep["runtime_verification"]["verify_torch_cuda_build_suffix_explicitly"] is True
+    assert dep["runtime_verification"]["verify_actual_gpu_tensor_execution"] is True
+    assert dep["runtime_verification"]["run_fresh_process_import_diagnostics_in_preflight"] is True
     assert dep["runtime_verification"]["runtime_pip_install_commands_present"] is False
     assert dep["runtime_verification"]["internet_required_during_execution"] is False
+    assert dep["compatibility_evidence"]["resolution_status"] == "CLEAN_NO_CONFLICTS"
+    assert dep["compatibility_evidence"]["resolved_package_count"] == 151
+    assert dep["compatibility_evidence"]["torch_wheel_metadata"]["version"] == "2.11.0+cu130"
+    assert dep["compatibility_evidence"]["external_owner_observed_gpu_evidence"]["status"] == "OWNER_REPORTED_EXTERNAL_OBSERVATION_NOT_LOCAL_EXECUTION"
+    assert dep["local_research_environment_preserved"]["packages"]["numpy"] == "2.5.5"
+    assert dep["local_research_environment_preserved"]["preserved_unchanged"] is True
+    assert dep["kaggle_setup_instructions"]["additional_requirements_list_only"] == list(cfg_dep["additional_kaggle_install_dependencies"])
+    assert dep["kaggle_setup_instructions"]["native_packages_do_not_reinstall"] is True
     assert dep["kaggle_environment_contract"]["exact_default_competition_data_root"] == "/kaggle/input/competitions/novartis-breastcancer"
     assert dep["kaggle_environment_contract"]["legacy_alternate_data_root_aliases"] == []
     assert dep["kaggle_environment_contract"]["stage_a_preflight_required_before_stage_b"] is True
     assert dep["kaggle_environment_contract"]["stage_c_and_stage_d_require_explicit_architect_owner_authorization_after_stage_b_review"] is True
+    assert dep["kaggle_environment_contract"]["checkpoint_runtime_profile_invalidation"] is True
     assert dep["blocked_or_conditional_packages"]["installed_by_default"] is False
     assert all(v["installed"] is False and v["downloaded"] is False for v in dep["blocked_or_conditional_packages"]["blocked_model_packages"].values())
     assert dep["local_cpu_isolated_environment"]["packages"]["scikit-survival"] == "0.28.0"
     assert dep["verification_status"]["kaggle_gpu_environment_verified"] is False
+    assert dep["verification_status"]["profile_compatibility_static_resolution_verified"] is True
 
     inp = _load("m8b_kaggle_input_manifest.json")
     assert inp["schema_version"] == "m8b-kaggle-input-manifest-v1"
@@ -332,25 +387,47 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         "COMPLETE LOCALLY", "READY_FOR_ARCHITECT_REVIEW_AND_OWNER_MANUAL_KAGGLE_EXECUTION",
         "0.649927529242", "0.642222758886", "0.647185483631",
         "BLOCKED_PENDING_OWNER_APPROVAL", "BLOCKED_PENDING_APPROVAL",
-        "novartis-pfs m8b-import-results", "torch==2.13.0", "m8b_gpu_preflight.ipynb",
-        "m8b_gpu_foundation_screening.ipynb", "unverified", "K03 reference deployment champion: **unchanged**",
+        "novartis-pfs m8b-import-results", "torch==2.11.0+cu130", "numpy==2.1.3",
+        "m8b_gpu_preflight.ipynb", "m8b_gpu_foundation_screening.ipynb", "unverified",
+        "K03 reference deployment champion: **unchanged**",
         "/kaggle/input/competitions/novartis-breastcancer", "Stage B requires", "M8B_STAGE_C_AUTHORIZED",
         "M8B_AUTHORIZATION_REFERENCE", "M8B.1a", "M8B_1a_scientific_integrity.md",
+        "M8B.1b", "m8b-kaggle-native-python313-torch211-cu130-v1", "fresh-process import diagnostics",
+        "mitra-finetune==0.3.0", "lifelines==0.30.3", "M8B_1b_kaggle_native_runtime_alignment.md",
     ):
         assert token in readiness, token
+    assert "numpy==2.5.5" not in readiness.split("## 8. Exact Owner manual instructions")[1].split("### 8.3")[0]
+    assert "torch==2.13.0" not in readiness
     for token in (
         "Stage A", "Stage B", "Stage C", "Stage D", "13 frozen scenarios",
-        "RESUMABLE_BUDGET_STOP", "measured", "M9",
+        "RESUMABLE_BUDGET_STOP", "measured", "M9", "M8B.1b", "runtime profile",
+        "mitra-finetune==0.3.0", "torch==2.11.0+cu130", "fresh-process import diagnostics",
     ):
         assert token in plan, token
     assert "novartisbreastcancer" not in readiness and "novartisbreastcancer" not in plan
     integrity = (REPORTS / "M8B_1a_scientific_integrity.md").read_text(encoding="utf-8")
+    assert _sha(REPORTS / "M8B_1a_scientific_integrity.md") == "882cd988b62aebf3b1041a9bb898b28725c154270522126c31f82d3552b93c08"
     for token in (
         "M8B.1a", "Root causes", "pseudo_validation_i", "Fit-once/predict-many",
         "Unresolved upstream API limitation", "torch.cuda.mem_get_info", "Stage B requires",
         "M8B_STAGE_C_AUTHORIZED", "M8B_AUTHORIZATION_REFERENCE", "Unresolved upstream API limitations",
     ):
         assert token in integrity, token
+    alignment = (REPORTS / "M8B_1b_kaggle_native_runtime_alignment.md").read_text(encoding="utf-8")
+    for token in (
+        "M8B.1b", "Observed external issue", "Research dependency version mismatch",
+        "m8b-kaggle-native-python313-torch211-cu130-v1", "numpy", "2.1.3", "torch", "2.11.0+cu130",
+        "mitra-finetune==0.3.0", "autogluon.tabular[mitra]==1.6.4", "tabarena==0.1.0",
+        "tabicl==2.2.1", "lifelines==0.30.3", "151 packages", "CLEAN_NO_CONFLICTS",
+        "tabarena", "tabicl", "do not expose `__version__`", "Fresh-process import diagnostics",
+        "verify_torch_cuda_tensor_execution", "Tesla T4", "BF16", "FlashAttention",
+        "runtime_profile_id", "incompatible", "Exact Owner Kaggle setup instructions",
+        "Unresolved GPU risks and limitations",
+    ):
+        assert token in alignment, token
+    alignment_setup = alignment.split("Exact Owner Kaggle setup instructions")[1]
+    assert "numpy==2.5.5" not in alignment_setup
+    assert "torch==2.13.0" not in alignment_setup
 
     ref = _load("m8b_locked_m3_validation_reference.json")
     src_manifest = _load("m3_fold_manifest.json")
@@ -380,6 +457,7 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         REPORTS / "m8b_kaggle_input_manifest.json",
         REPORTS / "m8b_locked_m3_validation_reference.json",
         REPORTS / "M8B_1a_scientific_integrity.md",
+        REPORTS / "M8B_1b_kaggle_native_runtime_alignment.md",
         PREFLIGHT_NB, SCREENING_NB, PREFLIGHT_PROV, SCREENING_PROV,
     ]
     if (DATA_ROOT / "train.csv").is_file() and (DATA_ROOT / "test.csv").is_file():
@@ -510,6 +588,29 @@ def test_stage_b_resume_tamper_budget_stop_and_finetune_context(tmp_path: Path) 
             data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
             checkpoint_root=ckpt_root, model_root=None, device="cpu", candidate_ids=[cid],
             adapter_factory=lambda c: FakeAdapter(), skip_asset_verification=True, **inputs,
+        )
+    ckpt_file.write_text(json.dumps(original), encoding="utf-8")
+
+    # Incompatible runtime profile checkpoint is rejected loudly (M8B.1b invalidation).
+    wrong_profile = json.loads(json.dumps(original))
+    wrong_profile["runtime_profile_id"] = "old-incompatible-profile"
+    ckpt_file.write_text(json.dumps(wrong_profile), encoding="utf-8")
+    with pytest.raises(ResearchProtocolError, match="Incompatible research checkpoint runtime profile"):
+        run_research_phase(
+            data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+            checkpoint_root=ckpt_root, model_root=None, device="cpu", candidate_ids=[cid],
+            adapter_factory=lambda c: FakeAdapter(), skip_asset_verification=True,
+            preflight_bundle_path=preflight_path, preflight_checksum_path=preflight_checksum, **inputs,
+        )
+    missing_profile = json.loads(json.dumps(original))
+    missing_profile.pop("runtime_profile_version", None)
+    ckpt_file.write_text(json.dumps(missing_profile), encoding="utf-8")
+    with pytest.raises(ResearchProtocolError, match="Incompatible research checkpoint runtime profile"):
+        run_research_phase(
+            data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+            checkpoint_root=ckpt_root, model_root=None, device="cpu", candidate_ids=[cid],
+            adapter_factory=lambda c: FakeAdapter(), skip_asset_verification=True,
+            preflight_bundle_path=preflight_path, preflight_checksum_path=preflight_checksum, **inputs,
         )
     ckpt_file.write_text(json.dumps(original), encoding="utf-8")
 
@@ -702,6 +803,28 @@ def test_stage_gates_authorization_and_posture_measurements(tmp_path: Path) -> N
             phase="stage_b_screen",
             candidate_ids=["TABICL_V2_PSEUDO_RMST730_COMPACT"],
         )
+    # Incompatible bundle runtime profile / missing fresh diagnostics / missing GPU tensor proof rejected.
+    import novartis_pfs.m8b.protocol as protocol_mod
+    original_payload = verify_result_bundle_file(gate_path, checksum_path=gate_checksum)
+    for mutator, match in (
+        (lambda p: p["runtime_environment"].update({"runtime_profile_id": "old-profile"}), "incompatible runtime profile"),
+        (lambda p: p["runtime_environment"].pop("fresh_process_import_diagnostics", None), "fresh-process import/version/CUDA diagnostics"),
+        (lambda p: p["runtime_environment"].update({"fresh_process_import_diagnostics": {"status": "FAILED"}}), "fresh-process import/version/CUDA diagnostics"),
+        (lambda p: p["runtime_environment"].pop("torch_cuda_tensor_execution", None), "actual CUDA GPU tensor execution"),
+    ):
+        mutated_payload = json.loads(json.dumps(original_payload))
+        mutator(mutated_payload)
+        mutated_path = tmp_path / f"mutated_{match[:6].replace(' ', '_')}.json"
+        out = write_result_bundle(mutated_payload, mutated_path)
+        with pytest.raises(ResearchProtocolError, match=match):
+            verify_preflight_execution_gate(
+                config=cfg,
+                config_sha=sha,
+                preflight_bundle_path=mutated_path,
+                preflight_checksum_path=out["checksum_path"],
+                phase="stage_b_screen",
+                candidate_ids=["TABICL_V2_PSEUDO_RMST730_COMPACT"],
+            )
     # Fake preflight estimate derives measured-anchored estimates from preflight resources.
     def _fake_rec(kind: str, wall: float, mem_status: str) -> dict:
         res = {

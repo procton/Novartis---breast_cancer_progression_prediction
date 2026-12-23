@@ -9,7 +9,8 @@ import pandas as pd
 import pytest
 
 from novartis_pfs.m8b.config import (
-    M8B_KAGGLE_INSTALL_DEPENDENCIES,
+    M8B_KAGGLE_ADDITIONAL_DEPENDENCIES,
+    M8B_RUNTIME_PROFILE_ID,
     M8BConfigError,
     candidate_by_id,
     load_m8b_config,
@@ -33,10 +34,13 @@ from novartis_pfs.m8b.runtime import (
     assert_research_path_allowed,
     parse_version_tuple,
     resolve_competition_data_root,
+    run_fresh_process_import_diagnostics,
     sha256_file,
+    split_version_local_suffix,
     validate_training_only_data_root,
     verify_checkpoint_file,
     verify_runtime_dependencies,
+    verify_torch_cuda_tensor_execution,
     version_satisfies,
 )
 from novartis_pfs.m8b.targets import (
@@ -134,9 +138,32 @@ def test_m8b_config_locks_scope_frozen_validation_and_candidates() -> None:
     assert cfg["asset_pins"]["mitra_v2"]["config_sha256"] == "f760c38c8884757f6141c1fd2e841e93a470be052dc5a4b489790097a002f0e6"
     assert cfg["asset_pins"]["tabicl_v2"]["checkpoint_sha256"] == "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a"
     dep = cfg["gpu_runtime_dependencies"]
-    assert tuple(dep["kaggle_install_dependencies"]) == M8B_KAGGLE_INSTALL_DEPENDENCIES
-    assert dep["pinned_packages"]["torch"] == "2.13.0"
+    assert dep["runtime_profile_id"] == M8B_RUNTIME_PROFILE_ID
+    assert dep["runtime_profile_version"] == "1.0"
+    assert dep["python_requires"] == ">=3.13,<3.14"
+    assert dep["native_runtime_packages"] == {
+        "numpy": "2.1.3", "pandas": "2.3.3", "scipy": "1.16.3",
+        "scikit-learn": "1.6.1", "torch": "2.11.0+cu130",
+    }
+    assert dep["additional_packages"] == {
+        "mitra-finetune": "0.3.0", "autogluon.tabular": "1.6.4",
+        "tabarena": "0.1.0", "tabicl": "2.2.1", "lifelines": "0.30.3",
+    }
+    assert tuple(dep["additional_kaggle_install_dependencies"]) == M8B_KAGGLE_ADDITIONAL_DEPENDENCIES
+    assert "kaggle_install_dependencies" not in dep
+    assert dep["pinned_packages"]["torch"] == "2.11.0+cu130"
+    assert dep["pinned_packages"]["numpy"] == "2.1.3"
     assert dep["pinned_packages"]["lifelines"] == "0.30.3"
+    assert dep["kaggle_native_package_reinstall_prohibited"] is True
+    assert dep["torch_cuda_build_policy"]["local_version_suffix"] == "+cu130"
+    assert dep["torch_cuda_build_policy"]["allow_base_version_without_suffix"] is False
+    assert dep["torch_cuda_build_policy"]["requires_bf16"] is False
+    assert dep["target_gpu_hardware"]["name"] == "NVIDIA Tesla T4"
+    assert dep["target_gpu_hardware"]["minimum_compute_capability"] == [7, 5]
+    assert dep["fresh_process_import_diagnostics"]["enabled"] is True
+    assert dep["local_research_environment_preserved"]["packages"]["numpy"] == "2.5.5"
+    assert dep["local_research_environment_preserved"]["preserved_unchanged"] is True
+    assert dep["compatibility_evidence"]["resolution_status"] == "CLEAN_NO_CONFLICTS"
     assert dep["blocked_packages_not_installed"] == {"tabpfn": None, "tabfm": None, "tabdpt": None}
     assert cfg["gpu_runtime"]["no_submission_output"] is True
     assert cfg["gpu_runtime"]["default_kaggle_competition_data_root"] == "/kaggle/input/competitions/novartis-breastcancer"
@@ -194,8 +221,26 @@ def test_m8b_config_rejects_contract_mutations() -> None:
     c = copy.deepcopy(cfg); c["validation"]["stage_d"]["clean_refit_prediction_max_abs_tolerance"] = 0.0; mutations.append(c)
     c = copy.deepcopy(cfg); c["validation"]["stage_d"]["clean_refit_ranking_spearman_min"] = 1.5; mutations.append(c)
     c = copy.deepcopy(cfg); c["validation"]["stage_d"]["prediction_state_strategy"] = "checkpoint reuse only"; mutations.append(c)
-    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["kaggle_install_dependencies"] = c["gpu_runtime_dependencies"]["kaggle_install_dependencies"][:-1]; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["additional_kaggle_install_dependencies"] = c["gpu_runtime_dependencies"]["additional_kaggle_install_dependencies"][:-1]; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["additional_kaggle_install_dependencies"].append("torch==2.11.0+cu130"); mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["kaggle_install_dependencies"] = list(c["gpu_runtime_dependencies"]["additional_kaggle_install_dependencies"]); mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["pinned_packages"]["torch"] = "2.16.0"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["pinned_packages"]["torch"] = "2.11.0"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["native_runtime_packages"]["numpy"] = "2.5.5"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["native_runtime_packages"]["scipy"] = "1.18.1"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["runtime_profile_id"] = "other-profile"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["runtime_profile_version"] = "2.0"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["python_requires"] = ">=3.11,<3.14"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["additional_packages"]["mitra-finetune"] = "0.2.0"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["kaggle_native_package_reinstall_prohibited"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["torch_cuda_build_policy"]["local_version_suffix"] = "+cu129"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["torch_cuda_build_policy"]["allow_base_version_without_suffix"] = True; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["torch_cuda_build_policy"]["requires_bf16"] = True; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["target_gpu_hardware"]["requires_flash_attention"] = True; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["fresh_process_import_diagnostics"]["enabled"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["modules_without_exposed_version"] = ["tabicl"]; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["local_research_environment_preserved"]["preserved_unchanged"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["compatibility_evidence"]["resolution_status"] = "UNRESOLVED"; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["blocked_packages_not_installed"] = {}; mutations.append(c)
     c = copy.deepcopy(cfg); c["result_bundle"]["private_oof_default"] = True; mutations.append(c)
     c = copy.deepcopy(cfg); c["notebooks"]["preflight"]["path"] = "notebooks/preflight.ipynb"; mutations.append(c)
@@ -240,36 +285,237 @@ def test_runtime_paths_checkpoints_dependencies_and_guard(tmp_path: Path) -> Non
     with pytest.raises(M8BRuntimeError):
         version_satisfies("3.13.7", "~=3.12")
 
-    # Runtime dependency verification with actually installed local packages.
-    res = verify_runtime_dependencies(
-        pinned_packages={"numpy": "2.5.5", "pandas": "2.3.3", "scipy": "1.18.1"},
-        python_requires=">=3.11,<3.14",
+    assert split_version_local_suffix("2.11.0+cu130") == ("2.11.0", "+cu130")
+    assert split_version_local_suffix("2.11.0") == ("2.11.0", "")
+    assert parse_version_tuple("3.13.7") == (3, 13, 7)
+    assert version_satisfies("3.13.7", ">=3.13,<3.14")
+    assert not version_satisfies("3.14.0", ">=3.13,<3.14")
+    assert not version_satisfies("3.12.12", ">=3.13,<3.14")
+    with pytest.raises(M8BRuntimeError):
+        version_satisfies("3.13.7", "~=3.12")
+
+    cfg, _cfg_sha = _cfg()
+    dep = cfg["gpu_runtime_dependencies"]
+    pins = dict(dep["pinned_packages"])
+    dist_versions = dict(pins)
+    mod_versions = dict(pins)
+    for unexposed in dep["modules_without_exposed_version"]:
+        mod_versions[unexposed] = None
+    tensor_exec = {
+        "status": "PASS", "cuda_available": True, "tensor_execution_passed": True,
+        "device_name": "Tesla T4", "compute_capability": [7, 5],
+        "total_memory_bytes": 16 * 1024**3,
+        "torch_version": "2.11.0+cu130", "torch_cuda_version": "13.0",
+        "bf16_supported_by_runtime": False,
+    }
+    fresh_diag = {
+        "status": "PASS", "returncode": 0, "python_version": "3.13.7",
+        "distribution_metadata_versions": dict(dist_versions),
+        "imported_module_versions": dict(mod_versions),
+        "module_imports": {m: True for m in dep["required_import_modules"]},
+        "module_import_errors": {}, "distribution_metadata_errors": {},
+        "cuda_available": True, "torch_cuda_version": "13.0",
+        "torch_cuda_tensor_execution": dict(tensor_exec),
+        "offline_env_enforced": True, "helper_wall_seconds": 0.25,
+    }
+    profile_kwargs = dict(
+        runtime_profile_id=dep["runtime_profile_id"],
+        pinned_packages=pins,
+        python_requires=dep["python_requires"],
         python_version="3.13.7",
-        module_versions={"numpy": np.__version__, "pandas": pd.__version__},
-        require_gpu=False,
-        torch_cuda_available=False,
+        distribution_versions=dist_versions,
+        module_versions=mod_versions,
+        module_version_probes=dep["module_version_probes"],
+        modules_without_exposed_version=dep["modules_without_exposed_version"],
+        torch_cuda_build_policy=dep["torch_cuda_build_policy"],
+        torch_cuda_version="13.0",
+        cuda_tensor_execution=tensor_exec,
+        fresh_process_diagnostics=fresh_diag,
+        target_gpu_hardware=dep["target_gpu_hardware"],
+        gpu_compute_capability=[7, 5],
+        gpu_total_memory_bytes=16 * 1024**3,
+        gpu_bf16_supported_by_runtime=False,
+        require_gpu=True,
+        torch_cuda_available=True,
+        gpu_name="Tesla T4",
     )
-    assert res["status"] == "PASS" and res["runtime_install_commands_present"] is False
+    res = verify_runtime_dependencies(**profile_kwargs)
+    assert res["status"] == "PASS"
+    assert res["distribution_metadata_verified"] is True
+    assert res["imported_module_versions_verified"] is True
+    assert res["distribution_metadata_versions"] == pins
+    assert res["imported_module_versions"]["numpy"] == "2.1.3"
+    assert res["imported_module_versions"]["tabicl"] is None
+    assert res["module_version_checks"]["tabicl"]["status"] == "NOT_EXPOSED_DISTRIBUTION_METADATA_ONLY"
+    assert res["module_version_checks"]["tabarena"]["status"] == "NOT_EXPOSED_DISTRIBUTION_METADATA_ONLY"
+    assert res["module_version_checks"]["torch"]["torch_cuda_build_suffix_verified"] is True
+    assert res["torch_cuda_build_verification"]["status"] == "CONFIGURED_EXACT_BASE_AND_LOCAL_SUFFIX"
+    assert res["gpu_tensor_execution"]["tensor_execution_passed"] is True
+    assert res["gpu_compatibility"]["tesla_t4_or_newer_compatible"] is True
+    assert res["gpu_compatibility"]["bf16_supported_by_runtime"] is False
+    assert res["gpu_compatibility"]["bf16_not_required"] is True
+    assert res["fresh_process_diagnostics"]["status"] == "PASS"
+    assert res["fresh_process_diagnostics"]["cuda_tensor_execution_passed"] is True
+    assert res["runtime_install_commands_present"] is False
+    assert res["internet_required"] is False
+
+    # Distribution metadata mismatch is reported separately from imported module version checks.
+    bad = copy.deepcopy(profile_kwargs); bad["distribution_versions"]["numpy"] = "2.5.5"
+    with pytest.raises(M8BRuntimeError, match="distribution metadata.*numpy"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["module_versions"]["scipy"] = "1.18.1"
+    with pytest.raises(M8BRuntimeError, match="imported module __version__.*scipy"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["module_versions"]["numpy"] = None
+    with pytest.raises(M8BRuntimeError, match="Missing required imported module __version__"):
+        verify_runtime_dependencies(**bad)
+    # Distribution mismatch must not be hidden by matching imported module version.
+    bad = copy.deepcopy(profile_kwargs); bad["distribution_versions"]["pandas"] = "2.9.9"
+    with pytest.raises(M8BRuntimeError, match="distribution metadata.*pandas"):
+        verify_runtime_dependencies(**bad)
+
+    # Torch CUDA build suffix/base policy is explicit and strict for metadata and module versions.
+    for mutated_versions, match in (
+        (("distribution_versions", "torch", "2.11.0"), "Torch CUDA build suffix missing in installed distribution metadata"),
+        (("distribution_versions", "torch", "2.11.0+cu129"), "Torch CUDA build suffix mismatch in installed distribution metadata"),
+        (("distribution_versions", "torch", "2.10.0+cu130"), "Torch base version mismatch in installed distribution metadata"),
+        (("module_versions", "torch", "2.11.0"), "Torch CUDA build suffix missing in in-process imported module __version__"),
+        (("module_versions", "torch", "2.11.0+cu128"), "Torch CUDA build suffix mismatch in in-process imported module __version__"),
+    ):
+        bad = copy.deepcopy(profile_kwargs)
+        container = bad[mutated_versions[0]]
+        container[mutated_versions[1]] = mutated_versions[2]
+        with pytest.raises(M8BRuntimeError, match=match):
+            verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["torch_cuda_version"] = "12.8"
+    with pytest.raises(M8BRuntimeError, match="Torch CUDA runtime version mismatch"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["torch_cuda_available"] = False
+    with pytest.raises(M8BRuntimeError, match="CUDA GPU required"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["cuda_tensor_execution"] = None
+    with pytest.raises(M8BRuntimeError, match="CUDA GPU tensor execution verification result is required"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["cuda_tensor_execution"] = {**tensor_exec, "status": "FAILED", "tensor_execution_passed": False}
+    with pytest.raises(M8BRuntimeError, match="CUDA GPU tensor execution verification failed"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["gpu_compute_capability"] = [7, 0]
+    with pytest.raises(M8BRuntimeError, match="below target minimum"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["python_version"] = "3.12.12"
+    with pytest.raises(M8BRuntimeError, match="Python 3.12.12 does not satisfy"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs); bad["fresh_process_diagnostics"] = {**fresh_diag, "status": "FAILED", "error": "numpy import failed"}
+    with pytest.raises(M8BRuntimeError, match="Fresh-process import diagnostics failed"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs)
+    bad["fresh_process_diagnostics"] = copy.deepcopy(fresh_diag)
+    bad["fresh_process_diagnostics"]["distribution_metadata_versions"]["numpy"] = "2.5.5"
+    with pytest.raises(M8BRuntimeError, match="fresh-process distribution metadata.*numpy"):
+        verify_runtime_dependencies(**bad)
+    bad = copy.deepcopy(profile_kwargs)
+    bad["fresh_process_diagnostics"] = copy.deepcopy(fresh_diag)
+    bad["fresh_process_diagnostics"]["module_import_errors"] = {"tabicl": "ImportError"}
+    with pytest.raises(M8BRuntimeError, match="Fresh-process module import"):
+        verify_runtime_dependencies(**bad)
+    # Non-GPU verification path remains supported for local subset tests.
+    local_pins = {"numpy": np.__version__, "pandas": pd.__version__}
+    local_res = verify_runtime_dependencies(
+        pinned_packages=local_pins, python_requires=">=3.13,<3.14", python_version="3.13.7",
+        distribution_versions=dict(local_pins), module_versions=dict(local_pins),
+        module_version_probes={"numpy": "numpy", "pandas": "pandas"},
+        require_gpu=False, torch_cuda_available=False,
+    )
+    assert local_res["status"] == "PASS" and local_res["gpu_tensor_execution"] is None
     with pytest.raises(M8BRuntimeError):
         verify_runtime_dependencies(
-            pinned_packages={"numpy": "9.9.9"}, python_requires=">=3.11", python_version="3.13.7",
-            module_versions={"numpy": np.__version__}, require_gpu=False, torch_cuda_available=False,
+            pinned_packages={"numpy": "9.9.9"}, python_requires=">=3.13,<3.14", python_version="3.13.7",
+            distribution_versions={"numpy": np.__version__}, module_versions={"numpy": np.__version__},
+            module_version_probes={"numpy": "numpy"}, require_gpu=False, torch_cuda_available=False,
         )
     with pytest.raises(M8BRuntimeError):
         verify_runtime_dependencies(
-            pinned_packages={"numpy": "2.5.5"}, python_requires=">=3.11", python_version="3.13.7",
-            module_versions={"numpy": None}, require_gpu=False, torch_cuda_available=False,
+            pinned_packages={"definitely_missing_pkg_xyz": "1.0"}, python_requires=">=3.13,<3.14",
+            python_version="3.13.7", distribution_versions={"definitely_missing_pkg_xyz": None},
+            module_versions={"definitely_missing_pkg_xyz": None}, module_version_probes={"definitely_missing_pkg_xyz": "x"},
+            require_gpu=False, torch_cuda_available=False,
         )
-    with pytest.raises(M8BRuntimeError):
-        verify_runtime_dependencies(
-            pinned_packages={"numpy": "2.5.5"}, python_requires=">=3.11", python_version="3.13.7",
-            module_versions={"numpy": np.__version__}, require_gpu=True, torch_cuda_available=False,
-        )
-    with pytest.raises(M8BRuntimeError):
-        verify_runtime_dependencies(
-            pinned_packages={"definitely_missing_pkg_xyz": "1.0"}, python_requires=">=3.11",
-            python_version="3.13.7", module_versions={}, require_gpu=False, torch_cuda_available=False,
-        )
+
+    # Fresh-process diagnostics run locally against available packages and distinguish metadata/module versions.
+    import scipy as _scipy
+    local_modules = {"numpy": "numpy", "pandas": "pandas", "scipy": "scipy"}
+    local_pins3 = {"numpy": np.__version__, "pandas": pd.__version__, "scipy": _scipy.__version__}
+    fresh_local = run_fresh_process_import_diagnostics(
+        pinned_packages=local_pins3,
+        required_import_modules=list(local_modules.values()),
+        module_version_probes=local_modules,
+        python_requires=">=3.13,<3.14",
+        require_gpu=False,
+        timeout_seconds=120.0,
+    )
+    assert fresh_local["status"] == "PASS"
+    assert fresh_local["distribution_metadata_versions"] == local_pins3
+    assert fresh_local["imported_module_versions"] == local_pins3
+    assert fresh_local["offline_env_enforced"] is True and fresh_local["returncode"] == 0
+    assert fresh_local["torch_cuda_tensor_execution"]["status"] == "NOT_RUN"
+    fresh_verify = verify_runtime_dependencies(
+        pinned_packages=local_pins3, python_requires=">=3.13,<3.14", python_version="3.13.7",
+        distribution_versions=dict(local_pins3), module_versions=dict(local_pins3),
+        module_version_probes=local_modules, fresh_process_diagnostics=fresh_local,
+        require_gpu=False, torch_cuda_available=False,
+    )
+    assert fresh_verify["fresh_process_diagnostics"]["status"] == "PASS"
+    fresh_bad = run_fresh_process_import_diagnostics(
+        pinned_packages=local_pins3,
+        required_import_modules=[*local_modules.values(), "definitely_missing_m8b_module_xyz"],
+        module_version_probes=local_modules,
+        python_requires=">=3.13,<3.14",
+        require_gpu=False,
+        timeout_seconds=120.0,
+    )
+    assert fresh_bad["status"] == "FAILED"
+    assert "definitely_missing_m8b_module_xyz" in fresh_bad["module_import_errors"]
+
+    # Fake T4 torch module exercises actual CUDA tensor op logic without a local GPU.
+    class _FakeScalar:
+        def __init__(self, value): self.value = value
+        def detach(self): return self
+        def cpu(self): return self
+        def item(self): return self.value
+    class _FakeArray:
+        def __init__(self, values): self.values = list(values)
+        def __mul__(self, other): return _FakeArray([a * b for a, b in zip(self.values, other.values)])
+        def sum(self): return _FakeScalar(sum(self.values))
+    class _FakeCuda:
+        def __init__(self, available=True): self.available = available
+        def is_available(self): return self.available
+        def get_device_name(self, index): return "Tesla T4"
+        def get_device_capability(self, index): return (7, 5)
+        def get_device_properties(self, index):
+            return type("Props", (), {"total_memory": 16 * 1024**3})()
+        def is_bf16_supported(self): return False
+        def synchronize(self): pass
+    class _FakeTorch:
+        float32 = "float32"
+        def __init__(self, available=True, ones_value=1.0):
+            self.cuda = _FakeCuda(available)
+            self.version = type("Version", (), {"cuda": "13.0"})()
+            self.__version__ = "2.11.0+cu130"
+            self.ones_value = ones_value
+        def tensor(self, values, **kwargs): return _FakeArray(values)
+        def ones(self, n, **kwargs): return _FakeArray([float(self.ones_value)] * n)
+    t4_result = verify_torch_cuda_tensor_execution(torch_module=_FakeTorch())
+    assert t4_result["status"] == "PASS"
+    assert t4_result["tensor_execution_passed"] is True
+    assert t4_result["observed_scalar"] == pytest.approx(6.0)
+    assert t4_result["device_name"] == "Tesla T4"
+    assert t4_result["compute_capability"] == [7, 5]
+    assert t4_result["bf16_supported_by_runtime"] is False
+    assert t4_result["bf16_required"] is False and t4_result["flash_attention_required"] is False
+    with pytest.raises(M8BRuntimeError, match="GPU tensor execution check failed"):
+        verify_torch_cuda_tensor_execution(torch_module=_FakeTorch(ones_value=0.0))
+    with pytest.raises(M8BRuntimeError, match="CUDA GPU required"):
+        verify_torch_cuda_tensor_execution(torch_module=_FakeTorch(available=False))
 
     # Checkpoint file verification.
     payload_file = tmp_path / "ckpt.bin"

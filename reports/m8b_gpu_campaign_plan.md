@@ -1,12 +1,17 @@
-# M8B.1 — GPU Research Campaign Plan
+# M8B.1b — GPU Research Campaign Plan
 
-Date: 2026-12-23
-Milestone: **M8B.1**
+Date: 2026-12-24
+Milestone: **M8B.1 / M8B.1b runtime alignment**
 Starting accepted checkpoint: `d4d9b300bf73448ab7defeb9762c6d48b1520081`
-Config SHA-256: `7c2c135b39026e081d18633f0d19171a565a09298510d3a43725f4ee3a198664`
+Config SHA-256: `c5c0ccaa344cfaca3fde9fda85c78dc8e675307e88dd628911d4cc5214a29cf7`
 Status: **PREPARED LOCALLY — no Kaggle GPU execution or submission performed by Executor.** K03 remains the unchanged reference deployment champion.
 
 ## 1. Scope and guardrails
+
+- Kaggle-native runtime profile: `m8b-kaggle-native-python313-torch211-cu130-v1` v1.0 (Python 3.13; native packages verified in place, **not** reinstalled via Kaggle Install dependencies).
+- Exact additional Kaggle Install dependencies (only these): `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`.
+- Native runtime packages expected preexisting: `numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`; strict verification checks distribution metadata separately from imported module __version__, including explicit torch `+cu130` CUDA suffix.
+- Stage A preflight runs fresh-process import diagnostics and a real CUDA tensor operation; incompatible checkpoints from previous profiles are rejected by explicit runtime profile identity and config SHA-256.
 
 - Research notebooks only: never write `submission.csv`, never call Kaggle submission APIs, never generate leaderboard output.
 - Competition data root default: `/kaggle/input/competitions/novartis-breastcancer`; exact default enforced with local override `M8B_DATA_ROOT`.
@@ -20,7 +25,7 @@ Status: **PREPARED LOCALLY — no Kaggle GPU execution or submission performed b
 
 For representative predeclared configurations of every executable GPU model kind:
 
-1. Verify runtime Python/dependency pins and detect actual GPU name, compute capability, total/free memory and CUDA availability (fail loudly if CUDA absent).
+1. Verify Python 3.13 native profile packages without replacing them, distinguish distribution metadata from imported module versions, verify torch 2.11.0+cu130 suffix and CUDA runtime 13.0, run fresh-process import diagnostics, execute a real GPU tensor operation, verify Tesla T4-or-newer compute capability (BF16/FlashAttention not required), and fail loudly on any mismatch.
 2. Verify attached checkpoint SHA-256 and size before loading; blocked models remain disabled and are never imported/downloaded.
 3. Run deterministic synthetic examples (no real patient data) through fit-once/predict-many adapter lifecycles; check finite predictions and positive risk-direction Spearman.
 4. Measure GPU memory/wall with explicit backend telemetry limitations: Mitra upstream subprocess uses device-global free-memory polling (never parent-process torch peak stats); TabICL/native in-process uses torch CUDA peak allocated/reserved; loading/fit/inference/release timings are recorded where upstream APIs expose them (Mitra combined API reports null split times with limitations).
@@ -52,7 +57,7 @@ Representative configs predeclared per executable model kind: Mitra-v2 zero-shot
 - Fixed predeclared configurations and risk conversions; no outcome-based hyperparameter tuning.
 - Fine-tune configs fit only on frozen inner-training partitions and use inner validation for early stopping; strict partition-local pseudo targets: inner-training KM jackknife RMST uses inner-training outcomes only; inner-validation targets use the independent add-one estimator `(n_train+1)*RMST(training+patient_i)-n_train*RMST(training)` from the frozen inner-training reference; outer-validation outcomes never enter targets/preprocessing/fitting/calibration.
 - Fit-once/predict-many adapters: TabICLv2 initializes/fits once per seed/bag component then predicts all required query cases before release; Mitra-v2 upstream public API does not expose persistent fitted state, so each component concatenates all query cases into one official upstream fit/predict call (same fitted state for clean/stress/invariance cases) and releases resources. No fitted-state reuse is simulated.
-- Checkpoints stored under `/kaggle/working/m8b_results/checkpoints/` keyed by config SHA-256, candidate, repeat seed, outer fold and split fingerprint; invalid/tampered checkpoints fail loudly.
+- Checkpoints stored under `/kaggle/working/m8b_results/checkpoints/` keyed by config SHA-256 and explicit runtime profile identity plus candidate, repeat seed, outer fold and split fingerprint; checkpoints from incompatible runtime profiles fail loudly and must be recomputed; tampered checkpoints fail loudly.
 - Conservative stage wall budget default target is below the 9-hour Kaggle limit; if budget is reached, phase stops gracefully with `RESUMABLE_BUDGET_STOP` and pending fold counts.
 - K03 comparison on exact same five folds is intentionally prepared for local private import using accepted local K03 OOF references (no patient-level reference committed/uploaded).
 

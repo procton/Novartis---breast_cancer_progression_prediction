@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -57,30 +58,116 @@ BLOCKED_FAMILIES = (
     "tabdpt",
 )
 ALLOWED_HORIZONS = (365, 730, 1095)
-REQUIRED_GPU_DEPENDENCIES = {
-    "numpy": "2.5.5",
+M8B_RUNTIME_PROFILE_ID = "m8b-kaggle-native-python313-torch211-cu130-v1"
+M8B_RUNTIME_PROFILE_VERSION = "1.0"
+REQUIRED_NATIVE_GPU_DEPENDENCIES = {
+    "numpy": "2.1.3",
     "pandas": "2.3.3",
-    "scipy": "1.18.1",
-    "scikit-learn": "1.9.1",
-    "torch": "2.13.0",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "torch": "2.11.0+cu130",
+}
+REQUIRED_ADDITIONAL_GPU_DEPENDENCIES = {
     "mitra-finetune": "0.3.0",
     "autogluon.tabular": "1.6.4",
     "tabarena": "0.1.0",
     "tabicl": "2.2.1",
     "lifelines": "0.30.3",
 }
-M8B_KAGGLE_INSTALL_DEPENDENCIES = (
-    "numpy==2.5.5",
-    "pandas==2.3.3",
-    "scipy==1.18.1",
-    "scikit-learn==1.9.1",
-    "torch==2.13.0",
+REQUIRED_GPU_DEPENDENCIES = {
+    **REQUIRED_NATIVE_GPU_DEPENDENCIES,
+    **REQUIRED_ADDITIONAL_GPU_DEPENDENCIES,
+}
+M8B_KAGGLE_ADDITIONAL_DEPENDENCIES = (
     "mitra-finetune==0.3.0",
     "autogluon.tabular[mitra]==1.6.4",
     "tabarena==0.1.0",
     "tabicl==2.2.1",
     "lifelines==0.30.3",
 )
+# Backwards-compatible alias: semantically these are the additional dependencies only.
+M8B_KAGGLE_INSTALL_DEPENDENCIES = M8B_KAGGLE_ADDITIONAL_DEPENDENCIES
+M8B_NATIVE_PACKAGE_NAMES_PROTECTED = (
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "torch",
+)
+M8B_REQUIRED_IMPORT_MODULES = (
+    "numpy",
+    "pandas",
+    "scipy",
+    "sklearn",
+    "torch",
+    "mitra_finetune",
+    "autogluon",
+    "autogluon.tabular",
+    "tabarena",
+    "tabicl",
+    "lifelines",
+)
+REQUIRED_MODULE_VERSION_PROBES = {
+    "numpy": "numpy",
+    "pandas": "pandas",
+    "scipy": "scipy",
+    "scikit-learn": "sklearn",
+    "torch": "torch",
+    "mitra-finetune": "mitra_finetune",
+    "autogluon.tabular": "autogluon.tabular",
+    "tabarena": "tabarena",
+    "tabicl": "tabicl",
+    "lifelines": "lifelines",
+}
+M8B_MODULES_WITHOUT_EXPOSED_VERSION = ("tabarena", "tabicl")
+M8B_TORCH_CUDA_BUILD_POLICY = {
+    "package": "torch",
+    "base_version": "2.11.0",
+    "local_version_suffix": "+cu130",
+    "expected_version": "2.11.0+cu130",
+    "cuda_runtime_version": "13.0",
+    "allow_base_version_without_suffix": False,
+    "allow_silent_suffix_stripping": False,
+    "requires_cuda_gpu_tensor_execution": True,
+    "requires_bf16": False,
+    "requires_flash_attention": False,
+    "comparison_rule": "Explicit PEP 440 local CUDA build suffix +cu130 required with exact base 2.11.0 for both installed distribution metadata and imported torch.__version__; mismatches raise distinct actionable errors; no silent stripping or substitution.",
+}
+M8B_TARGET_GPU_HARDWARE = {
+    "name": "NVIDIA Tesla T4",
+    "minimum_compute_capability": [7, 5],
+    "typical_memory_bytes": 17179869184,
+    "recommended_memory_bytes": 17179869184,
+    "requires_bf16": False,
+    "requires_flash_attention": False,
+    "compatibility_note": "Profile verified for Tesla T4 (sm_75, 16 GiB) without requiring BF16 or FlashAttention; GPU-dependent adapters keep optional fallbacks.",
+}
+M8B_FRESH_PROCESS_OFFLINE_ENV = {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+}
+M8B_LOCAL_RESEARCH_ENVIRONMENT_PRESERVED = {
+    "description": "Existing accepted local project .venv remains unchanged and is not the Kaggle GPU runtime profile.",
+    "python_executable": ".venv/bin/python",
+    "python_version": "3.13.7",
+    "packages": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "lifelines": "0.30.3",
+        "pytest": "9.2.0",
+    },
+    "preserved_unchanged": True,
+    "not_a_kaggle_runtime_profile": True,
+}
+M8B_NATIVE_WHEEL_METADATA_PINS = {
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "torch": "2.11.0+cu130",
+}
 REQUIRED_ASSET_PINS = {
     "mitra_v2": {
         "filename": "model.safetensors",
@@ -464,16 +551,65 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
     if "one deterministic per-component refit" not in str(sd.get("prediction_state_strategy", "")):
         raise M8BConfigError("Stage D prediction-state strategy must document deterministic refit and same fitted state")
     dep = config["gpu_runtime_dependencies"]
-    if tuple(dep.get("kaggle_install_dependencies", [])) != M8B_KAGGLE_INSTALL_DEPENDENCIES:
-        raise M8BConfigError("Kaggle install dependency pins mismatch")
+    if dep.get("runtime_profile_id") != M8B_RUNTIME_PROFILE_ID:
+        raise M8BConfigError("Kaggle-native runtime profile ID mismatch")
+    if dep.get("runtime_profile_version") != M8B_RUNTIME_PROFILE_VERSION:
+        raise M8BConfigError("Kaggle-native runtime profile version mismatch")
+    if dep.get("runtime_profile_milestone") != "M8B.1b":
+        raise M8BConfigError("Kaggle-native runtime profile milestone mismatch")
+    if dep.get("python_requires") != ">=3.13,<3.14":
+        raise M8BConfigError("Kaggle-native runtime Python range must be >=3.13,<3.14")
+    if dep.get("native_runtime_packages") != REQUIRED_NATIVE_GPU_DEPENDENCIES:
+        raise M8BConfigError("Native Kaggle runtime package pins mismatch")
+    if dep.get("additional_packages") != REQUIRED_ADDITIONAL_GPU_DEPENDENCIES:
+        raise M8BConfigError("Additional dependency pins mismatch")
     if dep.get("pinned_packages") != REQUIRED_GPU_DEPENDENCIES:
         raise M8BConfigError("Pinned GPU research package versions mismatch")
-    if dep.get("python_requires") != ">=3.11,<3.14":
-        raise M8BConfigError("GPU research Python range mismatch")
+    if "kaggle_install_dependencies" in dep:
+        raise M8BConfigError("Use additional_kaggle_install_dependencies for Kaggle-native profile")
+    additional_list = dep.get("additional_kaggle_install_dependencies", [])
+    if tuple(additional_list) != M8B_KAGGLE_ADDITIONAL_DEPENDENCIES:
+        raise M8BConfigError("Additional Kaggle dependency pins mismatch")
+    if dep.get("kaggle_native_package_reinstall_prohibited") is not True:
+        raise M8BConfigError("Native Kaggle package reinstall prohibition must be enabled")
+    if list(dep.get("kaggle_native_package_names_protected", [])) != list(M8B_NATIVE_PACKAGE_NAMES_PROTECTED):
+        raise M8BConfigError("Protected native Kaggle package list mismatch")
+    for spec in additional_list:
+        spec_name = re.split(r"[=<>!\[]", str(spec), maxsplit=1)[0].strip().lower()
+        if spec_name in {name.lower() for name in M8B_NATIVE_PACKAGE_NAMES_PROTECTED}:
+            raise M8BConfigError(f"Additional Kaggle dependencies must not pin native package: {spec_name}")
+    if list(dep.get("required_import_modules", [])) != list(M8B_REQUIRED_IMPORT_MODULES):
+        raise M8BConfigError("Required import module list mismatch")
+    if dep.get("module_version_probes") != REQUIRED_MODULE_VERSION_PROBES:
+        raise M8BConfigError("Module version probe mapping mismatch")
+    if list(dep.get("modules_without_exposed_version", [])) != list(M8B_MODULES_WITHOUT_EXPOSED_VERSION):
+        raise M8BConfigError("Modules without exposed version list mismatch")
+    if dep.get("torch_cuda_build_policy") != M8B_TORCH_CUDA_BUILD_POLICY:
+        raise M8BConfigError("Torch CUDA build suffix policy mismatch")
+    if dep.get("target_gpu_hardware") != M8B_TARGET_GPU_HARDWARE:
+        raise M8BConfigError("Target GPU hardware compatibility contract mismatch")
+    fresh = dep.get("fresh_process_import_diagnostics", {})
+    if fresh.get("enabled") is not True or fresh.get("required_in_preflight") is not True:
+        raise M8BConfigError("Fresh-process import diagnostics must be enabled and required in preflight")
+    if float(fresh.get("timeout_seconds", 0)) <= 0.0:
+        raise M8BConfigError("Fresh-process import diagnostics timeout must be positive")
+    if fresh.get("offline_env") != M8B_FRESH_PROCESS_OFFLINE_ENV:
+        raise M8BConfigError("Fresh-process diagnostics offline environment mismatch")
+    if not str(dep.get("dependency_verification", "")).strip():
+        raise M8BConfigError("Dependency verification contract required")
     if dep.get("blocked_packages_not_installed") != {"tabpfn": None, "tabfm": None, "tabdpt": None}:
         raise M8BConfigError("Blocked packages must not be installed in default GPU environment")
     if not str(dep.get("torch_pin_rationale", "")).strip():
         raise M8BConfigError("torch pin rationale required")
+    compat = dep.get("compatibility_evidence", {})
+    if compat.get("resolution_status") != "CLEAN_NO_CONFLICTS" or int(compat.get("resolved_package_count", 0)) < 100:
+        raise M8BConfigError("Runtime profile compatibility evidence invalid or incomplete")
+    if compat.get("torch_wheel_metadata", {}).get("version") != "2.11.0+cu130":
+        raise M8BConfigError("Torch CUDA wheel compatibility metadata mismatch")
+    if compat.get("external_owner_observed_gpu_evidence", {}).get("status") != "OWNER_REPORTED_EXTERNAL_OBSERVATION_NOT_LOCAL_EXECUTION":
+        raise M8BConfigError("Owner-observed GPU evidence must remain clearly external")
+    if dep.get("local_research_environment_preserved") != M8B_LOCAL_RESEARCH_ENVIRONMENT_PRESERVED:
+        raise M8BConfigError("Existing local research environment preservation contract mismatch")
     if dep.get("local_cpu_isolated_env", {}).get("packages", {}).get("scikit-survival") != "0.28.0":
         raise M8BConfigError("Local CPU isolated environment pins mismatch")
 
@@ -500,6 +636,7 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
         ("dependency_manifest", "reports/m8b_gpu_dependency_manifest.json"),
         ("input_manifest", "reports/m8b_kaggle_input_manifest.json"),
         ("campaign_plan", "reports/m8b_gpu_campaign_plan.md"),
+        ("kaggle_native_runtime_alignment", "reports/M8B_1b_kaggle_native_runtime_alignment.md"),
     ):
         if config["reports"].get(key) != expected:
             raise M8BConfigError(f"M8B required report path mismatch: {key}")

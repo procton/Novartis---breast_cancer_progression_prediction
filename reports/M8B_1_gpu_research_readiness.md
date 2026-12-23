@@ -1,9 +1,10 @@
-# M8B.1 — GPU Research Readiness Report
+# M8B.1b — GPU Research Readiness Report
 
-Date: 2026-12-23
+Date: 2026-12-24
 Status: **COMPLETE LOCALLY — READY_FOR_ARCHITECT_REVIEW_AND_OWNER_MANUAL_KAGGLE_EXECUTION**
 Starting accepted checkpoint: `d4d9b300bf73448ab7defeb9762c6d48b1520081`
-Locked M8B.1 config: `configs/m8b_gpu_research.json` (SHA-256 `7c2c135b39026e081d18633f0d19171a565a09298510d3a43725f4ee3a198664`)
+Locked M8B.1 config: `configs/m8b_gpu_research.json` (SHA-256 `c5c0ccaa344cfaca3fde9fda85c78dc8e675307e88dd628911d4cc5214a29cf7`)
+Kaggle-native runtime profile: `m8b-kaggle-native-python313-torch211-cu130-v1` v1.0 (Python 3.13; NVIDIA Tesla T4 compatible; BF16/FlashAttention not required).
 K03 reference deployment champion: **unchanged** (`ENS_K02_XGBCOX_RANK`; local clean `0.649927529242`, worst stressed `0.642222758886`, mean stressed `0.647185483631`; Owner-reported public `0.70`, rank `2068`; supplementary external evidence only).
 
 No Kaggle notebook was executed and no submission was made by the Executor. All GPU runtime/memory figures are explicit unverified estimates.
@@ -26,12 +27,21 @@ Generated research notebooks contain ordinary, inspectable plain-Python source c
 - Execution gates: Stage B requires a checksum-valid, config-matched PASS Stage A preflight bundle covering applicable model kinds and CUDA evidence; Stages C and D require explicit `M8B_STAGE_C_AUTHORIZED=1`/`M8B_STAGE_D_AUTHORIZED=1` plus non-empty `M8B_AUTHORIZATION_REFERENCE` only after Architect/Owner Stage B review.
 - See `reports/M8B_1a_scientific_integrity.md` for root causes, mathematical construction, adversarial test evidence, fit-count verification, telemetry limitations and unresolved upstream API limitations.
 
+## 1b. M8B.1b Kaggle-native runtime alignment
+
+- **Observed issue and correction:** after replacing preinstalled scientific packages on first Kaggle GPU execution, a fresh Python subprocess imported all packages and executed a CUDA tensor operation on an NVIDIA Tesla T4, but after kernel restart runtime verification failed with `numpy expected 2.5.5, installed 2.1.3`. M8B.1b introduces the separate versioned native runtime profile `m8b-kaggle-native-python313-torch211-cu130-v1` and avoids reinstalling native Kaggle foundational/CUDA libraries.
+- **Native preinstalled profile (verify in place, do not replace):** `numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`.
+- **Exact additional dependencies for Kaggle Install dependencies:** `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`.
+- **Strict verification:** distribution metadata and imported module `__version__` are verified separately for all 10 pinned packages; torch base version and explicit `+cu130` local CUDA build suffix are enforced; CUDA runtime 13.0, CUDA availability and a real GPU tensor operation are verified; fresh-process import diagnostics run in Stage A preflight and are required for the Stage B gate.
+- **Compatibility evidence:** PyPI metadata constraints and Python 3.13 Linux x86_64 wheel availability verified for every pinned package; `uv pip compile` resolved 151 packages with zero conflicts; no BF16 or FlashAttention requirement. See `reports/M8B_1b_kaggle_native_runtime_alignment.md` and `reports/m8b_gpu_dependency_manifest.json`.
+- **Local environment preservation and invalidation:** existing accepted local `.venv` (Python 3.13.7; numpy 2.5.5; pandas 2.3.3; scipy 1.18.1; lifelines 0.30.3) and local CPU isolated environment remain unchanged; config SHA-256 and explicit runtime profile identity invalidate incompatible checkpoints and preflight bundles.
+
 ## 2. Research notebooks and provenance
 
-- `notebooks/research/m8b_gpu_preflight.ipynb` — SHA-256 `8edc11b3d9dcb25caad1140b291cc6275ab91a1fc2a81d3de02fdad23f869033`; provenance `reports/m8b_gpu_preflight_notebook_provenance.json`.
-- `notebooks/research/m8b_gpu_foundation_screening.ipynb` — SHA-256 `a2e677d00a6d83347d087f2fd2d6a0f11618fbf256c7ccd6a51af9777373c77c`; provenance `reports/m8b_gpu_foundation_screening_notebook_provenance.json`.
+- `notebooks/research/m8b_gpu_preflight.ipynb` — SHA-256 `32b72e5e6adfc42178f77bc9840d473edcc1986c25f380f73264e7ce1d10b1a5`; provenance `reports/m8b_gpu_preflight_notebook_provenance.json`.
+- `notebooks/research/m8b_gpu_foundation_screening.ipynb` — SHA-256 `d34b561cfb5ca0c6a86d7b6ecf017aeab264e6e35f73798037f7bdd03406ea2d`; provenance `reports/m8b_gpu_foundation_screening_notebook_provenance.json`.
 - Local verification: deterministic regeneration byte-exact; compile/policy scans PASS; prohibited mechanism scans PASS; provenance source-file/symbol/cell mapping verified against repository; no literal submission-output token present.
-- Runtime dependency verification is explicit and informational/actionable at notebook start; dependencies are configured only via Kaggle's Install dependencies section.
+- Runtime verification is strict and actionable at notebook start: native profile packages are verified in place (distribution metadata vs imported module versions separately), additional packages are configured only via Kaggle Install dependencies, and fresh-process import diagnostics/CUDA tensor verification run before synthetic staging.
 
 ## 3. Model compliance and provenance summary
 
@@ -100,35 +110,34 @@ If attached elsewhere, set `M8B_MODEL_ROOT` in the notebook environment cell. Do
 
 ### 8.2 Configure dependencies and GPU runtime
 
-In Kaggle Notebook Settings -> **Install dependencies**, configure exactly:
+**Do not replace or upgrade Kaggle-native packages** (``numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130``). They must be verified in place. The native profile is Python 3.13 with `torch==2.11.0+cu130` (explicit CUDA 13.0 suffix verified).
+
+In Kaggle Notebook Settings -> **Install dependencies**, configure **only** the additional dependencies exactly as:
 
 ```text
-numpy==2.5.5
-pandas==2.3.3
-scipy==1.18.1
-scikit-learn==1.9.1
-torch==2.13.0
 mitra-finetune==0.3.0
 autogluon.tabular[mitra]==1.6.4
 tabarena==0.1.0
 tabicl==2.2.1
+lifelines==0.30.3
 ```
 
-- Select a **GPU runtime** (≥16 GiB recommended for Mitra-v2; estimate unverified), **internet disabled**, private notebook execution. Python runtime must be 3.11–3.13 (verified at startup); if the Kaggle image Python is incompatible, stop and report instead of installing at runtime.
-- FlashAttention and BF16 are not assumed or required. Do not run `pip install` or add wheel bundles inside the notebook; if an upstream dependency cannot be installed through Kaggle's dependency mechanism, report it for a compliant solution.
+- Do **not** add `numpy`, `pandas`, `scipy`, `scikit-learn`, `torch`, or any other native package replacement to the additional dependency list.
+- Select a **GPU runtime** (NVIDIA Tesla T4 compatible; ≥16 GiB recommended for Mitra-v2; estimate unverified), **internet disabled**, private notebook execution. Python runtime must satisfy `>=3.13,<3.14` (verified at startup); if the Kaggle image Python or native packages differ, stop and report instead of modifying packages at runtime.
+- FlashAttention and BF16 are not assumed or required (compatible with Tesla T4). Do not run `pip install` or add wheel bundles inside the notebook; if an upstream dependency cannot be installed through Kaggle's dependency mechanism, report it for a compliant solution.
 - Attach the competition data at the exact default root `/kaggle/input/competitions/novartis-breastcancer`; local path override `M8B_DATA_ROOT` is supported.
 
 ### 8.3 Execute Stage A preflight first
 
 1. Open `notebooks/research/m8b_gpu_preflight.ipynb` privately on the GPU runtime and run all cells top-to-bottom.
-2. Confirm runtime dependency/GPU detection prints (GPU model, total/free memory), checkpoint verification PASS, every synthetic risk-direction/query-invariance/independent-refit/lifecycle check PASS, measured GPU memory/timing (with explicit backend limitations) and measured-anchored campaign resource estimate.
+2. Confirm runtime profile verification prints (distribution metadata vs imported module versions separately, torch +cu130, CUDA tensor execution, fresh-process import diagnostics, GPU model/compute capability/memory), checkpoint verification PASS, every synthetic risk-direction/query-invariance/independent-refit/lifecycle check PASS, measured GPU memory/timing (with explicit backend limitations) and measured-anchored campaign resource estimate.
 3. Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar; keep them private and attach them to Stage B as a private Kaggle input (e.g. `/kaggle/input/<private-m8b-preflight>/m8b_preflight_results.json`) or keep the same working directory.
 4. Run the local import command above for the preflight bundle and inspect the imported summary.
 
 ### 8.4 Execute Stage B screening (requires verified Stage A preflight bundle)
 
 1. Open `notebooks/research/m8b_gpu_foundation_screening.ipynb` privately. Attach the Stage A preflight bundle/sidecar or retain the default bundle path; set environment `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` if they are not at `/kaggle/working/m8b_results/m8b_preflight_results.json(.sha256)`.
-2. Run all cells top-to-bottom. Default phase is `stage_b_screen` (five frozen 2027 folds, exploratory). Stage B fails before fitting unless the preflight bundle checksum/config/split/CUDA/checkpoint/applicable-model-kind gate passes. Inspect the printed aggregate summary, phase status and first-fold measured timing/memory before scaling.
+2. Run all cells top-to-bottom. Default phase is `stage_b_screen` (five frozen 2027 folds, exploratory). Stage B fails before fitting unless the preflight bundle checksum/config/split/runtime-profile/fresh-diagnostics/CUDA-tensor/checkpoint/applicable-model-kind gate passes. Incompatible checkpoints from prior runtime profiles or configs are rejected loudly and must be recomputed in a clean results directory. Inspect the printed aggregate summary, phase status and first-fold measured timing/memory before scaling.
 3. Download `/kaggle/working/m8b_results/m8b_research_results_stage_b_screen.json` and `.sha256`; run the local checksum-verified import command. Retain `/kaggle/working/m8b_results/checkpoints` privately in the same Kaggle session if continuing.
 4. Return the Stage B bundle for Architect review before authorizing Stage C or D.
 
@@ -143,7 +152,8 @@ tabicl==2.2.1
 ## 9. Local verification and limitations
 
 - Local CPU verification covers config lock/mutation guards, source/provenance determinism, notebook policy scans, adapter contracts with synthetic fake backends, native math, result bundle tamper/import tests, frozen M3 split reconstruction, resumable checkpoint behavior, stress scenario construction and S06/complementarity helpers, plus isolated CPU smoke of CatBoost/RSF/ExtraTrees where available (`reports/m8b_cpu_adapter_smoke.json`, synthetic-only aggregate PASS).
-- Local verification at M8B.1a completion: full regression suite: 205 passed, 0 failed, 0 skipped (pytest 116.47 s; GNU wall 116.85 s; max RSS 267,248 KiB; CPU-only; 8/8 isolated CPU synthetic adapter smoke PASS). `scripts/build_m8b_reports.py` and `scripts/run_m8b_cpu_smoke.py` (8/8 synthetic adapter smoke PASS) completed locally.
+- Local verification at M8B.1a completion (preserved evidence): 205 passed, 0 failed, 0 skipped; M8B.1a integrity report remains unchanged.
+- Local verification at M8B.1b completion: full regression suite: 205 passed, 0 failed, 0 skipped (pytest 125.24 s; GNU wall 125.64 s; max RSS 265,664 KiB; CPU-only; 8/8 isolated CPU synthetic adapter smoke PASS). `scripts/build_m8b_reports.py` completed locally; isolated CPU synthetic adapter smoke preserved at 8/8 PASS.
 - GPU execution, checkpoint loading on CUDA, real runtime/memory, CPU/GPU parity and any candidate performance on Kaggle GPU remain **unverified** until Owner executes. No performance claim is made for any M8B.1 candidate.
 - Local validation remains registry development evidence only; hidden trial outcomes are unavailable and never inferred.
 

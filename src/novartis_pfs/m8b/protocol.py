@@ -95,6 +95,8 @@ class FrozenResearchProtocol:
     fold_objects: dict[tuple[int, int], Any]
     scenario_specs: dict[str, dict[str, Any]]
     zero_support_columns: tuple[str, ...]
+    runtime_profile_id: str
+    runtime_profile_version: str
 
 
 def _sha256_text(text: str) -> str:
@@ -366,6 +368,8 @@ def load_frozen_research_protocol(
         fold_objects=fold_objects,
         scenario_specs=scenario_specs,
         zero_support_columns=tuple(zero_cols),
+        runtime_profile_id=str(config["gpu_runtime_dependencies"]["runtime_profile_id"]),
+        runtime_profile_version=str(config["gpu_runtime_dependencies"]["runtime_profile_version"]),
     )
 
 
@@ -772,6 +776,24 @@ def _checkpoint_path(checkpoint_root: Path, phase_dir: str, candidate_id: str, s
     return checkpoint_root / "checkpoints" / phase_dir / candidate_id / f"fold_{int(seed)}_{int(fold)}.json"
 
 
+def _assert_checkpoint_runtime_profile(
+    payload: Mapping[str, Any],
+    protocol: FrozenResearchProtocol,
+    *,
+    label: str,
+) -> None:
+    expected_id = protocol.runtime_profile_id
+    expected_version = protocol.runtime_profile_version
+    observed_id = payload.get("runtime_profile_id")
+    observed_version = payload.get("runtime_profile_version")
+    if observed_id != expected_id or str(observed_version) != expected_version:
+        raise ResearchProtocolError(
+            f"Incompatible research checkpoint runtime profile ({label}): expected "
+            f"{expected_id!r} v{expected_version}, found {observed_id!r} v{observed_version!r}. "
+            "Research checkpoints from incompatible runtime profiles are invalidated and must be recomputed."
+        )
+
+
 def _load_clean_checkpoint(
     path: Path,
     *,
@@ -787,6 +809,7 @@ def _load_clean_checkpoint(
     payload = json.loads(path.read_text(encoding="utf-8"))
     if payload.get("schema_version") != CHECKPOINT_SCHEMA or payload.get("phase") != "clean":
         raise ResearchProtocolError(f"Invalid clean checkpoint schema/phase: {path.name}")
+    _assert_checkpoint_runtime_profile(payload, protocol, label=path.name)
     if (
         payload.get("config_sha256") != protocol.config_sha
         or payload.get("candidate_id") != candidate["candidate_id"]
@@ -829,6 +852,8 @@ def _save_clean_checkpoint(
         "private_patient_level_predictions": True,
         "must_never_be_committed_or_published": True,
         "config_sha256": protocol.config_sha,
+        "runtime_profile_id": protocol.runtime_profile_id,
+        "runtime_profile_version": protocol.runtime_profile_version,
         "candidate_id": candidate["candidate_id"],
         "model_kind": candidate["model_kind"],
         "repeat_seed": int(seed),
@@ -1649,10 +1674,11 @@ def _load_robustness_checkpoint(path: Path, protocol: FrozenResearchProtocol, ca
     if not path.is_file():
         return None
     payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("schema_version") != CHECKPOINT_SCHEMA or payload.get("phase") != "stage_d":
+        raise ResearchProtocolError(f"Robustness checkpoint schema/phase mismatch: {path.name}")
+    _assert_checkpoint_runtime_profile(payload, protocol, label=path.name)
     if (
-        payload.get("schema_version") != CHECKPOINT_SCHEMA
-        or payload.get("phase") != "stage_d"
-        or payload.get("config_sha256") != protocol.config_sha
+        payload.get("config_sha256") != protocol.config_sha
         or payload.get("candidate_id") != candidate["candidate_id"]
         or int(payload.get("repeat_seed", -1)) != int(seed)
         or int(payload.get("outer_fold", -1)) != int(fold)
@@ -1941,6 +1967,8 @@ def _run_stage_d(
                         "private_patient_level_predictions": True,
                         "must_never_be_committed_or_published": True,
                         "config_sha256": protocol.config_sha,
+                        "runtime_profile_id": protocol.runtime_profile_id,
+                        "runtime_profile_version": protocol.runtime_profile_version,
                         "candidate_id": cid,
                         "repeat_seed": int(seed),
                         "outer_fold": int(fold),
@@ -2202,6 +2230,36 @@ def verify_preflight_execution_gate(
     if runtime.get("device") != "cuda" or gpu_env.get("cuda_available") is not True or not gpu_env.get("device_name"):
         raise ResearchProtocolError(
             "Stage A preflight did not certify a successful CUDA GPU execution (device=cuda, cuda_available=true, device_name present)."
+        )
+    dep = config["gpu_runtime_dependencies"]
+    if (
+        runtime.get("runtime_profile_id") != dep["runtime_profile_id"]
+        or str(runtime.get("runtime_profile_version")) != str(dep["runtime_profile_version"])
+    ):
+        raise ResearchProtocolError(
+            "Stage A preflight bundle was produced under an incompatible runtime profile; "
+            "rerun Stage A under the current Kaggle-native profile so incompatible checkpoints/bundles are invalidated."
+        )
+    fresh = runtime.get("fresh_process_import_diagnostics")
+    if (
+        not isinstance(fresh, Mapping)
+        or fresh.get("status") != "PASS"
+        or fresh.get("cuda_tensor_execution_passed") is not True
+        or fresh.get("distribution_metadata_verified") is not True
+        or fresh.get("imported_module_versions_verified") is not True
+    ):
+        raise ResearchProtocolError(
+            "Stage A preflight bundle lacks successful fresh-process import/version/CUDA diagnostics required by the Kaggle-native runtime profile."
+        )
+    tensor_check = runtime.get("torch_cuda_tensor_execution")
+    if (
+        not isinstance(tensor_check, Mapping)
+        or tensor_check.get("status") != "PASS"
+        or tensor_check.get("tensor_execution_passed") is not True
+        or tensor_check.get("cuda_available") is not True
+    ):
+        raise ResearchProtocolError(
+            "Stage A preflight bundle lacks successful actual CUDA GPU tensor execution verification."
         )
     selected = select_stage_candidates(config, phase)
     if candidate_ids is not None:

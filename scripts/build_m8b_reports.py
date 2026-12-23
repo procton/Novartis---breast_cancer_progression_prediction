@@ -22,8 +22,8 @@ from novartis_pfs.m8b.provenance import (  # noqa: E402
     build_dependency_manifest,
     build_kaggle_input_manifest,
     build_model_provenance_registry,
+    build_kaggle_native_runtime_alignment_report_markdown,
     build_readiness_markdown,
-    build_scientific_integrity_report_markdown,
     write_json_report,
 )
 
@@ -82,6 +82,7 @@ def main() -> int:
     campaign_plan = build_campaign_plan_markdown(config, config_sha)
     (REPO_ROOT / reports["campaign_plan"]).write_text(campaign_plan + "\n", encoding="utf-8")
     artifact_hashes = {
+        "configs/m8b_gpu_research.json": sha256_file(config_path),
         "notebooks/research/m8b_gpu_preflight.ipynb": sha256_file(preflight_nb),
         "notebooks/research/m8b_gpu_foundation_screening.ipynb": sha256_file(screening_nb),
         "reports/m8b_gpu_preflight_notebook_provenance.json": sha256_file(preflight_prov_path),
@@ -90,14 +91,16 @@ def main() -> int:
         "reports/m8b_gpu_dependency_manifest.json": sha256_file(REPO_ROOT / reports["dependency_manifest"]),
         "reports/m8b_kaggle_input_manifest.json": sha256_file(REPO_ROOT / reports["input_manifest"]),
     }
-    integrity = build_scientific_integrity_report_markdown(
+    runtime_alignment = build_kaggle_native_runtime_alignment_report_markdown(
         config,
         config_sha,
         artifact_hashes=artifact_hashes,
         test_summary=args.test_summary,
     )
-    (REPO_ROOT / reports["scientific_integrity"]).write_text(integrity + "\n", encoding="utf-8")
-    artifact_hashes["reports/M8B_1a_scientific_integrity.md"] = sha256_file(REPO_ROOT / reports["scientific_integrity"])
+    (REPO_ROOT / reports["kaggle_native_runtime_alignment"]).write_text(runtime_alignment + "\n", encoding="utf-8")
+    artifact_hashes["reports/M8B_1b_kaggle_native_runtime_alignment.md"] = sha256_file(
+        REPO_ROOT / reports["kaggle_native_runtime_alignment"]
+    )
     readiness = build_readiness_markdown(
         config,
         config_sha,
