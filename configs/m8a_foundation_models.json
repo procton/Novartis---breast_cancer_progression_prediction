@@ -1,0 +1,611 @@
+{
+  "schema_version": "m8a-foundation-models-config-v1",
+  "starting_checkpoint": "a6969d8cb51f98f4151f03c0d5074cf3d2a70598",
+  "owner_reported_external_evaluation": {
+    "status": "supplementary_external_evidence_only_not_tuning_oracle",
+    "k01_public_score": 0.66,
+    "k02_public_score": 0.66,
+    "k03_public_score": 0.7,
+    "k03_public_leaderboard_position": 2068,
+    "previously_reported_best_public_score": 0.72,
+    "k03_reference_deployment_champion": true,
+    "public_scores_never_used_for_hyperparameter_optimization": true,
+    "individual_trial_or_registry_leaderboard_decomposition_not_inferred": true,
+    "note": "K03 becomes reference deployment champion subject to final confirmation and private leaderboard uncertainty; K03 artifacts remain unchanged."
+  },
+  "k03_reference": {
+    "candidate_id": "ENS_K02_XGBCOX_RANK",
+    "config_path": "configs/k03_calibration.json",
+    "config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+    "fixed_cv_path": "reports/k03_fixed_config_cv.json",
+    "robustness_path": "reports/k03_robustness_results.json",
+    "clean_primary_c_index_reference": 0.649927529242,
+    "clean_primary_c_index_exact": 0.6499275292421289,
+    "worst_stressed_c_index_reference": 0.642222758886,
+    "mean_stressed_c_index_reference": 0.647185483631,
+    "local_m7_checkpoint_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "local_ensemble_oof_path": "artifacts/m7/m7-33d263d3d59c027d/ensemble_oof_predictions.csv"
+  },
+  "validation": {
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "development_partition_size": 974,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "confirmation_partition_size": 172,
+    "confirmation_partition_sha256": "d91d2c9d56883419ff0a9f81347608498a57df15bb07ec946a118b62ed40dc5e",
+    "outer_fold_sha256": {
+      "2027:0": "e1d85c95b41efbbcc27c84d9d702928de7c47476f53534a6d863da1ba02b3342",
+      "2027:1": "cff7b28abd7cdc07f36e252964f44264fd58408a91b3eb1cf39e2cbe007e8d4f",
+      "2027:2": "d917d4eb569f57cfd919f1fedf3e701b8b7508cc5d685d43d2959101a3d2d5ec",
+      "2027:3": "f22a65b406ff2bb0dcbbaf749430c03dfd01cd0854319a07b5b3970c4edc291c",
+      "2027:4": "35d685484f3995c8afaece24ef7f1d8d97b188e92a0b7d0df55d5ee6ef1bb3b1",
+      "2028:0": "fb590502a9c70ae1d143d533440cf3781e783a2a1c6019d92e856021e2db6b54",
+      "2028:1": "b7d4eebbb0028388da1274431a27006881d478e87ae6f9b87aa726e242bbbfa3",
+      "2028:2": "62bc9b12531464647a2e0f3ce73b8c7eff0d61ce1d126ca6a792fcce5f600ee3",
+      "2028:3": "c855b2b150bca848ec1b9adc86c5cf4d12347942d6f3fec32d0dae26df46ae9b",
+      "2028:4": "18acbe8d30dcfb2428e2d0617222b3def51aaa9326404625502456388f72a8f4",
+      "2029:0": "4814c9c6e890bc68c64426a74840bee1dfe358edcdbe23ee62f172a5142f5f4c",
+      "2029:1": "2c30b785c62da55012bf8a05d3586dd1e0a92c6b90a21af8475fcd9c3a111b85",
+      "2029:2": "1be0b6b64d56e4cc201d1a92bba4594382b06797b90d7f1ec267edaffbe03980",
+      "2029:3": "3ee7e81cd592e15b12334913ef025b9613d80b995271de599f3db9f9c375487d",
+      "2029:4": "3801041af3f4b4befe325da8a0311a65b386742f986ddd9bebcb36229bb932be"
+    },
+    "outer_repeat_sha256": {
+      "2027": "da8be7afc47b49ed0d0d3fd53e553bd17ba85cd2afadaa3355f78a95be3fe355",
+      "2028": "2bd9243731b74d5c49e4bfc69c6167515075adc9da5d6614abc9aeccbbe8f4be",
+      "2029": "08aa667153b9ea60f92a177015520d2f5e60ac42c65c461866eef1124222f073"
+    },
+    "confirmation_partition_used_for_modeling": false
+  },
+  "preprocessing": {
+    "version": "m5-preprocessing-v1",
+    "min_raw_support": 5,
+    "min_encoded_support": 5,
+    "constant_tolerance": 1e-12,
+    "scale": true,
+    "winsorize_quantiles": null
+  },
+  "local_environment": {
+    "default_local_root": "experiments/local/m8a",
+    "isolated_venv_python": "experiments/local/m8a/venv/bin/python",
+    "checkpoints_dir": "experiments/local/m8a/checkpoints",
+    "upstream_dir": "experiments/local/m8a/upstream",
+    "worker_script": "src/novartis_pfs/m8a/foundation_worker.py",
+    "scratch_dir": "artifacts/m8a",
+    "cuda_configuration_supported": true,
+    "cpu_default_device": "cpu",
+    "torch_num_threads_local": 4,
+    "max_parallel_workers_local": 4,
+    "process_tree_memory_target_gib": 10,
+    "internet_required_at_inference": false,
+    "no_patient_data_transmitted": true
+  },
+  "feature_representations": {
+    "compact_encoded": {
+      "kind": "m5_encoded",
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "acquisition_restricted": true,
+      "raw_feature_count": 30,
+      "description": "Accepted K02/K03 compact clinical baseline + ECOG representation with training-only preprocessing."
+    },
+    "transfer_encoded": {
+      "kind": "m5_encoded",
+      "blocks": null,
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "acquisition_restricted": true,
+      "raw_feature_count": 146,
+      "description": "Accepted M5/M7 acquisition-restricted transfer representation with training-only preprocessing."
+    },
+    "clin8_raw": {
+      "kind": "selected_raw_numeric_standardized",
+      "source": "compact raw clinical_baseline + ecog feature frame",
+      "columns": [
+        "age_group",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "metastatic_indicator",
+        "histologic_grade_ordinal",
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change"
+      ],
+      "preprocessing": "training-only column median imputation and standardization",
+      "n_features": 8,
+      "description": "Compact clinically motivated baseline disease characteristics + ECOG representation within SurvPFN 2-10 column support."
+    },
+    "pca8_compact": {
+      "kind": "training_pca",
+      "source": "compact_encoded",
+      "n_components": 8,
+      "preprocessing": "training-only centered PCA/SVD (canonical sign convention); no validation/test fitting",
+      "n_features": 8,
+      "description": "Training-fold PCA of compact encoded features for SurvPFN 2-10 column support."
+    },
+    "pca8_transfer": {
+      "kind": "training_pca",
+      "source": "transfer_encoded",
+      "n_components": 8,
+      "preprocessing": "training-only centered PCA/SVD (canonical sign convention); no validation/test fitting",
+      "n_features": 8,
+      "description": "Training-fold PCA of transfer encoded features for SurvPFN 2-10 column support."
+    }
+  },
+  "risk_conversions": {
+    "survivalpfn": {
+      "primary": "neg_median",
+      "predeclared": [
+        "neg_median",
+        "neg_rmst_365",
+        "neg_rmst_730",
+        "neg_rmst_1095",
+        "progression_prob_365",
+        "progression_prob_730",
+        "progression_prob_1095"
+      ],
+      "definitions": {
+        "neg_median": "negative predicted median event time tau from native SurvivalPFN event-time distribution",
+        "neg_rmst_H": "negative predicted restricted mean event time up to horizon H days: trapezoidal integral over unit-day grid 0..H of predicted survival S(t)",
+        "progression_prob_H": "predicted progression probability by horizon H days = 1 - predicted S(H)",
+        "sign_convention": "all final risk scores higher = greater progression risk"
+      },
+      "grid_step_days": 1.0,
+      "horizons_days": [
+        365,
+        730,
+        1095
+      ]
+    },
+    "survpfn": {
+      "primary": "official_predict_risk",
+      "predeclared": [
+        "official_predict_risk"
+      ],
+      "definitions": {
+        "official_predict_risk": "upstream SurvPFN.predict risk = negative predicted mean log1p event time from the official censoring-aware bucket distribution"
+      },
+      "sign_convention": "higher = greater progression risk"
+    },
+    "tabicl": {
+      "primary": "neg_predicted_pseudo_rmst",
+      "predeclared": [
+        "neg_predicted_pseudo_rmst"
+      ],
+      "definitions": {
+        "neg_predicted_pseudo_rmst": "negative predicted Kaplan-Meier jackknife pseudo-observation of restricted mean survival time at fixed horizon H; higher predicted RMST = lower risk, so risk = -prediction"
+      },
+      "sign_convention": "higher = greater progression risk"
+    },
+    "comparators": {
+      "primary": "model_native_risk",
+      "definitions": {
+        "neural_cox": "linear neural Cox log-risk from censoring-aware Breslow partial likelihood; higher = greater risk",
+        "discrete_time_nn": "negative predicted restricted mean survival time up to 1095 days from discrete-time hazard model with explicit right-censored likelihood; higher = greater risk"
+      }
+    }
+  },
+  "pseudo_observation_adaptation": {
+    "method": "kaplan_meier_jackknife_pseudo_observation_restricted_mean_survival_time",
+    "formula": "pseudo_i = n * RMST_full(H) - (n - 1) * RMST_without_i(H)",
+    "horizons_days": [
+      365,
+      730,
+      1095
+    ],
+    "primary_horizon_days": 730,
+    "fit_partition": "authorized outer-training partition only; leave-one-out within training partition",
+    "clipping": "never clip pseudo-observations to nominal [0,H] survival-time range",
+    "censoring_semantics": "marginal Kaplan-Meier survival estimate treats right-censoring as independent; censored patients contribute at-risk survival information until censoring and are never labeled confirmed non-progressors",
+    "limitations": [
+      "Kaplan-Meier pseudo-observations rely on non-informative censoring and marginal survival identifiability",
+      "pseudo-observations are not patient-level causal effects or individual counterfactual times",
+      "marginal RMST pseudo-outcomes may mix covariate effects with censoring distribution"
+    ],
+    "support_policy": {
+      "min_at_risk_at_horizon": 50,
+      "min_observed_events_at_or_before_horizon": 20,
+      "horizon_must_be_strictly_positive": true,
+      "support_checked_with_training_partition_only": true,
+      "if_unsupported": "mark horizon unsupported on that fold and exclude candidate-fold without substitution or clipping"
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "SURVIVALPFN_V01_COMPACT",
+      "family": "survivalpfn",
+      "model_kind": "survivalpfn",
+      "stage": "B_C",
+      "feature_representation": "compact_encoded",
+      "model_config": {
+        "checkpoint_filename": "survivalpfn_v0.1.pt",
+        "checkpoint_sha256": "a7b844809ad2dc5a675384704f7b6d85dfb88e96b82031c4542ce90a4fd439bb",
+        "device": "cpu"
+      },
+      "risk_conversions": [
+        "neg_median",
+        "neg_rmst_365",
+        "neg_rmst_730",
+        "neg_rmst_1095",
+        "progression_prob_365",
+        "progression_prob_730",
+        "progression_prob_1095"
+      ],
+      "primary_risk_conversion": "neg_median",
+      "description": "Official SurvivalPFN v0.1 native survival distribution model on compact encoded clinical baseline + ECOG features.",
+      "stage_b_planned": true,
+      "stage_c_planned": true,
+      "role": "predeclared_primary_candidate_stage_b_and_c"
+    },
+    {
+      "candidate_id": "SURVIVALPFN_V01_TRANSFER_SVD99",
+      "family": "survivalpfn",
+      "model_kind": "survivalpfn",
+      "stage": "B_C",
+      "feature_representation": "transfer_encoded",
+      "model_config": {
+        "checkpoint_filename": "survivalpfn_v0.1.pt",
+        "checkpoint_sha256": "a7b844809ad2dc5a675384704f7b6d85dfb88e96b82031c4542ce90a4fd439bb",
+        "device": "cpu",
+        "use_upstream_max_feature_reduction": true
+      },
+      "risk_conversions": [
+        "neg_median",
+        "neg_rmst_365",
+        "neg_rmst_730",
+        "neg_rmst_1095",
+        "progression_prob_365",
+        "progression_prob_730",
+        "progression_prob_1095"
+      ],
+      "primary_risk_conversion": "neg_median",
+      "description": "Official SurvivalPFN v0.1 on acquisition-restricted F_SHARED_TRANSFER_V2 encoded features with upstream training-context TruncatedSVD reduction to checkpoint feature capacity.",
+      "stage_b_planned": true,
+      "stage_c_planned": true,
+      "role": "predeclared_primary_candidate_stage_b_and_c"
+    },
+    {
+      "candidate_id": "SURVPFN_NR_CLIN8",
+      "family": "survpfn",
+      "model_kind": "survpfn",
+      "stage": "B_C",
+      "feature_representation": "clin8_raw",
+      "model_config": {
+        "checkpoint_filename": "survpfn_nr.pt",
+        "checkpoint_sha256": "103e6d59a845b056d9cb6620388e8fcd0e11216c6bae322d09e38c7d2ee4de2d",
+        "device": "cpu"
+      },
+      "risk_conversions": [
+        "official_predict_risk"
+      ],
+      "primary_risk_conversion": "official_predict_risk",
+      "description": "Official SurvPFN censoring-aware checkpoint survpfn_nr.pt on compact 8-dimensional clinically motivated numeric baseline + ECOG representation.",
+      "stage_b_planned": true,
+      "stage_c_planned": true,
+      "role": "predeclared_primary_candidate_stage_b_and_c"
+    },
+    {
+      "candidate_id": "SURVPFN_NR_PCA8_COMPACT",
+      "family": "survpfn",
+      "model_kind": "survpfn",
+      "stage": "B_C",
+      "feature_representation": "pca8_compact",
+      "model_config": {
+        "checkpoint_filename": "survpfn_nr.pt",
+        "checkpoint_sha256": "103e6d59a845b056d9cb6620388e8fcd0e11216c6bae322d09e38c7d2ee4de2d",
+        "device": "cpu"
+      },
+      "risk_conversions": [
+        "official_predict_risk"
+      ],
+      "primary_risk_conversion": "official_predict_risk",
+      "description": "Official SurvPFN checkpoint survpfn_nr.pt on training-only PCA-8 of compact encoded features.",
+      "stage_b_planned": true,
+      "stage_c_planned": true,
+      "role": "predeclared_primary_candidate_stage_b_and_c"
+    },
+    {
+      "candidate_id": "SURVPFN_NR_PCA8_TRANSFER",
+      "family": "survpfn",
+      "model_kind": "survpfn",
+      "stage": "B_C",
+      "feature_representation": "pca8_transfer",
+      "model_config": {
+        "checkpoint_filename": "survpfn_nr.pt",
+        "checkpoint_sha256": "103e6d59a845b056d9cb6620388e8fcd0e11216c6bae322d09e38c7d2ee4de2d",
+        "device": "cpu"
+      },
+      "risk_conversions": [
+        "official_predict_risk"
+      ],
+      "primary_risk_conversion": "official_predict_risk",
+      "description": "Official SurvPFN checkpoint survpfn_nr.pt on training-only PCA-8 of F_SHARED_TRANSFER_V2 encoded features.",
+      "stage_b_planned": true,
+      "stage_c_planned": true,
+      "role": "predeclared_primary_candidate_stage_b_and_c"
+    },
+    {
+      "candidate_id": "TABICL_V2_PSEUDO_RMST365_COMPACT",
+      "family": "tabicl",
+      "model_kind": "tabicl",
+      "stage": "B_C",
+      "feature_representation": "compact_encoded",
+      "pseudo_horizon_days": 365,
+      "model_config": {
+        "checkpoint_filename": "tabicl-regressor-v2-20260212.ckpt",
+        "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "device": "cpu",
+        "allow_auto_download": false,
+        "random_state": 0,
+        "n_estimators": 8,
+        "batch_size": 8,
+        "kv_cache": false,
+        "use_amp": false,
+        "outlier_threshold": 4.0,
+        "memory_budget_mb": 1024
+      },
+      "risk_conversions": [
+        "neg_predicted_pseudo_rmst"
+      ],
+      "primary_risk_conversion": "neg_predicted_pseudo_rmst",
+      "description": "Official TabICLv2 regressor checkpoint on compact encoded features with censoring-aware Kaplan-Meier jackknife pseudo-observation RMST target at horizon 365 days (exploratory horizon).",
+      "stage_b_planned": true,
+      "stage_c_planned": false,
+      "role": "predeclared_exploratory_horizon_variant_stage_b_only"
+    },
+    {
+      "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+      "family": "tabicl",
+      "model_kind": "tabicl",
+      "stage": "B_C",
+      "feature_representation": "compact_encoded",
+      "pseudo_horizon_days": 730,
+      "model_config": {
+        "checkpoint_filename": "tabicl-regressor-v2-20260212.ckpt",
+        "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "device": "cpu",
+        "allow_auto_download": false,
+        "random_state": 0,
+        "n_estimators": 8,
+        "batch_size": 8,
+        "kv_cache": false,
+        "use_amp": false,
+        "outlier_threshold": 4.0,
+        "memory_budget_mb": 1024
+      },
+      "risk_conversions": [
+        "neg_predicted_pseudo_rmst"
+      ],
+      "primary_risk_conversion": "neg_predicted_pseudo_rmst",
+      "description": "Official TabICLv2 regressor checkpoint on compact encoded features with censoring-aware Kaplan-Meier jackknife pseudo-observation RMST target at predeclared primary horizon 730 days.",
+      "stage_b_planned": true,
+      "stage_c_planned": true,
+      "role": "predeclared_primary_candidate_stage_b_and_c"
+    },
+    {
+      "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+      "family": "tabicl",
+      "model_kind": "tabicl",
+      "stage": "B_C",
+      "feature_representation": "compact_encoded",
+      "pseudo_horizon_days": 1095,
+      "model_config": {
+        "checkpoint_filename": "tabicl-regressor-v2-20260212.ckpt",
+        "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "device": "cpu",
+        "allow_auto_download": false,
+        "random_state": 0,
+        "n_estimators": 8,
+        "batch_size": 8,
+        "kv_cache": false,
+        "use_amp": false,
+        "outlier_threshold": 4.0,
+        "memory_budget_mb": 1024
+      },
+      "risk_conversions": [
+        "neg_predicted_pseudo_rmst"
+      ],
+      "primary_risk_conversion": "neg_predicted_pseudo_rmst",
+      "description": "Official TabICLv2 regressor checkpoint on compact encoded features with censoring-aware Kaplan-Meier jackknife pseudo-observation RMST target at horizon 1095 days (exploratory horizon).",
+      "stage_b_planned": true,
+      "stage_c_planned": false,
+      "role": "predeclared_exploratory_horizon_variant_stage_b_only"
+    },
+    {
+      "candidate_id": "TABICL_V2_PSEUDO_RMST730_TRANSFER",
+      "family": "tabicl",
+      "model_kind": "tabicl",
+      "stage": "B_only_pending_cpu_budget",
+      "feature_representation": "transfer_encoded",
+      "pseudo_horizon_days": 730,
+      "model_config": {
+        "checkpoint_filename": "tabicl-regressor-v2-20260212.ckpt",
+        "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "device": "cpu",
+        "allow_auto_download": false,
+        "random_state": 0,
+        "n_estimators": 8,
+        "batch_size": 8,
+        "kv_cache": false,
+        "use_amp": false,
+        "outlier_threshold": 4.0,
+        "memory_budget_mb": 1024
+      },
+      "risk_conversions": [
+        "neg_predicted_pseudo_rmst"
+      ],
+      "primary_risk_conversion": "neg_predicted_pseudo_rmst",
+      "description": "Official TabICLv2 regressor checkpoint on F_SHARED_TRANSFER_V2 encoded features with censoring-aware pseudo-observation RMST target at horizon 730 days; local CPU feasibility bounded and deferred to M8B if too costly.",
+      "stage_b_planned": true,
+      "stage_c_planned": false,
+      "role": "predeclared_transfer_feature_variant_stage_b_only_pending_local_cpu_budget"
+    },
+    {
+      "candidate_id": "COMP_NEURAL_COX_COMPACT",
+      "family": "comparator_neural_cox",
+      "model_kind": "neural_cox",
+      "stage": "B_C",
+      "feature_representation": "compact_encoded",
+      "model_config": {
+        "hidden_dim": 16,
+        "num_hidden_layers": 1,
+        "activation": "relu",
+        "epochs": 200,
+        "learning_rate": 0.01,
+        "weight_decay": 0.01,
+        "seed": 0,
+        "optimizer": "Adam",
+        "loss": "breslow_negative_partial_log_likelihood",
+        "batch_mode": "full_batch",
+        "device": "cpu"
+      },
+      "risk_conversions": [
+        "neural_cox_linear_log_risk"
+      ],
+      "primary_risk_conversion": "neural_cox_linear_log_risk",
+      "description": "Small regularized neural Cox comparator on compact encoded features with explicit censoring-aware partial likelihood.",
+      "stage_b_planned": true,
+      "stage_c_planned": true,
+      "role": "predeclared_primary_candidate_stage_b_and_c"
+    },
+    {
+      "candidate_id": "COMP_DISCRETE_TIME_NN_COMPACT",
+      "family": "comparator_discrete_time_nn",
+      "model_kind": "discrete_time_nn",
+      "stage": "B_C",
+      "feature_representation": "compact_encoded",
+      "model_config": {
+        "hidden_dim": 16,
+        "num_hidden_layers": 1,
+        "activation": "relu",
+        "epochs": 200,
+        "learning_rate": 0.01,
+        "weight_decay": 0.01,
+        "seed": 0,
+        "optimizer": "Adam",
+        "bins_days": [
+          0,
+          90,
+          180,
+          365,
+          545,
+          730,
+          910,
+          1095,
+          1275,
+          1460,
+          1825,
+          2555,
+          3650
+        ],
+        "risk_horizon_days": 1095,
+        "device": "cpu"
+      },
+      "risk_conversions": [
+        "neg_predicted_rmst_1095"
+      ],
+      "primary_risk_conversion": "neg_predicted_rmst_1095",
+      "description": "Small compact discrete-time neural survival comparator with interval hazards and explicit right-censoring-aware likelihood; risk = negative predicted RMST to 1095 days.",
+      "stage_b_planned": true,
+      "stage_c_planned": true,
+      "role": "predeclared_primary_candidate_stage_b_and_c"
+    }
+  ],
+  "blocked_comparators": [
+    {
+      "candidate_id": "COMP_EXTRA_SURVIVAL_TREES",
+      "family": "comparator_survival_trees",
+      "status": "BLOCKED_LOCAL_TOOLCHAIN",
+      "reason": "scikit-survival==0.27.0 could not be installed in the isolated environment because dependency ecos failed to build without Python C headers; no environment destabilization or unapproved alternative was attempted."
+    },
+    {
+      "candidate_id": "COMP_RANDOM_SURVIVAL_FOREST",
+      "family": "comparator_survival_trees",
+      "status": "BLOCKED_LOCAL_TOOLCHAIN",
+      "reason": "Blocked by the same scikit-survival/ecos build prerequisite as Extra Survival Trees."
+    }
+  ],
+  "stages": {
+    "stage_a": "Compliance provenance and bounded synthetic CPU feasibility smoke tests for all mandatory candidates before real development-fold evaluation.",
+    "stage_b": {
+      "repeat_seed": 2027,
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "evaluation_role": "initial_exploratory_development_fold_screening",
+      "fixed_candidates_before_execution": true,
+      "confirmation_used": false,
+      "compare_k03_on_same_five_folds": true
+    },
+    "stage_c": {
+      "repeat_seeds": [
+        2027,
+        2028,
+        2029
+      ],
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "total_folds": 15,
+      "evaluation_role": "complete_frozen_fifteen_fold_development_validation",
+      "fixed_candidates_before_execution": true,
+      "confirmation_used": false,
+      "permitted_selection": "no outcome-dependent feature/parameter tuning; predeclared risk conversions and feature subspaces reported separately"
+    },
+    "stage_d": {
+      "scenarios_sha256": "cd690f8e98da113280832e834517d87b1c8240fb4000d8c376738957b013bf59",
+      "scenarios": [
+        "S01",
+        "S02_75pct",
+        "S02_50pct",
+        "S04",
+        "S05a_ecg_absent",
+        "S05b_qol_absent",
+        "S05c_ecg_and_qol_absent",
+        "S05d_longitudinal_absent",
+        "S05e_prior_history_absent",
+        "S03_input_ablation",
+        "K01_S_ECOG_DROPOUT",
+        "K01_S_ECOG_BASELINE_ONLY",
+        "K01_S_ECOG_FOLLOWUP_ONLY"
+      ],
+      "outcomes_unchanged": true,
+      "clean_fitted_pipeline_reused": true,
+      "preprocessing_refit_on_stress": false,
+      "paired_bootstrap_B": 2000,
+      "paired_bootstrap_seed": 3201
+    }
+  },
+  "m8b_gpu_preparation": {
+    "gpu_memory_target_gib_min": 16,
+    "estimated_notebook_runtime_limit_hours": 9,
+    "kaggle_internet_disabled": true,
+    "weights_via_approved_kaggle_inputs_only": true,
+    "no_notebook_generated_in_m8a": true
+  },
+  "reports": {
+    "provenance_registry": "reports/m8a_model_provenance_registry.json",
+    "dependency_compatibility": "reports/m8a_dependency_compatibility.json",
+    "feasibility": "reports/m8a_feasibility_results.json",
+    "cv": "reports/m8a_cv_results.json",
+    "robustness": "reports/m8a_robustness_results.json",
+    "complementarity": "reports/m8a_complementarity.json",
+    "gpu_plan": "reports/m8a_gpu_execution_plan.md",
+    "recommended_shortlist": "reports/m8a_recommended_shortlist.json",
+    "research": "reports/M8A_foundation_model_research.md"
+  }
+}

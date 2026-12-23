@@ -1,0 +1,282 @@
+{
+  "blocked_or_not_executed": {
+    "SURVIVAL_TREE_COMPARATORS": {
+      "candidate_ids": [
+        "COMP_EXTRA_SURVIVAL_TREES",
+        "COMP_RANDOM_SURVIVAL_FOREST"
+      ],
+      "reason": "scikit-survival==0.27.0 dependency ecos==2.0.14 failed source build in isolated env because Python C headers (Python.h) are unavailable; no system environment modification or unapproved substitute was attempted.",
+      "status": "BLOCKED_LOCAL_TOOLCHAIN"
+    },
+    "TABPFN_V2": {
+      "candidate_ids": [],
+      "checkpoint_repositories_checked": {
+        "classifier": {
+          "candidate_pinned_file_not_approved": "tabpfn-v2-classifier-v2_default.ckpt",
+          "lfs_sha256_of_file": "de01a095da7a083b25a74d1f7d85de524e8bd6137936092feab9790673ad9215",
+          "model_card_license": "other (priorlabs-1-1)",
+          "repo": "Prior-Labs/TabPFN-v2-clf",
+          "revision_sha": "275f19d2add9c2c0de38f9ebaded3856599fa2e7",
+          "size_bytes": 12926661
+        },
+        "regressor": {
+          "candidate_pinned_file_not_approved": "tabpfn-v2-regressor-v2_default.ckpt",
+          "lfs_sha256_of_file": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+          "model_card_license": "other (priorlabs-1-1)",
+          "repo": "Prior-Labs/TabPFN-v2-reg",
+          "revision_sha": "02a44705ff7790b50cded404bc59adb94da456a1",
+          "size_bytes": 44390977
+        }
+      },
+      "checkpoint_weight_license": "Prior Labs License 1.1 (https://huggingface.co/Prior-Labs/TabPFN-v2-reg/blob/main/LICENSE.txt), a derivative of Apache 2.0 with additional Paragraph 10 enhanced attribution/naming obligations; HF license tag is 'other'.",
+      "download_or_execution_performed": false,
+      "model_family": "TabPFN v2",
+      "official_code_repository": "https://github.com/PriorLabs/TabPFN",
+      "pretraining_data_provenance": "Official paper/repo describe synthetic tabular prior training; no patient-level competition data are described, but weights not adopted pending license/approval.",
+      "reason": "Custom weight license carries additional attribution and model-naming obligations beyond Apache-2.0; competition winner distribution/compatibility requires separate Architect and Owner approval, and no specific v2 checkpoint hash was explicitly approved. Current TabPFN package default weights are TabPFN-3.5 under a non-commercial license and are prohibited. Candidate is escalated as BLOCKED_PENDING_APPROVAL.",
+      "required_action": "Owner/Architect must explicitly approve a specific pinned v2 checkpoint filename/revision/SHA-256 and confirm Prior Labs License 1.1 attribution/naming/redistribution compatibility for this competition before any download or execution.",
+      "source_code_license": "Apache-2.0",
+      "source_code_license_url": "https://github.com/PriorLabs/TabPFN/blob/main/LICENSE",
+      "source_revision_checked": "9f2298842e30637dd90d0eb4b4c3c18e6bc73c6d",
+      "status": "BLOCKED_PENDING_APPROVAL"
+    }
+  },
+  "candidates": {
+    "COMPARATORS_LOCAL": {
+      "architecture_and_usage": {
+        "discrete_time_loss": "Interval hazard MLP with discrete-time likelihood: event at bin k contributes log h_k + sum_{j<k} log(1-h_j); right-censored at bin k contributes sum_{j<=k} log(1-h_j); censored before horizon is never labeled non-progressor.",
+        "native_censored_survival_understanding": true,
+        "neural_cox_loss": "Breslow negative partial log-likelihood with tied event times; small 16-hidden-unit ReLU MLP; 200 full-batch Adam epochs, weight decay 0.01, seed 0.",
+        "risk_conversion": "Neural Cox linear log-risk; discrete-time risk = negative predicted RMST to 1095 days from interval hazards."
+      },
+      "candidate_ids": [
+        "COMP_NEURAL_COX_COMPACT",
+        "COMP_DISCRETE_TIME_NN_COMPACT"
+      ],
+      "competition_eligibility": {
+        "competition_data_overlap_assessment": "Not applicable (no external pretrained weights/data).",
+        "pretraining_data_provenance": "No pretraining; trained from scratch inside each outer-training fold on authorized registry development data only.",
+        "status": "ELIGIBLE_LOCAL_ORIGINAL_CODE"
+      },
+      "external_pretrained_weights_used": false,
+      "licensing": {
+        "new_local_code_license": "Project repository research code; no third-party pretrained checkpoint",
+        "runtime_dependency_license": "PyTorch (BSD-style) installed in isolated research environment; see dependency report"
+      },
+      "model_family": "Local PyTorch neural survival comparators",
+      "source": "Original local implementation in src/novartis_pfs/m8a/foundation_worker.py"
+    },
+    "SURVIVALPFN": {
+      "architecture_and_usage": {
+        "categorical_handling": "No dedicated categorical embedding path; categorical variables are handled via accepted fold-local M5 numeric encoding; no masked category mapping inferred.",
+        "cpu_gpu_requirements": "CPU and CUDA supported via SurvivalEstimator(device); local execution CPU-only, no GPU required for feasibility.",
+        "inductive_vs_transductive": "Inductive/context-only attention: TransformerEncoderLayer builds queries for all rows but keys/values only from context_length rows; query rows do not attend to other queries. Verified by synthetic batch/subset/row-order invariance tests.",
+        "missing_value_handling": "Underlying TabDPTLongContextModel performs masked mean/std normalization and nan_to_num; preprocessed M5 encoded features are finite and standardized as well.",
+        "native_censored_survival_understanding": true,
+        "offline_checkpoint_loading": "Passed explicit local path to SurvivalEstimator(model_path=...); loaded torch.load(..., weights_only=True, map_location='cpu') from verified local file; HF_HUB_OFFLINE=1 during inference; no network access.",
+        "output_distribution_api": "SurvivalEstimator.predict_event_distribution(X) -> HistogramDistribution with median(), rmst(), survival_function(t), survival_at(t); risk conversions predeclared in config.",
+        "safe_loading_procedure": "SHA-256 verified before execution; PyTorch weights_only load; sanitized model_config; no pickle code execution or arbitrary deserialization.",
+        "supported_context_sizes": "No explicit row cap in released InContextModel; local actual development folds evaluated 774-782 context rows and 200 validation query rows; CPU inference with 20-layer checkpoint feasible.",
+        "supported_feature_dimensions": "checkpoint model_config max_num_features=100; SurvivalEstimator effective max_feature_size=99 before automatic training-context imputation/TruncatedSVD; compact 39 features within support; transfer 150 features uses documented upstream training-context SVD reduction.",
+        "time_scale": "Model time_transform=lognormal; input tau=PROGRESSDAY-99 in days; output event-time distribution checked finite and within supported bin edges before risk conversion."
+      },
+      "candidate_ids": [
+        "SURVIVALPFN_V01_COMPACT",
+        "SURVIVALPFN_V01_TRANSFER_SVD99"
+      ],
+      "checkpoint": {
+        "actual_sha256": "a7b844809ad2dc5a675384704f7b6d85dfb88e96b82031c4542ce90a4fd439bb",
+        "actual_size_bytes": 75435990,
+        "download_url": "https://huggingface.co/shi-ang/SurvivalPFN/resolve/a4ccf9950c73723ca20296f624e649f344e2165a/survivalpfn_v0.1.pt",
+        "downloaded_to_ignored_local_cache": true,
+        "expected_sha256": "a7b844809ad2dc5a675384704f7b6d85dfb88e96b82031c4542ce90a4fd439bb",
+        "expected_size_bytes": 75435990,
+        "filename": "survivalpfn_v0.1.pt",
+        "huggingface_repo": "shi-ang/SurvivalPFN",
+        "huggingface_revision_sha": "a4ccf9950c73723ca20296f624e649f344e2165a",
+        "local_path_ignored": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/experiments/local/m8a/checkpoints/survivalpfn_v0.1.pt",
+        "not_committed_to_git": true,
+        "sha256_verified": true
+      },
+      "competition_eligibility": {
+        "competition_data_overlap_assessment": "No competition patient records or competition raw CSVs used for pre-training according to official documentation; synthetic prior only. No manual patient linkage or de-anonymization attempted.",
+        "license_review_outcome": "Apache-2.0 source and checkpoint are permissive and compatible with sponsor internal business use and competition reproducibility/licensing requirements; no custom non-commercial terms.",
+        "pretraining_data_provenance": "Official README/paper: trained on synthetic right-censored datasets sampled from survival priors; no external patient-level clinical datasets; inference consumes target context only in memory.",
+        "public_availability_documented": true,
+        "source_and_weight_licenses_documented": true,
+        "status": "ELIGIBLE_PERMISSIVE_OPEN_SOURCE",
+        "supplementary_external_leaderboard_use_only": true
+      },
+      "licensing": {
+        "attribution_requirements": "Retain Apache-2.0 copyright/license notices and NOTICE content if present; identify modifications if redistributed. No extra checkpoint-specific attribution beyond Apache-2.0.",
+        "checkpoint_license": "Apache-2.0",
+        "checkpoint_model_card_license": "apache-2.0",
+        "commercial_use_allowed": true,
+        "noncommercial_restriction": false,
+        "redistribution_requirements": "Apache-2.0 permissive; include license and notices with redistributed code/weights; state changes where applicable.",
+        "source_code_license": "Apache-2.0",
+        "source_code_license_url": "https://github.com/rgklab/SurvivalPFN/blob/main/LICENSE",
+        "sponsor_internal_business_use_compatible": true,
+        "weight_license_distinct_from_code": true
+      },
+      "model_family": "SurvivalPFN",
+      "official_code_repository": "https://github.com/rgklab/SurvivalPFN",
+      "paper": "https://arxiv.org/abs/2605.15488",
+      "public_availability": {
+        "available": true,
+        "checkpoint_repo_created_utc": "2026-07-02T21:54:08Z",
+        "code_commit_date_utc": "2026-12-06T20:51:40Z",
+        "paper_arxiv": "2605.15488"
+      },
+      "source_revision": "cbf857878f4bed0116d6a724282fdcad52662ffd",
+      "source_revision_verified_from_local_clone": true
+    },
+    "SURVPFN": {
+      "architecture_and_usage": {
+        "categorical_handling": "Official CategoricalAwareFeatureEncoder has a separate cat_linear branch driven by categorical_features_indices/cat_mask; M8A representations are numeric preprocessing/PCA columns and pass no raw categorical codes, preserving documented constraints.",
+        "cpu_gpu_requirements": "CPU/GPU via torch device; local CPU-only feasibility; worker sets CPU threads and CUDA_VISIBLE_DEVICES empty.",
+        "inductive_vs_transductive": "NanoTabPFN TransformerEncoderLayer datapoint attention explicitly lets test rows attend only to context rows; query rows do not attend to other queries. Verified by synthetic and actual fold batch/subset/row-order invariance tests.",
+        "missing_value_handling": "Official FeatureEncoder uses training mean/std without NaN mask, so missing values are not natively ignored; authoritative fold-local M5 preprocessing/standardization and training-only imputation produce finite matrices before inference.",
+        "native_censored_survival_understanding": true,
+        "offline_checkpoint_loading": "Official load_artifact uses torch.load(..., map_location='cpu', weights_only=True); local SHA-256 verified checkpoint; no Hugging Face download at inference; HF_HUB_OFFLINE=1.",
+        "output_distribution_api": "Official SurvPFN estimator API: fit(X, structured_y) stores support set; predict(X) gives official censoring-aware scalar risk; predict_survival_function / predict_logits decode bucket distribution. M8A worker uses the official SurvPFNNet architecture/state dict and exact upstream forward, TargetTransform and pfns FullSupportBarDistribution mean prediction because scikit-survival is unavailable locally.",
+        "safe_loading_procedure": "SHA-256 verified before execution; weights_only=True load; state_dict loaded into official SurvPFNNet; format version verified; no arbitrary pickle execution.",
+        "supported_context_sizes": "No explicit sequence cap in SurvPFNNet/NanoTabPFN; local development folds evaluated 774-782 context rows and 200 query rows; model uses 6 transformer layers/192 embedding.",
+        "supported_feature_dimensions": "Documented checkpoint training feature range 2-10 columns; M8A strictly enforces 8 columns for every SurvPFN candidate (clin8_raw, training-only PCA-8 compact/transfer); no bypass.",
+        "time_scale": "TargetTransform log1p + events-only z-normalization fitted only on training support; official predict risk = negative predicted mean log1p event time (higher = greater risk)."
+      },
+      "candidate_ids": [
+        "SURVPFN_NR_CLIN8",
+        "SURVPFN_NR_PCA8_COMPACT",
+        "SURVPFN_NR_PCA8_TRANSFER"
+      ],
+      "checkpoint": {
+        "actual_sha256": "103e6d59a845b056d9cb6620388e8fcd0e11216c6bae322d09e38c7d2ee4de2d",
+        "actual_size_bytes": 17964427,
+        "download_url": "https://huggingface.co/samuelboehm/SurvPFN/resolve/6225cc4c8ccbc3c4c0114d29beb45e7ff88230f9/survpfn_nr.pt",
+        "downloaded_to_ignored_local_cache": true,
+        "expected_sha256": "103e6d59a845b056d9cb6620388e8fcd0e11216c6bae322d09e38c7d2ee4de2d",
+        "expected_size_bytes": 17964427,
+        "filename": "survpfn_nr.pt",
+        "huggingface_repo": "samuelboehm/SurvPFN",
+        "huggingface_revision_sha": "6225cc4c8ccbc3c4c0114d29beb45e7ff88230f9",
+        "local_path_ignored": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/experiments/local/m8a/checkpoints/survpfn_nr.pt",
+        "not_committed_to_git": true,
+        "sha256_verified": true
+      },
+      "competition_eligibility": {
+        "competition_data_overlap_assessment": "Synthetic SCM prior only; no competition data used for pretraining; no de-anonymization or linkage attempted.",
+        "license_review_outcome": "MIT source and MIT checkpoint are permissive and compatible with sponsor internal business use and competition requirements.",
+        "pretraining_data_provenance": "Official README: pretrained on synthetic survival tasks from structural causal models with Weibull event times and non-informative censoring; no patient-level external data.",
+        "public_availability_documented": true,
+        "source_and_weight_licenses_documented": true,
+        "status": "ELIGIBLE_PERMISSIVE_OPEN_SOURCE",
+        "supplementary_external_leaderboard_use_only": true
+      },
+      "licensing": {
+        "attribution_requirements": "Retain MIT copyright and permission notice in copies; attribution to B\u00f6hm, Purucker, Hutter and Schlosser via citation is requested in README.",
+        "checkpoint_license": "MIT",
+        "checkpoint_model_card_license": "mit",
+        "commercial_use_allowed": true,
+        "noncommercial_restriction": false,
+        "redistribution_requirements": "MIT permissive; include copyright and permission notice; no warranty.",
+        "source_code_license": "MIT",
+        "source_code_license_url": "https://github.com/genepi-freiburg/SurvPFN/blob/main/LICENSE",
+        "sponsor_internal_business_use_compatible": true,
+        "weight_license_distinct_from_code": true
+      },
+      "model_family": "SurvPFN",
+      "official_code_repository": "https://github.com/genepi-freiburg/SurvPFN",
+      "paper": "https://arxiv.org/abs/2606.04564",
+      "public_availability": {
+        "available": true,
+        "checkpoint_repo_created_utc": "2026-06-19T10:41:08Z",
+        "code_commit_date_utc": "2026-06-23T09:59:10Z",
+        "paper_arxiv": "2606.04564",
+        "venue": "ICML 2026 Workshop on Foundation Models for Structured Data"
+      },
+      "source_revision": "4f26fe31efd811f546a6a3a12acd28293828ca7e",
+      "source_revision_verified_from_local_clone": true
+    },
+    "TABICL_V2": {
+      "architecture_and_usage": {
+        "categorical_handling": "Official preprocessing detects/categorical ordinal-encodes object/category/boolean columns and missing category; M8A representations supply numeric encoded features from authoritative M5 preprocessor.",
+        "censoring_aware_adaptation": "M8A uses training-only Kaplan-Meier jackknife pseudo-observations for RMST at fixed horizons 365/730/1095 days; pseudo-observations never clipped; risk = negative predicted pseudo-RMST.",
+        "cpu_gpu_requirements": "Official API supports CPU and GPU; local CPU-only feasibility (compact fold inference ~12 s for 774 context/200 query with 8 estimators; transfer ~40 s/fold); GPU recommended for larger/faster M8B research.",
+        "inductive_vs_transductive": "Official TabICLRegressor fit stores context/targets and predict maps queries independently; query rows use context attention; synthetic/local batch subset and row-order checks verify invariance (cache disabled in fixed config).",
+        "missing_value_handling": "Official README documents native NaN handling: built-in preprocessing detects categorical columns, ordinal encodes categories, creates missing category, mean-imputes numeric NaNs, outlier detection/clipping and scaling; M8A still supplies fold-local finite M5 numeric features.",
+        "native_censored_survival_understanding": false,
+        "offline_checkpoint_loading": "TabICLRegressor(model_path=verified local checkpoint, allow_auto_download=False, checkpoint_version pinned) loads torch checkpoint with weights_only=True (source inspection); HF_HUB_OFFLINE=1; no inference network access.",
+        "output_distribution_api": "Official TabICLRegressor.fit(X_train, y_train) / predict(X_test) with local model_path and allow_auto_download=False; default 8 ensemble members fixed predeclared; CPU device; numerical predictions finite.",
+        "safe_loading_procedure": "SHA-256 verified before execution; local file loaded with weights_only=True; auto-download disabled; pinned filename and source revision recorded.",
+        "supported_context_sizes": "Official README: pretrained on 300-48K training samples and tested for larger with caveats; local smoke 56/64 context and actual folds 774-782 context rows with 200 query rows.",
+        "supported_feature_dimensions": "Official README: pretrained on 2-100 columns, supports beyond 100 but may degrade; M8A compact encoded fold matrix ~39 columns (within); transfer variant 150 columns is exploratory/deferred on local CPU.",
+        "time_scale": "Target is restricted mean survival time in days from landmark (tau units); horizons predeclared and support-checked per training fold."
+      },
+      "candidate_ids": [
+        "TABICL_V2_PSEUDO_RMST365_COMPACT",
+        "TABICL_V2_PSEUDO_RMST730_COMPACT",
+        "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+        "TABICL_V2_PSEUDO_RMST730_TRANSFER"
+      ],
+      "checkpoint": {
+        "actual_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "actual_size_bytes": 114324594,
+        "download_url": "https://huggingface.co/jingang/TabICL/resolve/4dcd344ece2c00be9e831fdd35bed57b5ad83e19/tabicl-regressor-v2-20260212.ckpt",
+        "downloaded_to_ignored_local_cache": true,
+        "expected_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "expected_size_bytes": 114324594,
+        "filename": "tabicl-regressor-v2-20260212.ckpt",
+        "huggingface_repo": "jingang/TabICL",
+        "huggingface_revision_sha": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+        "local_path_ignored": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/experiments/local/m8a/checkpoints/tabicl-regressor-v2-20260212.ckpt",
+        "not_committed_to_git": true,
+        "sha256_verified": true
+      },
+      "competition_eligibility": {
+        "competition_data_overlap_assessment": "Synthetic tabular prior only per official documentation; no competition patient data in pretraining; no patient-level transmission to any service.",
+        "license_review_outcome": "BSD-3-Clause source and checkpoint are permissive and compatible with sponsor internal business use and competition requirements.",
+        "pretraining_data_provenance": "Official README/paper: open-source pretraining on synthetic tabular prior datasets; training code and prior generation available; no target clinical dataset or competition data described as used.",
+        "public_availability_documented": true,
+        "source_and_weight_licenses_documented": true,
+        "status": "ELIGIBLE_PERMISSIVE_OPEN_SOURCE",
+        "supplementary_external_leaderboard_use_only": true
+      },
+      "licensing": {
+        "attribution_requirements": "Retain BSD-3-Clause copyright/license and disclaimer notices; do not use Soda/Inria names for endorsement without permission; cite TabICL/TabICLv2 papers.",
+        "checkpoint_license": "BSD-3-Clause",
+        "checkpoint_model_card_license": "bsd-3-clause",
+        "commercial_use_allowed": true,
+        "noncommercial_restriction": false,
+        "redistribution_requirements": "BSD-3-Clause permissive; include copyright, conditions and disclaimer.",
+        "source_code_license": "BSD-3-Clause",
+        "source_code_license_url": "https://github.com/soda-inria/tabicl/blob/main/LICENSE",
+        "sponsor_internal_business_use_compatible": true,
+        "weight_license_distinct_from_code": true
+      },
+      "model_family": "TabICLv2",
+      "official_code_repository": "https://github.com/soda-inria/tabicl",
+      "paper": "https://arxiv.org/abs/2602.11139",
+      "public_availability": {
+        "available": true,
+        "checkpoint_repo_last_modified_utc": "2026-02-18T09:58:04Z",
+        "code_commit_date_utc": "2026-12-21T13:21:52Z",
+        "paper_arxiv": "2602.11139"
+      },
+      "source_revision": "cc0f8e375deb7f0de8452857fb9f7edfd15ab6c0",
+      "source_revision_verified_from_local_clone": true
+    }
+  },
+  "config_sha256": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+  "date": "2026-12-23",
+  "review_scope": "M8A compliance and provenance gate before execution; public availability, competition eligibility, source and weight licensing, attribution, pretraining-data provenance/overlap, exact revisions/checkpoints and safe offline loading.",
+  "schema_version": "m8a-model-provenance-registry-v1",
+  "shared_compliance_notes": [
+    "No patient data were transmitted to any third-party service or external API; all inference used local downloaded weights inside the owner-approved local environment.",
+    "Model weights, upstream source caches and downloaded files remain ignored local caches under experiments/local/m8a and are not committed.",
+    "External resources were assessed as freely/publicly available per the competition specification; public downloads are not treated as automatically eligible.",
+    "Public leaderboard scores are supplementary external evidence only and were never used for hyperparameter optimization or candidate selection.",
+    "Pretrained foundation models were trained on synthetic/simulated prior tasks according to their official documentation; no external patient-level datasets or competition test records were used."
+  ],
+  "starting_checkpoint": "a6969d8cb51f98f4151f03c0d5074cf3d2a70598"
+}

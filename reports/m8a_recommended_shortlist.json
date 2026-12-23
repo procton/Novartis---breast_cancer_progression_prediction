@@ -1,0 +1,300 @@
+{
+  "blocked_or_deferred": {
+    "SURVIVAL_TREES": {
+      "reason": "scikit-survival/ecos build failure missing Python headers in isolated env.",
+      "status": "BLOCKED_LOCAL_TOOLCHAIN"
+    },
+    "TABPFN_V2": {
+      "reason": "Prior Labs License 1.1 custom attribution/naming terms for v2 weights; latest v3.5 non-commercial; no explicitly approved v2 checkpoint hash/revision. No download/execution.",
+      "status": "BLOCKED_PENDING_APPROVAL"
+    }
+  },
+  "config_sha256": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+  "date": "2026-12-23",
+  "evaluated_not_shortlisted": [
+    {
+      "candidate_id": "SURVIVALPFN_V01_TRANSFER_SVD99",
+      "delta_vs_k03": -0.05982599936369448,
+      "reason": "Lower than compact SurvivalPFN and significantly below K03; transfer SVD feature route not prioritized.",
+      "stage_c_primary": 0.5901015298784344
+    },
+    {
+      "candidate_id": "SURVPFN_NR_CLIN8",
+      "delta_vs_k03": -0.05891299365681557,
+      "reason": "Lower than PCA8 compact subspace and significantly below K03; clinically motivated 8-column representation documented but less predictive.",
+      "stage_c_primary": 0.5910145355853134
+    },
+    {
+      "candidate_id": "COMP_NEURAL_COX_COMPACT",
+      "delta_vs_k03": -0.09245836648586181,
+      "reason": "Clearly below K03 and comparator baselines; not shortlisted.",
+      "stage_c_primary": 0.5574691627562671
+    }
+  ],
+  "k03_reference_deployment_champion": {
+    "candidate_id": "ENS_K02_XGBCOX_RANK",
+    "clean_primary_c_index": 0.6499275292421289,
+    "mean_stressed_c_index_reference": 0.647185483631,
+    "note": "K03 remains reference deployment champion; M8A did not identify a candidate with higher local registry CV or positive paired bootstrap evidence vs K03.",
+    "owner_reported_k03_public_rank": 2068,
+    "owner_reported_k03_public_score": 0.7,
+    "worst_stressed_c_index_reference": 0.642222758886
+  },
+  "m8b_gpu_recommendation": {
+    "candidate_licenses_summary": {
+      "SurvPFN": "MIT",
+      "SurvivalPFN": "Apache-2.0",
+      "TabICLv2": "BSD-3-Clause",
+      "TabPFNv2": "BLOCKED_PENDING_APPROVAL"
+    },
+    "preconditions": [
+      "Architect review and explicit M8B authorization",
+      "Approved offline Kaggle model-weight inputs with verified SHA-256",
+      "No notebook generated/executed in M8A",
+      "Do not promote any M8A candidate to deployment; K03 remains champion",
+      "No trial-performance claims from registry-only evidence"
+    ],
+    "priority_order": [
+      "TABICL_V2_PSEUDO_RMST730_COMPACT (and horizon/transfer variants on GPU)",
+      "SURVIVALPFN_V01_COMPACT / TRANSFER_SVD99",
+      "SURVPFN_NR_PCA8_COMPACT / TRANSFER",
+      "COMP_DISCRETE_TIME_NN_COMPACT reference"
+    ]
+  },
+  "recommended_tiers": {
+    "tier_1_primary_exploratory_foundation_candidate": [
+      {
+        "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+        "rationale": "Highest local Stage C C-index among all M8A candidates (0.642491, delta -0.007437 vs K03; bootstrap CI crosses zero [-0.018892,+0.003909], P=0.106, 4/15 fold wins), moderate within-fold rank correlation 0.868 with K03, all 13 robustness scenarios complete; strongest exploratory ensemble/M9 and M8B GPU research candidate despite no significant improvement over K03.",
+        "recommended_use": "M8B GPU research/calibration and potential M9 complementary ensemble member; not deployment replacement.",
+        "summary": {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "complementarity_mean_rank_disagreement_vs_k03": 0.1319390803446503,
+          "complementarity_mean_within_fold_spearman_vs_k03": 0.8680609196553497,
+          "complementarity_with_components": {
+            "component_a_aft_ecog": 0.8700541514705812,
+            "component_b_xgbcox_ecog": 0.875160317453543,
+            "component_c_rank_transfer": 0.6500482856416508
+          },
+          "delta_vs_k03_clean_primary": -0.007436946589477911,
+          "feature_representation": "compact_encoded",
+          "fold_count": 15,
+          "fold_sd_ddof1": 0.018874410743984167,
+          "fold_wins_over_k03": 4,
+          "model_kind": "tabicl",
+          "paired_bootstrap_vs_k03": {
+            "bootstrap_probability_delta_gt_zero": 0.106,
+            "bootstrap_replicates": 2000,
+            "ci_95_high": 0.0039085943218436356,
+            "ci_95_low": -0.01889222390741726,
+            "observed_delta": -0.007436946589477911,
+            "seed": 3201,
+            "valid_replicates": 2000
+          },
+          "primary_risk_conversion": "neg_predicted_pseudo_rmst",
+          "stage_c_primary_c_index": 0.642490582652651,
+          "stage_d_robustness": {
+            "all_13_scenarios_evaluated": true,
+            "clean_primary": 0.642490582652651,
+            "mean_stressed_delta": -0.001499321719666744,
+            "mean_stressed_primary": 0.6409912609329843,
+            "worst_stress_scenario": "K01_S_ECOG_DROPOUT",
+            "worst_stressed_delta": -0.004335413729036445,
+            "worst_stressed_primary": 0.6381551689236146
+          }
+        }
+      }
+    ],
+    "tier_2_native_survival_foundation_research_candidates": [
+      {
+        "candidate_id": "SURVIVALPFN_V01_COMPACT",
+        "rationale": "Best native SurvivalPFN configuration (0.607937, delta -0.041991, CI [-0.058509,-0.025541]); all 7 distribution-to-risk conversions finite and tightly consistent (0.6076-0.6091); complementarity Spearman 0.772; robustness worst K01_S_ECOG_BASELINE_ONLY -0.006865; native event-time distribution API valuable for M8B/M9 research.",
+        "recommended_use": "Native survival-distribution research comparator; M8B GPU evaluation of richer feature/context configurations.",
+        "summary": {
+          "candidate_id": "SURVIVALPFN_V01_COMPACT",
+          "complementarity_mean_rank_disagreement_vs_k03": 0.2282125732467163,
+          "complementarity_mean_within_fold_spearman_vs_k03": 0.7717874267532837,
+          "complementarity_with_components": {
+            "component_a_aft_ecog": 0.7473928111144215,
+            "component_b_xgbcox_ecog": 0.743313903895445,
+            "component_c_rank_transfer": 0.6410469880426357
+          },
+          "delta_vs_k03_clean_primary": -0.041990870364592925,
+          "feature_representation": "compact_encoded",
+          "fold_count": 15,
+          "fold_sd_ddof1": 0.027504280229811596,
+          "fold_wins_over_k03": 0,
+          "model_kind": "survivalpfn",
+          "paired_bootstrap_vs_k03": {
+            "bootstrap_probability_delta_gt_zero": 0.0,
+            "bootstrap_replicates": 2000,
+            "ci_95_high": -0.025540549531206356,
+            "ci_95_low": -0.058509252075275436,
+            "observed_delta": -0.041990870364592925,
+            "seed": 3201,
+            "valid_replicates": 2000
+          },
+          "primary_risk_conversion": "neg_median",
+          "stage_c_primary_c_index": 0.607936658877536,
+          "stage_d_robustness": {
+            "all_13_scenarios_evaluated": true,
+            "clean_primary": 0.607936658877536,
+            "mean_stressed_delta": -0.0004039189181304281,
+            "mean_stressed_primary": 0.6075327399594056,
+            "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY",
+            "worst_stressed_delta": -0.006865132023079849,
+            "worst_stressed_primary": 0.6010715268544562
+          }
+        }
+      },
+      {
+        "candidate_id": "SURVPFN_NR_PCA8_COMPACT",
+        "rationale": "Best SurvPFN subspace (0.600203, lowest fold SD 0.014594 among shortlisted; native censoring-aware checkpoint; robust worst S02_75pct -0.009018); compact 8-dim train-only PCA; rank correlation 0.664.",
+        "recommended_use": "Native censored-likelihood foundation comparator; M8B GPU evaluation with documented 2-10 feature constraint.",
+        "summary": {
+          "candidate_id": "SURVPFN_NR_PCA8_COMPACT",
+          "complementarity_mean_rank_disagreement_vs_k03": 0.3362739580243449,
+          "complementarity_mean_within_fold_spearman_vs_k03": 0.6637260419756551,
+          "complementarity_with_components": {
+            "component_a_aft_ecog": 0.620555630877806,
+            "component_b_xgbcox_ecog": 0.6086321165370374,
+            "component_c_rank_transfer": 0.6046088768281291
+          },
+          "delta_vs_k03_clean_primary": -0.049724360614794905,
+          "feature_representation": "pca8_compact",
+          "fold_count": 15,
+          "fold_sd_ddof1": 0.014594062188646912,
+          "fold_wins_over_k03": 0,
+          "model_kind": "survpfn",
+          "paired_bootstrap_vs_k03": {
+            "bootstrap_probability_delta_gt_zero": 0.0,
+            "bootstrap_replicates": 2000,
+            "ci_95_high": -0.02840977260130233,
+            "ci_95_low": -0.07010863480055315,
+            "observed_delta": -0.049724360614794905,
+            "seed": 3201,
+            "valid_replicates": 2000
+          },
+          "primary_risk_conversion": "official_predict_risk",
+          "stage_c_primary_c_index": 0.600203168627334,
+          "stage_d_robustness": {
+            "all_13_scenarios_evaluated": true,
+            "clean_primary": 0.600203168627334,
+            "mean_stressed_delta": -0.0031223455617737667,
+            "mean_stressed_primary": 0.5970808230655603,
+            "worst_stress_scenario": "S02_75pct",
+            "worst_stressed_delta": -0.009018150069186456,
+            "worst_stressed_primary": 0.5911850185581476
+          }
+        }
+      },
+      {
+        "candidate_id": "SURVPFN_NR_PCA8_TRANSFER",
+        "rationale": "Lowest within-fold Spearman correlation with K03 among completed candidates (0.534, mean rank disagreement 0.466) while still a valid native censored checkpoint; lower standalone (0.582855) and negative stress S05e_prior_history_absent -0.022787; retained only as exploratory diversity probe, not a performance candidate.",
+        "recommended_use": "Exploratory M9 complementarity-only probe; not M8B primary and not deployment candidate.",
+        "summary": {
+          "candidate_id": "SURVPFN_NR_PCA8_TRANSFER",
+          "complementarity_mean_rank_disagreement_vs_k03": 0.46600893591545045,
+          "complementarity_mean_within_fold_spearman_vs_k03": 0.5339910640845495,
+          "complementarity_with_components": {
+            "component_a_aft_ecog": 0.3822050047033924,
+            "component_b_xgbcox_ecog": 0.4058606654228401,
+            "component_c_rank_transfer": 0.6974442764603572
+          },
+          "delta_vs_k03_clean_primary": -0.06707281892336014,
+          "feature_representation": "pca8_transfer",
+          "fold_count": 15,
+          "fold_sd_ddof1": 0.015051562016622834,
+          "fold_wins_over_k03": 0,
+          "model_kind": "survpfn",
+          "paired_bootstrap_vs_k03": {
+            "bootstrap_probability_delta_gt_zero": 0.0,
+            "bootstrap_replicates": 2000,
+            "ci_95_high": -0.04195761356918724,
+            "ci_95_low": -0.09242728246773557,
+            "observed_delta": -0.06707281892336014,
+            "seed": 3201,
+            "valid_replicates": 2000
+          },
+          "primary_risk_conversion": "official_predict_risk",
+          "stage_c_primary_c_index": 0.5828547103187688,
+          "stage_d_robustness": {
+            "all_13_scenarios_evaluated": true,
+            "clean_primary": 0.5828547103187688,
+            "mean_stressed_delta": -0.001360228469573045,
+            "mean_stressed_primary": 0.5814944818491957,
+            "worst_stress_scenario": "S05e_prior_history_absent",
+            "worst_stressed_delta": -0.022787105784635647,
+            "worst_stressed_primary": 0.5600676045341332
+          }
+        }
+      }
+    ],
+    "tier_3_local_comparator": [
+      {
+        "candidate_id": "COMP_DISCRETE_TIME_NN_COMPACT",
+        "rationale": "Best neural comparator (0.618738, delta -0.031189, CI [-0.048567,-0.013286]); compact discrete-time censoring-aware likelihood; robustness metrics stable/positive under stress (worst S02_75pct -0.000408) but significantly below K03 on clean registry CV.",
+        "recommended_use": "Local compact censoring-aware neural baseline/reference for M8B/M9; not deployment replacement.",
+        "summary": {
+          "candidate_id": "COMP_DISCRETE_TIME_NN_COMPACT",
+          "complementarity_mean_rank_disagreement_vs_k03": 0.27662304800508397,
+          "complementarity_mean_within_fold_spearman_vs_k03": 0.723376951994916,
+          "complementarity_with_components": {
+            "component_a_aft_ecog": 0.6988409240209145,
+            "component_b_xgbcox_ecog": 0.7088726252833464,
+            "component_c_rank_transfer": 0.595606474100273
+          },
+          "delta_vs_k03_clean_primary": -0.03118933972092275,
+          "feature_representation": "compact_encoded",
+          "fold_count": 15,
+          "fold_sd_ddof1": 0.020794539008198044,
+          "fold_wins_over_k03": 1,
+          "model_kind": "discrete_time_nn",
+          "paired_bootstrap_vs_k03": {
+            "bootstrap_probability_delta_gt_zero": 0.0005,
+            "bootstrap_replicates": 2000,
+            "ci_95_high": -0.01328608929627154,
+            "ci_95_low": -0.04856689744148718,
+            "observed_delta": -0.03118933972092275,
+            "seed": 3201,
+            "valid_replicates": 2000
+          },
+          "primary_risk_conversion": "neg_predicted_rmst_1095",
+          "stage_c_primary_c_index": 0.6187381895212062,
+          "stage_d_robustness": {
+            "all_13_scenarios_evaluated": true,
+            "clean_primary": 0.6187381895212062,
+            "mean_stressed_delta": 0.0017260366046053437,
+            "mean_stressed_primary": 0.6204642261258115,
+            "worst_stress_scenario": "S02_75pct",
+            "worst_stressed_delta": -0.0004082372383888977,
+            "worst_stressed_primary": 0.6183299522828173
+          }
+        }
+      }
+    ]
+  },
+  "schema_version": "m8a-recommended-shortlist-v1",
+  "stage_b_only_variants": [
+    {
+      "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+      "reason": "Predeclared exploratory horizon/representation variant not extended to Stage C.",
+      "stage_b_delta_vs_k03_same_five_folds": -0.01215440994086101,
+      "stage_b_primary": 0.6443580512692221
+    },
+    {
+      "candidate_id": "TABICL_V2_PSEUDO_RMST365_COMPACT",
+      "reason": "Predeclared exploratory horizon/representation variant not extended to Stage C.",
+      "stage_b_delta_vs_k03_same_five_folds": -0.01899045869191098,
+      "stage_b_primary": 0.6375220025181723
+    },
+    {
+      "candidate_id": "TABICL_V2_PSEUDO_RMST730_TRANSFER",
+      "reason": "Predeclared exploratory horizon/representation variant not extended to Stage C.",
+      "stage_b_delta_vs_k03_same_five_folds": -0.013217791283472603,
+      "stage_b_primary": 0.6432946699266104
+    }
+  ],
+  "starting_checkpoint": "a6969d8cb51f98f4151f03c0d5074cf3d2a70598",
+  "status": "NO_CANDIDATE_PROMOTED; EXPLORATORY_M8B_GPU_RESEARCH_CANDIDATES_RECOMMENDED"
+}

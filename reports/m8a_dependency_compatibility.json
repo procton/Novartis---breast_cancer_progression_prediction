@@ -1,0 +1,151 @@
+{
+  "compatibility_matrix": {
+    "neural_comparators": {
+      "status": "EXECUTED_CPU",
+      "torch_installed_isolated": true
+    },
+    "survival_trees": {
+      "scikit_survival": null,
+      "status": "BLOCKED_LOCAL_TOOLCHAIN"
+    },
+    "survivalpfn": {
+      "checkpoint_verified": true,
+      "installed": true,
+      "local_status": "EXECUTED_CPU",
+      "requirements": [
+        "torch>=2.15",
+        "numpy",
+        "scipy",
+        "huggingface-hub",
+        "scikit-learn"
+      ]
+    },
+    "survpfn": {
+      "checkpoint_verified": true,
+      "installed_source": true,
+      "local_status": "EXECUTED_CPU_EXACT_UPSTREAM_MODEL_FORWARD_WITHOUT_SKSURV",
+      "requirements": [
+        "torch>=2.9",
+        "tfmplayground@4afd33e",
+        "pfns==0.3.0",
+        "numpy",
+        "scipy"
+      ]
+    },
+    "tabicl": {
+      "checkpoint_verified": true,
+      "installed": true,
+      "local_status": "EXECUTED_CPU_COMPACT_TRANSFER_BUDGET_LIMITED",
+      "requirements": [
+        "torch>=2.2",
+        "scikit-learn>=1.3",
+        "numpy",
+        "scipy",
+        "einops",
+        "psutil",
+        "tqdm",
+        "huggingface-hub",
+        "tokenizers"
+      ]
+    },
+    "tabpfn_v2": {
+      "downloaded": false,
+      "installed": false,
+      "status": "BLOCKED_PENDING_APPROVAL"
+    }
+  },
+  "config_sha256": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+  "date": "2026-12-23",
+  "isolated_research_environment": {
+    "available": true,
+    "cpu_cuda_configuration": {
+      "cuda_available_locally": false,
+      "cuda_configurable_in_config": true,
+      "local_default_device": "cpu",
+      "torch_cpu_wheel": "2.16.0+cpu",
+      "worker_offline_env": [
+        "HF_HUB_OFFLINE=1",
+        "TRANSFORMERS_OFFLINE=1",
+        "HF_DATASETS_OFFLINE=1",
+        "CUDA_VISIBLE_DEVICES="
+      ],
+      "worker_threads": 4
+    },
+    "executable": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/experiments/local/m8a/venv/bin/python",
+    "install_notes": [
+      "CPU PyTorch wheel torch==2.16.0+cpu installed in isolated research venv only; local GPU unavailable (no nvidia-smi).",
+      "SurvPFN official survivor estimator module requires scikit-survival, which failed to build (ecos==2.0.14 missing Python.h). Worker therefore imports official SurvPFN model/artifact/transform source via local clone and computes exact official forward/FullSupportBarDistribution mean prediction without sksurv; this is documented in provenance registry.",
+      "TabPFN was not installed or downloaded due to BLOCKED_PENDING_APPROVAL status (custom weight license / default non-commercial v3.5 weights).",
+      "Extra Survival Trees and Random Survival Forest comparators are blocked by the same scikit-survival/ecos local toolchain prerequisite.",
+      "scikit-survival==0.27.0 was attempted and failed in isolated env; main accepted environment was not modified."
+    ],
+    "installation_commands_documented": [
+      "uv venv --python /usr/bin/python3.13 experiments/local/m8a/venv",
+      "uv pip install --python experiments/local/m8a/venv/bin/python --index-url https://download.pytorch.org/whl/cpu torch==2.16.0+cpu",
+      "uv pip install --python experiments/local/m8a/venv/bin/python numpy==2.5.5 pandas==2.3.3 scipy==1.18.1 scikit-learn==1.8.0 huggingface-hub>=1.13.0 omegaconf tqdm joblib einops psutil tokenizers pytest==9.2.0 requests h5py>=3.16.0 lifelines==0.30.3",
+      "uv pip install --python experiments/local/m8a/venv/bin/python --no-deps pfns==0.3.0 schedulefree>=1.4",
+      "uv pip install --python experiments/local/m8a/venv/bin/python --no-deps -e experiments/local/m8a/upstream/survivalpfn -e experiments/local/m8a/upstream/tabicl",
+      "uv pip install --python experiments/local/m8a/venv/bin/python --no-deps 'tfmplayground @ git+https://github.com/automl/TFM-Playground.git@4afd33e1c60928c8425ac979b9e1fd092ad0f216'"
+    ],
+    "packages": {
+      "einops": "0.8.2",
+      "h5py": "3.16.0",
+      "huggingface-hub": "2.8.0",
+      "joblib": "1.6.0",
+      "lifelines": "0.30.3",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pfns": "0.3.0",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "schedulefree": "1.4.1",
+      "scikit-learn": "1.8.0",
+      "scikit-survival": null,
+      "scipy": "1.18.1",
+      "survivalpfn": "0.1.0",
+      "tabicl": "2.2.1",
+      "tfmplayground": "0.0.1",
+      "tokenizers": "1.0.0",
+      "torch": "2.16.0+cpu"
+    },
+    "python_path": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/experiments/local/m8a/venv/bin/python",
+    "python_version": "3.13.7",
+    "torch_cuda_available": false,
+    "torch_version": "2.16.0+cpu",
+    "upstream_pins": {
+      "pfns_package": "0.3.0",
+      "survivalpfn_source_commit": "cbf857878f4bed0116d6a724282fdcad52662ffd",
+      "survpfn_source_commit": "4f26fe31efd811f546a6a3a12acd28293828ca7e",
+      "tabicl_source_commit": "cc0f8e375deb7f0de8452857fb9f7edfd15ab6c0",
+      "tfmplayground_source_commit": "4afd33e1c60928c8425ac979b9e1fd092ad0f216"
+    },
+    "venv_root_ignored": "experiments/local/m8a/venv"
+  },
+  "main_accepted_environment_unchanged": {
+    "executable": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/.venv/bin/python",
+    "isolated_from_research": true,
+    "no_torch_or_foundation_packages_installed_in_main_venv": true,
+    "packages": {
+      "lifelines": "0.30.3",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "scipy": "1.18.1",
+      "xgboost-cpu": "3.5.0"
+    },
+    "python_version": "3.13.7"
+  },
+  "resource_policy": {
+    "isolated_env_only": true,
+    "main_project_environment_preserved": true,
+    "max_workers_local": 4,
+    "no_network_required_at_inference": true,
+    "no_patient_data_transmitted": true,
+    "process_tree_memory_target_gib": 10.0,
+    "torch_threads_local": 4
+  },
+  "schema_version": "m8a-dependency-compatibility-v1",
+  "status": "PASS"
+}
