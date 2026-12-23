@@ -1,0 +1,817 @@
+{
+  "schema_version": "m7-domain-generalization-config-v1",
+  "starting_checkpoint": "d8ed4d57c1fc77e34542edf9cc8ea5bb0f1c79d7",
+  "date": "2026-12-23",
+  "mission": "Develop and evaluate robust survival models under simulated observation/availability/domain shifts on the frozen 974-patient development partition; no Kaggle notebook/submission or M8 advance.",
+  "owner_reported_external_evaluation": {
+    "source": "Owner-reported K01 and K02 Kaggle public leaderboard results",
+    "recorded_date": "2026-12-23",
+    "K01": {
+      "candidate": "B_ECOG",
+      "public_score": 0.66
+    },
+    "K02": {
+      "candidate": "C1_AFT_XGB_ECOG",
+      "public_score": 0.66
+    },
+    "interpretation": "No improvement is visible at reported score precision. These values are supplementary external evidence only; never used for tuning; do not infer individual registry or trial scores from the combined leaderboard result and do not conclude domain shift is the proven cause."
+  },
+  "local_references": {
+    "K01_fixed_primary_c_index": 0.628566167345,
+    "K02_fixed_primary_c_index": 0.642866029254,
+    "K01_fixed_worst_stressed_c_index": 0.620932570469,
+    "K02_fixed_worst_stressed_c_index": 0.638227332969
+  },
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m2_feature_audit_path": "reports/m2_feature_audit.csv",
+    "m2_feature_manifest_path": "reports/m2_feature_space_manifest.json",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m5_manifest_path": "reports/m5_feature_space_manifest.json"
+  },
+  "references_evidence": {
+    "k01_config_path": "configs/k01_calibration.json",
+    "k01_fixed_cv_path": "reports/k01_fixed_config_cv.json",
+    "k01_robustness_path": "reports/k01_robustness_results.json",
+    "k02_config_path": "configs/k02_calibration.json",
+    "k02_fixed_cv_path": "reports/k02_fixed_config_cv.json",
+    "k02_robustness_path": "reports/k02_robustness_results.json",
+    "m6_config_path": "configs/m6_advanced_survival_modeling.json",
+    "m6_cv_path": "reports/m6_cv_results.json",
+    "m6_robustness_path": "reports/m6_robustness_results.json",
+    "m5_feature_manifest_path": "reports/m5_feature_space_manifest.json"
+  },
+  "data_root": "data",
+  "local_artifacts_root": "artifacts/m7",
+  "preprocessing": {
+    "version": "m5-preprocessing-v1",
+    "policy": "clinical_value_focused",
+    "min_raw_support": 5,
+    "min_encoded_support": 5,
+    "constant_tolerance": 1e-12,
+    "scale": true,
+    "winsorize_quantiles": null
+  },
+  "augmentation": {
+    "version": "m7-augmentation-v1",
+    "description": "Deterministic training-partition-only observation augmentation at patient-record level, applied to raw M5 feature sources before feature engineering; outcomes are never modified.",
+    "policies": {
+      "original": {
+        "kind": "original",
+        "description": "No perturbation (clean view)."
+      },
+      "thin75": {
+        "kind": "thin",
+        "retention_percent": 75,
+        "seed": 5101,
+        "description": "Deterministic patient-row thinning of longitudinal tables to 75% retention (canonical hash rule)."
+      },
+      "thin50": {
+        "kind": "thin",
+        "retention_percent": 50,
+        "seed": 5102,
+        "description": "Deterministic patient-row thinning of longitudinal tables to 50% retention."
+      },
+      "ecog_dropout": {
+        "kind": "ecog",
+        "mode": "drop_ecog",
+        "description": "Complete ECOG modality dropout for all training patients in the view."
+      },
+      "ecog_baseline_only": {
+        "kind": "ecog",
+        "mode": "ecog_baseline_only",
+        "description": "Retain only ECOG rows with numeric ECOGDAY <= 0 (Day 0 included; negative prior history)."
+      },
+      "ecog_followup_only": {
+        "kind": "ecog",
+        "mode": "ecog_followup_only",
+        "description": "Retain only ECOG rows with 0 < numeric ECOGDAY <= 99."
+      },
+      "prior_history_absent": {
+        "kind": "drop_prior_history",
+        "tables": [
+          "PriorMED",
+          "PriorRAD",
+          "PriorSUR"
+        ],
+        "description": "Controlled prior-history record absence: empty prior-history tables while preserving columns and patient alignment."
+      },
+      "ecog_availability_mix": {
+        "kind": "ecog_patient_mix",
+        "seed": 5120,
+        "weights": {
+          "unchanged": 40,
+          "drop_ecog": 20,
+          "ecog_baseline_only": 20,
+          "ecog_followup_only": 20
+        },
+        "description": "Per-patient deterministic ECOG availability mixture (patient-level record perturbation, one mode per patient)."
+      },
+      "combined_availability": {
+        "kind": "composite",
+        "policies": [
+          {
+            "kind": "thin",
+            "retention_percent": 50,
+            "seed": 5111
+          },
+          {
+            "kind": "ecog",
+            "mode": "ecog_baseline_only"
+          },
+          {
+            "kind": "drop_prior_history",
+            "tables": [
+              "PriorMED",
+              "PriorRAD",
+              "PriorSUR"
+            ]
+          }
+        ],
+        "description": "Combined longitudinal 50% thinning + baseline-only ECOG + prior-history record absence."
+      }
+    },
+    "plans": {
+      "clean": [
+        {
+          "view_id": "view_00_original",
+          "policy": "original"
+        }
+      ],
+      "moderate": [
+        {
+          "view_id": "view_00_original",
+          "policy": "original"
+        },
+        {
+          "view_id": "view_01_thin75",
+          "policy": "thin75"
+        },
+        {
+          "view_id": "view_02_ecog_availability_mix",
+          "policy": "ecog_availability_mix"
+        },
+        {
+          "view_id": "view_03_prior_history_absent",
+          "policy": "prior_history_absent"
+        }
+      ],
+      "strong": [
+        {
+          "view_id": "view_00_original",
+          "policy": "original"
+        },
+        {
+          "view_id": "view_01_thin50",
+          "policy": "thin50"
+        },
+        {
+          "view_id": "view_02_ecog_dropout",
+          "policy": "ecog_dropout"
+        },
+        {
+          "view_id": "view_03_ecog_baseline_only",
+          "policy": "ecog_baseline_only"
+        },
+        {
+          "view_id": "view_04_ecog_followup_only",
+          "policy": "ecog_followup_only"
+        },
+        {
+          "view_id": "view_05_prior_history_absent",
+          "policy": "prior_history_absent"
+        },
+        {
+          "view_id": "view_06_combined_availability",
+          "policy": "combined_availability"
+        }
+      ]
+    },
+    "integrity_rules": [
+      "Build all views from the current outer-training patient sources only; validation and confirmation patients never participate in augmentation, feature fitting, preprocessing or model fitting.",
+      "Every view contains each training patient exactly once; original patient identifiers and outcomes are unchanged.",
+      "Thinning and patient-level mixture are deterministic via SHA-256(seed:table:USUBJID:ordinal) / SHA-256(seed:USUBJID).",
+      "No measurements are fabricated and no clinical codes are mapped; row removal/filtering only.",
+      "For weighted stacked AFT training, each row receives weight 1/n_views so each patient aggregate weight equals 1.0; verified before fitting.",
+      "For risk-set Cox and pairwise ranking objectives, independently fitted single-view augmentation replicas are averaged after training-reference ECDF normalization; duplicated rows are never fed to risk-set likelihoods."
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "REF_K01_ECOG_CLEAN",
+      "stage": "reference",
+      "role": "reference",
+      "family": "ridge_cox",
+      "model_kind": "cox",
+      "model_params": {
+        "penalizer": 0.1,
+        "l1_ratio": 0.0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "clean",
+      "training_mode": "clean",
+      "description": "Frozen K01 fixed B_ECOG Ridge Cox reference (penalizer=0.1, l1_ratio=0.0), clean."
+    },
+    {
+      "candidate_id": "REF_K02_AFT_ECOG_CLEAN",
+      "stage": "reference",
+      "role": "reference",
+      "family": "xgboost_aft",
+      "model_kind": "xgboost_aft",
+      "model_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "max_depth": 2,
+        "eta": 0.05,
+        "num_boost_round": 100,
+        "min_child_weight": 5.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "clean",
+      "training_mode": "clean",
+      "description": "Frozen K02 fixed C1_AFT_XGB_ECOG XGBoost AFT reference (aft_d2_eta0.05_n100), clean."
+    },
+    {
+      "candidate_id": "M7_AFT_ECOG_MOD",
+      "stage": "C",
+      "role": "candidate",
+      "family": "xgboost_aft",
+      "model_kind": "xgboost_aft",
+      "model_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "max_depth": 2,
+        "eta": 0.05,
+        "num_boost_round": 100,
+        "min_child_weight": 5.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "moderate",
+      "training_mode": "weighted_stack",
+      "description": "K02 AFT locked config on ECOG compact representation with moderate patient-weighted multi-view augmentation (weighted stacked AFT; patient aggregate weight=1)."
+    },
+    {
+      "candidate_id": "M7_AFT_ECOG_STRONG",
+      "stage": "C",
+      "role": "candidate",
+      "family": "xgboost_aft",
+      "model_kind": "xgboost_aft",
+      "model_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "max_depth": 2,
+        "eta": 0.05,
+        "num_boost_round": 100,
+        "min_child_weight": 5.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "strong",
+      "training_mode": "weighted_stack",
+      "description": "K02 AFT locked config on ECOG compact representation with strong patient-weighted multi-view augmentation."
+    },
+    {
+      "candidate_id": "M7_AFT_TRANSFER_CLEAN",
+      "stage": "C",
+      "role": "candidate",
+      "family": "xgboost_aft",
+      "model_kind": "xgboost_aft",
+      "model_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "max_depth": 2,
+        "eta": 0.05,
+        "num_boost_round": 100,
+        "min_child_weight": 5.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0
+      },
+      "blocks": null,
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "clean",
+      "training_mode": "clean",
+      "description": "K02 AFT locked config on restricted harmonized clinical-value transfer representation F_SHARED_TRANSFER_V2 (clinical_value_focused), clean."
+    },
+    {
+      "candidate_id": "M7_AFT_TRANSFER_MOD",
+      "stage": "C",
+      "role": "candidate",
+      "family": "xgboost_aft",
+      "model_kind": "xgboost_aft",
+      "model_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "max_depth": 2,
+        "eta": 0.05,
+        "num_boost_round": 100,
+        "min_child_weight": 5.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0
+      },
+      "blocks": null,
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "moderate",
+      "training_mode": "weighted_stack",
+      "description": "K02 AFT locked config on F_SHARED_TRANSFER_V2 with moderate patient-weighted multi-view augmentation."
+    },
+    {
+      "candidate_id": "M7_RIDGE_ECOG_MOD",
+      "stage": "C",
+      "role": "candidate",
+      "family": "ridge_cox",
+      "model_kind": "cox",
+      "model_params": {
+        "penalizer": 0.1,
+        "l1_ratio": 0.0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "moderate",
+      "training_mode": "replica_average",
+      "description": "K01 fixed Ridge Cox with moderate independently fitted single-view augmentation replicas averaged after training-reference ECDF normalization."
+    },
+    {
+      "candidate_id": "M7_RIDGE_ECOG_STRONG",
+      "stage": "C",
+      "role": "candidate",
+      "family": "ridge_cox",
+      "model_kind": "cox",
+      "model_params": {
+        "penalizer": 0.1,
+        "l1_ratio": 0.0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "strong",
+      "training_mode": "replica_average",
+      "description": "K01 fixed Ridge Cox with strong independently fitted single-view augmentation replicas."
+    },
+    {
+      "candidate_id": "M7_XGBCOX_ECOG_CLEAN",
+      "stage": "C",
+      "role": "candidate",
+      "family": "xgboost_cox",
+      "model_kind": "xgboost_cox",
+      "model_params": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "num_boost_round": 100,
+        "min_child_weight": 10.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "clean",
+      "training_mode": "clean",
+      "description": "M6 strongly regularized shallow XGBoost survival:cox fixed config (xgb_d2_eta0.05_n100_reg10), clean."
+    },
+    {
+      "candidate_id": "M7_XGBCOX_ECOG_MOD",
+      "stage": "C",
+      "role": "candidate",
+      "family": "xgboost_cox",
+      "model_kind": "xgboost_cox",
+      "model_params": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "num_boost_round": 100,
+        "min_child_weight": 10.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "moderate",
+      "training_mode": "replica_average",
+      "description": "Strong XGBoost Cox with moderate independently fitted single-view replicas (risk-set objective; no duplicated-row Cox fitting)."
+    },
+    {
+      "candidate_id": "M7_XGBCOX_ECOG_STRONG",
+      "stage": "C",
+      "role": "candidate",
+      "family": "xgboost_cox",
+      "model_kind": "xgboost_cox",
+      "model_params": {
+        "max_depth": 2,
+        "eta": 0.05,
+        "num_boost_round": 100,
+        "min_child_weight": 10.0,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0,
+        "reg_alpha": 0.0,
+        "tree_method": "hist",
+        "device": "cpu",
+        "seed": 0,
+        "nthread": 2,
+        "verbosity": 0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "strong",
+      "training_mode": "replica_average",
+      "description": "Strong XGBoost Cox with strong independently fitted single-view replicas."
+    },
+    {
+      "candidate_id": "M7_RANK_TRANSFER_CLEAN",
+      "stage": "C",
+      "role": "candidate",
+      "family": "pairwise_ranking",
+      "model_kind": "pairwise_ranking",
+      "model_params": {
+        "l2": 1.0,
+        "max_iter": 400
+      },
+      "blocks": null,
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "clean",
+      "training_mode": "clean",
+      "description": "M6 most frequently selected Pairwise Rank Transfer fixed config (l2=1.0), clean."
+    },
+    {
+      "candidate_id": "M7_RANK_TRANSFER_MOD",
+      "stage": "C",
+      "role": "candidate",
+      "family": "pairwise_ranking",
+      "model_kind": "pairwise_ranking",
+      "model_params": {
+        "l2": 1.0,
+        "max_iter": 400
+      },
+      "blocks": null,
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "moderate",
+      "training_mode": "replica_average",
+      "description": "Pairwise Rank Transfer with moderate independently fitted single-view replicas averaged after training-reference ECDF normalization."
+    },
+    {
+      "candidate_id": "M7_RANK_TRANSFER_STRONG",
+      "stage": "C",
+      "role": "candidate",
+      "family": "pairwise_ranking",
+      "model_kind": "pairwise_ranking",
+      "model_params": {
+        "l2": 1.0,
+        "max_iter": 400
+      },
+      "blocks": null,
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "strong",
+      "training_mode": "replica_average",
+      "description": "Pairwise Rank Transfer with strong independently fitted single-view replicas."
+    },
+    {
+      "candidate_id": "M7_COX_PRIORMED_CLEAN",
+      "stage": "C",
+      "role": "candidate",
+      "family": "ridge_cox",
+      "model_kind": "cox",
+      "model_params": {
+        "penalizer": 1.0,
+        "l1_ratio": 0.0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog",
+        "prior_med"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "clean",
+      "training_mode": "clean",
+      "description": "Compact clinical_baseline+ecog+prior_med Ridge Cox fixed penalizer=1.0 (M6 most frequent selected config), clean."
+    },
+    {
+      "candidate_id": "M7_COX_PRIORMED_MOD",
+      "stage": "C",
+      "role": "candidate",
+      "family": "ridge_cox",
+      "model_kind": "cox",
+      "model_params": {
+        "penalizer": 1.0,
+        "l1_ratio": 0.0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog",
+        "prior_med"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "moderate",
+      "training_mode": "replica_average",
+      "description": "Compact ECOG+PriorMED Cox with moderate single-view augmentation replicas."
+    },
+    {
+      "candidate_id": "M7_COX_PRIORMED_STRONG",
+      "stage": "C",
+      "role": "candidate",
+      "family": "ridge_cox",
+      "model_kind": "cox",
+      "model_params": {
+        "penalizer": 1.0,
+        "l1_ratio": 0.0
+      },
+      "blocks": [
+        "clinical_baseline",
+        "ecog",
+        "prior_med"
+      ],
+      "feature_space": null,
+      "policy": "clinical_value_focused",
+      "augmentation_plan": "strong",
+      "training_mode": "replica_average",
+      "description": "Compact ECOG+PriorMED Cox with strong single-view augmentation replicas."
+    }
+  ],
+  "bootstrap": {
+    "n_resamples": 2000,
+    "seed": 3201,
+    "reference_models": [
+      "REF_K01_ECOG_CLEAN",
+      "REF_K02_AFT_ECOG_CLEAN"
+    ],
+    "note": "Paired patient-level bootstrap on fixed OOF predictions with common weights across models/repeats; frequencies are not posterior probabilities."
+  },
+  "robustness": {
+    "protocol_reference": "reports/m3_robustness_protocol.json",
+    "scenarios_evaluated": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "clean_fitted_pipeline_reused_on_validation_perturbations": true,
+    "augmented_model_pipeline_reused_unchanged": true,
+    "outcomes_unchanged": true,
+    "preprocessing_refit_on_stressed_validation": false,
+    "subgroup_adequacy_rule": {
+      "n_patients_min": 100,
+      "events_min": 30,
+      "censored_min": 30,
+      "require_positive_comparable_pairs": true
+    },
+    "additional_robustness_scenarios_sha256": "cd690f8e98da113280832e834517d87b1c8240fb4000d8c376738957b013bf59"
+  },
+  "pseudo_domains": {
+    "version": "m7-pseudo-domains-v1",
+    "description": "Outcome-independent registry pseudo-domains defined from raw observation availability and predeclared main-table clinical characteristics; never interpreted as reconstructed clinical trial populations.",
+    "definitions": [
+      {
+        "axis": "longitudinal_availability",
+        "definition": "Count distinct longitudinal tables among ECG, ECOG, VS, QS1, QS2 with at least one row at numeric day <= 99 (raw availability; no outcome use).",
+        "domains": {
+          "longitudinal_high": "count >= 4",
+          "longitudinal_low": "count <= 3"
+        }
+      },
+      {
+        "axis": "ecog_availability",
+        "definition": "Presence of ECOG rows at baseline (ECOGDAY <= 0) and follow-up (0 < ECOGDAY <= 99); row presence only, conflicts not interpreted.",
+        "domains": {
+          "ecog_baseline_only": "baseline present and no follow-up present",
+          "ecog_followup_available": "at least one follow-up row present",
+          "ecog_no_record": "no baseline and no follow-up rows present"
+        }
+      },
+      {
+        "axis": "prior_treatment_record_availability",
+        "definition": "Any raw rows in PriorMED, PriorRAD or PriorSUR; record presence is a collection proxy, never confirmed clinical absence.",
+        "domains": {
+          "prior_history_record_present": "at least one row in any of PriorMED/PriorRAD/PriorSUR",
+          "prior_history_record_absent": "no rows in PriorMED/PriorRAD/PriorSUR"
+        }
+      },
+      {
+        "axis": "clinical_characteristic",
+        "definition": "Main-table STAGEINIT initial stage baseline characteristic (non-outcome, non-treatment).",
+        "domains": {
+          "initial_stage_IV": "STAGEINIT == '8'",
+          "initial_stage_below_IV": "STAGEINIT in '0','1','2','3','4','5','6','7'"
+        }
+      }
+    ],
+    "adequacy_rule": {
+      "n_patients_min": 50,
+      "events_min": 20,
+      "censored_min": 15,
+      "comparable_pairs_min": 100
+    },
+    "within_domain_oof_all_candidates": true,
+    "transfer_models": [
+      "REF_K01_ECOG_CLEAN",
+      "REF_K02_AFT_ECOG_CLEAN"
+    ],
+    "transfer_ordered_pairs": [
+      {
+        "pair_id": "longitudinal_high_to_low",
+        "source": "longitudinal_high",
+        "target": "longitudinal_low"
+      },
+      {
+        "pair_id": "ecog_followup_to_baseline_only",
+        "source": "ecog_followup_available",
+        "target": "ecog_baseline_only"
+      },
+      {
+        "pair_id": "prior_present_to_absent",
+        "source": "prior_history_record_present",
+        "target": "prior_history_record_absent"
+      },
+      {
+        "pair_id": "prior_absent_to_present",
+        "source": "prior_history_record_absent",
+        "target": "prior_history_record_present"
+      },
+      {
+        "pair_id": "initial_stage_IV_to_below_IV",
+        "source": "initial_stage_IV",
+        "target": "initial_stage_below_IV"
+      }
+    ],
+    "minimum_target_validation_comparable_pairs_per_fold": 50,
+    "note": "Pseudo-domain within-domain and source-to-target transfer experiments are secondary registry diagnostics separate from primary frozen CV and not trial transportability estimates.",
+    "minimum_source_training_patients": 30,
+    "minimum_source_training_events": 10,
+    "minimum_source_training_censored": 10
+  },
+  "ensemble_pilot": {
+    "version": "m7-ensemble-pilot-v1",
+    "normalization": {
+      "method": "training_reference_empirical_cdf_midrank",
+      "formula": "F(x) = (count(reference < x) + 0.5 * count(reference == x)) / n_reference",
+      "reference_scores": "predictions of each component clean model on its outer-training rows (training only; no validation outcomes or test inputs)",
+      "fitted_on_validation_outcomes": false,
+      "higher_is_higher_risk": true
+    },
+    "components": {
+      "K01": "REF_K01_ECOG_CLEAN",
+      "K02": "REF_K02_AFT_ECOG_CLEAN",
+      "XGBCOX": "M7_XGBCOX_ECOG_CLEAN",
+      "RANK": "M7_RANK_TRANSFER_CLEAN"
+    },
+    "ensembles": [
+      {
+        "ensemble_id": "ENS_K01_K02",
+        "components": [
+          "REF_K01_ECOG_CLEAN",
+          "REF_K02_AFT_ECOG_CLEAN"
+        ],
+        "weights": "equal"
+      },
+      {
+        "ensemble_id": "ENS_K02_RANK",
+        "components": [
+          "REF_K02_AFT_ECOG_CLEAN",
+          "M7_RANK_TRANSFER_CLEAN"
+        ],
+        "weights": "equal"
+      },
+      {
+        "ensemble_id": "ENS_K02_XGBCOX_RANK",
+        "components": [
+          "REF_K02_AFT_ECOG_CLEAN",
+          "M7_XGBCOX_ECOG_CLEAN",
+          "M7_RANK_TRANSFER_CLEAN"
+        ],
+        "weights": "equal"
+      }
+    ],
+    "note": "Limited equal-weight pilot reported separately from full M9 ensemble research; no outer-validation weight tuning."
+  },
+  "complementarity": {
+    "top_k": 8,
+    "always_include": [
+      "REF_K01_ECOG_CLEAN",
+      "REF_K02_AFT_ECOG_CLEAN"
+    ],
+    "rank_method": "within_fold_spearman"
+  },
+  "selection": {
+    "pareto_axes": [
+      "primary_mean_outer_fold_c_index",
+      "worst_stressed_primary_c_index"
+    ],
+    "clean_degradation_review_relative_to_k02": 0.01,
+    "note": "Pareto and guardrail review are descriptive; no automatic promotion or threshold is official competition evidence."
+  },
+  "budget": {
+    "local_workers": 1,
+    "max_total_threads": 6,
+    "xgb_nthread": 2,
+    "local_memory_target_gib": 10,
+    "note": "CPU-first local execution; no GPU requirement; patient-level artifacts ignored."
+  }
+}

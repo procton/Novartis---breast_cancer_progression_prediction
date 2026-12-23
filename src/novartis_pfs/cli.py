@@ -187,6 +187,15 @@ def _build_parser() -> argparse.ArgumentParser:
     k02_parser.add_argument("--config", default="configs/k02_calibration.json")
     k02_parser.add_argument("--validation-config", default="configs/m3_validation.json")
     k02_parser.add_argument("--output", default="artifacts/k02/local_submission.csv")
+
+    m7_parser = subparsers.add_parser(
+        "m7-campaign",
+        help="Run the M7 domain generalization and robust survival learning campaign.",
+    )
+    m7_parser.add_argument("--data-root", default="data")
+    m7_parser.add_argument("--reports-dir", default="reports")
+    m7_parser.add_argument("--config", default="configs/m7_domain_generalization.json")
+    m7_parser.add_argument("--artifacts-root", default=None)
     return parser
 
 
@@ -381,6 +390,28 @@ def main(argv: Sequence[str] | None = None) -> int:
         summary = aggregate_run_summary(result)
         print("K02 local inference complete:")
         print(json.dumps(summary, indent=2, sort_keys=True))
+        return 0
+    if args.command == "m7-campaign":
+        from .modeling.m7_runner import run_m7_campaign
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        summary = run_m7_campaign(
+            data_root=args.data_root,
+            reports_dir=args.reports_dir,
+            config_path=args.config,
+            artifacts_root=args.artifacts_root,
+        )
+        print(
+            "M7 campaign complete: "
+            f"complete_candidates={len(summary['complete_candidate_ids'])}/{len(summary['candidate_ids'])}; "
+            f"failed={len(summary['failed_candidates'])}; "
+            f"folds_computed={summary['folds_computed']}; folds_reused={summary['folds_reused']}; "
+            f"primary={summary['primary_metrics']}; "
+            f"worst_stress={summary['worst_stress']}; "
+            f"shortlist={summary['recommended_shortlist']}; "
+            f"local_artifacts={summary['local_artifacts_dir']}"
+        )
         return 0
     parser.error(f"Unknown command: {args.command}")
     return 2
