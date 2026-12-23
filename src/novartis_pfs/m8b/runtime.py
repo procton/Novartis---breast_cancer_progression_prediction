@@ -104,8 +104,8 @@ def validate_training_only_data_root(root: str | Path) -> Path:
 def resolve_competition_data_root(
     *,
     environ: Mapping[str, str] | None = None,
-    default_root: str = "/kaggle/input/competitions/novartisbreastcancer",
-    alternate_roots: Sequence[str] = ("/kaggle/input/competitions/novartis-breastcancer",),
+    default_root: str = "/kaggle/input/competitions/novartis-breastcancer",
+    alternate_roots: Sequence[str] = (),
     override_env: str = "M8B_DATA_ROOT",
 ) -> dict[str, Any]:
     env = os.environ if environ is None else environ
@@ -130,9 +130,10 @@ def resolve_competition_data_root(
                 "alternate_spelling_used": index != 0,
                 "test_paths_accessed": False,
             }
+    alternate_note = f" (or documented alternates {list(alternate_roots)})" if alternate_roots else ""
     raise M8BRuntimeError(
-        "Competition training root not found. Attach competition data and use the documented path "
-        f"{default_root!r} (alternate spelling {list(alternate_roots)}) or set {override_env}."
+        "Competition training root not found. Attach competition data at the exact documented root "
+        f"{default_root!r}{alternate_note}, or set {override_env} to a configurable local override."
     )
 
 

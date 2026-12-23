@@ -459,13 +459,20 @@ def fit_predict_native_torch(
         raise NativeSurvivalError("Native model requires predeclared seeds")
     seed_hazards: dict[str, list[np.ndarray]] = {case_id: [] for case_id in query_matrices}
     trained_parameters: list[int] = []
+    model_loading_seconds = 0.0
+    fit_seconds = 0.0
+    inference_seconds = 0.0
+    release_seconds = 0.0
     for seed in seeds:
         torch.manual_seed(seed)
         if dev.type == "cuda":
             torch.cuda.manual_seed_all(seed)
+        load_start = time.perf_counter()
         model = build_native_survival_model(block_dims, config).to(dev)
+        model_loading_seconds += time.perf_counter() - load_start
         if not trained_parameters:
             trained_parameters.append(int(sum(p.numel() for p in model.parameters())))
+        fit_start = time.perf_counter()
         optimizer = torch.optim.AdamW(
             model.parameters(),
             lr=float(config["learning_rate"]),
@@ -497,7 +504,9 @@ def fit_predict_native_torch(
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(), float(config.get("grad_clip", 1.0)))
                 optimizer.step()
+        fit_seconds += time.perf_counter() - fit_start
         model.eval()
+        inf_start = time.perf_counter()
         with torch.no_grad():
             for case_id, (q_x, q_p) in query_matrices.items():
                 q_arr = np.asarray(q_x, dtype=np.float32)
@@ -511,6 +520,12 @@ def fit_predict_native_torch(
                     torch.tensor(q_pres, dtype=torch.float32, device=dev),
                 ).detach().cpu().numpy()
                 seed_hazards[case_id].append(hazards_out)
+        inference_seconds += time.perf_counter() - inf_start
+        release_start = time.perf_counter()
+        del model, optimizer, X_t, P_t, T_t, E_t
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+        release_seconds += time.perf_counter() - release_start
     mean_hazards = {
         case_id: np.mean(np.stack(arrs, axis=0), axis=0)
         for case_id, arrs in seed_hazards.items()
@@ -541,6 +556,21 @@ def fit_predict_native_torch(
             "device": str(dev),
             "dtype": "float32",
             "runtime_seconds": float(time.perf_counter() - started),
+            "total_wall_seconds": float(time.perf_counter() - started),
+            "model_loading_seconds": float(model_loading_seconds),
+            "fit_seconds": float(fit_seconds),
+            "inference_seconds": float(inference_seconds),
+            "release_seconds": float(release_seconds),
+            "timing_measurement_status": "SEPARATE_MODEL_BUILD_FIT_INFERENCE_RELEASE_MEASURED",
+            "fit_count": len(seeds),
+            "predict_call_count": len(seeds) * len(query_matrices),
+            "lifecycle": {
+                "initialize_count": len(seeds),
+                "fit_count": len(seeds),
+                "predict_call_count": len(seeds) * len(query_matrices),
+                "release_count": len(seeds),
+                "multi_query_strategy": "one_fitted_seed_model_predicts_all_query_cases_then_released",
+            },
             "gpu_peak_allocated_bytes": gpu_peak_allocated,
             "gpu_peak_reserved_bytes": gpu_peak_reserved,
         },

@@ -431,8 +431,10 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
         raise M8BConfigError("Kaggle runtime limit must remain 9 hours")
     if int(gr.get("target_conservative_stage_wall_seconds", 0)) >= 9 * 3600:
         raise M8BConfigError("Conservative stage budget must be below 9 hours")
-    if gr.get("default_kaggle_competition_data_root") != "/kaggle/input/competitions/novartisbreastcancer":
+    if gr.get("default_kaggle_competition_data_root") != "/kaggle/input/competitions/novartis-breastcancer":
         raise M8BConfigError("Default Kaggle competition data root mismatch")
+    if list(gr.get("kaggle_competition_data_root_aliases", [])) != []:
+        raise M8BConfigError("M8B.1a requires the exact Kaggle competition data root without legacy aliases")
     if gr.get("notebook_default_phase") != "stage_b_screen":
         raise M8BConfigError("Notebook default phase mismatch")
     if list(gr.get("notebook_phase_options", [])) != ["stage_b_screen", "stage_c_validation", "stage_d_robustness"]:
@@ -442,6 +444,25 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
     if len(gr.get("phases", {})) != 4:
         raise M8BConfigError("M8B must document four campaign phases")
 
+    gates = gr.get("stage_gates", {})
+    if set(gates) != {"stage_a_preflight", "stage_b_screen", "stage_c_validation", "stage_d_robustness"}:
+        raise M8BConfigError("M8B stage_gates must define Stage A/B/C/D gates")
+    if gates["stage_b_screen"].get("requires_successful_applicable_gpu_preflight") is not True:
+        raise M8BConfigError("Stage B must require successful applicable GPU preflight")
+    for phase_key in ("stage_c_validation", "stage_d_robustness"):
+        gate = gates[phase_key]
+        if gate.get("requires_explicit_authorization") is not True or gate.get("requires_stage_b_review") is not True:
+            raise M8BConfigError(f"{phase_key} must require explicit Architect/Owner authorization after Stage B review")
+        if not str(gate.get("authorization_env", "")).strip() or not str(gate.get("authorization_reference_env", "")).strip():
+            raise M8BConfigError(f"{phase_key} authorization env contract missing")
+    if gates["stage_d_robustness"].get("requires_complete_stage_c_clean_checkpoints") is not True:
+        raise M8BConfigError("Stage D must require complete Stage C clean checkpoints")
+    if float(sd.get("clean_refit_prediction_max_abs_tolerance", 0.0)) <= 0.0:
+        raise M8BConfigError("Stage D clean refit tolerance must be positive")
+    if float(sd.get("clean_refit_ranking_spearman_min", 0.0)) <= 0.0 or float(sd.get("clean_refit_ranking_spearman_min")) > 1.0:
+        raise M8BConfigError("Stage D clean refit rank Spearman floor invalid")
+    if "one deterministic per-component refit" not in str(sd.get("prediction_state_strategy", "")):
+        raise M8BConfigError("Stage D prediction-state strategy must document deterministic refit and same fitted state")
     dep = config["gpu_runtime_dependencies"]
     if tuple(dep.get("kaggle_install_dependencies", [])) != M8B_KAGGLE_INSTALL_DEPENDENCIES:
         raise M8BConfigError("Kaggle install dependency pins mismatch")

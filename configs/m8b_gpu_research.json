@@ -125,7 +125,10 @@
       "paired_bootstrap_B": 2000,
       "paired_bootstrap_seed": 3201,
       "k03_complementarity_computed_locally_with_private_oof_and_accepted_local_k03_reference": true,
-      "training_reference_cross_fitting_queries_use_own_outcomes": false
+      "training_reference_cross_fitting_queries_use_own_outcomes": false,
+      "clean_refit_prediction_max_abs_tolerance": 0.001,
+      "clean_refit_ranking_spearman_min": 0.999,
+      "prediction_state_strategy": "one deterministic per-component refit per outer fold verifies clean predictions against accepted clean checkpoint within predeclared tolerances and evaluates clean+all stress queries with the same fitted state; checkpoint reuse is used for clean Stage B/C resume and Stage D robustness checkpoint resume"
     }
   },
   "preprocessing": {
@@ -1726,10 +1729,8 @@
     "torch_num_threads": 4,
     "max_parallel_workers": 1,
     "cpu_blas_threads": 4,
-    "default_kaggle_competition_data_root": "/kaggle/input/competitions/novartisbreastcancer",
-    "kaggle_competition_data_root_aliases": [
-      "/kaggle/input/competitions/novartis-breastcancer"
-    ],
+    "default_kaggle_competition_data_root": "/kaggle/input/competitions/novartis-breastcancer",
+    "kaggle_competition_data_root_aliases": [],
     "data_root_override_env": "M8B_DATA_ROOT",
     "default_kaggle_model_root": "/kaggle/input/m8b-approved-models",
     "model_root_override_env": "M8B_MODEL_ROOT",
@@ -1745,10 +1746,10 @@
     "target_conservative_stage_wall_seconds": 23400,
     "measure_gpu_memory_and_runtime_before_scaling": true,
     "phases": {
-      "phase_1": "m8b_gpu_preflight: checkpoint/dependency/GPU/synthetic smoke, risk direction, order/sample invariance, CPU/GPU parity where feasible, measured GPU memory/runtime.",
-      "phase_2": "stage_b_screen: fixed predeclared five-fold repeat-2027 screening; exploratory; resumable checkpoints; compare later against K03 on exact same folds via local private tooling.",
-      "phase_3": "stage_c_validation: fixed predeclared 15-fold validation; resumes stage B 2027 fold checkpoints; inner-training-only fine-tuning/early stopping.",
-      "phase_4": "stage_d_robustness: all 13 frozen stress scenarios for complete predeclared shortlisted candidates, paired bootstrap prep, S06 subgroups, complementarity prep, cross-fitted training references; no M9 weight optimization."
+      "stage_a_preflight": "m8b_gpu_preflight notebook: Stage A GPU preflight (checkpoint/dependency/GPU/synthetic smoke, risk direction, query-invariance and independent-refit reproducibility, measured GPU memory/runtime, campaign resource estimate from measured preflight).",
+      "stage_b_screen": "stage_b_screen: Stage B fixed predeclared five-fold repeat-2027 exploratory screening; requires a successful applicable Stage A GPU preflight bundle; resumable checkpoints.",
+      "stage_c_validation": "stage_c_validation: Stage C fixed predeclared 15-fold validation; requires explicit Architect/Owner authorization after Stage B review; resumes valid Stage B checkpoints; inner-training-only fine-tuning/early stopping.",
+      "stage_d_robustness": "stage_d_robustness: Stage D all 13 frozen stress scenarios for complete predeclared shortlisted candidates; requires explicit Architect/Owner authorization after Stage B review and complete Stage C clean checkpoints; deterministic refit verified against clean checkpoint with one fitted state for all queries; no M9 weight optimization."
     },
     "notebook_phase_env": "M8B_PHASE",
     "notebook_default_phase": "stage_b_screen",
@@ -1759,7 +1760,37 @@
     ],
     "notebook_candidate_subset_env": "M8B_CANDIDATE_IDS",
     "notebook_budget_env": "M8B_STAGE_WALL_BUDGET_SECONDS",
-    "include_private_oof_env": "M8B_INCLUDE_PRIVATE_OOF"
+    "include_private_oof_env": "M8B_INCLUDE_PRIVATE_OOF",
+    "stage_gates": {
+      "stage_a_preflight": {
+        "independent_notebook": "notebooks/research/m8b_gpu_preflight.ipynb",
+        "requires_gpu_preflight": false,
+        "description": "Independent Stage A execution; exports checksum-verifiable preflight bundle. Stage B requires a successful applicable Stage A preflight bundle."
+      },
+      "stage_b_screen": {
+        "requires_successful_applicable_gpu_preflight": true,
+        "preflight_bundle_path_env": "M8B_PREFLIGHT_BUNDLE_PATH",
+        "preflight_checksum_path_env": "M8B_PREFLIGHT_CHECKSUM_PATH",
+        "default_preflight_bundle_filename": "m8b_preflight_results.json",
+        "description": "Stage B requires a checksum-valid, PASS, config-matched Stage A preflight bundle covering every executable model kind selected for Stage B and certifying CUDA execution."
+      },
+      "stage_c_validation": {
+        "requires_explicit_authorization": true,
+        "authorization_env": "M8B_STAGE_C_AUTHORIZED",
+        "authorization_reference_env": "M8B_AUTHORIZATION_REFERENCE",
+        "requires_stage_b_review": true,
+        "description": "Stage C requires explicit Architect/Owner authorization recorded after Stage B review; run only after review."
+      },
+      "stage_d_robustness": {
+        "requires_explicit_authorization": true,
+        "authorization_env": "M8B_STAGE_D_AUTHORIZED",
+        "authorization_reference_env": "M8B_AUTHORIZATION_REFERENCE",
+        "requires_stage_b_review": true,
+        "requires_complete_stage_c_clean_checkpoints": true,
+        "description": "Stage D requires explicit Architect/Owner authorization recorded after Stage B review plus complete Stage C clean fold checkpoints."
+      }
+    },
+    "preflight_planning_reference_note": "Campaign runtime/memory estimates must be derived from actual Stage A preflight measurements via estimate_campaign_resources_from_preflight; static estimates are provisional until Stage A execution."
   },
   "gpu_runtime_dependencies": {
     "python_requires": ">=3.11,<3.14",
@@ -1887,6 +1918,7 @@
     "campaign_plan": "reports/m8b_gpu_campaign_plan.md",
     "preflight_provenance": "reports/m8b_gpu_preflight_notebook_provenance.json",
     "screening_provenance": "reports/m8b_gpu_foundation_screening_notebook_provenance.json",
-    "cpu_smoke": "reports/m8b_cpu_adapter_smoke.json"
+    "cpu_smoke": "reports/m8b_cpu_adapter_smoke.json",
+    "scientific_integrity": "reports/M8B_1a_scientific_integrity.md"
   }
 }

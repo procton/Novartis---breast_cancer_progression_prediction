@@ -101,6 +101,7 @@ _PREFLIGHT_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
                 "make_synthetic_preflight_fixture", "spearman_correlation",
                 "run_preflight_for_candidate", "collect_gpu_environment",
                 "representative_preflight_candidates", "run_preflight_suite",
+                "estimate_campaign_resources_from_preflight",
             ),
         ),
     ),
@@ -130,6 +131,7 @@ _SCREENING_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
                 "load_training_only_feature_bases", "prepare_fold_representation",
                 "build_adapter_context_for_fold", "score_predictions_for_fold",
                 "build_stress_queries_for_fold", "run_research_phase",
+                "verify_preflight_execution_gate", "enforce_phase_authorization",
                 "compute_cross_fitted_training_references_for_fold",
             ),
         ),
@@ -423,16 +425,20 @@ def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: s
         purpose = (
             "This is a **research-only** notebook for private Kaggle GPU preflight and profiling. "
             "It verifies pinned dependencies, CUDA availability and attached checkpoint hashes; runs deterministic "
-            "synthetic examples; measures GPU memory/runtime; checks risk direction, query-order, batch-composition, "
-            "repeat and bounded CPU/GPU parity; and exports a checksum-verifiable preflight bundle. It never produces a leaderboard output file."
+            "synthetic examples; measures GPU memory/runtime with explicit per-backend telemetry limitations; checks risk direction, "
+            "query order/batch composition on one fitted state, independent model-refit reproducibility separately, and bounded CPU/GPU parity; "
+            "estimates campaign resources from measured preflight timings; and exports a checksum-verifiable Stage A bundle. "
+            "It never produces a leaderboard output file."
         )
         run_note = "Run Section 1 through Section 5 top-to-bottom on a private GPU runtime with internet disabled."
     else:
         title = "# M8B.1 — GPU Foundation Model Research Screening Notebook"
         purpose = (
-            "This is a **research-only** notebook for resumable Kaggle GPU screening/validation/robustness on the frozen M3 "
-            "development partitions. It reads training data only, never accesses hidden test inputs, reconstructs frozen splits "
-            "from `train.csv`, fits only on training partitions and exports aggregate/checksum-verifiable bundles. "
+            "This is a **research-only** notebook for resumable Kaggle GPU Stage B screening, Stage C validation and Stage D "
+            "robustness on the frozen M3 development partitions. Stage B requires a successful applicable Stage A GPU preflight bundle; "
+            "Stages C and D require explicit Architect/Owner authorization following Stage B review. It reads training data only, never "
+            "accesses hidden test inputs, reconstructs frozen splits from `train.csv`, fits only on training partitions with fit-once/"
+            "predict-many component lifecycles, verifies clean-stage reproducibility, and exports aggregate/checksum-verifiable bundles. "
             "It never produces a leaderboard output file."
         )
         run_note = (
@@ -454,8 +460,8 @@ def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: s
             "no runtime package installation commands; no hosted inference; no automatic model downloads; no internet access; "
             "no leaderboard prediction output. Blocked models (TabPFN 3.5/3.5-Fast, TabPFN v2 fallback, TabFM, TabDPT) remain disabled.",
             "",
-            "**Data root:** `/kaggle/input/competitions/novartisbreastcancer` (documented alternate spelling `/kaggle/input/competitions/novartis-breastcancer`); "
-            "override `M8B_DATA_ROOT`. **Model attachment root:** `/kaggle/input/m8b-approved-models`; override `M8B_MODEL_ROOT`. "
+            "**Data root (exact default):** `/kaggle/input/competitions/novartis-breastcancer`; override `M8B_DATA_ROOT`. "
+            "**Model attachment root:** `/kaggle/input/m8b-approved-models`; override `M8B_MODEL_ROOT`. "
             "**Results root:** `/kaggle/working/m8b_results`; override `M8B_RESULTS_ROOT`.",
             "",
             "**Dependencies (configure in Kaggle Notebook Settings -> Install dependencies; verified at runtime, never installed by this notebook):** " + deps + ".",
@@ -686,8 +692,9 @@ def _notes_markdown(kind: str, config: Mapping[str, Any]) -> str:
             "Configure the exact pinned dependencies in Kaggle Notebook Settings -> Install dependencies; dependencies are verified at startup and never installed by this notebook.",
             "Attach private verified checkpoints under `/kaggle/input/m8b-approved-models` (`mitra-v2/model.safetensors`, `mitra-v2/config.json`, `tabicl-v2/tabicl-regressor-v2-20260212.ckpt`) or set `M8B_MODEL_ROOT`; never attach blocked checkpoints.",
             "Run on a private GPU runtime with internet disabled. The notebook fails loudly if CUDA, a pinned dependency or a checkpoint hash/size check fails.",
-            "Inspect the synthetic preflight summary: finite predictions, positive risk direction, order/batch/repeat stability, measured peak allocated/reserved GPU memory and bounded CPU/GPU parity status for each representative model kind.",
-            "Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar, then run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md`.",
+            "Inspect the Stage A preflight summary: finite predictions, positive risk direction, query-order/batch-composition invariance on one fitted state, separate independent-refit reproducibility, checkpoint hashes, GPU model/available memory, measured peak memory/timing with explicit limitations, and campaign resource estimates derived from measured preflight.",
+            "Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar. Stage B requires this successful applicable preflight bundle: keep it private, attach it as a private Kaggle input for the screening notebook (or reuse the same working directory), and set `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` to the bundle and sidecar.",
+            "Run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md` for the preflight bundle.",
             "Do not publish private outputs or modify locked configurations. Return results for Architect review; no leaderboard action.",
         ]
     else:
@@ -695,8 +702,9 @@ def _notes_markdown(kind: str, config: Mapping[str, Any]) -> str:
             "Configure the exact pinned dependencies in Kaggle Notebook Settings -> Install dependencies; dependencies are verified at startup and never installed by this notebook.",
             "Attach private verified checkpoints under `/kaggle/input/m8b-approved-models` or set `M8B_MODEL_ROOT`; never attach blocked checkpoints. Run on a private GPU runtime with internet disabled.",
             "Only training inputs are read and the frozen M3 splits are verified dynamically before fitting; hidden test inputs are never accessed.",
-            "Default phase is `stage_b_screen`. For resumable follow-up in the same Kaggle working directory, set the documented phase selector cell to `stage_c_validation` then `stage_d_robustness` and rerun top-to-bottom; checkpoints are keyed by locked config SHA-256 and fold fingerprint.",
-            "No outcome-based tuning: outer-validation outcomes only score locked predictions; fine-tune early stopping uses inner-training partitions only; stress phases reuse clean-fitted pipelines unchanged.",
+            "Stage B (`stage_b_screen`) requires a successful applicable Stage A preflight bundle: set `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` to the verified Stage A bundle/sidecar (or keep it at `/kaggle/working/m8b_results/m8b_preflight_results.json` in the same working directory). Stage B fails if the applicable preflight records, config fingerprint, checkpoint fingerprints or CUDA evidence are missing.",
+            "Stage C (`stage_c_validation`) and Stage D (`stage_d_robustness`) require explicit Architect/Owner authorization following Stage B review: set `M8B_STAGE_C_AUTHORIZED=1` or `M8B_STAGE_D_AUTHORIZED=1` plus a non-empty `M8B_AUTHORIZATION_REFERENCE` only after approval, and select the phase in the documented phase selector cell. Stage D requires complete Stage C clean checkpoints and verifies one deterministic clean-pipeline refit per component against accepted clean checkpoints before predicting clean+all stress queries from that same fitted state.",
+            "No outcome-based tuning: outer-validation outcomes only score locked predictions; inner-training pseudo-targets use only inner-training outcomes; inner-validation pseudo-targets use the independent add-one estimator from the frozen inner-training reference; fine-tune early stopping uses inner-validation only; stress phases reuse clean-fitted pipelines with no stress preprocessing refit.",
             "Download `/kaggle/working/m8b_results/m8b_research_results_<selected_phase>.json` (for example `m8b_research_results_stage_b_screen.json`) and its `.sha256` sidecar, run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md`; keep checkpoints and any private patient-level artifacts private under ignored local artifact roots and never publish or commit them.",
             "Return aggregate bundles for Architect review. K03 remains the reference deployment champion; no leaderboard action.",
         ]
@@ -738,9 +746,9 @@ def build_gpu_preflight_notebook(
     section_descriptions = {
         1: "Import pinned third-party libraries directly, load embedded locked configuration/manifests with SHA-256 verification, and verify runtime dependency versions.",
         2: "Verbatim authoritative local source definitions exported in dependency order; no local-project imports remain in notebook code.",
-        3: "Verify pinned dependency versions and Python range, detect actual GPU/CUDA capabilities, resolve training-only data and approved model attachment roots, and print verification metadata.",
-        4: "Run deterministic synthetic preflight on every executable GPU model kind: checkpoint hash verification, finite outputs, risk direction, order/batch/repeat stability, measured GPU memory and bounded CPU/GPU parity.",
-        5: "Assemble and write the checksum-verifiable preflight result bundle under the results root; only aggregate/synthetic-derived evidence is exported.",
+        3: "Verify pinned dependency versions and Python range, detect actual GPU/CUDA capabilities and available GPU memory, resolve training-only data and approved model attachment roots, and print verification metadata.",
+        4: "Run Stage A deterministic synthetic preflight on every executable GPU model kind: checkpoint hash verification, finite outputs, risk direction, same-fitted-state query order/batch invariance, separate independent model-refit reproducibility, measured GPU memory/loading/fit/inference timing with explicit limitations, bounded CPU/GPU parity, and campaign resource estimation from measured preflight.",
+        5: "Assemble and write the checksum-verifiable Stage A preflight result bundle under the results root; only aggregate/synthetic-derived evidence is exported.",
         6: "Owner execution, attachment and local import instructions.",
     }
     for section, _key, title in PREFLIGHT_SECTIONS:
@@ -875,15 +883,20 @@ def _preflight_execute_cell() -> str:
             "            'status': rec.get('status'),",
             "            'checks': rec.get('checks', {}),",
             "            'direction_spearman': rec.get('direction_spearman'),",
-            "            'order_max_abs_diff': rec.get('order_max_abs_diff'),",
-            "            'batch_composition_max_abs_diff': rec.get('batch_composition_max_abs_diff'),",
-            "            'repeat_max_abs_diff': rec.get('repeat_max_abs_diff'),",
+            "            'query_invariance': rec.get('query_invariance'),",
+            "            'independent_model_refit_reproducibility': rec.get('independent_model_refit_reproducibility'),",
             "            'resources': rec.get('resources', {}),",
+            "            'gpu_memory_measurement_summary': rec.get('gpu_memory_measurement_summary'),",
             "            'cpu_gpu_parity': rec.get('cpu_gpu_parity', {}),",
             "            'error': rec.get('error'),",
             "        }",
             "        for cid, rec in _PREFLIGHT_RUN['preflight_candidates'].items()",
             "    },",
+            "}",
+            "_CAMPAIGN_RESOURCE_ESTIMATE = estimate_campaign_resources_from_preflight(_PREFLIGHT_RUN, CONFIG)",
+            "_PREFLIGHT_SUMMARY['campaign_resource_estimate'] = {",
+            "    'status': _CAMPAIGN_RESOURCE_ESTIMATE['status'],",
+            "    'phase_estimates': {k: {kk: vv for kk, vv in v.items() if kk != 'per_candidate'} for k, v in _CAMPAIGN_RESOURCE_ESTIMATE['phase_estimates'].items()},",
             "}",
             "print(json.dumps(_PREFLIGHT_SUMMARY, indent=2, sort_keys=True))",
             "if _PREFLIGHT_RUN['status'] != 'PASS':",
@@ -945,10 +958,10 @@ def _preflight_export_cell(exported: Any, config: Mapping[str, Any]) -> str:
             "    'candidates': _PREFLIGHT_RUN['preflight_candidates'],",
             "    'failures': _PREFLIGHT_RUN['failures'],",
             "    'aggregate_metrics': {'synthetic_only': True, 'candidate_count': len(_PREFLIGHT_RUN['preflight_candidates']), 'all_status_pass': _PREFLIGHT_RUN['status'] == 'PASS'},",
-            "    'resume_status': {'phase': 'phase_1_preflight', 'synthetic_only': True, 'budget_stop': False},",
+            "    'resume_status': {'phase': 'stage_a_preflight', 'synthetic_only': True, 'budget_stop': False},",
             "    'blocked_models': _PREFLIGHT_RUN['blocked_models_not_executed'],",
-            "    'preflight_metrics': {'wall_seconds': _PREFLIGHT_RUN['wall_seconds']},",
-            "    'notes': ['Synthetic-only GPU preflight; no real patient data embedded or transmitted.'],",
+            "    'preflight_metrics': {'wall_seconds': _PREFLIGHT_RUN['wall_seconds'], 'campaign_resource_estimate': _CAMPAIGN_RESOURCE_ESTIMATE},",
+            "    'notes': ['Synthetic-only Stage A GPU preflight; no real patient data embedded or transmitted.'],",
             "}",
             "_PREFLIGHT_PAYLOAD = build_result_bundle_payload(",
             "    _PREFLIGHT_BUNDLE_DATA,",
@@ -1011,11 +1024,11 @@ def build_gpu_screening_notebook(
     section_descriptions = {
         1: "Import pinned third-party libraries directly and load embedded locked configuration, provenance manifests and frozen M3 validation inputs with SHA-256 verification.",
         2: "Verbatim authoritative local source definitions exported in dependency order: feature factory/preprocessing, pseudo-target layer, adapters/native model, frozen protocol, robustness/S06 and result bundle helpers.",
-        3: "Verify pinned dependencies and Python range, require CUDA GPU, detect environment, resolve training-only data/approved model/results roots, and verify frozen input fingerprints.",
+        3: "Verify pinned dependencies and Python range, require CUDA GPU, detect environment and free memory, resolve training-only data/approved model/results roots and Stage A preflight bundle path, and verify frozen input fingerprints.",
         4: "Reconstruct frozen M3 splits from `train.csv` only and verify 974 development patients, 15 outer folds and untouched 172 confirmation partition before any model fitting.",
-        5: "Run the predeclared resumable research phase (`stage_b_screen` default; `stage_c_validation`/`stage_d_robustness` selectable) with strict train-only fitting and private checkpoints.",
+        5: "Run the predeclared resumable stage (`stage_b_screen` default requires a successful applicable Stage A preflight bundle; `stage_c_validation`/`stage_d_robustness` require explicit Architect/Owner authorization following Stage B review) with strict partition-local pseudo-targets, train-only fitting and private checkpoints.",
         6: "Build and write checksum-verifiable aggregate result bundle under results root; patient-level checkpoints remain private and are not included in public bundle JSON.",
-        7: "Owner execution, attachment, phase continuation and local import instructions.",
+        7: "Owner execution, attachment, Stage gate authorization, phase continuation and local import instructions.",
     }
     for section, _key, title in SCREENING_SECTIONS:
         composer.add_markdown(f"m8b-screening-s{section:02d}-heading", _section_heading(section, title, section_descriptions[section]), section=section)
@@ -1112,6 +1125,11 @@ def _screening_runtime_cell() -> str:
             "RESULTS_ROOT.mkdir(parents=True, exist_ok=True)",
             "CHECKPOINT_ROOT = RESULTS_ROOT / 'checkpoints'",
             "CHECKPOINT_ROOT.mkdir(parents=True, exist_ok=True)",
+            "_STAGE_B_GATE = CONFIG['gpu_runtime']['stage_gates']['stage_b_screen']",
+            "_PREFLIGHT_PATH_OVERRIDE = os.environ.get(_STAGE_B_GATE['preflight_bundle_path_env'], '').strip()",
+            "PREFLIGHT_BUNDLE_PATH = Path(_PREFLIGHT_PATH_OVERRIDE) if _PREFLIGHT_PATH_OVERRIDE else RESULTS_ROOT / _STAGE_B_GATE['default_preflight_bundle_filename']",
+            "_PREFLIGHT_CHECKSUM_OVERRIDE = os.environ.get(_STAGE_B_GATE['preflight_checksum_path_env'], '').strip()",
+            "PREFLIGHT_CHECKSUM_PATH = Path(_PREFLIGHT_CHECKSUM_OVERRIDE) if _PREFLIGHT_CHECKSUM_OVERRIDE else PREFLIGHT_BUNDLE_PATH.with_name(PREFLIGHT_BUNDLE_PATH.name + '.sha256')",
             "_GPU_ENVIRONMENT = {",
             "    'torch_version': str(torch.__version__),",
             "    'cuda_version': getattr(torch.version, 'cuda', None),",
@@ -1123,7 +1141,7 @@ def _screening_runtime_cell() -> str:
             "    'bf16_assumed': False,",
             "    'flash_attention_assumed': False,",
             "}",
-            "print(json.dumps({'runtime_verification': _RUNTIME_VERIFICATION, 'gpu_environment': _GPU_ENVIRONMENT, 'data_root': _DATA_ROOT_INFO, 'model_root': str(MODEL_ROOT), 'results_root': str(RESULTS_ROOT)}, indent=2, sort_keys=True))",
+            "print(json.dumps({'runtime_verification': _RUNTIME_VERIFICATION, 'gpu_environment': _GPU_ENVIRONMENT, 'data_root': _DATA_ROOT_INFO, 'model_root': str(MODEL_ROOT), 'results_root': str(RESULTS_ROOT), 'preflight_bundle_path': str(PREFLIGHT_BUNDLE_PATH), 'preflight_checksum_path': str(PREFLIGHT_CHECKSUM_PATH)}, indent=2, sort_keys=True))",
         ]
     ) + "\n"
 
@@ -1177,7 +1195,11 @@ def _screening_phase_selector_cell() -> str:
             "CANDIDATE_IDS = [item.strip() for item in _CANDIDATE_IDS_ENV.split(',') if item.strip()] or None",
             "_BUDGET_ENV = os.environ.get(CONFIG['gpu_runtime']['notebook_budget_env'], '').strip()",
             "TIME_BUDGET_SECONDS = float(_BUDGET_ENV) if _BUDGET_ENV else float(CONFIG['gpu_runtime']['target_conservative_stage_wall_seconds'])",
-            "print(json.dumps({'selected_phase': PHASE, 'candidate_ids_override': CANDIDATE_IDS, 'time_budget_seconds': TIME_BUDGET_SECONDS}, indent=2, sort_keys=True))",
+            "_AUTH_INFO = {}",
+            "for _p in ('stage_c_validation', 'stage_d_robustness'):",
+            "    _gate = CONFIG['gpu_runtime']['stage_gates'][_p]",
+            "    _AUTH_INFO[_p] = {'authorization_env': _gate['authorization_env'], 'authorization_env_set_to_1': os.environ.get(_gate['authorization_env']) == '1', 'authorization_reference_present': bool(os.environ.get(_gate['authorization_reference_env'], '').strip())}",
+            "print(json.dumps({'selected_phase': PHASE, 'candidate_ids_override': CANDIDATE_IDS, 'time_budget_seconds': TIME_BUDGET_SECONDS, 'preflight_bundle_path': str(PREFLIGHT_BUNDLE_PATH), 'stage_b_requires_verified_preflight': True, 'stage_authorization_status': _AUTH_INFO}, indent=2, sort_keys=True))",
         ]
     ) + "\n"
 
@@ -1201,10 +1223,14 @@ def _screening_execute_cell() -> str:
             "    device='cuda',",
             "    candidate_ids=CANDIDATE_IDS,",
             "    time_budget_seconds=TIME_BUDGET_SECONDS,",
+            "    preflight_bundle_path=PREFLIGHT_BUNDLE_PATH,",
+            "    preflight_checksum_path=PREFLIGHT_CHECKSUM_PATH,",
             ")",
             "_CAMPAIGN_SUMMARY = {",
             "    'phase': PHASE,",
             "    'phase_status': _CAMPAIGN_DATA['phase_status'],",
+            "    'preflight_gate': _CAMPAIGN_DATA.get('preflight_gate'),",
+            "    'phase_authorization': _CAMPAIGN_DATA.get('phase_authorization'),",
             "    'resume_status': _CAMPAIGN_DATA['resume_status'],",
             "    'aggregate_metrics': _CAMPAIGN_DATA['aggregate_metrics'],",
             "    'budget': _CAMPAIGN_DATA['budget'],",

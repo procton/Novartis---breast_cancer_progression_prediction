@@ -23,11 +23,17 @@ from novartis_pfs.m8b.provenance import (  # noqa: E402
     build_kaggle_input_manifest,
     build_model_provenance_registry,
     build_readiness_markdown,
+    build_scientific_integrity_report_markdown,
     write_json_report,
 )
 
 
 def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test-summary", default="Local verification summary recorded in docs/STATUS.md.")
+    args = parser.parse_args()
     config_path = REPO_ROOT / "configs" / "m8b_gpu_research.json"
     config, config_sha = load_m8b_config(config_path)
     reports = config["reports"]
@@ -84,11 +90,20 @@ def main() -> int:
         "reports/m8b_gpu_dependency_manifest.json": sha256_file(REPO_ROOT / reports["dependency_manifest"]),
         "reports/m8b_kaggle_input_manifest.json": sha256_file(REPO_ROOT / reports["input_manifest"]),
     }
+    integrity = build_scientific_integrity_report_markdown(
+        config,
+        config_sha,
+        artifact_hashes=artifact_hashes,
+        test_summary=args.test_summary,
+    )
+    (REPO_ROOT / reports["scientific_integrity"]).write_text(integrity + "\n", encoding="utf-8")
+    artifact_hashes["reports/M8B_1a_scientific_integrity.md"] = sha256_file(REPO_ROOT / reports["scientific_integrity"])
     readiness = build_readiness_markdown(
         config,
         config_sha,
         notebook_provenance={"preflight": preflight_prov, "screening": screening_prov},
         artifact_hashes=artifact_hashes,
+        test_summary=args.test_summary,
     )
     (REPO_ROOT / reports["readiness"]).write_text(readiness + "\n", encoding="utf-8")
     print("M8B reports built:")

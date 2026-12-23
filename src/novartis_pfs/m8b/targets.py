@@ -19,6 +19,7 @@ from novartis_pfs.m8a.pseudo import (
     build_training_pseudo_targets,
     horizon_support_summary,
     kaplan_meier_rmst,
+    pseudo_summary,
 )
 from novartis_pfs.m8b.config import M8BConfigError
 
@@ -56,6 +57,136 @@ def build_candidate_pseudo_targets(
     if built["pseudo_summary"].get("clipped") is not False:
         raise M8BTargetError("Pseudo-observation clipping policy violation")
     return built
+
+
+def _validate_survival_vectors(
+    time: Sequence[float] | np.ndarray,
+    event: Sequence[int] | np.ndarray,
+    *,
+    label: str,
+) -> tuple[np.ndarray, np.ndarray]:
+    t = np.asarray(time, dtype=float).reshape(-1)
+    e = np.asarray(event, dtype=int).reshape(-1)
+    if len(t) == 0 or len(t) != len(e):
+        raise M8BTargetError(f"{label}: time/event must be aligned non-empty vectors")
+    if not bool(np.isfinite(t).all()) or bool(np.any(t <= 0.0)):
+        raise M8BTargetError(f"{label}: landmark-relative times must be finite and > 0")
+    if not bool(np.isin(e, [0, 1]).all()):
+        raise M8BTargetError(f"{label}: event indicators must be binary 0/1")
+    return t, e
+
+
+def add_one_validation_pseudo_targets(
+    training_time: Sequence[float] | np.ndarray,
+    training_event: Sequence[int] | np.ndarray,
+    validation_time: Sequence[float] | np.ndarray,
+    validation_event: Sequence[int] | np.ndarray,
+    horizon_days: float,
+    support_policy: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Independent add-one inner-validation RMST pseudo-targets from a frozen inner-training reference.
+
+    For each inner-validation patient i, using only the frozen inner-training
+    outcomes and that patient's own outcome/time:
+
+        pseudo_validation_i = (n_train + 1) * RMST(training + patient_i; H)
+                              - n_train * RMST(training; H)
+
+    No other inner-validation patient's outcome participates, and no
+    outer-validation outcome is ever used. The horizon-support gate is checked
+    on the frozen inner-training reference with the predeclared existing policy.
+    Pseudo-observations are never clipped.
+    """
+
+    try:
+        policy = HorizonSupportPolicy.from_mapping(support_policy)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise M8BTargetError(f"Invalid predeclared support policy: {exc}") from exc
+    train_t, train_e = _validate_survival_vectors(training_time, training_event, label="inner-training")
+    val_t, val_e = _validate_survival_vectors(validation_time, validation_event, label="inner-validation")
+    h = float(horizon_days)
+    if not np.isfinite(h) or h <= 0.0:
+        raise M8BTargetError("Horizon must be finite and strictly positive")
+    support = horizon_support_summary(train_t, train_e, h, policy)
+    if support.get("supported") is not True:
+        raise M8BTargetError(
+            f"Inner-training horizon {h} support failed for add-one validation pseudo-observations: {support}"
+        )
+    n_train = int(len(train_t))
+    if n_train < 3:
+        raise M8BTargetError("Add-one validation pseudo-observations require at least 3 inner-training rows")
+    try:
+        rmst_train = float(kaplan_meier_rmst(train_t, train_e, h))
+        pseudo = np.empty(len(val_t), dtype=float)
+        combined_rmsts = np.empty(len(val_t), dtype=float)
+        for i in range(len(val_t)):
+            combined_t = np.append(train_t, val_t[i])
+            combined_e = np.append(train_e, val_e[i])
+            rmst_plus = float(kaplan_meier_rmst(combined_t, combined_e, h))
+            combined_rmsts[i] = rmst_plus
+            pseudo[i] = float((n_train + 1) * rmst_plus - n_train * rmst_train)
+    except M8APseudoError as exc:
+        raise M8BTargetError(str(exc)) from exc
+    if not bool(np.isfinite(pseudo).all()):
+        raise M8BTargetError("Non-finite add-one validation pseudo-observation produced")
+    summary = pseudo_summary(pseudo, h)
+    if summary.get("clipped") is not False:
+        raise M8BTargetError("Add-one validation pseudo-observation clipping policy violation")
+    return {
+        "pseudo": pseudo,
+        "horizon_days": h,
+        "training_reference_size": n_train,
+        "training_reference_rmst_days": rmst_train,
+        "combined_reference_rmst_days": combined_rmsts.astype(float),
+        "support": support,
+        "pseudo_summary": summary,
+        "formula": "(n_train + 1) * RMST(training + patient_i; H) - n_train * RMST(training; H)",
+        "clipped": False,
+        "uses_only_own_validation_outcome_plus_frozen_training_reference": True,
+        "uses_other_validation_outcomes": False,
+        "uses_outer_validation_outcomes": False,
+        "assumptions_and_limitations": [
+            "Frozen inner-training Kaplan-Meier RMST reference is treated as fixed; the estimator is the add-one influence/jackknife-style pseudo-observation relative to that reference.",
+            "Relies on marginal non-informative censoring and inner-training horizon support; no positivity weighting is involved.",
+            "Values may fall outside nominal [0,H] and are never clipped; extreme values can arise for early events or heavy censoring.",
+            "Each inner-validation target uses only that patient's own outcome/time plus frozen inner-training outcomes; never treat a censored patient as a confirmed non-progressor and never use outer-validation outcomes.",
+        ],
+    }
+
+
+def build_partition_local_pseudo_targets(
+    *,
+    outer_time: Sequence[float] | np.ndarray,
+    outer_event: Sequence[int] | np.ndarray,
+    inner_train_time: Sequence[float] | np.ndarray,
+    inner_train_event: Sequence[int] | np.ndarray,
+    inner_val_time: Sequence[float] | np.ndarray,
+    inner_val_event: Sequence[int] | np.ndarray,
+    horizon_days: float,
+    support_policy: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Strict partition-local pseudo targets for outer, inner-train and inner-validation partitions."""
+
+    outer = build_candidate_pseudo_targets(outer_time, outer_event, horizon_days, support_policy)
+    inner_train = build_candidate_pseudo_targets(inner_train_time, inner_train_event, horizon_days, support_policy)
+    inner_val = add_one_validation_pseudo_targets(
+        inner_train_time,
+        inner_train_event,
+        inner_val_time,
+        inner_val_event,
+        horizon_days,
+        support_policy,
+    )
+    return {
+        "horizon_days": float(horizon_days),
+        "outer": outer,
+        "inner_train": inner_train,
+        "inner_val": inner_val,
+        "outer_training_uses_only_outer_training_outcomes": True,
+        "inner_training_uses_only_inner_training_outcomes": True,
+        "inner_validation_reference_is_frozen_inner_training_only": True,
+        "outer_validation_outcomes_used": False,
+    }
 
 
 def _deterministic_fold_assignment(n: int, n_folds: int, seed: int) -> np.ndarray:

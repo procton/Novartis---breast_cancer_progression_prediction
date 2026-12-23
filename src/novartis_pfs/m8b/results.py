@@ -238,8 +238,28 @@ def _validate_bundle_type_specific(payload: Mapping[str, Any]) -> None:
             raise ResultBundleError(f"Campaign bundle has invalid phase: {phase}")
         if payload.get("synthetic_only") is not False:
             raise ResultBundleError("Research campaign bundle must not be marked synthetic-only")
+        if phase == "stage_b_screen":
+            gate = payload.get("preflight_gate")
+            if not isinstance(gate, Mapping) or gate.get("verified") is not True:
+                raise ResultBundleError("Stage B bundle must include a verified Stage A GPU preflight gate")
+            if not _valid_hex_digest(gate.get("preflight_bundle_file_sha256")):
+                raise ResultBundleError("Stage B preflight_gate missing bundle file SHA-256")
+            if not isinstance(gate.get("applicable_model_kinds"), list) or not gate.get("applicable_model_kinds"):
+                raise ResultBundleError("Stage B preflight_gate missing applicable model kinds")
+        if phase in {"stage_c_validation", "stage_d_robustness"}:
+            auth = payload.get("phase_authorization")
+            if not isinstance(auth, Mapping) or auth.get("authorized") is not True:
+                raise ResultBundleError(f"{phase} bundle requires explicit phase_authorization after Stage B review")
+            if not str(auth.get("authorization_reference", "")).strip() or not bool(auth.get("requires_stage_b_review")):
+                raise ResultBundleError(f"{phase} phase_authorization missing reference/Stage B review flag")
         for cid, cand in candidates.items():
             _validate_candidate_record(str(cid), cand, str(phase))
+            if phase == "stage_d_robustness" and cand.get("status") == "PASS":
+                if cand.get("fit_state_strategy") != "deterministic_refit_once_per_component_single_fit_state_for_clean_and_all_stress_queries":
+                    raise ResultBundleError(f"Stage D candidate {cid} missing deterministic single fitted-state strategy")
+                reuse = cand.get("checkpoint_reuse_vs_deterministic_refit")
+                if not isinstance(reuse, Mapping) or reuse.get("stress_and_clean_predictions_share_same_fitted_state_per_fold") is not True:
+                    raise ResultBundleError(f"Stage D candidate {cid} missing fitted-state reuse distinction")
 
 
 def build_result_bundle_payload(
@@ -281,6 +301,8 @@ def build_result_bundle_payload(
         "resume_status": dict(data.get("resume_status", {})),
         "blocked_models": dict(data.get("blocked_models", {})),
         "notes": list(data.get("notes", [])),
+        "preflight_gate": dict(data.get("preflight_gate") or {}),
+        "phase_authorization": dict(data.get("phase_authorization") or {}),
     }
     if "bundle_type" in data:
         payload["bundle_type"] = data["bundle_type"]

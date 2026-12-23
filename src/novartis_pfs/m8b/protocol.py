@@ -36,14 +36,19 @@ from novartis_pfs.m8b.adapters import (
 from novartis_pfs.m8b.analysis import (
     aggregate_repeat_means,
     fold_spearman_complementarity,
+    spearman_correlation,
     subgroup_fold_c_index,
 )
 from novartis_pfs.m8b.config import select_stage_candidates
+from novartis_pfs.m8b.results import payload_digest, verify_payload_against_local_config, verify_result_bundle_file
 from novartis_pfs.m8b.native_survival import (
     build_block_layout,
     compute_block_presence_masks,
 )
-from novartis_pfs.m8b.targets import build_candidate_pseudo_targets
+from novartis_pfs.m8b.targets import (
+    add_one_validation_pseudo_targets,
+    build_candidate_pseudo_targets,
+)
 from novartis_pfs.modeling.m7_augmentation import (
     apply_ecog_policy,
     empty_supplementary_tables,
@@ -71,6 +76,10 @@ CLEAN_REFIT_TOLERANCE = 1e-3
 
 class ResearchProtocolError(RuntimeError):
     """Frozen M3/research protocol, leakage, checkpoint or phase contract failure."""
+
+
+class CleanReproductionError(ResearchProtocolError):
+    """Stage D deterministic clean refit did not reproduce accepted clean predictions."""
 
 
 @dataclass(frozen=True)
@@ -546,33 +555,68 @@ def _select_pseudo_by_ids(values: np.ndarray, outer_ids: Sequence[str], wanted_i
 
 
 def _pseudo_targets_for_fold(candidate: Mapping[str, Any], config: Mapping[str, Any], rep: Mapping[str, Any]) -> dict[str, Any]:
+    """Strict partition-local pseudo-targets.
+
+    - Outer-training targets use only complete outer-training outcomes and are
+      reserved for models legitimately fitted on the complete outer-training
+      partition (e.g. zero-shot in-context models).
+    - Inner-training targets use only inner-training outcomes.
+    - Each inner-validation target is constructed independently from the
+      frozen inner-training reference via the add-one estimator.
+    - Outer-validation outcomes are never accessed here.
+    """
+
     horizon = candidate.get("pseudo_horizon_days")
     if horizon is None:
         return {"applied": False}
+    policy = config["pseudo_observation_adaptation"]["support_policy"]
     outer_train = rep["outer_train"]
-    tau = np.asarray(outer_train.targets.time, dtype=float) - 99.0
-    event = np.asarray(outer_train.targets.event, dtype=int)
-    build = build_candidate_pseudo_targets(
-        tau,
-        event,
-        float(horizon),
-        config["pseudo_observation_adaptation"]["support_policy"],
-    )
-    pseudo = np.asarray(build["pseudo"], dtype=float)
-    ids = [str(pid) for pid in outer_train.alignment.patient_ids]
-    out = {
+    tau_outer = np.asarray(outer_train.targets.time, dtype=float) - 99.0
+    event_outer = np.asarray(outer_train.targets.event, dtype=int)
+    outer_build = build_candidate_pseudo_targets(tau_outer, event_outer, float(horizon), policy)
+    outer_pseudo = np.asarray(outer_build["pseudo"], dtype=float)
+    output: dict[str, Any] = {
         "applied": True,
         "horizon_days": float(horizon),
-        "support": build["support"],
-        "pseudo_summary": build["pseudo_summary"],
-        "full": pseudo,
-        "outer_ids": ids,
+        "support": outer_build["support"],
+        "pseudo_summary": outer_build["pseudo_summary"],
+        "full": outer_pseudo,
+        "outer_ids": [str(pid) for pid in outer_train.alignment.patient_ids],
+        "outer_training_source": "complete_outer_training_outcomes_only",
+        "outer_validation_outcomes_used": False,
     }
     if rep.get("inner") is not None:
         inner = rep["inner"]
-        out["inner_train"] = _select_pseudo_by_ids(pseudo, ids, inner["inner_train_ids"])
-        out["inner_val"] = _select_pseudo_by_ids(pseudo, ids, inner["inner_val_ids"])
-    return out
+        tau_inner_train = np.asarray(inner["inner_train"].targets.time, dtype=float) - 99.0
+        event_inner_train = np.asarray(inner["inner_train"].targets.event, dtype=int)
+        tau_inner_val = np.asarray(inner["inner_val"].targets.time, dtype=float) - 99.0
+        event_inner_val = np.asarray(inner["inner_val"].targets.event, dtype=int)
+        inner_train_build = build_candidate_pseudo_targets(
+            tau_inner_train, event_inner_train, float(horizon), policy
+        )
+        inner_val_build = add_one_validation_pseudo_targets(
+            tau_inner_train,
+            event_inner_train,
+            tau_inner_val,
+            event_inner_val,
+            float(horizon),
+            policy,
+        )
+        output.update(
+            {
+                "inner_train": np.asarray(inner_train_build["pseudo"], dtype=float),
+                "inner_val": np.asarray(inner_val_build["pseudo"], dtype=float),
+                "inner_train_support": inner_train_build["support"],
+                "inner_train_pseudo_summary": inner_train_build["pseudo_summary"],
+                "inner_val_support": inner_val_build["support"],
+                "inner_val_pseudo_summary": inner_val_build["pseudo_summary"],
+                "inner_val_formula": inner_val_build["formula"],
+                "inner_training_source": "inner_training_outcomes_only",
+                "inner_val_training_reference_source": "frozen_inner_training_only_add_one",
+                "inner_validation_uses_other_validation_outcomes": False,
+            }
+        )
+    return output
 
 
 def _native_context_info(candidate: Mapping[str, Any], rep: Mapping[str, Any]) -> dict[str, Any] | None:
@@ -669,7 +713,18 @@ def build_adapter_context_for_fold(
             (rep["outer_train_encoded"] if rep.get("outer_train_encoded") is not None else rep["inner"]["train_encoded"]).shape[1]
         ),
         "preprocessing_fit_on_training_partition_only": True,
-        "pseudo_target": {k: v for k, v in pseudo.items() if k in {"applied", "horizon_days", "support", "pseudo_summary"}},
+        "pseudo_target": {
+            k: v
+            for k, v in pseudo.items()
+            if k in {
+                "applied", "horizon_days", "support", "pseudo_summary",
+                "outer_training_source", "outer_validation_outcomes_used",
+                "inner_train_support", "inner_train_pseudo_summary",
+                "inner_val_support", "inner_val_pseudo_summary", "inner_val_formula",
+                "inner_training_source", "inner_val_training_reference_source",
+                "inner_validation_uses_other_validation_outcomes",
+            }
+        },
         "native_block_layout": (
             {
                 "block_names": native_info["layout"]["block_names"],
@@ -1247,6 +1302,91 @@ def _clean_folds_for_phase(config: Mapping[str, Any], phase: str) -> list[tuple[
     return [(int(seed), int(f)) for seed in val["stage_c"]["repeat_seeds"] for f in val["stage_c"]["outer_folds"]]
 
 
+_FOLD_RESOURCE_KEYS = (
+    "runtime_seconds",
+    "total_wall_seconds",
+    "wall_seconds",
+    "model_loading_seconds",
+    "fit_seconds",
+    "inference_seconds",
+    "release_seconds",
+    "timing_measurement_status",
+    "timing_limitations",
+    "fit_count",
+    "predict_call_count",
+    "lifecycle",
+    "gpu_memory_measurement_status",
+    "gpu_memory_measurement_method",
+    "gpu_memory_measurement_scope",
+    "gpu_peak_allocated_bytes",
+    "gpu_peak_reserved_bytes",
+    "gpu_peak_device_used_bytes",
+    "gpu_peak_device_used_delta_bytes",
+    "gpu_device_total_memory_bytes",
+    "gpu_device_baseline_used_bytes",
+    "gpu_poll_samples",
+    "gpu_poll_interval_seconds",
+    "gpu_memory_measurement_limitations",
+    "device",
+    "checkpoint_reused",
+)
+
+
+def _resource_fold_fields(resources: Mapping[str, Any] | None, device: str) -> dict[str, Any]:
+    res = dict(resources or {})
+    out: dict[str, Any] = {}
+    for key in _FOLD_RESOURCE_KEYS:
+        if key in res:
+            out[key] = res[key]
+    if "runtime_seconds" not in out:
+        out["runtime_seconds"] = float(res.get("wall_seconds", res.get("total_wall_seconds", 0.0)) or 0.0)
+    if "total_wall_seconds" not in out:
+        out["total_wall_seconds"] = float(res.get("total_wall_seconds", res.get("wall_seconds", out["runtime_seconds"])) or 0.0)
+    if "lifecycle" in out and isinstance(out["lifecycle"], Mapping):
+        out["lifecycle"] = dict(out["lifecycle"])
+    out["device"] = str(res.get("device", device))
+    return out
+
+
+def _summarize_fold_resources(fold_records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    rows = [r for r in fold_records if isinstance(r, Mapping) and ("runtime_seconds" in r or "gpu_memory_measurement_status" in r)]
+    def _vals(key: str) -> list[float]:
+        vals = []
+        for r in rows:
+            v = r.get(key)
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and np.isfinite(float(v)):
+                vals.append(float(v))
+        return vals
+    def _max_int(key: str) -> int | None:
+        vals = [int(v) for v in _vals(key)]
+        return max(vals) if vals else None
+    def _set_str(key: str):
+        return sorted({str(r[key]) for r in rows if r.get(key) not in (None, "")})
+    walls = _vals("total_wall_seconds") or _vals("runtime_seconds")
+    return {
+        "fold_count_with_resource_telemetry": len(rows),
+        "total_wall_seconds_sum": float(sum(walls)) if walls else None,
+        "mean_wall_seconds": float(np.mean(walls)) if walls else None,
+        "max_wall_seconds": float(max(walls)) if walls else None,
+        "model_loading_seconds_sum": float(sum(_vals("model_loading_seconds"))) if _vals("model_loading_seconds") else None,
+        "fit_seconds_sum": float(sum(_vals("fit_seconds"))) if _vals("fit_seconds") else None,
+        "inference_seconds_sum": float(sum(_vals("inference_seconds"))) if _vals("inference_seconds") else None,
+        "release_seconds_sum": float(sum(_vals("release_seconds"))) if _vals("release_seconds") else None,
+        "fit_count_sum": int(sum(int(v) for v in _vals("fit_count"))) if _vals("fit_count") else None,
+        "predict_call_count_sum": int(sum(int(v) for v in _vals("predict_call_count"))) if _vals("predict_call_count") else None,
+        "timing_measurement_statuses": _set_str("timing_measurement_status"),
+        "gpu_memory_measurement_statuses": _set_str("gpu_memory_measurement_status"),
+        "gpu_memory_measurement_methods": _set_str("gpu_memory_measurement_method"),
+        "gpu_memory_measurement_scopes": _set_str("gpu_memory_measurement_scope"),
+        "gpu_peak_allocated_bytes_max": _max_int("gpu_peak_allocated_bytes"),
+        "gpu_peak_reserved_bytes_max": _max_int("gpu_peak_reserved_bytes"),
+        "gpu_peak_device_used_bytes_max": _max_int("gpu_peak_device_used_bytes"),
+        "gpu_peak_device_used_delta_bytes_max": _max_int("gpu_peak_device_used_delta_bytes"),
+        "limitations": _set_str("timing_limitations") + _set_str("gpu_memory_measurement_limitations"),
+        "scope": "Fold-local adapter telemetry only; not a substitute for Stage A preflight GPU profiling or real candidate performance.",
+    }
+
+
 def _candidate_summary(
     candidate: Mapping[str, Any],
     fold_records: Sequence[Mapping[str, Any]],
@@ -1267,9 +1407,9 @@ def _candidate_summary(
         for key in ("c_index", "n_patients", "events", "censored", "comparable_pairs"):
             if key in rec:
                 node[key] = rec[key]
-        for key in ("runtime_seconds", "gpu_peak_allocated_bytes", "gpu_peak_reserved_bytes", "device"):
+        for key in _FOLD_RESOURCE_KEYS:
             if key in rec:
-                node[key] = rec[key]
+                node[key] = dict(rec[key]) if isinstance(rec[key], Mapping) else rec[key]
         fold_nodes.append(node)
     out: dict[str, Any] = {
         "candidate_id": candidate["candidate_id"],
@@ -1280,6 +1420,7 @@ def _candidate_summary(
         "status": status,
         "folds": fold_nodes,
         "fold_count_completed": len([n for n in fold_nodes if n["status"] == "COMPLETE"]),
+        "resources_summary": _summarize_fold_resources(fold_nodes),
     }
     if len(fold_nodes) == len(folds) and all(n["status"] == "COMPLETE" for n in fold_nodes):
         score_map = {(int(n["repeat_seed"]), int(n["outer_fold"])): float(n["c_index"]) for n in fold_nodes}
@@ -1354,10 +1495,8 @@ def _run_stage_bc(
                         "events": int(existing["fold_score"]["events"]),
                         "censored": int(existing["fold_score"]["censored"]),
                         "comparable_pairs": int(existing["fold_score"]["comparable_pairs"]),
-                        "runtime_seconds": float(existing.get("resources", {}).get("wall_seconds", 0.0)),
-                        "gpu_peak_allocated_bytes": existing.get("resources", {}).get("gpu_peak_allocated_bytes"),
-                        "gpu_peak_reserved_bytes": existing.get("resources", {}).get("gpu_peak_reserved_bytes"),
-                        "device": str(existing.get("resources", {}).get("device", device)),
+                        "checkpoint_reused": True,
+                        **_resource_fold_fields(existing.get("resources", {}), device),
                     }
                     fold_records.append(rec)
                     continue
@@ -1415,10 +1554,8 @@ def _run_stage_bc(
                         "events": int(score["events"]),
                         "censored": int(score["censored"]),
                         "comparable_pairs": int(score["comparable_pairs"]),
-                        "runtime_seconds": float(resources.get("wall_seconds", 0.0)),
-                        "gpu_peak_allocated_bytes": resources.get("gpu_peak_allocated_bytes"),
-                        "gpu_peak_reserved_bytes": resources.get("gpu_peak_reserved_bytes"),
-                        "device": str(device),
+                        "checkpoint_reused": False,
+                        **_resource_fold_fields(resources, device),
                     }
                 )
             except ResearchProtocolError:
@@ -1683,9 +1820,14 @@ def _run_stage_d(
                 "split_fingerprint": clean_loaded[key]["rep"]["expected_fold"]["fingerprint"],
                 "fold_status": "COMPLETE",
                 **{k: ckpt["fold_score"][k] for k in ("c_index", "n_patients", "events", "censored", "comparable_pairs")},
+                **_resource_fold_fields(ckpt.get("resources", {}), device),
             }
             clean_folds_records.append(rec)
         scenario_folds: dict[str, list[dict[str, Any]]] = {sid: [] for sid in scenarios_list}
+        stage_d_reused_folds: list[list[int]] = []
+        stage_d_refit_folds: list[list[int]] = []
+        clean_refit_verification_folds: list[dict[str, Any]] = []
+        stage_d_fold_resources: list[dict[str, Any]] = []
         scenario_flags: dict[str, dict[str, bool]] = {
             sid: {"all_identical": True, "all_clean": True, "all_refit": True} for sid in scenarios_list
         }
@@ -1697,6 +1839,7 @@ def _run_stage_d(
             rob = None
             if not refresh:
                 rob = _load_robustness_checkpoint(rob_path, protocol, cand, seed, fold)
+            reused_rob_checkpoint = rob is not None
             if rob is None:
                 if time_budget_seconds is not None and (time.perf_counter() - started_at) >= float(time_budget_seconds):
                     budget_exhausted = True
@@ -1705,6 +1848,7 @@ def _run_stage_d(
                     counts["pending_fold_count"] += remaining
                     break
                 try:
+                    clean_refit_reused_checkpoint = False
                     stress_queries, scenario_meta, stress_summary = build_stress_queries_for_fold(
                         base_store["sources"], protocol, cand, clean_rep
                     )
@@ -1729,38 +1873,55 @@ def _run_stage_d(
                     preds_by_case = {k: np.asarray(v, dtype=float).reshape(-1) for k, v in result["case_predictions"].items()}
                     clean_refit = preds_by_case["clean"]
                     clean_refit_diff = float(np.max(np.abs(clean_refit - clean_predictions_by_fold[key])))
-                    if clean_refit_diff > CLEAN_REFIT_TOLERANCE:
-                        raise ResearchProtocolError(
-                            f"Robustness clean refit differs from saved clean predictions by {clean_refit_diff} > {CLEAN_REFIT_TOLERANCE}"
+                    ref_checkpoint_preds = clean_predictions_by_fold[key]
+                    if float(np.std(clean_refit)) == 0.0 or float(np.std(ref_checkpoint_preds)) == 0.0:
+                        clean_refit_spearman = 1.0 if bool(np.array_equal(clean_refit, ref_checkpoint_preds)) else 0.0
+                    else:
+                        clean_refit_spearman = float(spearman_correlation(clean_refit, ref_checkpoint_preds))
+                    stage_d_cfg = protocol.config["validation"]["stage_d"]
+                    tol_max = float(stage_d_cfg.get("clean_refit_prediction_max_abs_tolerance", 1e-3))
+                    tol_rank = float(stage_d_cfg.get("clean_refit_ranking_spearman_min", 0.999))
+                    if (not np.isfinite(clean_refit_diff)) or clean_refit_diff > tol_max or clean_refit_spearman < tol_rank:
+                        raise CleanReproductionError(
+                            f"Stage D deterministic clean refit failed reproduction at {cid}:{seed}:{fold}: "
+                            f"max_abs_diff={clean_refit_diff:.6g} (tol {tol_max}), spearman={clean_refit_spearman:.6f} (min {tol_rank})"
                         )
+                    clean_refit_score = score_predictions_for_fold(
+                        clean_refit, clean_rep["outer_val"], clean_rep["expected_fold"], f"{cid}:robust_clean_refit:{seed}:{fold}"
+                    )
                     scenario_payload: dict[str, Any] = {}
                     for sid in scenarios_list:
                         meta = scenario_meta[sid]
                         if meta["uses_clean_predictions"]:
-                            pred = clean_predictions_by_fold[key]
+                            pred = clean_refit
+                            prediction_source = "stage_d_deterministic_refit_clean_state_same_fitted_state"
                         else:
                             if sid not in preds_by_case:
                                 raise ResearchProtocolError(f"{cid}:{sid}: stressed case prediction missing")
                             pred = preds_by_case[sid]
+                            prediction_source = "stage_d_deterministic_refit_stressed_query_same_fitted_state"
                         score = score_predictions_for_fold(
                             pred, clean_rep["outer_val"], clean_rep["expected_fold"], f"{cid}:robust:{sid}:{seed}:{fold}"
                         )
-                        identical = bool(np.array_equal(pred, clean_predictions_by_fold[key]))
+                        identical = bool(np.array_equal(pred, clean_refit))
                         scenario_payload[sid] = {
                             "status": "COMPLETE",
                             "scenario_id": sid,
                             "repeat_seed": int(seed),
                             "outer_fold": int(fold),
                             "split_fingerprint": clean_rep["expected_fold"]["fingerprint"],
-                            "clean_c_index": float(clean_scores_by_fold[key]["c_index"]),
+                            "clean_c_index": float(clean_refit_score["c_index"]),
+                            "clean_refit_c_index": float(clean_refit_score["c_index"]),
+                            "accepted_clean_checkpoint_c_index": float(clean_scores_by_fold[key]["c_index"]),
                             "c_index": float(score["c_index"]),
-                            "delta_stressed_minus_clean": float(score["c_index"] - clean_scores_by_fold[key]["c_index"]),
+                            "delta_stressed_minus_clean": float(score["c_index"] - clean_refit_score["c_index"]),
                             "n_patients": int(score["n_patients"]),
                             "events": int(score["events"]),
                             "censored": int(score["censored"]),
                             "comparable_pairs": int(score["comparable_pairs"]),
                             "predictions_identical_to_clean": identical,
                             "uses_clean_predictions": bool(meta["uses_clean_predictions"]),
+                            "prediction_source": prediction_source,
                             "feature_matrix_identical_to_clean": bool(meta["feature_matrix_identical_to_clean"]),
                             "perturbation_applied": bool(meta["perturbation_applied"]),
                             "invariant_required": bool(meta["invariant_required"]),
@@ -1768,8 +1929,11 @@ def _run_stage_d(
                             "extra": dict(meta["extra"]),
                             "outcomes_unchanged": True,
                             "clean_fitted_pipeline_reused": True,
+                            "deterministic_refit_reused_across_clean_and_stress": True,
+                            "accepted_clean_checkpoint_used_for_stress_predictions": False,
+                            "clean_refit_verified_against_clean_checkpoint": True,
                             "preprocessing_refit_on_stress": False,
-                            "max_abs_prediction_diff_vs_clean": 0.0 if meta["uses_clean_predictions"] else float(np.max(np.abs(pred - clean_predictions_by_fold[key]))),
+                            "max_abs_prediction_diff_vs_clean": 0.0 if meta["uses_clean_predictions"] else float(np.max(np.abs(pred - clean_refit))),
                         }
                     rob = {
                         "schema_version": CHECKPOINT_SCHEMA,
@@ -1781,8 +1945,15 @@ def _run_stage_d(
                         "repeat_seed": int(seed),
                         "outer_fold": int(fold),
                         "split_fingerprint": clean_rep["expected_fold"]["fingerprint"],
+                        "fit_state_strategy": "deterministic_refit_once_per_component_single_fit_state_for_clean_and_all_stress_queries",
+                        "clean_prediction_source": "stage_d_deterministic_refit_single_fitted_state",
                         "clean_refit_max_abs_diff": clean_refit_diff,
-                        "scenario_predictions": {sid: np.asarray(preds_by_case[sid] if not scenario_meta[sid]["uses_clean_predictions"] else clean_predictions_by_fold[key], dtype=float).tolist() for sid in scenarios_list},
+                        "clean_refit_spearman": clean_refit_spearman,
+                        "clean_refit_verification_tolerance_max_abs": tol_max,
+                        "clean_refit_verification_min_spearman": tol_rank,
+                        "clean_refit_score": clean_refit_score,
+                        "accepted_clean_checkpoint_score": dict(clean_scores_by_fold[key]),
+                        "scenario_predictions": {sid: np.asarray(preds_by_case[sid] if not scenario_meta[sid]["uses_clean_predictions"] else clean_refit, dtype=float).tolist() for sid in scenarios_list},
                         "scenarios": scenario_payload,
                         "stress_summary": stress_summary,
                         "resources": dict(result.get("resources", {})),
@@ -1790,6 +1961,17 @@ def _run_stage_d(
                     }
                     _atomic_write_json(rob_path, rob)
                     counts["computed_new_folds"] += 1
+                except CleanReproductionError as exc:
+                    failures[cid] = {
+                        "candidate_id": cid,
+                        "phase": "stage_d_robustness",
+                        "repeat_seed": int(seed),
+                        "outer_fold": int(fold),
+                        "error_type": "CleanReproductionError",
+                        "error": _sanitize_error_message(str(exc)),
+                        "failure_reason": "clean_refit_reproduction_mismatch",
+                    }
+                    break
                 except ResearchProtocolError:
                     raise
                 except Exception as exc:
@@ -1804,6 +1986,33 @@ def _run_stage_d(
                     break
             else:
                 counts["reused_checkpoints"] += 1
+            if reused_rob_checkpoint:
+                stage_d_reused_folds.append([int(seed), int(fold)])
+            else:
+                stage_d_refit_folds.append([int(seed), int(fold)])
+            stage_d_fold_resources.append(
+                {
+                    "repeat_seed": int(seed),
+                    "outer_fold": int(fold),
+                    "robustness_checkpoint_reused_on_resume": bool(reused_rob_checkpoint),
+                    **_resource_fold_fields(rob.get("resources", {}), device),
+                }
+            )
+            if "clean_refit_max_abs_diff" not in rob:
+                raise ResearchProtocolError(f"Stage D checkpoint missing clean refit verification fields: {rob_path.name}")
+            clean_refit_verification_folds.append(
+                {
+                    "repeat_seed": int(seed),
+                    "outer_fold": int(fold),
+                    "clean_refit_max_abs_diff": float(rob["clean_refit_max_abs_diff"]),
+                    "clean_refit_spearman": float(rob.get("clean_refit_spearman", 0.0)),
+                    "clean_refit_verification_tolerance_max_abs": float(rob.get("clean_refit_verification_tolerance_max_abs", protocol.config["validation"]["stage_d"].get("clean_refit_prediction_max_abs_tolerance", 1e-3))),
+                    "clean_refit_verification_min_spearman": float(rob.get("clean_refit_verification_min_spearman", protocol.config["validation"]["stage_d"].get("clean_refit_ranking_spearman_min", 0.999))),
+                    "accepted_clean_checkpoint_c_index": float(clean_scores_by_fold[key]["c_index"]),
+                    "clean_refit_c_index": float(rob.get("clean_refit_score", {}).get("c_index", np.nan)),
+                    "checkpoint_reused_on_resume_this_run": bool(reused_rob_checkpoint),
+                }
+            )
             for sid in scenarios_list:
                 sc = rob["scenarios"][sid]
                 scenario_folds[sid].append(sc)
@@ -1811,7 +2020,14 @@ def _run_stage_d(
                 flags["all_identical"] = flags["all_identical"] and (sc["invariant_required"] is False or sc["predictions_identical_to_clean"] is True)
                 flags["all_clean"] = flags["all_clean"] and bool(sc["outcomes_unchanged"]) and bool(sc["clean_fitted_pipeline_reused"]) and bool(sc["preprocessing_refit_on_stress"] is False)
         if cid in failures:
-            candidate_records[cid] = {"candidate_id": cid, "status": "FAILED", "stage": "D", "scenarios": {}, "fold_count_completed": sum(1 for sid in scenarios_list for _ in [0])}
+            candidate_records[cid] = {
+                "candidate_id": cid,
+                "status": "FAILED",
+                "stage": "D",
+                "scenarios": {},
+                "failure_reason": failures[cid].get("failure_reason", "stage_d_fold_failure"),
+                "fold_count_completed_this_run": len(stage_d_refit_folds),
+            }
             continue
         if budget_exhausted:
             candidate_records[cid] = {
@@ -1855,11 +2071,22 @@ def _run_stage_d(
                 "all_folds_clean_flags_valid": bool(scenario_flags[sid]["all_clean"]),
                 "outcomes_unchanged": True,
                 "clean_fitted_pipeline_reused": True,
+                "deterministic_refit_reused_across_clean_and_stress": True,
+                "accepted_clean_checkpoint_used_for_stress_predictions": False,
+                "clean_refit_verified_against_clean_checkpoint": True,
+                "prediction_state_strategy": "same_fitted_state_for_clean_and_all_stress_queries",
                 "preprocessing_refit_on_stress": False,
             }
         worst_sid = min(scenarios_list, key=lambda s: (scenario_means[s], s))
         clean_score_map = {(int(k[0]), int(k[1])): float(v["c_index"]) for k, v in clean_scores_by_fold.items()}
         clean_agg = aggregate_repeat_means(clean_score_map, folds)
+        clean_refit_score_map = {}
+        for key in folds:
+            matched = [v for v in clean_refit_verification_folds if int(v["repeat_seed"]) == int(key[0]) and int(v["outer_fold"]) == int(key[1])]
+            if len(matched) != 1:
+                raise ResearchProtocolError("Stage D clean refit verification missing fold")
+            clean_refit_score_map[key] = float(matched[0]["clean_refit_c_index"])
+        clean_refit_agg = aggregate_repeat_means(clean_refit_score_map, folds)
         try:
             s06 = _compute_s06_subgroup_diagnostics(
                 protocol=protocol,
@@ -1876,16 +2103,37 @@ def _run_stage_d(
             "model_kind": cand["model_kind"],
             "stage": "D",
             "status": "PASS",
+            "fit_state_strategy": "deterministic_refit_once_per_component_single_fit_state_for_clean_and_all_stress_queries",
+            "checkpoint_reuse_vs_deterministic_refit": {
+                "clean_stage_c_checkpoints_reused_for_verification_reference": True,
+                "clean_stage_c_checkpoints_used_for_stress_predictions": False,
+                "stage_d_deterministic_refit_fitted_this_run_folds": stage_d_refit_folds,
+                "stage_d_robustness_checkpoints_reused_on_resume_folds": stage_d_reused_folds,
+                "stress_and_clean_predictions_share_same_fitted_state_per_fold": True,
+                "note": "Stage D refits the clean-fitted pipeline deterministically once per component per fold, verifies its clean predictions against accepted Stage C clean checkpoints within predeclared tolerances, and predicts clean + all 13 stress queries from that one fitted state. On resume, valid robustness checkpoints are reused (verified by identity/schema); clean Stage C checkpoints remain the reference for verification and clean B/C result reuse.",
+            },
             "folds": clean_folds_records,
+            "stage_d_refit_fold_resources": stage_d_fold_resources,
+            "resources_summary": _summarize_fold_resources(stage_d_fold_resources),
             "aggregate_metrics": {
                 "clean_primary_mean_outer_fold_c_index": float(clean_agg["primary_mean_outer_fold_c_index"]),
+                "accepted_clean_checkpoint_primary_mean_outer_fold_c_index": float(clean_agg["primary_mean_outer_fold_c_index"]),
+                "clean_refit_primary_mean_outer_fold_c_index": float(clean_refit_agg["primary_mean_outer_fold_c_index"]),
+                "clean_refit_all_folds_verified_against_checkpoint": True,
                 "mean_stressed_primary_mean": float(np.mean([scenario_means[s] for s in scenarios_list])),
                 "worst_stressed_primary_mean": float(scenario_means[worst_sid]),
                 "worst_stress_scenario": worst_sid,
                 "best_stressed_primary_mean": float(max(scenario_means.values())),
                 "best_stress_scenario": max(scenarios_list, key=lambda s: (scenario_means[s], s)),
                 "clean_reference_exact": clean_agg,
+                "clean_refit_reference": clean_refit_agg,
                 "scenario_means": {s: float(scenario_means[s]) for s in scenarios_list},
+            },
+            "clean_refit_verification": {
+                "folds": clean_refit_verification_folds,
+                "max_abs_prediction_tolerance": float(config["validation"]["stage_d"].get("clean_refit_prediction_max_abs_tolerance", 1e-3)),
+                "min_ranking_spearman": float(config["validation"]["stage_d"].get("clean_refit_ranking_spearman_min", 0.999)),
+                "all_folds_passed": True,
             },
             "scenarios": scenarios_output,
             "s06_subgroup_diagnostics": s06,
@@ -1918,6 +2166,170 @@ def _run_stage_d(
     return candidate_records, failures, {"resume_status": resume_status, "aggregate": aggregate}
 
 
+def verify_preflight_execution_gate(
+    *,
+    config: Mapping[str, Any],
+    config_sha: str,
+    preflight_bundle_path: str | Path | None,
+    preflight_checksum_path: str | Path | None = None,
+    phase: str = "stage_b_screen",
+    candidate_ids: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Require a checksum-valid, config-matched PASS Stage A GPU preflight bundle."""
+
+    if preflight_bundle_path is None or str(preflight_bundle_path).strip() == "":
+        raise ResearchProtocolError(
+            "Stage B requires a successful applicable Stage A GPU preflight bundle. Run the preflight notebook "
+            "and provide --/env M8B_PREFLIGHT_BUNDLE_PATH (and checksum path) pointing to the verified preflight bundle."
+        )
+    bundle_path = Path(preflight_bundle_path)
+    if not bundle_path.is_file():
+        raise ResearchProtocolError(f"Stage A preflight bundle not found: {bundle_path}")
+    try:
+        payload = verify_result_bundle_file(bundle_path, checksum_path=preflight_checksum_path)
+    except Exception as exc:
+        raise ResearchProtocolError(f"Stage A preflight bundle checksum/schema verification failed: {exc}") from exc
+    try:
+        verify_payload_against_local_config(payload, config, config_sha)
+    except Exception as exc:
+        raise ResearchProtocolError(f"Stage A preflight bundle config/split fingerprint mismatch: {exc}") from exc
+    if payload.get("bundle_type") != "gpu_preflight":
+        raise ResearchProtocolError("Stage B gate requires a gpu_preflight bundle")
+    if payload.get("synthetic_only") is not True or payload.get("contains_real_patient_data") is not False:
+        raise ResearchProtocolError("Stage A preflight bundle must be marked synthetic-only without real patient data")
+    runtime = payload.get("runtime_environment", {})
+    gpu_env = runtime.get("gpu_environment", {}) if isinstance(runtime, Mapping) else {}
+    if runtime.get("device") != "cuda" or gpu_env.get("cuda_available") is not True or not gpu_env.get("device_name"):
+        raise ResearchProtocolError(
+            "Stage A preflight did not certify a successful CUDA GPU execution (device=cuda, cuda_available=true, device_name present)."
+        )
+    selected = select_stage_candidates(config, phase)
+    if candidate_ids is not None:
+        requested = [str(x) for x in candidate_ids]
+        allowed = {c["candidate_id"] for c in selected}
+        bad = [cid for cid in requested if cid not in allowed]
+        if bad:
+            raise ResearchProtocolError(f"Candidate IDs not predeclared for {phase}: {bad}")
+        selected = [c for c in selected if c["candidate_id"] in set(requested)]
+    required_kinds = sorted({str(c["model_kind"]) for c in selected})
+    # Map each required model kind to its representative predeclared candidate ID.
+    rep_by_kind: dict[str, str] = {}
+    active = list(selected)
+    active.extend(c for c in config["candidates"] if c.get("included_in_gpu_notebook") is True and c not in selected)
+    for cand in active:
+        rep_by_kind.setdefault(str(cand["model_kind"]), str(cand["candidate_id"]))
+    candidates_by_id = {str(c["candidate_id"]): c for c in config["candidates"]}
+    preflight_candidates = payload.get("candidates", {})
+    if not isinstance(preflight_candidates, Mapping):
+        raise ResearchProtocolError("Stage A preflight bundle missing candidates mapping")
+    pass_by_kind: dict[str, dict[str, Any]] = {}
+    for cid, rec in preflight_candidates.items():
+        if not isinstance(rec, Mapping) or rec.get("status") != "PASS":
+            continue
+        checks = rec.get("checks", {})
+        if not isinstance(checks, Mapping) or not checks or not all(bool(v) for v in checks.values()):
+            continue
+        if rec.get("synthetic_only") is not True or rec.get("uses_real_patient_data") is not False:
+            continue
+        kind = str(rec.get("model_kind") or candidates_by_id.get(str(cid), {}).get("model_kind", ""))
+        if kind:
+            pass_by_kind.setdefault(kind, {"preflight_candidate_id": str(cid), "record": dict(rec)})
+    missing_kinds = [k for k in required_kinds if k not in pass_by_kind]
+    if missing_kinds:
+        raise ResearchProtocolError(
+            f"Stage A preflight bundle has no PASS record for applicable Stage B model kinds: {missing_kinds}"
+        )
+    checkpoint_checks: dict[str, Any] = {}
+    fps = payload.get("checkpoint_fingerprints", {})
+    for kind in required_kinds:
+        rep_cid = rep_by_kind.get(kind)
+        rep_cand = candidates_by_id.get(str(rep_cid), {})
+        family = str(rep_cand.get("family", ""))
+        record = pass_by_kind[kind]["record"]
+        resources = record.get("resources", {})
+        status_mem = str(resources.get("gpu_memory_measurement_status", ""))
+        if "MEASURED" not in status_mem:
+            raise ResearchProtocolError(f"Stage A preflight for model kind {kind} lacks measured GPU memory telemetry")
+        if family in {"mitra_v2", "tabicl_v2"}:
+            pf_cid = pass_by_kind[kind]["preflight_candidate_id"]
+            fp = fps.get(pf_cid, {}) if isinstance(fps, Mapping) else {}
+            ck = fp.get("checkpoint", {}) if isinstance(fp, Mapping) else {}
+            expected_sha = None
+            if family == "mitra_v2":
+                if str(rep_cand.get("model_kind")) == "mitra_ensemble":
+                    comps = rep_cand.get("model_config", {}).get("components", [])
+                    if comps:
+                        expected_sha = comps[0].get("model_config", {}).get("checkpoint_sha256")
+                else:
+                    expected_sha = rep_cand.get("model_config", {}).get("checkpoint_sha256")
+            else:
+                expected_sha = rep_cand.get("model_config", {}).get("checkpoint_sha256")
+            if expected_sha is not None and ck.get("sha256") != expected_sha:
+                raise ResearchProtocolError(
+                    f"Stage A preflight checkpoint fingerprint for {kind} does not match locked checkpoint SHA-256"
+                )
+            checkpoint_checks[kind] = {"preflight_candidate_id": pf_cid, "checkpoint_sha256": ck.get("sha256"), "expected_sha256": expected_sha}
+        else:
+            checkpoint_checks[kind] = {"preflight_candidate_id": pass_by_kind[kind]["preflight_candidate_id"], "external_checkpoint_required": False}
+    return {
+        "verified": True,
+        "phase": phase,
+        "preflight_bundle_path": str(bundle_path),
+        "preflight_bundle_file_sha256": _sha256_file_path(bundle_path),
+        "preflight_payload_sha256": payload_digest(payload),
+        "config_sha256": payload.get("config_sha256"),
+        "applicable_model_kinds": required_kinds,
+        "preflight_candidate_by_model_kind": {k: v["preflight_candidate_id"] for k, v in pass_by_kind.items() if k in required_kinds},
+        "gpu_environment": dict(gpu_env),
+        "checkpoint_fingerprint_checks": checkpoint_checks,
+        "verified_at_runtime_without_internet_or_submission": True,
+    }
+
+
+def _sha256_file_path(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def enforce_phase_authorization(
+    phase: str,
+    *,
+    config: Mapping[str, Any],
+    environ: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    """Enforce explicit Architect/Owner authorization for Stages C and D."""
+
+    gates = config["gpu_runtime"]["stage_gates"]
+    if phase == "stage_b_screen":
+        return {"required": False, "authorized_by": None, "authorization_reference": None}
+    if phase not in {"stage_c_validation", "stage_d_robustness"}:
+        raise ResearchProtocolError(f"Unknown M8B research phase: {phase}")
+    env = os.environ if environ is None else environ
+    gate = gates[phase]
+    auth_env = str(gate["authorization_env"])
+    ref_env = str(gate["authorization_reference_env"])
+    if str(env.get(auth_env, "")).strip() != "1":
+        raise ResearchProtocolError(
+            f"{phase} requires explicit Architect/Owner authorization following Stage B review; set {auth_env}=1 "
+            f"and provide a non-empty {ref_env} reference only after authorization."
+        )
+    reference = str(env.get(ref_env, "")).strip()
+    if not reference:
+        raise ResearchProtocolError(
+            f"{phase} authorization requires a non-empty {ref_env} recording the Architect/Owner review approval reference."
+        )
+    return {
+        "required": True,
+        "authorized": True,
+        "authorization_env": auth_env,
+        "authorization_reference": reference,
+        "requires_stage_b_review": bool(gate.get("requires_stage_b_review", True)),
+    }
+
+
 def run_research_phase(
     *,
     data_root: str | Path,
@@ -1937,8 +2349,25 @@ def run_research_phase(
     skip_asset_verification: bool = False,
     refresh: bool = False,
     time_budget_seconds: float | None = None,
+    preflight_bundle_path: str | Path | None = None,
+    preflight_checksum_path: str | Path | None = None,
 ) -> dict[str, Any]:
     started = time.perf_counter()
+    if phase not in config["gpu_runtime"]["notebook_phase_options"]:
+        raise ResearchProtocolError(f"Unsupported M8B research phase: {phase}")
+    preflight_gate = None
+    phase_authorization = None
+    if phase == "stage_b_screen":
+        preflight_gate = verify_preflight_execution_gate(
+            config=config,
+            config_sha=config_sha,
+            preflight_bundle_path=preflight_bundle_path,
+            preflight_checksum_path=preflight_checksum_path,
+            phase=phase,
+            candidate_ids=candidate_ids,
+        )
+    else:
+        phase_authorization = enforce_phase_authorization(phase, config=config)
     protocol = load_frozen_research_protocol(
         data_root=data_root,
         config=config,
@@ -1948,8 +2377,6 @@ def run_research_phase(
         robustness_protocol_raw_text=robustness_protocol_raw_text,
         m2_feature_audit_csv_text=m2_feature_audit_csv_text,
     )
-    if phase not in config["gpu_runtime"]["notebook_phase_options"]:
-        raise ResearchProtocolError(f"Unsupported M8B research phase: {phase}")
     candidates = select_stage_candidates(config, phase)
     if candidate_ids is not None:
         requested = [str(x) for x in candidate_ids]
@@ -2040,6 +2467,8 @@ def run_research_phase(
             for family in ("tabpfn_3_5", "tabpfn_v2_fallback", "tabfm", "tabdpt")
         },
         "private_oof_manifest": {},
+        "preflight_gate": preflight_gate,
+        "phase_authorization": phase_authorization,
         "phase_status": phase_status,
         "budget": {
             "time_budget_seconds": time_budget_seconds,
@@ -2176,15 +2605,15 @@ def compute_cross_fitted_training_references_for_fold(
                 )
                 sub_pseudo = np.asarray(sub_built["pseudo"], dtype=float)
             if candidate.get("pseudo_horizon_days") is not None:
-                all_pseudo_built = build_candidate_pseudo_targets(
-                    tau_train,
-                    event_train,
+                sub_val_built = add_one_validation_pseudo_targets(
+                    sub_tau,
+                    sub_event,
+                    np.asarray(sub_val_part.targets.time, dtype=float) - 99.0,
+                    np.asarray(sub_val_part.targets.event, dtype=int),
                     float(candidate["pseudo_horizon_days"]),
                     protocol.config["pseudo_observation_adaptation"]["support_policy"],
                 )
-                all_pseudo = np.asarray(all_pseudo_built["pseudo"], dtype=float)
-                id_map = {str(pid): i for i, pid in enumerate(inner_train_part.alignment.patient_ids)}
-                sub_val_pseudo = np.asarray([all_pseudo[id_map[str(pid)]] for pid in sub_val_part.alignment.patient_ids], dtype=float)
+                sub_val_pseudo = np.asarray(sub_val_built["pseudo"], dtype=float)
             else:
                 sub_val_pseudo = None
             inner_context = {

@@ -1,20 +1,35 @@
-"""Authoritative local model adapters for M8B.1 GPU research and CPU complements.
+"""Authoritative local model adapters for M8B.1/M8B.1a GPU research and CPU complements.
 
-Adapters enforce eligibility/compliance gates, offline checkpoint SHA-256
-verification before model construction, training-only fitting, inner-training
-validation for fine-tuning/early stopping, risk sign conventions and finite
-prediction contracts. Expensive third-party imports are lazy so the local
-main environment remains untouched; tests inject deterministic fake backends to
-verify contracts without requiring a GPU or downloading weights.
+Lifecycle policy (M8B.1a):
+- TabICLv2 official backend supports separate initialize -> fit -> predict-many
+  -> release, so each component (seed/bag) is fitted exactly once and its fitted
+  object is reused for all required query cases before CUDA resources are released.
+- Mitra-v2's public upstream API (mitra_finetune.run_view / MitraFinetune)
+  combines loading, fitting and prediction in one subprocess call and does not
+  expose a persistent fitted object across multiple predict calls. We therefore
+  use the scientifically valid single-upstream-call strategy: concatenate all
+  required query cases into one query matrix, invoke the official fit/predict
+  path exactly once per component, split predictions back by case, and release
+  resources. This still yields one fit per component independent of the number
+  of query cases and gives clean/stress/invariance cases the same fitted state.
+- In-process CUDA peak allocated/reserved statistics are only reported for
+  in-process components. For Mitra's upstream subprocess we never present
+  parent-process torch statistics as worker memory; instead device-global
+  free-memory polling via torch.cuda.mem_get_info is reported with explicit
+  limitations.
+- Eligibility/compliance gates, offline checkpoint verification, risk sign
+  conventions and finite prediction contracts are enforced for every adapter.
 """
 
 from __future__ import annotations
 
 import contextlib
+import gc
 import os
+import threading
 import time
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping
 
 import numpy as np
 import pandas as pd
@@ -25,14 +40,8 @@ from novartis_pfs.m8b.config import (
     assert_candidate_executable,
 )
 from novartis_pfs.m8b.cpu_survival import CpuSurvivalError, predict_cpu_candidate
-from novartis_pfs.m8b.native_survival import (
-    NativeSurvivalError,
-    fit_predict_native_torch,
-)
-from novartis_pfs.m8b.runtime import (
-    M8BRuntimeError,
-    verify_checkpoint_file,
-)
+from novartis_pfs.m8b.native_survival import NativeSurvivalError, fit_predict_native_torch
+from novartis_pfs.m8b.runtime import M8BRuntimeError, verify_checkpoint_file
 
 
 class ModelAdapterError(RuntimeError):
@@ -67,20 +76,15 @@ def _as_frame(X: Any, prefix: str = "f") -> pd.DataFrame:
     return pd.DataFrame(arr, columns=[f"{prefix}{i}" for i in range(arr.shape[1])])
 
 
-def _gpu_memory_snapshot(device: str) -> tuple[int | None, int | None, bool | None]:
-    if not str(device).startswith("cuda"):
-        return None, None, None
+def _torch_cuda_release() -> None:
+    gc.collect()
     try:
         import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
     except ImportError:
-        return None, None, None
-    if not torch.cuda.is_available():
-        return None, None, False
-    return (
-        int(torch.cuda.max_memory_allocated()),
-        int(torch.cuda.max_memory_reserved()),
-        True,
-    )
+        pass
 
 
 def _reset_gpu_peak_memory(device: str) -> None:
@@ -88,10 +92,191 @@ def _reset_gpu_peak_memory(device: str) -> None:
         return
     try:
         import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.reset_peak_memory_stats()
     except ImportError:
-        return
-    if torch.cuda.is_available():
-        torch.cuda.reset_peak_memory_stats()
+        pass
+
+
+def _in_process_gpu_peak_snapshot(device: str) -> dict[str, Any]:
+    if not str(device).startswith("cuda"):
+        return {
+            "gpu_memory_measurement_status": "NOT_APPLICABLE_NON_CUDA_DEVICE",
+            "gpu_memory_measurement_method": "not_applicable_non_cuda_device",
+            "gpu_memory_measurement_scope": "calling_process_only",
+            "gpu_peak_allocated_bytes": None,
+            "gpu_peak_reserved_bytes": None,
+            "gpu_memory_measurement_limitations": "Device is not CUDA; GPU memory telemetry is not applicable.",
+        }
+    try:
+        import torch
+
+        if not torch.cuda.is_available():
+            return {
+                "gpu_memory_measurement_status": "NOT_MEASURED_CUDA_UNAVAILABLE",
+                "gpu_memory_measurement_method": "torch_cuda_unavailable",
+                "gpu_memory_measurement_scope": "calling_process_only",
+                "gpu_peak_allocated_bytes": None,
+                "gpu_peak_reserved_bytes": None,
+                "gpu_memory_measurement_limitations": "CUDA device configured but torch.cuda.is_available() is False.",
+            }
+        return {
+            "gpu_memory_measurement_status": "MEASURED_IN_PROCESS",
+            "gpu_memory_measurement_method": "in_process_torch_cuda_peak_stats",
+            "gpu_memory_measurement_scope": "calling_process_only",
+            "gpu_peak_allocated_bytes": int(torch.cuda.max_memory_allocated()),
+            "gpu_peak_reserved_bytes": int(torch.cuda.max_memory_reserved()),
+            "gpu_memory_measurement_limitations": "Peak allocated/reserved measured in this in-process caller via PyTorch CUDA peak statistics; not valid for separate subprocess workers.",
+        }
+    except Exception as exc:  # pragma: no cover - defensive telemetry guard
+        return {
+            "gpu_memory_measurement_status": "NOT_MEASURED_TELEMETRY_ERROR",
+            "gpu_memory_measurement_method": "in_process_torch_cuda_peak_stats",
+            "gpu_memory_measurement_scope": "calling_process_only",
+            "gpu_peak_allocated_bytes": None,
+            "gpu_peak_reserved_bytes": None,
+            "gpu_memory_measurement_limitations": f"Telemetry error: {type(exc).__name__}: {exc}",
+        }
+
+
+class _SubprocessDeviceMemoryMonitor:
+    """Device-global free-memory polling during an upstream subprocess call.
+
+    Parent-process torch.cuda max_memory_allocated/reserved statistics are not
+    worker statistics and are deliberately never used for Mitra's subprocess
+    execution. Device-level polling is reported with explicit limitations.
+    """
+
+    def __init__(self, device: str, interval_seconds: float = 0.05) -> None:
+        self.device = str(device)
+        self.interval_seconds = float(interval_seconds)
+        self.active = False
+        self._stop: threading.Event | None = None
+        self._thread: threading.Thread | None = None
+        self.total_bytes: int | None = None
+        self.baseline_used_bytes: int | None = None
+        self.peak_used_bytes: int | None = None
+        self.samples = 0
+        self.poll_error: str | None = None
+
+    def __enter__(self) -> "_SubprocessDeviceMemoryMonitor":
+        if not self.device.startswith("cuda"):
+            return self
+        try:
+            import torch
+
+            if not torch.cuda.is_available():
+                return self
+            total, free = torch.cuda.mem_get_info()
+            self.total_bytes = int(total)
+            self.baseline_used_bytes = int(total - free)
+            self.peak_used_bytes = int(self.baseline_used_bytes)
+            self.active = True
+            self._stop = threading.Event()
+            self._thread = threading.Thread(target=self._poll_loop, daemon=True)
+            self._thread.start()
+        except Exception as exc:  # pragma: no cover - telemetry guard
+            self.poll_error = f"{type(exc).__name__}: {exc}"
+            self.active = False
+        return self
+
+    def _poll_once(self) -> None:
+        import torch
+
+        total, free = torch.cuda.mem_get_info()
+        used = int(total - free)
+        self.total_bytes = int(total)
+        if self.peak_used_bytes is None or used > self.peak_used_bytes:
+            self.peak_used_bytes = used
+        self.samples += 1
+
+    def _poll_loop(self) -> None:
+        assert self._stop is not None
+        while not self._stop.wait(self.interval_seconds):
+            try:
+                self._poll_once()
+            except Exception as exc:  # pragma: no cover - telemetry guard
+                self.poll_error = f"{type(exc).__name__}: {exc}"
+                break
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        if self.active and self._stop is not None:
+            self._stop.set()
+            if self._thread is not None:
+                self._thread.join(timeout=2.0)
+            try:
+                self._poll_once()
+            except Exception as exc:  # pragma: no cover
+                self.poll_error = f"{type(exc).__name__}: {exc}"
+
+    def report(self) -> dict[str, Any]:
+        if not self.device.startswith("cuda"):
+            return {
+                "gpu_memory_measurement_status": "NOT_APPLICABLE_NON_CUDA_DEVICE",
+                "gpu_memory_measurement_method": "not_applicable_non_cuda_device",
+                "gpu_memory_measurement_scope": "device_global_polling_not_run",
+                "gpu_peak_allocated_bytes": None,
+                "gpu_peak_reserved_bytes": None,
+                "gpu_peak_device_used_delta_bytes": None,
+                "gpu_memory_measurement_limitations": "Device is not CUDA; GPU memory telemetry is not applicable.",
+            }
+        if not self.active or self.samples == 0 or self.total_bytes is None or self.peak_used_bytes is None:
+            return {
+                "gpu_memory_measurement_status": "NOT_MEASURED_NO_DEVICE_POLL_SAMPLES",
+                "gpu_memory_measurement_method": "device_global_polling_torch_cuda_mem_get_info_during_upstream_subprocess",
+                "gpu_memory_measurement_scope": "device_global_not_per_process",
+                "gpu_peak_allocated_bytes": None,
+                "gpu_peak_reserved_bytes": None,
+                "gpu_peak_device_used_delta_bytes": None,
+                "gpu_device_total_memory_bytes": self.total_bytes,
+                "gpu_poll_samples": int(self.samples),
+                "gpu_poll_interval_seconds": self.interval_seconds,
+                "gpu_memory_measurement_limitations": f"No device polling samples captured ({self.poll_error or 'subprocess completed before first poll'}). Parent-process torch peak statistics are not worker telemetry.",
+            }
+        delta = max(0, int(self.peak_used_bytes) - int(self.baseline_used_bytes or 0))
+        return {
+            "gpu_memory_measurement_status": "MEASURED_DEVICE_GLOBAL_POLLING",
+            "gpu_memory_measurement_method": "device_global_polling_torch_cuda_mem_get_info_during_upstream_subprocess",
+            "gpu_memory_measurement_scope": "device_global_not_per_process",
+            "gpu_peak_allocated_bytes": None,
+            "gpu_peak_reserved_bytes": None,
+            "gpu_peak_device_used_bytes": int(self.peak_used_bytes),
+            "gpu_peak_device_used_delta_bytes": int(delta),
+            "gpu_device_total_memory_bytes": int(self.total_bytes),
+            "gpu_device_baseline_used_bytes": int(self.baseline_used_bytes or 0),
+            "gpu_poll_samples": int(self.samples),
+            "gpu_poll_interval_seconds": self.interval_seconds,
+            "gpu_memory_measurement_limitations": "Parent-process torch.cuda max_memory_allocated/reserved is NOT used as worker telemetry. Device-global free-memory polling while the upstream subprocess runs can miss short peaks and includes co-resident GPU activity; baseline is measured after parent CUDA context initialization before subprocess launch.",
+        }
+
+
+def _merge_gpu_reports(reports: list[Mapping[str, Any]], device: str) -> dict[str, Any]:
+    if not reports:
+        return _in_process_gpu_peak_snapshot(device) if not str(device).startswith("cuda") else _in_process_gpu_peak_snapshot(device)
+    methods = sorted({str(r.get("gpu_memory_measurement_method")) for r in reports if r.get("gpu_memory_measurement_method")})
+    statuses = sorted({str(r.get("gpu_memory_measurement_status")) for r in reports if r.get("gpu_memory_measurement_status")})
+    scopes = sorted({str(r.get("gpu_memory_measurement_scope")) for r in reports if r.get("gpu_memory_measurement_scope")})
+    limitations = sorted({str(r.get("gpu_memory_measurement_limitations")) for r in reports if r.get("gpu_memory_measurement_limitations")})
+
+    def _max_int(key: str) -> int | None:
+        vals = [int(r[key]) for r in reports if isinstance(r.get(key), (int, float)) and not isinstance(r.get(key), bool)]
+        return max(vals) if vals else None
+
+    samples = [int(r["gpu_poll_samples"]) for r in reports if isinstance(r.get("gpu_poll_samples"), (int, float))]
+    return {
+        "gpu_memory_measurement_status": "+".join(statuses) if statuses else "NOT_MEASURED",
+        "gpu_memory_measurement_method": "+".join(methods) if methods else "not_available",
+        "gpu_memory_measurement_scope": "+".join(scopes) if scopes else "unknown",
+        "gpu_peak_allocated_bytes": _max_int("gpu_peak_allocated_bytes"),
+        "gpu_peak_reserved_bytes": _max_int("gpu_peak_reserved_bytes"),
+        "gpu_peak_device_used_bytes": _max_int("gpu_peak_device_used_bytes"),
+        "gpu_peak_device_used_delta_bytes": _max_int("gpu_peak_device_used_delta_bytes"),
+        "gpu_device_total_memory_bytes": _max_int("gpu_device_total_memory_bytes"),
+        "gpu_device_baseline_used_bytes": _max_int("gpu_device_baseline_used_bytes"),
+        "gpu_poll_samples": sum(samples) if samples else 0,
+        "gpu_memory_measurement_limitations": " | ".join(limitations) if limitations else "",
+    }
 
 
 @contextlib.contextmanager
@@ -192,9 +377,22 @@ def verify_candidate_asset_files(
 
 
 class OfficialMitraBackend:
-    """Official mitra-finetune/AutoGluon backend used only on Kaggle GPU runs."""
+    """Official mitra-finetune/AutoGluon backend with single-call fit/predict-many.
 
-    def zero_shot(self, checkpoint_dir: str, X_train: Any, y_train: np.ndarray, X_query: Any, config: Mapping[str, Any], device: str, seed: int) -> np.ndarray:
+    Upstream public API limitation: `mitra_finetune.run_view` and
+    `MitraFinetune.predict` execute loading + fine-tuning + prediction inside
+    one upstream call/subprocess and do not return a persistent fitted model
+    object that can serve multiple independent predict calls. We therefore
+    concatenate all required query cases into one query table, perform exactly
+    one official fit/predict call per component, and split the returned row
+    predictions back to cases. No fitted-state reuse is simulated.
+    """
+
+    execution_mode = "upstream_subprocess"
+    supports_separate_fit_predict_api = False
+    multi_query_strategy = "single_upstream_call_concatenated_queries_fit_once_predict_once"
+
+    def fit_predict_zero_shot(self, checkpoint_dir: str, X_train: Any, y_train: np.ndarray, X_query_concat: Any, config: Mapping[str, Any], device: str, seed: int) -> np.ndarray:
         try:
             from mitra_finetune import ViewSpec
             from mitra_finetune.runner import run_view
@@ -215,7 +413,7 @@ class OfficialMitraBackend:
                 checkpoint_dir,
                 _as_frame(X_train),
                 np.asarray(y_train, dtype=float),
-                _as_frame(X_query),
+                _as_frame(X_query_concat),
                 int(config.get("time_limit_seconds", 900)),
                 str(device),
                 fine_tune=False,
@@ -225,7 +423,7 @@ class OfficialMitraBackend:
             )
         return np.asarray(test_pred, dtype=float).reshape(-1)
 
-    def fine_tune(self, checkpoint_dir: str, X_train: Any, y_train: np.ndarray, X_inner_val: Any, y_inner_val: np.ndarray, X_query: Any, config: Mapping[str, Any], device: str, seed: int) -> np.ndarray:
+    def fit_predict_fine_tune(self, checkpoint_dir: str, X_train: Any, y_train: np.ndarray, X_inner_val: Any, y_inner_val: np.ndarray, X_query_concat: Any, config: Mapping[str, Any], device: str, seed: int) -> np.ndarray:
         try:
             from mitra_finetune import MitraFinetune
         except ImportError as exc:
@@ -265,12 +463,20 @@ class OfficialMitraBackend:
                 X_val=_as_frame(X_inner_val),
                 y_val=np.asarray(y_inner_val, dtype=float),
             )
-            pred = model.predict(_as_frame(X_query))
+            pred = model.predict(_as_frame(X_query_concat))
         return np.asarray(pred, dtype=float).reshape(-1)
+
+    def release_fitted(self, fitted: Any = None) -> None:
+        del fitted
+        _torch_cuda_release()
 
 
 class OfficialTabICLBackend:
-    """Official TabICLv2 zero-shot and FinetunedTabICLRegressor backend."""
+    """Official TabICLv2 backend with separate initialize/fit/predict-many/release."""
+
+    execution_mode = "in_process"
+    supports_separate_fit_predict_api = True
+    multi_query_strategy = "explicit_initialize_fit_predict_many_release"
 
     @staticmethod
     def _import_tabicl():
@@ -289,10 +495,10 @@ class OfficialTabICLBackend:
                 ) from exc
         return TabICLRegressor, FinetunedTabICLRegressor
 
-    def zero_shot(self, checkpoint_path: str, X_train: Any, y_train: np.ndarray, X_query: Any, config: Mapping[str, Any], device: str, seed: int) -> np.ndarray:
+    def initialize_zero_shot(self, checkpoint_path: str, config: Mapping[str, Any], device: str, seed: int) -> Any:
         TabICLRegressor, _ = self._import_tabicl()
         with _temporary_env({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1"}):
-            model = TabICLRegressor(
+            return TabICLRegressor(
                 model_path=str(checkpoint_path),
                 allow_auto_download=False,
                 device=str(device),
@@ -304,11 +510,15 @@ class OfficialTabICLBackend:
                 outlier_threshold=float(config.get("outlier_threshold", 4.0)),
                 memory_budget_mb=int(config.get("memory_budget_mb", 1024)),
             )
-            model.fit(_as_frame(X_train), np.asarray(y_train, dtype=float))
-            pred = model.predict(_as_frame(X_query))
-        return np.asarray(pred, dtype=float).reshape(-1)
 
-    def fine_tune(self, checkpoint_path: str, X_train: Any, y_train: np.ndarray, X_inner_val: Any, y_inner_val: np.ndarray, X_query: Any, config: Mapping[str, Any], device: str, seed: int) -> np.ndarray:
+    def fit_zero_shot(self, model: Any, X_train: Any, y_train: np.ndarray) -> Any:
+        model.fit(_as_frame(X_train), np.asarray(y_train, dtype=float))
+        return model
+
+    def predict_zero_shot(self, model: Any, X_query: Any) -> np.ndarray:
+        return np.asarray(model.predict(_as_frame(X_query)), dtype=float).reshape(-1)
+
+    def initialize_fine_tune(self, checkpoint_path: str, config: Mapping[str, Any], device: str, seed: int) -> Any:
         _, FinetunedTabICLRegressor = self._import_tabicl()
         kwargs: dict[str, Any] = {
             "model_path": str(checkpoint_path),
@@ -342,19 +552,23 @@ class OfficialTabICLBackend:
         if config.get("time_limit_seconds") is not None:
             kwargs["time_limit"] = int(config["time_limit_seconds"])
         with _temporary_env({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1"}):
-            model = FinetunedTabICLRegressor(**kwargs)
-            model.fit(
-                _as_frame(X_train),
-                np.asarray(y_train, dtype=float),
-                X_val=_as_frame(X_inner_val),
-                y_val=np.asarray(y_inner_val, dtype=float),
-            )
-            pred = model.predict(_as_frame(X_query), output_type="mean")
-        return np.asarray(pred, dtype=float).reshape(-1)
+            return FinetunedTabICLRegressor(**kwargs)
 
+    def fit_fine_tune(self, model: Any, X_train: Any, y_train: np.ndarray, X_inner_val: Any, y_inner_val: np.ndarray) -> Any:
+        model.fit(
+            _as_frame(X_train),
+            np.asarray(y_train, dtype=float),
+            X_val=_as_frame(X_inner_val),
+            y_val=np.asarray(y_inner_val, dtype=float),
+        )
+        return model
 
-def _empty_fake_backend():
-    return None
+    def predict_fine_tune(self, model: Any, X_query: Any) -> np.ndarray:
+        return np.asarray(model.predict(_as_frame(X_query), output_type="mean"), dtype=float).reshape(-1)
+
+    def release_fitted(self, fitted: Any = None) -> None:
+        del fitted
+        _torch_cuda_release()
 
 
 class MitraV2Adapter:
@@ -382,8 +596,24 @@ class MitraV2Adapter:
         self.backend = backend if backend is not None else OfficialMitraBackend()
         self.skip_asset_verification = bool(skip_asset_verification)
 
-    def _inner_mode_backend(self, mode: str) -> Any:
-        return self.backend
+    def _concat_queries(self, kind: str, queries: Mapping[str, Any]) -> tuple[np.ndarray, list[tuple[str, int]]]:
+        arrays = []
+        slices: list[tuple[str, int]] = []
+        ncols: int | None = None
+        for case_id, qinfo in queries.items():
+            key = "X_inner" if kind == "mitra_finetune" else "X"
+            arr = np.asarray(qinfo.get(key, qinfo["X"]), dtype=float)
+            if arr.ndim != 2:
+                raise ModelAdapterError(f"Mitra query case {case_id} matrix must be two-dimensional")
+            if ncols is None:
+                ncols = arr.shape[1]
+            elif arr.shape[1] != ncols:
+                raise ModelAdapterError("Mitra query cases have differing feature counts")
+            arrays.append(arr)
+            slices.append((str(case_id), int(len(arr))))
+        if not arrays:
+            raise ModelAdapterError("Mitra adapter requires at least one query case")
+        return np.concatenate(arrays, axis=0).astype(np.float32), slices
 
     def _run_component(
         self,
@@ -393,47 +623,93 @@ class MitraV2Adapter:
         asset_info: Mapping[str, Any],
         *,
         component_seed: int = 0,
-    ) -> dict[str, np.ndarray]:
+        gpu_reports: list[Mapping[str, Any]] | None = None,
+        timings: dict[str, float | None] | None = None,
+    ) -> dict[str, Any]:
         queries = context["queries"]
         full = context["full_train"]
         inner_train = context.get("inner_train")
         inner_val = context.get("inner_val")
-        predictions: dict[str, np.ndarray] = {}
+        query_concat, slices = self._concat_queries(kind, queries)
+        if timings is not None:
+            timings.setdefault("release_seconds", 0.0)
         if kind == "mitra_zero_shot":
             if full.get("y_pseudo") is None:
                 raise ModelAdapterError("Mitra zero-shot requires training pseudo-targets")
-            for case_id, qinfo in queries.items():
-                pred_y = self.backend.zero_shot(
-                    asset_info["asset_dir"], full["X"], full["y_pseudo"], qinfo["X"], cfg, self.device, int(component_seed)
+            if not hasattr(self.backend, "fit_predict_zero_shot"):
+                raise ModelAdapterError("Mitra backend missing fit_predict_zero_shot")
+            if getattr(self.backend, "execution_mode", "upstream_subprocess") == "upstream_subprocess":
+                with _SubprocessDeviceMemoryMonitor(self.device) as monitor:
+                    pred_y_concat = self.backend.fit_predict_zero_shot(
+                        asset_info["asset_dir"], full["X"], full["y_pseudo"], query_concat, cfg, self.device, int(component_seed)
+                    )
+                if gpu_reports is not None:
+                    gpu_reports.append(monitor.report())
+            else:
+                _reset_gpu_peak_memory(self.device)
+                pred_y_concat = self.backend.fit_predict_zero_shot(
+                    asset_info["asset_dir"], full["X"], full["y_pseudo"], query_concat, cfg, self.device, int(component_seed)
                 )
-                pred_y = _validate_risk_array(pred_y, len(np.asarray(qinfo["X"])), f"mitra zero-shot {case_id}")
-                predictions[str(case_id)] = -pred_y
-            return predictions
-        if kind == "mitra_finetune":
+                if gpu_reports is not None:
+                    gpu_reports.append(_in_process_gpu_peak_snapshot(self.device))
+        elif kind == "mitra_finetune":
             if inner_train is None or inner_val is None:
                 raise ModelAdapterError("Mitra fine-tuning requires strict inner-training partition and inner-validation split")
             if inner_train.get("y_pseudo") is None or inner_val.get("y_pseudo") is None:
-                raise ModelAdapterError("Mitra fine-tuning requires inner/validation pseudo-targets")
-            for case_id, qinfo in queries.items():
-                pred_y = self.backend.fine_tune(
+                raise ModelAdapterError("Mitra fine-tuning requires partition-local inner/validation pseudo-targets")
+            if not hasattr(self.backend, "fit_predict_fine_tune"):
+                raise ModelAdapterError("Mitra backend missing fit_predict_fine_tune")
+            if getattr(self.backend, "execution_mode", "upstream_subprocess") == "upstream_subprocess":
+                with _SubprocessDeviceMemoryMonitor(self.device) as monitor:
+                    pred_y_concat = self.backend.fit_predict_fine_tune(
+                        asset_info["asset_dir"],
+                        inner_train["X"],
+                        inner_train["y_pseudo"],
+                        inner_val["X"],
+                        inner_val["y_pseudo"],
+                        query_concat,
+                        cfg,
+                        self.device,
+                        int(component_seed),
+                    )
+                if gpu_reports is not None:
+                    gpu_reports.append(monitor.report())
+            else:
+                _reset_gpu_peak_memory(self.device)
+                pred_y_concat = self.backend.fit_predict_fine_tune(
                     asset_info["asset_dir"],
                     inner_train["X"],
                     inner_train["y_pseudo"],
                     inner_val["X"],
                     inner_val["y_pseudo"],
-                    qinfo.get("X_inner", qinfo["X"]),
+                    query_concat,
                     cfg,
                     self.device,
                     int(component_seed),
                 )
-                pred_y = _validate_risk_array(pred_y, len(np.asarray(qinfo["X"])), f"mitra fine-tune {case_id}")
-                predictions[str(case_id)] = -pred_y
-            return predictions
-        raise ModelAdapterError(f"Unsupported Mitra component kind: {kind}")
+                if gpu_reports is not None:
+                    gpu_reports.append(_in_process_gpu_peak_snapshot(self.device))
+        else:
+            raise ModelAdapterError(f"Unsupported Mitra component kind: {kind}")
+        release_start = time.perf_counter()
+        if hasattr(self.backend, "release_fitted"):
+            self.backend.release_fitted()
+        else:
+            _torch_cuda_release()
+        if timings is not None:
+            timings["release_seconds"] = float((timings.get("release_seconds") or 0.0) + (time.perf_counter() - release_start))
+        total_rows = sum(n for _case_id, n in slices)
+        pred_y_concat = _validate_risk_array(pred_y_concat, total_rows, f"mitra component prediction total")
+        predictions: dict[str, np.ndarray] = {}
+        offset = 0
+        for case_id, n_rows in slices:
+            pred_y = pred_y_concat[offset : offset + n_rows]
+            offset += n_rows
+            predictions[case_id] = -pred_y
+        return predictions
 
     def predict_cases(self, context: Mapping[str, Any]) -> dict[str, Any]:
         started = time.perf_counter()
-        _reset_gpu_peak_memory(self.device)
         asset_info = None
         if not (self.skip_asset_verification or context.get("skip_asset_verification", False)):
             if self.model_root is None:
@@ -459,7 +735,22 @@ class MitraV2Adapter:
             "asset": {k: v for k, v in asset_info.items() if k != "checkpoint"} if isinstance(asset_info, Mapping) else asset_info,
             "offline_loading_required": True,
             "allow_auto_download": self.model_config.get("allow_auto_download", False),
+            "fit_predict_lifecycle": {
+                "upstream_persistent_fit_predict_api_supported": False,
+                "multi_query_strategy": str(getattr(self.backend, "multi_query_strategy", "single_upstream_call_concatenated_queries_fit_once_predict_once")),
+                "fit_count": 0,
+                "query_case_count": len(context["queries"]),
+                "prediction_mechanism": "all_query_cases_concatenated_into_one_upstream_call_per_component_then_split",
+            },
         }
+        gpu_reports: list[Mapping[str, Any]] = []
+        timings: dict[str, float | None] = {
+            "model_loading_seconds": None,
+            "fit_seconds": None,
+            "inference_seconds": None,
+            "release_seconds": 0.0,
+        }
+        fit_count = 0
         if kind == "mitra_ensemble":
             if self.model_config.get("fit_weights_on_validation") is not False:
                 raise ModelAdapterError("Mitra ensemble must use predeclared weights without validation fitting")
@@ -474,7 +765,16 @@ class MitraV2Adapter:
                 comp_cfg = dict(comp.get("model_config", {}))
                 if comp_cfg.get("allow_auto_download") is not False:
                     raise ModelAdapterError("Mitra ensemble component must disable auto-download")
-                comp_pred = self._run_component(comp_kind, comp_cfg, context, asset_info, component_seed=comp_idx)
+                comp_pred = self._run_component(
+                    comp_kind,
+                    comp_cfg,
+                    context,
+                    asset_info,
+                    component_seed=comp_idx,
+                    gpu_reports=gpu_reports,
+                    timings=timings,
+                )
+                fit_count += 1
                 component_meta.append(
                     {
                         "model_kind": comp_kind,
@@ -492,23 +792,44 @@ class MitraV2Adapter:
             case_predictions = total
             meta["ensemble_components"] = component_meta
         else:
-            case_predictions = self._run_component(kind, self.model_config, context, asset_info)
+            case_predictions = self._run_component(
+                kind,
+                self.model_config,
+                context,
+                asset_info,
+                component_seed=0,
+                gpu_reports=gpu_reports,
+                timings=timings,
+            )
+            fit_count += 1
             meta["num_bag_folds"] = self.model_config.get("num_bag_folds")
         expected_query_lengths = {str(k): len(np.asarray(v["X"])) for k, v in context["queries"].items()}
         if set(case_predictions) != set(expected_query_lengths):
             raise ModelAdapterError("Mitra adapter case output keys differ from requested query cases")
         for key, arr in case_predictions.items():
             case_predictions[key] = _validate_risk_array(arr, expected_query_lengths[key], f"mitra risk {key}")
-        allocated, reserved, cuda_available = _gpu_memory_snapshot(self.device)
+        wall = float(time.perf_counter() - started)
+        gpu_summary = _merge_gpu_reports(gpu_reports, self.device)
+        lifecycle = meta["fit_predict_lifecycle"]
+        lifecycle["fit_count"] = int(fit_count)
+        resources = {
+            "wall_seconds": wall,
+            "total_wall_seconds": wall,
+            "model_loading_seconds": None,
+            "fit_seconds": None,
+            "inference_seconds": None,
+            "release_seconds": float(timings.get("release_seconds") or 0.0),
+            "timing_measurement_status": "TOTAL_WALL_AND_RELEASE_ONLY",
+            "timing_limitations": "Upstream mitra-finetune public API combines model loading, fine-tuning and prediction inside one subprocess call; model-loading/fit/inference times are not separately exposed without modifying upstream and are reported as null.",
+            "fit_count": int(fit_count),
+            "predict_call_count": int(fit_count),
+            "lifecycle": dict(lifecycle),
+            **gpu_summary,
+        }
         return {
             "case_predictions": case_predictions,
             "metadata": meta,
-            "resources": {
-                "wall_seconds": float(time.perf_counter() - started),
-                "gpu_peak_allocated_bytes": allocated,
-                "gpu_peak_reserved_bytes": reserved,
-                "torch_cuda_available": cuda_available,
-            },
+            "resources": resources,
         }
 
 
@@ -518,8 +839,7 @@ def _deterministic_bag_indices(n_rows: int, n_bags: int, fraction: float, seed: 
     keep = max(2, int(np.floor(float(fraction) * float(n_rows))))
     keep = min(keep, n_rows)
     rng = np.random.default_rng(int(seed) * 1000 + int(bag_index))
-    selected = np.sort(rng.permutation(n_rows)[:keep])
-    return selected.astype(int)
+    return np.sort(rng.permutation(n_rows)[:keep]).astype(int)
 
 
 class TabICLV2Adapter:
@@ -547,6 +867,65 @@ class TabICLV2Adapter:
         self.backend = backend if backend is not None else OfficialTabICLBackend()
         self.skip_asset_verification = bool(skip_asset_verification)
 
+    def _initialize_fit_predict_release(
+        self,
+        *,
+        is_finetune: bool,
+        checkpoint_path: str,
+        model_config: Mapping[str, Any],
+        X_train: Any,
+        y_train: np.ndarray,
+        X_val: Any,
+        y_val: np.ndarray,
+        queries: Mapping[str, Any],
+        seed: int,
+        gpu_reports: list[Mapping[str, Any]],
+        timings: dict[str, float],
+        counters: dict[str, int],
+    ) -> dict[str, np.ndarray]:
+        load_start = time.perf_counter()
+        if is_finetune:
+            fitted = self.backend.initialize_fine_tune(checkpoint_path, model_config, self.device, seed)
+        else:
+            fitted = self.backend.initialize_zero_shot(checkpoint_path, model_config, self.device, seed)
+        timings["model_loading_seconds"] += time.perf_counter() - load_start
+        counters["initialize_count"] += 1
+        fit_start = time.perf_counter()
+        try:
+            if is_finetune:
+                fitted = self.backend.fit_fine_tune(fitted, X_train, y_train, X_val, y_val)
+            else:
+                fitted = self.backend.fit_zero_shot(fitted, X_train, y_train)
+        finally:
+            timings["fit_seconds"] += time.perf_counter() - fit_start
+        counters["fit_count"] += 1
+        case_preds: dict[str, np.ndarray] = {}
+        try:
+            for case_id, qinfo in queries.items():
+                key = "X_inner" if is_finetune else "X"
+                X_q = np.asarray(qinfo.get(key, qinfo["X"]), dtype=float)
+                inf_start = time.perf_counter()
+                if is_finetune:
+                    pred_y = self.backend.predict_fine_tune(fitted, X_q)
+                else:
+                    pred_y = self.backend.predict_zero_shot(fitted, X_q)
+                timings["inference_seconds"] += time.perf_counter() - inf_start
+                counters["predict_call_count"] += 1
+                case_preds[str(case_id)] = _validate_risk_array(pred_y, len(X_q), f"tabicl fitted prediction {case_id}")
+            gpu_reports.append(_in_process_gpu_peak_snapshot(self.device))
+        finally:
+            release_start = time.perf_counter()
+            try:
+                self.backend.release_fitted(fitted)
+            except TypeError:
+                self.backend.release_fitted()
+            finally:
+                del fitted
+                _torch_cuda_release()
+                timings["release_seconds"] += time.perf_counter() - release_start
+                counters["release_count"] += 1
+        return case_preds
+
     def predict_cases(self, context: Mapping[str, Any]) -> dict[str, Any]:
         started = time.perf_counter()
         _reset_gpu_peak_memory(self.device)
@@ -569,6 +948,9 @@ class TabICLV2Adapter:
         full = context["full_train"]
         queries = context["queries"]
         kind = str(self.candidate.get("model_kind"))
+        timings = {"model_loading_seconds": 0.0, "fit_seconds": 0.0, "inference_seconds": 0.0, "release_seconds": 0.0}
+        counters = {"initialize_count": 0, "fit_count": 0, "predict_call_count": 0, "release_count": 0}
+        gpu_reports: list[Mapping[str, Any]] = []
         meta: dict[str, Any] = {
             "model_family": "tabicl_v2",
             "model_kind": kind,
@@ -576,23 +958,31 @@ class TabICLV2Adapter:
             "external_pretrained_weights_used": True,
             "allow_auto_download": False,
             "offline_loading_required": True,
+            "fit_predict_lifecycle": {
+                "upstream_persistent_fit_predict_api_supported": True,
+                "multi_query_strategy": "explicit_initialize_fit_predict_many_release",
+                "query_case_count": len(queries),
+            },
         }
         case_predictions: dict[str, np.ndarray] = {}
         if kind == "tabicl_zero_shot":
             if full.get("y_pseudo") is None:
                 raise ModelAdapterError("TabICL zero-shot requires training pseudo-targets")
-            for case_id, qinfo in queries.items():
-                pred_y = self.backend.zero_shot(
-                    checkpoint_path,
-                    full["X"],
-                    full["y_pseudo"],
-                    qinfo["X"],
-                    self.model_config,
-                    self.device,
-                    int(self.model_config.get("random_state", 0)),
-                )
-                pred_y = _validate_risk_array(pred_y, len(np.asarray(qinfo["X"])), f"tabicl zero-shot {case_id}")
-                case_predictions[str(case_id)] = -pred_y
+            case_preds = self._initialize_fit_predict_release(
+                is_finetune=False,
+                checkpoint_path=str(checkpoint_path),
+                model_config=self.model_config,
+                X_train=full["X"],
+                y_train=full["y_pseudo"],
+                X_val=None,
+                y_val=None,
+                queries=queries,
+                seed=int(self.model_config.get("random_state", 0)),
+                gpu_reports=gpu_reports,
+                timings=timings,
+                counters=counters,
+            )
+            case_predictions = {k: -v for k, v in case_preds.items()}
             meta["n_estimators"] = int(self.model_config.get("n_estimators", 8))
             meta["context_rows"] = int(len(np.asarray(full["X"])))
             meta["feature_count"] = int(np.asarray(full["X"]).shape[1])
@@ -602,7 +992,7 @@ class TabICLV2Adapter:
             if inner_train is None or inner_val is None:
                 raise ModelAdapterError("TabICL fine-tuning requires inner-training partition and inner-validation split")
             if inner_train.get("y_pseudo") is None or inner_val.get("y_pseudo") is None:
-                raise ModelAdapterError("TabICL fine-tuning requires inner/validation pseudo-targets")
+                raise ModelAdapterError("TabICL fine-tuning requires partition-local inner/validation pseudo-targets")
             seeds = [int(s) for s in self.model_config.get("finetune_seeds", [0])]
             if not seeds:
                 raise ModelAdapterError("TabICL fine-tuning requires at least one predeclared seed")
@@ -613,48 +1003,41 @@ class TabICLV2Adapter:
             ytr_all = np.asarray(inner_train["y_pseudo"], dtype=float)
             Xval = np.asarray(inner_val["X"])
             yval = np.asarray(inner_val["y_pseudo"], dtype=float)
-            per_case_sum: dict[str, np.ndarray] = {}
-            combinations = 0
+            per_case_sum = {str(case_id): np.zeros(len(np.asarray(qinfo.get("X_inner", qinfo["X"]))), dtype=float) for case_id, qinfo in queries.items()}
+            combos = 0
             for seed in seeds:
                 for bag_idx in range(n_bags):
                     if n_bags > 1:
                         idx = _deterministic_bag_indices(
-                            len(Xtr_all),
-                            n_bags,
-                            float(self.model_config.get("bag_fraction", 0.8)),
-                            seed,
-                            bag_idx,
+                            len(Xtr_all), n_bags, float(self.model_config.get("bag_fraction", 0.8)), seed, bag_idx
                         )
                     else:
                         idx = np.arange(len(Xtr_all), dtype=int)
-                    Xtr_bag = Xtr_all[idx]
-                    ytr_bag = ytr_all[idx]
-                    for case_id, qinfo in queries.items():
-                        pred_y = self.backend.fine_tune(
-                            checkpoint_path,
-                            Xtr_bag,
-                            ytr_bag,
-                            Xval,
-                            yval,
-                            qinfo.get("X_inner", qinfo["X"]),
-                            self.model_config,
-                            self.device,
-                            seed,
-                        )
-                        pred_y = _validate_risk_array(pred_y, len(np.asarray(qinfo["X"])), f"tabicl fine-tune {case_id}")
-                        key = str(case_id)
-                        if key not in per_case_sum:
-                            per_case_sum[key] = np.zeros_like(pred_y, dtype=float)
-                        per_case_sum[key] += pred_y
-                    combinations += 1
-            if combinations == 0:
+                    preds = self._initialize_fit_predict_release(
+                        is_finetune=True,
+                        checkpoint_path=str(checkpoint_path),
+                        model_config=self.model_config,
+                        X_train=Xtr_all[idx],
+                        y_train=ytr_all[idx],
+                        X_val=Xval,
+                        y_val=yval,
+                        queries=queries,
+                        seed=seed,
+                        gpu_reports=gpu_reports,
+                        timings=timings,
+                        counters=counters,
+                    )
+                    for key, arr in preds.items():
+                        per_case_sum[key] += arr
+                    combos += 1
+            if combos == 0:
                 raise ModelAdapterError("TabICL fine-tuning produced no fitted combinations")
-            case_predictions = {k: -(v / float(combinations)) for k, v in per_case_sum.items()}
+            case_predictions = {k: -(v / float(combos)) for k, v in per_case_sum.items()}
             meta.update(
                 {
                     "finetune_seeds": seeds,
                     "num_bag_folds": n_bags,
-                    "predictive_fit_combinations": combinations,
+                    "predictive_fit_combinations": combos,
                     "inner_training_rows": int(len(Xtr_all)),
                     "inner_validation_rows": int(len(Xval)),
                     "early_stopping_uses_inner_validation_only": True,
@@ -668,17 +1051,31 @@ class TabICLV2Adapter:
             raise ModelAdapterError("TabICL adapter case output keys differ from requested query cases")
         for key, arr in case_predictions.items():
             case_predictions[key] = _validate_risk_array(arr, expected_query_lengths[key], f"tabicl risk {key}")
-        allocated, reserved, cuda_available = _gpu_memory_snapshot(self.device)
-        return {
-            "case_predictions": case_predictions,
-            "metadata": meta,
-            "resources": {
-                "wall_seconds": float(time.perf_counter() - started),
-                "gpu_peak_allocated_bytes": allocated,
-                "gpu_peak_reserved_bytes": reserved,
-                "torch_cuda_available": cuda_available,
-            },
+        wall = float(time.perf_counter() - started)
+        meta["fit_predict_lifecycle"].update(
+            {
+                "initialize_count": int(counters["initialize_count"]),
+                "fit_count": int(counters["fit_count"]),
+                "predict_call_count": int(counters["predict_call_count"]),
+                "release_count": int(counters["release_count"]),
+            }
+        )
+        gpu_summary = _merge_gpu_reports(gpu_reports, self.device)
+        resources = {
+            "wall_seconds": wall,
+            "total_wall_seconds": wall,
+            "model_loading_seconds": float(timings["model_loading_seconds"]),
+            "fit_seconds": float(timings["fit_seconds"]),
+            "inference_seconds": float(timings["inference_seconds"]),
+            "release_seconds": float(timings["release_seconds"]),
+            "timing_measurement_status": "SEPARATE_INIT_FIT_INFERENCE_RELEASE_MEASURED",
+            "timing_limitations": "Model-loading time measured around upstream constructor/initialization; fit measured around upstream fit/early-stopping call; inference sums per-query-case upstream predict calls; total wall includes all overheads.",
+            "fit_count": int(counters["fit_count"]),
+            "predict_call_count": int(counters["predict_call_count"]),
+            "lifecycle": dict(meta["fit_predict_lifecycle"]),
+            **gpu_summary,
         }
+        return {"case_predictions": case_predictions, "metadata": meta, "resources": resources}
 
 
 class NativeSurvivalAdapter:
@@ -755,7 +1152,27 @@ class NativeSurvivalAdapter:
             case_predictions[str(case_id)] = _validate_risk_array(
                 pred, len(np.asarray(queries[case_id]["X"])), f"native risk {case_id}"
             )
-        metadata = dict(result.get("metadata", {}))
+        wall = float(time.perf_counter() - started)
+        internal_meta = dict(result.get("metadata", {}))
+        metadata = dict(internal_meta)
+        gpu_summary = _in_process_gpu_peak_snapshot(self.device)
+        if internal_meta.get("gpu_peak_allocated_bytes") is not None:
+            gpu_summary["gpu_peak_allocated_bytes"] = int(internal_meta["gpu_peak_allocated_bytes"])
+        if internal_meta.get("gpu_peak_reserved_bytes") is not None:
+            gpu_summary["gpu_peak_reserved_bytes"] = int(internal_meta["gpu_peak_reserved_bytes"])
+        resources = {
+            "wall_seconds": wall,
+            "total_wall_seconds": wall,
+            "model_loading_seconds": internal_meta.get("model_loading_seconds"),
+            "fit_seconds": internal_meta.get("fit_seconds"),
+            "inference_seconds": internal_meta.get("inference_seconds"),
+            "release_seconds": internal_meta.get("release_seconds"),
+            "timing_measurement_status": internal_meta.get("timing_measurement_status", "SEPARATE_MODEL_BUILD_FIT_INFERENCE_RELEASE_MEASURED"),
+            "fit_count": int(internal_meta.get("fit_count", len(self.model_config.get("seeds", [])))),
+            "predict_call_count": int(internal_meta.get("predict_call_count", len(self.model_config.get("seeds", [])) * len(query_matrices))),
+            "lifecycle": dict(internal_meta.get("lifecycle", {})),
+            **gpu_summary,
+        }
         metadata.update(
             {
                 "model_family": "native_censoring_survival",
@@ -766,13 +1183,6 @@ class NativeSurvivalAdapter:
                 "device": self.device,
             }
         )
-        allocated, reserved, cuda_available = _gpu_memory_snapshot(self.device)
-        resources = {
-            "wall_seconds": float(time.perf_counter() - started),
-            "gpu_peak_allocated_bytes": metadata.get("gpu_peak_allocated_bytes", allocated),
-            "gpu_peak_reserved_bytes": metadata.get("gpu_peak_reserved_bytes", reserved),
-            "torch_cuda_available": cuda_available,
-        }
         return {"case_predictions": case_predictions, "metadata": metadata, "resources": resources}
 
 
@@ -810,14 +1220,25 @@ class CpuCandidateAdapter:
                 result["predictions"], len(np.asarray(qinfo["X"])), f"cpu risk {case_id}"
             )
             metadata = dict(result.get("metadata", {}))
+        wall = float(time.perf_counter() - started)
         return {
             "case_predictions": case_predictions,
             "metadata": {**(metadata or {}), "model_family": self.candidate.get("family"), "external_pretrained_weights_used": False},
             "resources": {
-                "wall_seconds": float(time.perf_counter() - started),
+                "wall_seconds": wall,
+                "total_wall_seconds": wall,
+                "model_loading_seconds": None,
+                "fit_seconds": None,
+                "inference_seconds": None,
+                "release_seconds": None,
+                "gpu_memory_measurement_status": "NOT_APPLICABLE_CPU",
+                "gpu_memory_measurement_method": "not_applicable_cpu",
+                "gpu_memory_measurement_scope": "cpu_only",
                 "gpu_peak_allocated_bytes": None,
                 "gpu_peak_reserved_bytes": None,
-                "torch_cuda_available": None,
+                "gpu_memory_measurement_limitations": "CPU complementary adapter; GPU telemetry not applicable.",
+                "fit_count": int(len(queries)),
+                "predict_call_count": int(len(queries)),
             },
         }
 

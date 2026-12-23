@@ -118,7 +118,7 @@
       "status": "BLOCKED_PENDING_APPROVAL"
     }
   },
-  "config_sha256": "c35c425ba8fc22a5b33413b071d41c4c152c2ebe5d0a3611e34dfcfc3193a9ef",
+  "config_sha256": "7c2c135b39026e081d18633f0d19171a565a09298510d3a43725f4ee3a198664",
   "date": "2026-12-23",
   "gpu_runtime_measured": false,
   "local_gpu_absent": true,
@@ -179,6 +179,8 @@
       "architecture_and_usage": {
         "architecture": "12-layer 2D transformer (row and column attention), 76.7M parameters, 1,000-bin distributional regression head; output point prediction is mean of predicted distribution.",
         "censoring_aware_adaptation": "Accepted training-only Kaplan-Meier jackknife RMST pseudo-observations (horizons 365/730/1095; primary 730); risk = negative predicted pseudo-RMST; never clip pseudo-observations.",
+        "fit_predict_lifecycle": "Upstream public mitra-finetune API (run_view / MitraFinetune) combines loading, fitting and prediction in one subprocess call and exposes no persistent fitted state across predict calls; M8B.1a uses a single-upstream-call per component with all required query cases concatenated into one query matrix (clean+stress+invariance cases same fitted state), splits predictions by case, then releases resources. No fitted-state reuse is simulated. Parent-process torch CUDA peak statistics are not reported as worker memory; device-global memory polling via torch.cuda.mem_get_info and total wall time are reported with explicit limitations; separate loading/fit/inference timing is not exposed by upstream and reported null.",
+        "gpu_resource_measurement_limitations": "Upstream subprocess execution prevents parent-process per-process peak allocated/reserved telemetry; device-global polling can miss short peaks and includes co-resident activity; model-loading/fit/inference split times are not exposed by upstream API. Stage A preflight measures actual device memory/wall and reports limitations explicitly.",
         "missing_value_handling": "Authoritative fold-local M5 preprocessing supplies finite numeric encoded features; no missing-category mapping invented.",
         "native_censored_survival_understanding": false,
         "offline_checkpoint_loading": "Point mitra-finetune to verified local attachment directory (config.json + model.safetensors); HF_HUB_OFFLINE=1 and no auto download; SHA-256/size verified before loading.",
@@ -225,7 +227,7 @@
       "finetune_source_revision_sha": "b4701e8148dc33b00ed15d7086ff59816957cde4",
       "gpu_requirements_estimate": {
         "checkpoint_weights_gb": 0.286,
-        "estimate_basis": "76.7M parameters plus full fine-tuning optimizer/gradient/activation states and bag children; not measured. Flash-attn optional and not assumed.",
+        "estimate_basis": "Provisional planning range until Stage A preflight measures actual device memory; 76.7M parameters plus full fine-tuning optimizer/gradient/activation states and bag children. Flash-attn optional and not assumed.",
         "estimated_peak_gpu_memory_gib_range": [
           10.0,
           20.0
@@ -308,6 +310,8 @@
           "fine-tuning with deterministic training-only bagging (4 bags, 0.8 fraction) and multi-seed averaging",
           "predeclared horizons 365/730/1095 days; horizon 730 primary"
         ],
+        "fit_predict_lifecycle": "Explicit initialize -> fit exactly once -> predict all required query cases from retained fitted object -> release CUDA resources (TabICLRegressor / FinetunedTabICLRegressor support this lifecycle). Model loading, fit, inference and release durations are measured separately; in-process torch CUDA peak allocated/reserved statistics are reported only for in-process execution.",
+        "gpu_resource_measurement_limitations": "In-process torch peak allocated/reserved covers the notebook Python process only; actual Kaggle GPU behavior must be measured during Stage A preflight before scaling.",
         "native_censored_survival_understanding": false,
         "offline_checkpoint_loading": "Explicit verified local checkpoint path; allow_auto_download=False; torch weights_only loading; HF_HUB_OFFLINE=1.",
         "supported_context_sizes": "Upstream pretrained on 300-48K samples; development folds contain ~774-782 context rows.",
@@ -345,7 +349,7 @@
       "execution_enabled": true,
       "gpu_requirements_estimate": {
         "checkpoint_weights_gb": 0.106,
-        "estimate_basis": "114 MB checkpoint plus up to 32 estimator members/context activations; not measured.",
+        "estimate_basis": "Provisional planning range until Stage A preflight measures actual device memory; 114 MB checkpoint plus up to 32 estimator members/context activations.",
         "estimated_peak_gpu_memory_gib_range": [
           2.0,
           8.0

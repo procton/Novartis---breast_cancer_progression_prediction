@@ -41,7 +41,9 @@ from novartis_pfs.m8b.runtime import (
 )
 from novartis_pfs.m8b.targets import (
     M8BTargetError,
+    add_one_validation_pseudo_targets,
     build_candidate_pseudo_targets,
+    build_partition_local_pseudo_targets,
     cross_fitted_ipcw_rmst_estimator,
 )
 
@@ -137,6 +139,17 @@ def test_m8b_config_locks_scope_frozen_validation_and_candidates() -> None:
     assert dep["pinned_packages"]["lifelines"] == "0.30.3"
     assert dep["blocked_packages_not_installed"] == {"tabpfn": None, "tabfm": None, "tabdpt": None}
     assert cfg["gpu_runtime"]["no_submission_output"] is True
+    assert cfg["gpu_runtime"]["default_kaggle_competition_data_root"] == "/kaggle/input/competitions/novartis-breastcancer"
+    assert cfg["gpu_runtime"]["kaggle_competition_data_root_aliases"] == []
+    gates = cfg["gpu_runtime"]["stage_gates"]
+    assert gates["stage_b_screen"]["requires_successful_applicable_gpu_preflight"] is True
+    for ph in ("stage_c_validation", "stage_d_robustness"):
+        assert gates[ph]["requires_explicit_authorization"] is True
+        assert gates[ph]["requires_stage_b_review"] is True
+        assert gates[ph]["authorization_reference_env"] == "M8B_AUTHORIZATION_REFERENCE"
+    assert cfg["validation"]["stage_d"]["clean_refit_prediction_max_abs_tolerance"] == 1e-3
+    assert cfg["validation"]["stage_d"]["clean_refit_ranking_spearman_min"] == 0.999
+    assert "deterministic_refit" in cfg["validation"]["stage_d"]["prediction_state_strategy"] or "deterministic per-component refit" in cfg["validation"]["stage_d"]["prediction_state_strategy"]
     assert cfg["gpu_runtime"]["require_cuda_for_research_notebooks"] is True
     assert cfg["result_bundle"]["private_oof_default"] is False
     assert len(select_stage_candidates(cfg, "stage_b_screen")) == 17
@@ -172,6 +185,15 @@ def test_m8b_config_rejects_contract_mutations() -> None:
     c = copy.deepcopy(cfg); c["gpu_runtime"]["no_runtime_pip_install"] = False; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["allow_cpu_fallback_for_gpu_notebooks"] = True; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["default_kaggle_competition_data_root"] = "/tmp/other"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["default_kaggle_competition_data_root"] = "/kaggle/input/competitions/novartisbreastcancer"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["kaggle_competition_data_root_aliases"] = ["/kaggle/input/competitions/novartisbreastcancer"]; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["stage_gates"]["stage_b_screen"]["requires_successful_applicable_gpu_preflight"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["stage_gates"]["stage_c_validation"]["requires_explicit_authorization"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["stage_gates"]["stage_d_robustness"]["requires_stage_b_review"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["stage_gates"].pop("stage_a_preflight"); mutations.append(c)
+    c = copy.deepcopy(cfg); c["validation"]["stage_d"]["clean_refit_prediction_max_abs_tolerance"] = 0.0; mutations.append(c)
+    c = copy.deepcopy(cfg); c["validation"]["stage_d"]["clean_refit_ranking_spearman_min"] = 1.5; mutations.append(c)
+    c = copy.deepcopy(cfg); c["validation"]["stage_d"]["prediction_state_strategy"] = "checkpoint reuse only"; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["kaggle_install_dependencies"] = c["gpu_runtime_dependencies"]["kaggle_install_dependencies"][:-1]; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["pinned_packages"]["torch"] = "2.16.0"; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime_dependencies"]["blocked_packages_not_installed"] = {}; mutations.append(c)
@@ -197,12 +219,11 @@ def test_runtime_paths_checkpoints_dependencies_and_guard(tmp_path: Path) -> Non
     assert info["test_paths_accessed"] is False
     info_default = resolve_competition_data_root(environ={}, default_root=str(root), alternate_roots=())
     assert info_default["source"] == "explicit_default_root"
-    info_alt = resolve_competition_data_root(
-        environ={}, default_root=str(tmp_path / "missing"), alternate_roots=(str(root),)
-    )
-    assert info_alt["alternate_spelling_used"] is True
     with pytest.raises(M8BRuntimeError):
         resolve_competition_data_root(environ={}, default_root=str(tmp_path / "missing"), alternate_roots=())
+    import inspect
+    from novartis_pfs.m8b import runtime as runtime_module
+    assert inspect.signature(runtime_module.resolve_competition_data_root).parameters["default_root"].default == "/kaggle/input/competitions/novartis-breastcancer"
     with pytest.raises(M8BRuntimeError):
         validate_training_only_data_root(tmp_path / "absent")
     # Guard rejects hidden-test paths without reading them.
@@ -290,6 +311,92 @@ def test_censoring_target_contracts_pseudo_and_ipcw_investigation() -> None:
         cross_fitted_ipcw_rmst_estimator(t, e, 730, weight_stabilization="stabilized_unsupported")
     with pytest.raises(M8BTargetError):
         cross_fitted_ipcw_rmst_estimator([1.0, 1.0, 1.0, 1.0], [0, 0, 0, 0], 2.0, n_folds=2)
+
+
+def _adversarial_survival_arrays(seed: int = 17, n_train: int = 120, n_val: int = 16) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    rng = np.random.default_rng(seed)
+    # Build plenty of at-risk/event support through horizon 730 and a wide event-time range.
+    t_train = np.concatenate([rng.uniform(1.0, 420.0, n_train // 3), rng.uniform(420.0, 1600.0, n_train - n_train // 3)])
+    e_train = np.ones(n_train, dtype=int)
+    e_train[n_train // 3 : n_train // 2] = 0
+    t_val = np.concatenate([rng.uniform(5.0, 300.0, n_val // 2), rng.uniform(300.0, 1400.0, n_val - n_val // 2)])
+    e_val = (rng.random(n_val) < 0.55).astype(int)
+    e_val[:3] = 1
+    return t_train, e_train, t_val, e_val
+
+
+def test_partition_local_pseudo_target_isolation_adversarial() -> None:
+    policy = {"min_at_risk_at_horizon": 50, "min_observed_events_at_or_before_horizon": 20, "horizon_must_be_strictly_positive": True}
+    horizon = 730.0
+    t_train, e_train, t_val, e_val = _adversarial_survival_arrays()
+    local = build_partition_local_pseudo_targets(
+        outer_time=np.concatenate([t_train, t_val]),
+        outer_event=np.concatenate([e_train, e_val]),
+        inner_train_time=t_train,
+        inner_train_event=e_train,
+        inner_val_time=t_val,
+        inner_val_event=e_val,
+        horizon_days=horizon,
+        support_policy=policy,
+    )
+    outer_pseudo = np.asarray(local["outer"]["pseudo"], dtype=float)
+    inner_train_pseudo = np.asarray(local["inner_train"]["pseudo"], dtype=float)
+    inner_val_pseudo = np.asarray(local["inner_val"]["pseudo"], dtype=float)
+    assert np.isfinite(outer_pseudo).all() and np.isfinite(inner_train_pseudo).all() and np.isfinite(inner_val_pseudo).all()
+    assert local["inner_validation_reference_is_frozen_inner_training_only"] is True
+    assert local["outer_validation_outcomes_used"] is False
+
+    # Adversarial 1: changing ALL inner-validation outcomes/times must not change outer or inner-training pseudo targets.
+    t_val_changed = t_val * 0.31 + 77.0
+    e_val_changed = 1 - e_val
+    local_changed = build_partition_local_pseudo_targets(
+        outer_time=np.concatenate([t_train, t_val_changed]),
+        outer_event=np.concatenate([e_train, e_val_changed]),
+        inner_train_time=t_train,
+        inner_train_event=e_train,
+        inner_val_time=t_val_changed,
+        inner_val_event=e_val_changed,
+        horizon_days=horizon,
+        support_policy=policy,
+    )
+    assert np.array_equal(np.asarray(local_changed["inner_train"]["pseudo"]), inner_train_pseudo)
+    # Outer pseudo for inner-training rows is independent of validation rows too (each outer pseudo uses its own outcome + other outer rows;
+    # changing validation rows changes the outer reference composition legitimately for outer pseudo, so test inner partition explicitly).
+    inner_again = build_candidate_pseudo_targets(t_train, e_train, horizon, policy)
+    assert np.array_equal(np.asarray(inner_again["pseudo"]), inner_train_pseudo)
+
+    # Adversarial 2: changing one validation patient's outcome/time must not change any other validation patient's add-one pseudo target.
+    index = 4
+    t_val_mut = t_val.copy()
+    e_val_mut = e_val.copy()
+    t_val_mut[index] = 11.0 if t_val[index] > 100.0 else 900.0
+    e_val_mut[index] = 1 - e_val[index]
+    val_mut = add_one_validation_pseudo_targets(t_train, e_train, t_val_mut, e_val_mut, horizon, policy)
+    mutated_pseudo = np.asarray(val_mut["pseudo"], dtype=float)
+    assert mutated_pseudo[index] != inner_val_pseudo[index]
+    others = [i for i in range(len(t_val)) if i != index]
+    assert np.array_equal(mutated_pseudo[others], inner_val_pseudo[others])
+    # Changing only index must leave frozen training-reference RMST unchanged.
+    assert val_mut["training_reference_rmst_days"] == local["inner_val"]["training_reference_rmst_days"]
+
+    # Brute-force mathematical oracle for add-one estimator.
+    from novartis_pfs.m8a.pseudo import kaplan_meier_rmst
+    rmst_train = float(kaplan_meier_rmst(t_train, e_train, horizon))
+    expected = []
+    for i in range(len(t_val)):
+        rmst_plus = float(kaplan_meier_rmst(np.append(t_train, t_val[i]), np.append(e_train, e_val[i]), horizon))
+        expected.append((len(t_train) + 1) * rmst_plus - len(t_train) * rmst_train)
+    assert np.allclose(inner_val_pseudo, np.asarray(expected), atol=1e-12, rtol=0.0)
+    assert local["inner_val"]["clipped"] is False
+    assert local["inner_val"]["uses_only_own_validation_outcome_plus_frozen_training_reference"] is True
+    assert local["inner_val"]["uses_other_validation_outcomes"] is False
+    assert local["inner_val"]["uses_outer_validation_outcomes"] is False
+
+    # Support gate failure must raise loudly and never substitute/clip.
+    with pytest.raises(M8BTargetError):
+        add_one_validation_pseudo_targets(t_train[:10], e_train[:10], t_val, e_val, horizon, policy)
+    with pytest.raises(M8BTargetError):
+        add_one_validation_pseudo_targets(t_train, e_train, t_val, e_val, 0.0, policy)
 
 
 def test_native_survival_math_blocks_and_presence_contracts() -> None:

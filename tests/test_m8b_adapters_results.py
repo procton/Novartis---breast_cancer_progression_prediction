@@ -43,48 +43,92 @@ CONFIG_PATH = REPO_ROOT / "configs" / "m8b_gpu_research.json"
 
 
 class FakeMitraBackend:
+    execution_mode = "in_process"
+    multi_query_strategy = "mock_single_call_fit_predict_many"
+
     def __init__(self) -> None:
         self.calls: list[dict] = []
+        self.fit_count = 0
+        self.release_count = 0
 
-    def zero_shot(self, checkpoint_dir, X_train, y_train, X_query, config, device, seed):
-        self.calls.append({"kind": "zero_shot", "n_train": len(X_train), "n_query": len(X_query), "seed": seed, "device": device})
-        return 1000.0 - 200.0 * np.asarray(X_query, dtype=float)[:, 0]
+    def fit_predict_zero_shot(self, checkpoint_dir, X_train, y_train, X_query_concat, config, device, seed):
+        self.fit_count += 1
+        self.calls.append({"kind": "zero_shot", "n_train": len(X_train), "n_query": len(X_query_concat), "seed": seed, "device": device})
+        return 1000.0 - 200.0 * np.asarray(X_query_concat, dtype=float)[:, 0]
 
-    def fine_tune(self, checkpoint_dir, X_train, y_train, X_inner_val, y_inner_val, X_query, config, device, seed):
+    def fit_predict_fine_tune(self, checkpoint_dir, X_train, y_train, X_inner_val, y_inner_val, X_query_concat, config, device, seed):
+        self.fit_count += 1
         self.calls.append(
             {
                 "kind": "fine_tune",
                 "n_train": len(X_train),
                 "n_val": len(X_inner_val),
-                "n_query": len(X_query),
+                "n_query": len(X_query_concat),
                 "seed": seed,
                 "device": device,
             }
         )
-        return 900.0 - 150.0 * np.asarray(X_query, dtype=float)[:, 0] + 1e-12 * seed
+        return 900.0 - 150.0 * np.asarray(X_query_concat, dtype=float)[:, 0] + 1e-12 * seed
+
+    def release_fitted(self, fitted=None) -> None:
+        self.release_count += 1
 
 
 class FakeTabICLBackend:
+    execution_mode = "in_process"
+    multi_query_strategy = "mock_explicit_initialize_fit_predict_many_release"
+
     def __init__(self) -> None:
         self.calls: list[dict] = []
+        self.initialize_count = 0
+        self.fit_count = 0
+        self.predict_count = 0
+        self.release_count = 0
 
-    def zero_shot(self, checkpoint_path, X_train, y_train, X_query, config, device, seed):
-        self.calls.append({"kind": "zero_shot", "n_train": len(X_train), "n_query": len(X_query), "n_estimators": config.get("n_estimators"), "seed": seed})
-        return 800.0 - 100.0 * np.asarray(X_query, dtype=float)[:, 0]
+    def initialize_zero_shot(self, checkpoint_path, config, device, seed):
+        self.initialize_count += 1
+        self.calls.append({"kind": "zero_shot_initialize", "n_estimators": config.get("n_estimators"), "seed": seed})
+        return {"kind": "zero_shot", "seed": seed, "n_estimators": config.get("n_estimators")}
 
-    def fine_tune(self, checkpoint_path, X_train, y_train, X_inner_val, y_inner_val, X_query, config, device, seed):
+    def fit_zero_shot(self, model, X_train, y_train):
+        self.fit_count += 1
+        self.calls.append({"kind": "zero_shot_fit", "n_train": len(X_train)})
+        model = dict(model)
+        model["fit_rows"] = len(X_train)
+        return model
+
+    def predict_zero_shot(self, model, X_query):
+        self.predict_count += 1
+        self.calls.append({"kind": "zero_shot_predict", "n_query": len(X_query)})
+        return 800.0 - 100.0 * np.asarray(X_query, dtype=float)[:, 0] + 1e-12 * int(model["seed"])
+
+    def initialize_fine_tune(self, checkpoint_path, config, device, seed):
+        self.initialize_count += 1
+        self.calls.append({"kind": "fine_tune_initialize", "seed": seed, "weight_decay": config.get("weight_decay")})
+        return {"kind": "fine_tune", "seed": seed, "weight_decay": config.get("weight_decay")}
+
+    def fit_fine_tune(self, model, X_train, y_train, X_inner_val, y_inner_val):
+        self.fit_count += 1
         self.calls.append(
             {
-                "kind": "fine_tune",
+                "kind": "fine_tune_fit",
                 "n_train": len(X_train),
                 "n_val": len(X_inner_val),
-                "n_query": len(X_query),
-                "seed": seed,
-                "device": device,
-                "weight_decay": config.get("weight_decay"),
+                "seed": int(model["seed"]),
             }
         )
-        return 700.0 - 80.0 * np.asarray(X_query, dtype=float)[:, 0] + 1e-9 * seed
+        model = dict(model)
+        model["fit_rows"] = len(X_train)
+        model["val_rows"] = len(X_inner_val)
+        return model
+
+    def predict_fine_tune(self, model, X_query):
+        self.predict_count += 1
+        self.calls.append({"kind": "fine_tune_predict", "seed": int(model["seed"]), "n_query": len(X_query)})
+        return 700.0 - 80.0 * np.asarray(X_query, dtype=float)[:, 0] + 1e-9 * int(model["seed"])
+
+    def release_fitted(self, fitted=None) -> None:
+        self.release_count += 1
 
 
 def _context(queries: dict | None = None) -> dict:
@@ -104,18 +148,31 @@ def test_mitra_adapters_contracts_sign_training_only_and_ensemble() -> None:
     fixture = make_synthetic_preflight_fixture()
     X_query = fixture["queries"]["clean"]["X"]
 
-    # Zero-shot: predicted RMST negated to risk; only full training context used.
+    # Zero-shot: predicted RMST negated to risk; one upstream fit/predict call regardless of query-case count.
     zb = FakeMitraBackend()
     cand = candidate_by_id(cfg, "MITRA_V2_ZEROSHOT_RMST730_COMPACT")
     adapter = MitraV2Adapter(cand, config=cfg, model_root=None, device="cuda", backend=zb, skip_asset_verification=True)
     result = adapter.predict_cases(_context())
     expected_risk = -(1000.0 - 200.0 * X_query[:, 0])
     assert np.allclose(result["case_predictions"]["clean"], expected_risk)
-    assert zb.calls[0]["kind"] == "zero_shot" and zb.calls[0]["n_train"] == len(fixture["full_train"]["X"])
+    assert zb.fit_count == 1 and zb.calls[0]["kind"] == "zero_shot"
+    assert zb.calls[0]["n_train"] == len(fixture["full_train"]["X"]) and zb.release_count == 1
     assert result["metadata"]["allow_auto_download"] is False and result["metadata"]["external_pretrained_weights_used"] is True
     assert result["metadata"]["offline_loading_required"] is True
+    assert result["metadata"]["fit_predict_lifecycle"]["fit_count"] == 1
+    assert result["resources"]["fit_count"] == 1
+    assert result["resources"]["timing_measurement_status"] == "TOTAL_WALL_AND_RELEASE_ONLY"
 
-    # Fine-tune: inner-training partition only; inner validation never the outer query.
+    # Fit count is independent of number of query cases (1 vs 5 query cases => exactly 1 fit).
+    one_query = {"clean": {"X": X_query, "presence": fixture["queries"]["clean"]["presence"]}}
+    zb_one = FakeMitraBackend()
+    adapter_one = MitraV2Adapter(cand, config=cfg, model_root=None, device="cuda", backend=zb_one, skip_asset_verification=True)
+    result_one = adapter_one.predict_cases(_context(one_query))
+    assert zb_one.fit_count == 1 and len(zb_one.calls) == 1
+    assert result_one["resources"]["fit_count"] == 1
+    assert np.allclose(result_one["case_predictions"]["clean"], expected_risk)
+
+    # Fine-tune: inner-training partition only; inner validation never the outer query; one fit call for all cases.
     fb = FakeMitraBackend()
     cand_ft = candidate_by_id(cfg, "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT")
     adapter_ft = MitraV2Adapter(cand_ft, config=cfg, model_root=None, device="cuda", backend=fb, skip_asset_verification=True)
@@ -124,6 +181,7 @@ def test_mitra_adapters_contracts_sign_training_only_and_ensemble() -> None:
     call = fb.calls[0]
     assert call["kind"] == "fine_tune" and call["n_train"] == len(fixture["inner_train"]["X"])
     assert call["n_val"] == len(fixture["inner_val"]["X"]) and call["n_query"] == len(X_query)
+    assert fb.fit_count == 1 and fb.release_count == 1
     assert np.allclose(result_ft["case_predictions"]["clean"], -(900.0 - 150.0 * X_query[:, 0]))
 
     # Missing inner split fails loudly.
@@ -132,7 +190,7 @@ def test_mitra_adapters_contracts_sign_training_only_and_ensemble() -> None:
     with pytest.raises(ModelAdapterError):
         adapter_ft.predict_cases(bad_ctx)
 
-    # Supported inference ensemble: equal weights, calls both components, no validation fitting.
+    # Supported inference ensemble: equal weights, one fit per component (2 total), no validation-fitted weights.
     eb = FakeMitraBackend()
     cand_ens = candidate_by_id(cfg, "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT")
     adapter_ens = MitraV2Adapter(cand_ens, config=cfg, model_root=None, device="cuda", backend=eb, skip_asset_verification=True)
@@ -142,6 +200,8 @@ def test_mitra_adapters_contracts_sign_training_only_and_ensemble() -> None:
     risk_ft = -(900.0 - 150.0 * X_query[:, 0])
     assert np.allclose(result_ens["case_predictions"]["clean"], 0.5 * risk_zs + 0.5 * risk_ft)
     assert [c["kind"] for c in eb.calls] == ["zero_shot", "fine_tune"]
+    assert eb.fit_count == 2 and eb.release_count == 2
+    assert result_ens["metadata"]["fit_predict_lifecycle"]["fit_count"] == 2
     assert len(result_ens["metadata"]["ensemble_components"]) == 2
     assert all(c["weight"] == 0.5 for c in result_ens["metadata"]["ensemble_components"])
 
@@ -168,36 +228,68 @@ def test_tabicl_adapters_estimators_seeds_bagging_and_inner_validation() -> None
         cand = candidate_by_id(cfg, cid)
         adapter = TabICLV2Adapter(cand, config=cfg, device="cuda", backend=fb, skip_asset_verification=True)
         res = adapter.predict_cases(_context())
-        assert fb.calls and fb.calls[0]["kind"] == "zero_shot"
-        assert fb.calls[0]["n_estimators"] == expected_n
+        assert fb.initialize_count == 1 and fb.fit_count == 1 and fb.predict_count == 1 and fb.release_count == 1
+        assert fb.calls[0]["kind"] == "zero_shot_initialize" and fb.calls[0]["n_estimators"] == expected_n
         assert np.allclose(res["case_predictions"]["clean"], -(800.0 - 100.0 * X_query[:, 0]))
         assert res["metadata"]["allow_auto_download"] is False
+        assert res["metadata"]["fit_predict_lifecycle"]["fit_count"] == 1
+        assert res["resources"]["fit_count"] == 1
+        assert res["resources"]["model_loading_seconds"] is not None
+        assert res["resources"]["fit_seconds"] is not None and res["resources"]["inference_seconds"] is not None
+        assert res["resources"]["release_seconds"] is not None
+        assert res["resources"]["timing_measurement_status"] == "SEPARATE_INIT_FIT_INFERENCE_RELEASE_MEASURED"
 
-    # Fine-tune multi-seed averaging; every fit uses inner-training rows and inner-validation rows only.
+    # Fit count independent of number of query cases (5 cases => still 1 initialize/fit, 5 predicts, 1 release).
+    fb_multi = FakeTabICLBackend()
+    cand = candidate_by_id(cfg, "TABICL_V2_PSEUDO_RMST730_COMPACT")
+    adapter_multi = TabICLV2Adapter(cand, config=cfg, device="cuda", backend=fb_multi, skip_asset_verification=True)
+    all_queries = dict(fixture["queries"])
+    res_multi = adapter_multi.predict_cases(_context(all_queries))
+    assert fb_multi.initialize_count == 1 and fb_multi.fit_count == 1 and fb_multi.release_count == 1
+    assert fb_multi.predict_count == len(all_queries)
+    assert len(res_multi["case_predictions"]) == len(all_queries)
+
+    # Fine-tune multi-seed averaging; one initialize/fit per seed (3 fits), all query cases predicted from each retained model.
     fb = FakeTabICLBackend()
     cand = candidate_by_id(cfg, "TABICL_V2_FINETUNE_RMST730_COMPACT")
     adapter = TabICLV2Adapter(cand, config=cfg, device="cuda", backend=fb, skip_asset_verification=True)
     ctx = _context({"clean": {"X": fixture["queries"]["clean"]["X"], "X_inner": fixture["queries"]["clean"]["X"]}})
     res = adapter.predict_cases(ctx)
-    assert len(fb.calls) == 3  # seeds [0,1,2], n_bags == 1
-    assert [c["seed"] for c in fb.calls] == [0, 1, 2]
-    assert all(c["n_train"] == len(fixture["inner_train"]["X"]) for c in fb.calls)
-    assert all(c["n_val"] == len(fixture["inner_val"]["X"]) for c in fb.calls)
+    assert len(fb.calls) > 0
+    assert fb.initialize_count == fb.fit_count == fb.release_count == 3  # seeds [0,1,2], n_bags == 1
+    assert fb.predict_count == 3
+    fit_calls = [c for c in fb.calls if c["kind"] == "fine_tune_fit"]
+    assert [c["seed"] for c in fit_calls] == [0, 1, 2]
+    assert all(c["n_train"] == len(fixture["inner_train"]["X"]) for c in fit_calls)
+    assert all(c["n_val"] == len(fixture["inner_val"]["X"]) for c in fit_calls)
     expected_mean_y = np.mean([700.0 - 80.0 * X_query[:, 0] + 1e-9 * s for s in (0, 1, 2)], axis=0)
     assert np.allclose(res["case_predictions"]["clean"], -expected_mean_y)
     assert res["metadata"]["finetune_seeds"] == [0, 1, 2]
     assert res["metadata"]["early_stopping_uses_inner_validation_only"] is True
+    assert res["metadata"]["fit_predict_lifecycle"]["fit_count"] == 3
+    assert res["metadata"]["fit_predict_lifecycle"]["predict_call_count"] == 3
 
-    # Bagged fine-tune: seeds [0,1] x 4 bags = 8 fits; each bag strictly subset of inner training rows.
+    # Bagged fine-tune: seeds [0,1] x 4 bags = 8 initialize/fit/release call pairs; each bag strictly subset of inner training rows.
     fb_bag = FakeTabICLBackend()
     cand_bag = candidate_by_id(cfg, "TABICL_V2_FINETUNE_BAGGED_RMST730_COMPACT")
     adapter_bag = TabICLV2Adapter(cand_bag, config=cfg, device="cuda", backend=fb_bag, skip_asset_verification=True)
     res_bag = adapter_bag.predict_cases(ctx)
-    assert len(fb_bag.calls) == 8
-    assert all(c["n_train"] < len(fixture["inner_train"]["X"]) for c in fb_bag.calls)
-    assert all(c["n_val"] == len(fixture["inner_val"]["X"]) for c in fb_bag.calls)
+    assert fb_bag.initialize_count == fb_bag.fit_count == fb_bag.release_count == 8
+    assert fb_bag.predict_count == 8
+    fit_calls_bag = [c for c in fb_bag.calls if c["kind"] == "fine_tune_fit"]
+    assert all(c["n_train"] < len(fixture["inner_train"]["X"]) for c in fit_calls_bag)
+    assert all(c["n_val"] == len(fixture["inner_val"]["X"]) for c in fit_calls_bag)
     assert res_bag["metadata"]["num_bag_folds"] == 4 and res_bag["metadata"]["predictive_fit_combinations"] == 8
+    assert res_bag["metadata"]["fit_predict_lifecycle"]["fit_count"] == 8
     assert np.isfinite(res_bag["case_predictions"]["clean"]).all()
+
+    # Multi-query-case count does not change fit count: 5 cases with bagged config still 8 fits, 40 predict calls, 8 releases.
+    fb_bag_multi = FakeTabICLBackend()
+    adapter_bag_multi = TabICLV2Adapter(cand_bag, config=cfg, device="cuda", backend=fb_bag_multi, skip_asset_verification=True)
+    res_bag_multi = adapter_bag_multi.predict_cases(_context({k: {"X": v["X"], "X_inner": v["X"]} for k, v in fixture["queries"].items()}))
+    assert fb_bag_multi.fit_count == 8 and fb_bag_multi.initialize_count == 8 and fb_bag_multi.release_count == 8
+    assert fb_bag_multi.predict_count == 8 * len(fixture["queries"])
+    assert len(res_bag_multi["case_predictions"]) == len(fixture["queries"])
 
     # Missing inner validation fails.
     no_inner = _context()
@@ -216,7 +308,18 @@ def test_native_adapter_fake_backend_and_cpu_adapter_dependency_failure() -> Non
         preds = {cid: -500.0 + 50.0 * qx[:, 0] for cid, (qx, _qp) in kwargs["query_matrices"].items()}
         return {
             "case_predictions": preds,
-            "metadata": {"seed_ensemble_rule": kwargs["config"]["seed_ensemble_rule"], "parameter_count": 1234},
+            "metadata": {
+                "seed_ensemble_rule": kwargs["config"]["seed_ensemble_rule"],
+                "parameter_count": 1234,
+                "model_loading_seconds": 0.01,
+                "fit_seconds": 0.2,
+                "inference_seconds": 0.03,
+                "release_seconds": 0.02,
+                "timing_measurement_status": "SEPARATE_MODEL_BUILD_FIT_INFERENCE_RELEASE_MEASURED",
+                "fit_count": 1,
+                "predict_call_count": len(kwargs["query_matrices"]),
+                "lifecycle": {"fit_count": 1, "predict_call_count": len(kwargs["query_matrices"])},
+            },
             "resources": {"wall_seconds": 0.5},
         }
 
@@ -257,20 +360,33 @@ def test_preflight_fake_adapters_and_blocked_exclusion() -> None:
     assert kinds == {"mitra_zero_shot", "mitra_finetune", "mitra_ensemble", "tabicl_zero_shot", "tabicl_finetune", "native_discrete_time"}
     assert all("BLOCKED" not in cfg["model_compliance"][c["family"]]["status"] for c in reps)
 
+    fake_backend = FakeMitraBackend()
     rec = run_preflight_for_candidate(
         candidate_by_id(cfg, "MITRA_V2_ZEROSHOT_RMST730_COMPACT"),
         cfg,
         model_root=None,
         device="cpu",
-        backend=FakeMitraBackend(),
+        backend=fake_backend,
         skip_asset_verification=True,
         check_cpu_parity=True,
     )
     assert rec["status"] == "PASS"
     assert rec["synthetic_only"] is True and rec["uses_real_patient_data"] is False
     assert rec["direction_spearman"] == pytest.approx(1.0)
-    assert rec["order_max_abs_diff"] == 0.0 and rec["repeat_max_abs_diff"] == 0.0
+    assert rec["query_invariance"]["query_order_max_abs_diff"] == 0.0
+    assert rec["query_invariance"]["batch_composition_max_abs_diff"] == 0.0
+    assert rec["query_invariance"]["same_fitted_state_query_case_count"] == 5
+    assert rec["independent_model_refit_reproducibility"]["independent_refit_max_abs_diff"] == 0.0
+    assert rec["checks"]["query_order_invariance"] is True
+    assert rec["checks"]["batch_composition_invariance"] is True
+    assert rec["checks"]["independent_model_refit_reproducibility"] is True
+    assert rec["checks"]["fit_predict_lifecycle_recorded"] is True
+    assert rec["resources"]["fit_count"] == 1
+    assert rec["gpu_memory_measurement_summary"]["status"] == "NOT_APPLICABLE_NON_CUDA_DEVICE"
+    # First call: Mittra zero-shot fit once; second call independent refit; CPU parity third fit. 3 fits total.
+    assert fake_backend.fit_count == 3
     assert rec["cpu_gpu_parity"]["status"] == "PASS"
+    # Fake backend with multiple query cases already proved one fit/predict call per component without refitting per case.
 
     blocked_result = run_preflight_for_candidate(
         cfg["blocked_candidate_configurations"][0], cfg, model_root=None, device="cpu", backend=None,
@@ -444,6 +560,12 @@ def test_campaign_bundle_validation_recomputes_aggregate_and_rejects_incomplete_
         "phase_status": "PASS",
         "budget": {"time_budget_seconds": 10, "wall_seconds_used": 1},
         "blocked_models": {},
+        "preflight_gate": {
+            "verified": True,
+            "preflight_bundle_file_sha256": "a" * 64,
+            "applicable_model_kinds": ["tabicl_zero_shot"],
+        },
+        "phase_authorization": {},
     }
     payload = build_result_bundle_payload(
         data,
@@ -472,6 +594,15 @@ def test_campaign_bundle_validation_recomputes_aggregate_and_rejects_incomplete_
     bad3["candidates"]["FAKE_STAGE_B"]["folds"][0]["split_fingerprint"] = "0" * 64
     with pytest.raises(ResultBundleError):
         validate_public_payload(bad3)
+    bad4 = json.loads(json.dumps(payload))
+    bad4["preflight_gate"] = {}
+    with pytest.raises(ResultBundleError):
+        validate_public_payload(bad4)
+    bad5 = json.loads(json.dumps(payload))
+    bad5["campaign_phase"] = "stage_c_validation"
+    bad5["phase_authorization"] = {}
+    with pytest.raises(ResultBundleError):
+        validate_public_payload(bad5)
 
 
 def test_isolated_cpu_survival_adapters_smoke_if_env_present(tmp_path: Path) -> None:
