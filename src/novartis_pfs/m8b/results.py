@@ -220,6 +220,13 @@ def _validate_candidate_record(cid: str, cand: Mapping[str, Any], phase: str) ->
                 raise ResultBundleError(f"Preflight candidate {cid}: PASS requires all checks true")
             if cand.get("synthetic_only") is not True or cand.get("uses_real_patient_data") is not False:
                 raise ResultBundleError(f"Preflight candidate {cid}: must be synthetic-only")
+            parity = cand.get("cpu_gpu_training_parity")
+            if not isinstance(parity, Mapping):
+                parity = cand.get("cpu_gpu_parity")
+            if not isinstance(parity, Mapping) or parity.get("status") != "NOT_EVALUATED_GPU_ONLY":
+                raise ResultBundleError(
+                    f"Preflight candidate {cid}: PASS requires explicit CPU/GPU training parity status NOT_EVALUATED_GPU_ONLY"
+                )
 
 
 def _validate_bundle_type_specific(payload: Mapping[str, Any]) -> None:

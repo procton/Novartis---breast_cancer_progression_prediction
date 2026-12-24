@@ -1455,6 +1455,81 @@ def _candidate_summary(
     return out
 
 
+def assess_stage_b_first_fold_runtime_feasibility(
+    first_fold_record: Mapping[str, Any],
+    *,
+    time_budget_seconds: float | None,
+    elapsed_seconds: float,
+    stage_cap_seconds: float,
+    fold_count: int = 5,
+) -> dict[str, Any]:
+    """Assess Stage B runtime feasibility after the persisted first frozen fold.
+
+    This is a deliberately crude linear single-fold anchor, not a promise.
+    Projection alone never skips remaining folds; actual wall-budget enforcement
+    continues to yield RESUMABLE_BUDGET_STOP when exhausted.
+    """
+
+    def _num(key: str) -> float | None:
+        value = first_fold_record.get(key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and np.isfinite(float(value)):
+            return float(value)
+        return None
+
+    wall = _num("total_wall_seconds")
+    if wall is None:
+        wall = _num("runtime_seconds")
+    if wall is None:
+        wall = _num("wall_seconds")
+    fold_count = int(fold_count)
+    remaining_folds = max(0, fold_count - 1)
+    telemetry_available = wall is not None and wall >= 0.0
+    projected_total = float(wall * fold_count) if telemetry_available else None
+    projected_remaining = float(wall * remaining_folds) if telemetry_available else None
+    reference_budget = float(time_budget_seconds) if time_budget_seconds is not None else float(stage_cap_seconds)
+    remaining_budget = max(0.0, reference_budget - float(max(0.0, elapsed_seconds)))
+    within_remaining = (
+        bool(projected_remaining <= remaining_budget) if projected_remaining is not None else None
+    )
+    within_reference = (
+        bool((projected_total is not None) and projected_total <= reference_budget)
+        if projected_total is not None
+        else None
+    )
+    if not telemetry_available:
+        status = "INSUFFICIENT_TELEMETRY"
+    elif within_remaining is True:
+        status = "FEASIBLE_WITHIN_REMAINING_BUDGET"
+    elif within_remaining is False:
+        status = "PROJECTED_TO_EXCEED_REMAINING_BUDGET_CONTINUING_UNTIL_ACTUAL_BUDGET_EXHAUSTED"
+    else:
+        status = "MEASURED_ONLY"
+    return {
+        "status": status,
+        "first_fold_wall_seconds": wall,
+        "first_fold_telemetry_available": bool(telemetry_available),
+        "first_fold_checkpoint_reused": bool(first_fold_record.get("checkpoint_reused", False)),
+        "fold_count": fold_count,
+        "remaining_fold_count": remaining_folds,
+        "projected_total_five_fold_wall_seconds": projected_total,
+        "projected_remaining_four_folds_wall_seconds": projected_remaining,
+        "configured_time_budget_seconds": float(time_budget_seconds) if time_budget_seconds is not None else None,
+        "reference_budget_seconds_used": reference_budget,
+        "elapsed_stage_seconds_after_first_fold": float(elapsed_seconds),
+        "remaining_budget_seconds_after_first_fold": float(remaining_budget),
+        "projected_remaining_folds_within_remaining_budget": within_remaining,
+        "projected_five_folds_within_reference_budget": within_reference,
+        "assessed_after_first_fold_result_and_resources_persisted": True,
+        "continue_remaining_folds_until_actual_budget_exhausted": True,
+        "note": "Crude linear projection from measured first frozen fold only; not a runtime guarantee and never a reason to skip remaining folds except actual configured wall-budget exhaustion.",
+    }
+
+
+def _stage_b_progress_path(checkpoint_root: Path, phase: str, candidate_id: str) -> Path:
+    safe = "".join(ch if (ch.isalnum() or ch in "._-") else "_" for ch in str(candidate_id))
+    return Path(checkpoint_root) / "progress" / str(phase) / f"{safe}.json"
+
+
 def _run_stage_bc(
     *,
     protocol: FrozenResearchProtocol,
@@ -1493,6 +1568,29 @@ def _run_stage_bc(
         fold_records: list[dict[str, Any]] = []
         candidate_failed = False
         pending_folds = 0
+        first_fold_assessment: dict[str, Any] | None = None
+        stage_progress_path = _stage_b_progress_path(checkpoint_root, phase, cid) if phase == "stage_b_screen" else None
+
+        def _persist_progress(status_label: str, *, assessment: dict[str, Any] | None = None, error: Mapping[str, Any] | None = None) -> None:
+            if phase != "stage_b_screen" or stage_progress_path is None:
+                return
+            payload = {
+                "schema_version": "m8b-stage-b-candidate-progress-v1",
+                "phase": phase,
+                "candidate_id": cid,
+                "config_sha256": config_sha,
+                "runtime_profile_id": config["gpu_runtime_dependencies"]["runtime_profile_id"],
+                "runtime_profile_version": config["gpu_runtime_dependencies"]["runtime_profile_version"],
+                "fold_order": [[int(ss), int(ff)] for ss, ff in folds],
+                "status": status_label,
+                "completed_fold_count": len(fold_records),
+                "completed_folds": [dict(r) for r in fold_records],
+                "first_fold_result_and_resources_persisted_immediately": bool(fold_records),
+                "first_fold_runtime_feasibility": dict(assessment) if assessment is not None else None,
+                "failure": dict(error) if error is not None else None,
+            }
+            _atomic_write_json(stage_progress_path, payload)
+
         for idx, (seed, fold) in enumerate(folds):
             try:
                 rep = prepare_fold_representation(protocol, base_store, cand, seed, fold, raw_cache)
@@ -1524,6 +1622,17 @@ def _run_stage_bc(
                         **_resource_fold_fields(existing.get("resources", {}), device),
                     }
                     fold_records.append(rec)
+                    if idx == 0 and phase == "stage_b_screen":
+                        first_fold_assessment = assess_stage_b_first_fold_runtime_feasibility(
+                            rec,
+                            time_budget_seconds=time_budget_seconds,
+                            elapsed_seconds=time.perf_counter() - started_at,
+                            stage_cap_seconds=float(config["gpu_runtime"]["target_conservative_stage_wall_seconds"]),
+                            fold_count=len(folds),
+                        )
+                        _persist_progress("IN_PROGRESS", assessment=first_fold_assessment)
+                    else:
+                        _persist_progress("IN_PROGRESS", assessment=first_fold_assessment)
                     continue
                 if time_budget_seconds is not None and (time.perf_counter() - started_at) >= float(time_budget_seconds):
                     budget_exhausted = True
@@ -1583,6 +1692,17 @@ def _run_stage_bc(
                         **_resource_fold_fields(resources, device),
                     }
                 )
+                if idx == 0 and phase == "stage_b_screen":
+                    first_fold_assessment = assess_stage_b_first_fold_runtime_feasibility(
+                        fold_records[-1],
+                        time_budget_seconds=time_budget_seconds,
+                        elapsed_seconds=time.perf_counter() - started_at,
+                        stage_cap_seconds=float(config["gpu_runtime"]["target_conservative_stage_wall_seconds"]),
+                        fold_count=len(folds),
+                    )
+                    _persist_progress("IN_PROGRESS", assessment=first_fold_assessment)
+                else:
+                    _persist_progress("IN_PROGRESS", assessment=first_fold_assessment)
             except ResearchProtocolError:
                 raise
             except Exception as exc:
@@ -1597,6 +1717,7 @@ def _run_stage_bc(
                 }
                 pending_folds = len(folds) - len(fold_records)
                 resume_counts["pending_fold_count"] += pending_folds
+                _persist_progress("FAILED", assessment=first_fold_assessment, error=failures[cid])
                 break
         if candidate_failed:
             status = "FAILED"
@@ -1613,6 +1734,18 @@ def _run_stage_bc(
             "computed_new_folds_this_run": resume_counts["computed_new_folds"],
             "reused_checkpoints_this_run": resume_counts["reused_checkpoints"],
         }
+        if phase == "stage_b_screen":
+            extra_depth.update(
+                {
+                    "first_fold_first_persistence_policy": True,
+                    "first_fold_result_persisted_before_remaining_folds": bool(first_fold_assessment is not None),
+                    "first_fold_runtime_feasibility": (
+                        dict(first_fold_assessment) if first_fold_assessment is not None else None
+                    ),
+                    "incremental_fold_progress_persisted_immediately": True,
+                }
+            )
+            _persist_progress(status, assessment=first_fold_assessment, error=failures.get(cid))
         candidate_records[cid] = _candidate_summary(
             cand, fold_records, folds, stage=stage_label, status=status, extra=extra_depth
         )
@@ -1625,6 +1758,9 @@ def _run_stage_bc(
         "budget_stop": bool(resume_counts["budget_stop"] or budget_exhausted),
         "runtime_install_or_download_performed": False,
         "test_data_accessed": False,
+        "first_fold_first_persistence_enabled": bool(phase == "stage_b_screen"),
+        "first_fold_result_and_resources_persisted_immediately": bool(phase == "stage_b_screen"),
+        "incremental_candidate_progress_persisted": bool(phase == "stage_b_screen"),
     }
     aggregate = {
         "stage": stage_label,
@@ -2286,74 +2422,124 @@ def verify_preflight_execution_gate(
         raise ResearchProtocolError(
             "Stage A preflight model asset resolution records do not certify verified symlinks for all three approved files."
         )
-    selected = select_stage_candidates(config, phase)
+    selected_all = select_stage_candidates(config, phase)
+    requested: list[str] | None = None
     if candidate_ids is not None:
         requested = [str(x) for x in candidate_ids]
-        allowed = {c["candidate_id"] for c in selected}
+        allowed = {str(c["candidate_id"]) for c in selected_all}
         bad = [cid for cid in requested if cid not in allowed]
         if bad:
             raise ResearchProtocolError(f"Candidate IDs not predeclared for {phase}: {bad}")
-        selected = [c for c in selected if c["candidate_id"] in set(requested)]
-    required_kinds = sorted({str(c["model_kind"]) for c in selected})
-    # Map each required model kind to its representative predeclared candidate ID.
-    rep_by_kind: dict[str, str] = {}
-    active = list(selected)
-    active.extend(c for c in config["candidates"] if c.get("included_in_gpu_notebook") is True and c not in selected)
-    for cand in active:
-        rep_by_kind.setdefault(str(cand["model_kind"]), str(cand["candidate_id"]))
+        selected = [c for c in selected_all if str(c["candidate_id"]) in set(requested)]
+    else:
+        selected = list(selected_all)
     candidates_by_id = {str(c["candidate_id"]): c for c in config["candidates"]}
     preflight_candidates = payload.get("candidates", {})
     if not isinstance(preflight_candidates, Mapping):
         raise ResearchProtocolError("Stage A preflight bundle missing candidates mapping")
-    pass_by_kind: dict[str, dict[str, Any]] = {}
-    for cid, rec in preflight_candidates.items():
-        if not isinstance(rec, Mapping) or rec.get("status") != "PASS":
-            continue
-        checks = rec.get("checks", {})
-        if not isinstance(checks, Mapping) or not checks or not all(bool(v) for v in checks.values()):
-            continue
-        if rec.get("synthetic_only") is not True or rec.get("uses_real_patient_data") is not False:
-            continue
-        kind = str(rec.get("model_kind") or candidates_by_id.get(str(cid), {}).get("model_kind", ""))
-        if kind:
-            pass_by_kind.setdefault(kind, {"preflight_candidate_id": str(cid), "record": dict(rec)})
-    missing_kinds = [k for k in required_kinds if k not in pass_by_kind]
-    if missing_kinds:
-        raise ResearchProtocolError(
-            f"Stage A preflight bundle has no PASS record for applicable Stage B model kinds: {missing_kinds}"
-        )
-    checkpoint_checks: dict[str, Any] = {}
     fps = payload.get("checkpoint_fingerprints", {})
-    for kind in required_kinds:
-        rep_cid = rep_by_kind.get(kind)
-        rep_cand = candidates_by_id.get(str(rep_cid), {})
-        family = str(rep_cand.get("family", ""))
-        record = pass_by_kind[kind]["record"]
-        resources = record.get("resources", {})
-        status_mem = str(resources.get("gpu_memory_measurement_status", ""))
-        if "MEASURED" not in status_mem:
-            raise ResearchProtocolError(f"Stage A preflight for model kind {kind} lacks measured GPU memory telemetry")
-        if family in {"mitra_v2", "tabicl_v2"}:
-            pf_cid = pass_by_kind[kind]["preflight_candidate_id"]
-            fp = fps.get(pf_cid, {}) if isinstance(fps, Mapping) else {}
-            ck = fp.get("checkpoint", {}) if isinstance(fp, Mapping) else {}
+    checkpoint_checks: dict[str, Any] = {}
+    candidate_eligibility: dict[str, Any] = {}
+    eligible_candidates: list[dict[str, Any]] = []
+    eligible_ids: list[str] = []
+    ineligible_ids: list[str] = []
+    for cand in selected:
+        cid = str(cand["candidate_id"])
+        kind = str(cand["model_kind"])
+        family = str(cand.get("family", ""))
+        eligibility: dict[str, Any] = {"candidate_id": cid, "model_kind": kind, "eligible": False, "reason": None}
+        rec = preflight_candidates.get(cid)
+        reason: str | None = None
+        if not isinstance(rec, Mapping):
+            reason = "missing_candidate_preflight_record"
+        elif str(rec.get("candidate_id", cid)) != cid:
+            reason = "candidate_id_mismatch_in_preflight_record"
+        elif rec.get("status") != "PASS":
+            reason = f"candidate_preflight_status_{rec.get('status')}"
+        else:
+            checks = rec.get("checks", {})
+            if not isinstance(checks, Mapping) or not checks or not all(bool(v) for v in checks.values()):
+                reason = "candidate_preflight_checks_failed"
+            elif rec.get("synthetic_only") is not True or rec.get("uses_real_patient_data") is not False:
+                reason = "candidate_preflight_not_synthetic_only"
+            elif str(rec.get("model_kind", kind)) != kind:
+                reason = "candidate_preflight_model_kind_mismatch"
+            elif str(rec.get("device", "")).strip() != "cuda" and str(rec.get("device", "")).strip() != "cuda:0":
+                reason = "candidate_preflight_device_not_cuda"
+            else:
+                resources = rec.get("resources", {})
+                status_mem = str(resources.get("gpu_memory_measurement_status", "")) if isinstance(resources, Mapping) else ""
+                parity = rec.get("cpu_gpu_training_parity")
+                if not isinstance(parity, Mapping):
+                    parity = rec.get("cpu_gpu_parity")
+                if not isinstance(parity, Mapping) or parity.get("status") != "NOT_EVALUATED_GPU_ONLY":
+                    reason = "missing_explicit_not_evaluated_gpu_only_training_parity"
+                elif "MEASURED" not in status_mem:
+                    reason = "missing_measured_gpu_memory_telemetry"
+        if reason is None:
             expected_sha = None
-            if family == "mitra_v2":
-                if str(rep_cand.get("model_kind")) == "mitra_ensemble":
-                    comps = rep_cand.get("model_config", {}).get("components", [])
+            if family in {"mitra_v2", "tabicl_v2"}:
+                if kind == "mitra_ensemble":
+                    comps = cand.get("model_config", {}).get("components", [])
                     if comps:
                         expected_sha = comps[0].get("model_config", {}).get("checkpoint_sha256")
                 else:
-                    expected_sha = rep_cand.get("model_config", {}).get("checkpoint_sha256")
-            else:
-                expected_sha = rep_cand.get("model_config", {}).get("checkpoint_sha256")
-            if expected_sha is not None and ck.get("sha256") != expected_sha:
-                raise ResearchProtocolError(
-                    f"Stage A preflight checkpoint fingerprint for {kind} does not match locked checkpoint SHA-256"
-                )
-            checkpoint_checks[kind] = {"preflight_candidate_id": pf_cid, "checkpoint_sha256": ck.get("sha256"), "expected_sha256": expected_sha}
+                    expected_sha = cand.get("model_config", {}).get("checkpoint_sha256")
+            fp = fps.get(cid, {}) if isinstance(fps, Mapping) else {}
+            ck = fp.get("checkpoint", {}) if isinstance(fp, Mapping) else {}
+            if expected_sha is not None:
+                if not isinstance(ck, Mapping) or ck.get("sha256") is None:
+                    reason = "missing_checkpoint_fingerprint_in_preflight_bundle"
+                elif ck.get("sha256") != expected_sha:
+                    reason = "checkpoint_fingerprint_mismatch"
+            checkpoint_checks[cid] = {
+                "preflight_candidate_id": cid,
+                "model_kind": kind,
+                "checkpoint_sha256": ck.get("sha256") if isinstance(ck, Mapping) else None,
+                "expected_sha256": expected_sha,
+                "external_checkpoint_required": bool(family in {"mitra_v2", "tabicl_v2"}),
+            }
+        if reason is None:
+            eligibility.update(
+                {
+                    "eligible": True,
+                    "preflight_record_candidate_id": cid,
+                    "evidence_reused_from_candidate_id": rec.get("evidence_reused_from_candidate_id"),
+                    "component_evidence_reused": bool(rec.get("component_evidence_reused", False)),
+                    "checkpoint_fingerprint_verified": True,
+                }
+            )
+            eligible_candidates.append(dict(cand))
+            eligible_ids.append(cid)
         else:
-            checkpoint_checks[kind] = {"preflight_candidate_id": pass_by_kind[kind]["preflight_candidate_id"], "external_checkpoint_required": False}
+            eligibility["reason"] = reason
+            ineligible_ids.append(cid)
+        candidate_eligibility[cid] = eligibility
+    if requested is not None:
+        bad_requested = [cid for cid in requested if not candidate_eligibility.get(cid, {}).get("eligible")]
+        if bad_requested:
+            details = {cid: candidate_eligibility.get(cid, {}).get("reason") for cid in bad_requested}
+            raise ResearchProtocolError(
+                "Stage A preflight bundle lacks candidate-level PASS eligibility for requested Stage B candidates: "
+                f"{details}. Unverified, failed, blocked or excluded candidates are never admitted."
+            )
+    if not eligible_candidates:
+        raise ResearchProtocolError(
+            "Stage A preflight bundle has no eligible PASS candidate-level records for Stage B; "
+            f"candidate eligibility: {candidate_eligibility}"
+        )
+    required_kinds = sorted({str(c["model_kind"]) for c in eligible_candidates})
+    preflight_candidate_by_candidate_id = {
+        str(cid): str(cid) for cid in eligible_ids
+    }
+    preflight_candidate_by_model_kind: dict[str, str] = {}
+    for cand in eligible_candidates:
+        preflight_candidate_by_model_kind.setdefault(str(cand["model_kind"]), str(cand["candidate_id"]))
+    checkpoint_checks_by_model_kind: dict[str, Any] = {}
+    for cand in eligible_candidates:
+        checkpoint_checks_by_model_kind.setdefault(
+            str(cand["model_kind"]), checkpoint_checks.get(str(cand["candidate_id"]))
+        )
     return {
         "verified": True,
         "phase": phase,
@@ -2362,12 +2548,18 @@ def verify_preflight_execution_gate(
         "preflight_payload_sha256": payload_digest(payload),
         "config_sha256": payload.get("config_sha256"),
         "applicable_model_kinds": required_kinds,
-        "preflight_candidate_by_model_kind": {k: v["preflight_candidate_id"] for k, v in pass_by_kind.items() if k in required_kinds},
+        "eligible_candidate_ids": eligible_ids,
+        "skipped_unverified_candidate_ids": ineligible_ids,
+        "partial_candidate_eligibility": bool(ineligible_ids),
+        "candidate_eligibility": candidate_eligibility,
+        "preflight_candidate_by_candidate_id": preflight_candidate_by_candidate_id,
+        "preflight_candidate_by_model_kind": preflight_candidate_by_model_kind,
         "gpu_environment": dict(gpu_env),
         "checkpoint_fingerprint_checks": checkpoint_checks,
+        "checkpoint_fingerprint_checks_by_model_kind": checkpoint_checks_by_model_kind,
+        "candidate_level_preflight_required": True,
         "verified_at_runtime_without_internet_or_submission": True,
     }
-
 
 def _sha256_file_path(path: str | Path) -> str:
     digest = hashlib.sha256()
@@ -2468,8 +2660,32 @@ def run_research_phase(
         if bad:
             raise ResearchProtocolError(f"Candidate IDs not predeclared for {phase}: {bad}")
         candidates = [c for c in candidates if c["candidate_id"] in set(requested)]
+    preflight_skipped_records: dict[str, Any] = {}
+    if phase == "stage_b_screen":
+        eligible_from_gate = set(str(x) for x in (preflight_gate or {}).get("eligible_candidate_ids", []))
+        eligible_candidates = []
+        for cand in candidates:
+            cid = str(cand["candidate_id"])
+            if cid in eligible_from_gate:
+                eligible_candidates.append(cand)
+            else:
+                gate_entry = (preflight_gate or {}).get("candidate_eligibility", {}).get(cid, {})
+                preflight_skipped_records[cid] = {
+                    "candidate_id": cid,
+                    "family": cand.get("family"),
+                    "model_kind": cand.get("model_kind"),
+                    "feature_representation": cand.get("feature_representation"),
+                    "stage": "B",
+                    "status": "SKIPPED",
+                    "skip_reason": "candidate_not_eligible_in_stage_a_preflight",
+                    "preflight_ineligibility_reason": gate_entry.get("reason"),
+                    "folds": [],
+                    "fold_count_completed": 0,
+                    "note": "Unverified, failed, blocked or excluded candidate was never admitted to Stage B execution.",
+                }
+        candidates = eligible_candidates
     if not candidates:
-        raise ResearchProtocolError(f"No predeclared candidates available for {phase}")
+        raise ResearchProtocolError(f"No eligible predeclared candidates available for {phase}")
     base_store = load_training_only_feature_bases(protocol, data_root)
     ckpt_root = Path(checkpoint_root)
     ckpt_root.mkdir(parents=True, exist_ok=True)
@@ -2517,17 +2733,30 @@ def run_research_phase(
             started_at=started,
             refresh=refresh,
         )
+    if preflight_skipped_records:
+        candidate_records = {**preflight_skipped_records, **candidate_records}
+        metainfo["resume_status"]["preflight_skipped_candidate_ids"] = sorted(preflight_skipped_records)
+        metainfo["aggregate"]["preflight_skipped_candidate_count"] = len(preflight_skipped_records)
     resume_status = metainfo["resume_status"]
-    phase_ok = all(rec.get("status") == "PASS" for rec in candidate_records.values())
+    executed_records = [
+        rec for rec in candidate_records.values() if rec.get("status") != "SKIPPED"
+    ]
+    phase_ok = all(rec.get("status") == "PASS" for rec in executed_records)
     if resume_status.get("budget_stop"):
         phase_status = "RESUMABLE_BUDGET_STOP"
+        phase_status_reason = "configured_wall_budget_reached"
     elif failures or not phase_ok:
         phase_status = "PARTIAL"
+        phase_status_reason = "executed_candidate_failure_or_incomplete"
+    elif preflight_skipped_records:
+        phase_status = "PARTIAL"
+        phase_status_reason = "all_eligible_candidates_complete_unverified_candidates_skipped"
     else:
         phase_status = "PASS"
+        phase_status_reason = "all_selected_candidates_complete_and_preflight_eligible"
     failures_payload = dict(failures)
     for cid, rec in candidate_records.items():
-        if rec.get("status") not in {"PASS"}:
+        if rec.get("status") not in {"PASS", "SKIPPED"}:
             failures_payload.setdefault(
                 cid,
                 {
@@ -2553,6 +2782,8 @@ def run_research_phase(
         "preflight_gate": preflight_gate,
         "phase_authorization": phase_authorization,
         "phase_status": phase_status,
+        "phase_status_reason": phase_status_reason,
+        "preflight_skipped_candidate_ids": sorted(preflight_skipped_records),
         "budget": {
             "time_budget_seconds": time_budget_seconds,
             "wall_seconds_used": float(time.perf_counter() - started),
@@ -2563,6 +2794,8 @@ def run_research_phase(
             "Hidden test inputs were never accessed by the research protocol.",
             "Public result bundle contains aggregate metrics only; private patient-level checkpoints stay in checkpoint_root.",
             "Outer-validation outcomes only score locked predictions; no outcome-based tuning.",
+            "Stage B admits only candidate-level PASS Stage A preflight records; unverified/failed/blocked candidates are skipped and never executed.",
+            "Stage B persists each frozen fold result and resource telemetry immediately; first fold is persisted and runtime feasibility assessed before remaining folds.",
         ],
     }
 

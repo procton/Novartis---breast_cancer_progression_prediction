@@ -1,4 +1,25 @@
 {
+  "accelerated_screening_policy": {
+    "assess_runtime_feasibility_after_first_fold": true,
+    "avoid_unnecessary_gpu_idle_between_preflight_and_screening": true,
+    "candidate_priority_families": [
+      "tabicl_v2",
+      "mitra_v2_finetune_eligible",
+      "native_censoring_survival"
+    ],
+    "continue_remaining_four_folds_for_eligible_candidates": true,
+    "first_frozen_fold_first": true,
+    "frozen_stage_b_outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "frozen_stage_b_repeat_seed": 2027,
+    "persist_first_fold_result_and_resource_measurements": true,
+    "preserve_frozen_splits_and_outcome_isolation": true
+  },
   "additional_kaggle_install_dependencies": [
     "mitra-finetune==0.3.0",
     "autogluon.tabular[mitra]==1.6.4",
@@ -112,7 +133,7 @@
     "Tesla T4 compatibility does not require BF16 or FlashAttention; GPU tensor execution is verified on CUDA and the profile records runtime BF16 support without requiring it.",
     "Do not assume the local CPU torch 2.16.0+cpu or local accepted .venv numpy 2.5.5 environment exists on Kaggle; local .venv remains unchanged and is not the Kaggle runtime profile."
   ],
-  "config_sha256": "6a08c1f305230bd0a9a51f12980697bf3938048bd5244f148f1751de80b66f16",
+  "config_sha256": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
   "date": "2026-12-24",
   "fresh_process_import_diagnostics": {
     "description": "Spawn a fresh Python interpreter, import every required direct module, report distribution metadata and module __version__ separately, verify CUDA availability and run a real CUDA tensor operation; catches post-kernel-restart import failures.",
@@ -131,19 +152,25 @@
     "approved_checksum_verified_pretrained_checkpoints_only": true,
     "automatic_model_asset_resolution_required_in_preflight": true,
     "blocked_models_never_downloaded_or_executed": true,
+    "candidate_level_preflight_eligibility_required": true,
     "checkpoint_runtime_profile_invalidation": true,
+    "cpu_gpu_training_parity_status": "NOT_EVALUATED_GPU_ONLY",
     "encoded_modules_or_dynamic_source_reconstruction_prohibited": true,
     "exact_default_competition_data_root": "/kaggle/input/competitions/novartis-breastcancer",
     "fresh_process_import_diagnostics_required_in_preflight": true,
+    "gpu_only_preflight_no_independent_cpu_training": true,
     "internet_access_prohibited": true,
     "legacy_alternate_data_root_aliases": [],
     "local_data_root_override_env": "M8B_DATA_ROOT",
     "native_runtime_packages_not_replaced": true,
+    "partial_candidate_eligibility_allowed": true,
     "plain_human_readable_python_notebooks": true,
     "research_notebooks_must_not_access_competition_test_cohort_or_create_submission_file": true,
     "runtime_profile_id": "m8b-kaggle-native-python313-torch211-cu130-v1",
     "stage_a_preflight_required_before_stage_b": true,
-    "stage_c_and_stage_d_require_explicit_architect_owner_authorization_after_stage_b_review": true
+    "stage_b_first_fold_result_and_resources_persisted_immediately": true,
+    "stage_c_and_stage_d_require_explicit_architect_owner_authorization_after_stage_b_review": true,
+    "unverified_failed_blocked_candidates_never_admitted": true
   },
   "kaggle_native_package_names_protected": [
     "numpy",
@@ -289,6 +316,14 @@
     "scipy": "1.16.3",
     "torch": "2.11.0+cu130"
   },
+  "native_survival_preflight_policy": {
+    "independent_cross_device_training_sensitivity_separate_from_inference_parity": true,
+    "independent_cross_device_training_sensitivity_status": "NOT_EVALUATED_GPU_ONLY",
+    "observed_historical_independent_training_failure_evidence_preserved": true,
+    "same_fitted_state_cpu_gpu_inference_parity_required": true,
+    "same_fitted_state_parity_uses_identical_learned_parameters": true,
+    "standardized_lifecycle_metadata_key": "fit_predict_lifecycle"
+  },
   "pinned_packages": {
     "autogluon.tabular": "1.6.4",
     "lifelines": "0.30.3",
@@ -300,6 +335,19 @@
     "tabarena": "0.1.0",
     "tabicl": "2.2.1",
     "torch": "2.11.0+cu130"
+  },
+  "preflight_execution_policy": {
+    "admit_unverified_blocked_or_failed_candidates": false,
+    "candidate_level_results": true,
+    "cpu_gpu_training_parity_status": "NOT_EVALUATED_GPU_ONLY",
+    "gpu_only_preflight": true,
+    "independent_cpu_foundation_training_removed": true,
+    "partial_candidate_eligibility_allowed": true,
+    "persist_candidate_evidence_immediately": true,
+    "preserve_cuda_verification_finite_predictions_same_device_reproducibility_risk_direction_query_invariance": true,
+    "resume_completed_candidate_evidence": true,
+    "retrain_ensemble_components_solely_for_deterministic_aggregation": false,
+    "reuse_valid_candidate_and_component_evidence": true
   },
   "python_requires": ">=3.13,<3.14",
   "python_version_series": "3.13",

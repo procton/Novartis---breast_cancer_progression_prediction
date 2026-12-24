@@ -105,6 +105,7 @@ def _write_test_preflight_bundle(
     *,
     model_kinds: Sequence[str] = ("tabicl_zero_shot",),
     checkpoint_shas: Mapping[str, str] | None = None,
+    status_by_candidate: Mapping[str, str] | None = None,
 ) -> tuple[Path, Path]:
     config_by_kind: dict[str, dict] = {}
     for cand in config["candidates"]:
@@ -123,26 +124,39 @@ def _write_test_preflight_bundle(
             if checkpoint_shas is not None
             else mc.get("checkpoint_sha256", "a" * 64 if "mitra" not in kind else "8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c")
         )
+        record_status = str((status_by_candidate or {}).get(cid, "PASS"))
+        parity = {
+            "status": "NOT_EVALUATED_GPU_ONLY",
+            "evaluation_status": "NOT_EVALUATED_GPU_ONLY",
+            "gpu_only_preflight": True,
+            "independent_cpu_foundation_training_performed": False,
+        }
         candidates[cid] = {
+            "schema_version": "m8b-gpu-preflight-candidate-v2",
+            "preflight_implementation_version": "m8b-gpu-preflight-impl-v2-gpu-only-candidate-level",
             "candidate_id": cid,
             "family": cand["family"],
             "model_kind": kind,
             "device": "cuda",
             "synthetic_only": True,
             "uses_real_patient_data": False,
-            "status": "PASS",
+            "status": record_status,
+            "cpu_gpu_training_parity": dict(parity),
+            "cpu_gpu_parity": dict(parity),
             "checks": {
                 "finite_predictions": True,
                 "risk_direction_positive_spearman": True,
                 "query_order_invariance": True,
                 "batch_composition_invariance": True,
-                "independent_model_refit_reproducibility": True,
+                "same_device_reproducibility": True,
                 "fit_predict_lifecycle_recorded": True,
                 "gpu_memory_measured_if_cuda": True,
-                "cpu_gpu_parity_not_failed": True,
+                "cpu_gpu_training_parity_not_evaluated_gpu_only": True,
             },
             "resources": {"gpu_memory_measurement_status": "MEASURED_IN_PROCESS", "wall_seconds": 0.1},
         }
+        if record_status != "PASS":
+            candidates[cid]["error"] = {"error_type": "SyntheticPreflightFailure", "error": "synthetic test preflight failure"}
         checkpoint_fps[cid] = {
             "external_checkpoint_required": cand["family"] in {"mitra_v2", "tabicl_v2"},
             "checkpoint": {"sha256": expected_sha, "verified": True} if expected_sha else {},
@@ -273,6 +287,16 @@ def test_committed_research_notebooks_policy_provenance_and_deterministic_regene
         assert "/kaggle/input/datasets/procton/m8b-approved-models" in nb.read_text(encoding="utf-8")
         assert "/kaggle/working/m8b-approved-models" in nb.read_text(encoding="utf-8")
         assert "prepare_model_asset_workspace" in all_code
+        assert "NOT_EVALUATED_GPU_ONLY" in all_code
+        assert "M8B.1d" in nb.read_text(encoding="utf-8")
+        if nb == PREFLIGHT_NB:
+            assert "m8b_preflight_candidates" in all_code
+            assert "candidate_evidence_persisted_immediately" in all_code
+            assert "run_preflight_suite(" in all_code and "state_dir=_PREFLIGHT_STATE_DIR" in all_code
+        else:
+            assert "first_fold_runtime_feasibility" in all_code
+            assert "preflight_skipped_candidate_ids" in all_code
+            assert "stage_b_requires_candidate_level_verified_preflight" in all_code
         assert "resolve_model_source_root" in all_code and "resolve_model_workspace_root" in all_code
         assert "M8B_MODEL_SOURCE_ROOT" in all_code and "M8B_MODEL_WORKSPACE_ROOT" in all_code
         assert "os.environ[\"M8B_MODEL_ROOT\"]" in all_code
@@ -451,6 +475,9 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         "M8B.1c", "/kaggle/input/datasets/procton/m8b-approved-models",
         "/kaggle/working/m8b-approved-models", "M8B_MODEL_SOURCE_ROOT", "M8B_MODEL_WORKSPACE_ROOT",
         "automatic approved-model asset resolution", "symbolic links", "M8B_1c_model_asset_resolution.md",
+        "M8B.1d", "NOT_EVALUATED_GPU_ONLY", "M8B_1d_accelerated_gpu_research.md",
+        "candidate-level", "mitra_zero_shot", "excluded", "first_fold_runtime_feasibility",
+        "fit_predict_lifecycle", "same-fitted-state",
     ):
         assert token in readiness, token
     assert "numpy==2.5.5" not in readiness.split("## 8. Exact Owner manual instructions")[1].split("### 8.3")[0]
@@ -461,7 +488,8 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         "mitra-finetune==0.3.0", "torch==2.11.0+cu130", "fresh-process import diagnostics",
         "M8B.1c", "/kaggle/input/datasets/procton/m8b-approved-models",
         "/kaggle/working/m8b-approved-models", "M8B_MODEL_SOURCE_ROOT", "M8B_MODEL_WORKSPACE_ROOT",
-        "symlink", "blocked",
+        "symlink", "blocked", "M8B.1d", "GPU-only", "NOT_EVALUATED_GPU_ONLY",
+        "excluded", "candidate-level", "first frozen fold", "component",
     ):
         assert token in plan, token
     assert "novartisbreastcancer" not in readiness and "novartisbreastcancer" not in plan
@@ -504,6 +532,22 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         assert token in asset_report, token
     assert "306776952" in asset_report and "8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c" in asset_report
     assert "tabicl" in asset_report.lower()
+    assert _sha(REPORTS / "M8B_1c_model_asset_resolution.md") == "099b99394258c4ceef97b22a94d49796caabe7101ee40b8cc8802f3cc0e566a5"
+    accelerated = (REPORTS / "M8B_1d_accelerated_gpu_research.md").read_text(encoding="utf-8")
+    for token in (
+        "M8B.1d", "0e8456c112ecaea882d76104084c44d4e55bd50c", "GPU-only",
+        "NOT_EVALUATED_GPU_ONLY", "Mitra zero-shot", "ViewSpec", "max_epochs",
+        "fit_predict_lifecycle", "same-fitted-state CPU/GPU inference parity",
+        "identical learned parameters", "independent cross-device training sensitivity",
+        "historical", "candidate-level", "excluded_candidate_configurations",
+        "component evidence", "without retraining", "first frozen fold",
+        "first_fold_runtime_feasibility", "/kaggle/input/datasets/procton/m8b-approved-models",
+        "/kaggle/working/m8b-approved-models", "M8B_MODEL_SOURCE_ROOT", "M8B_MODEL_WORKSPACE_ROOT",
+        "M8B.1b", "m8b-kaggle-native-python313-torch211-cu130-v1",
+        "M8B_STAGE_C_AUTHORIZED", "M8B_STAGE_D_AUTHORIZED", "M8B_AUTHORIZATION_REFERENCE",
+        "Owner Kaggle execution instructions", "limitations", "Realistic remaining limitations",
+    ):
+        assert token in accelerated, token
 
     ref = _load("m8b_locked_m3_validation_reference.json")
     src_manifest = _load("m3_fold_manifest.json")
@@ -535,6 +579,7 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         REPORTS / "M8B_1a_scientific_integrity.md",
         REPORTS / "M8B_1b_kaggle_native_runtime_alignment.md",
         REPORTS / "M8B_1c_model_asset_resolution.md",
+        REPORTS / "M8B_1d_accelerated_gpu_research.md",
         PREFLIGHT_NB, SCREENING_NB, PREFLIGHT_PROV, SCREENING_PROV,
     ]
     if (DATA_ROOT / "train.csv").is_file() and (DATA_ROOT / "test.csv").is_file():
@@ -919,14 +964,20 @@ def test_stage_gates_authorization_and_posture_measurements(tmp_path: Path) -> N
         else:
             res["gpu_peak_allocated_bytes"] = 2048
             res["gpu_peak_reserved_bytes"] = 4096
-        return {"status": "PASS", "model_kind": kind, "resources": res}
+        return {
+            "status": "PASS",
+            "model_kind": kind,
+            "checks": {"finite_predictions": True},
+            "synthetic_only": True,
+            "uses_real_patient_data": False,
+            "cpu_gpu_training_parity": {"status": "NOT_EVALUATED_GPU_ONLY"},
+            "resources": res,
+        }
 
     fake_run = {
         "status": "PASS",
         "preflight_candidates": {
-            "MITRA_V2_ZEROSHOT_RMST730_COMPACT": _fake_rec("mitra_zero_shot", 2.0, "MEASURED_DEVICE_GLOBAL_POLLING"),
             "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT": _fake_rec("mitra_finetune", 3.0, "MEASURED_DEVICE_GLOBAL_POLLING"),
-            "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT": _fake_rec("mitra_ensemble", 4.0, "MEASURED_DEVICE_GLOBAL_POLLING"),
             "TABICL_V2_PSEUDO_RMST730_COMPACT": _fake_rec("tabicl_zero_shot", 1.0, "MEASURED_IN_PROCESS"),
             "TABICL_V2_FINETUNE_RMST730_COMPACT": _fake_rec("tabicl_finetune", 1.5, "MEASURED_IN_PROCESS"),
             "NATIVE_SURVIVAL_BLOCK_RMST1095_TRANSFER": _fake_rec("native_discrete_time", 0.5, "MEASURED_IN_PROCESS"),
@@ -936,7 +987,9 @@ def test_stage_gates_authorization_and_posture_measurements(tmp_path: Path) -> N
     assert est["status"].startswith("ESTIMATE_FROM_MEASURED_PREFLIGHT")
     assert "stage_b_screen" in est["phase_estimates"]
     assert est["phase_estimates"]["stage_b_screen"]["measured_anchor_wall_seconds"] is not None
-    assert est["phase_estimates"]["stage_b_screen"]["candidate_count"] == 17
+    assert est["phase_estimates"]["stage_b_screen"]["candidate_count"] == 14
+    assert "mitra_zero_shot" not in est["measured_by_model_kind"]
+    assert est["candidate_level_estimates_preferred"] is True
     assert est["scaling_assumptions"]["context_scale_ratio"] > 1.0
     # Missing model kinds make estimate explicitly incomplete, not silently substituted.
     est_missing = estimate_campaign_resources_from_preflight({"status": "PASS", "preflight_candidates": {}}, cfg)
@@ -991,3 +1044,159 @@ def test_analysis_helpers_and_local_k03_reference_if_available(tmp_path: Path) -
         assert boot["aggregate_only"] is True and boot["patient_level_predictions_included"] is False
         assert boot["candidate_primary_mean_outer_fold_c_index"] == pytest.approx(0.6499275292421289, abs=1e-12)
         assert boot["paired_bootstrap"]["valid_replicates"] == 20
+
+
+def test_m8b1d_candidate_level_preflight_gate_partial_skip_and_parity_requirement(tmp_path: Path) -> None:
+    cfg, sha = load_m8b_config(CONFIG_PATH)
+    tab_cid = next(c["candidate_id"] for c in cfg["candidates"] if c["model_kind"] == "tabicl_zero_shot")
+    mitra_cid = next(c["candidate_id"] for c in cfg["candidates"] if c["model_kind"] == "mitra_finetune")
+    gate_path, gate_checksum = _write_test_preflight_bundle(
+        tmp_path,
+        cfg,
+        sha,
+        model_kinds=("tabicl_zero_shot", "mitra_finetune"),
+        status_by_candidate={mitra_cid: "FAILED"},
+    )
+    gate = verify_preflight_execution_gate(
+        config=cfg,
+        config_sha=sha,
+        preflight_bundle_path=gate_path,
+        preflight_checksum_path=gate_checksum,
+        phase="stage_b_screen",
+    )
+    assert gate["verified"] is True
+    assert tab_cid in gate["eligible_candidate_ids"]
+    assert mitra_cid in gate["skipped_unverified_candidate_ids"]
+    assert gate["partial_candidate_eligibility"] is True
+    assert gate["candidate_level_preflight_required"] is True
+    assert gate["candidate_eligibility"][mitra_cid]["eligible"] is False
+    assert gate["candidate_eligibility"][mitra_cid]["reason"] == "candidate_preflight_status_FAILED"
+    # Explicitly requesting a failed/unverified candidate is rejected loudly.
+    with pytest.raises(ResearchProtocolError, match="never admitted"):
+        verify_preflight_execution_gate(
+            config=cfg,
+            config_sha=sha,
+            preflight_bundle_path=gate_path,
+            preflight_checksum_path=gate_checksum,
+            phase="stage_b_screen",
+            candidate_ids=[mitra_cid],
+        )
+    explicit = verify_preflight_execution_gate(
+        config=cfg,
+        config_sha=sha,
+        preflight_bundle_path=gate_path,
+        preflight_checksum_path=gate_checksum,
+        phase="stage_b_screen",
+        candidate_ids=[tab_cid],
+    )
+    assert explicit["eligible_candidate_ids"] == [tab_cid]
+    assert explicit["partial_candidate_eligibility"] is False
+
+    # Passing record without explicit NOT_EVALUATED_GPU_ONLY training parity is invalid at export/import.
+    from novartis_pfs.m8b.results import ResultBundleError, payload_digest
+    payload = verify_result_bundle_file(gate_path, checksum_path=gate_checksum)
+    mutated = json.loads(json.dumps(payload))
+    mutated["candidates"][tab_cid]["cpu_gpu_training_parity"]["status"] = "PASS"
+    mutated["candidates"][tab_cid]["cpu_gpu_parity"]["status"] = "PASS"
+    with pytest.raises(ResultBundleError, match="NOT_EVALUATED_GPU_ONLY"):
+        write_result_bundle(mutated, tmp_path / "should_not_write.json")
+    # Even a manually written unvalidated envelope is rejected by the gate's checksum/schema verification.
+    import hashlib
+    mut_path = tmp_path / "missing_gpu_only_parity.json"
+    envelope = {
+        "schema_version": "m8b-research-result-bundle-v1",
+        "payload_sha256": payload_digest(mutated),
+        "payload": mutated,
+        "envelope_metadata": {},
+    }
+    raw = (json.dumps(envelope, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    mut_path.write_bytes(raw)
+    mut_sha = hashlib.sha256(raw).hexdigest()
+    mut_checksum = mut_path.with_name(mut_path.name + ".sha256")
+    mut_checksum.write_text(f"{mut_sha}  {mut_path.name}\n", encoding="utf-8")
+    with pytest.raises(ResearchProtocolError, match="verification failed"):
+        verify_preflight_execution_gate(
+            config=cfg,
+            config_sha=sha,
+            preflight_bundle_path=mut_path,
+            preflight_checksum_path=mut_checksum,
+            phase="stage_b_screen",
+            candidate_ids=[tab_cid],
+        )
+
+    # Stage B default selection executes only the eligible candidate and records failed one as SKIPPED.
+    if not (DATA_ROOT / "train.csv").is_file():
+        pytest.skip("local authorized competition data not present")
+    inputs = _protocol_inputs()
+    adapter = FakeAdapter()
+    ckpt_root = tmp_path / "partial_ckpt"
+    result = run_research_phase(
+        data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+        checkpoint_root=ckpt_root, model_root=None, device="cpu", candidate_ids=None,
+        adapter_factory=lambda c: adapter, skip_asset_verification=True,
+        preflight_bundle_path=gate_path, preflight_checksum_path=gate_checksum, **inputs,
+    )
+    assert result["phase_status"] == "PARTIAL"
+    assert result["phase_status_reason"] == "all_eligible_candidates_complete_unverified_candidates_skipped"
+    assert result["candidates"][tab_cid]["status"] == "PASS"
+    assert result["candidates"][mitra_cid]["status"] == "SKIPPED"
+    assert result["candidates"][mitra_cid]["preflight_ineligibility_reason"] == "candidate_preflight_status_FAILED"
+    assert len(adapter.contexts) == 5
+    assert set(result["preflight_skipped_candidate_ids"]) >= {mitra_cid}
+    assert all(k not in result["candidates"][mitra_cid] for k in ("aggregate_metrics",))
+    payload2 = build_result_bundle_payload(
+        result, config=cfg, config_sha256=sha,
+        code_provenance={
+            "notebook_name": "m8b_gpu_foundation_screening.ipynb",
+            "notebook_sha256": "verified_by_committed_provenance_report",
+            "writer_version": "m8b-result-bundle-writer-v1",
+            "starting_checkpoint": cfg["starting_checkpoint"],
+            "library_versions": {"numpy": "2.5.5"},
+        },
+        runtime_environment={"python_version": "3.13.7"},
+    )
+    validate_public_payload(payload2)
+
+
+def test_m8b1d_stage_b_first_fold_persisted_and_runtime_feasibility_before_failure(tmp_path: Path) -> None:
+    if not (DATA_ROOT / "train.csv").is_file():
+        pytest.skip("local authorized competition data not present")
+    cfg, sha = load_m8b_config(CONFIG_PATH)
+    inputs = _protocol_inputs()
+    tab_cid = next(c["candidate_id"] for c in cfg["candidates"] if c["model_kind"] == "tabicl_zero_shot")
+    preflight_path, preflight_checksum = _write_test_preflight_bundle(tmp_path, cfg, sha, model_kinds=("tabicl_zero_shot",))
+
+    class FailOnSecondFoldAdapter(FakeAdapter):
+        def predict_cases(self, context: dict) -> dict:
+            if len(self.contexts) == 1:
+                raise RuntimeError("synthetic failure on second frozen fold")
+            return super().predict_cases(context)
+
+    adapter = FailOnSecondFoldAdapter()
+    ckpt_root = tmp_path / "first_fold_ckpt"
+    result = run_research_phase(
+        data_root=DATA_ROOT, config=cfg, config_sha=sha, phase="stage_b_screen",
+        checkpoint_root=ckpt_root, model_root=None, device="cpu", candidate_ids=[tab_cid],
+        adapter_factory=lambda c: adapter, skip_asset_verification=True,
+        preflight_bundle_path=preflight_path, preflight_checksum_path=preflight_checksum, **inputs,
+    )
+    rec = result["candidates"][tab_cid]
+    assert rec["status"] == "FAILED"
+    assert rec["fold_count_completed"] == 1
+    assert rec["first_fold_result_persisted_before_remaining_folds"] is True
+    assert rec["first_fold_first_persistence_policy"] is True
+    assert rec["first_fold_runtime_feasibility"]["assessed_after_first_fold_result_and_resources_persisted"] is True
+    assert rec["first_fold_runtime_feasibility"]["continue_remaining_folds_until_actual_budget_exhausted"] is True
+    assert rec["first_fold_runtime_feasibility"]["first_fold_wall_seconds"] == pytest.approx(0.01)
+    assert rec["first_fold_runtime_feasibility"]["projected_total_five_fold_wall_seconds"] == pytest.approx(0.05)
+    assert len(adapter.contexts) == 1  # second fold attempted through base call (raises before appending context? see below)
+    ckpt_file = ckpt_root / "checkpoints" / "clean" / tab_cid / "fold_2027_0.json"
+    assert ckpt_file.is_file()
+    progress_file = ckpt_root / "progress" / "stage_b_screen" / f"{tab_cid}.json"
+    assert progress_file.is_file()
+    progress = json.loads(progress_file.read_text(encoding="utf-8"))
+    assert progress["completed_fold_count"] == 1
+    assert progress["first_fold_result_and_resources_persisted_immediately"] is True
+    assert progress["first_fold_runtime_feasibility"]["status"].startswith(("FEASIBLE", "PROJECTED"))
+    assert result["resume_status"]["first_fold_first_persistence_enabled"] is True
+    assert result["resume_status"]["first_fold_result_and_resources_persisted_immediately"] is True

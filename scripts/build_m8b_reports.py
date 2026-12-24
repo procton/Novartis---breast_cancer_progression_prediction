@@ -24,6 +24,7 @@ from novartis_pfs.m8b.provenance import (  # noqa: E402
     build_model_provenance_registry,
     build_kaggle_native_runtime_alignment_report_markdown,
     build_model_asset_resolution_report_markdown,
+    build_m8b_1d_accelerated_gpu_research_report_markdown,
     build_readiness_markdown,
     write_json_report,
 )
@@ -110,10 +111,19 @@ def main() -> int:
         artifact_hashes=artifact_hashes,
         test_summary=args.test_summary,
     )
-    (REPO_ROOT / reports["model_asset_resolution"]).write_text(model_asset_report + "\n", encoding="utf-8")
+    # Preserve accepted M8B.1c report unchanged (historical evidence); do not overwrite it.
+    if not (REPO_ROOT / reports["model_asset_resolution"]).is_file():
+        (REPO_ROOT / reports["model_asset_resolution"]).write_text(model_asset_report + "\n", encoding="utf-8")
     artifact_hashes["reports/M8B_1c_model_asset_resolution.md"] = sha256_file(
         REPO_ROOT / reports["model_asset_resolution"]
     )
+    accelerated_report = build_m8b_1d_accelerated_gpu_research_report_markdown(
+        config,
+        config_sha,
+        artifact_hashes=artifact_hashes,
+        test_summary=args.test_summary,
+    )
+    (REPO_ROOT / reports["accelerated_gpu_research"]).write_text(accelerated_report + "\n", encoding="utf-8")
     readiness = build_readiness_markdown(
         config,
         config_sha,

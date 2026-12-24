@@ -45,6 +45,21 @@ CPU_MODEL_KINDS = (
     "extra_survival_trees",
 )
 GPU_FAMILIES = ("mitra_v2", "tabicl_v2", "native_censoring_survival")
+EXCLUDED_MITRA_ZERO_SHOT_CANDIDATE_IDS = (
+    "MITRA_V2_ZEROSHOT_RMST730_COMPACT",
+    "MITRA_V2_ZEROSHOT_RMST730_TRANSFER",
+    "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT",
+)
+ACTIVE_REQUIRED_MODEL_KINDS = (
+    "mitra_finetune",
+    "tabicl_zero_shot",
+    "tabicl_finetune",
+    "native_discrete_time",
+    "catboost_cox",
+    "catboost_survival_aft",
+    "random_survival_forest",
+    "extra_survival_trees",
+)
 CPU_FAMILIES = (
     "cpu_catboost_cox",
     "cpu_catboost_aft",
@@ -261,6 +276,7 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
         "scope", "owner_reported_external_evaluation", "k03_reference", "validation",
         "preprocessing", "feature_representations", "pseudo_observation_adaptation",
         "model_compliance", "asset_pins", "candidates", "blocked_candidate_configurations",
+        "excluded_candidate_configurations", "mitra_zero_shot_investigation",
         "gpu_runtime", "gpu_runtime_dependencies", "campaign_priority_order",
         "result_bundle", "notebooks", "reports",
     ):
@@ -489,12 +505,53 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
             raise M8BConfigError(f"{cid}: no predeclared stage")
     if len(set(active_ids)) != len(cands):
         raise M8BConfigError("Duplicate active candidate IDs")
-    for required_kind in SUPPORTED_MODEL_KINDS:
+    for required_kind in ACTIVE_REQUIRED_MODEL_KINDS:
         if not any(c.get("model_kind") == required_kind for c in cands):
-            raise M8BConfigError(f"M8B requires at least one candidate with model_kind={required_kind}")
+            raise M8BConfigError(f"M8B requires at least one active candidate with model_kind={required_kind}")
+    if len(cands) != 22 or sum(1 for c in cands if c.get("included_in_gpu_notebook") is True) != 14:
+        raise M8BConfigError("M8B.1d expects 22 active candidates (14 GPU research, 8 local CPU complementary)")
+    for cand in cands:
+        kind = str(cand.get("model_kind", ""))
+        if kind == "mitra_zero_shot":
+            raise M8BConfigError(
+                f"Excluded Mitra zero-shot candidate cannot remain active under M8B.1d: {cand.get('candidate_id')}"
+            )
+        if kind == "mitra_ensemble":
+            comps = cand.get("model_config", {}).get("components", [])
+            if any(str(comp.get("model_kind")) == "mitra_zero_shot" for comp in comps):
+                raise M8BConfigError(
+                    f"Excluded zero-shot-containing Mitra ensemble cannot remain active: {cand.get('candidate_id')}"
+                )
+    excluded_cfg = config.get("excluded_candidate_configurations")
+    if not isinstance(excluded_cfg, list) or len(excluded_cfg) != len(EXCLUDED_MITRA_ZERO_SHOT_CANDIDATE_IDS):
+        raise M8BConfigError("M8B.1d requires three explicitly excluded Mitra zero-shot/ensemble configurations")
+    excluded_ids = [str(x.get("candidate_id", "")) for x in excluded_cfg]
+    if sorted(excluded_ids) != sorted(EXCLUDED_MITRA_ZERO_SHOT_CANDIDATE_IDS):
+        raise M8BConfigError("Excluded Mitra zero-shot/ensemble candidate IDs mismatch")
+    for item in excluded_cfg:
+        cid = str(item.get("candidate_id", ""))
+        if cid in seen:
+            raise M8BConfigError(f"Excluded candidate cannot also be active: {cid}")
+        if item.get("execution_enabled") is not False or "EXCLUDED" not in str(item.get("status", "")):
+            raise M8BConfigError(f"Excluded Mitra configuration must remain explicitly disabled: {cid}")
+        if not str(item.get("exclusion_reason", "")).strip() or item.get("investigation_ref") != "mitra_zero_shot_investigation":
+            raise M8BConfigError(f"Excluded Mitra configuration missing investigation rationale: {cid}")
+        if item.get("model_config", {}).get("allow_auto_download") is not False:
+            raise M8BConfigError(f"Excluded Mitra configuration must disable auto download: {cid}")
+    inv = config.get("mitra_zero_shot_investigation", {})
+    if "CONFIRMED_UPSTREAM" not in str(inv.get("status", "")):
+        raise M8BConfigError("Mitra zero-shot investigation status must record confirmed upstream semantics finding")
+    if sorted(inv.get("excluded_candidate_ids", [])) != sorted(EXCLUDED_MITRA_ZERO_SHOT_CANDIDATE_IDS):
+        raise M8BConfigError("Mitra zero-shot investigation excluded candidate IDs mismatch")
+    if inv.get("active_unrelated_candidates_continue") is not True:
+        raise M8BConfigError("Excluded Mitra zero-shot candidates must not block unrelated active candidates")
+    if not isinstance(inv.get("verified_root_cause"), list) or len(inv["verified_root_cause"]) < 3:
+        raise M8BConfigError("Mitra zero-shot investigation must record verified upstream API root cause evidence")
     for cid in config["campaign_priority_order"]:
         if cid not in seen:
             raise M8BConfigError(f"Campaign priority order references unknown candidate: {cid}")
+        if cid in set(EXCLUDED_MITRA_ZERO_SHOT_CANDIDATE_IDS):
+            raise M8BConfigError(f"Campaign priority order cannot reference excluded Mitra zero-shot candidate: {cid}")
     if len(config["blocked_candidate_configurations"]) != 5:
         raise M8BConfigError("Blocked candidate configurations must cover five conditional checkpoints")
     for bc in config["blocked_candidate_configurations"]:
@@ -548,6 +605,43 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
     }
     if gr.get("model_asset_resolution_policy") != expected_model_policy:
         raise M8BConfigError("Model asset resolution policy mismatch")
+    preflight_policy = gr.get("preflight_execution_policy", {})
+    if (
+        preflight_policy.get("gpu_only_preflight") is not True
+        or preflight_policy.get("independent_cpu_foundation_training_removed") is not True
+        or preflight_policy.get("cpu_gpu_training_parity_status") != "NOT_EVALUATED_GPU_ONLY"
+        or preflight_policy.get("candidate_level_results") is not True
+        or preflight_policy.get("persist_candidate_evidence_immediately") is not True
+        or preflight_policy.get("resume_completed_candidate_evidence") is not True
+        or preflight_policy.get("reuse_valid_candidate_and_component_evidence") is not True
+        or preflight_policy.get("retrain_ensemble_components_solely_for_deterministic_aggregation") is not False
+        or preflight_policy.get("partial_candidate_eligibility_allowed") is not True
+        or preflight_policy.get("admit_unverified_blocked_or_failed_candidates") is not False
+        or preflight_policy.get("preserve_cuda_verification_finite_predictions_same_device_reproducibility_risk_direction_query_invariance") is not True
+    ):
+        raise M8BConfigError("M8B.1d GPU-only candidate-level preflight execution policy mismatch")
+    accelerated = gr.get("accelerated_screening_policy", {})
+    if (
+        accelerated.get("first_frozen_fold_first") is not True
+        or accelerated.get("persist_first_fold_result_and_resource_measurements") is not True
+        or accelerated.get("assess_runtime_feasibility_after_first_fold") is not True
+        or accelerated.get("continue_remaining_four_folds_for_eligible_candidates") is not True
+        or int(accelerated.get("frozen_stage_b_repeat_seed", -1)) != 2027
+        or list(accelerated.get("frozen_stage_b_outer_folds", [])) != [0, 1, 2, 3, 4]
+        or accelerated.get("preserve_frozen_splits_and_outcome_isolation") is not True
+        or accelerated.get("avoid_unnecessary_gpu_idle_between_preflight_and_screening") is not True
+    ):
+        raise M8BConfigError("M8B.1d accelerated first-fold-first Stage B screening policy mismatch")
+    native_policy = gr.get("native_survival_preflight_policy", {})
+    if (
+        native_policy.get("standardized_lifecycle_metadata_key") != "fit_predict_lifecycle"
+        or native_policy.get("same_fitted_state_cpu_gpu_inference_parity_required") is not True
+        or native_policy.get("same_fitted_state_parity_uses_identical_learned_parameters") is not True
+        or native_policy.get("independent_cross_device_training_sensitivity_status") != "NOT_EVALUATED_GPU_ONLY"
+        or native_policy.get("independent_cross_device_training_sensitivity_separate_from_inference_parity") is not True
+        or native_policy.get("observed_historical_independent_training_failure_evidence_preserved") is not True
+    ):
+        raise M8BConfigError("M8B.1d native survival preflight contract mismatch")
     if gr.get("notebook_default_phase") != "stage_b_screen":
         raise M8BConfigError("Notebook default phase mismatch")
     if list(gr.get("notebook_phase_options", [])) != ["stage_b_screen", "stage_c_validation", "stage_d_robustness"]:
@@ -664,6 +758,7 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
         ("campaign_plan", "reports/m8b_gpu_campaign_plan.md"),
         ("kaggle_native_runtime_alignment", "reports/M8B_1b_kaggle_native_runtime_alignment.md"),
         ("model_asset_resolution", "reports/M8B_1c_model_asset_resolution.md"),
+        ("accelerated_gpu_research", "reports/M8B_1d_accelerated_gpu_research.md"),
     ):
         if config["reports"].get(key) != expected:
             raise M8BConfigError(f"M8B required report path mismatch: {key}")
@@ -681,6 +776,17 @@ def assert_candidate_executable(candidate: Mapping[str, Any], config: Mapping[st
     family = str(candidate.get("family", ""))
     if family in BLOCKED_FAMILIES:
         raise M8BConfigError(f"Blocked model family cannot execute: {family}")
+    kind = str(candidate.get("model_kind", ""))
+    components = candidate.get("model_config", {}).get("components", []) if isinstance(candidate.get("model_config"), Mapping) else []
+    if kind == "mitra_zero_shot" or (
+        kind == "mitra_ensemble"
+        and any(str(comp.get("model_kind")) == "mitra_zero_shot" for comp in components)
+    ):
+        raise M8BConfigError(
+            "Mitra-v2 zero-shot and zero-shot-containing ensemble candidates are excluded under M8B.1d: "
+            "upstream non-stock ViewSpec hooks override fine_tune=False with 50 training epochs and 8 bagged child fits; "
+            "true zero-shot inference is not established."
+        )
     compliance = config["model_compliance"].get(family, {})
     if compliance.get("execution_enabled") is not True or "BLOCKED" in str(compliance.get("status", "")):
         raise M8BConfigError(f"Model family is not enabled: {family}")

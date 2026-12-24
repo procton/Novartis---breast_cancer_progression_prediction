@@ -19,6 +19,14 @@ import numpy as np
 import pandas as pd
 
 NATIVE_DEFAULT_BINS_DAYS = (0, 90, 180, 365, 545, 730, 910, 1095, 1275, 1460, 1825, 2555, 3650)
+NATIVE_INFERENCE_PARITY_TOLERANCE = 1e-3
+NATIVE_INFERENCE_PARITY_RANK_MIN = 0.999
+NATIVE_HISTORICAL_CROSS_DEVICE_TRAINING_EVIDENCE_NOTE = (
+    "Observed historical independent CPU/GPU native-training sensitivity/failure evidence from prior "
+    "Owner-run preflight is preserved as external historical evidence only; M8B.1d does not re-evaluate "
+    "independent CPU training and does not fabricate local numeric values for that historical observation. "
+    "Same-fitted-state CPU/GPU inference parity using identical learned parameters is reported separately."
+)
 NATIVE_BLOCK_ORDER = (
     "clinical_baseline",
     "clinical_enhancements",
@@ -278,6 +286,58 @@ def compute_block_presence_masks(
     return masks
 
 
+def _native_rankdata(values: np.ndarray) -> np.ndarray:
+    arr = np.asarray(values, dtype=float).reshape(-1)
+    order = np.argsort(arr, kind="mergesort")
+    ranks = np.empty(len(arr), dtype=float)
+    sorted_vals = arr[order]
+    i = 0
+    while i < len(arr):
+        j = i + 1
+        while j < len(arr) and sorted_vals[j] == sorted_vals[i]:
+            j += 1
+        ranks[order[i:j]] = 0.5 * ((i + 1) + j)
+        i = j
+    return ranks
+
+
+def _native_spearman(a: Sequence[float] | np.ndarray, b: Sequence[float] | np.ndarray) -> float:
+    x = np.asarray(a, dtype=float).reshape(-1)
+    y = np.asarray(b, dtype=float).reshape(-1)
+    if len(x) != len(y) or len(x) < 2:
+        raise NativeSurvivalError("Native parity Spearman requires aligned vectors of length >= 2")
+    if not bool(np.isfinite(x).all() and np.isfinite(y).all()):
+        raise NativeSurvivalError("Native parity Spearman inputs must be finite")
+    rx = _native_rankdata(x)
+    ry = _native_rankdata(y)
+    rx -= rx.mean()
+    ry -= ry.mean()
+    denom = float(np.sqrt(np.sum(rx * rx) * np.sum(ry * ry)))
+    if denom <= 0.0:
+        return 0.0
+    return float(np.sum(rx * ry) / denom)
+
+
+def native_independent_cross_device_training_sensitivity_record() -> dict[str, Any]:
+    """Report independent cross-device training sensitivity distinctly from inference parity.
+
+    M8B.1d removes independent CPU foundation-model training from GPU preflight,
+    so this sensitivity is intentionally not evaluated in GPU-only preflight.
+    The observed historical failure/sensitivity evidence is preserved without
+    fabricating numeric measurements locally.
+    """
+
+    return {
+        "status": "NOT_EVALUATED_GPU_ONLY",
+        "evaluated": False,
+        "scope": "independent_cross_device_training_sensitivity_separate_from_same_fitted_state_inference_parity",
+        "reason": "Independent CPU foundation-model training is removed from the GPU-only preflight; only same-fitted-state CPU/GPU inference parity using identical learned parameters is evaluated on CUDA.",
+        "preserved_historical_failure_evidence": True,
+        "historical_failure_evidence_note": NATIVE_HISTORICAL_CROSS_DEVICE_TRAINING_EVIDENCE_NOTE,
+        "same_fitted_state_inference_parity_is_distinct": True,
+    }
+
+
 def _torch_rmst_from_hazards(hazards: Any, bin_edges: Sequence[float], horizon_days: float) -> Any:
     import torch
 
@@ -458,11 +518,15 @@ def fit_predict_native_torch(
     if not seeds:
         raise NativeSurvivalError("Native model requires predeclared seeds")
     seed_hazards: dict[str, list[np.ndarray]] = {case_id: [] for case_id in query_matrices}
+    cpu_seed_hazards: dict[str, list[np.ndarray]] = {case_id: [] for case_id in query_matrices}
     trained_parameters: list[int] = []
     model_loading_seconds = 0.0
     fit_seconds = 0.0
     inference_seconds = 0.0
     release_seconds = 0.0
+    parity_inference_seconds = 0.0
+    max_abs_parameter_diff = 0.0
+    learned_parameters_identical = True
     for seed in seeds:
         torch.manual_seed(seed)
         if dev.type == "cuda":
@@ -521,6 +585,29 @@ def fit_predict_native_torch(
                 ).detach().cpu().numpy()
                 seed_hazards[case_id].append(hazards_out)
         inference_seconds += time.perf_counter() - inf_start
+        if dev.type == "cuda":
+            parity_start = time.perf_counter()
+            cpu_model = build_native_survival_model(block_dims, config).to(torch.device("cpu"))
+            cpu_state = {k: v.detach().to("cpu").clone() for k, v in model.state_dict().items()}
+            cpu_model.load_state_dict(cpu_state, strict=True)
+            cpu_model.eval()
+            loaded_state = cpu_model.state_dict()
+            for key in cpu_state:
+                diff = float((loaded_state[key].to(torch.float64) - cpu_state[key].to(torch.float64)).abs().max().item()) if cpu_state[key].numel() else 0.0
+                max_abs_parameter_diff = max(max_abs_parameter_diff, diff)
+                if diff != 0.0:
+                    learned_parameters_identical = False
+            with torch.no_grad():
+                for case_id, (q_x, q_p) in query_matrices.items():
+                    q_arr = np.asarray(q_x, dtype=np.float32)
+                    q_pres = np.asarray(q_p, dtype=np.float32)
+                    cpu_hazards = cpu_model(
+                        torch.tensor(q_arr, dtype=torch.float32, device=torch.device("cpu")),
+                        torch.tensor(q_pres, dtype=torch.float32, device=torch.device("cpu")),
+                    ).detach().cpu().numpy()
+                    cpu_seed_hazards[case_id].append(cpu_hazards)
+            parity_inference_seconds += time.perf_counter() - parity_start
+            del cpu_model, cpu_state, loaded_state
         release_start = time.perf_counter()
         del model, optimizer, X_t, P_t, T_t, E_t
         if dev.type == "cuda":
@@ -533,6 +620,64 @@ def fit_predict_native_torch(
     case_risks = {
         case_id: risk_from_interval_hazards_numpy(hazards, bins, horizon)
         for case_id, hazards in mean_hazards.items()
+    }
+    if dev.type == "cuda" and all(cpu_seed_hazards[c] for c in query_matrices):
+        cpu_mean_hazards = {
+            case_id: np.mean(np.stack(arrs, axis=0), axis=0)
+            for case_id, arrs in cpu_seed_hazards.items()
+        }
+        cpu_case_risks = {
+            case_id: risk_from_interval_hazards_numpy(hazards, bins, horizon)
+            for case_id, hazards in cpu_mean_hazards.items()
+        }
+        max_hazard_diff = max(
+            float(np.max(np.abs(mean_hazards[c] - cpu_mean_hazards[c]))) for c in mean_hazards
+        )
+        max_risk_diff = max(
+            float(np.max(np.abs(case_risks[c] - cpu_case_risks[c]))) for c in case_risks
+        )
+        gpu_concat = np.concatenate([np.asarray(case_risks[c], dtype=float).reshape(-1) for c in sorted(case_risks)])
+        cpu_concat = np.concatenate([np.asarray(cpu_case_risks[c], dtype=float).reshape(-1) for c in sorted(cpu_case_risks)])
+        rank_corr = _native_spearman(gpu_concat, cpu_concat)
+        passed = bool(
+            learned_parameters_identical
+            and max_hazard_diff <= NATIVE_INFERENCE_PARITY_TOLERANCE
+            and max_risk_diff <= NATIVE_INFERENCE_PARITY_TOLERANCE
+            and rank_corr >= NATIVE_INFERENCE_PARITY_RANK_MIN
+        )
+        same_fitted_state_parity = {
+            "status": "PASS" if passed else "FAILED",
+            "comparison": "same_fitted_state_identical_learned_parameters_cpu_gpu_inference",
+            "device_trained_on": "cuda",
+            "inference_devices": ["cuda", "cpu"],
+            "learned_parameters_identical": bool(learned_parameters_identical),
+            "max_abs_parameter_diff": float(max_abs_parameter_diff),
+            "max_abs_hazard_diff": float(max_hazard_diff),
+            "max_abs_risk_diff": float(max_risk_diff),
+            "rank_spearman": float(rank_corr),
+            "tolerance_abs": NATIVE_INFERENCE_PARITY_TOLERANCE,
+            "rank_spearman_min": NATIVE_INFERENCE_PARITY_RANK_MIN,
+            "cpu_inference_seconds": float(parity_inference_seconds),
+            "note": "CPU clone loaded the exact GPU trained state_dict; only inference device differs. This is separate from independent cross-device training sensitivity.",
+        }
+    else:
+        same_fitted_state_parity = {
+            "status": "NOT_EVALUATED_GPU_ONLY",
+            "comparison": "same_fitted_state_identical_learned_parameters_cpu_gpu_inference",
+            "device_trained_on": str(dev),
+            "learned_parameters_identical": False,
+            "reason": "Same-fitted-state CPU/GPU inference parity is evaluated only when the model is trained on CUDA; local CPU smoke runs do not satisfy this GPU-only check.",
+        }
+    independent_training_sensitivity = native_independent_cross_device_training_sensitivity_record()
+    lifecycle = {
+        "upstream_persistent_fit_predict_api_supported": True,
+        "multi_query_strategy": "one_fitted_seed_model_predicts_all_query_cases_then_released",
+        "initialize_count": len(seeds),
+        "fit_count": len(seeds),
+        "predict_call_count": len(seeds) * len(query_matrices),
+        "release_count": len(seeds),
+        "query_case_count": len(query_matrices),
+        "prediction_mechanism": "each_fitted_seed_model_predicts_all_query_cases_before_release_then_hazards_averaged",
     }
     gpu_peak_allocated = None
     gpu_peak_reserved = None
@@ -564,13 +709,13 @@ def fit_predict_native_torch(
             "timing_measurement_status": "SEPARATE_MODEL_BUILD_FIT_INFERENCE_RELEASE_MEASURED",
             "fit_count": len(seeds),
             "predict_call_count": len(seeds) * len(query_matrices),
-            "lifecycle": {
-                "initialize_count": len(seeds),
-                "fit_count": len(seeds),
-                "predict_call_count": len(seeds) * len(query_matrices),
-                "release_count": len(seeds),
-                "multi_query_strategy": "one_fitted_seed_model_predicts_all_query_cases_then_released",
-            },
+            "fit_predict_lifecycle": dict(lifecycle),
+            "lifecycle": dict(lifecycle),
+            "native_same_fitted_state_cpu_gpu_inference_parity": dict(same_fitted_state_parity),
+            "native_cpu_gpu_inference_parity": dict(same_fitted_state_parity),
+            "cpu_gpu_inference_parity": dict(same_fitted_state_parity),
+            "native_independent_cross_device_training_sensitivity": dict(independent_training_sensitivity),
+            "independent_cross_device_training_sensitivity": dict(independent_training_sensitivity),
             "gpu_peak_allocated_bytes": gpu_peak_allocated,
             "gpu_peak_reserved_bytes": gpu_peak_reserved,
         },

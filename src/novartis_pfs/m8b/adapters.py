@@ -40,7 +40,11 @@ from novartis_pfs.m8b.config import (
     assert_candidate_executable,
 )
 from novartis_pfs.m8b.cpu_survival import CpuSurvivalError, predict_cpu_candidate
-from novartis_pfs.m8b.native_survival import NativeSurvivalError, fit_predict_native_torch
+from novartis_pfs.m8b.native_survival import (
+    NativeSurvivalError,
+    fit_predict_native_torch,
+    native_independent_cross_device_training_sensitivity_record,
+)
 from novartis_pfs.m8b.runtime import M8BRuntimeError, verify_checkpoint_file
 
 
@@ -54,6 +58,25 @@ class BlockedModelError(ModelAdapterError):
 
 class AdapterDependencyError(ModelAdapterError):
     """Required third-party research dependency is unavailable."""
+
+
+MITRA_ZERO_SHOT_EXCLUSION_MESSAGE = (
+    "Mitra-v2 zero-shot inference is excluded under M8B.1d: upstream mitra-finetune==0.3.0 "
+    "non-stock ViewSpec hooks patch AutoGluon max_epochs to view.steps (50), overriding "
+    "fine_tune=False, and default bagging creates eight child fits. True zero-shot inference "
+    "is not established; use eligible Mitra fine-tuning candidates only."
+)
+
+
+def _reject_excluded_mitra_zero_shot(candidate: Mapping[str, Any]) -> None:
+    kind = str(candidate.get("model_kind", ""))
+    if kind == "mitra_zero_shot":
+        raise BlockedModelError(MITRA_ZERO_SHOT_EXCLUSION_MESSAGE)
+    if kind == "mitra_ensemble":
+        mc = candidate.get("model_config", {})
+        components = mc.get("components", []) if isinstance(mc, Mapping) else []
+        if any(str(comp.get("model_kind")) == "mitra_zero_shot" for comp in components):
+            raise BlockedModelError(MITRA_ZERO_SHOT_EXCLUSION_MESSAGE)
 
 
 def _validate_risk_array(values: Any, expected_n: int, context: str) -> np.ndarray:
@@ -306,7 +329,8 @@ def verify_candidate_asset_files(
     kind = str(candidate.get("model_kind", ""))
     mc = dict(candidate.get("model_config", {}))
     root = Path(model_root)
-    if kind in {"mitra_zero_shot", "mitra_finetune", "mitra_ensemble"}:
+    _reject_excluded_mitra_zero_shot(candidate)
+    if kind in {"mitra_finetune", "mitra_ensemble"}:
         asset_id = str(mc.get("checkpoint_asset_id", "mitra_v2"))
         if asset_id != "mitra_v2":
             raise ModelAdapterError(f"Unexpected Mitra asset id: {asset_id}")
@@ -393,35 +417,7 @@ class OfficialMitraBackend:
     multi_query_strategy = "single_upstream_call_concatenated_queries_fit_once_predict_once"
 
     def fit_predict_zero_shot(self, checkpoint_dir: str, X_train: Any, y_train: np.ndarray, X_query_concat: Any, config: Mapping[str, Any], device: str, seed: int) -> np.ndarray:
-        try:
-            from mitra_finetune import ViewSpec
-            from mitra_finetune.runner import run_view
-        except ImportError as exc:
-            raise AdapterDependencyError(
-                "Mitra-v2 zero-shot adapter requires mitra-finetune==0.3.0 and autogluon.tabular[mitra]==1.6.4"
-            ) from exc
-        env_updates = {
-            "HF_HUB_OFFLINE": "1",
-            "TRANSFORMERS_OFFLINE": "1",
-            "HF_DATASETS_OFFLINE": "1",
-            "MITRA_HELDOUT_IN_SUPPORT": str(config.get("mitra_heldout_in_support_env", "0")),
-            "MITRA_VAL_IN_SUPPORT": str(config.get("mitra_val_in_support_env", "0")),
-        }
-        with _temporary_env(env_updates):
-            _val, test_pred = run_view(
-                ViewSpec(name="m8b_zero_shot_in_context"),
-                checkpoint_dir,
-                _as_frame(X_train),
-                np.asarray(y_train, dtype=float),
-                _as_frame(X_query_concat),
-                int(config.get("time_limit_seconds", 900)),
-                str(device),
-                fine_tune=False,
-                in_process=False,
-                seed=int(seed),
-                problem_type="regression",
-            )
-        return np.asarray(test_pred, dtype=float).reshape(-1)
+        raise ModelAdapterError(MITRA_ZERO_SHOT_EXCLUSION_MESSAGE)
 
     def fit_predict_fine_tune(self, checkpoint_dir: str, X_train: Any, y_train: np.ndarray, X_inner_val: Any, y_inner_val: np.ndarray, X_query_concat: Any, config: Mapping[str, Any], device: str, seed: int) -> np.ndarray:
         try:
@@ -589,6 +585,7 @@ class MitraV2Adapter:
                 assert_candidate_executable(candidate, config)
             except M8BConfigError as exc:
                 raise BlockedModelError(str(exc)) from exc
+        _reject_excluded_mitra_zero_shot(candidate)
         self.candidate = dict(candidate)
         self.model_config = dict(candidate.get("model_config", {}))
         self.model_root = model_root
@@ -634,24 +631,7 @@ class MitraV2Adapter:
         if timings is not None:
             timings.setdefault("release_seconds", 0.0)
         if kind == "mitra_zero_shot":
-            if full.get("y_pseudo") is None:
-                raise ModelAdapterError("Mitra zero-shot requires training pseudo-targets")
-            if not hasattr(self.backend, "fit_predict_zero_shot"):
-                raise ModelAdapterError("Mitra backend missing fit_predict_zero_shot")
-            if getattr(self.backend, "execution_mode", "upstream_subprocess") == "upstream_subprocess":
-                with _SubprocessDeviceMemoryMonitor(self.device) as monitor:
-                    pred_y_concat = self.backend.fit_predict_zero_shot(
-                        asset_info["asset_dir"], full["X"], full["y_pseudo"], query_concat, cfg, self.device, int(component_seed)
-                    )
-                if gpu_reports is not None:
-                    gpu_reports.append(monitor.report())
-            else:
-                _reset_gpu_peak_memory(self.device)
-                pred_y_concat = self.backend.fit_predict_zero_shot(
-                    asset_info["asset_dir"], full["X"], full["y_pseudo"], query_concat, cfg, self.device, int(component_seed)
-                )
-                if gpu_reports is not None:
-                    gpu_reports.append(_in_process_gpu_peak_snapshot(self.device))
+            raise ModelAdapterError(MITRA_ZERO_SHOT_EXCLUSION_MESSAGE)
         elif kind == "mitra_finetune":
             if inner_train is None or inner_val is None:
                 raise ModelAdapterError("Mitra fine-tuning requires strict inner-training partition and inner-validation split")
@@ -1155,6 +1135,44 @@ class NativeSurvivalAdapter:
         wall = float(time.perf_counter() - started)
         internal_meta = dict(result.get("metadata", {}))
         metadata = dict(internal_meta)
+        seeds_for_lifecycle = [int(s) for s in self.model_config.get("seeds", [])]
+        default_fit_count = len(seeds_for_lifecycle) if seeds_for_lifecycle else 1
+        raw_lifecycle = internal_meta.get("fit_predict_lifecycle")
+        if not isinstance(raw_lifecycle, Mapping):
+            raw_lifecycle = internal_meta.get("lifecycle")
+        lifecycle = dict(raw_lifecycle) if isinstance(raw_lifecycle, Mapping) else {}
+        default_predict_calls = max(1, default_fit_count) * len(query_matrices)
+        lifecycle_fit_count = int(lifecycle.get("fit_count", internal_meta.get("fit_count", default_fit_count)))
+        lifecycle_predict_count = int(lifecycle.get("predict_call_count", internal_meta.get("predict_call_count", default_predict_calls)))
+        lifecycle.update(
+            {
+                "initialized": True,
+                "upstream_persistent_fit_predict_api_supported": bool(lifecycle.get("upstream_persistent_fit_predict_api_supported", True)),
+                "multi_query_strategy": str(lifecycle.get("multi_query_strategy", "one_fitted_seed_model_predicts_all_query_cases_then_released")),
+                "initialize_count": int(lifecycle.get("initialize_count", lifecycle_fit_count)),
+                "fit_count": lifecycle_fit_count,
+                "predict_call_count": lifecycle_predict_count,
+                "release_count": int(lifecycle.get("release_count", lifecycle_fit_count)),
+                "query_case_count": int(lifecycle.get("query_case_count", len(query_matrices))),
+                "prediction_mechanism": str(
+                    lifecycle.get(
+                        "prediction_mechanism",
+                        "each_fitted_seed_model_predicts_all_query_cases_before_release_then_hazards_averaged",
+                    )
+                ),
+            }
+        )
+        same_state_parity = internal_meta.get("native_same_fitted_state_cpu_gpu_inference_parity")
+        if not isinstance(same_state_parity, Mapping):
+            same_state_parity = {
+                "status": "NOT_EVALUATED_GPU_ONLY",
+                "comparison": "same_fitted_state_identical_learned_parameters_cpu_gpu_inference",
+                "device_trained_on": str(self.device),
+                "reason": "Native backend did not return same-fitted-state CPU/GPU inference parity evidence.",
+            }
+        independent_sensitivity = internal_meta.get("native_independent_cross_device_training_sensitivity")
+        if not isinstance(independent_sensitivity, Mapping):
+            independent_sensitivity = native_independent_cross_device_training_sensitivity_record()
         gpu_summary = _in_process_gpu_peak_snapshot(self.device)
         if internal_meta.get("gpu_peak_allocated_bytes") is not None:
             gpu_summary["gpu_peak_allocated_bytes"] = int(internal_meta["gpu_peak_allocated_bytes"])
@@ -1168,9 +1186,15 @@ class NativeSurvivalAdapter:
             "inference_seconds": internal_meta.get("inference_seconds"),
             "release_seconds": internal_meta.get("release_seconds"),
             "timing_measurement_status": internal_meta.get("timing_measurement_status", "SEPARATE_MODEL_BUILD_FIT_INFERENCE_RELEASE_MEASURED"),
-            "fit_count": int(internal_meta.get("fit_count", len(self.model_config.get("seeds", [])))),
-            "predict_call_count": int(internal_meta.get("predict_call_count", len(self.model_config.get("seeds", [])) * len(query_matrices))),
-            "lifecycle": dict(internal_meta.get("lifecycle", {})),
+            "fit_count": int(lifecycle_fit_count),
+            "predict_call_count": int(lifecycle_predict_count),
+            "fit_predict_lifecycle": dict(lifecycle),
+            "lifecycle": dict(lifecycle),
+            "native_same_fitted_state_cpu_gpu_inference_parity": dict(same_state_parity),
+            "native_cpu_gpu_inference_parity": dict(same_state_parity),
+            "cpu_gpu_inference_parity": dict(same_state_parity),
+            "native_independent_cross_device_training_sensitivity": dict(independent_sensitivity),
+            "independent_cross_device_training_sensitivity": dict(independent_sensitivity),
             **gpu_summary,
         }
         metadata.update(
@@ -1181,6 +1205,13 @@ class NativeSurvivalAdapter:
                 "feature_block_names": list(layout.get("block_names", [])),
                 "feature_block_dims": block_dims,
                 "device": self.device,
+                "fit_predict_lifecycle": dict(lifecycle),
+                "lifecycle": dict(lifecycle),
+                "native_same_fitted_state_cpu_gpu_inference_parity": dict(same_state_parity),
+                "native_cpu_gpu_inference_parity": dict(same_state_parity),
+                "cpu_gpu_inference_parity": dict(same_state_parity),
+                "native_independent_cross_device_training_sensitivity": dict(independent_sensitivity),
+                "independent_cross_device_training_sensitivity": dict(independent_sensitivity),
             }
         )
         return {"case_predictions": case_predictions, "metadata": metadata, "resources": resources}
@@ -1255,6 +1286,7 @@ def build_candidate_adapter(
     family = str(candidate.get("family", ""))
     if family in BLOCKED_FAMILIES:
         raise BlockedModelError(f"Blocked model family cannot be instantiated: {family}")
+    _reject_excluded_mitra_zero_shot(candidate)
     if config is not None and candidate.get("execution_enabled", True) is False:
         raise BlockedModelError(f"Disabled candidate cannot be instantiated: {candidate.get('candidate_id')}")
     kind = str(candidate.get("model_kind", ""))

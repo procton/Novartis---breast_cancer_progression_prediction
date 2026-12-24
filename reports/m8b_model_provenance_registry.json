@@ -118,8 +118,34 @@
       "status": "BLOCKED_PENDING_APPROVAL"
     }
   },
-  "config_sha256": "6a08c1f305230bd0a9a51f12980697bf3938048bd5244f148f1751de80b66f16",
+  "config_sha256": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
   "date": "2026-12-24",
+  "excluded_candidate_configurations": [
+    {
+      "candidate_id": "MITRA_V2_ZEROSHOT_RMST730_COMPACT",
+      "exclusion_reason": "Upstream mitra-finetune==0.3.0 / AutoGluon 1.6.4 execution semantics make fine_tune=False an unreliable zero-shot boundary under the adapter hook combination: non-stock ViewSpec triggers install_view patching max_epochs=view.steps (50) and AutoGluon default num_bag_folds creates eight bagged child fits. Prior logs showing 50 epochs and eight child fits are therefore regularized bagged fine-tuning, not true zero-shot inference. Excluded from active M8B.1d research until an upstream-verified true zero-shot path is separately approved; unrelated TabICLv2, Mitra fine-tuning and native survival candidates remain active.",
+      "execution_enabled": false,
+      "investigation_ref": "mitra_zero_shot_investigation",
+      "model_kind": "mitra_zero_shot",
+      "status": "EXCLUDED_TRUE_ZERO_SHOT_NOT_ESTABLISHED_UPSTREAM_API_SEMANTICS"
+    },
+    {
+      "candidate_id": "MITRA_V2_ZEROSHOT_RMST730_TRANSFER",
+      "exclusion_reason": "Upstream mitra-finetune==0.3.0 / AutoGluon 1.6.4 execution semantics make fine_tune=False an unreliable zero-shot boundary under the adapter hook combination: non-stock ViewSpec triggers install_view patching max_epochs=view.steps (50) and AutoGluon default num_bag_folds creates eight bagged child fits. Prior logs showing 50 epochs and eight child fits are therefore regularized bagged fine-tuning, not true zero-shot inference. Excluded from active M8B.1d research until an upstream-verified true zero-shot path is separately approved; unrelated TabICLv2, Mitra fine-tuning and native survival candidates remain active.",
+      "execution_enabled": false,
+      "investigation_ref": "mitra_zero_shot_investigation",
+      "model_kind": "mitra_zero_shot",
+      "status": "EXCLUDED_TRUE_ZERO_SHOT_NOT_ESTABLISHED_UPSTREAM_API_SEMANTICS"
+    },
+    {
+      "candidate_id": "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT",
+      "exclusion_reason": "Upstream mitra-finetune==0.3.0 / AutoGluon 1.6.4 execution semantics make fine_tune=False an unreliable zero-shot boundary under the adapter hook combination: non-stock ViewSpec triggers install_view patching max_epochs=view.steps (50) and AutoGluon default num_bag_folds creates eight bagged child fits. Prior logs showing 50 epochs and eight child fits are therefore regularized bagged fine-tuning, not true zero-shot inference. Excluded from active M8B.1d research until an upstream-verified true zero-shot path is separately approved; unrelated TabICLv2, Mitra fine-tuning and native survival candidates remain active.",
+      "execution_enabled": false,
+      "investigation_ref": "mitra_zero_shot_investigation",
+      "model_kind": "mitra_ensemble",
+      "status": "EXCLUDED_TRUE_ZERO_SHOT_NOT_ESTABLISHED_UPSTREAM_API_SEMANTICS"
+    }
+  ],
   "gpu_runtime_measured": false,
   "local_gpu_absent": true,
   "manual_attachment_and_execution": {
@@ -152,6 +178,36 @@
     "weights_never_committed_to_git": true
   },
   "milestone": "M8B.1",
+  "mitra_zero_shot_investigation": {
+    "active_unrelated_candidates_continue": true,
+    "decision": "Exclude affected Mitra zero-shot candidates and the zero-shot-containing ensemble from active candidates; preserve definitions verbatim under excluded_candidate_configurations; keep unrelated TabICLv2, Mitra fine-tuning and native survival candidates active.",
+    "excluded_candidate_ids": [
+      "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT",
+      "MITRA_V2_ZEROSHOT_RMST730_COMPACT",
+      "MITRA_V2_ZEROSHOT_RMST730_TRANSFER"
+    ],
+    "observed_symptom": "Prior Mitra-v2 zero-shot requested fine_tune=False produced logs reporting 50 training epochs and eight child fits.",
+    "status": "CONFIRMED_UPSTREAM_SEMANTICS_INVALIDATE_ZERO_SHOT_LABEL_UNDER_ADAPTER_HOOKS",
+    "true_zero_shot_required_for_reexclusion_review": "An upstream-supported API path must demonstrate fine_tune=False executes zero training epochs and no bagged child models before the excluded candidates can be reconsidered.",
+    "upstream_evidence": {
+      "autogluon_sklearn_interface": "MitraBase._create_config sets max_epochs=fine_tune_steps if fine_tune else 0 before the mitra-finetune install_view patch overwrites it under non-stock ViewSpec.",
+      "mitra_finetune_api": "MitraFinetune docstring explicitly describes by default eight folds producing eight fine-tuned child models.",
+      "mitra_finetune_hooks": "install_view patches MitraBase._create_config and sets max_epochs=view.steps when non-stock view is installed.",
+      "mitra_finetune_modes": "ViewSpec(steps=50, lr=1e-5, warmup_steps=10, weight_decay=0.3), with docstring identifying the 50-step full fine-tune recipe; is_stock false unless stock defaults match.",
+      "mitra_finetune_runner": "run_view/MitraFinetune require num_bag_folds>=2 and use AutoGluon bagging (default 8 folds/children)."
+    },
+    "upstream_packages": {
+      "autogluon.tabular[mitra]": "1.6.4",
+      "mitra-finetune": "0.3.0",
+      "tabarena": "0.1.0"
+    },
+    "verified_root_cause": [
+      "mitra_finetune.modes.ViewSpec defaults to steps=50, lr=1e-5, warmup_steps=10, weight_decay=0.3; these differ from AutoGluon stock defaults (notably lr=1e-4 and warmup_steps=1000).",
+      "mitra_finetune.hooks.install_view is installed for non-stock ViewSpec and patches MitraBase._create_config so cfg.hyperparams[\"max_epochs\"] = view.steps (50) when view.steps is not None, overriding the fine_tune=False formula that would set max_epochs=0.",
+      "mitra_finetune.runner.run_view passes payload[\"num_bag_folds\"] (default 8; MitraFinetune requires >=2) into AutoGluon bagging, creating eight bagged child fits, each running the patched 50-epoch schedule.",
+      "M8B adapter called run_view with ViewSpec(name=\"m8b_zero_shot_in_context\"), fine_tune=False, and no num_bag_folds override; the prior \"zero-shot\" label therefore described 8 x 50-epoch bagged fine-tuning, not true in-context zero-shot inference."
+    ]
+  },
   "model_families": {
     "CPU_CATBOOST_AFT": {
       "candidate_ids": [
@@ -210,20 +266,17 @@
         "supported_context_sizes": "Upstream cap: fine-tune support up to 20,480 rows regression; prediction support up to 32,768 rows; wide tables automatically SVD-reduced to 256 features for regression.",
         "supported_feature_dimensions": "Compact encoded ~39 columns and acquisition-restricted transfer encoded ~151 columns are both within the upstream wide-table cap (256) and need no reduction.",
         "supported_inference_blocks": [
-          "zero-shot in-context regression via official mitra-finetune run_view(..., fine_tune=False)",
+          "zero-shot in-context via run_view(..., fine_tune=False) is EXCLUDED under M8B.1d because non-stock ViewSpec hooks patch max_epochs=50 and default bagging creates eight child fits; true zero-shot semantics are not established",
           "short strongly regularized fine-tuning (predeclared reduced steps/lr/weight-decay variant; upstream recipe reference recorded)",
           "bagged fine-tuning using official AutoGluon 8-fold bagged recipe with inner-training validation only",
-          "supported inference-time equal-weight ensemble of zero-shot and bagged fine-tuned RMST predictions"
+          "zero-shot-containing equal-weight ensemble is EXCLUDED under M8B.1d; unrelated TabICLv2, Mitra fine-tuning and native survival candidates remain active"
         ],
         "upstream_recipe_reference": "50-step full fine-tune, lr 1e-5, warmup 10, weight decay 0.3, 8-fold bagging; upstream heldout-in-support behavior is disabled in M8B (MITRA_HELDOUT_IN_SUPPORT=0) so outer-validation patients never enter any support or calibration partition.",
         "validation_partition_guard": "Inner-training partitions used for fine-tuning/early stopping; outer-validation and confirmation outcomes never enter support, fine-tuning or calibration."
       },
       "candidate_ids": [
-        "MITRA_V2_ZEROSHOT_RMST730_COMPACT",
-        "MITRA_V2_ZEROSHOT_RMST730_TRANSFER",
         "MITRA_V2_FINETUNE_SHORT_RMST730_COMPACT",
-        "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT",
-        "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT"
+        "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT"
       ],
       "checkpoint": {
         "config_filename": "config.json",
@@ -244,6 +297,11 @@
         "source_and_weight_licenses_documented": true,
         "status": "ELIGIBLE_PERMISSIVE_OPEN_SOURCE_PENDING_OWNER_ATTACHMENT"
       },
+      "excluded_candidate_ids": [
+        "MITRA_V2_ZEROSHOT_RMST730_COMPACT",
+        "MITRA_V2_ZEROSHOT_RMST730_TRANSFER",
+        "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT"
+      ],
       "execution_enabled": true,
       "finetune_package": "mitra-finetune==0.3.0",
       "finetune_source_revision_sha": "b4701e8148dc33b00ed15d7086ff59816957cde4",
@@ -272,7 +330,37 @@
       "official_finetune_repository": "https://huggingface.co/autogluon/mitra-finetune",
       "official_model_repository": "https://huggingface.co/autogluon/mitra-regressor-2",
       "status": "ELIGIBLE_APACHE_2_0_AWAITING_OWNER_ATTACHMENT",
-      "technical_report": "https://arxiv.org/abs/2609.04540"
+      "technical_report": "https://arxiv.org/abs/2609.04540",
+      "zero_shot_investigation": {
+        "active_unrelated_candidates_continue": true,
+        "decision": "Exclude affected Mitra zero-shot candidates and the zero-shot-containing ensemble from active candidates; preserve definitions verbatim under excluded_candidate_configurations; keep unrelated TabICLv2, Mitra fine-tuning and native survival candidates active.",
+        "excluded_candidate_ids": [
+          "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT",
+          "MITRA_V2_ZEROSHOT_RMST730_COMPACT",
+          "MITRA_V2_ZEROSHOT_RMST730_TRANSFER"
+        ],
+        "observed_symptom": "Prior Mitra-v2 zero-shot requested fine_tune=False produced logs reporting 50 training epochs and eight child fits.",
+        "status": "CONFIRMED_UPSTREAM_SEMANTICS_INVALIDATE_ZERO_SHOT_LABEL_UNDER_ADAPTER_HOOKS",
+        "true_zero_shot_required_for_reexclusion_review": "An upstream-supported API path must demonstrate fine_tune=False executes zero training epochs and no bagged child models before the excluded candidates can be reconsidered.",
+        "upstream_evidence": {
+          "autogluon_sklearn_interface": "MitraBase._create_config sets max_epochs=fine_tune_steps if fine_tune else 0 before the mitra-finetune install_view patch overwrites it under non-stock ViewSpec.",
+          "mitra_finetune_api": "MitraFinetune docstring explicitly describes by default eight folds producing eight fine-tuned child models.",
+          "mitra_finetune_hooks": "install_view patches MitraBase._create_config and sets max_epochs=view.steps when non-stock view is installed.",
+          "mitra_finetune_modes": "ViewSpec(steps=50, lr=1e-5, warmup_steps=10, weight_decay=0.3), with docstring identifying the 50-step full fine-tune recipe; is_stock false unless stock defaults match.",
+          "mitra_finetune_runner": "run_view/MitraFinetune require num_bag_folds>=2 and use AutoGluon bagging (default 8 folds/children)."
+        },
+        "upstream_packages": {
+          "autogluon.tabular[mitra]": "1.6.4",
+          "mitra-finetune": "0.3.0",
+          "tabarena": "0.1.0"
+        },
+        "verified_root_cause": [
+          "mitra_finetune.modes.ViewSpec defaults to steps=50, lr=1e-5, warmup_steps=10, weight_decay=0.3; these differ from AutoGluon stock defaults (notably lr=1e-4 and warmup_steps=1000).",
+          "mitra_finetune.hooks.install_view is installed for non-stock ViewSpec and patches MitraBase._create_config so cfg.hyperparams[\"max_epochs\"] = view.steps (50) when view.steps is not None, overriding the fine_tune=False formula that would set max_epochs=0.",
+          "mitra_finetune.runner.run_view passes payload[\"num_bag_folds\"] (default 8; MitraFinetune requires >=2) into AutoGluon bagging, creating eight bagged child fits, each running the patched 50-epoch schedule.",
+          "M8B adapter called run_view with ViewSpec(name=\"m8b_zero_shot_in_context\"), fine_tune=False, and no num_bag_folds override; the prior \"zero-shot\" label therefore described 8 x 50-epoch bagged fine-tuning, not true in-context zero-shot inference."
+        ]
+      }
     },
     "NATIVE_CENSORING_SURVIVAL": {
       "architecture_and_usage": {

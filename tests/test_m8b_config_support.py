@@ -90,13 +90,27 @@ def test_m8b_config_locks_scope_frozen_validation_and_candidates() -> None:
     assert "positivity" in pseudo["ipcw_alternative"]
 
     cands = {c["candidate_id"]: c for c in cfg["candidates"]}
-    assert len(cands) == 25
-    for cid in (
+    assert len(cands) == 22
+    assert sum(1 for c in cfg["candidates"] if c["included_in_gpu_notebook"]) == 14
+    assert sum(1 for c in cfg["candidates"] if not c["included_in_gpu_notebook"]) == 8
+    excluded = {c["candidate_id"]: c for c in cfg["excluded_candidate_configurations"]}
+    assert set(excluded) == {
         "MITRA_V2_ZEROSHOT_RMST730_COMPACT",
         "MITRA_V2_ZEROSHOT_RMST730_TRANSFER",
+        "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT",
+    }
+    assert not (set(excluded) & set(cands))
+    for ex in excluded.values():
+        assert ex["execution_enabled"] is False and "EXCLUDED" in ex["status"]
+        assert ex["investigation_ref"] == "mitra_zero_shot_investigation"
+    inv = cfg["mitra_zero_shot_investigation"]
+    assert "CONFIRMED_UPSTREAM" in inv["status"]
+    assert sorted(inv["excluded_candidate_ids"]) == sorted(excluded)
+    assert inv["active_unrelated_candidates_continue"] is True
+    assert len(inv["verified_root_cause"]) >= 3
+    for cid in (
         "MITRA_V2_FINETUNE_SHORT_RMST730_COMPACT",
         "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT",
-        "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT",
         "TABICL_V2_PSEUDO_RMST730_COMPACT",
         "TABICL_V2_PSEUDO_RMST730_COMPACT_E16",
         "TABICL_V2_PSEUDO_RMST730_COMPACT_E32",
@@ -187,9 +201,26 @@ def test_m8b_config_locks_scope_frozen_validation_and_candidates() -> None:
     assert "deterministic_refit" in cfg["validation"]["stage_d"]["prediction_state_strategy"] or "deterministic per-component refit" in cfg["validation"]["stage_d"]["prediction_state_strategy"]
     assert cfg["gpu_runtime"]["require_cuda_for_research_notebooks"] is True
     assert cfg["result_bundle"]["private_oof_default"] is False
-    assert len(select_stage_candidates(cfg, "stage_b_screen")) == 17
-    assert len(select_stage_candidates(cfg, "stage_c_validation")) == 10
-    assert len(select_stage_candidates(cfg, "stage_d_robustness")) == 9
+    assert len(select_stage_candidates(cfg, "stage_b_screen")) == 14
+    assert len(select_stage_candidates(cfg, "stage_c_validation")) == 8
+    assert len(select_stage_candidates(cfg, "stage_d_robustness")) == 7
+    assert all(c["candidate_id"] not in excluded for c in select_stage_candidates(cfg, "stage_b_screen"))
+    preflight_policy = cfg["gpu_runtime"]["preflight_execution_policy"]
+    assert preflight_policy["gpu_only_preflight"] is True
+    assert preflight_policy["independent_cpu_foundation_training_removed"] is True
+    assert preflight_policy["cpu_gpu_training_parity_status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert preflight_policy["candidate_level_results"] is True
+    assert preflight_policy["retrain_ensemble_components_solely_for_deterministic_aggregation"] is False
+    assert preflight_policy["admit_unverified_blocked_or_failed_candidates"] is False
+    accelerated = cfg["gpu_runtime"]["accelerated_screening_policy"]
+    assert accelerated["first_frozen_fold_first"] is True
+    assert accelerated["persist_first_fold_result_and_resource_measurements"] is True
+    assert accelerated["assess_runtime_feasibility_after_first_fold"] is True
+    native_policy = cfg["gpu_runtime"]["native_survival_preflight_policy"]
+    assert native_policy["standardized_lifecycle_metadata_key"] == "fit_predict_lifecycle"
+    assert native_policy["same_fitted_state_cpu_gpu_inference_parity_required"] is True
+    assert native_policy["independent_cross_device_training_sensitivity_status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert cfg["reports"]["accelerated_gpu_research"] == "reports/M8B_1d_accelerated_gpu_research.md"
 
 
 def test_m8b_config_rejects_contract_mutations() -> None:
@@ -214,9 +245,18 @@ def test_m8b_config_rejects_contract_mutations() -> None:
     c = copy.deepcopy(cfg); c["asset_pins"]["mitra_v2"]["checkpoint_sha256"] = "0" * 64; mutations.append(c)
     c = copy.deepcopy(cfg); c["asset_pins"]["tabicl_v2"]["checkpoint_size_bytes"] = 1; mutations.append(c)
     c = copy.deepcopy(cfg); next(x for x in c["candidates"] if x["candidate_id"] == "TABICL_V2_PSEUDO_RMST730_COMPACT")["model_config"]["allow_auto_download"] = True; mutations.append(c)
-    c = copy.deepcopy(cfg); next(x for x in c["candidates"] if x["candidate_id"] == "MITRA_V2_ZEROSHOT_RMST730_COMPACT")["device"] = "cpu"; mutations.append(c)
+    c = copy.deepcopy(cfg); next(x for x in c["candidates"] if x["candidate_id"] == "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT")["device"] = "cpu"; mutations.append(c)
     c = copy.deepcopy(cfg); next(x for x in c["candidates"] if x["candidate_id"] == "NATIVE_SURVIVAL_BLOCK_RMST1095_TRANSFER")["feature_representation"] = "compact_encoded"; mutations.append(c)
-    c = copy.deepcopy(cfg); c["blocked_candidate_configurations"].append(copy.deepcopy(copy.deepcopy(next(x for x in c["candidates"] if x["candidate_id"] == "MITRA_V2_ZEROSHOT_RMST730_COMPACT")))); mutations.append(c)
+    c = copy.deepcopy(cfg); c["blocked_candidate_configurations"].append(copy.deepcopy(next(x for x in c["candidates"] if x["candidate_id"] == "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT"))); mutations.append(c)
+    c = copy.deepcopy(cfg); c["candidates"].append(copy.deepcopy(c["excluded_candidate_configurations"][0])); next(x for x in c["candidates"] if x["candidate_id"] == "MITRA_V2_ZEROSHOT_RMST730_COMPACT")["execution_enabled"] = True; mutations.append(c)
+    c = copy.deepcopy(cfg); c["excluded_candidate_configurations"][0]["execution_enabled"] = True; mutations.append(c)
+    c = copy.deepcopy(cfg); c["excluded_candidate_configurations"].pop(); mutations.append(c)
+    c = copy.deepcopy(cfg); c["mitra_zero_shot_investigation"]["active_unrelated_candidates_continue"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["preflight_execution_policy"]["gpu_only_preflight"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["preflight_execution_policy"]["cpu_gpu_training_parity_status"] = "PASS"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["preflight_execution_policy"]["retrain_ensemble_components_solely_for_deterministic_aggregation"] = True; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["accelerated_screening_policy"]["first_frozen_fold_first"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["native_survival_preflight_policy"]["same_fitted_state_cpu_gpu_inference_parity_required"] = False; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["no_runtime_pip_install"] = False; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["allow_cpu_fallback_for_gpu_notebooks"] = True; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["default_kaggle_competition_data_root"] = "/tmp/other"; mutations.append(c)

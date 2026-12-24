@@ -1,9 +1,9 @@
-# M8B.1c — GPU Research Readiness Report
+# M8B.1d — Accelerated GPU Research Readiness Report
 
 Date: 2026-12-24
 Status: **COMPLETE LOCALLY — READY_FOR_ARCHITECT_REVIEW_AND_OWNER_MANUAL_KAGGLE_EXECUTION**
 Starting accepted checkpoint: `d4d9b300bf73448ab7defeb9762c6d48b1520081`
-Locked M8B.1 config: `configs/m8b_gpu_research.json` (SHA-256 `6a08c1f305230bd0a9a51f12980697bf3938048bd5244f148f1751de80b66f16`)
+Locked M8B.1 config: `configs/m8b_gpu_research.json` (SHA-256 `b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8`)
 Kaggle-native runtime profile: `m8b-kaggle-native-python313-torch211-cu130-v1` v1.0 (Python 3.13; NVIDIA Tesla T4 compatible; BF16/FlashAttention not required).
 K03 reference deployment champion: **unchanged** (`ENS_K02_XGBCOX_RANK`; local clean `0.649927529242`, worst stressed `0.642222758886`, mean stressed `0.647185483631`; Owner-reported public `0.70`, rank `2068`; supplementary external evidence only).
 
@@ -24,7 +24,7 @@ Generated research notebooks contain ordinary, inspectable plain-Python source c
 - Fit-once/predict-many: TabICLv2 initializes/fits once per seed/bag component, predicts every required query case from retained fitted state, and releases CUDA resources; Mitra-v2 public upstream API cannot persist fitted state across predict calls, so each component performs one official upstream call on concatenated queries (same fitted state for all cases) and releases resources. No fitted-state reuse is simulated; mock tests verify fit counts independent of query-case count.
 - Stage D: one deterministic clean-pipeline refit per component per fold, verified against accepted Stage C clean predictions within predeclared tolerance (max abs `1e-3`, rank Spearman min `0.999`), then clean + all 13 stress queries are predicted from that same fitted state; mismatch marks candidate failed/incomplete. Checkpoint reuse vs deterministic refitting is explicitly recorded.
 - GPU telemetry: Mitra subprocess execution reports device-global free-memory polling with limitations and never parent-process torch peak stats; TabICL/native in-process execution reports torch peak allocated/reserved plus loading/fit/inference/release timing where upstream supports it. Stage A preflight computes campaign resource estimates from measured preflight results.
-- Execution gates: Stage B requires a checksum-valid, config-matched PASS Stage A preflight bundle covering applicable model kinds and CUDA evidence; Stages C and D require explicit `M8B_STAGE_C_AUTHORIZED=1`/`M8B_STAGE_D_AUTHORIZED=1` plus non-empty `M8B_AUTHORIZATION_REFERENCE` only after Architect/Owner Stage B review.
+- Execution gates: Stage B requires a checksum-valid, config-matched candidate-level PASS Stage A preflight eligibility with CUDA evidence; unverified/failed/blocked candidates are skipped and never admitted; Stages C and D require explicit `M8B_STAGE_C_AUTHORIZED=1`/`M8B_STAGE_D_AUTHORIZED=1` plus non-empty `M8B_AUTHORIZATION_REFERENCE` only after Architect/Owner Stage B review.
 - See `reports/M8B_1a_scientific_integrity.md` for root causes, mathematical construction, adversarial test evidence, fit-count verification, telemetry limitations and unresolved upstream API limitations.
 
 ## 1b. M8B.1b Kaggle-native runtime alignment
@@ -44,10 +44,19 @@ Generated research notebooks contain ordinary, inspectable plain-Python source c
 - **Safety/idempotence:** existing symlinks are reused only after link-target and content verification; existing conflicting files/links, missing files, size/SHA-256 mismatches and ambiguous duplicate matches fail loudly; source directory is never modified; model files are never downloaded; checkpoint verification is not disabled; Stage B gate requires successful asset resolution metadata in the Stage A preflight bundle.
 - **Evidence:** see `reports/M8B_1c_model_asset_resolution.md` and `reports/m8b_kaggle_input_manifest.json` for the locked asset manifest, resolution algorithm, verification matrix and Owner execution instructions.
 
+## 1d. M8B.1d accelerated GPU research and native/zero-shot corrections
+
+- **GPU-only preflight:** independent CPU foundation-model training removed; CPU/GPU training parity explicitly recorded as `NOT_EVALUATED_GPU_ONLY`. CUDA verification, finite predictions, risk direction, same-device reproducibility and query invariance are preserved.
+- **Native survival:** standardized `fit_predict_lifecycle` metadata contract; same-fitted-state CPU/GPU inference parity uses an exact trained-state clone with identical learned parameters; independent cross-device training sensitivity is reported separately as `NOT_EVALUATED_GPU_ONLY`, with observed historical failure evidence preserved and no fabricated local metrics.
+- **Mitra zero-shot investigation:** verified upstream mitra-finetune==0.3.0 non-stock ViewSpec hooks patch AutoGluon `max_epochs=view.steps` (50) and default `num_bag_folds=8` creates eight fine-tuned child fits, overriding `fine_tune=False`. True zero-shot inference is not established; the two `mitra_zero_shot` configs and `mitra_ensemble` containing a zero-shot component are excluded (3 configs preserved verbatim in `excluded_candidate_configurations`) and never block unrelated candidates.
+- **Resumable candidate-level preflight:** each candidate record is persisted immediately; eligible candidates are determined per candidate; valid evidence resumes on rerun; identical execution signatures reuse evidence; deterministic ensemble aggregation reuses verified component evidence without retraining components solely for aggregation.
+- **Accelerated Stage B screening:** candidate-level PASS eligibility admits only verified candidates; priority order is TabICLv2, eligible Mitra fine-tuning and native survival; each eligible candidate executes the first frozen fold, persists its result/resources, records `first_fold_runtime_feasibility`, then continues remaining folds with incremental progress persistence.
+- **Evidence:** see `reports/M8B_1d_accelerated_gpu_research.md`; preserved M8B.1a/1b/1c reports remain unchanged.
+
 ## 2. Research notebooks and provenance
 
-- `notebooks/research/m8b_gpu_preflight.ipynb` — SHA-256 `20f6553e8a021f0f7cd2ecdbd0e4689b38c52217c4fe5b9ceedbe3b2b9277ae4`; provenance `reports/m8b_gpu_preflight_notebook_provenance.json`.
-- `notebooks/research/m8b_gpu_foundation_screening.ipynb` — SHA-256 `bc8a10144b1822a8ded724d6eefca873286e7528c7f38a7d7cce9672a0e8fbb9`; provenance `reports/m8b_gpu_foundation_screening_notebook_provenance.json`.
+- `notebooks/research/m8b_gpu_preflight.ipynb` — SHA-256 `e219591c6c1174a63e9c865f63f3062dc9f4412dcf8db717ecbdfe02043234e6`; provenance `reports/m8b_gpu_preflight_notebook_provenance.json`.
+- `notebooks/research/m8b_gpu_foundation_screening.ipynb` — SHA-256 `005beffdcb2acb87a4ff6d441011aa66b6c26521bcd11e0cec8b743f99779376`; provenance `reports/m8b_gpu_foundation_screening_notebook_provenance.json`.
 - Local verification: deterministic regeneration byte-exact; compile/policy scans PASS; prohibited mechanism scans PASS; provenance source-file/symbol/cell mapping verified against repository; no literal submission-output token present.
 - Runtime verification is strict and actionable at notebook start: native profile packages are verified in place (distribution metadata vs imported module versions separately), additional packages are configured only via Kaggle Install dependencies, and fresh-process import diagnostics/CUDA tensor verification run before synthetic staging.
 
@@ -55,7 +64,7 @@ Generated research notebooks contain ordinary, inspectable plain-Python source c
 
 | Model family | Status | License | Execution enabled | Pinned checkpoint |
 |---|---|---|---|---|
-| Mitra-v2 (A, mandatory) | ELIGIBLE / awaiting Owner attachment | Apache-2.0 | Yes (GPU) | `model.safetensors` SHA-256 `8c90b8f2…` (306,776,952 B), `config.json` SHA-256 `f760c38c…` |
+| Mitra-v2 (A, mandatory) | ELIGIBLE / awaiting Owner attachment; zero-shot/ensemble configs EXCLUDED under M8B.1d; fine-tuning active | Apache-2.0 | Yes (GPU fine-tuning only) | `model.safetensors` SHA-256 `8c90b8f2…` (306,776,952 B), `config.json` SHA-256 `f760c38c…` |
 | TabICLv2 (B, mandatory) | ELIGIBLE / M8A checkpoint verified | BSD-3-Clause | Yes (GPU) | `tabicl-regressor-v2-20260212.ckpt` SHA-256 `0db9cb53…` (114,324,594 B) |
 | TabPFN 3.5 / 3.5-Fast (C, conditional) | **BLOCKED_PENDING_OWNER_APPROVAL** | TABPFN-3.5 Non-Commercial License v1.0 | No | Files pinned, attachment disabled |
 | TabPFN v2 fallback | **BLOCKED_PENDING_APPROVAL** | Prior Labs License 1.1 | No | Pinned v2 regressor file, attachment disabled |
@@ -69,11 +78,11 @@ Explicit Owner approval requests for blocked models are recorded in `reports/m8b
 
 ## 4. Implemented candidate configurations
 
-- Total active predeclared candidate configs: **25** (17 GPU research, 8 local CPU complementary).
-- Stage B screening candidates: **17**; Stage C validation: **10**; Stage D shortlist: **9**.
-- Mitra-v2: zero-shot compact/transfer, short regularized fine-tuning, 8-fold bagged fine-tuning, supported inference-time equal-weight ensemble; upstream recipe documented and adapted strictly to frozen training-only validation.
+- Total active predeclared candidate configs: **22** (14 GPU research, 8 local CPU complementary); **3 excluded** Mitra zero-shot/ensemble configurations preserved separately and never executed.
+- Stage B screening candidates: **14**; Stage C validation: **8**; Stage D shortlist: **7**.
+- Mitra-v2 active: short regularized fine-tuning and 8-fold bagged fine-tuning; excluded: zero-shot compact/transfer and zero-shot-containing equal-weight ensemble because upstream `fine_tune=False` is overridden by non-stock ViewSpec hooks (50 epochs) and default 8-fold bagging. Upstream recipe remains documented; training-only frozen validation preserved.
 - TabICLv2: exact M8A reference compact E8 on GPU, extended E16/E32, transfer variant, strongly regularized multi-seed fine-tuning, training-only bagged fine-tuning, horizons 365/730/1095 with 730 primary.
-- Native survival: small original block-attention network on acquisition-restricted transfer modality tokens, explicit raw block-present masks and learned missing-modality token, discrete-time censoring-aware likelihood, optional pairwise ranking variant, 3-seed hazard averaging before RMST conversion, sub-200k parameter budget.
+- Native survival: small original block-attention network on acquisition-restricted transfer modality tokens, explicit raw block-present masks and learned missing-modality token, discrete-time censoring-aware likelihood, optional pairwise ranking variant, 3-seed hazard averaging before RMST conversion, sub-200k parameter budget; standardized lifecycle metadata and same-fitted-state CPU/GPU inference parity with identical learned parameters.
 - CPU complementary: CatBoost native Cox, CatBoost native SurvivalAft, RandomSurvivalForest, ExtraSurvivalTrees on compact/transfer spaces (isolated Python 3.12 environment; local synthetic adapter smoke documented separately; full local CPU CV is optional future work and does not block GPU research).
 
 ## 5. Censoring-aware targets
@@ -137,16 +146,16 @@ lifelines==0.30.3
 
 ### 8.3 Execute Stage A preflight first
 
-1. Open `notebooks/research/m8b_gpu_preflight.ipynb` privately on the GPU runtime and run all cells top-to-bottom.
-2. Confirm automatic model-asset resolution prints PASS with three verified symlinks in `/kaggle/working/m8b-approved-models` (source unmodified, blocked assets ignored), runtime profile verification prints (distribution metadata vs imported module versions separately, torch +cu130, CUDA tensor execution, fresh-process import diagnostics, GPU model/compute capability/memory), checkpoint verification PASS, every synthetic risk-direction/query-invariance/independent-refit/lifecycle check PASS, measured GPU memory/timing (with explicit backend limitations) and measured-anchored campaign resource estimate.
-3. Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar; keep them private and attach them to Stage B as a private Kaggle input (e.g. `/kaggle/input/<private-m8b-preflight>/m8b_preflight_results.json`) or keep the same working directory.
+1. Open `notebooks/research/m8b_gpu_preflight.ipynb` privately on the GPU runtime and run all cells top-to-bottom. Candidate evidence is persisted incrementally under `/kaggle/working/m8b_results/m8b_preflight_candidates`; rerunning resumes valid evidence.
+2. Confirm automatic model-asset resolution prints PASS with three verified symlinks in `/kaggle/working/m8b-approved-models` (source unmodified, blocked assets ignored), runtime profile verification prints (distribution metadata vs imported module versions separately, torch +cu130, CUDA tensor execution, fresh-process import diagnostics, GPU model/compute capability/memory), checkpoint verification PASS, candidate-level synthetic risk-direction/query-invariance/same-device-refit/lifecycle checks PASS, `cpu_gpu_training_parity.status == NOT_EVALUATED_GPU_ONLY` (no CPU training), native same-fitted-state CPU/GPU inference parity PASS with identical learned parameters, excluded Mitra zero-shot candidates absent, measured GPU memory/timing (with explicit backend limitations) and measured-anchored campaign resource estimate. A `GPU_PREFLIGHT_PARTIAL_PASS` with at least one eligible candidate is valid; failed/unverified candidates are never admitted. Inspect printed `eligible_candidate_ids`, `failed_candidate_ids` and per-candidate statuses.
+3. Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar; keep them private and attach them to Stage B as a private Kaggle input (e.g. `/kaggle/input/<private-m8b-preflight>/m8b_preflight_results.json`) or keep the same working directory. Partial candidate-level PASS bundles are accepted for verified candidates only.
 4. Run the local import command above for the preflight bundle and inspect the imported summary.
 
 ### 8.4 Execute Stage B screening (requires verified Stage A preflight bundle)
 
 1. Open `notebooks/research/m8b_gpu_foundation_screening.ipynb` privately. Attach the Stage A preflight bundle/sidecar or retain the default bundle path; set environment `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` if they are not at `/kaggle/working/m8b_results/m8b_preflight_results.json(.sha256)`.
-2. Run all cells top-to-bottom. Default phase is `stage_b_screen` (five frozen 2027 folds, exploratory). The notebook first automatically resolves verified approved-model symlinks into `/kaggle/working/m8b-approved-models`; Stage B fails before fitting unless the preflight bundle checksum/config/split/runtime-profile/fresh-diagnostics/CUDA-tensor/model-asset-resolution/checkpoint/applicable-model-kind gate passes. Incompatible checkpoints from prior runtime profiles or configs are rejected loudly and must be recomputed in a clean results directory. Inspect the printed aggregate summary, phase status and first-fold measured timing/memory before scaling.
-3. Download `/kaggle/working/m8b_results/m8b_research_results_stage_b_screen.json` and `.sha256`; run the local checksum-verified import command. Retain `/kaggle/working/m8b_results/checkpoints` privately in the same Kaggle session if continuing.
+2. Run all cells top-to-bottom. Default phase is `stage_b_screen` (five frozen 2027 folds, exploratory). The notebook first automatically resolves verified approved-model symlinks into `/kaggle/working/m8b-approved-models`; Stage B fails before fitting unless the preflight bundle checksum/config/split/runtime-profile/fresh-diagnostics/CUDA-tensor/model-asset-resolution/checkpoint gate passes and at least one requested candidate has candidate-level PASS eligibility. Unverified/failed/blocked candidates are listed as skipped and never executed; set optional `M8B_CANDIDATE_IDS` to a comma-separated subset of verified candidate IDs if desired. Eligible candidates execute in priority order (TabICLv2, eligible Mitra fine-tuning, native survival); each persists its first frozen fold result/resource measurements and runtime feasibility assessment before continuing remaining folds, with incremental progress under `/kaggle/working/m8b_results/checkpoints/progress/`. Incompatible checkpoints from prior runtime profiles or configs are rejected loudly and must be recomputed in a clean results directory. Inspect the printed aggregate summary, phase status/reason, per-candidate first-fold feasibility and measured timings/memory before scaling.
+3. Download `/kaggle/working/m8b_results/m8b_research_results_stage_b_screen.json` and `.sha256`; run the local checksum-verified import command. Retain `/kaggle/working/m8b_results/checkpoints` privately in the same Kaggle session if continuing; budget stop leaves completed folds resumable.
 4. Return the Stage B bundle for Architect review before authorizing Stage C or D.
 
 ### 8.5 Execute Stage C / Stage D only after explicit authorization
@@ -162,7 +171,8 @@ lifelines==0.30.3
 - Local CPU verification covers config lock/mutation guards, source/provenance determinism, notebook policy scans, adapter contracts with synthetic fake backends, native math, result bundle tamper/import tests, frozen M3 split reconstruction, resumable checkpoint behavior, stress scenario construction and S06/complementarity helpers, plus isolated CPU smoke of CatBoost/RSF/ExtraTrees where available (`reports/m8b_cpu_adapter_smoke.json`, synthetic-only aggregate PASS).
 - Local verification at M8B.1a completion (preserved evidence): 205 passed, 0 failed, 0 skipped; M8B.1a integrity report remains unchanged.
 - Local verification at M8B.1b completion (preserved evidence): M8B.1b Kaggle-native runtime alignment report remains unchanged.
-- Local verification at M8B.1c completion: full regression suite: 212 passed, 0 failed, 0 skipped (pytest 125.87 s; GNU wall 126.26 s; max RSS 263,540 KiB; CPU-only; 8/8 isolated CPU synthetic adapter smoke PASS). `scripts/build_m8b_reports.py` completed locally; isolated CPU synthetic adapter smoke preserved at 8/8 PASS.
-- GPU execution, checkpoint loading on CUDA, real runtime/memory, CPU/GPU parity and any candidate performance on Kaggle GPU remain **unverified** until Owner executes. No performance claim is made for any M8B.1 candidate.
+- Local verification at M8B.1c completion (preserved evidence): M8B.1c report unchanged; full regression at that milestone 212 passed, 0 failed, 0 skipped.
+- Local verification at M8B.1d completion: 216 passed, 0 failed, 0 skipped in 128.64 s (GNU wall 128.99 s; max RSS 264,896 KiB; CPU-only). `scripts/build_m8b_reports.py` completed locally; M8B.1a/1b/1c reports preserved unchanged; isolated CPU synthetic adapter smoke preserved at 8/8 PASS.
+- GPU execution, checkpoint loading on CUDA, real runtime/memory, native same-fitted-state CPU/GPU inference parity and any candidate performance on Kaggle GPU remain **unverified** until Owner executes. CPU/GPU training parity is explicitly `NOT_EVALUATED_GPU_ONLY` by design. No performance claim is made for any M8B.1 candidate.
 - Local validation remains registry development evidence only; hidden trial outcomes are unavailable and never inferred.
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import json
 import os
 import subprocess
@@ -17,11 +18,15 @@ from novartis_pfs.m8b.adapters import (
     NativeSurvivalAdapter,
     TabICLV2Adapter,
     build_candidate_adapter,
+    verify_candidate_asset_files,
 )
-from novartis_pfs.m8b.config import candidate_by_id, load_m8b_config
+from novartis_pfs.m8b.config import M8BConfigError, candidate_by_id, load_m8b_config
 from novartis_pfs.m8b.cpu_survival import CpuSurvivalError, predict_cpu_candidate
+from novartis_pfs.m8b.native_survival import native_independent_cross_device_training_sensitivity_record
 from novartis_pfs.m8b.preflight import (
     make_synthetic_preflight_fixture,
+    preflight_candidates_for_config,
+    preflight_execution_signature,
     representative_preflight_candidates,
     run_preflight_for_candidate,
     run_preflight_suite,
@@ -148,29 +153,21 @@ def test_mitra_adapters_contracts_sign_training_only_and_ensemble() -> None:
     fixture = make_synthetic_preflight_fixture()
     X_query = fixture["queries"]["clean"]["X"]
 
-    # Zero-shot: predicted RMST negated to risk; one upstream fit/predict call regardless of query-case count.
+    # Zero-shot and zero-shot-containing ensemble are explicitly excluded and guarded.
+    excluded_zero = copy.deepcopy(cfg["excluded_candidate_configurations"][0])
+    with pytest.raises(M8BConfigError):
+        candidate_by_id(cfg, "MITRA_V2_ZEROSHOT_RMST730_COMPACT")
     zb = FakeMitraBackend()
-    cand = candidate_by_id(cfg, "MITRA_V2_ZEROSHOT_RMST730_COMPACT")
-    adapter = MitraV2Adapter(cand, config=cfg, model_root=None, device="cuda", backend=zb, skip_asset_verification=True)
-    result = adapter.predict_cases(_context())
-    expected_risk = -(1000.0 - 200.0 * X_query[:, 0])
-    assert np.allclose(result["case_predictions"]["clean"], expected_risk)
-    assert zb.fit_count == 1 and zb.calls[0]["kind"] == "zero_shot"
-    assert zb.calls[0]["n_train"] == len(fixture["full_train"]["X"]) and zb.release_count == 1
-    assert result["metadata"]["allow_auto_download"] is False and result["metadata"]["external_pretrained_weights_used"] is True
-    assert result["metadata"]["offline_loading_required"] is True
-    assert result["metadata"]["fit_predict_lifecycle"]["fit_count"] == 1
-    assert result["resources"]["fit_count"] == 1
-    assert result["resources"]["timing_measurement_status"] == "TOTAL_WALL_AND_RELEASE_ONLY"
-
-    # Fit count is independent of number of query cases (1 vs 5 query cases => exactly 1 fit).
-    one_query = {"clean": {"X": X_query, "presence": fixture["queries"]["clean"]["presence"]}}
-    zb_one = FakeMitraBackend()
-    adapter_one = MitraV2Adapter(cand, config=cfg, model_root=None, device="cuda", backend=zb_one, skip_asset_verification=True)
-    result_one = adapter_one.predict_cases(_context(one_query))
-    assert zb_one.fit_count == 1 and len(zb_one.calls) == 1
-    assert result_one["resources"]["fit_count"] == 1
-    assert np.allclose(result_one["case_predictions"]["clean"], expected_risk)
+    with pytest.raises(BlockedModelError, match="zero-shot"):
+        MitraV2Adapter(excluded_zero, config=cfg, model_root=None, device="cuda", backend=zb, skip_asset_verification=True)
+    with pytest.raises(BlockedModelError, match="zero-shot"):
+        build_candidate_adapter(excluded_zero, config=cfg, backend=zb, skip_asset_verification=True)
+    assert zb.fit_count == 0
+    excluded_ens = copy.deepcopy(cfg["excluded_candidate_configurations"][2])
+    with pytest.raises(BlockedModelError, match="zero-shot"):
+        MitraV2Adapter(excluded_ens, config=cfg, model_root=None, device="cuda", backend=zb, skip_asset_verification=True)
+    with pytest.raises(BlockedModelError, match="zero-shot"):
+        verify_candidate_asset_files(excluded_zero, "/tmp/unused")
 
     # Fine-tune: inner-training partition only; inner validation never the outer query; one fit call for all cases.
     fb = FakeMitraBackend()
@@ -183,6 +180,17 @@ def test_mitra_adapters_contracts_sign_training_only_and_ensemble() -> None:
     assert call["n_val"] == len(fixture["inner_val"]["X"]) and call["n_query"] == len(X_query)
     assert fb.fit_count == 1 and fb.release_count == 1
     assert np.allclose(result_ft["case_predictions"]["clean"], -(900.0 - 150.0 * X_query[:, 0]))
+    assert result_ft["metadata"]["fit_predict_lifecycle"]["fit_count"] == 1
+    assert result_ft["resources"]["fit_count"] == 1
+    assert result_ft["resources"]["timing_measurement_status"] == "TOTAL_WALL_AND_RELEASE_ONLY"
+
+    # Fit count is independent of number of query cases (1 vs 5 query cases => exactly 1 fit).
+    one_query = {"clean": {"X": X_query, "X_inner": X_query}}
+    fb_one = FakeMitraBackend()
+    adapter_one = MitraV2Adapter(cand_ft, config=cfg, model_root=None, device="cuda", backend=fb_one, skip_asset_verification=True)
+    result_one = adapter_one.predict_cases(_context(one_query))
+    assert fb_one.fit_count == 1 and len(fb_one.calls) == 1
+    assert np.allclose(result_one["case_predictions"]["clean"], -(900.0 - 150.0 * X_query[:, 0]))
 
     # Missing inner split fails loudly.
     bad_ctx = _context()
@@ -190,16 +198,28 @@ def test_mitra_adapters_contracts_sign_training_only_and_ensemble() -> None:
     with pytest.raises(ModelAdapterError):
         adapter_ft.predict_cases(bad_ctx)
 
-    # Supported inference ensemble: equal weights, one fit per component (2 total), no validation-fitted weights.
+    # Eligible synthetic inference ensemble (two fine-tune components, no excluded zero-shot): one fit per component, no validation-fitted weights.
     eb = FakeMitraBackend()
-    cand_ens = candidate_by_id(cfg, "MITRA_V2_ENSEMBLE_ZS_BAGGED_RMST730_COMPACT")
+    cand_ens = copy.deepcopy(cand_ft)
+    cand_ens["candidate_id"] = "SYNTHETIC_ELIGIBLE_FINETUNE_ENSEMBLE"
+    cand_ens["model_kind"] = "mitra_ensemble"
+    cand_ens["model_config"] = {
+        "checkpoint_asset_id": "mitra_v2",
+        "allow_auto_download": False,
+        "device": "cuda",
+        "inference_mode": "supported_inference_ensemble",
+        "components": [
+            {"model_kind": "mitra_finetune", "weight": 0.5, "model_config": copy.deepcopy(cand_ft["model_config"])},
+            {"model_kind": "mitra_finetune", "weight": 0.5, "model_config": copy.deepcopy(cand_ft["model_config"])},
+        ],
+        "fit_weights_on_validation": False,
+    }
     adapter_ens = MitraV2Adapter(cand_ens, config=cfg, model_root=None, device="cuda", backend=eb, skip_asset_verification=True)
     ctx_ens = _context({"clean": {"X": fixture["queries"]["clean"]["X"], "X_inner": fixture["queries"]["clean"]["X"]}})
     result_ens = adapter_ens.predict_cases(ctx_ens)
-    risk_zs = -(1000.0 - 200.0 * X_query[:, 0])
     risk_ft = -(900.0 - 150.0 * X_query[:, 0])
-    assert np.allclose(result_ens["case_predictions"]["clean"], 0.5 * risk_zs + 0.5 * risk_ft)
-    assert [c["kind"] for c in eb.calls] == ["zero_shot", "fine_tune"]
+    assert np.allclose(result_ens["case_predictions"]["clean"], risk_ft)
+    assert [c["kind"] for c in eb.calls] == ["fine_tune", "fine_tune"]
     assert eb.fit_count == 2 and eb.release_count == 2
     assert result_ens["metadata"]["fit_predict_lifecycle"]["fit_count"] == 2
     assert len(result_ens["metadata"]["ensemble_components"]) == 2
@@ -207,13 +227,12 @@ def test_mitra_adapters_contracts_sign_training_only_and_ensemble() -> None:
 
     # Missing asset files fail loudly without fake backend; blocked model instantiation fails.
     with pytest.raises(ModelAdapterError):
-        MitraV2Adapter(cand, config=cfg, model_root=None, device="cuda", backend=None, skip_asset_verification=False).predict_cases(_context())
+        MitraV2Adapter(cand_ft, config=cfg, model_root=None, device="cuda", backend=None, skip_asset_verification=False).predict_cases(_context())
     with pytest.raises(BlockedModelError):
         build_candidate_adapter(
             {"candidate_id": "X", "family": "tabpfn_3_5", "model_kind": "tabpfn_zero_shot", "execution_enabled": False},
             config=cfg,
         )
-
 
 def test_tabicl_adapters_estimators_seeds_bagging_and_inner_validation() -> None:
     cfg, _ = load_m8b_config(CONFIG_PATH)
@@ -318,7 +337,20 @@ def test_native_adapter_fake_backend_and_cpu_adapter_dependency_failure() -> Non
                 "timing_measurement_status": "SEPARATE_MODEL_BUILD_FIT_INFERENCE_RELEASE_MEASURED",
                 "fit_count": 1,
                 "predict_call_count": len(kwargs["query_matrices"]),
-                "lifecycle": {"fit_count": 1, "predict_call_count": len(kwargs["query_matrices"])},
+                "fit_predict_lifecycle": {
+                    "initialize_count": 1,
+                    "fit_count": 1,
+                    "predict_call_count": len(kwargs["query_matrices"]),
+                    "release_count": 1,
+                    "multi_query_strategy": "one_fitted_seed_model_predicts_all_query_cases_then_released",
+                },
+                "native_same_fitted_state_cpu_gpu_inference_parity": {
+                    "status": "PASS",
+                    "comparison": "same_fitted_state_identical_learned_parameters_cpu_gpu_inference",
+                    "learned_parameters_identical": True,
+                    "max_abs_parameter_diff": 0.0,
+                },
+                "native_independent_cross_device_training_sensitivity": native_independent_cross_device_training_sensitivity_record(),
             },
             "resources": {"wall_seconds": 0.5},
         }
@@ -332,6 +364,28 @@ def test_native_adapter_fake_backend_and_cpu_adapter_dependency_failure() -> Non
     assert res["metadata"]["external_pretrained_weights_used"] is False
     assert res["metadata"]["feature_block_dims"] == fixture["feature_block_layout"]["block_dims"]
     assert res["case_predictions"]["clean"].shape == (len(fixture["queries"]["clean"]["X"]),)
+    # Standardized lifecycle metadata contract is present in metadata and resources.
+    assert res["metadata"]["fit_predict_lifecycle"]["fit_count"] == 1
+    assert res["resources"]["fit_predict_lifecycle"]["fit_count"] == 1
+    assert res["resources"]["fit_count"] == 1
+    assert res["metadata"]["native_same_fitted_state_cpu_gpu_inference_parity"]["status"] == "PASS"
+    assert res["metadata"]["native_independent_cross_device_training_sensitivity"]["status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert res["resources"]["native_same_fitted_state_cpu_gpu_inference_parity"]["status"] == "PASS"
+    assert native_independent_cross_device_training_sensitivity_record()["preserved_historical_failure_evidence"] is True
+
+    # Legacy fake metadata containing only lifecycle is normalized into fit_predict_lifecycle.
+    def legacy_fake_native(**kwargs):
+        preds = {cid: -500.0 + 50.0 * qx[:, 0] for cid, (qx, _qp) in kwargs["query_matrices"].items()}
+        return {
+            "case_predictions": preds,
+            "metadata": {"fit_count": 1, "lifecycle": {"fit_count": 1, "predict_call_count": 5}},
+            "resources": {"wall_seconds": 0.5},
+        }
+
+    legacy_res = NativeSurvivalAdapter(cand, config=cfg, device="cpu", backend=legacy_fake_native).predict_cases(_context())
+    assert legacy_res["metadata"]["fit_predict_lifecycle"]["fit_count"] == 1
+    assert legacy_res["metadata"]["fit_predict_lifecycle"]["query_case_count"] == 1
+    assert legacy_res["metadata"]["native_same_fitted_state_cpu_gpu_inference_parity"]["status"] == "NOT_EVALUATED_GPU_ONLY"
 
     # Missing layout or presence masks fail loudly.
     ctx = _context()
@@ -350,23 +404,26 @@ def test_native_adapter_fake_backend_and_cpu_adapter_dependency_failure() -> Non
         with pytest.raises(CpuSurvivalError):
             predict_cpu_candidate(cpu_cand, np.zeros((4, 2)), [1, 2, 3, 4], [1, 0, 1, 0], np.zeros((2, 2)))
 
-
 def test_preflight_fake_adapters_and_blocked_exclusion() -> None:
     cfg, _ = load_m8b_config(CONFIG_PATH)
-    fixtures = make_synthetic_preflight_fixture()
-    # representative list includes only executable GPU model kinds and no blocked families.
+    # representative list includes only active executable GPU model kinds and no excluded/blocked families.
     reps = representative_preflight_candidates(cfg)
     kinds = {c["model_kind"] for c in reps}
-    assert kinds == {"mitra_zero_shot", "mitra_finetune", "mitra_ensemble", "tabicl_zero_shot", "tabicl_finetune", "native_discrete_time"}
+    assert kinds == {"mitra_finetune", "tabicl_zero_shot", "tabicl_finetune", "native_discrete_time"}
+    assert "mitra_zero_shot" not in kinds and "mitra_ensemble" not in kinds
     assert all("BLOCKED" not in cfg["model_compliance"][c["family"]]["status"] for c in reps)
+    active_gpu = preflight_candidates_for_config(cfg)
+    assert len(active_gpu) == 14
+    assert all(c["candidate_id"] not in {x["candidate_id"] for x in cfg["excluded_candidate_configurations"]} for c in active_gpu)
 
-    fake_backend = FakeMitraBackend()
+    # GPU-only preflight: one first multi-query call + one same-device refit call; never a third CPU training call.
+    tb = FakeTabICLBackend()
     rec = run_preflight_for_candidate(
-        candidate_by_id(cfg, "MITRA_V2_ZEROSHOT_RMST730_COMPACT"),
+        candidate_by_id(cfg, "TABICL_V2_PSEUDO_RMST730_COMPACT"),
         cfg,
         model_root=None,
         device="cpu",
-        backend=fake_backend,
+        backend=tb,
         skip_asset_verification=True,
         check_cpu_parity=True,
     )
@@ -376,17 +433,22 @@ def test_preflight_fake_adapters_and_blocked_exclusion() -> None:
     assert rec["query_invariance"]["query_order_max_abs_diff"] == 0.0
     assert rec["query_invariance"]["batch_composition_max_abs_diff"] == 0.0
     assert rec["query_invariance"]["same_fitted_state_query_case_count"] == 5
+    assert rec["same_device_reproducibility"]["independent_refit_max_abs_diff"] == 0.0
     assert rec["independent_model_refit_reproducibility"]["independent_refit_max_abs_diff"] == 0.0
     assert rec["checks"]["query_order_invariance"] is True
     assert rec["checks"]["batch_composition_invariance"] is True
-    assert rec["checks"]["independent_model_refit_reproducibility"] is True
+    assert rec["checks"]["same_device_reproducibility"] is True
     assert rec["checks"]["fit_predict_lifecycle_recorded"] is True
+    assert rec["checks"]["cpu_gpu_training_parity_not_evaluated_gpu_only"] is True
     assert rec["resources"]["fit_count"] == 1
     assert rec["gpu_memory_measurement_summary"]["status"] == "NOT_APPLICABLE_NON_CUDA_DEVICE"
-    # First call: Mittra zero-shot fit once; second call independent refit; CPU parity third fit. 3 fits total.
-    assert fake_backend.fit_count == 3
-    assert rec["cpu_gpu_parity"]["status"] == "PASS"
-    # Fake backend with multiple query cases already proved one fit/predict call per component without refitting per case.
+    # Two complete same-device adapter calls (initialize+fit+5 predicts+release each); no CPU training call.
+    assert tb.initialize_count == 2 and tb.fit_count == 2 and tb.predict_count == 10 and tb.release_count == 2
+    assert rec["cpu_gpu_training_parity"]["status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert rec["cpu_gpu_parity"]["status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert rec["cpu_gpu_training_parity"]["independent_cpu_foundation_training_performed"] is False
+    assert rec["legacy_check_cpu_parity_argument_ignored_for_gpu_only_preflight"] is True
+    assert "cpu_gpu_parity_not_failed" not in rec["checks"]
 
     blocked_result = run_preflight_for_candidate(
         cfg["blocked_candidate_configurations"][0], cfg, model_root=None, device="cpu", backend=None,
@@ -395,19 +457,53 @@ def test_preflight_fake_adapters_and_blocked_exclusion() -> None:
     assert blocked_result["status"] == "FAILED"
     assert blocked_result["error"]["error_type"] in {"BlockedModelError", "ModelAdapterError"}
 
+    # Excluded Mitra zero-shot candidate fails loudly and never instantiates its backend.
+    excluded_result = run_preflight_for_candidate(
+        cfg["excluded_candidate_configurations"][0], cfg, model_root=None, device="cpu",
+        backend=FakeMitraBackend(), skip_asset_verification=True,
+    )
+    assert excluded_result["status"] == "FAILED"
+    assert excluded_result["error"]["error_type"] == "BlockedModelError"
+
+    # Native fake backend propagated with native parity/sensitivity fields.
+    def fake_native(**kwargs):
+        preds = {cid: -500.0 + 50.0 * qx[:, 0] for cid, (qx, _qp) in kwargs["query_matrices"].items()}
+        return {
+            "case_predictions": preds,
+            "metadata": {
+                "model_loading_seconds": 0.01, "fit_seconds": 0.02, "inference_seconds": 0.01, "release_seconds": 0.0,
+                "fit_count": 1, "predict_call_count": len(kwargs["query_matrices"]),
+                "fit_predict_lifecycle": {"fit_count": 1, "predict_call_count": len(kwargs["query_matrices"])},
+                "native_same_fitted_state_cpu_gpu_inference_parity": {
+                    "status": "NOT_EVALUATED_GPU_ONLY",
+                    "comparison": "same_fitted_state_identical_learned_parameters_cpu_gpu_inference",
+                },
+                "native_independent_cross_device_training_sensitivity": native_independent_cross_device_training_sensitivity_record(),
+            },
+            "resources": {"wall_seconds": 0.01},
+        }
+
+    native_rec = run_preflight_for_candidate(
+        candidate_by_id(cfg, "NATIVE_SURVIVAL_BLOCK_RMST1095_TRANSFER"),
+        cfg, model_root=None, device="cpu", backend=fake_native, skip_asset_verification=True,
+    )
+    assert native_rec["status"] == "PASS"
+    assert native_rec["native_same_fitted_state_cpu_gpu_inference_parity"]["status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert native_rec["native_independent_cross_device_training_sensitivity"]["status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert native_rec["native_independent_cross_device_training_sensitivity"]["preserved_historical_failure_evidence"] is True
+    assert native_rec["checks"]["native_same_fitted_state_cpu_gpu_inference_parity_not_evaluated_gpu_only"] is True
 
 def _valid_preflight_bundle(tmp_path: Path) -> tuple[Path, Path, dict]:
     cfg, sha = load_m8b_config(CONFIG_PATH)
-    fixture = make_synthetic_preflight_fixture()
-    cand = candidate_by_id(cfg, "MITRA_V2_ZEROSHOT_RMST730_COMPACT")
+    cand = candidate_by_id(cfg, "TABICL_V2_PSEUDO_RMST730_COMPACT")
     rec = run_preflight_for_candidate(
-        cand, cfg, model_root=None, device="cpu", backend=FakeMitraBackend(),
+        cand, cfg, model_root=None, device="cpu", backend=FakeTabICLBackend(),
         skip_asset_verification=True, check_cpu_parity=True,
     )
     data = {
         "bundle_type": "gpu_preflight",
-        "checkpoint_fingerprints": {"MITRA_V2_ZEROSHOT_RMST730_COMPACT": {"external_checkpoint_required": True}},
-        "candidates": {"MITRA_V2_ZEROSHOT_RMST730_COMPACT": rec},
+        "checkpoint_fingerprints": {"TABICL_V2_PSEUDO_RMST730_COMPACT": {"external_checkpoint_required": True}},
+        "candidates": {"TABICL_V2_PSEUDO_RMST730_COMPACT": rec},
         "failures": {},
         "aggregate_metrics": {"synthetic_only": True, "candidate_count": 1, "all_status_pass": True},
         "resume_status": {"phase": "phase_1_preflight", "budget_stop": False},
@@ -464,12 +560,12 @@ def test_result_bundle_tamper_validation_import_and_privacy(tmp_path: Path) -> N
 
     # Forbidden patient-level/secret keys are rejected in public bundle payloads.
     bad = json.loads(json.dumps(payload))
-    bad["candidates"]["MITRA_V2_ZEROSHOT_RMST730_COMPACT"]["patient_ids"] = ["bad"]
+    bad["candidates"]["TABICL_V2_PSEUDO_RMST730_COMPACT"]["patient_ids"] = ["bad"]
     with pytest.raises(ResultBundleError):
         validate_public_payload(bad)
     bad2 = json.loads(json.dumps(payload))
-    bad2["candidates"]["MITRA_V2_ZEROSHOT_RMST730_COMPACT"]["status"] = "PASS"
-    bad2["candidates"]["MITRA_V2_ZEROSHOT_RMST730_COMPACT"]["checks"]["finite_predictions"] = False
+    bad2["candidates"]["TABICL_V2_PSEUDO_RMST730_COMPACT"]["status"] = "PASS"
+    bad2["candidates"]["TABICL_V2_PSEUDO_RMST730_COMPACT"]["checks"]["finite_predictions"] = False
     with pytest.raises(ResultBundleError):
         validate_public_payload(bad2)
 
@@ -650,3 +746,132 @@ print(json.dumps(out, sort_keys=True))
         assert result[name]["finite"] is True, name
         # Higher feature 0 means shorter survival -> higher risk, so positive risk correlation.
         assert result[name]["risk_corr_with_risk_signal"] > 0.0, (name, result[name])
+
+
+def test_m8b1d_preflight_candidate_level_persistence_partial_resume_and_retry(tmp_path: Path) -> None:
+    cfg, _ = load_m8b_config(CONFIG_PATH)
+    pass_cid = "TABICL_V2_PSEUDO_RMST730_COMPACT"
+    fail_cid = "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT"
+
+    class FailingMitraBackend(FakeMitraBackend):
+        def fit_predict_fine_tune(self, *args, **kwargs):
+            self.fit_count += 1
+            self.calls.append({"kind": "fine_tune", "device": args[6] if len(args) > 6 else "unknown"})
+            raise RuntimeError("synthetic preflight family failure")
+
+    tabicl_backend = FakeTabICLBackend()
+    mitra_backend = FailingMitraBackend()
+    callback_seen: dict[str, bool] = {}
+    state_dir = tmp_path / "preflight_state"
+
+    def _on_complete(cid: str, rec: dict) -> None:
+        callback_seen[cid] = (state_dir / f"candidate__{cid}.json").is_file()
+
+    result = run_preflight_suite(
+        cfg,
+        device="cpu",
+        backend_registry={pass_cid: tabicl_backend, fail_cid: mitra_backend},
+        skip_asset_verification=True,
+        candidate_ids=[pass_cid, fail_cid],
+        state_dir=state_dir,
+        on_candidate_completed=_on_complete,
+    )
+    assert result["status"] == "PARTIAL"
+    assert result["candidate_level_results"] is True
+    assert result["candidate_evidence_persisted_immediately"] is True
+    assert result["eligible_candidate_ids"] == [pass_cid]
+    assert result["failed_candidate_ids"] == [fail_cid]
+    assert callback_seen == {pass_cid: True, fail_cid: True}
+    assert result["preflight_candidates"][pass_cid]["status"] == "PASS"
+    assert result["preflight_candidates"][fail_cid]["status"] == "FAILED"
+    assert result["preflight_candidates"][pass_cid]["cpu_gpu_training_parity"]["status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert result["cpu_gpu_training_parity"]["status"] == "NOT_EVALUATED_GPU_ONLY"
+    assert result["preflight_candidates"][pass_cid]["checks"]["cpu_gpu_training_parity_not_evaluated_gpu_only"] is True
+    assert (state_dir / f"candidate__{pass_cid}.json").is_file()
+    assert (state_dir / f"candidate__{fail_cid}.json").is_file()
+    progress = json.loads((state_dir / "progress.json").read_text(encoding="utf-8"))
+    assert progress["eligible_candidate_ids"] == [pass_cid]
+    assert progress["failed_candidate_ids"] == [fail_cid]
+    assert tabicl_backend.fit_count == 2  # one first call + one same-device refit; no CPU training call
+    assert mitra_backend.fit_count == 1  # first call fails loudly before any refit
+
+    # Resume: PASS candidate evidence is reused without adapter calls; FAILED candidate retries.
+    tabicl_backend2 = FakeTabICLBackend()
+    mitra_backend2 = FailingMitraBackend()
+    result2 = run_preflight_suite(
+        cfg,
+        device="cpu",
+        backend_registry={pass_cid: tabicl_backend2, fail_cid: mitra_backend2},
+        skip_asset_verification=True,
+        candidate_ids=[pass_cid, fail_cid],
+        state_dir=state_dir,
+    )
+    assert result2["resumed_candidate_ids"] == [pass_cid]
+    assert result2["computed_candidate_ids"] == [fail_cid]
+    assert result2["retried_failed_candidate_ids"] == [fail_cid]
+    assert tabicl_backend2.fit_count == 0 and tabicl_backend2.initialize_count == 0
+    assert mitra_backend2.fit_count == 1
+    assert result2["eligible_candidate_ids"] == [pass_cid]
+
+    # Section/report evidence is synthetic-only and carries explicit excluded-candidate list.
+    assert result["synthetic_only"] is True and result["contains_real_patient_data"] is False
+    assert sorted(result["excluded_mitra_zero_shot_candidate_ids"]) == sorted(
+        x["candidate_id"] for x in cfg["excluded_candidate_configurations"]
+    )
+
+
+def test_m8b1d_preflight_identical_signature_reuse_and_ensemble_component_reuse(tmp_path: Path) -> None:
+    cfg, _ = load_m8b_config(CONFIG_PATH)
+    active_ft = candidate_by_id(cfg, "MITRA_V2_FINETUNE_BAGGED_RMST730_COMPACT")
+    ensemble = copy.deepcopy(active_ft)
+    ensemble["candidate_id"] = "SYNTH_M8B1D_ELIGIBLE_MITRA_ENSEMBLE"
+    ensemble["model_kind"] = "mitra_ensemble"
+    ensemble["model_config"] = {
+        "checkpoint_asset_id": "mitra_v2",
+        "allow_auto_download": False,
+        "device": "cuda",
+        "inference_mode": "supported_inference_ensemble",
+        "components": [
+            {"model_kind": "mitra_finetune", "weight": 0.5, "model_config": copy.deepcopy(active_ft["model_config"])},
+            {"model_kind": "mitra_finetune", "weight": 0.5, "model_config": copy.deepcopy(active_ft["model_config"])},
+        ],
+        "fit_weights_on_validation": False,
+    }
+    # Build a minimal valid execution config containing only the custom eligible ensemble.
+    mini = copy.deepcopy(cfg)
+    mini["candidates"] = [ensemble]
+    mini["campaign_priority_order"] = [ensemble["candidate_id"]]
+    assert preflight_candidates_for_config(mini) and preflight_candidates_for_config(mini)[0]["candidate_id"] == ensemble["candidate_id"]
+    template_sig = preflight_execution_signature(active_ft)
+    assert template_sig == preflight_execution_signature({**active_ft, "candidate_id": "COPY_WITH_DIFFERENT_ID", "priority": 99})
+
+    fb = FakeMitraBackend()
+    result = run_preflight_suite(
+        mini,
+        device="cpu",
+        backend_registry={ensemble["candidate_id"]: fb},
+        skip_asset_verification=True,
+        state_dir=tmp_path / "ensemble_state",
+    )
+    assert result["status"] == "PASS"
+    rec = result["preflight_candidates"][ensemble["candidate_id"]]
+    assert rec["status"] == "PASS"
+    assert rec["component_evidence_reused"] is True
+    assert rec["component_retraining_performed"] is False
+    assert rec["checks"]["component_evidence_reused_without_retraining"] is True
+    assert rec["metadata"]["fit_predict_lifecycle"]["fit_count"] == 0
+    assert rec["metadata"]["fit_predict_lifecycle"]["component_evidence_reused"] is True
+    # The identical component config was preflighted once (first call + same-device refit = 2 fits) and reused for component 1 and aggregation.
+    assert fb.fit_count == 2
+    assert len(set(rec["component_evidence_reused_from"])) == 2
+    # Re-running resumes the ensemble candidate without retraining components.
+    fb2 = FakeMitraBackend()
+    result2 = run_preflight_suite(
+        mini,
+        device="cpu",
+        backend_registry={ensemble["candidate_id"]: fb2},
+        skip_asset_verification=True,
+        state_dir=tmp_path / "ensemble_state",
+    )
+    assert result2["resumed_candidate_ids"] == [ensemble["candidate_id"]]
+    assert fb2.fit_count == 0
