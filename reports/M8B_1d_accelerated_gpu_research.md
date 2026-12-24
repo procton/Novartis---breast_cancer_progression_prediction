@@ -2,7 +2,7 @@
 
 Date: 2026-12-24
 Status: **COMPLETE LOCALLY — awaiting Architect review and Owner manual Kaggle GPU execution**
-Starting checkpoint: `0e8456c112ecaea882d76104084c44d4e55bd50c` (accepted M8B.1c)
+Starting checkpoint: `0e8456c112ecaea882d76104084c44d4e55bd50c` (accepted M8B.1c); M8B.1d.1 hotfix starting checkpoint `b33f795c6042483450851682f85b4c7120abf6c1`
 Locked configuration: `configs/m8b_gpu_research.json` SHA-256 `b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8`
 Runtime profile preserved: `m8b-kaggle-native-python313-torch211-cu130-v1` v1.0
 
@@ -69,9 +69,16 @@ K03 (`ENS_K02_XGBCOX_RANK`) remains the immutable reference deployment champion 
 
 ## 4. Regression tests and verification
 
-- Full local regression suite: 216 passed, 0 failed, 0 skipped in 128.64 s (GNU wall 128.99 s; max RSS 264,896 KiB; CPU-only)
+- Full local regression suite: 219 passed, 0 failed, 0 skipped in 129.62 s (GNU wall 130.03 s; max RSS 266,624 KiB; CPU-only)
 - M8B.1d regression coverage added/updated: GPU-only preflight no CPU training with `NOT_EVALUATED_GPU_ONLY`; native lifecycle metadata contract and same-fitted-state parity/independent-sensitivity fields; Mitra zero-shot/ensemble exclusion and adapter/config/asset guards; root-cause upstream evidence in config/registry; config active/excluded counts and priorities; resumable candidate-level state persistence/immediate write/resume/failed retry/reuse; benchmark of candidate-level eligibility gate accepting partial PASS, rejecting failed/blocked/unrequested/requested-unverified and skipping unverified without adapter invocation; component evidence reuse for ensemble deterministic aggregation without retraining; first-fold-first checkpoint/progress persistence and runtime feasibility assessment with budget stop/resume; report/notebook deterministic regeneration; M8B.1c asset resolution and M8B.1b runtime verification preserved; no patient IDs/forbidden output.
 - Report and notebook generation deterministic; both research notebooks regenerated with plain read-only source, policy/provenance scans PASS; config SHA and artifact hashes recorded below.
+
+## 4a. M8B.1d.1 final GPU runtime hotfix (post-Architect acceptance of M8B.1d)
+
+- **GPU memory telemetry:** `_SubprocessDeviceMemoryMonitor` and `collect_gpu_environment` now unpack `torch.cuda.mem_get_info()` correctly as `(free, total)` in initialization and polling paths. Physical consistency is enforced for every sample: total memory positive, free memory non-negative and <= total, used memory = total - free in [0,total], total memory stable across samples, peak used >= baseline and <= total, delta = peak - baseline. Invalid samples are counted, discarded and yield `NOT_MEASURED_INVALID_DEVICE_MEMORY_SAMPLES`; preflight validation, result bundle validation and Stage B gate reject invalid/missing physical memory telemetry. A zero device-global memory delta is explicitly marked `gpu_memory_delta_is_execution_proof = false` and is not proof of actual model CUDA execution.
+- **TabICLv2 pinned 2.2.1 API:** inspected actual PyPI `tabicl==2.2.1` wheel signatures (not just the older local M8A source mirror): `TabICLRegressor.__init__` has no `memory_budget_mb` kwarg but supports `batch_size`, `kv_cache`, `use_amp`, `checkpoint_version`, `inference_config`; `FinetunedTabICLRegressor.__init__` is keyword-only and supports `amp` plus `extra_regressor_kwargs` forwarded to inner `TabICLRegressor` (no direct `batch_size`, `kv_cache`, `use_amp` or `memory_budget_mb`). Adapter now inspects and binds constructor/fit/predict signatures at runtime; passes supported NumPy arrays and `output_type='mean'`; translates `memory_budget_mb=1024` explicitly to supported `InferenceConfig` `COL_CONFIG/ROW_CONFIG/ICL_CONFIG.safety_factor` fields (derived from requested budget and device total memory, with transparent mapping metadata and no silent drop); routes fine-tune inner inference controls via `extra_regressor_kwargs`; raises actionable `ModelAdapterError` if a required control cannot be preserved. Translation metadata is included in adapter/metadata records.
+- **Local actual-upstream validation (no Kaggle execution):** extracted the actual `tabicl==2.2.1` PyPI wheel in `/tmp/opencode/tabicl_wheel_extract` and ran in the existing isolated M8A CPU environment with a minimal `transformers` import stub for the unused fine-tune scheduler symbols. Actual `TabICLRegressor` constructor+fit+predict and actual `FinetunedTabICLRegressor` constructor+fit+predict completed successfully on tiny synthetic CPU data with finite predictions; constructor signatures matched the adapter translation/routing contract. Regression tests also cover exact 2.2.1 API signatures, unsupported-control failure, memory-budget translation, fine-tune `extra_regressor_kwargs` routing, realistic mocked CUDA memory values and invalid sample rejection.
+- **Scope preserved:** active candidate configurations, excluded Mitra zero-shot/ensemble configs, priority order, GPU-only preflight, incremental candidate eligibility, automatic asset resolution, Kaggle-native runtime profile, frozen M3 validation, K03 champion and compliance restrictions are unchanged.
 
 ## 5. Exact Owner Kaggle execution instructions
 
@@ -131,15 +138,15 @@ novartis-pfs m8b-import-results \
 | Artifact | SHA-256 |
 |---|---|
 | `configs/m8b_gpu_research.json` | `b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8` |
-| `notebooks/research/m8b_gpu_foundation_screening.ipynb` | `005beffdcb2acb87a4ff6d441011aa66b6c26521bcd11e0cec8b743f99779376` |
-| `notebooks/research/m8b_gpu_preflight.ipynb` | `e219591c6c1174a63e9c865f63f3062dc9f4412dcf8db717ecbdfe02043234e6` |
+| `notebooks/research/m8b_gpu_foundation_screening.ipynb` | `f287ccd598600e60bf24dea921674f54c438a00e4c3423c977475caa7675271b` |
+| `notebooks/research/m8b_gpu_preflight.ipynb` | `2adec7a505acfa36a0058e1dcb5d0049a13caaa875253b895fab861e9182afe1` |
 | `reports/M8B_1b_kaggle_native_runtime_alignment.md` | `7ff63c94decdd9fe237b0028161db8f4b2d2219597cc3547e363eaf85f4deef5` |
 | `reports/M8B_1c_model_asset_resolution.md` | `099b99394258c4ceef97b22a94d49796caabe7101ee40b8cc8802f3cc0e566a5` |
 | `reports/m8b_gpu_dependency_manifest.json` | `b54aa4fa8ae53246c4236c4d9a07965173785815102cb683bb87a2dfe3058435` |
-| `reports/m8b_gpu_foundation_screening_notebook_provenance.json` | `c755e421e72c8ed623fca9fa1ae605cff4280ba541be77dbdfe2ce97812f5ec1` |
-| `reports/m8b_gpu_preflight_notebook_provenance.json` | `9544428a1497671001bbc4fa8c05f99638af8b3201e06c1225bf5e4d996717e9` |
+| `reports/m8b_gpu_foundation_screening_notebook_provenance.json` | `13ada46e6d30c11a599e4d056911414e091aff1b6ae7b688d55148508138d664` |
+| `reports/m8b_gpu_preflight_notebook_provenance.json` | `fcb0816e370d8ad5149fb0afe6deef22440d38b840941c7f8cfc7c1f63aa337e` |
 | `reports/m8b_kaggle_input_manifest.json` | `9724846da8e6ed27b9869dd6512c6b9286fc79c9977989581a7bd657d42643f0` |
-| `reports/m8b_model_provenance_registry.json` | `06f5b4b776d79f9b11581ddc8fa532cf8fc1e71eb8d3ac79d7ef6627b55a4e4b` |
+| `reports/m8b_model_provenance_registry.json` | `023382c556e101ac8d182a0b145395cbe2c180760cc1f60f067e23b20dffbeea` |
 
 ## 8. Recommended next action
 

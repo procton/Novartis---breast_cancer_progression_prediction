@@ -53,10 +53,16 @@ Generated research notebooks contain ordinary, inspectable plain-Python source c
 - **Accelerated Stage B screening:** candidate-level PASS eligibility admits only verified candidates; priority order is TabICLv2, eligible Mitra fine-tuning and native survival; each eligible candidate executes the first frozen fold, persists its result/resources, records `first_fold_runtime_feasibility`, then continues remaining folds with incremental progress persistence.
 - **Evidence:** see `reports/M8B_1d_accelerated_gpu_research.md`; preserved M8B.1a/1b/1c reports remain unchanged.
 
+## 1e. M8B.1d.1 GPU runtime hotfix
+
+- **GPU memory telemetry fix (`src/novartis_pfs/m8b/adapters.py`):** `_SubprocessDeviceMemoryMonitor` and `collect_gpu_environment` now correctly unpack `torch.cuda.mem_get_info()` as `(free, total)` in initialization and polling paths. Every sample is physically validated (total > 0; 0 <= free <= total; used = total - free within [0,total]); invalid samples increment an invalid-counter and are never exposed as measured evidence. Invalid overall telemetry reports `NOT_MEASURED_INVALID_DEVICE_MEMORY_SAMPLES` and is rejected by preflight validation, result bundle validation and the Stage B gate. A zero device-global memory delta is explicitly recorded as NOT proof of actual model CUDA execution.
+- **TabICLv2 2.2.1 API compatibility:** inspected actual pinned PyPI wheel constructor/fit/predict signatures (`TabICLRegressor` lacks `memory_budget_mb`; `FinetunedTabICLRegressor` is keyword-only and lacks direct `batch_size`). `OfficialTabICLBackend` now validates signatures at runtime, passes supported NumPy inputs/output_type, translates `memory_budget_mb` explicitly to supported `inference_config` safety-factor fields (documented in metadata; no silent drop), routes inner fine-tune controls (`batch_size`, `kv_cache`, `use_amp`, translated `inference_config`) through `extra_regressor_kwargs`, and raises actionable errors if required controls cannot be preserved. Actual extracted PyPI wheel was validated locally on CPU synthetic data for zero-shot/fine-tune construction, fit and predict.
+- **Preserved scope:** no active config/exclusion/priority changes; GPU-only preflight, incremental eligibility, asset resolution, native runtime profile, frozen validation, K03 champion and compliance restrictions unchanged.
+
 ## 2. Research notebooks and provenance
 
-- `notebooks/research/m8b_gpu_preflight.ipynb` — SHA-256 `e219591c6c1174a63e9c865f63f3062dc9f4412dcf8db717ecbdfe02043234e6`; provenance `reports/m8b_gpu_preflight_notebook_provenance.json`.
-- `notebooks/research/m8b_gpu_foundation_screening.ipynb` — SHA-256 `005beffdcb2acb87a4ff6d441011aa66b6c26521bcd11e0cec8b743f99779376`; provenance `reports/m8b_gpu_foundation_screening_notebook_provenance.json`.
+- `notebooks/research/m8b_gpu_preflight.ipynb` — SHA-256 `2adec7a505acfa36a0058e1dcb5d0049a13caaa875253b895fab861e9182afe1`; provenance `reports/m8b_gpu_preflight_notebook_provenance.json`.
+- `notebooks/research/m8b_gpu_foundation_screening.ipynb` — SHA-256 `f287ccd598600e60bf24dea921674f54c438a00e4c3423c977475caa7675271b`; provenance `reports/m8b_gpu_foundation_screening_notebook_provenance.json`.
 - Local verification: deterministic regeneration byte-exact; compile/policy scans PASS; prohibited mechanism scans PASS; provenance source-file/symbol/cell mapping verified against repository; no literal submission-output token present.
 - Runtime verification is strict and actionable at notebook start: native profile packages are verified in place (distribution metadata vs imported module versions separately), additional packages are configured only via Kaggle Install dependencies, and fresh-process import diagnostics/CUDA tensor verification run before synthetic staging.
 
@@ -172,7 +178,7 @@ lifelines==0.30.3
 - Local verification at M8B.1a completion (preserved evidence): 205 passed, 0 failed, 0 skipped; M8B.1a integrity report remains unchanged.
 - Local verification at M8B.1b completion (preserved evidence): M8B.1b Kaggle-native runtime alignment report remains unchanged.
 - Local verification at M8B.1c completion (preserved evidence): M8B.1c report unchanged; full regression at that milestone 212 passed, 0 failed, 0 skipped.
-- Local verification at M8B.1d completion: 216 passed, 0 failed, 0 skipped in 128.64 s (GNU wall 128.99 s; max RSS 264,896 KiB; CPU-only). `scripts/build_m8b_reports.py` completed locally; M8B.1a/1b/1c reports preserved unchanged; isolated CPU synthetic adapter smoke preserved at 8/8 PASS.
+- Local verification at M8B.1d completion: 219 passed, 0 failed, 0 skipped in 129.62 s (GNU wall 130.03 s; max RSS 266,624 KiB; CPU-only). `scripts/build_m8b_reports.py` completed locally; M8B.1a/1b/1c reports preserved unchanged; isolated CPU synthetic adapter smoke preserved at 8/8 PASS.
 - GPU execution, checkpoint loading on CUDA, real runtime/memory, native same-fitted-state CPU/GPU inference parity and any candidate performance on Kaggle GPU remain **unverified** until Owner executes. CPU/GPU training parity is explicitly `NOT_EVALUATED_GPU_ONLY` by design. No performance claim is made for any M8B.1 candidate.
 - Local validation remains registry development evidence only; hidden trial outcomes are unavailable and never inferred.
 

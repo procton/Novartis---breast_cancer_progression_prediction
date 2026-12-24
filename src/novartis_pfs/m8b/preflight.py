@@ -22,6 +22,8 @@ from novartis_pfs.m8b.adapters import (
     BlockedModelError,
     ModelAdapterError,
     build_candidate_adapter,
+    validate_cuda_memory_sample,
+    validate_gpu_memory_measurement_resources,
     verify_candidate_asset_files,
 )
 from novartis_pfs.m8b.config import (
@@ -248,14 +250,7 @@ def _max_abs_diff(a: Any, b: Any) -> float:
 
 
 def _gpu_measurement_valid(resources: Mapping[str, Any], device: str) -> bool:
-    if not str(device).startswith("cuda"):
-        return True
-    status = str(resources.get("gpu_memory_measurement_status", ""))
-    if "MEASURED_IN_PROCESS" in status:
-        return resources.get("gpu_peak_allocated_bytes") is not None and resources.get("gpu_peak_reserved_bytes") is not None
-    if "MEASURED_DEVICE_GLOBAL_POLLING" in status:
-        return resources.get("gpu_peak_device_used_delta_bytes") is not None
-    return False
+    return validate_gpu_memory_measurement_resources(resources, str(device))
 
 
 def run_preflight_for_candidate(
@@ -407,11 +402,20 @@ def run_preflight_for_candidate(
         record["metadata"] = metadata
         record["gpu_memory_measurement_summary"] = {
             "status": resources.get("gpu_memory_measurement_status"),
+            "valid": resources.get("gpu_memory_measurement_valid"),
+            "physical_consistency_validated": resources.get("gpu_memory_measurement_physical_consistency_validated"),
+            "invalid_sample_count": resources.get("gpu_memory_measurement_invalid_sample_count"),
             "method": resources.get("gpu_memory_measurement_method"),
             "scope": resources.get("gpu_memory_measurement_scope"),
             "gpu_peak_allocated_bytes": resources.get("gpu_peak_allocated_bytes"),
             "gpu_peak_reserved_bytes": resources.get("gpu_peak_reserved_bytes"),
+            "gpu_peak_device_used_bytes": resources.get("gpu_peak_device_used_bytes"),
             "gpu_peak_device_used_delta_bytes": resources.get("gpu_peak_device_used_delta_bytes"),
+            "gpu_device_total_memory_bytes": resources.get("gpu_device_total_memory_bytes"),
+            "gpu_device_free_memory_bytes": resources.get("gpu_device_free_memory_bytes"),
+            "gpu_min_free_memory_bytes": resources.get("gpu_min_free_memory_bytes"),
+            "gpu_device_baseline_used_bytes": resources.get("gpu_device_baseline_used_bytes"),
+            "delta_is_execution_proof": False,
             "limitations": resources.get("gpu_memory_measurement_limitations"),
         }
         checks["gpu_memory_measured_if_cuda"] = bool(
@@ -474,16 +478,21 @@ def collect_gpu_environment() -> dict[str, Any]:
         props["compute_capability"] = [int(capability[0]), int(capability[1])]
         props["total_memory_bytes"] = int(torch.cuda.get_device_properties(idx).total_memory)
         try:
-            total_mem, free_mem = torch.cuda.mem_get_info(idx)
+            raw_free_mem, raw_total_mem = torch.cuda.mem_get_info(idx)
+            free_mem, total_mem, used_mem = validate_cuda_memory_sample(raw_free_mem, raw_total_mem)
             props["total_memory_bytes_from_mem_get_info"] = int(total_mem)
             props["free_memory_bytes"] = int(free_mem)
-            props["used_memory_bytes"] = int(total_mem - free_mem)
+            props["used_memory_bytes"] = int(used_mem)
             props["available_memory_bytes"] = int(free_mem)
-            props["memory_snapshot_note"] = "free_memory_bytes/available_memory_bytes from torch.cuda.mem_get_info at preflight detection time after parent CUDA context initialization; not a peak measurement."
+            props["memory_snapshot_physical_consistency_validated"] = True
+            props["memory_snapshot_note"] = "free_memory_bytes/available_memory_bytes from torch.cuda.mem_get_info (free, total) at preflight detection time after parent CUDA context initialization; physically consistency-validated; not a peak measurement."
         except Exception as exc:
+            props["total_memory_bytes_from_mem_get_info"] = None
             props["free_memory_bytes"] = None
+            props["used_memory_bytes"] = None
             props["available_memory_bytes"] = None
-            props["memory_snapshot_note"] = f"mem_get_info unavailable: {type(exc).__name__}: {exc}"
+            props["memory_snapshot_physical_consistency_validated"] = False
+            props["memory_snapshot_note"] = f"mem_get_info unavailable or physically inconsistent and rejected: {type(exc).__name__}: {exc}"
         try:
             props["bf16_supported_by_runtime"] = bool(torch.cuda.is_bf16_supported())
         except Exception:
@@ -617,6 +626,15 @@ def _merge_component_resources(
         "gpu_peak_allocated_bytes": _max_int("gpu_peak_allocated_bytes"),
         "gpu_peak_reserved_bytes": _max_int("gpu_peak_reserved_bytes"),
         "gpu_peak_device_used_delta_bytes": _max_int("gpu_peak_device_used_delta_bytes"),
+        "gpu_device_total_memory_bytes": _max_int("gpu_device_total_memory_bytes"),
+        "gpu_device_baseline_used_bytes": _max_int("gpu_device_baseline_used_bytes"),
+        "gpu_peak_device_used_bytes": _max_int("gpu_peak_device_used_bytes"),
+        "gpu_device_free_memory_bytes": _max_int("gpu_device_free_memory_bytes"),
+        "gpu_min_free_memory_bytes": _max_int("gpu_min_free_memory_bytes"),
+        "gpu_memory_measurement_valid": all(x.get("gpu_memory_measurement_valid", True) is not False for x in resources_list),
+        "gpu_memory_measurement_physical_consistency_validated": True,
+        "gpu_memory_measurement_invalid_sample_count": max([int(x.get("gpu_memory_measurement_invalid_sample_count", 0) or 0) for x in resources_list] or [0]),
+        "gpu_memory_delta_is_execution_proof": False,
         "gpu_memory_measurement_limitations": " | ".join(limitations) if limitations else "",
         "component_evidence_reused": True,
         "component_evidence_reused_from": [str(r.get("candidate_id")) for r in records],
@@ -736,7 +754,7 @@ def _run_ensemble_aggregation_preflight(
             "component_evidence_reused_without_retraining": True,
             "gpu_memory_measured_if_cuda": bool(
                 not str(device).startswith("cuda")
-                or "MEASURED" in str(resources.get("gpu_memory_measurement_status", ""))
+                or _gpu_measurement_valid(resources, str(device))
             ),
         }
         record.update(
@@ -1186,6 +1204,14 @@ def estimate_campaign_resources_from_preflight(
             "gpu_peak_reserved_bytes": res.get("gpu_peak_reserved_bytes"),
             "gpu_peak_device_used_delta_bytes": res.get("gpu_peak_device_used_delta_bytes"),
             "gpu_peak_device_used_bytes": res.get("gpu_peak_device_used_bytes"),
+            "gpu_device_total_memory_bytes": res.get("gpu_device_total_memory_bytes"),
+            "gpu_device_free_memory_bytes": res.get("gpu_device_free_memory_bytes"),
+            "gpu_min_free_memory_bytes": res.get("gpu_min_free_memory_bytes"),
+            "gpu_device_baseline_used_bytes": res.get("gpu_device_baseline_used_bytes"),
+            "gpu_memory_measurement_valid": res.get("gpu_memory_measurement_valid"),
+            "gpu_memory_measurement_physical_consistency_validated": res.get("gpu_memory_measurement_physical_consistency_validated"),
+            "gpu_memory_measurement_invalid_sample_count": res.get("gpu_memory_measurement_invalid_sample_count", 0),
+            "gpu_memory_delta_is_execution_proof": False,
             "gpu_memory_measurement_limitations": res.get("gpu_memory_measurement_limitations"),
             "component_evidence_reused_from": list(res.get("component_evidence_reused_from", [])),
             "component_measured_wall_seconds_sum": res.get("component_measured_wall_seconds_sum"),

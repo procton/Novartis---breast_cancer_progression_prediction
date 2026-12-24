@@ -31,6 +31,7 @@ from novartis_pfs.features.m5_factory import (
 )
 from novartis_pfs.m8b.adapters import (
     build_candidate_adapter,
+    validate_gpu_memory_measurement_resources,
     verify_candidate_asset_files,
 )
 from novartis_pfs.m8b.analysis import (
@@ -2476,6 +2477,8 @@ def verify_preflight_execution_gate(
                     reason = "missing_explicit_not_evaluated_gpu_only_training_parity"
                 elif "MEASURED" not in status_mem:
                     reason = "missing_measured_gpu_memory_telemetry"
+                elif not validate_gpu_memory_measurement_resources(resources, "cuda"):
+                    reason = "invalid_or_physically_inconsistent_gpu_memory_telemetry"
         if reason is None:
             expected_sha = None
             if family in {"mitra_v2", "tabicl_v2"}:

@@ -25,6 +25,8 @@ from __future__ import annotations
 
 import contextlib
 import gc
+import inspect
+import math
 import os
 import threading
 import time
@@ -36,6 +38,7 @@ import pandas as pd
 
 from novartis_pfs.m8b.config import (
     BLOCKED_FAMILIES,
+    M8B_TARGET_GPU_HARDWARE,
     M8BConfigError,
     assert_candidate_executable,
 )
@@ -163,6 +166,104 @@ def _in_process_gpu_peak_snapshot(device: str) -> dict[str, Any]:
         }
 
 
+TABICL_FALLBACK_REFERENCE_TOTAL_MEMORY_MB = float(
+    M8B_TARGET_GPU_HARDWARE["typical_memory_bytes"]
+) / (1024.0 * 1024.0)
+
+
+def validate_cuda_memory_sample(free_bytes: Any, total_bytes: Any) -> tuple[int, int, int]:
+    """Validate torch.cuda.mem_get_info order/physical consistency.
+
+    ``torch.cuda.mem_get_info()`` returns ``(free, total)``. Returns validated
+    integer ``(free, total, used)`` bytes; invalid readings raise ValueError and
+    must never be treated as valid GPU profiling evidence.
+    """
+
+    def _to_nonnegative_int(value: Any, label: str) -> int:
+        if isinstance(value, bool) or not isinstance(value, (int, float, np.integer, np.floating)):
+            raise ValueError(f"Invalid CUDA memory reading: {label} must be numeric, got {type(value).__name__}")
+        fvalue = float(value)
+        if not math.isfinite(fvalue) or fvalue < 0.0:
+            raise ValueError(f"Invalid CUDA memory reading: {label} must be finite non-negative, got {value!r}")
+        ivalue = int(value)
+        if float(ivalue) != fvalue:
+            raise ValueError(f"Invalid CUDA memory reading: {label} must be an integer byte count, got {value!r}")
+        return ivalue
+
+    free = _to_nonnegative_int(free_bytes, "free memory")
+    total = _to_nonnegative_int(total_bytes, "total memory")
+    if total <= 0:
+        raise ValueError(f"Invalid CUDA memory reading: total memory must be positive, got {total}")
+    if free > total:
+        raise ValueError(f"Invalid CUDA memory reading: free memory {free} exceeds total memory {total}")
+    used = int(total - free)
+    if used < 0 or used > total:
+        raise ValueError(f"Invalid CUDA memory reading: used memory {used} outside [0, {total}]")
+    return free, total, used
+
+
+def _read_cuda_memory_sample() -> tuple[int, int, int]:
+    import torch
+
+    free, total = torch.cuda.mem_get_info()
+    return validate_cuda_memory_sample(free, total)
+
+
+def _validated_nonnegative_int(value: Any) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
+        return None
+    ivalue = int(value)
+    return ivalue if ivalue >= 0 else None
+
+
+def validate_gpu_memory_measurement_resources(resources: Mapping[str, Any], device: str) -> bool:
+    """Return True only for physically consistent measured GPU telemetry."""
+
+    if not str(device).startswith("cuda"):
+        return True
+    status = str(resources.get("gpu_memory_measurement_status", ""))
+    if "MEASURED_IN_PROCESS" in status:
+        if resources.get("gpu_memory_measurement_valid") is False:
+            return False
+        allocated = _validated_nonnegative_int(resources.get("gpu_peak_allocated_bytes"))
+        reserved = _validated_nonnegative_int(resources.get("gpu_peak_reserved_bytes"))
+        if allocated is None or reserved is None:
+            return False
+        return reserved >= allocated
+    if "MEASURED_DEVICE_GLOBAL_POLLING" in status:
+        if resources.get("gpu_memory_measurement_valid") is False:
+            return False
+        invalid_count = resources.get("gpu_memory_measurement_invalid_sample_count", 0)
+        if not isinstance(invalid_count, int) or isinstance(invalid_count, bool) or invalid_count != 0:
+            return False
+        total = _validated_nonnegative_int(resources.get("gpu_device_total_memory_bytes"))
+        baseline = _validated_nonnegative_int(resources.get("gpu_device_baseline_used_bytes"))
+        peak = _validated_nonnegative_int(resources.get("gpu_peak_device_used_bytes"))
+        delta = _validated_nonnegative_int(resources.get("gpu_peak_device_used_delta_bytes"))
+        if total is None or total <= 0 or baseline is None or peak is None or delta is None:
+            return False
+        if baseline > total or peak > total or peak < baseline:
+            return False
+        if delta != int(peak - baseline):
+            return False
+        free = resources.get("gpu_device_free_memory_bytes")
+        if free is not None:
+            free_i = _validated_nonnegative_int(free)
+            if free_i is None or free_i > total or int(free_i + baseline) != total:
+                return False
+        min_free = resources.get("gpu_min_free_memory_bytes")
+        if min_free is not None:
+            min_free_i = _validated_nonnegative_int(min_free)
+            if min_free_i is None or min_free_i > total or int(min_free_i + peak) != total:
+                return False
+        samples = resources.get("gpu_poll_samples")
+        if samples is not None:
+            if not isinstance(samples, int) or isinstance(samples, bool) or samples <= 0:
+                return False
+        return True
+    return False
+
+
 class _SubprocessDeviceMemoryMonitor:
     """Device-global free-memory polling during an upstream subprocess call.
 
@@ -181,6 +282,7 @@ class _SubprocessDeviceMemoryMonitor:
         self.baseline_used_bytes: int | None = None
         self.peak_used_bytes: int | None = None
         self.samples = 0
+        self.invalid_samples = 0
         self.poll_error: str | None = None
 
     def __enter__(self) -> "_SubprocessDeviceMemoryMonitor":
@@ -191,10 +293,14 @@ class _SubprocessDeviceMemoryMonitor:
 
             if not torch.cuda.is_available():
                 return self
-            total, free = torch.cuda.mem_get_info()
+            try:
+                free, total, used = _read_cuda_memory_sample()
+            except Exception:
+                self.invalid_samples += 1
+                raise
             self.total_bytes = int(total)
-            self.baseline_used_bytes = int(total - free)
-            self.peak_used_bytes = int(self.baseline_used_bytes)
+            self.baseline_used_bytes = int(used)
+            self.peak_used_bytes = int(used)
             self.active = True
             self._stop = threading.Event()
             self._thread = threading.Thread(target=self._poll_loop, daemon=True)
@@ -205,10 +311,15 @@ class _SubprocessDeviceMemoryMonitor:
         return self
 
     def _poll_once(self) -> None:
-        import torch
-
-        total, free = torch.cuda.mem_get_info()
-        used = int(total - free)
+        try:
+            free, total, used = _read_cuda_memory_sample()
+            if self.total_bytes is not None and int(total) != int(self.total_bytes):
+                raise ValueError(
+                    f"Invalid CUDA memory sample: total memory changed from {self.total_bytes} to {total}"
+                )
+        except Exception:
+            self.invalid_samples += 1
+            raise
         self.total_bytes = int(total)
         if self.peak_used_bytes is None or used > self.peak_used_bytes:
             self.peak_used_bytes = used
@@ -237,42 +348,120 @@ class _SubprocessDeviceMemoryMonitor:
         if not self.device.startswith("cuda"):
             return {
                 "gpu_memory_measurement_status": "NOT_APPLICABLE_NON_CUDA_DEVICE",
+                "gpu_memory_measurement_valid": False,
                 "gpu_memory_measurement_method": "not_applicable_non_cuda_device",
                 "gpu_memory_measurement_scope": "device_global_polling_not_run",
                 "gpu_peak_allocated_bytes": None,
                 "gpu_peak_reserved_bytes": None,
                 "gpu_peak_device_used_delta_bytes": None,
                 "gpu_memory_measurement_limitations": "Device is not CUDA; GPU memory telemetry is not applicable.",
+                "gpu_memory_delta_is_execution_proof": False,
             }
-        if not self.active or self.samples == 0 or self.total_bytes is None or self.peak_used_bytes is None:
+        if self.invalid_samples > 0 or (self.poll_error is not None and self.samples == 0):
             return {
-                "gpu_memory_measurement_status": "NOT_MEASURED_NO_DEVICE_POLL_SAMPLES",
+                "gpu_memory_measurement_status": "NOT_MEASURED_INVALID_DEVICE_MEMORY_SAMPLES",
+                "gpu_memory_measurement_valid": False,
+                "gpu_memory_measurement_physical_consistency_validated": True,
+                "gpu_memory_measurement_invalid_sample_count": int(self.invalid_samples),
                 "gpu_memory_measurement_method": "device_global_polling_torch_cuda_mem_get_info_during_upstream_subprocess",
                 "gpu_memory_measurement_scope": "device_global_not_per_process",
                 "gpu_peak_allocated_bytes": None,
                 "gpu_peak_reserved_bytes": None,
+                "gpu_peak_device_used_bytes": None,
                 "gpu_peak_device_used_delta_bytes": None,
-                "gpu_device_total_memory_bytes": self.total_bytes,
+                "gpu_device_total_memory_bytes": None,
+                "gpu_device_baseline_used_bytes": None,
                 "gpu_poll_samples": int(self.samples),
                 "gpu_poll_interval_seconds": self.interval_seconds,
-                "gpu_memory_measurement_limitations": f"No device polling samples captured ({self.poll_error or 'subprocess completed before first poll'}). Parent-process torch peak statistics are not worker telemetry.",
+                "gpu_memory_measurement_limitations": f"Invalid CUDA memory samples were rejected and not used as profiling evidence ({self.poll_error or 'failed consistency validation'}). Parent-process torch peak statistics are not worker telemetry.",
+                "gpu_memory_delta_is_execution_proof": False,
             }
-        delta = max(0, int(self.peak_used_bytes) - int(self.baseline_used_bytes or 0))
+        if not self.active or self.samples == 0 or self.total_bytes is None or self.peak_used_bytes is None or self.baseline_used_bytes is None:
+            return {
+                "gpu_memory_measurement_status": "NOT_MEASURED_NO_DEVICE_POLL_SAMPLES",
+                "gpu_memory_measurement_valid": False,
+                "gpu_memory_measurement_physical_consistency_validated": True,
+                "gpu_memory_measurement_invalid_sample_count": int(self.invalid_samples),
+                "gpu_memory_measurement_method": "device_global_polling_torch_cuda_mem_get_info_during_upstream_subprocess",
+                "gpu_memory_measurement_scope": "device_global_not_per_process",
+                "gpu_peak_allocated_bytes": None,
+                "gpu_peak_reserved_bytes": None,
+                "gpu_peak_device_used_bytes": None,
+                "gpu_peak_device_used_delta_bytes": None,
+                "gpu_device_total_memory_bytes": None,
+                "gpu_device_baseline_used_bytes": None,
+                "gpu_poll_samples": int(self.samples),
+                "gpu_poll_interval_seconds": self.interval_seconds,
+                "gpu_memory_measurement_limitations": f"No valid device polling samples captured ({self.poll_error or 'subprocess completed before first poll'}). Parent-process torch peak statistics are not worker telemetry.",
+                "gpu_memory_delta_is_execution_proof": False,
+            }
+        try:
+            free, total, baseline_used, peak_used, delta = _validated_monitor_final_values(
+                total=self.total_bytes,
+                baseline_used=self.baseline_used_bytes,
+                peak_used=self.peak_used_bytes,
+            )
+        except ValueError as exc:
+            return {
+                "gpu_memory_measurement_status": "NOT_MEASURED_INVALID_DEVICE_MEMORY_SAMPLES",
+                "gpu_memory_measurement_valid": False,
+                "gpu_memory_measurement_physical_consistency_validated": True,
+                "gpu_memory_measurement_invalid_sample_count": int(self.invalid_samples),
+                "gpu_memory_measurement_method": "device_global_polling_torch_cuda_mem_get_info_during_upstream_subprocess",
+                "gpu_memory_measurement_scope": "device_global_not_per_process",
+                "gpu_peak_allocated_bytes": None,
+                "gpu_peak_reserved_bytes": None,
+                "gpu_peak_device_used_bytes": None,
+                "gpu_peak_device_used_delta_bytes": None,
+                "gpu_device_total_memory_bytes": None,
+                "gpu_device_baseline_used_bytes": None,
+                "gpu_poll_samples": int(self.samples),
+                "gpu_poll_interval_seconds": self.interval_seconds,
+                "gpu_memory_measurement_limitations": f"Final CUDA memory consistency validation failed: {exc}. No invalid sample is treated as profiling evidence.",
+                "gpu_memory_delta_is_execution_proof": False,
+            }
         return {
             "gpu_memory_measurement_status": "MEASURED_DEVICE_GLOBAL_POLLING",
+            "gpu_memory_measurement_valid": True,
+            "gpu_memory_measurement_physical_consistency_validated": True,
+            "gpu_memory_measurement_invalid_sample_count": int(self.invalid_samples),
             "gpu_memory_measurement_method": "device_global_polling_torch_cuda_mem_get_info_during_upstream_subprocess",
             "gpu_memory_measurement_scope": "device_global_not_per_process",
             "gpu_peak_allocated_bytes": None,
             "gpu_peak_reserved_bytes": None,
-            "gpu_peak_device_used_bytes": int(self.peak_used_bytes),
+            "gpu_peak_device_used_bytes": int(peak_used),
             "gpu_peak_device_used_delta_bytes": int(delta),
-            "gpu_device_total_memory_bytes": int(self.total_bytes),
-            "gpu_device_baseline_used_bytes": int(self.baseline_used_bytes or 0),
+            "gpu_device_total_memory_bytes": int(total),
+            "gpu_device_free_memory_bytes": int(free),
+            "gpu_min_free_memory_bytes": int(total - peak_used),
+            "gpu_device_baseline_used_bytes": int(baseline_used),
             "gpu_poll_samples": int(self.samples),
             "gpu_poll_interval_seconds": self.interval_seconds,
-            "gpu_memory_measurement_limitations": "Parent-process torch.cuda max_memory_allocated/reserved is NOT used as worker telemetry. Device-global free-memory polling while the upstream subprocess runs can miss short peaks and includes co-resident GPU activity; baseline is measured after parent CUDA context initialization before subprocess launch.",
+            "gpu_memory_measurement_limitations": "Parent-process torch.cuda max_memory_allocated/reserved is NOT used as worker telemetry. Device-global free-memory polling while the upstream subprocess runs can miss short peaks and includes co-resident GPU activity; baseline is measured after parent CUDA context initialization before subprocess launch. A zero measured memory delta alone is NOT proof of actual model CUDA execution; CUDA execution is verified separately.",
+            "gpu_memory_delta_is_execution_proof": False,
+            "gpu_memory_delta_execution_proof_note": "A zero measured device-global memory delta alone is not proof of actual model CUDA execution; sampling can miss peaks and includes co-resident activity.",
         }
 
+
+def _validated_monitor_final_values(
+    *, total: int, baseline_used: int, peak_used: int
+) -> tuple[int, int, int, int, int]:
+    """Validate final monitor values before exposing them as GPU profiling evidence."""
+
+    free, total_i, used = validate_cuda_memory_sample(total - baseline_used, total)
+    if total_i != int(total) or used != int(baseline_used):
+        raise ValueError("baseline device memory is inconsistent with total/free readings")
+    if isinstance(peak_used, bool) or not isinstance(peak_used, (int, np.integer)):
+        raise ValueError("peak device memory must be an integer byte count")
+    peak = int(peak_used)
+    if peak < 0 or peak > int(total_i):
+        raise ValueError(f"peak used memory {peak} outside [0, {total_i}]")
+    if peak < used:
+        raise ValueError(f"peak used memory {peak} is below baseline used memory {used}")
+    delta = int(peak - used)
+    if delta < 0 or delta > int(total_i):
+        raise ValueError(f"used memory delta {delta} outside [0, {total_i}]")
+    return int(free), int(total_i), int(used), peak, delta
 
 def _merge_gpu_reports(reports: list[Mapping[str, Any]], device: str) -> dict[str, Any]:
     if not reports:
@@ -287,8 +476,17 @@ def _merge_gpu_reports(reports: list[Mapping[str, Any]], device: str) -> dict[st
         return max(vals) if vals else None
 
     samples = [int(r["gpu_poll_samples"]) for r in reports if isinstance(r.get("gpu_poll_samples"), (int, float))]
+    valid_values = [r["gpu_memory_measurement_valid"] for r in reports if "gpu_memory_measurement_valid" in r]
+    invalid_counts = [
+        int(r["gpu_memory_measurement_invalid_sample_count"])
+        for r in reports
+        if isinstance(r.get("gpu_memory_measurement_invalid_sample_count"), (int, float))
+    ]
     return {
         "gpu_memory_measurement_status": "+".join(statuses) if statuses else "NOT_MEASURED",
+        "gpu_memory_measurement_valid": bool(all(valid_values)) if valid_values else None,
+        "gpu_memory_measurement_physical_consistency_validated": True,
+        "gpu_memory_measurement_invalid_sample_count": int(sum(invalid_counts)) if invalid_counts else 0,
         "gpu_memory_measurement_method": "+".join(methods) if methods else "not_available",
         "gpu_memory_measurement_scope": "+".join(scopes) if scopes else "unknown",
         "gpu_peak_allocated_bytes": _max_int("gpu_peak_allocated_bytes"),
@@ -298,6 +496,7 @@ def _merge_gpu_reports(reports: list[Mapping[str, Any]], device: str) -> dict[st
         "gpu_device_total_memory_bytes": _max_int("gpu_device_total_memory_bytes"),
         "gpu_device_baseline_used_bytes": _max_int("gpu_device_baseline_used_bytes"),
         "gpu_poll_samples": sum(samples) if samples else 0,
+        "gpu_memory_delta_is_execution_proof": False,
         "gpu_memory_measurement_limitations": " | ".join(limitations) if limitations else "",
     }
 
@@ -468,11 +667,28 @@ class OfficialMitraBackend:
 
 
 class OfficialTabICLBackend:
-    """Official TabICLv2 backend with separate initialize/fit/predict-many/release."""
+    """Official TabICLv2 backend with separate initialize/fit/predict-many/release.
+
+    Pinned TabICL 2.2.1 API compatibility (PyPI wheel):
+    - ``TabICLRegressor(...)`` accepts ``batch_size``, ``kv_cache``, ``use_amp``,
+      ``checkpoint_version`` and ``inference_config``; it does not accept
+      ``memory_budget_mb``. Resource budget is translated transparently to the
+      supported ``inference_config`` safety-factor fields and recorded in
+      metadata, never silently dropped.
+    - ``FinetunedTabICLRegressor(...)`` is keyword-only and accepts ``amp`` plus
+      ``extra_regressor_kwargs`` forwarded to inner ``TabICLRegressor``; it does
+      not accept ``batch_size``/``kv_cache``/``use_amp``/``memory_budget_mb``
+      directly. Those inner inference/resource controls are routed through
+      ``extra_regressor_kwargs`` and recorded.
+    - ``fit``/``predict`` signatures are inspected and bound before execution.
+    """
 
     execution_mode = "in_process"
     supports_separate_fit_predict_api = True
     multi_query_strategy = "explicit_initialize_fit_predict_many_release"
+
+    def __init__(self) -> None:
+        self.last_config_translation: dict[str, Any] = {}
 
     @staticmethod
     def _import_tabicl():
@@ -491,34 +707,231 @@ class OfficialTabICLBackend:
                 ) from exc
         return TabICLRegressor, FinetunedTabICLRegressor
 
-    def initialize_zero_shot(self, checkpoint_path: str, config: Mapping[str, Any], device: str, seed: int) -> Any:
-        TabICLRegressor, _ = self._import_tabicl()
-        with _temporary_env({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1"}):
-            return TabICLRegressor(
-                model_path=str(checkpoint_path),
-                allow_auto_download=False,
-                device=str(device),
-                random_state=int(seed),
-                n_estimators=int(config.get("n_estimators", 8)),
-                batch_size=int(config.get("batch_size", 8)),
-                kv_cache=bool(config.get("kv_cache", False)),
-                use_amp=bool(config.get("use_amp", False)),
-                outlier_threshold=float(config.get("outlier_threshold", 4.0)),
-                memory_budget_mb=int(config.get("memory_budget_mb", 1024)),
+    @staticmethod
+    def _constructor_signature_info(cls: Any) -> tuple[inspect.Signature, set[str], bool]:
+        try:
+            sig = inspect.signature(cls.__init__)
+        except (TypeError, ValueError) as exc:
+            raise ModelAdapterError(f"Cannot inspect upstream constructor signature for {getattr(cls, '__name__', cls)}") from exc
+        params = list(sig.parameters.values())[1:]
+        names = {
+            p.name for p in params
+            if p.kind in (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)
+        }
+        has_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params)
+        return sig, names, has_var_kw
+
+    @staticmethod
+    def _validate_method_signatures(cls: Any, *, finetune: bool) -> dict[str, str]:
+        for method_name in ("fit", "predict"):
+            if not hasattr(cls, method_name):
+                raise ModelAdapterError(f"Upstream {getattr(cls, '__name__', cls)} missing required method {method_name}")
+        try:
+            fit_sig = inspect.signature(getattr(cls, "fit"))
+            predict_sig = inspect.signature(getattr(cls, "predict"))
+        except (TypeError, ValueError) as exc:
+            raise ModelAdapterError(f"Cannot inspect upstream fit/predict signatures for {getattr(cls, '__name__', cls)}") from exc
+        dummy = object()
+        try:
+            if finetune:
+                fit_sig.bind(dummy, dummy, dummy, X_val=None, y_val=None)
+            else:
+                fit_sig.bind(dummy, dummy, dummy)
+            predict_sig.bind(dummy, dummy, output_type="mean")
+        except TypeError as exc:
+            raise ModelAdapterError(
+                f"Pinned tabicl==2.2.1 method signature incompatible for {getattr(cls, '__name__', cls)}: {exc}"
+            ) from exc
+        return {
+            "fit_signature": str(fit_sig),
+            "predict_signature": str(predict_sig),
+        }
+
+    @staticmethod
+    def _memory_budget_to_inference_config(memory_budget_mb: Any, device: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        if isinstance(memory_budget_mb, bool) or not isinstance(memory_budget_mb, (int, float, np.integer, np.floating)):
+            raise ModelAdapterError(f"TabICL memory_budget_mb must be a positive number, got {memory_budget_mb!r}")
+        budget = float(memory_budget_mb)
+        if not math.isfinite(budget) or budget <= 0.0:
+            raise ModelAdapterError(f"TabICL memory_budget_mb must be finite and positive, got {memory_budget_mb!r}")
+        total_mb: float | None = None
+        source = "locked_target_gpu_typical_memory_fallback"
+        if str(device).startswith("cuda"):
+            try:
+                import torch
+
+                if torch.cuda.is_available():
+                    parsed = torch.device(str(device))
+                    index = int(parsed.index) if parsed.index is not None else 0
+                    props = torch.cuda.get_device_properties(index)
+                    total_bytes = float(props.total_memory)
+                    if math.isfinite(total_bytes) and total_bytes > 0.0:
+                        total_mb = total_bytes / (1024.0 * 1024.0)
+                        source = "runtime_cuda_device_total_memory"
+            except Exception:
+                total_mb = None
+        if total_mb is None or total_mb <= 0.0:
+            total_mb = float(TABICL_FALLBACK_REFERENCE_TOTAL_MEMORY_MB)
+        safety_factor = max(1e-9, min(1.0, budget / total_mb))
+        inference_config = {
+            "COL_CONFIG": {"safety_factor": safety_factor},
+            "ROW_CONFIG": {"safety_factor": safety_factor},
+            "ICL_CONFIG": {"safety_factor": safety_factor},
+        }
+        translation = {
+            "requested_memory_budget_mb": float(budget),
+            "upstream_absolute_memory_budget_constructor_arg_supported": False,
+            "effective_supported_mechanism": "TabICLRegressor(inference_config={COL_CONFIG,ROW_CONFIG,ICL_CONFIG}.safety_factor)",
+            "reference_total_memory_mb": float(total_mb),
+            "reference_total_memory_source": source,
+            "mapped_safety_factor": float(safety_factor),
+            "mapping_interpretation": "safety_factor = min(1.0, max(1e-9, requested_memory_budget_mb / device_total_memory_mb)); upstream target memory = available_device_memory * safety_factor, bounded above by requested budget when calculated from total device memory",
+            "resource_control_silently_dropped": False,
+        }
+        return inference_config, translation
+
+    @staticmethod
+    def _regressor_resource_kwargs(
+        regressor_cls: Any,
+        config: Mapping[str, Any],
+        device: str,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        sig, names, has_var_kw = OfficialTabICLBackend._constructor_signature_info(regressor_cls)
+        accepts = lambda key: key in names or has_var_kw  # noqa: E731
+        kwargs: dict[str, Any] = {}
+        routing: dict[str, str] = {}
+        unsupported: list[str] = []
+        if "batch_size" in config:
+            key = "batch_size"
+            value = int(config["batch_size"])
+            if not accepts(key):
+                unsupported.append(key)
+            else:
+                kwargs[key] = value
+                routing[key] = "direct_constructor_argument"
+        if "kv_cache" in config:
+            key = "kv_cache"
+            value = config["kv_cache"]
+            if not isinstance(value, (bool, str)):
+                raise ModelAdapterError(f"TabICL kv_cache must be bool or str, got {value!r}")
+            if not accepts(key):
+                unsupported.append(key)
+            else:
+                kwargs[key] = value
+                routing[key] = "direct_constructor_argument"
+        if "use_amp" in config:
+            key = "use_amp"
+            value = config["use_amp"]
+            if not isinstance(value, (bool, str)):
+                raise ModelAdapterError(f"TabICL use_amp must be bool or str, got {value!r}")
+            if not accepts(key):
+                unsupported.append(key)
+            else:
+                kwargs[key] = value
+                routing[key] = "direct_constructor_argument"
+        translation: dict[str, Any] = {
+            "regressor_constructor_signature": str(sig),
+            "parameter_routing": routing,
+            "memory_budget_translation": None,
+        }
+        if config.get("memory_budget_mb") is not None:
+            if accepts("memory_budget_mb"):
+                kwargs["memory_budget_mb"] = int(config["memory_budget_mb"])
+                routing["memory_budget_mb"] = "direct_constructor_argument"
+                translation["memory_budget_translation"] = {
+                    "requested_memory_budget_mb": int(config["memory_budget_mb"]),
+                    "upstream_absolute_memory_budget_constructor_arg_supported": True,
+                    "effective_supported_mechanism": "direct memory_budget_mb constructor argument",
+                    "resource_control_silently_dropped": False,
+                }
+            elif accepts("inference_config"):
+                inf_cfg, inf_translation = OfficialTabICLBackend._memory_budget_to_inference_config(
+                    config["memory_budget_mb"], device
+                )
+                kwargs["inference_config"] = inf_cfg
+                routing["memory_budget_mb"] = "translated_to_supported_inference_config_safety_factor"
+                translation["memory_budget_translation"] = inf_translation
+            else:
+                unsupported.append("memory_budget_mb")
+        if unsupported:
+            raise ModelAdapterError(
+                "Pinned TabICL 2.2.1 API does not support required resource controls "
+                f"{unsupported} on {getattr(regressor_cls, '__name__', regressor_cls)}; refusing to silently drop them. "
+                f"Constructor signature: {sig}"
             )
+        translation["parameter_routing"] = dict(routing)
+        translation["scientific_or_resource_controls_silently_dropped"] = []
+        return kwargs, translation
 
-    def fit_zero_shot(self, model: Any, X_train: Any, y_train: np.ndarray) -> Any:
-        model.fit(_as_frame(X_train), np.asarray(y_train, dtype=float))
-        return model
-
-    def predict_zero_shot(self, model: Any, X_query: Any) -> np.ndarray:
-        return np.asarray(model.predict(_as_frame(X_query)), dtype=float).reshape(-1)
-
-    def initialize_fine_tune(self, checkpoint_path: str, config: Mapping[str, Any], device: str, seed: int) -> Any:
-        _, FinetunedTabICLRegressor = self._import_tabicl()
-        kwargs: dict[str, Any] = {
+    @staticmethod
+    def _zero_shot_kwargs(
+        regressor_cls: Any,
+        checkpoint_path: str,
+        config: Mapping[str, Any],
+        device: str,
+        seed: int,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        sig, names, has_var_kw = OfficialTabICLBackend._constructor_signature_info(regressor_cls)
+        accepts = lambda key: key in names or has_var_kw  # noqa: E731
+        resource_kwargs, resource_translation = OfficialTabICLBackend._regressor_resource_kwargs(
+            regressor_cls, config, device
+        )
+        routing = dict(resource_translation.get("parameter_routing", {}))
+        required_direct = {
             "model_path": str(checkpoint_path),
             "allow_auto_download": False,
+            "checkpoint_version": str(config.get("checkpoint_filename", "tabicl-regressor-v2-20260212.ckpt")),
+            "device": str(device),
+            "random_state": int(seed),
+            "n_estimators": int(config.get("n_estimators", 8)),
+            "outlier_threshold": float(config.get("outlier_threshold", 4.0)),
+        }
+        if config.get("norm_methods") is not None:
+            required_direct["norm_methods"] = config["norm_methods"]
+        if config.get("feat_shuffle_method") is not None:
+            required_direct["feat_shuffle_method"] = str(config["feat_shuffle_method"])
+        kwargs = dict(resource_kwargs)
+        unsupported: list[str] = []
+        for key, value in required_direct.items():
+            if not accepts(key):
+                unsupported.append(key)
+                continue
+            kwargs[key] = value
+            routing[key] = "direct_constructor_argument"
+        if unsupported:
+            raise ModelAdapterError(
+                "Pinned TabICL 2.2.1 TabICLRegressor does not support required constructor settings "
+                f"{unsupported}; refusing to silently drop them. Constructor signature: {sig}"
+            )
+        method_sigs = OfficialTabICLBackend._validate_method_signatures(regressor_cls, finetune=False)
+        translation = {
+            "backend": "official_tabicl",
+            "expected_package": "tabicl==2.2.1",
+            "constructor_signature": str(sig),
+            **method_sigs,
+            "parameter_routing": routing,
+            "memory_budget_translation": resource_translation.get("memory_budget_translation"),
+            "resource_control_silently_dropped": False,
+        }
+        return kwargs, translation
+
+    @staticmethod
+    def _finetune_kwargs(
+        finetune_cls: Any,
+        inner_regressor_cls: Any,
+        checkpoint_path: str,
+        config: Mapping[str, Any],
+        device: str,
+        seed: int,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        sig, names, has_var_kw = OfficialTabICLBackend._constructor_signature_info(finetune_cls)
+        accepts = lambda key: key in names or has_var_kw  # noqa: E731
+        kwargs: dict[str, Any] = {}
+        routing: dict[str, str] = {}
+        direct_controls: dict[str, Any] = {
+            "model_path": str(checkpoint_path),
+            "allow_auto_download": False,
+            "checkpoint_version": str(config.get("checkpoint_filename", "tabicl-regressor-v2-20260212.ckpt")),
             "device": str(device),
             "random_state": int(seed),
             "epochs": int(config.get("epochs", 10)),
@@ -539,28 +952,106 @@ class OfficialTabICLBackend:
             "min_delta": float(config.get("min_delta", 1e-4)),
             "feat_shuffle_method": str(config.get("feat_shuffle_method", "latin")),
             "outlier_threshold": float(config.get("outlier_threshold", 4.0)),
-            "batch_size": int(config.get("batch_size", 8)),
-            "kv_cache": bool(config.get("kv_cache", False)),
             "verbose": False,
         }
         if config.get("norm_methods") is not None:
-            kwargs["norm_methods"] = config["norm_methods"]
+            direct_controls["norm_methods"] = config["norm_methods"]
         if config.get("time_limit_seconds") is not None:
-            kwargs["time_limit"] = int(config["time_limit_seconds"])
+            direct_controls["time_limit"] = int(config["time_limit_seconds"])
+        unsupported: list[str] = []
+        for key, value in direct_controls.items():
+            if not accepts(key):
+                unsupported.append(key)
+                continue
+            kwargs[key] = value
+            routing[key] = "direct_finetune_constructor_argument"
+        inner_resource_kwargs, inner_translation = OfficialTabICLBackend._regressor_resource_kwargs(
+            inner_regressor_cls, config, device
+        )
+        extra_regressor_kwargs: dict[str, Any] = {}
+        for key, value in inner_resource_kwargs.items():
+            if accepts(key):
+                kwargs[key] = value
+                routing[key] = "direct_finetune_constructor_argument"
+            elif accepts("extra_regressor_kwargs"):
+                extra_regressor_kwargs[key] = value
+                routing[key] = "routed_via_extra_regressor_kwargs_to_inner_tabiclregressor"
+            else:
+                unsupported.append(key)
+        if unsupported:
+            raise ModelAdapterError(
+                "Pinned TabICL 2.2.1 FinetunedTabICLRegressor cannot preserve required settings "
+                f"{unsupported}; refusing to silently drop them. Constructor signature: {sig}"
+            )
+        if extra_regressor_kwargs:
+            kwargs["extra_regressor_kwargs"] = dict(extra_regressor_kwargs)
+        method_sigs = OfficialTabICLBackend._validate_method_signatures(finetune_cls, finetune=True)
+        combined_routing = dict(routing)
+        for inner_key, inner_route in dict(inner_translation.get("parameter_routing", {})).items():
+            if inner_key == "inference_config" and inner_route == "direct_constructor_argument":
+                continue
+            combined_routing.setdefault(inner_key, inner_route)
+        translation = {
+            "backend": "official_tabicl",
+            "expected_package": "tabicl==2.2.1",
+            "constructor_signature": str(sig),
+            "inner_regressor_constructor_signature": str(inner_translation.get("regressor_constructor_signature")),
+            **method_sigs,
+            "parameter_routing": combined_routing,
+            "inner_regressor_resource_parameter_routing": dict(inner_translation.get("parameter_routing", {})),
+            "extra_regressor_kwargs": dict(extra_regressor_kwargs),
+            "memory_budget_translation": inner_translation.get("memory_budget_translation"),
+            "resource_control_silently_dropped": False,
+        }
+        return kwargs, translation
+
+    def initialize_zero_shot(self, checkpoint_path: str, config: Mapping[str, Any], device: str, seed: int) -> Any:
+        TabICLRegressor, _ = self._import_tabicl()
+        kwargs, translation = self._zero_shot_kwargs(TabICLRegressor, str(checkpoint_path), config, str(device), int(seed))
         with _temporary_env({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1"}):
-            return FinetunedTabICLRegressor(**kwargs)
+            model = TabICLRegressor(**kwargs)
+        self.last_config_translation = dict(translation)
+        return model
+
+    def fit_zero_shot(self, model: Any, X_train: Any, y_train: np.ndarray) -> Any:
+        model.fit(np.asarray(X_train, dtype=np.float32), np.asarray(y_train, dtype=float))
+        return model
+
+    def predict_zero_shot(self, model: Any, X_query: Any) -> np.ndarray:
+        return np.asarray(
+            model.predict(np.asarray(X_query, dtype=np.float32), output_type="mean"),
+            dtype=float,
+        ).reshape(-1)
+
+    def initialize_fine_tune(self, checkpoint_path: str, config: Mapping[str, Any], device: str, seed: int) -> Any:
+        TabICLRegressor, FinetunedTabICLRegressor = self._import_tabicl()
+        kwargs, translation = self._finetune_kwargs(
+            FinetunedTabICLRegressor,
+            TabICLRegressor,
+            str(checkpoint_path),
+            config,
+            str(device),
+            int(seed),
+        )
+        with _temporary_env({"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1"}):
+            model = FinetunedTabICLRegressor(**kwargs)
+        self.last_config_translation = dict(translation)
+        return model
 
     def fit_fine_tune(self, model: Any, X_train: Any, y_train: np.ndarray, X_inner_val: Any, y_inner_val: np.ndarray) -> Any:
         model.fit(
-            _as_frame(X_train),
+            np.asarray(X_train, dtype=np.float32),
             np.asarray(y_train, dtype=float),
-            X_val=_as_frame(X_inner_val),
+            X_val=np.asarray(X_inner_val, dtype=np.float32),
             y_val=np.asarray(y_inner_val, dtype=float),
         )
         return model
 
     def predict_fine_tune(self, model: Any, X_query: Any) -> np.ndarray:
-        return np.asarray(model.predict(_as_frame(X_query), output_type="mean"), dtype=float).reshape(-1)
+        return np.asarray(
+            model.predict(np.asarray(X_query, dtype=np.float32), output_type="mean"),
+            dtype=float,
+        ).reshape(-1)
 
     def release_fitted(self, fitted: Any = None) -> None:
         del fitted
@@ -1040,6 +1531,10 @@ class TabICLV2Adapter:
                 "release_count": int(counters["release_count"]),
             }
         )
+        translation = getattr(self.backend, "last_config_translation", None)
+        if isinstance(translation, Mapping) and translation:
+            meta["upstream_api_compatibility"] = dict(translation)
+            meta["configuration_translation"] = dict(translation)
         gpu_summary = _merge_gpu_reports(gpu_reports, self.device)
         resources = {
             "wall_seconds": wall,

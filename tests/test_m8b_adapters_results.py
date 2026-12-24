@@ -5,6 +5,8 @@ import json
 import os
 import subprocess
 import sys
+import time
+import types
 from pathlib import Path
 
 import numpy as np
@@ -16,14 +18,19 @@ from novartis_pfs.m8b.adapters import (
     MitraV2Adapter,
     ModelAdapterError,
     NativeSurvivalAdapter,
+    OfficialTabICLBackend,
     TabICLV2Adapter,
+    _SubprocessDeviceMemoryMonitor,
     build_candidate_adapter,
+    validate_cuda_memory_sample,
+    validate_gpu_memory_measurement_resources,
     verify_candidate_asset_files,
 )
 from novartis_pfs.m8b.config import M8BConfigError, candidate_by_id, load_m8b_config
 from novartis_pfs.m8b.cpu_survival import CpuSurvivalError, predict_cpu_candidate
 from novartis_pfs.m8b.native_survival import native_independent_cross_device_training_sensitivity_record
 from novartis_pfs.m8b.preflight import (
+    collect_gpu_environment,
     make_synthetic_preflight_fixture,
     preflight_candidates_for_config,
     preflight_execution_signature,
@@ -875,3 +882,297 @@ def test_m8b1d_preflight_identical_signature_reuse_and_ensemble_component_reuse(
     )
     assert result2["resumed_candidate_ids"] == [ensemble["candidate_id"]]
     assert fb2.fit_count == 0
+
+
+def _fake_torch_for_memory(readings):
+    state = {"index": 0}
+
+    def mem_get_info(*args, **kwargs):
+        values = readings[min(state["index"], len(readings) - 1)]
+        state["index"] += 1
+        return values
+
+    cuda = types.SimpleNamespace(
+        is_available=lambda: True,
+        device_count=lambda: 1,
+        get_device_name=lambda idx=0: "Fake T4",
+        get_device_capability=lambda idx=0: (7, 5),
+        get_device_properties=lambda idx=0: types.SimpleNamespace(total_memory=16 * 1024**3),
+        mem_get_info=mem_get_info,
+        is_bf16_supported=lambda: False,
+    )
+    return types.SimpleNamespace(
+        __version__="2.11.0+cu130",
+        version=types.SimpleNamespace(cuda="13.0"),
+        backends=types.SimpleNamespace(cudnn=types.SimpleNamespace(version=lambda: 9000)),
+        cuda=cuda,
+    )
+
+
+def test_m8b1d1_subprocess_device_memory_monitor_correct_order_and_physical_validation(monkeypatch: pytest.MonkeyPatch) -> None:
+    gib = 1024**3
+    # torch.cuda.mem_get_info returns (free, total), not (total, free).
+    monkeypatch.setitem(sys.modules, "torch", _fake_torch_for_memory([(12 * gib, 16 * gib), (10 * gib, 16 * gib)]))
+    with _SubprocessDeviceMemoryMonitor("cuda:0", interval_seconds=0.001) as monitor:
+        time.sleep(0.01)
+    report = monitor.report()
+    assert report["gpu_memory_measurement_status"] == "MEASURED_DEVICE_GLOBAL_POLLING"
+    assert report["gpu_memory_measurement_valid"] is True
+    assert report["gpu_memory_measurement_invalid_sample_count"] == 0
+    assert report["gpu_device_total_memory_bytes"] == 16 * gib
+    assert report["gpu_device_baseline_used_bytes"] == 4 * gib
+    assert report["gpu_peak_device_used_bytes"] == 6 * gib
+    assert report["gpu_peak_device_used_delta_bytes"] == 2 * gib
+    assert report["gpu_device_free_memory_bytes"] == 12 * gib
+    assert report["gpu_min_free_memory_bytes"] == 10 * gib
+    assert report["gpu_memory_delta_is_execution_proof"] is False
+    assert "not proof" in report["gpu_memory_delta_execution_proof_note"].lower()
+    assert validate_gpu_memory_measurement_resources(report, "cuda:0") is True
+
+    # Zero delta is physically valid telemetry but is NOT proof of actual model CUDA execution.
+    monkeypatch.setitem(sys.modules, "torch", _fake_torch_for_memory([(12 * gib, 16 * gib)]))
+    with _SubprocessDeviceMemoryMonitor("cuda:0", interval_seconds=0.001) as monitor_zero:
+        time.sleep(0.005)
+    report_zero = monitor_zero.report()
+    assert report_zero["gpu_memory_measurement_status"] == "MEASURED_DEVICE_GLOBAL_POLLING"
+    assert report_zero["gpu_peak_device_used_delta_bytes"] == 0
+    assert report_zero["gpu_memory_delta_is_execution_proof"] is False
+    assert validate_gpu_memory_measurement_resources(report_zero, "cuda:0") is True
+
+    # Invalid samples are rejected and never treated as valid GPU profiling evidence.
+    for free, total in ((0, 0), (-1, 16 * gib), (17 * gib, 16 * gib), (12 * gib, -1), (12 * gib, 0)):
+        with pytest.raises(ValueError):
+            validate_cuda_memory_sample(free, total)
+        monkeypatch.setitem(sys.modules, "torch", _fake_torch_for_memory([(free, total)]))
+        with _SubprocessDeviceMemoryMonitor("cuda:0", interval_seconds=0.001) as invalid_monitor:
+            time.sleep(0.002)
+        invalid_report = invalid_monitor.report()
+        assert invalid_report["gpu_memory_measurement_valid"] is False
+        assert invalid_report["gpu_memory_measurement_status"] == "NOT_MEASURED_INVALID_DEVICE_MEMORY_SAMPLES"
+        assert invalid_report["gpu_peak_device_used_delta_bytes"] is None
+        assert invalid_report["gpu_peak_device_used_bytes"] is None
+        assert invalid_report["gpu_device_total_memory_bytes"] is None
+        assert invalid_report["gpu_memory_measurement_invalid_sample_count"] >= 1
+        assert validate_gpu_memory_measurement_resources(invalid_report, "cuda:0") is False
+        assert not any("MEASURED" in str(invalid_report.get(k)) for k in ("gpu_peak_device_used_bytes", "gpu_peak_device_used_delta_bytes"))
+
+    # Physical consistency helper rejects invalid crafted telemetry even if status claims measured.
+    bad = {
+        "gpu_memory_measurement_status": "MEASURED_DEVICE_GLOBAL_POLLING",
+        "gpu_memory_measurement_valid": True,
+        "gpu_device_total_memory_bytes": 16 * gib,
+        "gpu_device_baseline_used_bytes": 4 * gib,
+        "gpu_peak_device_used_bytes": 20 * gib,
+        "gpu_peak_device_used_delta_bytes": 16 * gib,
+    }
+    assert validate_gpu_memory_measurement_resources(bad, "cuda:0") is False
+    bad2 = dict(bad)
+    bad2["gpu_peak_device_used_bytes"] = 5 * gib
+    bad2["gpu_peak_device_used_delta_bytes"] = 2 * gib  # inconsistent with peak-baseline=1GiB
+    assert validate_gpu_memory_measurement_resources(bad2, "cuda:0") is False
+
+
+def test_m8b1d1_collect_gpu_environment_mem_get_info_order_and_validation(monkeypatch: pytest.MonkeyPatch) -> None:
+    gib = 1024**3
+    monkeypatch.setitem(sys.modules, "torch", _fake_torch_for_memory([(11 * gib, 16 * gib)]))
+    env = collect_gpu_environment()
+    assert env["total_memory_bytes_from_mem_get_info"] == 16 * gib
+    assert env["free_memory_bytes"] == 11 * gib
+    assert env["used_memory_bytes"] == 5 * gib
+    assert env["available_memory_bytes"] == 11 * gib
+    assert env["memory_snapshot_physical_consistency_validated"] is True
+
+    monkeypatch.setitem(sys.modules, "torch", _fake_torch_for_memory([(17 * gib, 16 * gib)]))
+    env_bad = collect_gpu_environment()
+    assert env_bad["total_memory_bytes_from_mem_get_info"] is None
+    assert env_bad["free_memory_bytes"] is None
+    assert env_bad["available_memory_bytes"] is None
+    assert env_bad["used_memory_bytes"] is None
+    assert env_bad["memory_snapshot_physical_consistency_validated"] is False
+    assert "inconsistent" in env_bad["memory_snapshot_note"]
+
+
+def test_m8b1d1_tabicl_actual_pypi_2_2_1_signature_compatibility(monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg, _ = load_m8b_config(CONFIG_PATH)
+    zero_cand = candidate_by_id(cfg, "TABICL_V2_PSEUDO_RMST730_COMPACT")
+    ft_cand = candidate_by_id(cfg, "TABICL_V2_FINETUNE_RMST730_COMPACT")
+
+    class ActualTabICLRegressor:
+        # Exact PyPI tabicl==2.2.1 constructor surface: no memory_budget_mb kwarg.
+        def __init__(
+            self,
+            n_estimators=8,
+            norm_methods=None,
+            feat_shuffle_method="latin",
+            outlier_threshold=4.0,
+            batch_size=8,
+            kv_cache=False,
+            model_path=None,
+            allow_auto_download=True,
+            checkpoint_version="tabicl-regressor-v2-20260212.ckpt",
+            device=None,
+            use_amp="auto",
+            use_fa3="auto",
+            offload_mode="auto",
+            disk_offload_dir=None,
+            random_state=42,
+            n_jobs=None,
+            verbose=False,
+            inference_config=None,
+        ):
+            self.init_kwargs = locals().copy()
+            self.init_kwargs.pop("self")
+
+        def fit(self, X, y):
+            self.fit_input_types = (type(X).__name__, type(y).__name__)
+            self.fit_shapes = (np.asarray(X).shape, np.asarray(y).shape)
+            return self
+
+        def predict(self, X, output_type="mean", alphas=None):
+            assert output_type == "mean"
+            arr = np.asarray(X, dtype=float)
+            return 1000.0 - 10.0 * arr[:, 0]
+
+    class ActualFinetunedTabICLRegressor:
+        # Exact PyPI tabicl==2.2.1 keyword-only constructor surface: no batch_size/kv_cache/use_amp/memory_budget_mb kwargs.
+        def __init__(
+            self,
+            *,
+            epochs=30,
+            learning_rate=1e-5,
+            weight_decay=0.01,
+            grad_clip=1.0,
+            amp=True,
+            use_lr_scheduler=True,
+            warmup_proportion=0.1,
+            n_estimators_finetune=2,
+            n_estimators_validation=2,
+            n_estimators_inference=8,
+            max_data_size=10000,
+            finetune_ctx_query_ratio=0.2,
+            validation_split_ratio=0.1,
+            early_stopping=True,
+            patience=8,
+            min_delta=1e-4,
+            time_limit=None,
+            save_interval=1,
+            norm_methods=None,
+            feat_shuffle_method="latin",
+            outlier_threshold=4.0,
+            model_path=None,
+            allow_auto_download=True,
+            checkpoint_version="tabicl-regressor-v2-20260212.ckpt",
+            freeze_col=False,
+            freeze_row=False,
+            freeze_icl=False,
+            device=None,
+            random_state=42,
+            verbose=False,
+            wandb_kwargs=None,
+            eval_metric="mse",
+            extra_regressor_kwargs=None,
+        ):
+            self.init_kwargs = locals().copy()
+            self.init_kwargs.pop("self")
+
+        def fit(self, X, y, X_val=None, y_val=None, output_dir=None):
+            self.fit_input_types = (type(X).__name__, type(y).__name__, type(X_val).__name__, type(y_val).__name__)
+            self.fit_shapes = (np.asarray(X).shape, np.asarray(y).shape, np.asarray(X_val).shape)
+            return self
+
+        def predict(self, X, output_type="mean", alphas=None):
+            assert output_type == "mean"
+            arr = np.asarray(X, dtype=float)
+            return 900.0 - 10.0 * arr[:, 0]
+
+    backend = OfficialTabICLBackend()
+    monkeypatch.setattr(backend, "_import_tabicl", lambda: (ActualTabICLRegressor, ActualFinetunedTabICLRegressor))
+    zero_model = backend.initialize_zero_shot(
+        "/tmp/fake-tabicl.ckpt", zero_cand["model_config"], "cuda", 0
+    )
+    assert isinstance(zero_model, ActualTabICLRegressor)
+    assert "memory_budget_mb" not in zero_model.init_kwargs
+    assert zero_model.init_kwargs["batch_size"] == 8
+    assert zero_model.init_kwargs["checkpoint_version"] == "tabicl-regressor-v2-20260212.ckpt"
+    inference_cfg = zero_model.init_kwargs["inference_config"]
+    assert inference_cfg["COL_CONFIG"]["safety_factor"] == pytest.approx(1024.0 / (16 * 1024.0), abs=1e-9)
+    assert inference_cfg["ROW_CONFIG"]["safety_factor"] == pytest.approx(1024.0 / (16 * 1024.0), abs=1e-9)
+    assert inference_cfg["ICL_CONFIG"]["safety_factor"] == pytest.approx(1024.0 / (16 * 1024.0), abs=1e-9)
+    trans = backend.last_config_translation
+    assert trans["memory_budget_translation"]["requested_memory_budget_mb"] == 1024.0
+    assert trans["memory_budget_translation"]["resource_control_silently_dropped"] is False
+    assert trans["memory_budget_translation"]["effective_supported_mechanism"].startswith("TabICLRegressor(inference_config=")
+    assert trans["resource_control_silently_dropped"] is False
+    assert "fit_signature" in trans and "predict_signature" in trans
+    # fit/predict actual upstream signatures accept numpy arrays and output_type="mean".
+    backend.fit_zero_shot(zero_model, np.zeros((8, 2), dtype=np.float32), np.zeros(8, dtype=float))
+    assert zero_model.fit_input_types == ("ndarray", "ndarray")
+    preds = backend.predict_zero_shot(zero_model, np.ones((3, 2), dtype=np.float32))
+    assert np.allclose(preds, [990.0, 990.0, 990.0])
+
+    ft_model = backend.initialize_fine_tune(
+        "/tmp/fake-tabicl.ckpt", ft_cand["model_config"], "cuda", 0
+    )
+    assert isinstance(ft_model, ActualFinetunedTabICLRegressor)
+    assert "batch_size" not in ft_model.init_kwargs
+    assert "kv_cache" not in ft_model.init_kwargs
+    assert "use_amp" not in ft_model.init_kwargs
+    assert "memory_budget_mb" not in ft_model.init_kwargs
+    assert ft_model.init_kwargs["amp"] is False
+    assert ft_model.init_kwargs["checkpoint_version"] == "tabicl-regressor-v2-20260212.ckpt"
+    extra = ft_model.init_kwargs["extra_regressor_kwargs"]
+    assert extra["batch_size"] == 8
+    assert extra["kv_cache"] is False
+    assert extra["use_amp"] is False
+    assert extra["inference_config"]["COL_CONFIG"]["safety_factor"] == pytest.approx(1024.0 / (16 * 1024.0), abs=1e-9)
+    ft_trans = backend.last_config_translation
+    assert ft_trans["parameter_routing"]["batch_size"] == "routed_via_extra_regressor_kwargs_to_inner_tabiclregressor"
+    assert ft_trans["parameter_routing"]["memory_budget_mb"] == "translated_to_supported_inference_config_safety_factor"
+    assert ft_trans["parameter_routing"]["inference_config"] == "routed_via_extra_regressor_kwargs_to_inner_tabiclregressor"
+    assert ft_trans["memory_budget_translation"]["resource_control_silently_dropped"] is False
+    backend.fit_fine_tune(
+        ft_model,
+        np.zeros((12, 2), dtype=np.float32),
+        np.zeros(12, dtype=float),
+        np.zeros((4, 2), dtype=np.float32),
+        np.zeros(4, dtype=float),
+    )
+    assert ft_model.fit_input_types == ("ndarray", "ndarray", "ndarray", "ndarray")
+    ft_preds = backend.predict_fine_tune(ft_model, np.ones((3, 2), dtype=np.float32))
+    assert np.allclose(ft_preds, [890.0, 890.0, 890.0])
+
+    # End-to-end adapter metadata carries the explicit upstream API/resource translation evidence.
+    backend2 = OfficialTabICLBackend()
+    monkeypatch.setattr(backend2, "_import_tabicl", lambda: (ActualTabICLRegressor, ActualFinetunedTabICLRegressor))
+    adapter = TabICLV2Adapter(zero_cand, config=cfg, device="cpu", backend=backend2, skip_asset_verification=True)
+    res = adapter.predict_cases(_context())
+    assert res["metadata"]["upstream_api_compatibility"]["resource_control_silently_dropped"] is False
+    assert res["metadata"]["configuration_translation"]["memory_budget_translation"]["requested_memory_budget_mb"] == 1024.0
+
+    # Unsupported API surface raises loudly instead of silently dropping resource controls.
+    class UnsupportedRegressor:
+        def __init__(self, model_path=None, n_estimators=8, device=None, random_state=0):
+            pass
+
+        def fit(self, X, y):
+            return self
+
+        def predict(self, X, output_type="mean", alphas=None):
+            return np.zeros(len(X))
+
+    backend_bad = OfficialTabICLBackend()
+    monkeypatch.setattr(backend_bad, "_import_tabicl", lambda: (UnsupportedRegressor, ActualFinetunedTabICLRegressor))
+    with pytest.raises(ModelAdapterError, match="refusing to silently drop"):
+        backend_bad.initialize_zero_shot("/tmp/fake.ckpt", zero_cand["model_config"], "cuda", 0)
+
+    # Newer/local upstream source variant accepting memory_budget_mb directly remains supported without dropping it.
+    class DirectBudgetRegressor(ActualTabICLRegressor):
+        def __init__(self, *args, memory_budget_mb=1024, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.init_kwargs["memory_budget_mb"] = memory_budget_mb
+
+    backend_direct = OfficialTabICLBackend()
+    monkeypatch.setattr(backend_direct, "_import_tabicl", lambda: (DirectBudgetRegressor, ActualFinetunedTabICLRegressor))
+    direct = backend_direct.initialize_zero_shot("/tmp/fake.ckpt", zero_cand["model_config"], "cuda", 0)
+    assert direct.init_kwargs["memory_budget_mb"] == 1024
+    assert backend_direct.last_config_translation["memory_budget_translation"]["upstream_absolute_memory_budget_constructor_arg_supported"] is True

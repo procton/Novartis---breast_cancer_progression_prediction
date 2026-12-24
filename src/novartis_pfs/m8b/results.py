@@ -151,6 +151,58 @@ def _validate_fold_record(fold: Mapping[str, Any], phase: str) -> None:
             raise ResultBundleError(f"{phase}: fold comparable_pairs must be positive")
 
 
+def _validate_measured_gpu_memory_resources(resources: Mapping[str, Any], device: str) -> bool:
+    """Validate physical consistency of measured GPU memory telemetry."""
+
+    if not str(device).startswith("cuda"):
+        return True
+
+    def _nonneg_int(value: Any) -> int | None:
+        if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
+            return None
+        iv = int(value)
+        return iv if iv >= 0 else None
+
+    status = str(resources.get("gpu_memory_measurement_status", ""))
+    if "MEASURED_IN_PROCESS" in status:
+        if resources.get("gpu_memory_measurement_valid") is False:
+            return False
+        allocated = _nonneg_int(resources.get("gpu_peak_allocated_bytes"))
+        reserved = _nonneg_int(resources.get("gpu_peak_reserved_bytes"))
+        return allocated is not None and reserved is not None and reserved >= allocated
+    if "MEASURED_DEVICE_GLOBAL_POLLING" in status:
+        if resources.get("gpu_memory_measurement_valid") is False:
+            return False
+        invalid_count = resources.get("gpu_memory_measurement_invalid_sample_count", 0)
+        if not isinstance(invalid_count, int) or isinstance(invalid_count, bool) or invalid_count != 0:
+            return False
+        total = _nonneg_int(resources.get("gpu_device_total_memory_bytes"))
+        baseline = _nonneg_int(resources.get("gpu_device_baseline_used_bytes"))
+        peak = _nonneg_int(resources.get("gpu_peak_device_used_bytes"))
+        delta = _nonneg_int(resources.get("gpu_peak_device_used_delta_bytes"))
+        if total is None or total <= 0 or baseline is None or peak is None or delta is None:
+            return False
+        if baseline > total or peak > total or peak < baseline or delta != int(peak - baseline):
+            return False
+        free = resources.get("gpu_device_free_memory_bytes")
+        if free is not None:
+            free_i = _nonneg_int(free)
+            if free_i is None or free_i > total or int(free_i + baseline) != total:
+                return False
+        min_free = resources.get("gpu_min_free_memory_bytes")
+        if min_free is not None:
+            min_free_i = _nonneg_int(min_free)
+            if min_free_i is None or min_free_i > total or int(min_free_i + peak) != total:
+                return False
+        samples = resources.get("gpu_poll_samples")
+        if samples is not None and (
+            not isinstance(samples, int) or isinstance(samples, bool) or samples <= 0
+        ):
+            return False
+        return True
+    return False
+
+
 def _validate_candidate_record(cid: str, cand: Mapping[str, Any], phase: str) -> None:
     if not isinstance(cand, Mapping):
         raise ResultBundleError(f"Candidate {cid} must be an object")
@@ -226,6 +278,13 @@ def _validate_candidate_record(cid: str, cand: Mapping[str, Any], phase: str) ->
             if not isinstance(parity, Mapping) or parity.get("status") != "NOT_EVALUATED_GPU_ONLY":
                 raise ResultBundleError(
                     f"Preflight candidate {cid}: PASS requires explicit CPU/GPU training parity status NOT_EVALUATED_GPU_ONLY"
+                )
+            resources = cand.get("resources", {})
+            if not isinstance(resources, Mapping):
+                raise ResultBundleError(f"Preflight candidate {cid}: resources must be an object")
+            if not _validate_measured_gpu_memory_resources(resources, str(cand.get("device", "cuda"))):
+                raise ResultBundleError(
+                    f"Preflight candidate {cid}: PASS requires physically consistent measured GPU memory telemetry"
                 )
 
 

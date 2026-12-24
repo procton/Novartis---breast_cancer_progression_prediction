@@ -425,7 +425,13 @@
         "native_censored_survival_understanding": false,
         "offline_checkpoint_loading": "Explicit verified local checkpoint path; allow_auto_download=False; torch weights_only loading; HF_HUB_OFFLINE=1.",
         "supported_context_sizes": "Upstream pretrained on 300-48K samples; development folds contain ~774-782 context rows.",
-        "supported_feature_dimensions": "Upstream pretrained on 2-100 columns; compact ~39 columns within; transfer ~151 columns exploratory with documented guidance caveat."
+        "supported_feature_dimensions": "Upstream pretrained on 2-100 columns; compact ~39 columns within; transfer ~151 columns exploratory with documented guidance caveat.",
+        "upstream_api_2_2_1_configuration_compatibility": {
+          "actual_pypi_constructor_findings": "TabICLRegressor.__init__ supports batch_size/kv_cache/use_amp/inference_config but no memory_budget_mb kwarg; FinetunedTabICLRegressor.__init__ is keyword-only and supports amp plus extra_regressor_kwargs but no batch_size/kv_cache/use_amp/memory_budget_mb direct kwargs.",
+          "api_validation": "Constructor signatures and fit/predict signatures are inspected and bound at runtime; unsupported resource controls raise actionable ModelAdapterError rather than being dropped. Actual PyPI tabicl==2.2.1 wheel validated locally on CPU synthetic data for constructor + fit + predict (zero-shot and fine-tuning).",
+          "pinned_package": "tabicl==2.2.1",
+          "resource_control_preservation": "memory_budget_mb=1024 is translated explicitly to supported InferenceConfig safety_factor fields on TabICLRegressor (COL_CONFIG/ROW_CONFIG/ICL_CONFIG), computed as min(1.0, max(1e-9, memory_budget_mb/device_total_memory_mb)) with locked 16 GiB target fallback when total memory is unavailable; no silent drop. For FinetunedTabICLRegressor, inner-inference controls batch_size/kv_cache/use_amp/translated inference_config are routed through supported extra_regressor_kwargs to inner TabICLRegressor and recorded in metadata."
+        }
       },
       "candidate_ids": [
         "TABICL_V2_PSEUDO_RMST730_COMPACT",

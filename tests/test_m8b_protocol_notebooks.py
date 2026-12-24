@@ -153,7 +153,13 @@ def _write_test_preflight_bundle(
                 "gpu_memory_measured_if_cuda": True,
                 "cpu_gpu_training_parity_not_evaluated_gpu_only": True,
             },
-            "resources": {"gpu_memory_measurement_status": "MEASURED_IN_PROCESS", "wall_seconds": 0.1},
+            "resources": {
+                "gpu_memory_measurement_status": "MEASURED_IN_PROCESS",
+                "gpu_memory_measurement_valid": True,
+                "gpu_peak_allocated_bytes": 2048,
+                "gpu_peak_reserved_bytes": 4096,
+                "wall_seconds": 0.1,
+            },
         }
         if record_status != "PASS":
             candidates[cid]["error"] = {"error_type": "SyntheticPreflightFailure", "error": "synthetic test preflight failure"}
