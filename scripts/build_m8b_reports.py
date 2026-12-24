@@ -23,6 +23,7 @@ from novartis_pfs.m8b.provenance import (  # noqa: E402
     build_kaggle_input_manifest,
     build_model_provenance_registry,
     build_kaggle_native_runtime_alignment_report_markdown,
+    build_model_asset_resolution_report_markdown,
     build_readiness_markdown,
     write_json_report,
 )
@@ -97,9 +98,21 @@ def main() -> int:
         artifact_hashes=artifact_hashes,
         test_summary=args.test_summary,
     )
-    (REPO_ROOT / reports["kaggle_native_runtime_alignment"]).write_text(runtime_alignment + "\n", encoding="utf-8")
+    # Preserve accepted M8B.1b report unchanged (historical evidence); do not overwrite it.
+    if not (REPO_ROOT / reports["kaggle_native_runtime_alignment"]).is_file():
+        (REPO_ROOT / reports["kaggle_native_runtime_alignment"]).write_text(runtime_alignment + "\n", encoding="utf-8")
     artifact_hashes["reports/M8B_1b_kaggle_native_runtime_alignment.md"] = sha256_file(
         REPO_ROOT / reports["kaggle_native_runtime_alignment"]
+    )
+    model_asset_report = build_model_asset_resolution_report_markdown(
+        config,
+        config_sha,
+        artifact_hashes=artifact_hashes,
+        test_summary=args.test_summary,
+    )
+    (REPO_ROOT / reports["model_asset_resolution"]).write_text(model_asset_report + "\n", encoding="utf-8")
+    artifact_hashes["reports/M8B_1c_model_asset_resolution.md"] = sha256_file(
+        REPO_ROOT / reports["model_asset_resolution"]
     )
     readiness = build_readiness_markdown(
         config,

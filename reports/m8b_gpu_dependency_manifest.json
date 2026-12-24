@@ -112,7 +112,7 @@
     "Tesla T4 compatibility does not require BF16 or FlashAttention; GPU tensor execution is verified on CUDA and the profile records runtime BF16 support without requiring it.",
     "Do not assume the local CPU torch 2.16.0+cpu or local accepted .venv numpy 2.5.5 environment exists on Kaggle; local .venv remains unchanged and is not the Kaggle runtime profile."
   ],
-  "config_sha256": "c5c0ccaa344cfaca3fde9fda85c78dc8e675307e88dd628911d4cc5214a29cf7",
+  "config_sha256": "6a08c1f305230bd0a9a51f12980697bf3938048bd5244f148f1751de80b66f16",
   "date": "2026-12-24",
   "fresh_process_import_diagnostics": {
     "description": "Spawn a fresh Python interpreter, import every required direct module, report distribution metadata and module __version__ separately, verify CUDA availability and run a real CUDA tensor operation; catches post-kernel-restart import failures.",
@@ -129,6 +129,7 @@
   "kaggle_environment_contract": {
     "additional_dependencies_only_via_kaggle_install_dependencies": true,
     "approved_checksum_verified_pretrained_checkpoints_only": true,
+    "automatic_model_asset_resolution_required_in_preflight": true,
     "blocked_models_never_downloaded_or_executed": true,
     "checkpoint_runtime_profile_invalidation": true,
     "encoded_modules_or_dynamic_source_reconstruction_prohibited": true,
@@ -218,6 +219,53 @@
     "python_version": "3.13.7"
   },
   "milestone": "M8B.1",
+  "model_asset_resolution": {
+    "approved_files_from_locked_asset_pins": [
+      {
+        "asset_id": "mitra_v2",
+        "canonical_relative_path": "mitra-v2/model.safetensors",
+        "filename": "model.safetensors",
+        "sha256": "8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c",
+        "size_bytes": 306776952
+      },
+      {
+        "asset_id": "mitra_v2",
+        "canonical_relative_path": "mitra-v2/config.json",
+        "filename": "config.json",
+        "sha256": "f760c38c8884757f6141c1fd2e841e93a470be052dc5a4b489790097a002f0e6",
+        "size_bytes": 84
+      },
+      {
+        "asset_id": "tabicl_v2",
+        "canonical_relative_path": "tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
+        "filename": "tabicl-regressor-v2-20260212.ckpt",
+        "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "size_bytes": 114324594
+      }
+    ],
+    "canonical_env_assignment": "M8B_MODEL_ROOT",
+    "canonical_workspace_root_default": "/kaggle/working/m8b-approved-models",
+    "default_source_root": "/kaggle/input/datasets/procton/m8b-approved-models",
+    "policy": {
+      "blocked_models_ignored": true,
+      "canonical_env_assignment": "M8B_MODEL_ROOT",
+      "canonical_layout": {
+        "mitra_v2": "mitra-v2",
+        "tabicl_v2": "tabicl-v2"
+      },
+      "idempotent": true,
+      "never_modify_source_directory": true,
+      "reject_conflicting_destinations": true,
+      "reuse_requires_link_target_and_content_verification": true,
+      "runtime_downloads_prohibited": true,
+      "source_directory_override_description": "Environment override for alternative attachment locations and local development; read-only source directory is never modified.",
+      "source_discovery": "recursive_by_locked_filename_size_sha256",
+      "symlink_only": true,
+      "workspace_directory_override_description": "Environment override for local development canonical symlink workspace; defaults to /kaggle/working/m8b-approved-models."
+    },
+    "source_override_env": "M8B_MODEL_SOURCE_ROOT",
+    "workspace_override_env": "M8B_MODEL_WORKSPACE_ROOT"
+  },
   "module_version_probes": {
     "autogluon.tabular": "autogluon.tabular",
     "lifelines": "lifelines",

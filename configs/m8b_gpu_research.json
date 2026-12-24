@@ -258,7 +258,7 @@
       "source_package": "mitra-finetune==0.3.0",
       "pretraining_data_provenance": "Pure synthetic tabular prior (random regressors + Hybrid SCM prior) per official model card/technical report; no competition patient data.",
       "competition_data_overlap": "No competition data in pretraining per official documentation.",
-      "required_action": "Owner attaches verified model.safetensors and config.json under /kaggle/input/m8b-approved-models/mitra-v2; notebook verifies SHA-256 before loading."
+      "required_action": "Owner attaches verified model.safetensors and config.json in the private approved-model Kaggle dataset (default source mount /kaggle/input/datasets/procton/m8b-approved-models); notebooks recursively resolve, SHA-256/size verify and symlink into canonical workspace before loading."
     },
     "tabicl_v2": {
       "status": "ELIGIBLE_BSD_3_CLAUSE_LOCAL_CHECKPOINT_VERIFIED",
@@ -271,7 +271,7 @@
       "source_package": "tabicl==2.2.1",
       "pretraining_data_provenance": "Synthetic tabular prior only per official README/paper; no competition data.",
       "competition_data_overlap": "No competition data in pretraining; M8A local checkpoint SHA-256 verified.",
-      "required_action": "Owner attaches verified M8A checkpoint under /kaggle/input/m8b-approved-models/tabicl-v2; notebook verifies SHA-256 before loading."
+      "required_action": "Owner attaches verified M8A checkpoint in the private approved-model Kaggle dataset (default source mount /kaggle/input/datasets/procton/m8b-approved-models); notebooks recursively resolve, SHA-256/size verify and symlink into canonical workspace before loading."
     },
     "tabpfn_3_5": {
       "status": "BLOCKED_PENDING_OWNER_APPROVAL",
@@ -1732,7 +1732,7 @@
     "default_kaggle_competition_data_root": "/kaggle/input/competitions/novartis-breastcancer",
     "kaggle_competition_data_root_aliases": [],
     "data_root_override_env": "M8B_DATA_ROOT",
-    "default_kaggle_model_root": "/kaggle/input/m8b-approved-models",
+    "default_kaggle_model_root": "/kaggle/working/m8b-approved-models",
     "model_root_override_env": "M8B_MODEL_ROOT",
     "default_kaggle_results_root": "/kaggle/working/m8b_results",
     "results_root_override_env": "M8B_RESULTS_ROOT",
@@ -1790,7 +1790,27 @@
         "description": "Stage D requires explicit Architect/Owner authorization recorded after Stage B review plus complete Stage C clean fold checkpoints."
       }
     },
-    "preflight_planning_reference_note": "Campaign runtime/memory estimates must be derived from actual Stage A preflight measurements via estimate_campaign_resources_from_preflight; static estimates are provisional until Stage A execution."
+    "preflight_planning_reference_note": "Campaign runtime/memory estimates must be derived from actual Stage A preflight measurements via estimate_campaign_resources_from_preflight; static estimates are provisional until Stage A execution.",
+    "default_kaggle_model_source_root": "/kaggle/input/datasets/procton/m8b-approved-models",
+    "model_source_root_override_env": "M8B_MODEL_SOURCE_ROOT",
+    "model_workspace_root_override_env": "M8B_MODEL_WORKSPACE_ROOT",
+    "model_asset_resolution_policy": {
+      "source_discovery": "recursive_by_locked_filename_size_sha256",
+      "canonical_layout": {
+        "mitra_v2": "mitra-v2",
+        "tabicl_v2": "tabicl-v2"
+      },
+      "symlink_only": true,
+      "idempotent": true,
+      "reuse_requires_link_target_and_content_verification": true,
+      "reject_conflicting_destinations": true,
+      "never_modify_source_directory": true,
+      "blocked_models_ignored": true,
+      "runtime_downloads_prohibited": true,
+      "canonical_env_assignment": "M8B_MODEL_ROOT",
+      "source_directory_override_description": "Environment override for alternative attachment locations and local development; read-only source directory is never modified.",
+      "workspace_directory_override_description": "Environment override for local development canonical symlink workspace; defaults to /kaggle/working/m8b-approved-models."
+    }
   },
   "gpu_runtime_dependencies": {
     "runtime_profile_id": "m8b-kaggle-native-python313-torch211-cu130-v1",
@@ -2061,6 +2081,7 @@
     "screening_provenance": "reports/m8b_gpu_foundation_screening_notebook_provenance.json",
     "cpu_smoke": "reports/m8b_cpu_adapter_smoke.json",
     "scientific_integrity": "reports/M8B_1a_scientific_integrity.md",
-    "kaggle_native_runtime_alignment": "reports/M8B_1b_kaggle_native_runtime_alignment.md"
+    "kaggle_native_runtime_alignment": "reports/M8B_1b_kaggle_native_runtime_alignment.md",
+    "model_asset_resolution": "reports/M8B_1c_model_asset_resolution.md"
   }
 }

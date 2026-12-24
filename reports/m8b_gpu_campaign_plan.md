@@ -1,9 +1,9 @@
-# M8B.1b — GPU Research Campaign Plan
+# M8B.1c — GPU Research Campaign Plan
 
 Date: 2026-12-24
-Milestone: **M8B.1 / M8B.1b runtime alignment**
+Milestone: **M8B.1 / M8B.1b runtime alignment / M8B.1c automatic model-asset resolution**
 Starting accepted checkpoint: `d4d9b300bf73448ab7defeb9762c6d48b1520081`
-Config SHA-256: `c5c0ccaa344cfaca3fde9fda85c78dc8e675307e88dd628911d4cc5214a29cf7`
+Config SHA-256: `6a08c1f305230bd0a9a51f12980697bf3938048bd5244f148f1751de80b66f16`
 Status: **PREPARED LOCALLY — no Kaggle GPU execution or submission performed by Executor.** K03 remains the unchanged reference deployment champion.
 
 ## 1. Scope and guardrails
@@ -12,6 +12,7 @@ Status: **PREPARED LOCALLY — no Kaggle GPU execution or submission performed b
 - Exact additional Kaggle Install dependencies (only these): `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`.
 - Native runtime packages expected preexisting: `numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`; strict verification checks distribution metadata separately from imported module __version__, including explicit torch `+cu130` CUDA suffix.
 - Stage A preflight runs fresh-process import diagnostics and a real CUDA tensor operation; incompatible checkpoints from previous profiles are rejected by explicit runtime profile identity and config SHA-256.
+- Automatic approved-model asset resolution: default read-only source `/kaggle/input/datasets/procton/m8b-approved-models` (override `M8B_MODEL_SOURCE_ROOT`), recursive lookup of the 3 locked files (flattened/nested), locked size/SHA-256 verification against `asset_pins`, canonical symlink-only workspace `/kaggle/working/m8b-approved-models` (local override `M8B_MODEL_WORKSPACE_ROOT`) created/reused before model initialization, then `M8B_MODEL_ROOT` set to the canonical root. No manual symlinks or path edits; missing/invalid/ambiguous/conflicting assets fail loudly; source directory is never modified; blocked families are never discovered/loaded.
 
 - Research notebooks only: never write `submission.csv`, never call Kaggle submission APIs, never generate leaderboard output.
 - Competition data root default: `/kaggle/input/competitions/novartis-breastcancer`; exact default enforced with local override `M8B_DATA_ROOT`.
@@ -26,7 +27,7 @@ Status: **PREPARED LOCALLY — no Kaggle GPU execution or submission performed b
 For representative predeclared configurations of every executable GPU model kind:
 
 1. Verify Python 3.13 native profile packages without replacing them, distinguish distribution metadata from imported module versions, verify torch 2.11.0+cu130 suffix and CUDA runtime 13.0, run fresh-process import diagnostics, execute a real GPU tensor operation, verify Tesla T4-or-newer compute capability (BF16/FlashAttention not required), and fail loudly on any mismatch.
-2. Verify attached checkpoint SHA-256 and size before loading; blocked models remain disabled and are never imported/downloaded.
+2. Before model initialization automatically resolve approved model files recursively from the read-only source dataset, verify locked size/SHA-256, and create/reuse canonical symlinks in `/kaggle/working/m8b-approved-models`; reject missing/invalid/ambiguous/conflicting assets; never modify source directory; blocked models remain disabled and are never discovered/downloaded.
 3. Run deterministic synthetic examples (no real patient data) through fit-once/predict-many adapter lifecycles; check finite predictions and positive risk-direction Spearman.
 4. Measure GPU memory/wall with explicit backend telemetry limitations: Mitra upstream subprocess uses device-global free-memory polling (never parent-process torch peak stats); TabICL/native in-process uses torch CUDA peak allocated/reserved; loading/fit/inference/release timings are recorded where upstream APIs expose them (Mitra combined API reports null split times with limitations).
 5. Test query order/permutation/batch-composition invariance on the same fitted state, separately from an independent complete model-refit reproducibility experiment; both use tolerance `1e-3`.
@@ -38,7 +39,7 @@ Representative configs predeclared per executable model kind: Mitra-v2 zero-shot
 
 ## 3. Stage B — Initial five-fold screening (`M8B_PHASE=stage_b_screen`, default screening notebook phase)
 
-- Requires a successful applicable Stage A GPU preflight bundle: the screening notebook verifies checksum, config/split fingerprints, synthetic-only PASS records covering every executable model kind selected for Stage B, verified checkpoint fingerprints and CUDA evidence before any fitting. Provide `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` (or retain the default bundle path in same working directory).
+- Requires a successful applicable Stage A GPU preflight bundle: the screening notebook verifies checksum, config/split fingerprints, synthetic-only PASS records covering every executable model kind selected for Stage B, verified checkpoint fingerprints, successful automatic model-asset symlink resolution and CUDA evidence before any fitting. Provide `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` (or retain the default bundle path in same working directory).
 - Evaluate all 17 predeclared GPU Stage-B candidates on frozen repeat 2027 outer folds 0–4 only; exploratory registry development screening.
 - Predeclared priority order (bounded budget; independently resumable per candidate/fold):
 

@@ -43,8 +43,14 @@ def build_model_provenance_registry(config: Mapping[str, Any], config_sha: str) 
         "blocked_or_disabled_models": {},
         "owner_approval_requests": [],
         "manual_attachment_and_execution": {
-            "model_attachment_root_default": config["gpu_runtime"]["default_kaggle_model_root"],
-            "model_root_override_env": config["gpu_runtime"]["model_root_override_env"],
+            "model_source_root_default": config["gpu_runtime"]["default_kaggle_model_source_root"],
+            "model_source_root_override_env": config["gpu_runtime"]["model_source_root_override_env"],
+            "canonical_model_workspace_root_default": config["gpu_runtime"]["default_kaggle_model_root"],
+            "model_workspace_root_override_env": config["gpu_runtime"]["model_workspace_root_override_env"],
+            "canonical_model_root_env_assignment": config["gpu_runtime"]["model_root_override_env"],
+            "automatic_asset_resolution_policy": dict(config["gpu_runtime"]["model_asset_resolution_policy"]),
+            "manual_symlink_creation_required": False,
+            "manual_path_editing_required": False,
             "weights_never_committed_to_git": True,
             "runtime_downloads_prohibited": True,
             "offline_loading_requires_verified_sha256": True,
@@ -390,6 +396,37 @@ def build_dependency_manifest(config: Mapping[str, Any], config_sha: str) -> dic
         "torch_cuda_build_policy": dict(dep["torch_cuda_build_policy"]),
         "target_gpu_hardware": dict(dep["target_gpu_hardware"]),
         "fresh_process_import_diagnostics": dict(dep["fresh_process_import_diagnostics"]),
+        "model_asset_resolution": {
+            "default_source_root": config["gpu_runtime"]["default_kaggle_model_source_root"],
+            "source_override_env": config["gpu_runtime"]["model_source_root_override_env"],
+            "canonical_workspace_root_default": config["gpu_runtime"]["default_kaggle_model_root"],
+            "workspace_override_env": config["gpu_runtime"]["model_workspace_root_override_env"],
+            "canonical_env_assignment": config["gpu_runtime"]["model_root_override_env"],
+            "policy": dict(config["gpu_runtime"]["model_asset_resolution_policy"]),
+            "approved_files_from_locked_asset_pins": [
+                {
+                    "asset_id": "mitra_v2",
+                    "filename": config["asset_pins"]["mitra_v2"]["checkpoint_filename"],
+                    "size_bytes": config["asset_pins"]["mitra_v2"]["checkpoint_size_bytes"],
+                    "sha256": config["asset_pins"]["mitra_v2"]["checkpoint_sha256"],
+                    "canonical_relative_path": "mitra-v2/" + config["asset_pins"]["mitra_v2"]["checkpoint_filename"],
+                },
+                {
+                    "asset_id": "mitra_v2",
+                    "filename": config["asset_pins"]["mitra_v2"]["config_filename"],
+                    "size_bytes": config["asset_pins"]["mitra_v2"]["config_size_bytes"],
+                    "sha256": config["asset_pins"]["mitra_v2"]["config_sha256"],
+                    "canonical_relative_path": "mitra-v2/" + config["asset_pins"]["mitra_v2"]["config_filename"],
+                },
+                {
+                    "asset_id": "tabicl_v2",
+                    "filename": config["asset_pins"]["tabicl_v2"]["checkpoint_filename"],
+                    "size_bytes": config["asset_pins"]["tabicl_v2"]["checkpoint_size_bytes"],
+                    "sha256": config["asset_pins"]["tabicl_v2"]["checkpoint_sha256"],
+                    "canonical_relative_path": "tabicl-v2/" + config["asset_pins"]["tabicl_v2"]["checkpoint_filename"],
+                },
+            ],
+        },
         "runtime_verification": {
             "verify_python_version_range_at_startup": True,
             "verify_package_distribution_metadata_versions_at_startup": True,
@@ -474,6 +511,7 @@ def build_dependency_manifest(config: Mapping[str, Any], config_sha: str) -> dic
             "native_runtime_packages_not_replaced": True,
             "additional_dependencies_only_via_kaggle_install_dependencies": True,
             "fresh_process_import_diagnostics_required_in_preflight": True,
+            "automatic_model_asset_resolution_required_in_preflight": True,
             "checkpoint_runtime_profile_invalidation": True,
             "internet_access_prohibited": True,
             "approved_checksum_verified_pretrained_checkpoints_only": True,
@@ -500,7 +538,9 @@ def build_dependency_manifest(config: Mapping[str, Any], config_sha: str) -> dic
 
 def build_kaggle_input_manifest(config: Mapping[str, Any], config_sha: str) -> dict[str, Any]:
     pins = config["asset_pins"]
-    model_root = config["gpu_runtime"]["default_kaggle_model_root"]
+    gr = config["gpu_runtime"]
+    model_source_root = gr["default_kaggle_model_source_root"]
+    model_root = gr["default_kaggle_model_root"]
     assets: list[dict[str, Any]] = [
         {
             "attachment_id": "mitra_v2",
@@ -515,16 +555,24 @@ def build_kaggle_input_manifest(config: Mapping[str, Any], config_sha: str) -> d
             "files": [
                 {
                     "filename": pins["mitra_v2"]["checkpoint_filename"],
-                    "expected_kaggle_subpath": "mitra-v2/model.safetensors",
-                    "expected_kaggle_input_path": f"{model_root}/mitra-v2/model.safetensors",
+                    "expected_source_filename": pins["mitra_v2"]["checkpoint_filename"],
+                    "expected_source_mount": model_source_root,
+                    "source_discovery": "recursive_by_locked_filename_size_sha256",
+                    "expected_canonical_subpath": "mitra-v2/model.safetensors",
+                    "expected_canonical_workspace_path": f"{model_root}/mitra-v2/model.safetensors",
+                    "canonical_symlink_only": True,
                     "expected_size_bytes": pins["mitra_v2"]["checkpoint_size_bytes"],
                     "sha256": pins["mitra_v2"]["checkpoint_sha256"],
                     "role": "model_weights",
                 },
                 {
                     "filename": pins["mitra_v2"]["config_filename"],
-                    "expected_kaggle_subpath": "mitra-v2/config.json",
-                    "expected_kaggle_input_path": f"{model_root}/mitra-v2/config.json",
+                    "expected_source_filename": pins["mitra_v2"]["config_filename"],
+                    "expected_source_mount": model_source_root,
+                    "source_discovery": "recursive_by_locked_filename_size_sha256",
+                    "expected_canonical_subpath": "mitra-v2/config.json",
+                    "expected_canonical_workspace_path": f"{model_root}/mitra-v2/config.json",
+                    "canonical_symlink_only": True,
                     "expected_size_bytes": pins["mitra_v2"]["config_size_bytes"],
                     "sha256": pins["mitra_v2"]["config_sha256"],
                     "role": "model_config_json",
@@ -549,8 +597,12 @@ def build_kaggle_input_manifest(config: Mapping[str, Any], config_sha: str) -> d
             "files": [
                 {
                     "filename": pins["tabicl_v2"]["checkpoint_filename"],
-                    "expected_kaggle_subpath": "tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
-                    "expected_kaggle_input_path": f"{model_root}/tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
+                    "expected_source_filename": pins["tabicl_v2"]["checkpoint_filename"],
+                    "expected_source_mount": model_source_root,
+                    "source_discovery": "recursive_by_locked_filename_size_sha256",
+                    "expected_canonical_subpath": "tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
+                    "expected_canonical_workspace_path": f"{model_root}/tabicl-v2/tabicl-regressor-v2-20260212.ckpt",
+                    "canonical_symlink_only": True,
                     "expected_size_bytes": pins["tabicl_v2"]["checkpoint_size_bytes"],
                     "sha256": pins["tabicl_v2"]["checkpoint_sha256"],
                     "role": "model_weights",
@@ -573,8 +625,8 @@ def build_kaggle_input_manifest(config: Mapping[str, Any], config_sha: str) -> d
         files = [
             {
                 "filename": item["filename"],
-                "expected_kaggle_subpath_if_approved": f"{blocked_id}/{item['filename']}",
-                "expected_kaggle_input_path_if_approved": f"{model_root}/{blocked_id}/{item['filename']}",
+                "expected_canonical_subpath_if_approved": f"{blocked_id}/{item['filename']}",
+                "expected_canonical_workspace_path_if_approved": f"{model_root}/{blocked_id}/{item['filename']}",
                 "expected_size_bytes": item["size_bytes"],
                 "sha256": item["sha256"],
                 "role": item.get("role"),
@@ -628,8 +680,15 @@ def build_kaggle_input_manifest(config: Mapping[str, Any], config_sha: str) -> d
             "raw_competition_data_never_exported_by_notebooks": True,
         },
         "model_attachment_input": {
-            "default_attachment_root": model_root,
-            "local_override_env": config["gpu_runtime"]["model_root_override_env"],
+            "model_source_root_default": model_source_root,
+            "model_source_root_override_env": gr["model_source_root_override_env"],
+            "canonical_model_workspace_root_default": model_root,
+            "model_workspace_root_override_env": gr["model_workspace_root_override_env"],
+            "canonical_model_root_env_assignment": gr["model_root_override_env"],
+            "model_asset_resolution_policy": dict(gr["model_asset_resolution_policy"]),
+            "supported_source_layouts": ["flattened", "nested", "canonical_nested"],
+            "manual_symlink_creation_required": False,
+            "manual_path_editing_required": False,
             "weights_not_committed_to_git": True,
             "internet_disabled_during_execution": True,
             "runtime_download_prohibited": True,
@@ -637,11 +696,10 @@ def build_kaggle_input_manifest(config: Mapping[str, Any], config_sha: str) -> d
             "attachment_assets": assets,
         },
         "owner_attachment_steps": [
-            "Create/use a private Kaggle dataset or private input attachment controlled by the Owner (never public).",
-            "Place verified Mitra-v2 files under mitra-v2/model.safetensors and mitra-v2/config.json with exact pinned SHA-256/sizes.",
-            "Place verified TabICLv2 checkpoint under tabicl-v2/tabicl-regressor-v2-20260212.ckpt with exact pinned SHA-256/size.",
-            "Attach the private dataset/input to the private research notebook so it mounts at /kaggle/input/m8b-approved-models (or set M8B_MODEL_ROOT to its mount path).",
-            "Do not attach any blocked checkpoint (TabPFN 3.5/3.5-Fast, TabPFN v2 fallback, TabFM, TabDPT) until explicit Owner approval is recorded.",
+            "Create/use a private Owner-controlled Kaggle dataset/input (never public) containing the three approved files (flattened or nested layout both supported).",
+            "Attach the private dataset to the private research notebook so it mounts at `/kaggle/input/datasets/procton/m8b-approved-models` (or set `M8B_MODEL_SOURCE_ROOT` to the actual mount/local source).",
+            "The notebook automatically recursively locates the locked filenames, verifies locked size/SHA-256 and creates/reuses canonical symbolic links under `/kaggle/working/m8b-approved-models` (local override `M8B_MODEL_WORKSPACE_ROOT`), then sets `M8B_MODEL_ROOT` automatically; no manual symlinks or path edits are needed.",
+            "Do not attach any blocked checkpoint (TabPFN 3.5/3.5-Fast, TabPFN v2 fallback, TabFM, TabDPT) until explicit Owner approval is recorded; blocked families are never discovered for execution or loaded.",
         ],
     }
 
@@ -649,10 +707,10 @@ def build_kaggle_input_manifest(config: Mapping[str, Any], config_sha: str) -> d
 def build_campaign_plan_markdown(config: Mapping[str, Any], config_sha: str) -> str:
     gpu = config["gpu_runtime"]
     lines = [
-        "# M8B.1b — GPU Research Campaign Plan",
+        "# M8B.1c — GPU Research Campaign Plan",
         "",
         f"Date: {REPORT_DATE}",
-        "Milestone: **M8B.1 / M8B.1b runtime alignment**",
+        "Milestone: **M8B.1 / M8B.1b runtime alignment / M8B.1c automatic model-asset resolution**",
         f"Starting accepted checkpoint: `{config['starting_checkpoint']}`",
         f"Config SHA-256: `{config_sha}`",
         "Status: **PREPARED LOCALLY — no Kaggle GPU execution or submission performed by Executor.** K03 remains the unchanged reference deployment champion.",
@@ -663,6 +721,7 @@ def build_campaign_plan_markdown(config: Mapping[str, Any], config_sha: str) -> 
         "- Exact additional Kaggle Install dependencies (only these): " + ", ".join(f"`{s}`" for s in config["gpu_runtime_dependencies"]["additional_kaggle_install_dependencies"]) + ".",
         "- Native runtime packages expected preexisting: " + ", ".join(f"`{p}=={v}`" for p, v in config["gpu_runtime_dependencies"]["native_runtime_packages"].items()) + "; strict verification checks distribution metadata separately from imported module __version__, including explicit torch `+cu130` CUDA suffix.",
         "- Stage A preflight runs fresh-process import diagnostics and a real CUDA tensor operation; incompatible checkpoints from previous profiles are rejected by explicit runtime profile identity and config SHA-256.",
+        "- Automatic approved-model asset resolution: default read-only source `/kaggle/input/datasets/procton/m8b-approved-models` (override `M8B_MODEL_SOURCE_ROOT`), recursive lookup of the 3 locked files (flattened/nested), locked size/SHA-256 verification against `asset_pins`, canonical symlink-only workspace `/kaggle/working/m8b-approved-models` (local override `M8B_MODEL_WORKSPACE_ROOT`) created/reused before model initialization, then `M8B_MODEL_ROOT` set to the canonical root. No manual symlinks or path edits; missing/invalid/ambiguous/conflicting assets fail loudly; source directory is never modified; blocked families are never discovered/loaded.",
         "",
         "- Research notebooks only: never write `submission.csv`, never call Kaggle submission APIs, never generate leaderboard output.",
         "- Competition data root default: `/kaggle/input/competitions/novartis-breastcancer`; exact default enforced with local override `M8B_DATA_ROOT`.",
@@ -677,7 +736,7 @@ def build_campaign_plan_markdown(config: Mapping[str, Any], config_sha: str) -> 
         "For representative predeclared configurations of every executable GPU model kind:",
         "",
         "1. Verify Python 3.13 native profile packages without replacing them, distinguish distribution metadata from imported module versions, verify torch 2.11.0+cu130 suffix and CUDA runtime 13.0, run fresh-process import diagnostics, execute a real GPU tensor operation, verify Tesla T4-or-newer compute capability (BF16/FlashAttention not required), and fail loudly on any mismatch.",
-        "2. Verify attached checkpoint SHA-256 and size before loading; blocked models remain disabled and are never imported/downloaded.",
+        "2. Before model initialization automatically resolve approved model files recursively from the read-only source dataset, verify locked size/SHA-256, and create/reuse canonical symlinks in `/kaggle/working/m8b-approved-models`; reject missing/invalid/ambiguous/conflicting assets; never modify source directory; blocked models remain disabled and are never discovered/downloaded.",
         "3. Run deterministic synthetic examples (no real patient data) through fit-once/predict-many adapter lifecycles; check finite predictions and positive risk-direction Spearman.",
         "4. Measure GPU memory/wall with explicit backend telemetry limitations: Mitra upstream subprocess uses device-global free-memory polling (never parent-process torch peak stats); TabICL/native in-process uses torch CUDA peak allocated/reserved; loading/fit/inference/release timings are recorded where upstream APIs expose them (Mitra combined API reports null split times with limitations).",
         "5. Test query order/permutation/batch-composition invariance on the same fitted state, separately from an independent complete model-refit reproducibility experiment; both use tolerance `1e-3`.",
@@ -689,7 +748,7 @@ def build_campaign_plan_markdown(config: Mapping[str, Any], config_sha: str) -> 
         "",
         "## 3. Stage B — Initial five-fold screening (`M8B_PHASE=stage_b_screen`, default screening notebook phase)",
         "",
-        "- Requires a successful applicable Stage A GPU preflight bundle: the screening notebook verifies checksum, config/split fingerprints, synthetic-only PASS records covering every executable model kind selected for Stage B, verified checkpoint fingerprints and CUDA evidence before any fitting. Provide `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` (or retain the default bundle path in same working directory).",
+        "- Requires a successful applicable Stage A GPU preflight bundle: the screening notebook verifies checksum, config/split fingerprints, synthetic-only PASS records covering every executable model kind selected for Stage B, verified checkpoint fingerprints, successful automatic model-asset symlink resolution and CUDA evidence before any fitting. Provide `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` (or retain the default bundle path in same working directory).",
         "- Evaluate all 17 predeclared GPU Stage-B candidates on frozen repeat 2027 outer folds 0–4 only; exploratory registry development screening.",
         "- Predeclared priority order (bounded budget; independently resumable per candidate/fold):",
         "",
@@ -757,7 +816,7 @@ def build_readiness_markdown(
     native_list = ", ".join(f"`{p}=={v}`" for p, v in dep["native_runtime_packages"].items())
     additional_list = ", ".join(f"`{s}`" for s in dep["additional_kaggle_install_dependencies"])
     lines = [
-        "# M8B.1b — GPU Research Readiness Report",
+        "# M8B.1c — GPU Research Readiness Report",
         "",
         f"Date: {REPORT_DATE}",
         "Status: **COMPLETE LOCALLY — READY_FOR_ARCHITECT_REVIEW_AND_OWNER_MANUAL_KAGGLE_EXECUTION**",
@@ -794,6 +853,14 @@ def build_readiness_markdown(
         "- **Strict verification:** distribution metadata and imported module `__version__` are verified separately for all 10 pinned packages; torch base version and explicit `+cu130` local CUDA build suffix are enforced; CUDA runtime 13.0, CUDA availability and a real GPU tensor operation are verified; fresh-process import diagnostics run in Stage A preflight and are required for the Stage B gate.",
         "- **Compatibility evidence:** PyPI metadata constraints and Python 3.13 Linux x86_64 wheel availability verified for every pinned package; `uv pip compile` resolved 151 packages with zero conflicts; no BF16 or FlashAttention requirement. See `reports/M8B_1b_kaggle_native_runtime_alignment.md` and `reports/m8b_gpu_dependency_manifest.json`.",
         "- **Local environment preservation and invalidation:** existing accepted local `.venv` (Python 3.13.7; numpy 2.5.5; pandas 2.3.3; scipy 1.18.1; lifelines 0.30.3) and local CPU isolated environment remain unchanged; config SHA-256 and explicit runtime profile identity invalidate incompatible checkpoints and preflight bundles.",
+        "",
+        "## 1c. M8B.1c automatic approved-model asset resolution",
+        "",
+        f"- **Observed Kaggle layout mismatch:** Owner attached the approved private dataset at actual mount `/kaggle/input/datasets/procton/m8b-approved-models`; Kaggle file layout did not match fixed subdirectories expected previously, and a manual symbolic-link workaround was needed. M8B.1c makes this automatic and idempotent in both research notebooks.",
+        f"- **Default source directory:** `{config['gpu_runtime']['default_kaggle_model_source_root']}`; explicit source override env `{config['gpu_runtime']['model_source_root_override_env']}` for alternatives/local development. Files are discovered recursively (flattened, nested or already-canonical source layouts supported) using only the locked `asset_pins` filenames/sizes/SHA-256; blocked model families are never discovered for execution or loaded.",
+        f"- **Canonical workspace:** `{config['gpu_runtime']['default_kaggle_model_root']}` (local override `{config['gpu_runtime']['model_workspace_root_override_env']}`), containing `mitra-v2/model.safetensors`, `mitra-v2/config.json`, `tabicl-v2/tabicl-regressor-v2-20260212.ckpt` as symbolic links to the verified read-only source files; `M8B_MODEL_ROOT` is set to this canonical root and `MODEL_ROOT = Path(os.environ['M8B_MODEL_ROOT'])`. No manual symlinks or path edits are required.",
+        "- **Safety/idempotence:** existing symlinks are reused only after link-target and content verification; existing conflicting files/links, missing files, size/SHA-256 mismatches and ambiguous duplicate matches fail loudly; source directory is never modified; model files are never downloaded; checkpoint verification is not disabled; Stage B gate requires successful asset resolution metadata in the Stage A preflight bundle.",
+        "- **Evidence:** see `reports/M8B_1c_model_asset_resolution.md` and `reports/m8b_kaggle_input_manifest.json` for the locked asset manifest, resolution algorithm, verification matrix and Owner execution instructions.",
         "",
         "## 2. Research notebooks and provenance",
         "",
@@ -857,15 +924,15 @@ def build_readiness_markdown(
         "",
         "## 8. Exact Owner manual instructions (first GPU research execution)",
         "",
-        "### 8.1 Attach approved checkpoints (private input only)",
+        "### 8.1 Attach approved checkpoints (private input only; automatic resolution)",
         "",
-        "Create/use a private Owner-controlled Kaggle dataset/input (never public) mounted at `/kaggle/input/m8b-approved-models` with:",
+        "Create/use a private Owner-controlled Kaggle dataset/input (never public) containing the three approved files with exact locked sizes/SHA-256 (flattened or nested layout both supported):",
         "",
-        "- `mitra-v2/model.safetensors` — 306,776,952 bytes, SHA-256 `8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c`",
-        "- `mitra-v2/config.json` — 84 bytes, SHA-256 `f760c38c8884757f6141c1fd2e841e93a470be052dc5a4b489790097a002f0e6`",
-        "- `tabicl-v2/tabicl-regressor-v2-20260212.ckpt` — 114,324,594 bytes, SHA-256 `0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a`",
+        "- `model.safetensors` — 306,776,952 bytes, SHA-256 `8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c` (Mitra-v2)",
+        "- `config.json` — 84 bytes, SHA-256 `f760c38c8884757f6141c1fd2e841e93a470be052dc5a4b489790097a002f0e6` (Mitra-v2)",
+        "- `tabicl-regressor-v2-20260212.ckpt` — 114,324,594 bytes, SHA-256 `0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a` (TabICLv2)",
         "",
-        "If attached elsewhere, set `M8B_MODEL_ROOT` in the notebook environment cell. Do **not** attach blocked TabPFN/TabFM/TabDPT checkpoints. The notebooks verify sizes and SHA-256 before loading and raise an actionable error on mismatch/missing file; they never auto-download.",
+        "Attach the dataset so it mounts at the default `/kaggle/input/datasets/procton/m8b-approved-models` (or set `M8B_MODEL_SOURCE_ROOT` to an alternative/local source). Before model initialization both notebooks automatically locate these files recursively, verify locked size/SHA-256, and create/reuse symbolic links under `/kaggle/working/m8b-approved-models` (`mitra-v2/model.safetensors`, `mitra-v2/config.json`, `tabicl-v2/tabicl-regressor-v2-20260212.ckpt`), then set `M8B_MODEL_ROOT` and `MODEL_ROOT` automatically. No manual symbolic links or path edits are required; local workspace override is `M8B_MODEL_WORKSPACE_ROOT`. Source directory is never modified; missing/invalid/ambiguous/conflicting files fail loudly and are never auto-downloaded. Do **not** attach blocked TabPFN/TabFM/TabDPT checkpoints.",
         "",
         "### 8.2 Configure dependencies and GPU runtime",
         "",
@@ -885,14 +952,14 @@ def build_readiness_markdown(
         "### 8.3 Execute Stage A preflight first",
         "",
         "1. Open `notebooks/research/m8b_gpu_preflight.ipynb` privately on the GPU runtime and run all cells top-to-bottom.",
-        "2. Confirm runtime profile verification prints (distribution metadata vs imported module versions separately, torch +cu130, CUDA tensor execution, fresh-process import diagnostics, GPU model/compute capability/memory), checkpoint verification PASS, every synthetic risk-direction/query-invariance/independent-refit/lifecycle check PASS, measured GPU memory/timing (with explicit backend limitations) and measured-anchored campaign resource estimate.",
+        "2. Confirm automatic model-asset resolution prints PASS with three verified symlinks in `/kaggle/working/m8b-approved-models` (source unmodified, blocked assets ignored), runtime profile verification prints (distribution metadata vs imported module versions separately, torch +cu130, CUDA tensor execution, fresh-process import diagnostics, GPU model/compute capability/memory), checkpoint verification PASS, every synthetic risk-direction/query-invariance/independent-refit/lifecycle check PASS, measured GPU memory/timing (with explicit backend limitations) and measured-anchored campaign resource estimate.",
         "3. Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar; keep them private and attach them to Stage B as a private Kaggle input (e.g. `/kaggle/input/<private-m8b-preflight>/m8b_preflight_results.json`) or keep the same working directory.",
         "4. Run the local import command above for the preflight bundle and inspect the imported summary.",
         "",
         "### 8.4 Execute Stage B screening (requires verified Stage A preflight bundle)",
         "",
         "1. Open `notebooks/research/m8b_gpu_foundation_screening.ipynb` privately. Attach the Stage A preflight bundle/sidecar or retain the default bundle path; set environment `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` if they are not at `/kaggle/working/m8b_results/m8b_preflight_results.json(.sha256)`.",
-        "2. Run all cells top-to-bottom. Default phase is `stage_b_screen` (five frozen 2027 folds, exploratory). Stage B fails before fitting unless the preflight bundle checksum/config/split/runtime-profile/fresh-diagnostics/CUDA-tensor/checkpoint/applicable-model-kind gate passes. Incompatible checkpoints from prior runtime profiles or configs are rejected loudly and must be recomputed in a clean results directory. Inspect the printed aggregate summary, phase status and first-fold measured timing/memory before scaling.",
+        "2. Run all cells top-to-bottom. Default phase is `stage_b_screen` (five frozen 2027 folds, exploratory). The notebook first automatically resolves verified approved-model symlinks into `/kaggle/working/m8b-approved-models`; Stage B fails before fitting unless the preflight bundle checksum/config/split/runtime-profile/fresh-diagnostics/CUDA-tensor/model-asset-resolution/checkpoint/applicable-model-kind gate passes. Incompatible checkpoints from prior runtime profiles or configs are rejected loudly and must be recomputed in a clean results directory. Inspect the printed aggregate summary, phase status and first-fold measured timing/memory before scaling.",
         "3. Download `/kaggle/working/m8b_results/m8b_research_results_stage_b_screen.json` and `.sha256`; run the local checksum-verified import command. Retain `/kaggle/working/m8b_results/checkpoints` privately in the same Kaggle session if continuing.",
         "4. Return the Stage B bundle for Architect review before authorizing Stage C or D.",
         "",
@@ -908,7 +975,8 @@ def build_readiness_markdown(
         "",
         "- Local CPU verification covers config lock/mutation guards, source/provenance determinism, notebook policy scans, adapter contracts with synthetic fake backends, native math, result bundle tamper/import tests, frozen M3 split reconstruction, resumable checkpoint behavior, stress scenario construction and S06/complementarity helpers, plus isolated CPU smoke of CatBoost/RSF/ExtraTrees where available (`reports/m8b_cpu_adapter_smoke.json`, synthetic-only aggregate PASS).",
         "- Local verification at M8B.1a completion (preserved evidence): 205 passed, 0 failed, 0 skipped; M8B.1a integrity report remains unchanged.",
-        f"- Local verification at M8B.1b completion: {test_summary or 'see docs/STATUS.md for the latest recorded full regression summary'}. `scripts/build_m8b_reports.py` completed locally; isolated CPU synthetic adapter smoke preserved at 8/8 PASS.",
+        "- Local verification at M8B.1b completion (preserved evidence): M8B.1b Kaggle-native runtime alignment report remains unchanged.",
+        f"- Local verification at M8B.1c completion: {test_summary or 'see docs/STATUS.md for the latest recorded full regression summary'}. `scripts/build_m8b_reports.py` completed locally; isolated CPU synthetic adapter smoke preserved at 8/8 PASS.",
         "- GPU execution, checkpoint loading on CUDA, real runtime/memory, CPU/GPU parity and any candidate performance on Kaggle GPU remain **unverified** until Owner executes. No performance claim is made for any M8B.1 candidate.",
         "- Local validation remains registry development evidence only; hidden trial outcomes are unavailable and never inferred.",
         "",
@@ -1169,5 +1237,106 @@ def build_kaggle_native_runtime_alignment_report_markdown(
         "- `tabarena` and `tabicl` do not expose top-level `__version__`; their version verification relies on installed distribution metadata plus successful import. Torch CUDA suffix/version must match the native image exactly.",
         "- Existing checkpoints from M8B.1/M8B.1a are intentionally incompatible and must be recomputed; no pre-M8B.1b checkpoint or preflight bundle may be reused.",
         "- **Recommended next action:** Architect review of M8B.1b commit and report; Owner manual Stage A preflight on Kaggle with the exact additional dependency list, then Stage B with the new preflight bundle; return for review before Stage C/D; no autonomous M9 or deployment advance.",
+    ]
+    return "\n".join(lines)
+
+
+def build_model_asset_resolution_report_markdown(
+    config: Mapping[str, Any],
+    config_sha: str,
+    *,
+    artifact_hashes: Mapping[str, str] | None = None,
+    test_summary: str = "See docs/STATUS.md for current local test results.",
+) -> str:
+    gr = config["gpu_runtime"]
+    pins = config["asset_pins"]
+    hashes = artifact_hashes or {}
+    source_root = gr["default_kaggle_model_source_root"]
+    workspace_root = gr["default_kaggle_model_root"]
+    policy = gr["model_asset_resolution_policy"]
+    rows = [
+        ("mitra_v2 checkpoint", pins["mitra_v2"]["checkpoint_filename"], pins["mitra_v2"]["checkpoint_size_bytes"], pins["mitra_v2"]["checkpoint_sha256"], "mitra-v2/" + pins["mitra_v2"]["checkpoint_filename"]),
+        ("mitra_v2 config", pins["mitra_v2"]["config_filename"], pins["mitra_v2"]["config_size_bytes"], pins["mitra_v2"]["config_sha256"], "mitra-v2/" + pins["mitra_v2"]["config_filename"]),
+        ("tabicl_v2 checkpoint", pins["tabicl_v2"]["checkpoint_filename"], pins["tabicl_v2"]["checkpoint_size_bytes"], pins["tabicl_v2"]["checkpoint_sha256"], "tabicl-v2/" + pins["tabicl_v2"]["checkpoint_filename"]),
+    ]
+    lines = [
+        "# M8B.1c — Automatic Approved-Model Asset Resolution",
+        "",
+        f"Date: {REPORT_DATE}",
+        "Status: **COMPLETE LOCALLY — awaiting Architect review and Owner manual Kaggle execution**",
+        "Starting checkpoint: `921e6b68eb01696b8ed83421b034b48ea178e5cf` (M8B.1b)",
+        f"Locked configuration: `configs/m8b_gpu_research.json` SHA-256 `{config_sha}`",
+        f"Runtime profile preserved: `{config['gpu_runtime_dependencies']['runtime_profile_id']}` v{config['gpu_runtime_dependencies']['runtime_profile_version']}",
+        "",
+        "K03 (`ENS_K02_XGBCOX_RANK`) remains the immutable reference deployment champion. No Kaggle notebook was executed by the Executor, no submission was created/uploaded, no hidden test/confirmation partition was accessed, no model was downloaded, and no M9/deployment advancement occurred.",
+        "",
+        "## 1. Observed Kaggle environment and correction",
+        "",
+        f"- **Observed environment:** the Owner attached the approved pretrained models as a private Kaggle dataset mounted at `{source_root}`. Kaggle's file layout did not match the previously expected directory structure, and a manual symbolic-link workaround was needed to verify all three checkpoint files.",
+        f"- **Required correction implemented:** both research notebooks now automatically resolve the locked approved model files recursively from `{source_root}` (flattened or nested layouts), verify locked size/SHA-256, and construct the canonical symlink-only workspace at `{workspace_root}` before model initialization. The Owner can attach the existing private dataset and run either notebook top-to-bottom without manual path configuration or symlink creation.",
+        "- **Preserved prior work:** the M8B.1a scientific integrity/preflight corrections and M8B.1b Kaggle-native runtime profile/dependency verification remain unchanged and active; all scientific configurations, validation partitions, security restrictions, model hyperparameters and Stage C/D authorization gates are preserved.",
+        "",
+        "## 2. Source directory, canonical workspace and environment overrides",
+        "",
+        f"- **Default source directory (read-only):** `{source_root}`",
+        f"- **Source override environment variable:** `{gr['model_source_root_override_env']}` — explicit override for alternative attachment locations and local development.",
+        f"- **Default canonical workspace:** `{workspace_root}`",
+        f"- **Workspace override environment variable:** `{gr['model_workspace_root_override_env']}` — local-development override for the writable symlink workspace.",
+        f"- **Canonical environment assignment:** both notebooks set `os.environ[\"{gr['model_root_override_env']}\"]` to the resolved canonical workspace root (default `{workspace_root}`), then set `MODEL_ROOT = Path(os.environ[\"{gr['model_root_override_env']}\"])`. No notebook edits or manual symlinks are required.",
+        f"- **Canonical layout:** `{workspace_root}/mitra-v2/model.safetensors`, `{workspace_root}/mitra-v2/config.json`, `{workspace_root}/tabicl-v2/{pins['tabicl_v2']['checkpoint_filename']}`. All three entries are symbolic links to the verified original files in the read-only source directory; model files are never duplicated or downloaded.",
+        "",
+        "## 3. Locked approved model file manifest (authoritative source: `asset_pins`)",
+        "",
+        "| Role | Filename | Expected bytes | SHA-256 | Canonical workspace relative path |",
+        "|---|---|---:|---|---|",
+    ]
+    for role, filename, size, sha, dest in rows:
+        lines.append(f"| {role} | `{filename}` | {int(size)} | `{sha}` | `{dest}` |")
+    lines += [
+        "",
+        "The implementation reads expected filenames/sizes/SHA-256 directly from the locked configuration `asset_pins` manifest; no independently maintained checksum constants are duplicated in resolution code or notebooks.",
+        "",
+        "## 4. Automatic resolution algorithm and safety rules",
+        "",
+        "- **Before model initialization:** each notebook's runtime verification cell calls `prepare_model_asset_workspace(...)` after resolving source/workspace roots and before any preflight/adapter/model initialization. The canonical `MODEL_ROOT` passed to adapter/checkpoint verification is the workspace root containing verified symlinks.",
+        "- **Recursive discovery:** scans the source directory recursively (deterministic sorted order, no symlink-directory following) and considers files whose basename matches the locked approved filenames only. Flattened layout (`model.safetensors`, `config.json`, `tabicl-regressor-v2-20260212.ckpt` at source root), nested/mixed layout, and already-canonical nested source layout are all supported.",
+        "- **Strict selection:** each candidate must match the locked expected byte size and SHA-256 (`verify_checkpoint_file`). Missing files, file-size mismatch, SHA-256 mismatch, any invalid candidate and more than one verified matching file (ambiguous duplicate) fail loudly with actionable messages; no file is silently selected.",
+        "- **Symlink-only workspace:** creates `mitra-v2/` and `tabicl-v2/` directories and absolute symbolic links to the verified original source files. Existing destination symlinks are reused only after verifying the link resolves to the expected verified original file and the content still matches locked size/SHA-256. Broken symlinks, symlinks pointing elsewhere, or regular files/directories occupying a canonical destination path are rejected as conflicts; nothing is overwritten.",
+        "- **Read-only source protection:** source directory is never modified (never written to), and a workspace path overlapping the source directory is rejected. Idempotent repeated execution in the same session reuses verified links (`reused_verified_symlink`) with no source modification or duplication.",
+        "- **Blocked/no-download policy:** only the approved Mitra-v2 and TabICLv2 assets are resolved. Blocked model families (TabPFN 3.5/3.5-Fast, TabPFN v2 fallback, TabFM, TabDPT) are never attached, discovered for execution or loaded. Runtime package installation/downloading and internet access remain prohibited; checkpoint verification is never disabled.",
+        "- **Bundle/gate evidence:** Stage A preflight records the full resolution result (`status`, source/workspace roots, three verified symlink records/actions, source unmodified, blocked assets ignored, symlink-only) in the result bundle runtime environment. Stage B gate requires successful resolution metadata with all three verified symlinks/actions in the Stage A preflight bundle.",
+        "",
+        "## 5. Regression verification",
+        "",
+        f"- **Full local regression suite:** {test_summary}",
+        "- **Required M8B.1c regression coverage added:** flattened asset directory; nested asset directory; already-correct directory structure; missing asset; incorrect file size; incorrect SHA-256; ambiguous matching files; conflicting symbolic links (and conflicting regular destination); repeated execution in the same session with link reuse; environment-variable overrides for source and workspace; source-directory immutability; blocked-family files ignored; workspace-overlaps-source rejection.",
+        "- **Notebook regenerated and checked:** deterministic plain-Python generation; policy scan; provenance source/hash/cell mapping; both notebooks call `resolve_model_source_root`, `resolve_model_workspace_root`, `prepare_model_asset_workspace`, set `M8B_MODEL_ROOT` and `MODEL_ROOT = Path(os.environ[\"M8B_MODEL_ROOT\"])`, and have no manual symlink/config-edit requirement.",
+        "- No scientific candidate/feature/hyperparameter/frozen-fold/stage-gate changes; local `.venv` and isolated CPU environment unchanged; M8B.1a/M8B.1b evidence preserved unchanged.",
+        "",
+    ]
+    if hashes:
+        lines += ["| Artifact | SHA-256 |", "|---|---|"]
+        for name in sorted(hashes):
+            lines.append(f"| `{name}` | `{hashes[name]}` |")
+        lines.append("")
+    lines += [
+        "## 6. Owner execution instructions",
+        "",
+        "1. Attach the existing private approved-model dataset (never public) so it mounts at the default `/kaggle/input/datasets/procton/m8b-approved-models`; flattened or nested file layout is automatically supported. For an alternative mount/local development, set `M8B_MODEL_SOURCE_ROOT`; for a custom local writable workspace set `M8B_MODEL_WORKSPACE_ROOT`.",
+        "2. Do not create manual symbolic links or edit paths. Before model initialization each notebook automatically resolves and verifies the three locked files and creates/reuses `/kaggle/working/m8b-approved-models/mitra-v2/model.safetensors`, `/kaggle/working/m8b-approved-models/mitra-v2/config.json`, and `/kaggle/working/m8b-approved-models/tabicl-v2/tabicl-regressor-v2-20260212.ckpt`; `os.environ['M8B_MODEL_ROOT']` and `MODEL_ROOT` are then set automatically.",
+        "3. Keep the M8B.1b native Kaggle dependency setup unchanged: do not replace native packages; configure only `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3` in Kaggle Install dependencies; run private GPU runtime with internet disabled.",
+        "4. Run `notebooks/research/m8b_gpu_preflight.ipynb` top-to-bottom. Confirm automatic model-asset resolution prints PASS with three verified symlinks and source unmodified; then confirm runtime/CUDA/fresh-process diagnostics, checkpoint hashes, synthetic checks and measured resource estimate. Download preflight bundle and sidecar; keep private.",
+        "5. Run `notebooks/research/m8b_gpu_foundation_screening.ipynb` top-to-bottom with the newly generated preflight bundle (default same working directory or `M8B_PREFLIGHT_BUNDLE_PATH`/`M8B_PREFLIGHT_CHECKSUM_PATH`); default Stage B screening runs only after the gate validates current runtime profile, fresh diagnostics, CUDA tensor execution and automatic asset-resolution evidence. Use a clean results directory for current-profile checkpoints. Return Stage B bundle for Architect review; Stage C/D require explicit authorization. No submission file is produced.",
+        "",
+        "## 7. Limitations and unresolved risks",
+        "",
+        "- Local host remains CPU-only and has no full approved model asset set; unit tests verify the resolution algorithm using small synthetic files with test-specific locked sizes/hashes, while the real Kaggle dataset layout is verified by the automatic resolution metadata and fresh diagnostics when the Owner executes Stage A preflight.",
+        "- If the private dataset contains duplicate verified copies of an approved filename (or unexpected conflicting files with the same locked filename), resolution fails loudly as required; the Owner should keep one copy of each approved file in the source dataset or point `M8B_MODEL_SOURCE_ROOT` to an unambiguous directory.",
+        "- Existing canonical destination entries must be verified symlinks or absent; a stale conflicting symlink/regular file must be removed or use a clean `M8B_MODEL_WORKSPACE_ROOT` (workspace files under `/kaggle/working` are ephemeral per session).",
+        "- Runtime/memory, GPU execution and candidate performance remain unverified locally until Owner executes the notebooks; no new scientific or submission claims are made.",
+        "",
+        "## 8. Recommended next action",
+        "",
+        "Architect review of this M8B.1c commit/report; Owner manually attaches the existing private approved-model dataset at `/kaggle/input/datasets/procton/m8b-approved-models`, runs Stage A preflight top-to-bottom without manual path/symlink changes, verifies automatic resolution/runtime/CUDA diagnostics, then runs Stage B with the new preflight bundle and returns for review before Stage C/D. No M9 or deployment advance.",
     ]
     return "\n".join(lines)

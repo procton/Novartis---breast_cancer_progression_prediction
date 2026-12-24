@@ -522,6 +522,32 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
         raise M8BConfigError("Default Kaggle competition data root mismatch")
     if list(gr.get("kaggle_competition_data_root_aliases", [])) != []:
         raise M8BConfigError("M8B.1a requires the exact Kaggle competition data root without legacy aliases")
+    if gr.get("default_kaggle_model_source_root") != "/kaggle/input/datasets/procton/m8b-approved-models":
+        raise M8BConfigError("Default Kaggle approved-model source root mismatch")
+    if gr.get("model_source_root_override_env") != "M8B_MODEL_SOURCE_ROOT":
+        raise M8BConfigError("Model source override env mismatch")
+    if gr.get("default_kaggle_model_root") != "/kaggle/working/m8b-approved-models":
+        raise M8BConfigError("Canonical Kaggle model workspace root mismatch")
+    if gr.get("model_workspace_root_override_env") != "M8B_MODEL_WORKSPACE_ROOT":
+        raise M8BConfigError("Model workspace override env mismatch")
+    if gr.get("model_root_override_env") != "M8B_MODEL_ROOT":
+        raise M8BConfigError("Canonical model root env assignment mismatch")
+    expected_model_policy = {
+        "source_discovery": "recursive_by_locked_filename_size_sha256",
+        "canonical_layout": {"mitra_v2": "mitra-v2", "tabicl_v2": "tabicl-v2"},
+        "symlink_only": True,
+        "idempotent": True,
+        "reuse_requires_link_target_and_content_verification": True,
+        "reject_conflicting_destinations": True,
+        "never_modify_source_directory": True,
+        "blocked_models_ignored": True,
+        "runtime_downloads_prohibited": True,
+        "canonical_env_assignment": "M8B_MODEL_ROOT",
+        "source_directory_override_description": "Environment override for alternative attachment locations and local development; read-only source directory is never modified.",
+        "workspace_directory_override_description": "Environment override for local development canonical symlink workspace; defaults to /kaggle/working/m8b-approved-models.",
+    }
+    if gr.get("model_asset_resolution_policy") != expected_model_policy:
+        raise M8BConfigError("Model asset resolution policy mismatch")
     if gr.get("notebook_default_phase") != "stage_b_screen":
         raise M8BConfigError("Notebook default phase mismatch")
     if list(gr.get("notebook_phase_options", [])) != ["stage_b_screen", "stage_c_validation", "stage_d_robustness"]:
@@ -637,6 +663,7 @@ def load_m8b_config(config_or_path: str | Path | Mapping[str, Any]) -> tuple[dic
         ("input_manifest", "reports/m8b_kaggle_input_manifest.json"),
         ("campaign_plan", "reports/m8b_gpu_campaign_plan.md"),
         ("kaggle_native_runtime_alignment", "reports/M8B_1b_kaggle_native_runtime_alignment.md"),
+        ("model_asset_resolution", "reports/M8B_1c_model_asset_resolution.md"),
     ):
         if config["reports"].get(key) != expected:
             raise M8BConfigError(f"M8B required report path mismatch: {key}")

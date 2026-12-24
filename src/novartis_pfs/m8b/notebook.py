@@ -67,7 +67,8 @@ _PREFLIGHT_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
                 "M8B_REQUIRED_SUPPLEMENTARY_TABLES", "M8BRuntimeError", "sha256_file",
                 "canonical_json_sha256", "parse_version_tuple", "version_satisfies",
                 "validate_training_only_data_root", "resolve_competition_data_root",
-                "verify_checkpoint_file", "resolve_asset_root", "verify_runtime_dependencies",
+                "verify_checkpoint_file", "resolve_model_source_root", "resolve_model_workspace_root",
+                "prepare_model_asset_workspace", "resolve_asset_root", "verify_runtime_dependencies",
                 "verify_torch_cuda_tensor_execution", "run_fresh_process_import_diagnostics",
                 "assert_research_path_allowed", "source_text_references_hidden_test",
             ),
@@ -424,7 +425,7 @@ def _embedded_inputs_cell(embedded: Sequence[Mapping[str, Any]]) -> str:
 
 def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: str) -> str:
     if notebook_kind == "preflight":
-        title = "# M8B.1b — GPU Research Preflight Notebook"
+        title = "# M8B.1c — GPU Research Preflight Notebook"
         purpose = (
             "This is a **research-only** notebook for private Kaggle GPU preflight and profiling. "
             "It verifies pinned dependencies, CUDA availability and attached checkpoint hashes; runs deterministic "
@@ -435,7 +436,7 @@ def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: s
         )
         run_note = "Run Section 1 through Section 5 top-to-bottom on a private GPU runtime with internet disabled."
     else:
-        title = "# M8B.1b — GPU Foundation Model Research Screening Notebook"
+        title = "# M8B.1c — GPU Foundation Model Research Screening Notebook"
         purpose = (
             "This is a **research-only** notebook for resumable Kaggle GPU Stage B screening, Stage C validation and Stage D "
             "robustness on the frozen M3 development partitions. Stage B requires a successful applicable Stage A GPU preflight bundle; "
@@ -455,7 +456,7 @@ def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: s
         [
             title,
             "",
-            f"**Status:** M8B.1b Kaggle-native runtime alignment from accepted starting checkpoint `{config['starting_checkpoint']}`; "
+            f"**Status:** M8B.1c automatic approved-model asset resolution on the M8B.1b Kaggle-native runtime profile from accepted starting checkpoint `{config['starting_checkpoint']}`; "
             "K03 (`ENS_K02_XGBCOX_RANK`) remains the unchanged reference deployment champion.",
             f"**Locked configuration:** `configs/m8b_gpu_research.json` SHA-256 `{config_sha}`.",
             f"**Kaggle-native runtime profile:** `{dep['runtime_profile_id']}` v{dep['runtime_profile_version']} (Python {dep['python_requires']}; NVIDIA Tesla T4 compatible; BF16 and FlashAttention not required).",
@@ -467,12 +468,14 @@ def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: s
             "no leaderboard prediction output. Blocked models (TabPFN 3.5/3.5-Fast, TabPFN v2 fallback, TabFM, TabDPT) remain disabled.",
             "",
             "**Data root (exact default):** `/kaggle/input/competitions/novartis-breastcancer`; override `M8B_DATA_ROOT`. "
-            "**Model attachment root:** `/kaggle/input/m8b-approved-models`; override `M8B_MODEL_ROOT`. "
+            "**Approved model source root (default):** `/kaggle/input/datasets/procton/m8b-approved-models`; override `M8B_MODEL_SOURCE_ROOT`. "
+            "**Canonical model workspace (automatic):** `/kaggle/working/m8b-approved-models`; local override `M8B_MODEL_WORKSPACE_ROOT`, then `os.environ['M8B_MODEL_ROOT']` is set to the canonical root and `MODEL_ROOT = Path(os.environ['M8B_MODEL_ROOT'])`. "
             "**Results root:** `/kaggle/working/m8b_results`; override `M8B_RESULTS_ROOT`.",
             "",
             "**Native Kaggle packages verified in place and NOT to be replaced/upgraded:** " + native + ".",
             "**Additional dependencies to configure exactly in Kaggle Notebook Settings -> Install dependencies (never installed by this notebook):** " + deps + ".",
             "**Runtime verification:** strict separate distribution-metadata and imported-module version checks, explicit torch `+cu130` CUDA suffix verification, CUDA availability plus real GPU tensor execution, and fresh-process import diagnostics. Incompatible old checkpoints from prior runtime profiles are rejected loudly.",
+            "**Automatic approved-model asset resolution:** before model initialization, required Mitra-v2 and TabICLv2 files are located recursively by locked filename/size/SHA-256 in the source directory and symlinked into the canonical workspace layout (`mitra-v2/model.safetensors`, `mitra-v2/config.json`, `tabicl-v2/tabicl-regressor-v2-20260212.ckpt`). Existing verified symlinks are reused, conflicts/ambiguity/missing/invalid files fail loudly, the read-only source directory is never modified, and blocked model families are never attached, discovered for execution or loaded. No manual path editing or symlink creation is required.",
             "",
             run_note,
         ]
@@ -670,6 +673,7 @@ def _provenance_and_notebook(
             "torch_cuda_build_policy": dict(config["gpu_runtime_dependencies"]["torch_cuda_build_policy"]),
             "target_gpu_hardware": dict(config["gpu_runtime_dependencies"]["target_gpu_hardware"]),
             "fresh_process_import_diagnostics": dict(config["gpu_runtime_dependencies"]["fresh_process_import_diagnostics"]),
+            "model_asset_resolution_policy": dict(config["gpu_runtime"]["model_asset_resolution_policy"]),
             "runtime_verification_at_startup": True,
             "separate_distribution_metadata_and_imported_module_version_verification": True,
             "fresh_process_import_diagnostics_required_in_preflight": True,
@@ -681,8 +685,12 @@ def _provenance_and_notebook(
             "default_kaggle_competition_data_root": config["gpu_runtime"]["default_kaggle_competition_data_root"],
             "data_root_aliases": list(config["gpu_runtime"]["kaggle_competition_data_root_aliases"]),
             "data_root_override_env": config["gpu_runtime"]["data_root_override_env"],
+            "default_model_source_root": config["gpu_runtime"]["default_kaggle_model_source_root"],
+            "model_source_root_override_env": config["gpu_runtime"]["model_source_root_override_env"],
             "default_model_root": config["gpu_runtime"]["default_kaggle_model_root"],
+            "model_workspace_root_override_env": config["gpu_runtime"]["model_workspace_root_override_env"],
             "model_root_override_env": config["gpu_runtime"]["model_root_override_env"],
+            "model_asset_resolution_policy": dict(config["gpu_runtime"]["model_asset_resolution_policy"]),
             "default_results_root": config["gpu_runtime"]["default_kaggle_results_root"],
             "results_root_override_env": config["gpu_runtime"]["results_root_override_env"],
             "notebook_phase_env": config["gpu_runtime"]["notebook_phase_env"],
@@ -710,7 +718,7 @@ def _notes_markdown(kind: str, config: Mapping[str, Any]) -> str:
     if kind == "preflight":
         points = [
             "Do not replace native Kaggle packages (`numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`). In Kaggle Notebook Settings -> Install dependencies configure only: `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`. Packages are verified at startup (distribution metadata and imported module versions separately) and never installed by this notebook.",
-            "Attach private verified checkpoints under `/kaggle/input/m8b-approved-models` (`mitra-v2/model.safetensors`, `mitra-v2/config.json`, `tabicl-v2/tabicl-regressor-v2-20260212.ckpt`) or set `M8B_MODEL_ROOT`; never attach blocked checkpoints.",
+            "Attach the private approved-model Kaggle dataset at the default mount `/kaggle/input/datasets/procton/m8b-approved-models` (or set `M8B_MODEL_SOURCE_ROOT` for an alternative/local source). Before model initialization the notebook automatically finds `model.safetensors`, `config.json` and `tabicl-regressor-v2-20260212.ckpt` recursively, verifies locked sizes/SHA-256, and creates/reuses verified symlinks in `/kaggle/working/m8b-approved-models` (local workspace override `M8B_MODEL_WORKSPACE_ROOT`; `M8B_MODEL_ROOT` is then set automatically). No manual symlinks or path edits are needed. Never attach blocked checkpoints.",
             "Run on a private GPU runtime with internet disabled. The notebook verifies torch +cu130, executes a real CUDA tensor operation, and runs fresh-process import diagnostics; it fails loudly on any dependency/profile/CUDA/checkpoint mismatch. Incompatible old checkpoints from prior runtime profiles are rejected loudly and must be recomputed.",
             "Inspect the Stage A preflight summary: finite predictions, positive risk direction, query-order/batch-composition invariance on one fitted state, separate independent-refit reproducibility, checkpoint hashes, GPU model/available memory, measured peak memory/timing with explicit limitations, and campaign resource estimates derived from measured preflight.",
             "Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar. Stage B requires this successful applicable preflight bundle: keep it private, attach it as a private Kaggle input for the screening notebook (or reuse the same working directory), and set `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` to the bundle and sidecar.",
@@ -720,7 +728,7 @@ def _notes_markdown(kind: str, config: Mapping[str, Any]) -> str:
     else:
         points = [
             "Do not replace native Kaggle packages (`numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`). In Kaggle Notebook Settings -> Install dependencies configure only: `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`. Packages are verified at startup (distribution metadata and imported module versions separately) and never installed by this notebook.",
-            "Attach private verified checkpoints under `/kaggle/input/m8b-approved-models` or set `M8B_MODEL_ROOT`; never attach blocked checkpoints. Run on a private GPU runtime with internet disabled.",
+            "Attach the private approved-model Kaggle dataset at the default mount `/kaggle/input/datasets/procton/m8b-approved-models` (or set `M8B_MODEL_SOURCE_ROOT` for an alternative/local source). The notebook automatically resolves and verifies all three approved files recursively (flattened or nested layout), creates/reuses symlinks in `/kaggle/working/m8b-approved-models` (local workspace override `M8B_MODEL_WORKSPACE_ROOT`; sets `M8B_MODEL_ROOT` automatically), and rejects missing/invalid/ambiguous/conflicting assets. Never attach blocked checkpoints. Run on a private GPU runtime with internet disabled.",
             "Only training inputs are read and the frozen M3 splits are verified dynamically before fitting; hidden test inputs are never accessed.",
             "Stage B (`stage_b_screen`) requires a successful applicable Stage A preflight bundle: set `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` to the verified Stage A bundle/sidecar (or keep it at `/kaggle/working/m8b_results/m8b_preflight_results.json` in the same working directory). Stage B fails if the applicable preflight records, config fingerprint, checkpoint fingerprints or CUDA evidence are missing.",
             "Stage C (`stage_c_validation`) and Stage D (`stage_d_robustness`) require explicit Architect/Owner authorization following Stage B review: set `M8B_STAGE_C_AUTHORIZED=1` or `M8B_STAGE_D_AUTHORIZED=1` plus a non-empty `M8B_AUTHORIZATION_REFERENCE` only after approval, and select the phase in the documented phase selector cell. Stage D requires complete Stage C clean checkpoints and verifies one deterministic clean-pipeline refit per component against accepted clean checkpoints before predicting clean+all stress queries from that same fitted state.",
@@ -766,7 +774,7 @@ def build_gpu_preflight_notebook(
     section_descriptions = {
         1: "Import pinned third-party libraries directly, load embedded locked configuration/manifests with SHA-256 verification, and verify runtime dependency versions.",
         2: "Verbatim authoritative local source definitions exported in dependency order; no local-project imports remain in notebook code.",
-        3: "Verify native/external dependency versions separately for distribution metadata and imported module versions, verify torch +cu130 CUDA build and actual GPU tensor execution, run fresh-process import diagnostics, detect GPU/CUDA capabilities and available memory, resolve training-only data and approved model attachment roots, and print verification metadata.",
+        3: "Verify native/external dependency versions separately for distribution metadata and imported module versions, verify torch +cu130 CUDA build and actual GPU tensor execution, run fresh-process import diagnostics, detect GPU/CUDA capabilities and available memory, resolve training-only data, recursively resolve+verify approved Mitra-v2/TabICLv2 files from the source dataset and create/reuse canonical symbolic links automatically, and print verification metadata.",
         4: "Run Stage A deterministic synthetic preflight on every executable GPU model kind: checkpoint hash verification, finite outputs, risk direction, same-fitted-state query order/batch invariance, separate independent model-refit reproducibility, measured GPU memory/loading/fit/inference timing with explicit limitations, bounded CPU/GPU parity, and campaign resource estimation from measured preflight.",
         5: "Assemble and write the checksum-verifiable Stage A preflight result bundle under the results root; only aggregate/synthetic-derived evidence is exported.",
         6: "Owner execution, attachment and local import instructions.",
@@ -914,14 +922,25 @@ def _preflight_runtime_cell() -> str:
         "    override_env=CONFIG['gpu_runtime']['data_root_override_env'],",
         ")",
         "DATA_ROOT = Path(_DATA_ROOT_INFO['root'])",
-        "MODEL_ROOT = resolve_asset_root(",
+        "_MODEL_SOURCE_ROOT_INFO = resolve_model_source_root(",
+        "    default_root=CONFIG['gpu_runtime']['default_kaggle_model_source_root'],",
+        "    override_env=CONFIG['gpu_runtime']['model_source_root_override_env'],",
+        ")",
+        "_MODEL_WORKSPACE_ROOT_INFO = resolve_model_workspace_root(",
         "    default_root=CONFIG['gpu_runtime']['default_kaggle_model_root'],",
-        "    override_env=CONFIG['gpu_runtime']['model_root_override_env'],",
+        "    override_env=CONFIG['gpu_runtime']['model_workspace_root_override_env'],",
+        ")",
+        "os.environ[\"M8B_MODEL_ROOT\"] = _MODEL_WORKSPACE_ROOT_INFO['root']",
+        "MODEL_ROOT = Path(os.environ[\"M8B_MODEL_ROOT\"])",
+        "_MODEL_ASSET_RESOLUTION = prepare_model_asset_workspace(",
+        "    config=CONFIG,",
+        "    source_root=_MODEL_SOURCE_ROOT_INFO['root'],",
+        "    workspace_root=MODEL_ROOT,",
         ")",
         "_RESULTS_ROOT = Path(os.environ.get(CONFIG['gpu_runtime']['results_root_override_env'], CONFIG['gpu_runtime']['default_kaggle_results_root']))",
         "RESULTS_ROOT = _RESULTS_ROOT",
         "RESULTS_ROOT.mkdir(parents=True, exist_ok=True)",
-        "print(json.dumps({'runtime_profile_id': CONFIG['gpu_runtime_dependencies']['runtime_profile_id'], 'distribution_metadata_versions': _DISTRIBUTION_VERSIONS, 'imported_module_versions': _MODULE_VERSIONS, 'runtime_verification': _RUNTIME_VERIFICATION, 'fresh_process_diagnostics': _FRESH_PROCESS_DIAGNOSTICS, 'torch_cuda_tensor_execution': _TORCH_CUDA_TENSOR_EXECUTION, 'gpu_environment': GPU_ENVIRONMENT, 'data_root': _DATA_ROOT_INFO, 'model_root': str(MODEL_ROOT), 'results_root': str(RESULTS_ROOT)}, indent=2, sort_keys=True))",
+        "print(json.dumps({'runtime_profile_id': CONFIG['gpu_runtime_dependencies']['runtime_profile_id'], 'distribution_metadata_versions': _DISTRIBUTION_VERSIONS, 'imported_module_versions': _MODULE_VERSIONS, 'runtime_verification': _RUNTIME_VERIFICATION, 'fresh_process_diagnostics': _FRESH_PROCESS_DIAGNOSTICS, 'torch_cuda_tensor_execution': _TORCH_CUDA_TENSOR_EXECUTION, 'gpu_environment': GPU_ENVIRONMENT, 'data_root': _DATA_ROOT_INFO, 'model_source_root': _MODEL_SOURCE_ROOT_INFO, 'model_asset_resolution': _MODEL_ASSET_RESOLUTION, 'model_root': str(MODEL_ROOT), 'results_root': str(RESULTS_ROOT)}, indent=2, sort_keys=True))",
     ]
     return "\n".join(lines) + "\n"
 
@@ -1003,6 +1022,9 @@ def _preflight_export_cell(exported: Any, config: Mapping[str, Any]) -> str:
             "    'library_versions': dict(_DISTRIBUTION_VERSIONS),",
             "    'distribution_metadata_versions': dict(_DISTRIBUTION_VERSIONS),",
             "    'imported_module_versions': dict(_MODULE_VERSIONS),",
+            "    'model_asset_resolution_method': _MODEL_ASSET_RESOLUTION['resolution_method'],",
+            "    'model_source_root': _MODEL_ASSET_RESOLUTION['source_root'],",
+            "    'model_workspace_root': _MODEL_ASSET_RESOLUTION['workspace_root'],",
             "}",
             "_CHECKPOINT_FINGERPRINTS = {}",
             "for _cid, _rec in _PREFLIGHT_RUN['preflight_candidates'].items():",
@@ -1021,6 +1043,8 @@ def _preflight_export_cell(exported: Any, config: Mapping[str, Any]) -> str:
             "    'runtime_verification': _RUNTIME_VERIFICATION,",
             "    'fresh_process_import_diagnostics': _FRESH_PROCESS_DIAGNOSTICS,",
             "    'torch_cuda_tensor_execution': _TORCH_CUDA_TENSOR_EXECUTION,",
+            "    'model_source_root_info': _MODEL_SOURCE_ROOT_INFO,",
+            "    'model_asset_resolution': _MODEL_ASSET_RESOLUTION,",
             "    'gpu_environment': GPU_ENVIRONMENT,",
             "    'device': 'cuda',",
             "    'internet_access_prohibited': True,",
@@ -1100,7 +1124,7 @@ def build_gpu_screening_notebook(
     section_descriptions = {
         1: "Import pinned third-party libraries directly and load embedded locked configuration, provenance manifests and frozen M3 validation inputs with SHA-256 verification.",
         2: "Verbatim authoritative local source definitions exported in dependency order: feature factory/preprocessing, pseudo-target layer, adapters/native model, frozen protocol, robustness/S06 and result bundle helpers.",
-        3: "Verify native/external dependency versions (distribution metadata and imported modules separately), torch +cu130 CUDA build, actual GPU tensor execution and fresh-process import diagnostics; detect environment/free memory and resolve training-only data/model/results roots and Stage A preflight bundle path.",
+        3: "Verify native/external dependency versions (distribution metadata and imported modules separately), torch +cu130 CUDA build, actual GPU tensor execution and fresh-process import diagnostics; detect environment/free memory and resolve training-only data/results roots, recursively resolve+verify approved model assets into canonical symbolic-link workspace automatically, and resolve the Stage A preflight bundle path.",
         4: "Reconstruct frozen M3 splits from `train.csv` only and verify 974 development patients, 15 outer folds and untouched 172 confirmation partition before any model fitting.",
         5: "Run the predeclared resumable stage (`stage_b_screen` default requires a successful applicable Stage A preflight bundle; `stage_c_validation`/`stage_d_robustness` require explicit Architect/Owner authorization following Stage B review) with strict partition-local pseudo-targets, train-only fitting and private checkpoints.",
         6: "Build and write checksum-verifiable aggregate result bundle under results root; patient-level checkpoints remain private and are not included in public bundle JSON.",
@@ -1163,9 +1187,20 @@ def _screening_runtime_cell() -> str:
         "    override_env=CONFIG['gpu_runtime']['data_root_override_env'],",
         ")",
         "DATA_ROOT = Path(_DATA_ROOT_INFO['root'])",
-        "MODEL_ROOT = resolve_asset_root(",
+        "_MODEL_SOURCE_ROOT_INFO = resolve_model_source_root(",
+        "    default_root=CONFIG['gpu_runtime']['default_kaggle_model_source_root'],",
+        "    override_env=CONFIG['gpu_runtime']['model_source_root_override_env'],",
+        ")",
+        "_MODEL_WORKSPACE_ROOT_INFO = resolve_model_workspace_root(",
         "    default_root=CONFIG['gpu_runtime']['default_kaggle_model_root'],",
-        "    override_env=CONFIG['gpu_runtime']['model_root_override_env'],",
+        "    override_env=CONFIG['gpu_runtime']['model_workspace_root_override_env'],",
+        ")",
+        "os.environ[\"M8B_MODEL_ROOT\"] = _MODEL_WORKSPACE_ROOT_INFO['root']",
+        "MODEL_ROOT = Path(os.environ[\"M8B_MODEL_ROOT\"])",
+        "_MODEL_ASSET_RESOLUTION = prepare_model_asset_workspace(",
+        "    config=CONFIG,",
+        "    source_root=_MODEL_SOURCE_ROOT_INFO['root'],",
+        "    workspace_root=MODEL_ROOT,",
         ")",
         "RESULTS_ROOT = Path(os.environ.get(CONFIG['gpu_runtime']['results_root_override_env'], CONFIG['gpu_runtime']['default_kaggle_results_root']))",
         "RESULTS_ROOT.mkdir(parents=True, exist_ok=True)",
@@ -1191,7 +1226,7 @@ def _screening_runtime_cell() -> str:
         "    'runtime_profile_id': CONFIG['gpu_runtime_dependencies']['runtime_profile_id'],",
         "    'runtime_profile_version': CONFIG['gpu_runtime_dependencies']['runtime_profile_version'],",
         "}",
-        "print(json.dumps({'runtime_profile_id': CONFIG['gpu_runtime_dependencies']['runtime_profile_id'], 'distribution_metadata_versions': _DISTRIBUTION_VERSIONS, 'imported_module_versions': _MODULE_VERSIONS, 'runtime_verification': _RUNTIME_VERIFICATION, 'fresh_process_diagnostics': _FRESH_PROCESS_DIAGNOSTICS, 'torch_cuda_tensor_execution': _TORCH_CUDA_TENSOR_EXECUTION, 'gpu_environment': _GPU_ENVIRONMENT, 'data_root': _DATA_ROOT_INFO, 'model_root': str(MODEL_ROOT), 'results_root': str(RESULTS_ROOT), 'preflight_bundle_path': str(PREFLIGHT_BUNDLE_PATH), 'preflight_checksum_path': str(PREFLIGHT_CHECKSUM_PATH)}, indent=2, sort_keys=True))",
+        "print(json.dumps({'runtime_profile_id': CONFIG['gpu_runtime_dependencies']['runtime_profile_id'], 'distribution_metadata_versions': _DISTRIBUTION_VERSIONS, 'imported_module_versions': _MODULE_VERSIONS, 'runtime_verification': _RUNTIME_VERIFICATION, 'fresh_process_diagnostics': _FRESH_PROCESS_DIAGNOSTICS, 'torch_cuda_tensor_execution': _TORCH_CUDA_TENSOR_EXECUTION, 'gpu_environment': _GPU_ENVIRONMENT, 'data_root': _DATA_ROOT_INFO, 'model_source_root': _MODEL_SOURCE_ROOT_INFO, 'model_asset_resolution': _MODEL_ASSET_RESOLUTION, 'model_root': str(MODEL_ROOT), 'results_root': str(RESULTS_ROOT), 'preflight_bundle_path': str(PREFLIGHT_BUNDLE_PATH), 'preflight_checksum_path': str(PREFLIGHT_CHECKSUM_PATH)}, indent=2, sort_keys=True))",
     ]
     return "\n".join(lines) + "\n"
 
@@ -1330,6 +1365,9 @@ def _screening_export_cell(exported: Any) -> str:
             "    'library_versions': dict(_DISTRIBUTION_VERSIONS),",
             "    'distribution_metadata_versions': dict(_DISTRIBUTION_VERSIONS),",
             "    'imported_module_versions': dict(_MODULE_VERSIONS),",
+            "    'model_asset_resolution_method': _MODEL_ASSET_RESOLUTION['resolution_method'],",
+            "    'model_source_root': _MODEL_ASSET_RESOLUTION['source_root'],",
+            "    'model_workspace_root': _MODEL_ASSET_RESOLUTION['workspace_root'],",
             "}",
             "_RUNTIME_ENVIRONMENT = {",
             "    'python_version': platform.python_version(),",
@@ -1341,6 +1379,8 @@ def _screening_export_cell(exported: Any) -> str:
             "    'runtime_verification': _RUNTIME_VERIFICATION,",
             "    'fresh_process_import_diagnostics': _FRESH_PROCESS_DIAGNOSTICS,",
             "    'torch_cuda_tensor_execution': _TORCH_CUDA_TENSOR_EXECUTION,",
+            "    'model_source_root_info': _MODEL_SOURCE_ROOT_INFO,",
+            "    'model_asset_resolution': _MODEL_ASSET_RESOLUTION,",
             "    'gpu_environment': _GPU_ENVIRONMENT,",
             "    'device': 'cuda',",
             "    'internet_access_prohibited': True,",

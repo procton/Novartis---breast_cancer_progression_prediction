@@ -168,6 +168,14 @@ def test_m8b_config_locks_scope_frozen_validation_and_candidates() -> None:
     assert cfg["gpu_runtime"]["no_submission_output"] is True
     assert cfg["gpu_runtime"]["default_kaggle_competition_data_root"] == "/kaggle/input/competitions/novartis-breastcancer"
     assert cfg["gpu_runtime"]["kaggle_competition_data_root_aliases"] == []
+    assert cfg["gpu_runtime"]["default_kaggle_model_source_root"] == "/kaggle/input/datasets/procton/m8b-approved-models"
+    assert cfg["gpu_runtime"]["model_source_root_override_env"] == "M8B_MODEL_SOURCE_ROOT"
+    assert cfg["gpu_runtime"]["default_kaggle_model_root"] == "/kaggle/working/m8b-approved-models"
+    assert cfg["gpu_runtime"]["model_workspace_root_override_env"] == "M8B_MODEL_WORKSPACE_ROOT"
+    assert cfg["gpu_runtime"]["model_root_override_env"] == "M8B_MODEL_ROOT"
+    assert cfg["gpu_runtime"]["model_asset_resolution_policy"]["symlink_only"] is True
+    assert cfg["gpu_runtime"]["model_asset_resolution_policy"]["blocked_models_ignored"] is True
+    assert cfg["reports"]["model_asset_resolution"] == "reports/M8B_1c_model_asset_resolution.md"
     gates = cfg["gpu_runtime"]["stage_gates"]
     assert gates["stage_b_screen"]["requires_successful_applicable_gpu_preflight"] is True
     for ph in ("stage_c_validation", "stage_d_robustness"):
@@ -214,6 +222,15 @@ def test_m8b_config_rejects_contract_mutations() -> None:
     c = copy.deepcopy(cfg); c["gpu_runtime"]["default_kaggle_competition_data_root"] = "/tmp/other"; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["default_kaggle_competition_data_root"] = "/kaggle/input/competitions/novartisbreastcancer"; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["kaggle_competition_data_root_aliases"] = ["/kaggle/input/competitions/novartisbreastcancer"]; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["default_kaggle_model_source_root"] = "/kaggle/input/m8b-approved-models"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["model_source_root_override_env"] = "M8B_MODEL_ROOT"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["default_kaggle_model_root"] = "/kaggle/input/datasets/procton/m8b-approved-models"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["model_workspace_root_override_env"] = "M8B_MODEL_ROOT"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["model_root_override_env"] = "M8B_MODEL_SOURCE_ROOT"; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["model_asset_resolution_policy"]["symlink_only"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["model_asset_resolution_policy"]["blocked_models_ignored"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["model_asset_resolution_policy"]["reject_conflicting_destinations"] = False; mutations.append(c)
+    c = copy.deepcopy(cfg); c["gpu_runtime"]["model_asset_resolution_policy"]["never_modify_source_directory"] = False; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["stage_gates"]["stage_b_screen"]["requires_successful_applicable_gpu_preflight"] = False; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["stage_gates"]["stage_c_validation"]["requires_explicit_authorization"] = False; mutations.append(c)
     c = copy.deepcopy(cfg); c["gpu_runtime"]["stage_gates"]["stage_d_robustness"]["requires_stage_b_review"] = False; mutations.append(c)

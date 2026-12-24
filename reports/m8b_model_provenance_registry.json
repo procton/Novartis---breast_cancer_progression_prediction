@@ -118,13 +118,35 @@
       "status": "BLOCKED_PENDING_APPROVAL"
     }
   },
-  "config_sha256": "c5c0ccaa344cfaca3fde9fda85c78dc8e675307e88dd628911d4cc5214a29cf7",
+  "config_sha256": "6a08c1f305230bd0a9a51f12980697bf3938048bd5244f148f1751de80b66f16",
   "date": "2026-12-24",
   "gpu_runtime_measured": false,
   "local_gpu_absent": true,
   "manual_attachment_and_execution": {
-    "model_attachment_root_default": "/kaggle/input/m8b-approved-models",
-    "model_root_override_env": "M8B_MODEL_ROOT",
+    "automatic_asset_resolution_policy": {
+      "blocked_models_ignored": true,
+      "canonical_env_assignment": "M8B_MODEL_ROOT",
+      "canonical_layout": {
+        "mitra_v2": "mitra-v2",
+        "tabicl_v2": "tabicl-v2"
+      },
+      "idempotent": true,
+      "never_modify_source_directory": true,
+      "reject_conflicting_destinations": true,
+      "reuse_requires_link_target_and_content_verification": true,
+      "runtime_downloads_prohibited": true,
+      "source_directory_override_description": "Environment override for alternative attachment locations and local development; read-only source directory is never modified.",
+      "source_discovery": "recursive_by_locked_filename_size_sha256",
+      "symlink_only": true,
+      "workspace_directory_override_description": "Environment override for local development canonical symlink workspace; defaults to /kaggle/working/m8b-approved-models."
+    },
+    "canonical_model_root_env_assignment": "M8B_MODEL_ROOT",
+    "canonical_model_workspace_root_default": "/kaggle/working/m8b-approved-models",
+    "manual_path_editing_required": false,
+    "manual_symlink_creation_required": false,
+    "model_source_root_default": "/kaggle/input/datasets/procton/m8b-approved-models",
+    "model_source_root_override_env": "M8B_MODEL_SOURCE_ROOT",
+    "model_workspace_root_override_env": "M8B_MODEL_WORKSPACE_ROOT",
     "offline_loading_requires_verified_sha256": true,
     "runtime_downloads_prohibited": true,
     "weights_never_committed_to_git": true

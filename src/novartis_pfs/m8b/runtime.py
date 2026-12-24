@@ -164,21 +164,289 @@ def verify_checkpoint_file(path: str | Path, *, expected_sha256: str, expected_s
     }
 
 
+def resolve_model_source_root(
+    *,
+    environ: Mapping[str, str] | None = None,
+    default_root: str = "/kaggle/input/datasets/procton/m8b-approved-models",
+    override_env: str = "M8B_MODEL_SOURCE_ROOT",
+) -> dict[str, Any]:
+    """Resolve the read-only approved-model source directory with explicit override."""
+
+    env = os.environ if environ is None else environ
+    override = str(env.get(override_env, "")).strip()
+    raw = override if override else default_root
+    root = Path(raw).expanduser()
+    if not root.is_dir():
+        raise M8BRuntimeError(
+            f"Approved model source directory not found: {raw}. Attach the private approved-model dataset at "
+            f"{default_root} or set {override_env} to an explicit local/alternative source directory; runtime downloads are prohibited."
+        )
+    resolved = root.resolve()
+    return {
+        "root": str(resolved),
+        "source": f"environment_override:{override_env}" if override else "explicit_default_root",
+        "default_root": str(default_root),
+        "override_env": str(override_env),
+        "override_used": bool(override),
+        "read_only_source": True,
+        "test_data_accessed": False,
+    }
+
+
+def resolve_model_workspace_root(
+    *,
+    environ: Mapping[str, str] | None = None,
+    default_root: str = "/kaggle/working/m8b-approved-models",
+    override_env: str = "M8B_MODEL_WORKSPACE_ROOT",
+) -> dict[str, Any]:
+    """Resolve the canonical writable model-layout directory (default Kaggle working path)."""
+
+    env = os.environ if environ is None else environ
+    override = str(env.get(override_env, "")).strip()
+    raw = override if override else default_root
+    root = Path(raw).expanduser()
+    if root.exists() and not root.is_dir():
+        raise M8BRuntimeError(
+            f"Canonical model workspace path exists but is not a directory: {root}. "
+            f"Remove the conflicting path or set {override_env}."
+        )
+    resolved = root.resolve()
+    return {
+        "root": str(resolved),
+        "source": f"environment_override:{override_env}" if override else "explicit_default_root",
+        "default_root": str(default_root),
+        "override_env": str(override_env),
+        "override_used": bool(override),
+    }
+
+
 def resolve_asset_root(
     *,
     environ: Mapping[str, str] | None = None,
-    default_root: str = "/kaggle/input/m8b-approved-models",
-    override_env: str = "M8B_MODEL_ROOT",
+    default_root: str = "/kaggle/input/datasets/procton/m8b-approved-models",
+    override_env: str = "M8B_MODEL_SOURCE_ROOT",
 ) -> Path:
-    env = os.environ if environ is None else environ
-    override = env.get(override_env)
-    root = Path(override if override else default_root).expanduser()
-    if not root.is_dir():
-        raise M8BRuntimeError(
-            f"Approved model attachment root not found: {root}. Attach verified checkpoints under "
-            f"{default_root} or set {override_env}; runtime downloads are prohibited."
+    """Backward-compatible source directory resolver (returns resolved source Path)."""
+
+    return Path(resolve_model_source_root(environ=environ, default_root=default_root, override_env=override_env)["root"])
+
+
+_APPROVED_MODEL_ASSET_SPECS = (
+    ("mitra_v2", "checkpoint_filename", "checkpoint_sha256", "checkpoint_size_bytes", "mitra-v2"),
+    ("mitra_v2", "config_filename", "config_sha256", "config_size_bytes", "mitra-v2"),
+    ("tabicl_v2", "checkpoint_filename", "checkpoint_sha256", "checkpoint_size_bytes", "tabicl-v2"),
+)
+
+
+def prepare_model_asset_workspace(
+    *,
+    config: Mapping[str, Any],
+    source_root: str | Path,
+    workspace_root: str | Path,
+) -> dict[str, Any]:
+    """Resolve approved model files recursively, verify SHA-256/size and create canonical symlinks.
+
+    Uses only the locked ``config['asset_pins']`` manifest as the source of expected filenames,
+    sizes and hashes; no independent checksum constants are maintained here. Only approved
+    Mitra-v2 and TabICLv2 assets are considered. Source files are never modified and blocked
+    model families are never discovered for execution or loaded. The canonical workspace is
+    deterministic and idempotent: existing symlinks are reused only after target and content
+    verification; conflicting destination files/symlinks and ambiguous source matches fail loudly.
+    """
+
+    asset_pins = config.get("asset_pins")
+    if not isinstance(asset_pins, Mapping):
+        raise M8BRuntimeError("Locked configuration missing asset_pins manifest")
+    targets: list[dict[str, Any]] = []
+    for asset_id, filename_key, sha_key, size_key, dest_dir in _APPROVED_MODEL_ASSET_SPECS:
+        pin = asset_pins.get(asset_id)
+        if not isinstance(pin, Mapping):
+            raise M8BRuntimeError(f"Locked asset_pins manifest missing approved asset: {asset_id}")
+        filename = pin.get(filename_key)
+        expected_sha = pin.get(sha_key)
+        expected_size = pin.get(size_key)
+        if not isinstance(filename, str) or not filename or Path(filename).name != filename or filename in {".", ".."}:
+            raise M8BRuntimeError(f"Invalid locked filename for {asset_id}.{filename_key}: {filename!r}")
+        if not isinstance(expected_sha, str) or len(expected_sha) != 64:
+            raise M8BRuntimeError(f"Invalid locked SHA-256 for {asset_id}.{sha_key}")
+        if expected_size is None or isinstance(expected_size, bool) or int(expected_size) < 0:
+            raise M8BRuntimeError(f"Invalid locked size for {asset_id}.{size_key}")
+        expected_size_int = int(expected_size)
+        targets.append(
+            {
+                "asset_id": asset_id,
+                "filename_key": filename_key,
+                "filename": filename,
+                "expected_sha256": expected_sha,
+                "expected_size_bytes": expected_size_int,
+                "destination_directory": dest_dir,
+                "destination_relative_path": f"{dest_dir}/{filename}",
+            }
         )
-    return root.resolve()
+
+    source = Path(source_root).expanduser().resolve()
+    if not source.is_dir():
+        raise M8BRuntimeError(f"Approved model source directory not found: {source_root}")
+    workspace = Path(workspace_root).expanduser().resolve()
+    if workspace == source or workspace.is_relative_to(source) or source.is_relative_to(workspace):
+        raise M8BRuntimeError(
+            f"Canonical model workspace {workspace} must not overlap the read-only model source directory {source}"
+        )
+    if workspace.exists() and not workspace.is_dir():
+        raise M8BRuntimeError(f"Canonical model workspace path exists but is not a directory: {workspace}")
+
+    all_files: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(source, topdown=True, followlinks=False):
+        dirnames.sort()
+        filenames.sort()
+        for name in filenames:
+            candidate = Path(dirpath) / name
+            if candidate.is_file():
+                all_files.append(candidate)
+
+    verified_sources: dict[str, dict[str, Any]] = {}
+    for target in sorted(targets, key=lambda item: item["destination_relative_path"]):
+        filename = target["filename"]
+        candidates = sorted(
+            (p for p in all_files if p.name == filename),
+            key=lambda p: p.relative_to(source).as_posix(),
+        )
+        if not candidates:
+            raise M8BRuntimeError(
+                f"Missing approved model file '{filename}' recursively under source root {source} "
+                f"(expected size {target['expected_size_bytes']}, SHA-256 {target['expected_sha256']})"
+            )
+        verified_matches: list[tuple[Path, dict[str, Any]]] = []
+        for candidate in candidates:
+            try:
+                info = verify_checkpoint_file(
+                    candidate,
+                    expected_sha256=target["expected_sha256"],
+                    expected_size_bytes=target["expected_size_bytes"],
+                    label=f"approved model asset {filename}",
+                )
+            except M8BRuntimeError as exc:
+                raise M8BRuntimeError(
+                    f"Invalid approved model file candidate '{candidate}' under source root {source}: {exc}"
+                ) from exc
+            verified_matches.append((candidate, info))
+        if len(verified_matches) > 1:
+            rels = ", ".join(p.relative_to(source).as_posix() for p, _ in verified_matches)
+            raise M8BRuntimeError(
+                f"Ambiguous approved model asset '{filename}': {len(verified_matches)} verified matching files "
+                f"found under source root {source} ({rels}). Remove duplicates or set M8B_MODEL_SOURCE_ROOT to an unambiguous directory."
+            )
+        matched_path, matched_info = verified_matches[0]
+        key = target["destination_relative_path"]
+        verified_sources[key] = {
+            **target,
+            "source_path": str(matched_path),
+            "source_relative_path": matched_path.relative_to(source).as_posix(),
+            "symlink_target": str(matched_path.resolve()),
+            "size_bytes": int(matched_info["size_bytes"]),
+            "sha256": str(matched_info["sha256"]),
+        }
+
+    try:
+        workspace.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise M8BRuntimeError(f"Unable to create canonical model workspace {workspace}: {exc}") from exc
+
+    records: list[dict[str, Any]] = []
+    for key in sorted(verified_sources):
+        entry = verified_sources[key]
+        dest = workspace / key
+        try:
+            if dest.parent.exists() and not dest.parent.is_dir():
+                raise M8BRuntimeError(
+                    f"Conflicting destination path at {dest.parent}: exists and is not a directory"
+                )
+            dest.parent.mkdir(parents=True, exist_ok=True)
+        except M8BRuntimeError:
+            raise
+        except OSError as exc:
+            raise M8BRuntimeError(f"Unable to create canonical model destination directory {dest.parent}: {exc}") from exc
+        expected_target = entry["symlink_target"]
+        if dest.is_symlink():
+            try:
+                resolved_target = str(dest.resolve(strict=True))
+            except Exception as exc:
+                raise M8BRuntimeError(
+                    f"Conflicting symbolic link at {dest}: link is broken or unreadable ({exc})"
+                ) from exc
+            if resolved_target != expected_target:
+                raise M8BRuntimeError(
+                    f"Conflicting symbolic link at {dest}: points to {resolved_target}, expected {expected_target}"
+                )
+            verify_checkpoint_file(
+                dest,
+                expected_sha256=entry["expected_sha256"],
+                expected_size_bytes=entry["expected_size_bytes"],
+                label=f"existing canonical symlink {dest}",
+            )
+            action = "reused_verified_symlink"
+        elif dest.exists():
+            raise M8BRuntimeError(
+                f"Conflicting destination path at {dest}: exists and is not an approved symbolic link; refusing to overwrite"
+            )
+        else:
+            try:
+                os.symlink(expected_target, dest)
+            except OSError as exc:
+                raise M8BRuntimeError(f"Unable to create verified symbolic link {dest} -> {expected_target}: {exc}") from exc
+            if not dest.is_symlink():
+                raise M8BRuntimeError(f"Destination is not a symbolic link after creation: {dest}")
+            try:
+                resolved_after = str(dest.resolve(strict=True))
+            except Exception as exc:
+                raise M8BRuntimeError(f"Created symbolic link is broken/unreadable: {dest} ({exc})") from exc
+            if resolved_after != expected_target:
+                raise M8BRuntimeError(
+                    f"Created symbolic link target verification failed at {dest}: got {resolved_after}, expected {expected_target}"
+                )
+            verify_checkpoint_file(
+                dest,
+                expected_sha256=entry["expected_sha256"],
+                expected_size_bytes=entry["expected_size_bytes"],
+                label=f"created canonical symlink {dest}",
+            )
+            action = "created_symlink"
+        records.append(
+            {
+                "asset_id": entry["asset_id"],
+                "filename_key": entry["filename_key"],
+                "filename": entry["filename"],
+                "source_path": entry["source_path"],
+                "source_relative_path": entry["source_relative_path"],
+                "destination_path": str(dest),
+                "destination_relative_path": entry["destination_relative_path"],
+                "expected_size_bytes": entry["expected_size_bytes"],
+                "size_bytes": entry["size_bytes"],
+                "sha256": entry["sha256"],
+                "symlink": True,
+                "symlink_target": expected_target,
+                "verified": True,
+                "action": action,
+            }
+        )
+
+    reused_count = sum(1 for r in records if r["action"] == "reused_verified_symlink")
+    created_count = sum(1 for r in records if r["action"] == "created_symlink")
+    return {
+        "status": "PASS",
+        "resolution_method": "recursive_verified_sha256_size_canonical_symlink_workspace",
+        "source_root": str(source),
+        "workspace_root": str(workspace),
+        "model_root": str(workspace),
+        "symlink_only": True,
+        "source_directory_modified": False,
+        "blocked_model_assets_discovered_or_loaded": False,
+        "file_count": len(records),
+        "created_symlink_count": created_count,
+        "reused_verified_symlink_count": reused_count,
+        "all_verified": True,
+        "files": records,
+    }
 
 
 def split_version_local_suffix(version: str) -> tuple[str, str]:

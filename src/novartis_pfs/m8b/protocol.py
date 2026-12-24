@@ -2261,6 +2261,31 @@ def verify_preflight_execution_gate(
         raise ResearchProtocolError(
             "Stage A preflight bundle lacks successful actual CUDA GPU tensor execution verification."
         )
+    asset_resolution = runtime.get("model_asset_resolution")
+    if (
+        not isinstance(asset_resolution, Mapping)
+        or asset_resolution.get("status") != "PASS"
+        or asset_resolution.get("all_verified") is not True
+        or asset_resolution.get("symlink_only") is not True
+        or asset_resolution.get("source_directory_modified") is not False
+        or asset_resolution.get("blocked_model_assets_discovered_or_loaded") is not False
+        or int(asset_resolution.get("file_count", 0)) != 3
+    ):
+        raise ResearchProtocolError(
+            "Stage A preflight bundle lacks successful automatically verified symbolic-link model asset resolution "
+            "(expected 3 approved files, source unmodified, blocked assets ignored)."
+        )
+    asset_files = asset_resolution.get("files")
+    if not isinstance(asset_files, list) or len(asset_files) != 3 or not all(
+        isinstance(item, Mapping)
+        and item.get("symlink") is True
+        and item.get("verified") is True
+        and item.get("action") in {"created_symlink", "reused_verified_symlink"}
+        for item in asset_files
+    ):
+        raise ResearchProtocolError(
+            "Stage A preflight model asset resolution records do not certify verified symlinks for all three approved files."
+        )
     selected = select_stage_candidates(config, phase)
     if candidate_ids is not None:
         requested = [str(x) for x in candidate_ids]

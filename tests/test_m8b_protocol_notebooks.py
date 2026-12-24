@@ -192,6 +192,28 @@ def _write_test_preflight_bundle(
                 "device_name": "TEST_GPU",
                 "compute_capability": [7, 5],
             },
+            "model_asset_resolution": {
+                "status": "PASS",
+                "all_verified": True,
+                "symlink_only": True,
+                "source_directory_modified": False,
+                "blocked_model_assets_discovered_or_loaded": False,
+                "file_count": 3,
+                "files": [
+                    {
+                        "asset_id": asset_id,
+                        "destination_relative_path": rel,
+                        "symlink": True,
+                        "verified": True,
+                        "action": "created_symlink",
+                    }
+                    for asset_id, rel in (
+                        ("mitra_v2", "mitra-v2/config.json"),
+                        ("mitra_v2", "mitra-v2/model.safetensors"),
+                        ("tabicl_v2", "tabicl-v2/tabicl-regressor-v2-20260212.ckpt"),
+                    )
+                ],
+            },
             "gpu_environment": {"cuda_available": True, "device_name": "TEST_GPU", "total_memory_bytes": 16 * 1024**3},
         },
     )
@@ -248,6 +270,26 @@ def test_committed_research_notebooks_policy_provenance_and_deterministic_regene
         assert "numpy==2.1.3" in nb.read_text(encoding="utf-8")
         assert "torch==2.11.0+cu130" in nb.read_text(encoding="utf-8")
         assert "mitra-finetune==0.3.0" in nb.read_text(encoding="utf-8")
+        assert "/kaggle/input/datasets/procton/m8b-approved-models" in nb.read_text(encoding="utf-8")
+        assert "/kaggle/working/m8b-approved-models" in nb.read_text(encoding="utf-8")
+        assert "prepare_model_asset_workspace" in all_code
+        assert "resolve_model_source_root" in all_code and "resolve_model_workspace_root" in all_code
+        assert "M8B_MODEL_SOURCE_ROOT" in all_code and "M8B_MODEL_WORKSPACE_ROOT" in all_code
+        assert "os.environ[\"M8B_MODEL_ROOT\"]" in all_code
+        assert "MODEL_ROOT = Path(os.environ[\"M8B_MODEL_ROOT\"])" in all_code
+        assert "No manual symlinks" in nb.read_text(encoding="utf-8") or "No manual path editing or symlink creation is required" in nb.read_text(encoding="utf-8")
+        # Asset resolution must execute before model inference/preflight execution.
+        cells = [c for c in notebook["cells"] if c["cell_type"] == "code"]
+        prep_idx = next(i for i, c in enumerate(cells) if "prepare_model_asset_workspace(" in "".join(c["source"]))
+        execute_marker = "run_preflight_suite(" if nb == PREFLIGHT_NB else "run_research_phase("
+        execute_idx = next(i for i, c in enumerate(cells) if execute_marker in "".join(c["source"]) and "def " not in "".join(c["source"]).split(execute_marker)[0][-40:])
+        assert prep_idx < execute_idx
+        provenance = json.loads(prov.read_text(encoding="utf-8"))
+        assert provenance["runtime_dependency_manifest"]["model_asset_resolution_policy"]["symlink_only"] is True
+        assert provenance["execution_defaults"]["default_model_source_root"] == "/kaggle/input/datasets/procton/m8b-approved-models"
+        assert provenance["execution_defaults"]["default_model_root"] == "/kaggle/working/m8b-approved-models"
+        assert provenance["execution_defaults"]["model_source_root_override_env"] == "M8B_MODEL_SOURCE_ROOT"
+        assert provenance["execution_defaults"]["model_workspace_root_override_env"] == "M8B_MODEL_WORKSPACE_ROOT"
         assert f"## 1. {sections[0][2]}" in nb.read_text(encoding="utf-8")
         assert "novartisbreastcancer" not in nb.read_text(encoding="utf-8")
         assert "/kaggle/input/competitions/novartis-breastcancer" in nb.read_text(encoding="utf-8")
@@ -379,7 +421,19 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
     tab_file = assets["tabicl_v2"]["files"][0]
     assert tab_file["sha256"] == "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a"
     assert tab_file["expected_size_bytes"] == 114324594
-    assert tab_file["expected_kaggle_input_path"].startswith("/kaggle/input/m8b-approved-models/")
+    assert tab_file["expected_source_mount"] == "/kaggle/input/datasets/procton/m8b-approved-models"
+    assert tab_file["expected_source_filename"] == "tabicl-regressor-v2-20260212.ckpt"
+    assert tab_file["expected_canonical_workspace_path"] == "/kaggle/working/m8b-approved-models/tabicl-v2/tabicl-regressor-v2-20260212.ckpt"
+    assert tab_file["canonical_symlink_only"] is True
+    inp_model = inp["model_attachment_input"]
+    assert inp_model["model_source_root_default"] == "/kaggle/input/datasets/procton/m8b-approved-models"
+    assert inp_model["model_source_root_override_env"] == "M8B_MODEL_SOURCE_ROOT"
+    assert inp_model["canonical_model_workspace_root_default"] == "/kaggle/working/m8b-approved-models"
+    assert inp_model["model_workspace_root_override_env"] == "M8B_MODEL_WORKSPACE_ROOT"
+    assert inp_model["canonical_model_root_env_assignment"] == "M8B_MODEL_ROOT"
+    assert inp_model["manual_symlink_creation_required"] is False
+    assert inp_model["model_asset_resolution_policy"]["symlink_only"] is True
+    assert "flattened" in inp_model["supported_source_layouts"] and "nested" in inp_model["supported_source_layouts"]
 
     readiness = (REPORTS / "M8B_1_gpu_research_readiness.md").read_text(encoding="utf-8")
     plan = (REPORTS / "m8b_gpu_campaign_plan.md").read_text(encoding="utf-8")
@@ -394,6 +448,9 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         "M8B_AUTHORIZATION_REFERENCE", "M8B.1a", "M8B_1a_scientific_integrity.md",
         "M8B.1b", "m8b-kaggle-native-python313-torch211-cu130-v1", "fresh-process import diagnostics",
         "mitra-finetune==0.3.0", "lifelines==0.30.3", "M8B_1b_kaggle_native_runtime_alignment.md",
+        "M8B.1c", "/kaggle/input/datasets/procton/m8b-approved-models",
+        "/kaggle/working/m8b-approved-models", "M8B_MODEL_SOURCE_ROOT", "M8B_MODEL_WORKSPACE_ROOT",
+        "automatic approved-model asset resolution", "symbolic links", "M8B_1c_model_asset_resolution.md",
     ):
         assert token in readiness, token
     assert "numpy==2.5.5" not in readiness.split("## 8. Exact Owner manual instructions")[1].split("### 8.3")[0]
@@ -402,6 +459,9 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         "Stage A", "Stage B", "Stage C", "Stage D", "13 frozen scenarios",
         "RESUMABLE_BUDGET_STOP", "measured", "M9", "M8B.1b", "runtime profile",
         "mitra-finetune==0.3.0", "torch==2.11.0+cu130", "fresh-process import diagnostics",
+        "M8B.1c", "/kaggle/input/datasets/procton/m8b-approved-models",
+        "/kaggle/working/m8b-approved-models", "M8B_MODEL_SOURCE_ROOT", "M8B_MODEL_WORKSPACE_ROOT",
+        "symlink", "blocked",
     ):
         assert token in plan, token
     assert "novartisbreastcancer" not in readiness and "novartisbreastcancer" not in plan
@@ -428,6 +488,22 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
     alignment_setup = alignment.split("Exact Owner Kaggle setup instructions")[1]
     assert "numpy==2.5.5" not in alignment_setup
     assert "torch==2.13.0" not in alignment_setup
+    assert _sha(REPORTS / "M8B_1b_kaggle_native_runtime_alignment.md") == "7ff63c94decdd9fe237b0028161db8f4b2d2219597cc3547e363eaf85f4deef5"
+    asset_report = (REPORTS / "M8B_1c_model_asset_resolution.md").read_text(encoding="utf-8")
+    for token in (
+        "M8B.1c", "Observed Kaggle environment", "/kaggle/input/datasets/procton/m8b-approved-models",
+        "/kaggle/working/m8b-approved-models",
+        "M8B_MODEL_SOURCE_ROOT", "M8B_MODEL_WORKSPACE_ROOT", "M8B_MODEL_ROOT",
+        "model.safetensors", "config.json", "tabicl-regressor-v2-20260212.ckpt",
+        "306776952", "114324594", "symbolic links", "flattened", "nested",
+        "missing", "size mismatch", "SHA-256", "ambiguous", "conflicting",
+        "repeated execution", "source directory is never modified", "blocked",
+        "deterministic", "Owner execution instructions",
+        "Limitations and unresolved risks",
+    ):
+        assert token in asset_report, token
+    assert "306776952" in asset_report and "8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c" in asset_report
+    assert "tabicl" in asset_report.lower()
 
     ref = _load("m8b_locked_m3_validation_reference.json")
     src_manifest = _load("m3_fold_manifest.json")
@@ -458,6 +534,7 @@ def test_m8b_reports_provenance_manifests_privacy_and_preservation() -> None:
         REPORTS / "m8b_locked_m3_validation_reference.json",
         REPORTS / "M8B_1a_scientific_integrity.md",
         REPORTS / "M8B_1b_kaggle_native_runtime_alignment.md",
+        REPORTS / "M8B_1c_model_asset_resolution.md",
         PREFLIGHT_NB, SCREENING_NB, PREFLIGHT_PROV, SCREENING_PROV,
     ]
     if (DATA_ROOT / "train.csv").is_file() and (DATA_ROOT / "test.csv").is_file():
@@ -811,6 +888,9 @@ def test_stage_gates_authorization_and_posture_measurements(tmp_path: Path) -> N
         (lambda p: p["runtime_environment"].pop("fresh_process_import_diagnostics", None), "fresh-process import/version/CUDA diagnostics"),
         (lambda p: p["runtime_environment"].update({"fresh_process_import_diagnostics": {"status": "FAILED"}}), "fresh-process import/version/CUDA diagnostics"),
         (lambda p: p["runtime_environment"].pop("torch_cuda_tensor_execution", None), "actual CUDA GPU tensor execution"),
+        (lambda p: p["runtime_environment"].pop("model_asset_resolution", None), "automatically verified symbolic-link model asset resolution"),
+        (lambda p: p["runtime_environment"].update({"model_asset_resolution": {"status": "PASS", "all_verified": True, "symlink_only": True, "source_directory_modified": False, "blocked_model_assets_discovered_or_loaded": False, "file_count": 2, "files": []}}), "automatically verified symbolic-link model asset resolution"),
+        (lambda p: p["runtime_environment"].update({"model_asset_resolution": {"status": "PASS", "all_verified": True, "symlink_only": True, "source_directory_modified": True, "blocked_model_assets_discovered_or_loaded": False, "file_count": 3, "files": p["runtime_environment"].get("model_asset_resolution", {}).get("files", [])}}), "automatically verified symbolic-link model asset resolution"),
     ):
         mutated_payload = json.loads(json.dumps(original_payload))
         mutator(mutated_payload)
