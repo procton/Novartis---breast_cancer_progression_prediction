@@ -1,0 +1,449 @@
+{
+  "candidate_assessment_decision": {
+    "deployment_promotion_authorized": false,
+    "improvement_vs_m9_1_w10_reporting_note": "Clean/frozen/schedule/pseudo-domain deltas vs M9.1 W10 are reported to distinguish variance-reduction architectural effects from improvement over M9.1; they do not alter predeclared Route A/B thresholds or promote M9.1 retrospectively.",
+    "interpretation": "No locked M9_2_* candidate meets either predeclared M9.1 route; K03 remains immutable reference deployment champion and this is documented as a negative research result. No further seed/bagging search is authorized automatically.",
+    "m9_1_thresholds_unchanged": true,
+    "m9_3_or_further_search_authorized": false,
+    "recommended_candidates": [],
+    "retain_k03": true,
+    "same_development_partition_prior_selection_note": "Exploratory development evidence only; the 974-patient development partition has supported earlier model-selection decisions.",
+    "status": "RETAIN_K03_NO_CANDIDATE_MEETS_PREDECLARED_ROUTE",
+    "thresholds_are_engineering_screening_criteria_not_statistical_guarantees": true
+  },
+  "config_sha256": "844c92ae7aabe599899f6a97e6dedd5979c8eea4eda36593bf4453a5068212dd",
+  "date": "2026-12-24",
+  "execution_scope": {
+    "gpu_execution": false,
+    "kaggle_execution": false,
+    "kaggle_notebook_generated": false,
+    "local_cpu_only": true,
+    "max_parallel_workers_allowed": 3,
+    "max_total_compute_threads": 6,
+    "note": "Local CPU execution with configurable fold-level process parallelism; XGBoost nthread=2 fixed; SciPy/OpenMP/BLAS threads capped to 1 per process by script environment.",
+    "process_tree_memory_target_gib": 10.0,
+    "submission_created": false,
+    "tabicl_retraining": false,
+    "workers_used_full_campaign": 3,
+    "xgboost_nthread_fixed": 2
+  },
+  "feasibility_fold_measurement": {
+    "config_sha256": "844c92ae7aabe599899f6a97e6dedd5979c8eea4eda36593bf4453a5068212dd",
+    "feasibility_fold": {
+      "outer_fold": 0,
+      "repeat_seed": 2027
+    },
+    "fold_assembly_wall_seconds_recorded": 40.52953915699618,
+    "fold_execution_system_seconds_self_delta": 0.06803199999999998,
+    "fold_execution_user_seconds_self_delta": 40.444925999999995,
+    "fold_execution_wall_seconds": 40.53771707799751,
+    "fold_task_summaries": [
+      {
+        "fold_wall_seconds_this_run": 40.52953915699618,
+        "from_cache": false,
+        "key": [
+          2027,
+          0
+        ],
+        "members_from_cache_this_run": 0,
+        "members_refit_this_run": 49,
+        "total_worker_task_wall_seconds": 40.5375719290023,
+        "worker_peak_rss_kb": 291364
+      }
+    ],
+    "member_count": 49,
+    "member_fit_runtime_seconds_sum_recorded": 6.251380184941809,
+    "members_from_cache": 0,
+    "members_refit": 49,
+    "milestone": "M9.2",
+    "note": "One frozen outer fold (2027,0) was force-refit member-by-member before scaling to the full 15-fold campaign; member and fold artifacts were persisted and reused by the full campaign.",
+    "process_peak_rss_kb_after_fold": 291364,
+    "reference_verification_max_diffs": {
+      "all_passed": true,
+      "clean_m9_1_cv_max_abs_diff": 0.0,
+      "frozen_robustness_m9_1_report_max_abs_diff": 0.0,
+      "schedule_m9_1_report_max_abs_diff": 0.0,
+      "tolerance": 1e-12
+    },
+    "schema_version": "m9-2-feasibility-fold-measurement-v1",
+    "worker_peak_rss_kb_recorded": 291364,
+    "workers_used": 1
+  },
+  "full_campaign_session": {
+    "fold_execution_phase_wall_seconds": 0.4522234030009713,
+    "fold_runtime_records": [
+      {
+        "fold_assembly_wall_seconds_recorded": 40.52953915699618,
+        "member_fit_runtime_seconds_sum_recorded": 6.251380184941809,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 0,
+        "repeat_seed": 2027,
+        "worker_peak_rss_kb_recorded": 291364
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 55.763700331997825,
+        "member_fit_runtime_seconds_sum_recorded": 8.691735308981151,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 1,
+        "repeat_seed": 2027,
+        "worker_peak_rss_kb_recorded": 249468
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 55.55678420000186,
+        "member_fit_runtime_seconds_sum_recorded": 8.535256020026281,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 2,
+        "repeat_seed": 2027,
+        "worker_peak_rss_kb_recorded": 249484
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 56.57818841400149,
+        "member_fit_runtime_seconds_sum_recorded": 8.84442557602597,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 3,
+        "repeat_seed": 2027,
+        "worker_peak_rss_kb_recorded": 249444
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 56.071395602004486,
+        "member_fit_runtime_seconds_sum_recorded": 8.54508734200499,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 4,
+        "repeat_seed": 2027,
+        "worker_peak_rss_kb_recorded": 249484
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 56.577338410992525,
+        "member_fit_runtime_seconds_sum_recorded": 8.590015467023477,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 0,
+        "repeat_seed": 2028,
+        "worker_peak_rss_kb_recorded": 249468
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 57.55401214399899,
+        "member_fit_runtime_seconds_sum_recorded": 8.698470236020512,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 1,
+        "repeat_seed": 2028,
+        "worker_peak_rss_kb_recorded": 249444
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 57.64562819800631,
+        "member_fit_runtime_seconds_sum_recorded": 8.666438995991484,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 2,
+        "repeat_seed": 2028,
+        "worker_peak_rss_kb_recorded": 249484
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 57.96694772799674,
+        "member_fit_runtime_seconds_sum_recorded": 8.71139087503252,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 3,
+        "repeat_seed": 2028,
+        "worker_peak_rss_kb_recorded": 249468
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 58.26237906100869,
+        "member_fit_runtime_seconds_sum_recorded": 8.744955459987978,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 4,
+        "repeat_seed": 2028,
+        "worker_peak_rss_kb_recorded": 249444
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 56.77481799799716,
+        "member_fit_runtime_seconds_sum_recorded": 8.56983127296553,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 0,
+        "repeat_seed": 2029,
+        "worker_peak_rss_kb_recorded": 249484
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 57.11580043499998,
+        "member_fit_runtime_seconds_sum_recorded": 8.68242238201492,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 1,
+        "repeat_seed": 2029,
+        "worker_peak_rss_kb_recorded": 249468
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 58.24700297699019,
+        "member_fit_runtime_seconds_sum_recorded": 8.741754408067209,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 2,
+        "repeat_seed": 2029,
+        "worker_peak_rss_kb_recorded": 249444
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 50.50243811499968,
+        "member_fit_runtime_seconds_sum_recorded": 7.633610016928287,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 3,
+        "repeat_seed": 2029,
+        "worker_peak_rss_kb_recorded": 249484
+      },
+      {
+        "fold_assembly_wall_seconds_recorded": 50.82949253200786,
+        "member_fit_runtime_seconds_sum_recorded": 7.72000131601817,
+        "members_from_cache_this_run_recorded": 0,
+        "members_refit_this_run_recorded": 49,
+        "outer_fold": 4,
+        "repeat_seed": 2029,
+        "worker_peak_rss_kb_recorded": 249468
+      }
+    ],
+    "fold_summaries": [
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2027,
+          0
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 291364
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2027,
+          1
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249468
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2027,
+          2
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249484
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2027,
+          3
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249444
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2027,
+          4
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249484
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2028,
+          0
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249468
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2028,
+          1
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249444
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2028,
+          2
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249484
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2028,
+          3
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249468
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2028,
+          4
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249444
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2029,
+          0
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249484
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2029,
+          1
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249468
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2029,
+          2
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249444
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2029,
+          3
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249484
+      },
+      {
+        "fold_wall_seconds_this_run": 0.0,
+        "from_cache": true,
+        "key": [
+          2029,
+          4
+        ],
+        "members_from_cache_this_run": 49,
+        "members_refit_this_run": 0,
+        "total_worker_task_wall_seconds": 0.0,
+        "worker_peak_rss_kb": 249468
+      }
+    ],
+    "folds_freshly_fit_this_run": 0,
+    "folds_reused_from_cache_this_run": 15,
+    "max_rss_kb_children": 0,
+    "max_rss_kb_self": 302280,
+    "max_worker_peak_rss_kb": 291364,
+    "max_worker_peak_rss_mib": 284.53515625,
+    "members_from_cache_total_this_run": 735,
+    "members_refit_total_this_run": 0,
+    "note": "Runtime report includes feasibility fold plus full campaign measured session and persisted fold/member timings. Re-running from verified caches reuses measured member/fold artifacts; the full campaign session values reflect this invocation.",
+    "system_seconds_children": 0.0,
+    "system_seconds_delta_from_script_start": 0.09398099999999998,
+    "system_seconds_self": 0.39586499999999997,
+    "total_fold_assembly_wall_seconds_recorded": 825.975465304,
+    "total_member_fit_runtime_seconds_recorded": 125.62677486203029,
+    "user_seconds_children": 0.0,
+    "user_seconds_delta_from_script_start": 7.254772,
+    "user_seconds_self": 12.708677,
+    "wall_seconds": 12.389984751993325
+  },
+  "measured_feasibility_invocation": {
+    "fold_assembly_wall_seconds_recorded": 40.52953915699618,
+    "fold_execution_wall_seconds": 40.53771707799751,
+    "max_rss_kb": 291364,
+    "member_fit_runtime_seconds_sum_recorded": 6.251380184941809,
+    "members_refit": 49,
+    "note": "Measured with /usr/bin/time -v for formal feasibility run before scaling; resolved feasibility fold (2027,0) with force-refit of all 49 members.",
+    "percent_cpu": 99,
+    "system_seconds": 0.4,
+    "user_seconds": 45.79,
+    "wall_seconds": 46.22
+  },
+  "measured_fresh_full_campaign_invocation": {
+    "cached_report_regeneration_session_max_rss_kb": 302280,
+    "cached_report_regeneration_session_wall_seconds": 12.389984751993325,
+    "fold_artifacts_completed": true,
+    "folds_freshly_fit": 14,
+    "folds_reused_from_feasibility": 1,
+    "max_rss_kb": 289460,
+    "members_refit": 686,
+    "note": "Measured with /usr/bin/time -v for the full 15-fold campaign using 3 fold workers: fold (2027,0) reused from the formal feasibility run and 14 remaining folds freshly fit (686 members refit). All 15 fold artifacts were completed and persisted, then report assembly hit a report-stage key bug after fold execution; after fixing the report code, deterministic reports were regenerated from verified caches with zero member/fold refits (see full_campaign_session for the cached report-generation session measurements). No model fitting was repeated during the cached report regeneration.",
+    "percent_cpu": 278,
+    "system_seconds": 2.26,
+    "user_seconds": 802.2,
+    "wall_seconds": 288.84,
+    "workers_used": 3
+  },
+  "milestone": "M9.2",
+  "reference_verification": {
+    "m9_1_fold_schedule_reference_max_abs_diff": 0.0,
+    "m9_1_fold_stress_reference_max_abs_diff": 0.0,
+    "protected_artifact_count": 26,
+    "protected_artifacts_verified": true,
+    "stage_a_reference_status": "PASS"
+  },
+  "schema_version": "m9-2-runtime-resources-v1",
+  "starting_checkpoint": "fbc9067ff7bfcdbfc6b7605f732bd1aa04b85b88"
+}

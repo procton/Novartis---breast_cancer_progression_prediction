@@ -1,0 +1,722 @@
+{
+  "assessment_criteria": {
+    "engineering_screening_thresholds_not_statistical_guarantees": true,
+    "improvement_vs_m9_1_w10_definition": "descriptive paired clean delta and bootstrap comparisons; distinguishes variance-reduction architectural replication from improvement over M9.1 W10; no automatic promotion and no retroactive promotion of M9.1",
+    "operational_contradiction_definition": "Route B requires schedule mean stress delta vs K03 >= -0.002 and mean eligible clinical pseudo-domain C-index delta vs K03 >= -0.003; no material contradictory pattern if predeclared bounds satisfied and full per-scenario/domain results reported.",
+    "recommendation_scope": "Only locked new M9_2_* candidates may be recommended; REF_K03 and REF_M9_1_W10 are reference context only.",
+    "report_improvement_vs_m9_1_w10": true,
+    "route_a_clean_improvement": {
+      "clean_delta_vs_k03_min": 0.003,
+      "mean_frozen_stress_delta_vs_k03_min": -0.002,
+      "worst_frozen_stress_delta_vs_k03_min": -0.002
+    },
+    "route_b_robustness_improvement": {
+      "clean_delta_vs_k03_min": -0.002,
+      "mean_eligible_within_domain_delta_vs_k03_min": -0.003,
+      "mean_frozen_stress_delta_vs_k03_min": 0.0,
+      "mean_schedule_stress_delta_vs_k03_min": -0.002,
+      "worst_frozen_stress_delta_vs_k03_min": 0.005
+    },
+    "same_development_partition_previous_selection_note": "Exploratory development evidence only; the 974-patient development partition has supported earlier model-selection decisions.",
+    "statistical_significance_claim_prohibited_when_ci_includes_zero": true
+  },
+  "bootstrap": {
+    "matched_component_comparisons": [
+      [
+        "A16",
+        "A0"
+      ],
+      [
+        "C16",
+        "C0"
+      ],
+      [
+        "R16",
+        "R0"
+      ]
+    ],
+    "n_resamples": 2000,
+    "note": "Paired patient-level bootstrap fixed OOF common weights across all panel/component models and repeats; frequencies are not posterior probabilities; no significance claim when CI includes zero.",
+    "panel_comparisons_vs_k03": [
+      [
+        "REF_M9_1_W10",
+        "REF_K03"
+      ],
+      [
+        "M9_2_SEED16",
+        "REF_K03"
+      ],
+      [
+        "M9_2_RANK16",
+        "REF_K03"
+      ],
+      [
+        "M9_2_FULL16",
+        "REF_K03"
+      ],
+      [
+        "M9_2_SEED16_TABICL",
+        "REF_K03"
+      ],
+      [
+        "M9_2_FULL16_TABICL",
+        "REF_K03"
+      ]
+    ],
+    "panel_comparisons_vs_m9_1_w10": [
+      [
+        "M9_2_SEED16",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_2_RANK16",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_2_FULL16",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_2_SEED16_TABICL",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_2_FULL16_TABICL",
+        "REF_M9_1_W10"
+      ]
+    ],
+    "primary_reference": "REF_K03",
+    "secondary_reference": "REF_M9_1_W10",
+    "seed": 3201,
+    "tabicl_after_variance_reduction_comparisons": [
+      [
+        "M9_2_SEED16_TABICL",
+        "M9_2_SEED16"
+      ],
+      [
+        "M9_2_FULL16_TABICL",
+        "M9_2_FULL16"
+      ]
+    ]
+  },
+  "data_root": "data",
+  "date": "2026-12-24",
+  "expected_deliverables": {
+    "candidate_comparison_csv": "reports/m9_2_candidate_comparison.csv",
+    "complementarity": "reports/m9_2_complementarity.json",
+    "component_stability": "reports/m9_2_component_stability.json",
+    "config": "configs/m9_2_variance_reduction.json",
+    "cv_results": "reports/m9_2_cv_results.json",
+    "paired_comparisons": "reports/m9_2_paired_comparisons.json",
+    "report_markdown": "reports/M9_2_variance_reduced_survival_ensemble.md",
+    "robustness_results": "reports/m9_2_robustness_results.json",
+    "runtime_resources": "reports/m9_2_runtime_resources.json",
+    "schedule_robustness": "reports/m9_2_schedule_robustness.json"
+  },
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "confirmation_partition_sha256": "d91d2c9d56883419ff0a9f81347608498a57df15bb07ec946a118b62ed40dc5e",
+    "confirmation_partition_size": 172,
+    "confirmation_partition_untouched": true,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_partition_size": 974,
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m5_manifest_path": "reports/m5_feature_space_manifest.json",
+    "m5_manifest_sha256": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+    "robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d"
+  },
+  "integrity_requirements": {
+    "committed_reports_aggregate_only_no_patient_ids": true,
+    "confirmation_partition_untouched": true,
+    "no_deployment_promotion": true,
+    "no_gpu_execution_under_m9_2": true,
+    "no_hidden_test_access": true,
+    "no_kaggle_notebook_generation": true,
+    "no_kaggle_submission": true,
+    "no_m9_3_advancement": true,
+    "no_masked_code_identification": true,
+    "no_member_retraining_for_each_stress_scenario": true,
+    "no_member_selection_or_discarding_by_validation_performance": true,
+    "no_pseudo_labeling": true,
+    "no_retraining_of_tabicl": true,
+    "no_revision_of_m9_1_thresholds": true,
+    "no_transductive_fitting": true,
+    "patient_level_predictions_fitted_states_and_memberships_only_in_ignored_private_artifacts": true,
+    "preserve_19_raw_csv_files": true,
+    "preserve_existing_isolated_environments": true,
+    "preserve_frozen_m3_development_confirmation_partitions": true,
+    "preserve_k01_k02_k03_configs_notebooks": true,
+    "preserve_m1_m9_1_evidence": true,
+    "preserve_m8a_config_checkpoints_artifacts": true,
+    "preserve_m8b_config_checkpoints_artifacts": true,
+    "preserved_artifact_sha256": {
+      "configs/k03_calibration.json": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "configs/m3_validation.json": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "configs/m7_domain_generalization.json": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+      "configs/m8a_foundation_models.json": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+      "configs/m8c4_temporal_harmonization.json": "23d77c605440dc88b5087f71097a66b0ead585102f92525b4cd14735a300e717",
+      "configs/m8c_clinical_domain_generalization.json": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a",
+      "configs/m9_ensemble_research.json": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+      "experiments/local/m8a/checkpoints/tabicl-regressor-v2-20260212.ckpt": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+      "notebooks/k03_three_family_ensemble.ipynb": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+      "reports/M9_1_robust_ensemble_research.md": "73bf0215edfe6d3717beb1a3dfe3c513d4185254f771180df66033b429c39fcb",
+      "reports/k03_fixed_config_cv.json": "d76f329531ffbf1bdd511b07e8664490ec2dfde199dbb5c673713d70ed002e5b",
+      "reports/k03_robustness_results.json": "cfea3b8e8bce864725ecf069c33ed35475dc181686ddd91a9ae080fe37c5e63e",
+      "reports/m3_fold_manifest.json": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+      "reports/m3_robustness_protocol.json": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "reports/m5_feature_space_manifest.json": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+      "reports/m8a_cv_results.json": "f6ff975c10242251d0fb624ea4330b95dae4fd6bfa44756a8ca1b7005ef05f07",
+      "reports/m8a_robustness_results.json": "e2f13d78ebd100a7bda0a3252be5e8098c94a08702f2672a3a0d62c0bb1ece1f",
+      "reports/m8c4_schedule_robustness.json": "e5c0e19e2ba0b2b63d0fdd766bbfce4991e03d05551341373368cd16367eea06",
+      "reports/m9_candidate_comparison.csv": "062a4505b75d9c6bb888f21686a9b874182935785d6d6bd32cc687abc6b86dab",
+      "reports/m9_complementarity.json": "a8fe02526052985e3ed0dbaa6c27473663db83b516c52bfdf258e27700efb7e4",
+      "reports/m9_component_registry.json": "8c57321c8888a21ce2fc62581cb4cd18326222c0ddabc6c71477f22e85fe564e",
+      "reports/m9_ensemble_cv_results.json": "a2fee9dca3d75b0d50dcb01d32dd742f7b076d6ff0f0de77f164a80bec8af125",
+      "reports/m9_paired_comparisons.json": "4ce85b40db1b8c97d73c52d71a0949510f33cda5365788c094fafc52ebe14671",
+      "reports/m9_reference_normalization.json": "bf4c16c3cfbe4e2785d229072563afd392bb7c18fd567f149f016930c5980592",
+      "reports/m9_robustness_results.json": "7efc2a4ba4e2998d1a6798a35b00e48468249310cdf5cd32df0d874001bc558f",
+      "reports/m9_schedule_robustness.json": "1a0473d3570fabbb641cd1eb72a321d3f55a60f3594555111f842b3afcdab8cf"
+    },
+    "use_only_frozen_974_development_partition": true
+  },
+  "k03_reference": {
+    "candidate_id": "ENS_K02_XGBCOX_RANK",
+    "component_aliases": {
+      "component_a_aft_ecog": "A0",
+      "component_b_xgbcox_ecog": "C0",
+      "component_c_rank_transfer": "R0"
+    },
+    "component_m7_ids": {
+      "component_a_aft_ecog": "REF_K02_AFT_ECOG_CLEAN",
+      "component_b_xgbcox_ecog": "M7_XGBCOX_ECOG_CLEAN",
+      "component_c_rank_transfer": "M7_RANK_TRANSFER_CLEAN"
+    },
+    "component_order": [
+      "component_a_aft_ecog",
+      "component_b_xgbcox_ecog",
+      "component_c_rank_transfer"
+    ],
+    "config_path": "configs/k03_calibration.json",
+    "config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+    "equal_component_weights": 0.3333333333333333,
+    "expected_clean_primary_c_index": 0.649927529242,
+    "expected_clean_primary_exact": 0.6499275292421289,
+    "expected_mean_stressed_c_index": 0.647185483631395,
+    "expected_same_fold_2027": 0.6565124612100831,
+    "expected_worst_stressed_c_index": 0.6422227588859797,
+    "fixed_cv_path": "reports/k03_fixed_config_cv.json",
+    "fixed_cv_sha256": "d76f329531ffbf1bdd511b07e8664490ec2dfde199dbb5c673713d70ed002e5b",
+    "local_m7_checkpoint_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "m7_experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+    "m7_reference_config_path": "configs/m7_domain_generalization.json",
+    "m7_reference_config_sha256": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+    "normalization": "training_reference_empirical_cdf_midrank per component from accepted M7 component training_reference_scores; equal-weight average; no second normalization of combined K03 score",
+    "notebook_path": "notebooks/k03_three_family_ensemble.ipynb",
+    "notebook_sha256": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+    "numerical_parity_tolerance": 1e-12,
+    "robustness_path": "reports/k03_robustness_results.json",
+    "robustness_sha256": "cfea3b8e8bce864725ecf069c33ed35475dc181686ddd91a9ae080fe37c5e63e"
+  },
+  "local_artifacts_root": "artifacts/m9_2",
+  "m8a_foundation_reference": {
+    "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+    "checkpoint_filename": "tabicl-regressor-v2-20260212.ckpt",
+    "checkpoint_path": "experiments/local/m8a/checkpoints/tabicl-regressor-v2-20260212.ckpt",
+    "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+    "config_path": "configs/m8a_foundation_models.json",
+    "config_sha256": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+    "tabicl_retraining_prohibited": true
+  },
+  "m8c4_schedule_reference": {
+    "config_path": "configs/m8c4_temporal_harmonization.json",
+    "config_sha256": "23d77c605440dc88b5087f71097a66b0ead585102f92525b4cd14735a300e717",
+    "schedule_report_path": "reports/m8c4_schedule_robustness.json",
+    "schedule_report_sha256": "e5c0e19e2ba0b2b63d0fdd766bbfce4991e03d05551341373368cd16367eea06",
+    "schedule_scenarios": [
+      {
+        "description": "Approximate 28-day cadence: retain baseline days <=0 plus at most one existing follow-up observation per patient/table in each of W28/W56/W84 closest to anchor (tie earlier day).",
+        "kind": "cadence_windows",
+        "scenario_id": "SCHED_28D_CADENCE",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "anchor": 28.0,
+            "label": "W28",
+            "lower": 14.0,
+            "upper": 42.0
+          },
+          {
+            "anchor": 56.0,
+            "label": "W56",
+            "lower": 43.0,
+            "upper": 69.0
+          },
+          {
+            "anchor": 84.5,
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "description": "Approximate 56-day cadence: retain baseline days <=0 plus at most one existing follow-up observation per patient/table in early [1,55] anchor 28 and late [56,99] anchor 84 (tie earlier day).",
+        "kind": "cadence_windows",
+        "scenario_id": "SCHED_56D_CADENCE",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "anchor": 28.0,
+            "label": "early",
+            "lower": 1.0,
+            "upper": 55.0
+          },
+          {
+            "anchor": 84.0,
+            "label": "late",
+            "lower": 56.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "description": "Retain baseline <=0 and existing early follow-up observations in W28 [14,42]; remove all other follow-up observations.",
+        "kind": "retain_windows",
+        "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "label": "W28",
+            "lower": 14.0,
+            "upper": 42.0
+          }
+        ]
+      },
+      {
+        "description": "Retain baseline <=0 and existing late follow-up observations in W84 [70,99]; remove all other follow-up observations.",
+        "kind": "retain_windows",
+        "scenario_id": "SCHED_LATE_FOLLOWUP_RETAINED",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "anchor": 50.0,
+        "description": "Retain baseline <=0 plus at most one existing follow-up observation per patient/table (ECOG, VS, QS1, QS2 treated as table-modalities) across days 1-99 closest to day 50 (tie earlier day).",
+        "kind": "one_followup",
+        "scenario_id": "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ]
+      },
+      {
+        "description": "Remove all existing observations in late window W84 [70,99]; retain baseline <=0 and follow-up days 1-69.",
+        "kind": "remove_window",
+        "remove_windows": [
+          {
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ],
+        "scenario_id": "SCHED_MISSING_LATE_FOLLOWUP",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ]
+      },
+      {
+        "description": "Remove all QS1 and QS2 observations (including baseline and follow-up); leave ECOG and VS untouched.",
+        "kind": "complete_qol_dropout",
+        "scenario_id": "SCHED_COMPLETE_QOL_DROPOUT",
+        "tables": [
+          "QS1",
+          "QS2"
+        ]
+      }
+    ],
+    "schedule_version": "m8c4-schedule-stress-v1"
+  },
+  "m8c_clinical_pseudo_domain_reference": {
+    "config_path": "configs/m8c_clinical_domain_generalization.json",
+    "config_sha256": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a",
+    "section": "clinical_pseudo_domains"
+  },
+  "m9_1_reference": {
+    "artifact_root": "artifacts/m9_1",
+    "config_path": "configs/m9_ensemble_research.json",
+    "config_sha256": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+    "do_not_retrain_tabicl": true,
+    "expected_reference_values": {
+      "REF_K03_clean_primary_c_index": 0.649927529242,
+      "REF_K03_mean_frozen_stress_primary_c_index": 0.647185483631,
+      "REF_K03_worst_frozen_stress_primary_c_index": 0.642222758886,
+      "REF_M9_1_W10_clean_primary_c_index": 0.651638516494,
+      "REF_M9_1_W10_mean_frozen_stress_primary_c_index": 0.648559823,
+      "REF_M9_1_W10_worst_frozen_stress_primary_c_index": 0.643065125,
+      "REF_TABICL730_normalized_clean_primary_c_index": 0.642519950438,
+      "REF_TABICL730_normalized_mean_frozen_stress_primary_c_index": 0.640974256,
+      "REF_TABICL730_normalized_worst_frozen_stress_primary_c_index": 0.637987544
+    },
+    "reconstruct_m9_1_w10_from_verified_artifacts": true,
+    "reference_numerical_tolerance": 1e-12,
+    "report_hashes": {
+      "reports/M9_1_robust_ensemble_research.md": "73bf0215edfe6d3717beb1a3dfe3c513d4185254f771180df66033b429c39fcb",
+      "reports/m9_candidate_comparison.csv": "062a4505b75d9c6bb888f21686a9b874182935785d6d6bd32cc687abc6b86dab",
+      "reports/m9_complementarity.json": "a8fe02526052985e3ed0dbaa6c27473663db83b516c52bfdf258e27700efb7e4",
+      "reports/m9_component_registry.json": "8c57321c8888a21ce2fc62581cb4cd18326222c0ddabc6c71477f22e85fe564e",
+      "reports/m9_ensemble_cv_results.json": "a2fee9dca3d75b0d50dcb01d32dd742f7b076d6ff0f0de77f164a80bec8af125",
+      "reports/m9_paired_comparisons.json": "4ce85b40db1b8c97d73c52d71a0949510f33cda5365788c094fafc52ebe14671",
+      "reports/m9_reference_normalization.json": "bf4c16c3cfbe4e2785d229072563afd392bb7c18fd567f149f016930c5980592",
+      "reports/m9_robustness_results.json": "7efc2a4ba4e2998d1a6798a35b00e48468249310cdf5cd32df0d874001bc558f",
+      "reports/m9_schedule_robustness.json": "1a0473d3570fabbb641cd1eb72a321d3f55a60f3594555111f842b3afcdab8cf"
+    },
+    "tabicl730_reference_normalization_dir": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT",
+    "tabicl730_stress_cache_dir": "artifacts/m9_1/tabicl_stress/TABICL_V2_PSEUDO_RMST730_COMPACT"
+  },
+  "milestone": "M9.2",
+  "mission": "Investigate variance-reduced survival ensemble candidates through fixed 16-seed XGBoost AFT/Cox averaging, 16-member deterministic patient-subsample linear ranking ensembles, and fixed 10% accepted M9.1 TabICLv2 RMST730 integration; exploratory development-only research with no continuous weight search, no additional seeds/fractions/hyperparameters, no promotion, and no confirmation/test access.",
+  "owner_reported_external_evaluation": {
+    "K03_public_leaderboard_rank": 2068,
+    "K03_public_score": 0.7,
+    "note": "Owner-reported public leaderboard values are supplementary external evidence only; never used for tuning or optimization; no decomposition into hidden trial/registry component scores inferred.",
+    "status": "supplementary_external_evidence_only_not_tuning_oracle"
+  },
+  "panel_candidates": [
+    {
+      "candidate_id": "REF_K03",
+      "candidate_type": "reference_ensemble",
+      "component_weights": {
+        "A0": 0.3333333333333333,
+        "A16": 0.0,
+        "C0": 0.3333333333333333,
+        "C16": 0.0,
+        "R0": 0.3333333333333333,
+        "R16": 0.0,
+        "T730": 0.0
+      },
+      "description": "Accepted K03 equal-weight average of single-seed XGBoost AFT, XGBoost Cox and full-training linear ranking components (accepted training-reference ECDF normalizations; no second normalization).",
+      "formula": "(A0 + C0 + R0) / 3",
+      "role": "reference"
+    },
+    {
+      "candidate_id": "REF_M9_1_W10",
+      "candidate_type": "reference_m9_1_candidate",
+      "component_weights": {
+        "A0": 0.3,
+        "A16": 0.0,
+        "C0": 0.3,
+        "C16": 0.0,
+        "R0": 0.3,
+        "R16": 0.0,
+        "T730": 0.1
+      },
+      "description": "Accepted M9.1 fixed 10% normalized TabICLv2 RMST730 ensemble reference.",
+      "formula": "0.90 * REF_K03 + 0.10 * T730",
+      "role": "reference"
+    },
+    {
+      "candidate_id": "M9_2_SEED16",
+      "candidate_type": "variance_reduced_ensemble",
+      "component_weights": {
+        "A0": 0.0,
+        "A16": 0.3333333333333333,
+        "C0": 0.0,
+        "C16": 0.3333333333333333,
+        "R0": 0.3333333333333333,
+        "R16": 0.0,
+        "T730": 0.0
+      },
+      "description": "16-seed XGBoost AFT and Cox ensembles with accepted full-training linear ranking component R0.",
+      "formula": "(A16 + C16 + R0) / 3",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M9_2_RANK16",
+      "candidate_type": "variance_reduced_ensemble",
+      "component_weights": {
+        "A0": 0.3333333333333333,
+        "A16": 0.0,
+        "C0": 0.3333333333333333,
+        "C16": 0.0,
+        "R0": 0.0,
+        "R16": 0.3333333333333333,
+        "T730": 0.0
+      },
+      "description": "Accepted single-seed XGBoost AFT and Cox with 16-member stratified patient-subsample linear ranking ensemble R16.",
+      "formula": "(A0 + C0 + R16) / 3",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M9_2_FULL16",
+      "candidate_type": "variance_reduced_ensemble",
+      "component_weights": {
+        "A0": 0.0,
+        "A16": 0.3333333333333333,
+        "C0": 0.0,
+        "C16": 0.3333333333333333,
+        "R0": 0.0,
+        "R16": 0.3333333333333333,
+        "T730": 0.0
+      },
+      "description": "Combined 16-seed XGBoost AFT/Cox and 16-member subsampled linear ranking ensemble.",
+      "formula": "(A16 + C16 + R16) / 3",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M9_2_SEED16_TABICL",
+      "candidate_type": "variance_reduced_ensemble",
+      "component_weights": {
+        "A0": 0.0,
+        "A16": 0.3,
+        "C0": 0.0,
+        "C16": 0.3,
+        "R0": 0.3,
+        "R16": 0.0,
+        "T730": 0.1
+      },
+      "description": "M9_2_SEED16 with fixed 10% accepted M9.1 normalized TabICLv2 RMST730 risk (no re-normalization).",
+      "formula": "0.90 * M9_2_SEED16 + 0.10 * T730",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M9_2_FULL16_TABICL",
+      "candidate_type": "variance_reduced_ensemble",
+      "component_weights": {
+        "A0": 0.0,
+        "A16": 0.3,
+        "C0": 0.0,
+        "C16": 0.3,
+        "R0": 0.0,
+        "R16": 0.3,
+        "T730": 0.1
+      },
+      "description": "M9_2_FULL16 with fixed 10% accepted M9.1 normalized TabICLv2 RMST730 risk (no re-normalization).",
+      "formula": "0.90 * M9_2_FULL16 + 0.10 * T730",
+      "role": "candidate"
+    }
+  ],
+  "panel_freezing": {
+    "allowed_panel_size": 7,
+    "fixed_before_execution": true,
+    "fixed_tabicl_weight": 0.1,
+    "no_adaptive_or_continuous_weight_optimization": true,
+    "no_additional_hyperparameter_combinations": true,
+    "no_additional_seeds": true,
+    "no_additional_subsampling_fractions": true,
+    "no_bayesian_weight_search": true,
+    "no_differential_evolution": true,
+    "no_public_leaderboard_optimization": true,
+    "no_renormalization_of_combined_scores": true,
+    "no_stacking": true,
+    "no_subgroup_specific_weights": true
+  },
+  "robustness": {
+    "clean_fitted_state_reused_across_all_scenarios": true,
+    "ensemble_weights_unchanged": true,
+    "fitted_preprocessing_unchanged": true,
+    "frozen_scenarios": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "no_member_retraining_per_stress_scenario": true,
+    "preprocessing_refit_on_stressed_validation": false,
+    "protocol_reference": "reports/m3_robustness_protocol.json",
+    "protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "pseudo_domain_adequacy_rule_source": "accepted M8C clinical pseudo-domain protocol",
+    "reconstruct_k03_and_m9_1_w10_stresses_on_identical_folds": true,
+    "report_between_member_variance_changes_under_stress": true,
+    "schedule_scenarios": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "schedule_version": "m8c4-schedule-stress-v1",
+    "stress_only_validation_features": true,
+    "training_derived_normalization_references_unchanged": true,
+    "training_outcomes_unchanged": true,
+    "verify_m9_1_reference_stresses_within_tolerance": true
+  },
+  "runtime_policy": {
+    "active_model_families": [
+      "accepted_xgboost_aft_ecog",
+      "accepted_xgboost_cox_ecog",
+      "accepted_pairwise_ranking_transfer",
+      "accepted_normalized_tabicl730_artifact_reuse"
+    ],
+    "allow_gpu_execution": false,
+    "default_parallel_workers": 1,
+    "execution_environment": "existing main local CPU Python environment (xgboost-cpu, numpy, scipy); no TabICL retraining; no isolated worker needed unless reused artifact verification",
+    "feasibility_fold": {
+      "outer_fold": 0,
+      "repeat_seed": 2027
+    },
+    "max_parallel_workers": 3,
+    "max_total_compute_threads": 6,
+    "max_workers": 3,
+    "no_deployment_promotion": true,
+    "no_kaggle_notebook_generation": true,
+    "no_kaggle_submission": true,
+    "no_model_download": true,
+    "no_runtime_package_installation": true,
+    "process_tree_memory_target_gib": 10.0,
+    "prohibited_models": [
+      "mitra",
+      "tabpfn",
+      "tabfm",
+      "tabdpt",
+      "survivalpfn",
+      "survpfn",
+      "tabicl_finetuning",
+      "tabicl_retraining"
+    ],
+    "require_feasibility_fold_before_full_scaling": true,
+    "sequential_or_worker_parallel": "configurable CPU fold/member execution within 6 threads and 10 GiB target; worker threads must be capped",
+    "xgboost_nthread": 2
+  },
+  "schema_version": "m9-2-variance-reduction-config-v1",
+  "stage_b_multi_seed": {
+    "accepted_feature_definitions": true,
+    "accepted_fold_local_preprocessing": true,
+    "accepted_objective_and_hyperparameters": true,
+    "components": [
+      "component_a_aft_ecog",
+      "component_b_xgbcox_ecog"
+    ],
+    "convergence_required": true,
+    "fixed_num_boost_round": 100,
+    "full_outer_training_partition": true,
+    "n_members": 16,
+    "no_early_stopping": true,
+    "no_outer_validation_feedback": true,
+    "no_seed_selection_or_discard_on_validation_performance": true,
+    "normalization": "per-member training-only TrainingReferenceECDF midrank from that member training-reference risk predictions; apply frozen member reference to member clean and all stress validation predictions; equal-weight average normalized member predictions per component; no re-normalization of combined scores",
+    "numerical_validity_required": true,
+    "only_changed_model_parameter": "seed",
+    "seed0_parity_tolerance": 1e-12,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "verify_seed0_against": [
+      "training_reference_scores",
+      "clean_predictions",
+      "all_13_frozen_robustness_scenario_predictions"
+    ],
+    "verify_seed0_prediction_parity": true
+  },
+  "stage_c_ranking_subsampling": {
+    "accepted_feature_definitions": true,
+    "comparable_pairs_from_subsample_only": true,
+    "feature_space": "F_SHARED_TRANSFER_V2",
+    "fraction": 0.8,
+    "model_params": {
+      "l2": 1.0,
+      "max_iter": 400
+    },
+    "n_members": 16,
+    "no_duplicate_or_fabricated_rows": true,
+    "no_validation_outcome_contamination": true,
+    "normalization": "per-member TrainingReferenceECDF midrank from member model training-subsample predictions; apply frozen member reference to member clean and all stress validation predictions; equal-weight average normalized member predictions for R16",
+    "preprocessing_fit_exclusively_on_member_subsample": true,
+    "retain_full_training_R0_matched_control": true,
+    "sampling": "deterministic patient-level subsample without replacement within event-status x M3 observed-time-stratum cells; sorted patient IDs feed deterministic RNG; reproducible and independent of CSV row order; no duplicate rows/fabricated outcomes",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "stratification": "accepted M3 strata cell (event status x observed-time stratum) from frozen development bundle; outer-training outcomes only",
+    "verify_subsampling_approximate_fraction_and_balance": true
+  },
+  "starting_checkpoint": "fbc9067ff7bfcdbfc6b7605f732bd1aa04b85b88",
+  "variance_reduction_protocol": {
+    "aggregation": "equal-weight average of normalized member predictions per component (A16, C16, R16); no member selection/discarding; no continuous weight optimization",
+    "member_seed_order": "0..15 for A16/C16; subsample seeds 0..15 for R16; full-training R0 retained as R component full control",
+    "no_additional_seed_counts_or_fractions": true,
+    "reported_stability_metrics": [
+      "between-member prediction variance (raw and normalized clean, normalized stress scenarios)",
+      "within-fold pairwise Spearman rank correlations among members",
+      "individual member clean concordance distribution",
+      "aggregated component clean/stress concordance",
+      "convergence/numerical validity",
+      "runtime and peak memory"
+    ],
+    "stress_prediction_policy": "each fitted member predicts clean, all 13 frozen robustness and all 7 schedule scenario feature matrices from the same fitted state before release; no member retraining per stress scenario"
+  }
+}
