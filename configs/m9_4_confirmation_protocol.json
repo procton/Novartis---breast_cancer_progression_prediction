@@ -1,0 +1,646 @@
+{
+  "accepted_development_reference_values": {
+    "K03_clean_primary_c_index": 0.649927529242,
+    "K03_mean_frozen_stress_c_index": 0.647185483631,
+    "K03_mean_schedule_stress_c_index": 0.6481294850005713,
+    "K03_worst_frozen_scenario": "S05d_longitudinal_absent",
+    "K03_worst_frozen_stress_c_index": 0.642222758886,
+    "K03_worst_schedule_stress_c_index": 0.645894920163,
+    "M9_1_W10_clean_primary_c_index": 0.651638516494,
+    "M9_1_W10_mean_frozen_stress_c_index": 0.648559823415,
+    "M9_1_W10_worst_frozen_stress_c_index": 0.643065124583,
+    "T730_normalized_clean_primary_c_index": 0.642519950438,
+    "note": "Accepted development evidence is historical context only; not used as confirmation thresholds or as a substitute for independent confirmation evaluation.",
+    "numerical_tolerance": 1e-12
+  },
+  "arms_length_execution": {
+    "future_full_data_refitting_requires_separate_milestone_authorization": true,
+    "m9_4a_end_to_end_prepare_authorized": true,
+    "m9_4b_execution_requires_owner_authorization_reference": true,
+    "no_confirmation_partition_evaluation": true,
+    "no_deployment_promotion": true,
+    "no_full_1146_data_refit": true,
+    "no_gpu_execution": true,
+    "no_kaggle_notebook_generation": true,
+    "no_kaggle_submission": true,
+    "no_model_search_or_hyperparameter_tuning": true
+  },
+  "confirmation_evaluation": {
+    "authorized_in_m9_4a": false,
+    "bootstrap": {
+      "clinical_trial_performance_claim_prohibited": true,
+      "common_patient_resampling_weights_across_panel_models": true,
+      "does_not_include_refitting_or_selection_uncertainty": true,
+      "fixed_prediction_conditional_uncertainty_only": true,
+      "frequencies_not_posterior_probabilities": true,
+      "method": "paired_patient_level_stratified_bootstrap_fixed_predictions",
+      "n_resamples": 2000,
+      "no_significance_claim_when_ci_includes_zero": true,
+      "paired_candidate_champion_resamples": true,
+      "resampling_unit": "USUBJID",
+      "seed": 3201,
+      "stratification": "accepted M3 event_status x five observed-time strata"
+    },
+    "frozen_robustness_reference": {
+      "ecog_scenario_ids": [
+        "K01_S_ECOG_DROPOUT",
+        "K01_S_ECOG_BASELINE_ONLY",
+        "K01_S_ECOG_FOLLOWUP_ONLY"
+      ],
+      "protocol_path": "reports/m3_robustness_protocol.json",
+      "protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "s03_scenario_id": "S03_input_ablation",
+      "zero_support_feature_audit_path": "reports/m2_feature_audit.csv",
+      "zero_support_feature_audit_sha256": "3aed24198826ba24d44c81be6f96b3ff718e44a4afebd04b10d90ef02b25cfe7"
+    },
+    "frozen_robustness_scenarios": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "primary_endpoint": {
+      "metric_reference": "lifelines.utils.concordance_index(PROGRESSDAY, -prediction, PROGRESS)",
+      "minimum_event_time_days": 99.0,
+      "mixed_within_patient_ties": "tie-aware official implementation",
+      "name": "official_registry_concordance_index_on_complete_172_patient_confirmation_partition",
+      "prediction_direction": "higher prediction means higher risk of earlier progression",
+      "single_independent_holdout_no_repeated_cv_aggregation": true
+    },
+    "reporting": {
+      "aggregate_only_no_patient_ids": true,
+      "no_official_combined_score_claim_without_trial_outcomes": true,
+      "state_bootstrap_conditional_on_frozen_predictions": true,
+      "state_registry_confirmation_not_clinical_trial_performance": true
+    },
+    "requires_separate_explicit_owner_authorization_in_m9_4b": true,
+    "schedule_stress_reference": {
+      "rules": [
+        "Construct stresses exclusively by deterministic selection or removal of existing raw longitudinal observations.",
+        "Never move observations to fictitious days, invent measurements or alter progression outcomes/main covariates.",
+        "Apply stresses identically at patient level independent of row order; evaluate clean-fitted preprocessing/models on perturbed held-out validation only without refitting.",
+        "Not claimed to reproduce hidden clinical trial assessment schedules."
+      ],
+      "scenario_definitions": [
+        {
+          "description": "Approximate 28-day cadence: retain baseline days <=0 plus at most one existing follow-up observation per patient/table in each of W28/W56/W84 closest to anchor (tie earlier day).",
+          "kind": "cadence_windows",
+          "scenario_id": "SCHED_28D_CADENCE",
+          "tables": [
+            "ECOG",
+            "VS",
+            "QS1",
+            "QS2"
+          ],
+          "windows": [
+            {
+              "anchor": 28.0,
+              "label": "W28",
+              "lower": 14.0,
+              "upper": 42.0
+            },
+            {
+              "anchor": 56.0,
+              "label": "W56",
+              "lower": 43.0,
+              "upper": 69.0
+            },
+            {
+              "anchor": 84.5,
+              "label": "W84",
+              "lower": 70.0,
+              "upper": 99.0
+            }
+          ]
+        },
+        {
+          "description": "Approximate 56-day cadence: retain baseline days <=0 plus at most one existing follow-up observation per patient/table in early [1,55] anchor 28 and late [56,99] anchor 84 (tie earlier day).",
+          "kind": "cadence_windows",
+          "scenario_id": "SCHED_56D_CADENCE",
+          "tables": [
+            "ECOG",
+            "VS",
+            "QS1",
+            "QS2"
+          ],
+          "windows": [
+            {
+              "anchor": 28.0,
+              "label": "early",
+              "lower": 1.0,
+              "upper": 55.0
+            },
+            {
+              "anchor": 84.0,
+              "label": "late",
+              "lower": 56.0,
+              "upper": 99.0
+            }
+          ]
+        },
+        {
+          "description": "Retain baseline <=0 and existing early follow-up observations in W28 [14,42]; remove all other follow-up observations.",
+          "kind": "retain_windows",
+          "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED",
+          "tables": [
+            "ECOG",
+            "VS",
+            "QS1",
+            "QS2"
+          ],
+          "windows": [
+            {
+              "label": "W28",
+              "lower": 14.0,
+              "upper": 42.0
+            }
+          ]
+        },
+        {
+          "description": "Retain baseline <=0 and existing late follow-up observations in W84 [70,99]; remove all other follow-up observations.",
+          "kind": "retain_windows",
+          "scenario_id": "SCHED_LATE_FOLLOWUP_RETAINED",
+          "tables": [
+            "ECOG",
+            "VS",
+            "QS1",
+            "QS2"
+          ],
+          "windows": [
+            {
+              "label": "W84",
+              "lower": 70.0,
+              "upper": 99.0
+            }
+          ]
+        },
+        {
+          "anchor": 50.0,
+          "description": "Retain baseline <=0 plus at most one existing follow-up observation per patient/table (ECOG, VS, QS1, QS2 treated as table-modalities) across days 1-99 closest to day 50 (tie earlier day).",
+          "kind": "one_followup",
+          "scenario_id": "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+          "tables": [
+            "ECOG",
+            "VS",
+            "QS1",
+            "QS2"
+          ]
+        },
+        {
+          "description": "Remove all existing observations in late window W84 [70,99]; retain baseline <=0 and follow-up days 1-69.",
+          "kind": "remove_window",
+          "remove_windows": [
+            {
+              "label": "W84",
+              "lower": 70.0,
+              "upper": 99.0
+            }
+          ],
+          "scenario_id": "SCHED_MISSING_LATE_FOLLOWUP",
+          "tables": [
+            "ECOG",
+            "VS",
+            "QS1",
+            "QS2"
+          ]
+        },
+        {
+          "description": "Remove all QS1 and QS2 observations (including baseline and follow-up); leave ECOG and VS untouched.",
+          "kind": "complete_qol_dropout",
+          "scenario_id": "SCHED_COMPLETE_QOL_DROPOUT",
+          "tables": [
+            "QS1",
+            "QS2"
+          ]
+        }
+      ],
+      "schedule_version": "m8c4-schedule-stress-v1",
+      "source_config_path": "configs/m8c4_temporal_harmonization.json",
+      "source_config_sha256": "23d77c605440dc88b5087f71097a66b0ead585102f92525b4cd14735a300e717"
+    },
+    "schedule_stress_scenarios": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "secondary_endpoints": [
+      "paired_c_index_delta_challenger_minus_k03",
+      "paired_patient_level_bootstrap_95_ci_delta",
+      "comparable_pair_counts",
+      "recovered_and_lost_concordant_pairs",
+      "prediction_rank_agreement",
+      "frozen_robustness_scenario_performance",
+      "schedule_stress_performance"
+    ],
+    "stress_application": {
+      "ensemble_weights_unchanged": true,
+      "fit_once_on_complete_development_and_reuse_same_fitted_state_all_scenarios": true,
+      "fitted_models_and_development_preprocessing_unchanged": true,
+      "no_retraining_per_stress_scenario": true,
+      "outcomes_never_used_to_construct_stress_features": true,
+      "training_normalization_reference_unchanged": true,
+      "validation_confirmation_features_only": true
+    },
+    "subgroup_adequacy": {
+      "accepted_m3_s06_rule": true,
+      "censored_min": 30,
+      "events_min": 30,
+      "n_patients_min": 100,
+      "require_positive_comparable_pairs": true,
+      "sparse_or_inadequate_subgroups_descriptive_only_no_promotion_criterion": true
+    }
+  },
+  "date": "2026-12-24",
+  "development_search_status": {
+    "automatic_promotion_of_any_prior_candidate": false,
+    "challenger_selection_rationale": "M9.1 fixed W10 was selected for independent confirmation because of development-fold consistency and lower operational complexity, not because it passed original M9.1 screening thresholds.",
+    "closed": true,
+    "negative_screening_decisions_preserved": {
+      "M9.1": "RETAIN_K03_NO_CANDIDATE_MEETS_PREDECLARED_ROUTE",
+      "M9.2": "RETAIN_K03_NO_CANDIDATE_MEETS_PREDECLARED_ROUTE",
+      "M9.3": "RETAIN_K03_NO_CANDIDATE_MEETS_PREDECLARED_ROUTE"
+    },
+    "no_additional_model_search_authorized": true,
+    "no_other_candidate_authorized": true
+  },
+  "expected_m9_4a_deliverables": {
+    "candidate_lock": "reports/m9_4_candidate_lock.json",
+    "config": "configs/m9_4_confirmation_protocol.json",
+    "confirmation_readiness": "reports/m9_4_confirmation_readiness.json",
+    "reference_split_manifest": "reports/m9_4_reference_split_manifest.json",
+    "report_markdown": "reports/M9_4A_independent_confirmation_protocol.md"
+  },
+  "expected_m9_4b_reports": {
+    "evaluation_json": "reports/m9_4_confirmation_evaluation.json",
+    "evaluation_markdown": "reports/M9_4B_confirmation_evaluation.md"
+  },
+  "integrity_requirements": {
+    "committed_reports_aggregate_only_no_patient_ids": true,
+    "confirmation_partition_untouched_in_m9_4a": true,
+    "no_adaptive_optimization_or_weight_search": true,
+    "no_confirmation_features_or_outcomes_for_fit_preprocessing_normalization_selection": true,
+    "no_confirmation_scoring_in_m9_4a": true,
+    "no_hidden_test_access": true,
+    "no_new_hyperparameters": true,
+    "no_outer_fold_model_averaging": true,
+    "patient_level_predictions_reference_scores_and_execution_artifacts_only_in_ignored_artifacts_m9_4": true,
+    "preserve_19_raw_csv_files": true,
+    "preserve_accepted_m3_partition_and_fingerprints": true,
+    "preserve_k01_k02_k03_configs_notebooks": true,
+    "preserve_m1_m9_3_evidence": true,
+    "preserve_m8a_m8b_artifacts_checkpoints_isolated_env": true,
+    "preserved_artifact_sha256": {
+      "configs/k01_calibration.json": "3c86388f0f9255187c39737cbbe47a77556acb8638ccf935d02916dc6ab5b950",
+      "configs/k02_calibration.json": "abd2974e01620c549d9ef536d6a8b607a7936a4ee72af597749ae7be6ccc650d",
+      "configs/k03_calibration.json": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "configs/m3_validation.json": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "configs/m7_domain_generalization.json": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+      "configs/m8a_foundation_models.json": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+      "configs/m8c4_temporal_harmonization.json": "23d77c605440dc88b5087f71097a66b0ead585102f92525b4cd14735a300e717",
+      "configs/m9_2_variance_reduction.json": "844c92ae7aabe599899f6a97e6dedd5979c8eea4eda36593bf4453a5068212dd",
+      "configs/m9_3_complementary_survival.json": "03f58d538fb8d66907ee5dfcfcb8cd0b132faf4eceb8c79649495acf18958ef0",
+      "configs/m9_ensemble_research.json": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+      "experiments/local/m8a/checkpoints/tabicl-regressor-v2-20260212.ckpt": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+      "notebooks/k01_ecog_calibration.ipynb": "7c64c497271d9f5069148ff85de5375b0e73bd85b48f90a8aabf408d9016f82f",
+      "notebooks/k02_xgb_aft_ecog.ipynb": "589375af9602de014bd8bad66b64fe6989c0cf55200630e818924a38f46184ef",
+      "notebooks/k03_three_family_ensemble.ipynb": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+      "reports/M9_1_robust_ensemble_research.md": "73bf0215edfe6d3717beb1a3dfe3c513d4185254f771180df66033b429c39fcb",
+      "reports/M9_2_variance_reduced_survival_ensemble.md": "22774f8b9779af3e24de55ec75997eae98cdd8ac8d1b9843bbacf0aab583c089",
+      "reports/M9_3_complementary_survival_models.md": "fd32858d1d4f162f990b2029cdb6955c06052de3e61523108dcc3ff30da4a01d",
+      "reports/k03_fixed_config_cv.json": "d76f329531ffbf1bdd511b07e8664490ec2dfde199dbb5c673713d70ed002e5b",
+      "reports/k03_robustness_results.json": "cfea3b8e8bce864725ecf069c33ed35475dc181686ddd91a9ae080fe37c5e63e",
+      "reports/m2_feature_audit.csv": "3aed24198826ba24d44c81be6f96b3ff718e44a4afebd04b10d90ef02b25cfe7",
+      "reports/m3_confirmation_partition_summary.json": "1fa600950721cacdd8ffb984a3f4efaa7ad971f8ced84ccc76def36486da6af7",
+      "reports/m3_fold_manifest.json": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+      "reports/m3_robustness_protocol.json": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "reports/m7_cv_results.json": "455f3eaf373e1a60241240c8cf42b3ee7653a6c2eec60c2241aaccfbc16a9962",
+      "reports/m8a_cv_results.json": "f6ff975c10242251d0fb624ea4330b95dae4fd6bfa44756a8ca1b7005ef05f07",
+      "reports/m8a_robustness_results.json": "e2f13d78ebd100a7bda0a3252be5e8098c94a08702f2672a3a0d62c0bb1ece1f",
+      "reports/m9_2_candidate_comparison.csv": "c73f15f43b678df7cc43fae838670bc82bca479ff0e2f06042d7b298c3ad47e1",
+      "reports/m9_3_adapter_verification.json": "5dd161a81aed37589cd28c0c38972912dd6c565c80942278059b8e7175b014d4",
+      "reports/m9_3_candidate_comparison.csv": "e0b983634118529f645584c73ecd25bfc4a06ca87c16b8650d0f0c5a1613c385",
+      "reports/m9_3_cv_results.json": "a7a6d12f87b57f8ee5b7fc26a987d570fa35781b6379677d3729de5ff5ee74e1",
+      "reports/m9_3_robustness_results.json": "3eeecd54d8c531d86247cde6c7fcd55bd810467e7e7b8402938eace68790b9d5",
+      "reports/m9_3_schedule_robustness.json": "16eec9cb0aa70ff64c896b99c1bdee2a3692736ed9011346e74b134853f3e2c2",
+      "reports/m9_candidate_comparison.csv": "062a4505b75d9c6bb888f21686a9b874182935785d6d6bd32cc687abc6b86dab",
+      "reports/m9_component_registry.json": "8c57321c8888a21ce2fc62581cb4cd18326222c0ddabc6c71477f22e85fe564e",
+      "reports/m9_ensemble_cv_results.json": "a2fee9dca3d75b0d50dcb01d32dd742f7b076d6ff0f0de77f164a80bec8af125",
+      "reports/m9_reference_normalization.json": "bf4c16c3cfbe4e2785d229072563afd392bb7c18fd567f149f016930c5980592",
+      "reports/m9_robustness_results.json": "7efc2a4ba4e2998d1a6798a35b00e48468249310cdf5cd32df0d874001bc558f",
+      "reports/m9_schedule_robustness.json": "1a0473d3570fabbb641cd1eb72a321d3f55a60f3594555111f842b3afcdab8cf"
+    },
+    "raw_csv_files_sha256": {
+      "data/sample_submission.csv": "9b085d6d0f69310aea4b991ed068af35467326d1171739921577c5e262bc9f4a",
+      "data/test.csv": "7fc0c67c79cfb51fb8d8374fc09b0151d2ddd64b18760a6b42856a7dd5bc40c9",
+      "data/test/ECG.csv": "f50fba33b2bce7285dc025b010880cc5270324beaf4d75f88288101f33f2be3b",
+      "data/test/ECOG.csv": "7bf89f3d9583b52ce1f2a0fe885ff04fc5ed0126845e456fd130e73cd68ccf80",
+      "data/test/PriorMED.csv": "b64d1bce996b56815aa7ab0c8fad13148afaf37583746c3efb08224c7e90e3c5",
+      "data/test/PriorRAD.csv": "ce7367c6e8966c2339ab309bc44d2dd2bc763702c7720173b7b9f4967af5a223",
+      "data/test/PriorSUR.csv": "a26689c853a180c5b3690ba0e031c7dbf86dc02bd26745fe72088716b9401ee4",
+      "data/test/QS1.csv": "2fe32e4bc725ffaf2a935f44b547354c42b13c881b75edca4f1632d8e3a73aae",
+      "data/test/QS2.csv": "72ddf5e6c6a8fbdeb86c54308f5489899a0be556dc5b10661359a6d1f707de6a",
+      "data/test/VS.csv": "277ca1169a78fb0a66f811caecb6743ab62c5ac694238e12202314128fffaac5",
+      "data/train.csv": "8fce58d206ac941ffbcfe4f69ad238b66d10d3f4fc79c36039fd457dbf98ef56",
+      "data/train/ECG.csv": "0193c52418ffa381ff161a1ee263689386eb038ccccdf65a2ce09852b1342772",
+      "data/train/ECOG.csv": "a20716377bd8ae813aaa6369cc09aa7032bf793400220699e6952c9a9106642e",
+      "data/train/PriorMED.csv": "425d19dcfef6ef94d63499460e4730479c611e77a4a20db5759b04f06b19022d",
+      "data/train/PriorRAD.csv": "3da4a3c61bcd38ab2fa4cebeef14728ac3642e27e0dcf5573a5abe53892a4746",
+      "data/train/PriorSUR.csv": "18cb2bd4e233d0ffe4e315cb0593536d5c65b86c5723374e50e9d20aea20e50b",
+      "data/train/QS1.csv": "789b95703a738f657231423540a9542b68e79a0b94b74db8663118aceeca083f",
+      "data/train/QS2.csv": "d2b7b70f413250ce87d7ea21839b1219839b3b7a0777ac28747634559c39a274",
+      "data/train/VS.csv": "6ac931bf1a38c4134df9349fee93f1d74fb75200600a3037aa03b05702924613"
+    }
+  },
+  "irreversible_access_safeguards": {
+    "access_marker_path": "artifacts/m9_4/confirmation_execution/confirmation_access_marker.json",
+    "execute_confirmation_stage": {
+      "access_marker_written_immediately_after_targets_opened": true,
+      "authorized_in_m9_4a": false,
+      "expected_command": ".venv/bin/python scripts/run_m9_4_execute_confirmation.py --protocol configs/m9_4_confirmation_protocol.json --expected-protocol-sha256 <LOCKED_PROTOCOL_SHA256>",
+      "fit_models_development_only": true,
+      "freeze_and_checksum_all_prediction_artifacts_before_opening_targets": true,
+      "generate_and_persist_clean_and_stressed_confirmation_predictions_before_opening_targets": true,
+      "immutable_evaluation_receipt": true,
+      "mark_confirmation_partition_accessed": true,
+      "no_modified_candidate_or_repeated_tuning_against_confirmation_outcomes": true,
+      "required_env_vars": {
+        "authorization_flag": "M9_4_CONFIRMATION_AUTHORIZED",
+        "authorization_reference": "M9_4_AUTHORIZATION_REFERENCE",
+        "locked_protocol_sha256": "M9_4_LOCKED_PROTOCOL_SHA256",
+        "required_flag_value": "1"
+      },
+      "requires_explicit_owner_authorization": true,
+      "score_locked_panel_in_one_predeclared_batch": true,
+      "subsequent_exact_reproduction_verification_only": true,
+      "verify_locked_protocol_hash_before_any_execution": true
+    },
+    "no_confirmation_scoring_authorized_now": true,
+    "prediction_artifact_root": "artifacts/m9_4/confirmation_execution",
+    "prepare_stage": {
+      "authorized_in_m9_4a": true,
+      "commit_and_push_locked_protocol_before_confirmation_scoring": true,
+      "must_not_evaluate_confirmation_outcomes": true,
+      "must_not_load_confirmation_features_for_fitting": true
+    },
+    "private_artifacts_root": "artifacts/m9_4",
+    "receipt_path": "artifacts/m9_4/confirmation_execution/evaluation_receipt.json",
+    "two_stages": [
+      "PREPARE",
+      "EXECUTE_CONFIRMATION"
+    ]
+  },
+  "milestone": "M9.4A",
+  "mission": "Lock the two-model independent confirmation panel and predeclared evaluation protocol; prepare development-only production-equivalent fitting, 3-fold development cross-fitted TabICLv2 normalization, and irreversible confirmation access gates. No confirmation features or outcomes are used for fitting, preprocessing, normalization, selection or scoring in M9.4A.",
+  "owner_reported_external_evaluation": {
+    "K03_public_leaderboard_rank": 2068,
+    "K03_public_score": 0.7,
+    "note": "Owner-reported public leaderboard values remain supplementary only and are never used for tuning, model selection or protocol changes.",
+    "status": "supplementary_external_evidence_only_not_tuning_oracle"
+  },
+  "panel_candidates": [
+    {
+      "candidate_id": "CTRL_K03",
+      "candidate_type": "accepted_k03_architecture",
+      "component_m7_ids": {
+        "component_a_aft_ecog": "REF_K02_AFT_ECOG_CLEAN",
+        "component_b_xgbcox_ecog": "M7_XGBCOX_ECOG_CLEAN",
+        "component_c_rank_transfer": "M7_RANK_TRANSFER_CLEAN"
+      },
+      "component_order": [
+        "component_a_aft_ecog",
+        "component_b_xgbcox_ecog",
+        "component_c_rank_transfer"
+      ],
+      "component_weights": {
+        "component_a_aft_ecog": 0.3333333333333333,
+        "component_b_xgbcox_ecog": 0.3333333333333333,
+        "component_c_rank_transfer": 0.3333333333333333
+      },
+      "description": "Unchanged accepted K03 ENS_K02_XGBCOX_RANK architecture: equal-weight ECDF-normalized average of REF_K02_AFT_ECOG_CLEAN, M7_XGBCOX_ECOG_CLEAN and M7_RANK_TRANSFER_CLEAN.",
+      "formula": "K03",
+      "normalization": {
+        "fitted_exclusively_on_authorized_development_only": true,
+        "formula": "F(r) = (count(ref < r) + 0.5*count(ref == r)) / n_ref",
+        "method": "training_reference_empirical_cdf_midrank",
+        "no_second_normalization_of_combined_score": true,
+        "reference_partition": "complete frozen 974-patient development partition per component"
+      },
+      "outer_fold_model_averaging_prohibited": true,
+      "production_fit_partition": "complete_frozen_974_development_partition",
+      "role": "default_deployment_champion_control",
+      "screening_or_promotion_eligible": false,
+      "source_config_path": "configs/k03_calibration.json",
+      "source_config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4"
+    },
+    {
+      "candidate_id": "CHALLENGER_M9_1_W10",
+      "candidate_type": "fixed_k03_tabicl730_ensemble",
+      "description": "Unchanged accepted M9.1 fixed W10 ensemble: 90% K03 normalized score plus 10% normalized TabICLv2 RMST730 compact E8 score using the frozen 974-patient cross-fitted training-only ECDF reference.",
+      "formula": "0.90 * K03 + 0.10 * T730",
+      "k03_source": "CTRL_K03",
+      "k03_weight": 0.9,
+      "normalization": {
+        "challenger_formula_applied_after_separate_normalization": true,
+        "k03": "unchanged accepted K03 component training-reference ECDF normalization",
+        "no_second_normalization_of_combined_challenger_score": true,
+        "tabicl730": "training-reference ECDF midrank fitted on complete 974-patient cross-fitted development reference predictions, frozen before confirmation inference"
+      },
+      "outer_fold_model_averaging_prohibited": true,
+      "production_fit_partition": "complete_frozen_974_development_partition",
+      "role": "locked_confirmation_challenger",
+      "screening_or_promotion_eligible": true,
+      "t730_weight": 0.1,
+      "tabicl_component": {
+        "accepted_cv_results_path": "reports/m8a_cv_results.json",
+        "accepted_cv_results_sha256": "f6ff975c10242251d0fb624ea4330b95dae4fd6bfa44756a8ca1b7005ef05f07",
+        "accepted_m9_1_reference_normalization_path": "reports/m9_reference_normalization.json",
+        "accepted_m9_1_reference_normalization_sha256": "bf4c16c3cfbe4e2785d229072563afd392bb7c18fd567f149f016930c5980592",
+        "accepted_m9_1_reference_results_path": "reports/m9_ensemble_cv_results.json",
+        "accepted_m9_1_reference_results_sha256": "a2fee9dca3d75b0d50dcb01d32dd742f7b076d6ff0f0de77f164a80bec8af125",
+        "accepted_robustness_results_path": "reports/m8a_robustness_results.json",
+        "accepted_robustness_results_sha256": "e2f13d78ebd100a7bda0a3252be5e8098c94a08702f2672a3a0d62c0bb1ece1f",
+        "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+        "checkpoint_path": "experiments/local/m8a/checkpoints/tabicl-regressor-v2-20260212.ckpt",
+        "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+        "clipping": "never_clip_pseudo_observations",
+        "compact_blocks": [
+          "clinical_baseline",
+          "ecog"
+        ],
+        "feature_representation": "compact_encoded",
+        "isolated_worker": {
+          "device": "cpu",
+          "max_parallel_workers": 1,
+          "no_download": true,
+          "no_gpu": true,
+          "no_runtime_package_installation": true,
+          "venv_python": "experiments/local/m8a/venv/bin/python",
+          "worker_script": "src/novartis_pfs/m8a/foundation_worker.py"
+        },
+        "model_config": {
+          "allow_auto_download": false,
+          "batch_size": 8,
+          "checkpoint_filename": "tabicl-regressor-v2-20260212.ckpt",
+          "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+          "device": "cpu",
+          "kv_cache": false,
+          "memory_budget_mb": 1024,
+          "n_estimators": 8,
+          "outlier_threshold": 4.0,
+          "random_state": 0,
+          "use_amp": false
+        },
+        "model_kind": "tabicl",
+        "pseudo_formula": "pseudo_i = n * RMST_full(730) - (n - 1) * RMST_without_i(730)",
+        "pseudo_horizon_days": 730,
+        "pseudo_target_method": "kaplan_meier_jackknife_pseudo_observation_restricted_mean_survival_time",
+        "raw_feature_count": 30,
+        "risk_conversion": "neg_predicted_pseudo_rmst",
+        "risk_direction": "higher_means_higher_progression_risk",
+        "source_config_path": "configs/m8a_foundation_models.json",
+        "source_config_sha256": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+        "support_policy": {
+          "horizon_must_be_strictly_positive": true,
+          "if_unsupported": "fail_loudly_no_substitution_no_clipping",
+          "min_at_risk_at_horizon": 50,
+          "min_observed_events_at_or_before_horizon": 20
+        }
+      }
+    }
+  ],
+  "partition_contract": {
+    "confirmation_censored": 81,
+    "confirmation_events": 91,
+    "confirmation_fallback_applied": false,
+    "confirmation_features_or_outcomes_prohibited_for_fitting_preprocessing_normalization_selection_or_protocol_changes": true,
+    "confirmation_membership_fingerprint": "d91d2c9d56883419ff0a9f81347608498a57df15bb07ec946a118b62ed40dc5e",
+    "confirmation_partition_size": 172,
+    "confirmation_performance_evaluation_authorized_in_m9_4a": false,
+    "confirmation_seed": 2030,
+    "development_censored": 459,
+    "development_events": 515,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_partition_size": 974,
+    "do_not_regenerate_or_modify_partition": true,
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_confirmation_summary_path": "reports/m3_confirmation_partition_summary.json",
+    "m3_confirmation_summary_sha256": "1fa600950721cacdd8ffb984a3f4efaa7ad971f8ced84ccc76def36486da6af7",
+    "m3_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "trusted_membership_reconstruction_only_for_identity_verification": true
+  },
+  "production_fitting": {
+    "challenger_aggregation": {
+      "both_components_normalized_before_combination": true,
+      "formula": "CHALLENGER_M9_1_W10 = 0.90 * K03 + 0.10 * T730_normalized",
+      "k03_weight": 0.9,
+      "no_combined_score_renormalization": true,
+      "t730_weight": 0.1
+    },
+    "fit_outer_fold_models_or_average_prohibited": true,
+    "fit_partition": "complete_frozen_974_development_partition",
+    "k03": {
+      "all_accepted_component_configs_and_preprocessing_semantics_preserved": true,
+      "component_training_reference_ecdf_from_development_only": true,
+      "config_path": "configs/k03_calibration.json",
+      "config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "confirmation_partition_used_for_fit_or_normalization": false,
+      "equal_weight_aggregation": true,
+      "fit_complete_development_partition": true
+    },
+    "tabicl730": {
+      "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+      "confirmation_features_or_outcomes_used_for_fit_or_normalization": false,
+      "fit_complete_development_partition_context": true,
+      "model_context_count": 974,
+      "no_patient_targets_in_query_context": true,
+      "preprocessing": {
+        "constant_tolerance": 1e-12,
+        "min_encoded_support": 5,
+        "min_raw_support": 5,
+        "scale": true,
+        "version": "m5-preprocessing-v1",
+        "winsorize_quantiles": null
+      },
+      "pseudo_targets_from_complete_development_outcomes_only": true,
+      "source_config_path": "configs/m8a_foundation_models.json",
+      "source_config_sha256": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+      "support_checked_on_complete_development_partition": true
+    }
+  },
+  "prohibited_panel_members": [
+    "M9.3 CatBoost/RSF/ExtraTrees complementary ensembles",
+    "M9.2 bagged 16-seed models",
+    "M9.2 16-member ranked subsample ensembles",
+    "TabICL RMST1095 component",
+    "any alternative weight or additional candidate"
+  ],
+  "recommendation_rule": {
+    "default_deployment_champion": "CTRL_K03",
+    "does_not_revise_accepted_development_screening_decisions": true,
+    "if_criteria_not_met_recommend": "RETAIN_K03",
+    "inconclusive_result_reporting": "Report explicitly when the bootstrap 95% CI includes zero for a criteria-met result, or when the CI does not exclude the +0.003 clean-delta threshold for a criteria-not-met result; recommendation remains governed by the prospective criteria and requires Architect/Owner review.",
+    "material_contradictory_schedule_pattern_definition": "mean schedule-stress delta vs K03 below -0.002 or worst schedule-stress delta vs K03 below -0.003",
+    "no_automatic_promotion": true,
+    "prospective_engineering_criteria_not_statistical_guarantees": true,
+    "recommend_challenger_if_all": {
+      "confirmation_clean_c_index_delta_vs_k03_min": 0.003,
+      "mean_frozen_robustness_delta_vs_k03_min": -0.002,
+      "mean_schedule_stress_delta_vs_k03_min": -0.002,
+      "worst_frozen_robustness_delta_vs_k03_min": -0.002,
+      "worst_schedule_stress_delta_vs_k03_min": -0.003
+    },
+    "report_paired_ci_and_uncertainty": true,
+    "significance_claim_prohibited_if_ci_includes_zero": true
+  },
+  "reference_normalization": {
+    "confirmation_prediction_distribution_used_for_normalization_prohibited": true,
+    "exactly_one_reference_prediction_per_development_patient": true,
+    "formula": "F(r) = (count(ref < r) + 0.5*count(ref == r)) / n_ref",
+    "freeze_before_confirmation_inference": true,
+    "heldout_reference_patient_context_exclusion": true,
+    "method": "training_reference_empirical_cdf_midrank",
+    "reference_scores_persisted_only_in_ignored_private_artifacts": true,
+    "reference_size": 974,
+    "reference_split": {
+      "assignment_method": "within_stratum_sha256_rank_round_robin",
+      "do_not_modify_m3_validation_config": true,
+      "fallback": "event_status_only",
+      "fallback_trigger": "any nonempty time-stratum cell has count below folds (3)",
+      "folds": 3,
+      "minimum_cell_count": 3,
+      "new_reference_split_configuration": true,
+      "partition": "complete_frozen_974_development_partition",
+      "ranking_algorithm": "within_stratum_sha256_hex_ascending_tie_break_USUBJID_ascending",
+      "ranking_template": "{reference_seed}:reference:{USUBJID}",
+      "seed": 2031,
+      "stratify_by": "event_status_x_time_strata",
+      "use_accepted_m3_strata_definitions": true
+    },
+    "scope": "TabICLv2 RMST730 component only; K03 preserves its own accepted per-component development-reference ECDFs",
+    "self_target_exposure_prohibited": true,
+    "steps": [
+      "For each of the 3 locked reference folds, fit M5 preprocessing on reference-training development patients only.",
+      "Construct Kaplan-Meier jackknife RMST730 pseudo targets from reference-training outcomes only.",
+      "Fit accepted TabICLv2 RMST730 compact model on reference-training encoded features and pseudo targets, and predict held-out reference-validation patients without including their own targets in context.",
+      "Collect exactly one held-out reference prediction per development patient across the three folds.",
+      "Fit the accepted midrank ECDF on the complete 974-patient cross-fitted reference distribution and freeze it before confirmation inference."
+    ]
+  },
+  "schema_version": "m9-4-confirmation-protocol-config-v1",
+  "starting_checkpoint": "49f6bd1803a7195dd2b1582f7f1d4869ca697c56"
+}

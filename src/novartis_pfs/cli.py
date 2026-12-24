@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -207,6 +208,27 @@ def _build_parser() -> argparse.ArgumentParser:
     m7_parser.add_argument("--reports-dir", default="reports")
     m7_parser.add_argument("--config", default="configs/m7_domain_generalization.json")
     m7_parser.add_argument("--artifacts-root", default=None)
+
+    m94_prepare_parser = subparsers.add_parser(
+        "m9-4-prepare",
+        help="M9.4A PREPARE: verify/lock confirmation protocol, candidate lock and development-only reference normalization.",
+    )
+    m94_prepare_parser.add_argument("--data-root", default="data")
+    m94_prepare_parser.add_argument("--protocol", default="configs/m9_4_confirmation_protocol.json")
+    m94_prepare_parser.add_argument("--reports-dir", default="reports")
+    m94_prepare_parser.add_argument("--artifacts-root", default=None)
+    m94_prepare_parser.add_argument("--force-recompute-reference", action="store_true")
+
+    m94_execute_parser = subparsers.add_parser(
+        "m9-4-execute-confirmation",
+        help="M9.4B EXECUTE_CONFIRMATION (requires separate explicit Owner authorization and locked protocol hash).",
+    )
+    m94_execute_parser.add_argument("--data-root", default="data")
+    m94_execute_parser.add_argument("--protocol", default="configs/m9_4_confirmation_protocol.json")
+    m94_execute_parser.add_argument("--expected-protocol-sha256", default=None)
+    m94_execute_parser.add_argument("--output-root", default=None)
+    m94_execute_parser.add_argument("--reports-dir", default="reports")
+    m94_execute_parser.add_argument("--verify-only", action="store_true")
 
     m8b_import_parser = subparsers.add_parser(
         "m8b-import-results",
@@ -464,6 +486,92 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 1
         print("M8B research result bundle imported successfully:")
         print(json.dumps(result["summary"], indent=2, sort_keys=True))
+        return 0
+    if args.command == "m9-4-prepare":
+        import json
+
+        from .m9_4.protocol import prepare_m9_4a_reports
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        result = prepare_m9_4a_reports(
+            data_root=args.data_root,
+            config_path=args.protocol,
+            artifacts_root=args.artifacts_root,
+            force_recompute_reference=bool(args.force_recompute_reference),
+            reports_dir=args.reports_dir,
+        )
+        print(
+            json.dumps(
+                {
+                    "status": "PASS",
+                    "stage": "PREPARE",
+                    "protocol_config_sha256": result["readiness"]["protocol_config_sha256"],
+                    "panel_lock_sha256": result["candidate_lock"]["panel_lock_sha256"],
+                    "candidate_lock_hashes": result["candidate_lock"]["candidate_lock_hashes"],
+                    "reference_split_fingerprint": result["reference_manifest"]["reference_split"]["overall_fingerprint"],
+                    "confirmation_scoring_executed": False,
+                    "deliverables": result["paths"],
+                },
+                indent=2,
+                sort_keys=True,
+            )
+        )
+        return 0
+    if args.command == "m9-4-execute-confirmation":
+        import json
+
+        from .m9_4.config import M94ConfigError, load_m9_4_config
+        from .m9_4.evaluation import (
+            M94AuthorizationError,
+            M94ConfirmationAccessError,
+            execute_confirmation_evaluation,
+            require_confirmation_authorization,
+        )
+        from .m9_4.pipeline import build_m94_context
+
+        limits = RuntimeLimits.from_env()
+        apply_thread_caps(limits)
+        try:
+            _config, config_sha, _specs = load_m9_4_config(args.protocol)
+            require_confirmation_authorization(
+                config_sha,
+                expected_protocol_sha256=args.expected_protocol_sha256,
+                env=os.environ,
+            )
+        except (M94ConfigError, M94AuthorizationError) as exc:
+            print(f"M9.4 EXECUTE_CONFIRMATION refused: {exc}")
+            return 3
+        try:
+            ctx = build_m94_context(data_root=args.data_root, config_path=args.protocol, artifacts_root=None)
+            result = execute_confirmation_evaluation(
+                ctx,
+                authorization_env=os.environ,
+                expected_protocol_sha256=args.expected_protocol_sha256,
+                output_root=args.output_root,
+                reports_dir=args.reports_dir,
+                verify_only=bool(args.verify_only),
+            )
+        except M94ConfirmationAccessError as exc:
+            print(f"M9.4 EXECUTE_CONFIRMATION failed: {exc}")
+            return 4
+        scoring = result["scoring"]
+        receipt = result.get("receipt") or result.get("receipt_verified")
+        print(
+            json.dumps(
+                {
+                    "status": result["status"],
+                    "protocol_config_sha256": config_sha,
+                    "recommendation": scoring["recommendation"]["recommendation"],
+                    "criteria_met": scoring["recommendation"]["criteria_met"],
+                    "inconclusive": scoring["recommendation"]["inconclusive"],
+                    "clean_delta_challenger_minus_k03": scoring["primary_endpoint"]["delta_challenger_minus_k03"],
+                    "receipt_checksum_sha256": receipt.get("receipt_checksum_sha256") if receipt else None,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+        )
         return 0
     if args.command == "m7-campaign":
         from .modeling.m7_runner import run_m7_campaign
