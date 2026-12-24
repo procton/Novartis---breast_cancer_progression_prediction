@@ -1,0 +1,726 @@
+{
+  "bootstrap": {
+    "matched_weighted_vs_uniform_pairs": [
+      {
+        "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+        "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H14"
+      },
+      {
+        "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+        "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H28"
+      },
+      {
+        "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+        "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H56"
+      },
+      {
+        "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+        "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H14"
+      },
+      {
+        "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+        "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H28"
+      },
+      {
+        "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+        "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H56"
+      },
+      {
+        "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+        "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H14"
+      },
+      {
+        "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+        "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H28"
+      },
+      {
+        "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+        "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H56"
+      },
+      {
+        "uniform_reference": "M8C3_TRANSFER_XGBRANK_UNIFORM",
+        "weighted_candidate": "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28"
+      }
+    ],
+    "n_resamples": 2000,
+    "note": "Paired patient-level bootstrap B=2000 seed=3201 on fixed OOF predictions common weights; frequencies not posterior probabilities.",
+    "primary_reference": "REF_K03_THREE_FAMILY_ENSEMBLE",
+    "reference_models": [
+      "REF_K03_THREE_FAMILY_ENSEMBLE",
+      "REF_K02_AFT_XGB_ECOG_FIXED",
+      "REF_M7_RANK_TRANSFER_CLEAN"
+    ],
+    "seed": 3201
+  },
+  "candidates": [
+    {
+      "candidate_id": "REF_K03_THREE_FAMILY_ENSEMBLE",
+      "description": "Immutable K03 reference ENS_K02_XGBCOX_RANK reconstructed exactly from accepted M7 component checkpoints (ECDF midrank, equal 1/3 weights).",
+      "family": "three_family_ensemble",
+      "feature_representation": "mixed_three_family",
+      "m7_component_candidates": [
+        "REF_K02_AFT_ECOG_CLEAN",
+        "M7_XGBCOX_ECOG_CLEAN",
+        "M7_RANK_TRANSFER_CLEAN"
+      ],
+      "model_kind": "k03_ensemble_from_m7_components",
+      "prior_mode": "not_applicable",
+      "role": "reference",
+      "source": "k03_ensemble_from_m7_components",
+      "stage": "reference"
+    },
+    {
+      "candidate_id": "REF_K02_AFT_XGB_ECOG_FIXED",
+      "description": "Existing K02 fixed XGBoost AFT reference reclaimed from accepted M7 checkpoints.",
+      "family": "xgboost_aft",
+      "feature_representation": "compact_clinical",
+      "m7_candidate_id": "REF_K02_AFT_ECOG_CLEAN",
+      "model_kind": "xgboost_aft",
+      "prior_mode": "none",
+      "role": "reference",
+      "source": "m7_checkpoint_reuse",
+      "stage": "reference"
+    },
+    {
+      "candidate_id": "REF_M7_RANK_TRANSFER_CLEAN",
+      "description": "Accepted M7 uniform-weight linear transfer ranking component CLAIM (l2=1.0, fixed config) reclaimed unchanged from accepted M7 checkpoints.",
+      "family": "pairwise_ranking",
+      "feature_representation": "transfer_shared",
+      "m7_candidate_id": "M7_RANK_TRANSFER_CLEAN",
+      "model_kind": "m7_pairwise_ranking_checkpoint_reuse",
+      "prior_mode": "none",
+      "role": "reference",
+      "source": "m7_checkpoint_reuse",
+      "stage": "reference"
+    },
+    {
+      "H_days": null,
+      "candidate_id": "M8C3_COMPACT_RANK_UNIFORM",
+      "description": "Compact linear survival ranking with exact uniform official-convention pair weights; matched feature representation and inner-CV l2 grid.",
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "compact_clinical",
+      "grid_name": "linear_ranking_grid",
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uniform",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 14,
+      "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H14",
+      "description": "Compact linear survival ranking with uncertainty-aware gap-saturating weights H=14 days; matched feature representation and inner-CV l2 grid.",
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "compact_clinical",
+      "grid_name": "linear_ranking_grid",
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 28,
+      "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H28",
+      "description": "Compact linear survival ranking with uncertainty-aware gap-saturating weights H=28 days; matched feature representation and inner-CV l2 grid.",
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "compact_clinical",
+      "grid_name": "linear_ranking_grid",
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 56,
+      "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H56",
+      "description": "Compact linear survival ranking with uncertainty-aware gap-saturating weights H=56 days; matched feature representation and inner-CV l2 grid.",
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "compact_clinical",
+      "grid_name": "linear_ranking_grid",
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": null,
+      "candidate_id": "M8C3_TRANSFER_RANK_UNIFORM",
+      "description": "Transfer linear survival ranking with exact uniform official-convention pair weights; matched feature representation and inner-CV l2 grid.",
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "transfer_shared",
+      "grid_name": "linear_ranking_grid",
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uniform",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 14,
+      "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H14",
+      "description": "Transfer linear survival ranking with uncertainty-aware gap-saturating weights H=14 days; matched feature representation and inner-CV l2 grid.",
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "transfer_shared",
+      "grid_name": "linear_ranking_grid",
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 28,
+      "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H28",
+      "description": "Transfer linear survival ranking with uncertainty-aware gap-saturating weights H=28 days; matched feature representation and inner-CV l2 grid.",
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "transfer_shared",
+      "grid_name": "linear_ranking_grid",
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 56,
+      "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H56",
+      "description": "Transfer linear survival ranking with uncertainty-aware gap-saturating weights H=56 days; matched feature representation and inner-CV l2 grid.",
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "transfer_shared",
+      "grid_name": "linear_ranking_grid",
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": null,
+      "candidate_id": "M8C3_COMPACT_XGBRANK_UNIFORM",
+      "description": "Shallow regularized XGBoost custom survival ranking (Compact representation) with exact uniform pair weights; fixed predeclared tree/boosting budget.",
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "compact_clinical",
+      "grid_name": "xgboost_custom_ranking_fixed_grid",
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uniform",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 14,
+      "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H14",
+      "description": "Shallow regularized XGBoost custom survival ranking (Compact representation) with uncertainty-aware pair weights H=14 days; fixed predeclared tree/boosting budget.",
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "compact_clinical",
+      "grid_name": "xgboost_custom_ranking_fixed_grid",
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 28,
+      "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H28",
+      "description": "Shallow regularized XGBoost custom survival ranking (Compact representation) with uncertainty-aware pair weights H=28 days; fixed predeclared tree/boosting budget.",
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "compact_clinical",
+      "grid_name": "xgboost_custom_ranking_fixed_grid",
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 56,
+      "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H56",
+      "description": "Shallow regularized XGBoost custom survival ranking (Compact representation) with uncertainty-aware pair weights H=56 days; fixed predeclared tree/boosting budget.",
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "compact_clinical",
+      "grid_name": "xgboost_custom_ranking_fixed_grid",
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": null,
+      "candidate_id": "M8C3_TRANSFER_XGBRANK_UNIFORM",
+      "description": "Shallow regularized XGBoost custom survival ranking (Transfer representation) with exact uniform pair weights; fixed predeclared tree/boosting budget.",
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "transfer_shared",
+      "grid_name": "xgboost_custom_ranking_fixed_grid",
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uniform",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    },
+    {
+      "H_days": 28,
+      "candidate_id": "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28",
+      "description": "Shallow regularized XGBoost custom survival ranking (Transfer representation) with uncertainty-aware pair weights H=28 days; fixed predeclared tree/boosting budget.",
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "transfer_shared",
+      "grid_name": "xgboost_custom_ranking_fixed_grid",
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "prior_mode": "none",
+      "role": "candidate",
+      "stage": "C"
+    }
+  ],
+  "complementarity": {
+    "always_include": [
+      "REF_K03_THREE_FAMILY_ENSEMBLE",
+      "REF_K02_AFT_XGB_ECOG_FIXED",
+      "REF_M7_RANK_TRANSFER_CLEAN"
+    ],
+    "metrics": [
+      "within_fold_spearman_with_k03",
+      "rank_disagreement",
+      "normalized_rank_difference",
+      "candidate_and_k03_concordance_on_k03_disagreement_comparable_pairs"
+    ],
+    "no_ensemble_weight_optimization": true,
+    "primary_reference": "REF_K03_THREE_FAMILY_ENSEMBLE"
+  },
+  "data_root": "data",
+  "date": "2026-12-24",
+  "expected_deliverables": {
+    "candidate_comparison_csv": "reports/m8c3_candidate_comparison.csv",
+    "complementarity": "reports/m8c3_complementarity.json",
+    "config": "configs/m8c3_uncertainty_aware_ranking.json",
+    "cv_results": "reports/m8c3_cv_results.json",
+    "ranking_version": "m8c3-weighted-survival-ranking-v1",
+    "report_markdown": "reports/M8C_3_uncertainty_aware_survival_ranking.md",
+    "timing_module": "src/novartis_pfs/modeling/m8c3_timing.py",
+    "timing_robustness": "reports/m8c3_timing_robustness.json",
+    "timing_version": "m8c3-hypothetical-timing-stress-v1",
+    "weighted_ranking_module": "src/novartis_pfs/modeling/m8c3_ranking.py"
+  },
+  "family_c_optional_mlp": {
+    "activation_clean_delta_minimum": 0.01,
+    "activation_requires_both": true,
+    "activation_rule": "Only investigate if initial linear and tree Stage B campaigns show a weighted-vs-uniform clean delta >= +0.010 and timing-stress mean delta >= +0.005 for any uncertainty-weighted candidate, or Architect/Owner separately authorizes; otherwise document as not justified and do not train.",
+    "activation_timing_stress_mean_delta_minimum": 0.005,
+    "architecture": "single compact tanh one-hidden-layer regularized pairwise survival ranking MLP on compact representation",
+    "max_iter": 500,
+    "proposed_hidden_size": 8,
+    "proposed_l2_grid": [
+      1.0,
+      0.1
+    ],
+    "seed": 0,
+    "status": "not_active_predeclared_optional_only_if_stage_b_justifies"
+  },
+  "feature_representations": {
+    "compact_clinical": {
+      "acquisition_restricted": true,
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "expected_raw_feature_count": 30,
+      "kind": "blocks",
+      "policy": "clinical_value_focused"
+    },
+    "transfer_shared": {
+      "acquisition_restricted": true,
+      "expected_raw_feature_count": 146,
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "kind": "feature_space",
+      "policy": "clinical_value_focused"
+    }
+  },
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "confirmation_partition_size": 172,
+    "confirmation_partition_untouched": true,
+    "development_partition_size": 974,
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m2_feature_audit_path": "reports/m2_feature_audit.csv",
+    "m5_manifest_path": "reports/m5_feature_space_manifest.json",
+    "m5_manifest_sha256": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+    "robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d"
+  },
+  "integrity_requirements": {
+    "do_not_access_confirmation_outcomes_or_hidden_test_data": true,
+    "no_deployment_weight_optimization": true,
+    "no_gpu_execution_without_authorization": true,
+    "no_kaggle_notebook_generation": true,
+    "no_m9_advancement": true,
+    "no_masked_code_mapping": true,
+    "no_submission": true,
+    "no_synthetic_hidden_trial_patients": true,
+    "no_transductive_pseudo_labeling": true,
+    "patient_level_checkpoints_only_in_ignored_artifact_dirs": true,
+    "preserve_19_raw_csv_files": true,
+    "preserve_existing_m1_m8c2_evidence": true,
+    "preserve_frozen_m3_development_confirmation_partitions": true,
+    "preserve_k01_k02_k03_configs_notebooks": true,
+    "preserve_m8b_artifacts": true,
+    "preserve_m8c2_config_and_reports": true
+  },
+  "linear_ranking_grid": {
+    "configs": [
+      {
+        "config_id": "rank_l2_1.0",
+        "l2": 1.0,
+        "simplicity_rank": 1
+      },
+      {
+        "config_id": "rank_l2_0.1",
+        "l2": 0.1,
+        "simplicity_rank": 2
+      }
+    ],
+    "max_iter": 400,
+    "model_kind": "weighted_pairwise_ranking_linear",
+    "objective": "sum_ab w_ab*softplus(r_b-r_a)/sum_ab w_ab + 0.5*l2*||coef||^2",
+    "optimizer": "scipy L-BFGS-B jac=True ftol=1e-13 gtol=1e-8 maxls=50",
+    "uniform_exact_reference_implementation": "exact accepted m6_models.fit_pairwise_ranking_linear path when all weights are uniform"
+  },
+  "local_artifacts_root": "artifacts/m8c3",
+  "local_references": {
+    "K02_fixed_primary_c_index": 0.642866029254,
+    "K03_clean_primary_c_index": 0.649927529242,
+    "K03_mean_stressed_c_index": 0.647185483631,
+    "K03_same_fold_2027_c_index": 0.65651246121,
+    "K03_worst_stressed_c_index": 0.642222758886,
+    "M7_RANK_TRANSFER_CLEAN_primary_c_index": 0.629850836971,
+    "numerical_parity_tolerance": 1e-12
+  },
+  "m7_reference": {
+    "checkpoint_schema": "m7-fold-checkpoint-v1",
+    "config_path": "configs/m7_domain_generalization.json",
+    "config_sha256": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+    "experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+    "k03_component_order": [
+      "REF_K02_AFT_ECOG_CLEAN",
+      "M7_XGBCOX_ECOG_CLEAN",
+      "M7_RANK_TRANSFER_CLEAN"
+    ],
+    "k03_equal_weights": {
+      "M7_RANK_TRANSFER_CLEAN": 0.3333333333333333,
+      "M7_XGBCOX_ECOG_CLEAN": 0.3333333333333333,
+      "REF_K02_AFT_ECOG_CLEAN": 0.3333333333333333
+    },
+    "local_artifacts_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "reference_candidate_map": {
+      "REF_K02_AFT_XGB_ECOG_FIXED": "REF_K02_AFT_ECOG_CLEAN",
+      "REF_M7_RANK_TRANSFER_CLEAN": "M7_RANK_TRANSFER_CLEAN"
+    }
+  },
+  "m8c_clinical_pseudo_domain_reference": {
+    "config_path": "configs/m8c_clinical_domain_generalization.json",
+    "config_sha256": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a",
+    "purpose": "Reuse accepted M8C clinical pseudo-domain definitions/adequacy for descriptive Stage C diagnostics only.",
+    "section": "clinical_pseudo_domains"
+  },
+  "matched_weighted_vs_uniform_pairs": [
+    {
+      "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H14"
+    },
+    {
+      "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H28"
+    },
+    {
+      "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H56"
+    },
+    {
+      "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H14"
+    },
+    {
+      "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H28"
+    },
+    {
+      "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H56"
+    },
+    {
+      "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H14"
+    },
+    {
+      "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H28"
+    },
+    {
+      "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H56"
+    },
+    {
+      "uniform_reference": "M8C3_TRANSFER_XGBRANK_UNIFORM",
+      "weighted_candidate": "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28"
+    }
+  ],
+  "milestone": "M8C.3",
+  "mission": "Investigate survival ranking models less sensitive to hypothetical uncertainty in recorded progression times through normalized uncertainty-aware pairwise ranking and custom XGBoost survival ranking; local CPU-first evidence only.",
+  "nested_selection": {
+    "inner_folds": 3,
+    "inner_metric": "mean_inner_validation_fold_registry_c_index",
+    "note": "Linear grid hyperparameter selection uses frozen inner folds within authorized outer-training only; preprocessing fitted inner-training only; tree candidates use locked fixed budget.",
+    "outer_validation_used_for_selection": false,
+    "require_all_inner_folds_valid": true,
+    "tie_break": "lowest simplicity_rank (stronger regularization first) for linear l2 grid; fixed configuration no tuning for XGB",
+    "tie_tolerance": 1e-12
+  },
+  "objective": "Test whether gap-saturating uncertainty-aware pair weights improve clean ranking or robustness to hypothetical bounded recorded-time perturbations relative to matched uniform-weight exact-comparable-pair references, without claiming these perturbations reproduce trial imaging schedules.",
+  "owner_reported_external_evaluation": {
+    "candidate": "K03 ENS_K02_XGBCOX_RANK",
+    "interpretation": "Supplementary external evidence only; never used for tuning/selection; do not infer hidden trial/registry component scores.",
+    "public_leaderboard_rank": 2068,
+    "public_score": 0.7,
+    "source": "Owner-reported K03 public leaderboard result",
+    "status": "supplementary_external_evidence_only_not_tuning_oracle"
+  },
+  "pair_construction_and_weighting": {
+    "H_sensitivity_days": [
+      14,
+      28,
+      56
+    ],
+    "alpha": 0.25,
+    "beta": 0.75,
+    "gap_definition": "gap_ij = time_j - time_i",
+    "later_censored_gap_interpretation": "observed gap to later censored observation is a lower bound on true event-time gap, never a confirmed event-time difference",
+    "normalization": "loss divided by sum(w_ij); regularization applied to model parameters/leaves as predeclared",
+    "official_pair_rules": [
+      "earlier patient must have observed event (event_i=1)",
+      "later patient with event must have strictly later observed time (time_j>time_i); event/event ties excluded",
+      "equally timed censored partner remains comparable (event_j=0 and time_j>=time_i)",
+      "event/censor ties remain comparable with positive weight",
+      "two censored patients are not comparable",
+      "all training pairs belong exclusively to authorized training partition",
+      "no pair dropping/no censored-to-event conversion/no fabricated pairs"
+    ],
+    "pair_constructor": "reuse m6_models.build_comparable_pairs exact official Harrell comparable-pair convention",
+    "uniform_baseline": "w_ij = 1 exactly for all comparable pairs",
+    "weight_formula": "w_ij = alpha + beta * min(gap_ij / H, 1), alpha=0.25, beta=0.75",
+    "weight_interpretation": "heuristic uncertainty weights, not empirically calibrated probabilities of correct ordering",
+    "weights_positive_min": 0.25
+  },
+  "pair_distance_stratified_bins": [
+    {
+      "include_lower": true,
+      "label": "0_to_14d",
+      "lower_bound": 0.0,
+      "upper_bound": 14.0
+    },
+    {
+      "include_lower": false,
+      "label": "over_14_to_28d",
+      "lower_bound": 14.0,
+      "upper_bound": 28.0
+    },
+    {
+      "include_lower": false,
+      "label": "over_28_to_56d",
+      "lower_bound": 28.0,
+      "upper_bound": 56.0
+    },
+    {
+      "include_lower": false,
+      "label": "over_56_to_180d",
+      "lower_bound": 56.0,
+      "upper_bound": 180.0
+    },
+    {
+      "include_lower": false,
+      "label": "over_180d",
+      "lower_bound": 180.0,
+      "upper_bound": null
+    }
+  ],
+  "preprocessing": {
+    "constant_tolerance": 1e-12,
+    "min_encoded_support": 5,
+    "min_raw_support": 5,
+    "policy": "clinical_value_focused",
+    "scale": true,
+    "version": "m5-preprocessing-v1",
+    "winsorize_quantiles": null
+  },
+  "pseudo_domain_diagnostics": {
+    "purpose": "Reuse accepted M8C.1 clinical pseudo-domains for descriptive within-domain OOF diagnostics; never interpret as trial populations or use for promotion.",
+    "stage_c_only": true,
+    "use_m8c_clinical_pseudo_domains": true
+  },
+  "reference": {
+    "methodological_reference": "Adamson et al. Differential frequency in imaging-based outcome measurement. Pharmacoepidemiol Drug Saf. 2022;31(1):46-54. doi:10.1002/pds.5323",
+    "scope_note": "Methodological motivation only; no estimate of measurement error in this competition dataset; hypothetical stress scenarios do not reproduce clinical trial assessment processes.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290806/"
+  },
+  "robustness": {
+    "additional_robustness_scenarios_sha256": "cd690f8e98da113280832e834517d87b1c8240fb4000d8c376738957b013bf59",
+    "clean_fitted_pipeline_reused_on_validation_perturbations": true,
+    "outcomes_unchanged": true,
+    "preprocessing_refit_on_stressed_validation": false,
+    "protocol_reference": "reports/m3_robustness_protocol.json",
+    "protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "scenarios_evaluated": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "subgroup_adequacy_rule": {
+      "censored_min": 30,
+      "events_min": 30,
+      "n_patients_min": 100,
+      "require_positive_comparable_pairs": true
+    }
+  },
+  "schema_version": "m8c3-uncertainty-aware-ranking-config-v1",
+  "stage_b_screening": {
+    "clean_delta_minimum": 0.0,
+    "matched_comparison_rule": "compare each uncertainty-weighted candidate to its predeclared matched uniform reference on same folds/representation/family",
+    "matched_non_inferiority_clean_tolerance": 0.005,
+    "note": "Stage B is exploratory screening only; family C MLP activation also follows its locked rule.",
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "proceed_to_stage_c_if": [
+      "all Stage A verification checks pass",
+      "all predeclared new candidates complete all 5 repeat-2027 folds with valid preprocessing, fits and finite predictions",
+      "no failures, leakage or integrity violations",
+      "at least one uncertainty-weighted candidate satisfies BOTH: clean mean C-index >= matched uniform mean - 0.005, AND (clean mean delta >= 0.0 OR mean hypothetical timing-stress C-index delta across T01-T05 >= +0.002 vs matched uniform)"
+    ],
+    "repeat_seed": 2027,
+    "stop_if_not_met": "Stop after Stage B and report negative evidence; do not continue Stage C or expand search autonomously.",
+    "timing_stress_mean_delta_minimum": 0.002,
+    "timing_stress_scenarios": [
+      "T01_event_jitter_7d",
+      "T02_event_jitter_14d",
+      "T03_event_jitter_28d",
+      "T04_event_detection_delay_0_14d",
+      "T05_all_recorded_time_jitter_7d"
+    ]
+  },
+  "stage_c_validation": {
+    "expected_outer_fold_count": 15,
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "predeclared_finalist_policy": "All predeclared active candidates are evaluated on all 15 folds without outcome-based shortlist selection; no hyperparameter expansion outside locked grids.",
+    "primary_metric": "mean over repeats of per-repeat mean outer-fold registry C-index (officially unmodified times)",
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  },
+  "starting_checkpoint": "769f2439507a7997f4043acc1fd9da4299fa95bb",
+  "timing_uncertainty_sensitivity": {
+    "minimum_shifted_time_days": 99.5,
+    "rules": [
+      "deterministic patient-level perturbations keyed by scenario seed and USUBJID, independent of row order",
+      "event indicators and censoring semantics preserved; no observation moved to <=Day99 landmark",
+      "hypothetical validation-time perturbations only; clean-fitted pipelines/models reused unchanged; no perturbed outcomes for fitting/selection",
+      "officially unmodified C-index remains primary; timing-stress C-index reported separately as hypothetical sensitivity",
+      "limitations: not empirical assessment schedule or clinical trial measurement process; bounded jitter cannot recover unobserved true progression dates"
+    ],
+    "scenarios": [
+      {
+        "apply_to": "observed_events",
+        "kind": "symmetric_uniform",
+        "magnitude_days": 7,
+        "minimum_shifted_time_days": 99.5,
+        "scenario_id": "T01_event_jitter_7d",
+        "seed": 6301
+      },
+      {
+        "apply_to": "observed_events",
+        "kind": "symmetric_uniform",
+        "magnitude_days": 14,
+        "minimum_shifted_time_days": 99.5,
+        "scenario_id": "T02_event_jitter_14d",
+        "seed": 6302
+      },
+      {
+        "apply_to": "observed_events",
+        "kind": "symmetric_uniform",
+        "magnitude_days": 28,
+        "minimum_shifted_time_days": 99.5,
+        "scenario_id": "T03_event_jitter_28d",
+        "seed": 6303
+      },
+      {
+        "apply_to": "observed_events",
+        "kind": "nonnegative_delay",
+        "magnitude_days": 14,
+        "minimum_shifted_time_days": 99.5,
+        "scenario_id": "T04_event_detection_delay_0_14d",
+        "seed": 6304
+      },
+      {
+        "apply_to": "all_recorded_times",
+        "kind": "symmetric_uniform",
+        "magnitude_days": 7,
+        "minimum_shifted_time_days": 99.5,
+        "scenario_id": "T05_all_recorded_time_jitter_7d",
+        "seed": 6305
+      }
+    ],
+    "schema_version": "m8c3-hypothetical-timing-stress-v1",
+    "status": "explicitly_hypothetical_not_empirical_assessment_schedule"
+  },
+  "xgboost_custom_ranking": {
+    "fixed_configuration": true,
+    "gradient": "aggregate pair contributions per patient: +w*sigmoid(margin)/sumw to later patient b and -w*sigmoid(margin)/sumw to earlier patient a",
+    "hessian_approximation": "nonnegative diagonal per-patient aggregation of weighted pair sigmoid*(1-sigmoid)/sumw magnitudes at both incident patients, ignoring off-diagonal pair coupling, floored at 1e-6",
+    "matched_budgets": "identical tree depth/eta/rounds/regularization budgets for uniform and weighted candidates and across H values",
+    "model_kind": "xgboost_pairwise_ranking",
+    "no_early_stopping": true,
+    "no_ordinary_uncensored_ranking_objective_substitution": true,
+    "objective": "normalized weighted exact comparable-pair survival logistic loss; custom gradient and nonnegative diagonal Hessian approximation",
+    "shared_fixed_params": {
+      "base_score": 0.0,
+      "colsample_bytree": 0.8,
+      "device": "cpu",
+      "eta": 0.05,
+      "hessian_floor": 1e-06,
+      "max_depth": 2,
+      "min_child_weight": 0.01,
+      "nthread": 2,
+      "num_boost_round": 100,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "seed": 0,
+      "subsample": 0.8,
+      "tree_method": "hist"
+    }
+  }
+}

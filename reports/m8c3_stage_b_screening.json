@@ -1,0 +1,3407 @@
+{
+  "all_new_candidates_complete_5_folds": true,
+  "candidate_results": {
+    "M8C3_COMPACT_RANK_UNIFORM": {
+      "H_days": null,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_COMPACT_RANK_UNIFORM",
+      "clean_mean_c_index": 0.633985756077147,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.022526705132936087,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 3.648892786994111,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6191514207862981,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6279389189625919,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6438084208784846,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6729159691998661,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.606114050558495,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uniform",
+      "role": "candidate",
+      "selected_config_ids": [
+        "rank_l2_0.1",
+        "rank_l2_0.1",
+        "rank_l2_0.1",
+        "rank_l2_1.0",
+        "rank_l2_0.1"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_COMPACT_RANK_UNIFORM",
+        "clean_primary_c_index": 0.633985756077147,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6330645885519964,
+        "mean_timing_stress_delta_vs_clean": -0.0009211675251506346,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5689788577163307,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 491,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5919428693594204,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 485,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6476849283468276,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33130,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5454647640107092,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 913,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.564025915379925,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3746,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.00029985533982135326,
+            "mean_same_fold_delta_vs_clean": -0.00029985533982133104,
+            "primary_mean_outer_fold_c_index": 0.6336859007373257
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -9.744407587031212e-05,
+            "mean_same_fold_delta_vs_clean": -9.744407587044534e-05,
+            "primary_mean_outer_fold_c_index": 0.6338883120012767
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0032562488107638066,
+            "mean_same_fold_delta_vs_clean": -0.0032562488107639844,
+            "primary_mean_outer_fold_c_index": 0.6307295072663832
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.0006797478913447286,
+            "mean_same_fold_delta_vs_clean": -0.0006797478913448396,
+            "primary_mean_outer_fold_c_index": 0.6333060081858023
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0002725415079529725,
+            "mean_same_fold_delta_vs_clean": -0.0002725415079529947,
+            "primary_mean_outer_fold_c_index": 0.633713214569194
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6307295072663832
+      }
+    },
+    "M8C3_COMPACT_RANK_WEIGHTED_H14": {
+      "H_days": 14.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H14",
+      "clean_mean_c_index": 0.6339362819003441,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.022576179309738986,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 3.8540232649829704,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6189178668742702,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6283428940777248,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6437257010505418,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6726648811516572,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6060300663475267,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "rank_l2_0.1",
+        "rank_l2_0.1",
+        "rank_l2_0.1",
+        "rank_l2_1.0",
+        "rank_l2_0.1"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H14",
+        "clean_primary_c_index": 0.6339362819003441,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6330151633963947,
+        "mean_timing_stress_delta_vs_clean": -0.0009211185039494473,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5689788577163307,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 491,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5919428693594204,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 485,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6476250619231706,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33127,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.544831852618304,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 912,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5641740635280732,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3747,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.0003001115253372655,
+            "mean_same_fold_delta_vs_clean": -0.0003001115253372877,
+            "primary_mean_outer_fold_c_index": 0.6336361703750069
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -9.823321066504409e-05,
+            "mean_same_fold_delta_vs_clean": -9.823321066504409e-05,
+            "primary_mean_outer_fold_c_index": 0.6338380486896791
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0032209268779433975,
+            "mean_same_fold_delta_vs_clean": -0.0032209268779434643,
+            "primary_mean_outer_fold_c_index": 0.6307153550224007
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.000680200051619062,
+            "mean_same_fold_delta_vs_clean": -0.0006802000516191286,
+            "primary_mean_outer_fold_c_index": 0.6332560818487251
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0003061208541824678,
+            "mean_same_fold_delta_vs_clean": -0.00030612085418260106,
+            "primary_mean_outer_fold_c_index": 0.6336301610461617
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6307153550224007
+      }
+    },
+    "M8C3_COMPACT_RANK_WEIGHTED_H28": {
+      "H_days": 28.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H28",
+      "clean_mean_c_index": 0.6339390358960035,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.022573425314079576,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 4.115395529996022,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6185286103542235,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6288276642158843,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6435602613946563,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6727485771677268,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6060300663475267,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "rank_l2_0.1",
+        "rank_l2_0.1",
+        "rank_l2_0.1",
+        "rank_l2_1.0",
+        "rank_l2_0.1"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H28",
+        "clean_primary_c_index": 0.6339390358960035,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6329982769983462,
+        "mean_timing_stress_delta_vs_clean": -0.0009407588976573233,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5689788577163307,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 491,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5930728128622453,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 486,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6475897783244161,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33125,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5454288675436774,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 913,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5641956667897909,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3747,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.0002999690120925047,
+            "mean_same_fold_delta_vs_clean": -0.0002999690120925491,
+            "primary_mean_outer_fold_c_index": 0.633639066883911
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.00011381299228785391,
+            "mean_same_fold_delta_vs_clean": -0.0001138129922878095,
+            "primary_mean_outer_fold_c_index": 0.6338252229037157
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.003288056642717252,
+            "mean_same_fold_delta_vs_clean": -0.003288056642717296,
+            "primary_mean_outer_fold_c_index": 0.6306509792532863
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.0006957769706243955,
+            "mean_same_fold_delta_vs_clean": -0.000695776970624351,
+            "primary_mean_outer_fold_c_index": 0.6332432589253791
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0003061788705646107,
+            "mean_same_fold_delta_vs_clean": -0.00030617887056454406,
+            "primary_mean_outer_fold_c_index": 0.6336328570254389
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6306509792532863
+      }
+    },
+    "M8C3_COMPACT_RANK_WEIGHTED_H56": {
+      "H_days": 56.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H56",
+      "clean_mean_c_index": 0.6337706405620256,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.02274182064805752,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 4.344659293972654,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6173608407940833,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.629070049284964,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6435602613946563,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6729159691998661,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6059460821365583,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "rank_l2_0.1",
+        "rank_l2_0.1",
+        "rank_l2_0.1",
+        "rank_l2_1.0",
+        "rank_l2_0.1"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_COMPACT_RANK_WEIGHTED_H56",
+        "clean_primary_c_index": 0.6337706405620256,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6328413218851208,
+        "mean_timing_stress_delta_vs_clean": -0.0009293186769048667,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5689788577163307,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 491,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.591979916687382,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 485,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6474271548792062,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33116,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5441989412258991,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 911,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5643648715275236,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3748,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.00030123337506415826,
+            "mean_same_fold_delta_vs_clean": -0.0003012333750642249,
+            "primary_mean_outer_fold_c_index": 0.6334694071869614
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.00011565898991550139,
+            "mean_same_fold_delta_vs_clean": -0.00011565898991550139,
+            "primary_mean_outer_fold_c_index": 0.6336549815721101
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0032600465072485374,
+            "mean_same_fold_delta_vs_clean": -0.0032600465072484706,
+            "primary_mean_outer_fold_c_index": 0.630510594054777
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.000697119018668757,
+            "mean_same_fold_delta_vs_clean": -0.0006971190186686905,
+            "primary_mean_outer_fold_c_index": 0.6330735215433568
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0002725354936273794,
+            "mean_same_fold_delta_vs_clean": -0.0002725354936274238,
+            "primary_mean_outer_fold_c_index": 0.6334981050683982
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.630510594054777
+      }
+    },
+    "M8C3_COMPACT_XGBRANK_UNIFORM": {
+      "H_days": null,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_COMPACT_XGBRANK_UNIFORM",
+      "clean_mean_c_index": 0.6290344356615366,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.027478025548546503,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 3.696095091974712,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6188400155702608,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6101236163852307,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6557200761022417,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6552142618011383,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6052742084488116,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uniform",
+      "role": "candidate",
+      "selected_config_ids": [
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_COMPACT_XGBRANK_UNIFORM",
+        "clean_primary_c_index": 0.6290344356615366,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6283232686718249,
+        "mean_timing_stress_delta_vs_clean": -0.0007111669897118978,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5715540494868729,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 492,
+              "total_tied_pairs_across_folds": 4
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5846170575110603,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 478,
+              "total_tied_pairs_across_folds": 4
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6430229486743386,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 32791,
+              "total_tied_pairs_across_folds": 208
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.543953830754783,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 908,
+              "total_tied_pairs_across_folds": 3
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5553382235620298,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3671,
+              "total_tied_pairs_across_folds": 27
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.0006226797667102657,
+            "mean_same_fold_delta_vs_clean": -0.0006226797667101991,
+            "primary_mean_outer_fold_c_index": 0.6284117558948263
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.0005697481713258234,
+            "mean_same_fold_delta_vs_clean": -0.0005697481713258679,
+            "primary_mean_outer_fold_c_index": 0.6284646874902108
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0014368254711485395,
+            "mean_same_fold_delta_vs_clean": -0.001436825471148606,
+            "primary_mean_outer_fold_c_index": 0.6275976101903881
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.000688167919313698,
+            "mean_same_fold_delta_vs_clean": -0.0006881679193136092,
+            "primary_mean_outer_fold_c_index": 0.6283462677422229
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.00023841362006116196,
+            "mean_same_fold_delta_vs_clean": -0.00023841362006111756,
+            "primary_mean_outer_fold_c_index": 0.6287960220414754
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6275976101903881
+      }
+    },
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H14": {
+      "H_days": 14.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H14",
+      "clean_mean_c_index": 0.6292105935200961,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.02730186768998699,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 3.4891402490029577,
+      "fold_c_indices": [
+        {
+          "c_index": 0.618217205138186,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6101236163852307,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.65596823558607,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6564697020421828,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6052742084488116,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H14",
+        "clean_primary_c_index": 0.6292105935200961,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6285046574970354,
+        "mean_timing_stress_delta_vs_clean": -0.0007059360230606826,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5715540494868729,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 492,
+              "total_tied_pairs_across_folds": 4
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5846170575110603,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 478,
+              "total_tied_pairs_across_folds": 4
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6431559381899039,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 32797,
+              "total_tied_pairs_across_folds": 208
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5439448929263178,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 908,
+              "total_tied_pairs_across_folds": 3
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5559241107221744,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3675,
+              "total_tied_pairs_across_folds": 27
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.0006215654305135043,
+            "mean_same_fold_delta_vs_clean": -0.0006215654305135931,
+            "primary_mean_outer_fold_c_index": 0.6285890280895826
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.0005999923142514518,
+            "mean_same_fold_delta_vs_clean": -0.0005999923142516073,
+            "primary_mean_outer_fold_c_index": 0.6286106012058447
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0013996495159004363,
+            "mean_same_fold_delta_vs_clean": -0.0013996495159005694,
+            "primary_mean_outer_fold_c_index": 0.6278109440041957
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.0006863245876993496,
+            "mean_same_fold_delta_vs_clean": -0.0006863245876994161,
+            "primary_mean_outer_fold_c_index": 0.6285242689323968
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.00022214826693867096,
+            "mean_same_fold_delta_vs_clean": -0.00022214826693871536,
+            "primary_mean_outer_fold_c_index": 0.6289884452531574
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6278109440041957
+      }
+    },
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H28": {
+      "H_days": 28.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H28",
+      "clean_mean_c_index": 0.6293273749840027,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.0271850862260804,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 3.4622106879833154,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6181393538341767,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6101236163852307,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.656629994209612,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6564697020421828,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6052742084488116,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H28",
+        "clean_primary_c_index": 0.6293273749840027,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6286294337704849,
+        "mean_timing_stress_delta_vs_clean": -0.0006979412135178053,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5728279348371914,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 493,
+              "total_tied_pairs_across_folds": 4
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5833512347262502,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 477,
+              "total_tied_pairs_across_folds": 4
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6433558357944014,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 32807,
+              "total_tied_pairs_across_folds": 208
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5421555396675855,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 905,
+              "total_tied_pairs_across_folds": 3
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.555923564050041,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3675,
+              "total_tied_pairs_across_folds": 27
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.0006208687551680914,
+            "mean_same_fold_delta_vs_clean": -0.0006208687551681358,
+            "primary_mean_outer_fold_c_index": 0.6287065062288346
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.0005475859895363033,
+            "mean_same_fold_delta_vs_clean": -0.0005475859895363478,
+            "primary_mean_outer_fold_c_index": 0.6287797889944664
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0014135890303249576,
+            "mean_same_fold_delta_vs_clean": -0.0014135890303250687,
+            "primary_mean_outer_fold_c_index": 0.6279137859536777
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.0006853390709244955,
+            "mean_same_fold_delta_vs_clean": -0.0006853390709245621,
+            "primary_mean_outer_fold_c_index": 0.6286420359130782
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.00022232322163517892,
+            "mean_same_fold_delta_vs_clean": -0.00022232322163515673,
+            "primary_mean_outer_fold_c_index": 0.6291050517623675
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6279137859536777
+      }
+    },
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H56": {
+      "H_days": 56.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H56",
+      "clean_mean_c_index": 0.6292727997844434,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.027239661425639716,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 3.4393454960227245,
+      "fold_c_indices": [
+        {
+          "c_index": 0.61775009731413,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.610446796477337,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6564231946397552,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6564697020421828,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6052742084488116,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_COMPACT_XGBRANK_WEIGHTED_H56",
+        "clean_primary_c_index": 0.6292727997844434,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6285800174182276,
+        "mean_timing_stress_delta_vs_clean": -0.0006927823662158161,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5714946015038581,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 492,
+              "total_tied_pairs_across_folds": 4
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5833512347262502,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 477,
+              "total_tied_pairs_across_folds": 4
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6432900557600979,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 32799,
+              "total_tied_pairs_across_folds": 217
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5415620678574964,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 904,
+              "total_tied_pairs_across_folds": 3
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5562187670020705,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3677,
+              "total_tied_pairs_across_folds": 27
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.0006451798099060824,
+            "mean_same_fold_delta_vs_clean": -0.0006451798099059713,
+            "primary_mean_outer_fold_c_index": 0.6286276199745373
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.0005723617837402051,
+            "mean_same_fold_delta_vs_clean": -0.0005723617837400941,
+            "primary_mean_outer_fold_c_index": 0.6287004380007032
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0013717686590590805,
+            "mean_same_fold_delta_vs_clean": -0.001371768659058903,
+            "primary_mean_outer_fold_c_index": 0.6279010311253843
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.0006440367150585269,
+            "mean_same_fold_delta_vs_clean": -0.0006440367150584381,
+            "primary_mean_outer_fold_c_index": 0.6286287630693849
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.00023056486331518578,
+            "mean_same_fold_delta_vs_clean": -0.00023056486331505255,
+            "primary_mean_outer_fold_c_index": 0.6290422349211282
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6279010311253843
+      }
+    },
+    "M8C3_TRANSFER_RANK_UNIFORM": {
+      "H_days": null,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_TRANSFER_RANK_UNIFORM",
+      "clean_mean_c_index": 0.6390215328038992,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.017490928406183937,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "transfer_shared",
+      "fit_runtime_seconds_total_repeat_2027": 5.459361864996026,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6319190346438303,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6558939969297891,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6557200761022417,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6463843321057917,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6051902242378433,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uniform",
+      "role": "candidate",
+      "selected_config_ids": [
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_TRANSFER_RANK_UNIFORM",
+        "clean_primary_c_index": 0.6390215328038992,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6382072545404667,
+        "mean_timing_stress_delta_vs_clean": -0.0008142782634325219,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5615511335113229,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 486,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5522894860658971,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 455,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6551783103828261,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33531,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5446809002736046,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 913,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5582461456642509,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3706,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -3.873088470218722e-05,
+            "mean_same_fold_delta_vs_clean": -3.873088470225383e-05,
+            "primary_mean_outer_fold_c_index": 0.638982801919197
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.000380893154795392,
+            "mean_same_fold_delta_vs_clean": -0.0003808931547954808,
+            "primary_mean_outer_fold_c_index": 0.6386406396491038
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0029036910878682543,
+            "mean_same_fold_delta_vs_clean": -0.0029036910878682543,
+            "primary_mean_outer_fold_c_index": 0.6361178417160309
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -3.438135735545078e-05,
+            "mean_same_fold_delta_vs_clean": -3.438135735551739e-05,
+            "primary_mean_outer_fold_c_index": 0.6389871514465437
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.000713694832441325,
+            "mean_same_fold_delta_vs_clean": -0.0007136948324413473,
+            "primary_mean_outer_fold_c_index": 0.6383078379714578
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6361178417160309
+      }
+    },
+    "M8C3_TRANSFER_RANK_WEIGHTED_H14": {
+      "H_days": 14.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H14",
+      "clean_mean_c_index": 0.639019113537924,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.017493347672159154,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "transfer_shared",
+      "fit_runtime_seconds_total_repeat_2027": 5.543533471980481,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6319190346438303,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6561363819988689,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6558855157581273,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6463843321057917,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6047703031830016,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H14",
+        "clean_primary_c_index": 0.639019113537924,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6381754211186683,
+        "mean_timing_stress_delta_vs_clean": -0.0008436924192555928,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5626380900330621,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 487,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5524498651437175,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 455,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6551177210857375,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33528,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5446402883878594,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 913,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5585451233749934,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3708,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -7.136930191953272e-05,
+            "mean_same_fold_delta_vs_clean": -7.136930191955492e-05,
+            "primary_mean_outer_fold_c_index": 0.6389477442360044
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.00041381605730994586,
+            "mean_same_fold_delta_vs_clean": -0.00041381605730994586,
+            "primary_mean_outer_fold_c_index": 0.638605297480614
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0029358081760357813,
+            "mean_same_fold_delta_vs_clean": -0.002935808176035648,
+            "primary_mean_outer_fold_c_index": 0.6360833053618882
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -5.14210410784699e-05,
+            "mean_same_fold_delta_vs_clean": -5.142104107853651e-05,
+            "primary_mean_outer_fold_c_index": 0.6389676924968455
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0007460475199342342,
+            "mean_same_fold_delta_vs_clean": -0.0007460475199342565,
+            "primary_mean_outer_fold_c_index": 0.6382730660179897
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6360833053618882
+      }
+    },
+    "M8C3_TRANSFER_RANK_WEIGHTED_H28": {
+      "H_days": 28.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H28",
+      "clean_mean_c_index": 0.6379436730375663,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.018568788172516837,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "transfer_shared",
+      "fit_runtime_seconds_total_repeat_2027": 6.203687216009712,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6319190346438303,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6562171770218954,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6558027959301844,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6464680281218614,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.5993113294700596,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_0.1"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H28",
+        "clean_primary_c_index": 0.6379436730375663,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.637175514017799,
+        "mean_timing_stress_delta_vs_clean": -0.0007681590197672561,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.568855706613373,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 493,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5480782804442639,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 451,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6542979664784071,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33487,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.541551067475182,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 908,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5551887906423728,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3688,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.00011366992966044265,
+            "mean_same_fold_delta_vs_clean": -0.00011366992966035382,
+            "primary_mean_outer_fold_c_index": 0.6378300031079058
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -7.265112848853228e-05,
+            "mean_same_fold_delta_vs_clean": -7.265112848844346e-05,
+            "primary_mean_outer_fold_c_index": 0.6378710219090777
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.002946521781072464,
+            "mean_same_fold_delta_vs_clean": -0.002946521781072442,
+            "primary_mean_outer_fold_c_index": 0.6349971512564938
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.00011345271382168232,
+            "mean_same_fold_delta_vs_clean": -0.0001134527138215713,
+            "primary_mean_outer_fold_c_index": 0.6378302203237446
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.000594499545793159,
+            "mean_same_fold_delta_vs_clean": -0.0005944995457930924,
+            "primary_mean_outer_fold_c_index": 0.6373491734917731
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6349971512564938
+      }
+    },
+    "M8C3_TRANSFER_RANK_WEIGHTED_H56": {
+      "H_days": 56.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H56",
+      "clean_mean_c_index": 0.6376314957991752,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.01888096541090789,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_linear_ranking",
+      "feature_representation": "transfer_shared",
+      "fit_runtime_seconds_total_repeat_2027": 6.5207805420068325,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6319968859478396,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6554900218146562,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6550583174786997,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6462169400736525,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.5993953136810279,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "weighted_pairwise_ranking_linear",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_1.0",
+        "rank_l2_0.1"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_TRANSFER_RANK_WEIGHTED_H56",
+        "clean_primary_c_index": 0.6376314957991752,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6368331402945904,
+        "mean_timing_stress_delta_vs_clean": -0.0007983555045848467,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5701295919636914,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 494,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5492082239470888,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 452,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6538860955190865,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33466,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5421534771137362,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 909,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5550318023194639,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3687,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.00013277623030383268,
+            "mean_same_fold_delta_vs_clean": -0.00013277623030378828,
+            "primary_mean_outer_fold_c_index": 0.6374987195688714
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -4.546076026801238e-05,
+            "mean_same_fold_delta_vs_clean": -4.546076026794577e-05,
+            "primary_mean_outer_fold_c_index": 0.6375860350389072
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0030383441441715897,
+            "mean_same_fold_delta_vs_clean": -0.0030383441441716565,
+            "primary_mean_outer_fold_c_index": 0.6345931516550036
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.00015003503538635332,
+            "mean_same_fold_delta_vs_clean": -0.0001500350353861979,
+            "primary_mean_outer_fold_c_index": 0.6374814607637889
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0006251613527944455,
+            "mean_same_fold_delta_vs_clean": -0.0006251613527943789,
+            "primary_mean_outer_fold_c_index": 0.6370063344463808
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6345931516550036
+      }
+    },
+    "M8C3_TRANSFER_XGBRANK_UNIFORM": {
+      "H_days": null,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_TRANSFER_XGBRANK_UNIFORM",
+      "clean_mean_c_index": 0.6279127984867343,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.028599662723348795,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "transfer_shared",
+      "fit_runtime_seconds_total_repeat_2027": 4.109849893022329,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6253405994550408,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6324634402520805,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.649640168748449,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6134081017743556,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6187116822037457,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uniform",
+      "role": "candidate",
+      "selected_config_ids": [
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_TRANSFER_XGBRANK_UNIFORM",
+        "clean_primary_c_index": 0.6279127984867343,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6273176759332122,
+        "mean_timing_stress_delta_vs_clean": -0.000595122553522165,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5577744228914345,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 482,
+              "total_tied_pairs_across_folds": 1
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5630548449838216,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 463,
+              "total_tied_pairs_across_folds": 2
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6430371080859086,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 32903,
+              "total_tied_pairs_across_folds": 19
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5324718500341662,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 892,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5517045965050414,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3659,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": 0.000175867875173763,
+            "mean_same_fold_delta_vs_clean": 0.0001758678751736964,
+            "primary_mean_outer_fold_c_index": 0.6280886663619081
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.0003595295690212996,
+            "mean_same_fold_delta_vs_clean": -0.00035952956902141064,
+            "primary_mean_outer_fold_c_index": 0.627553268917713
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0012570262933441212,
+            "mean_same_fold_delta_vs_clean": -0.001257026293344099,
+            "primary_mean_outer_fold_c_index": 0.6266557721933902
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.000773074436432486,
+            "mean_same_fold_delta_vs_clean": -0.0007730744364325304,
+            "primary_mean_outer_fold_c_index": 0.6271397240503018
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0007618503439866808,
+            "mean_same_fold_delta_vs_clean": -0.0007618503439867253,
+            "primary_mean_outer_fold_c_index": 0.6271509481427476
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6266557721933902
+      }
+    },
+    "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28": {
+      "H_days": 28.0,
+      "all_5_folds_complete": true,
+      "candidate_id": "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28",
+      "clean_mean_c_index": 0.6279974072537124,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.028515053956370662,
+      "expected_fold_count": 5,
+      "family": "uncertainty_aware_xgboost_ranking",
+      "feature_representation": "transfer_shared",
+      "fit_runtime_seconds_total_repeat_2027": 4.116056366008706,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6254963020630595,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.631978670113921,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.649640168748449,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6144961499832607,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6183757453598724,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "xgboost_pairwise_ranking",
+      "pair_weighting": "uncertainty_aware_gap_saturating",
+      "role": "candidate",
+      "selected_config_ids": [
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank",
+        "xgb_fixed_rank"
+      ],
+      "source": "m8c_local_fit",
+      "timing_summary": {
+        "candidate_id": "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28",
+        "clean_primary_c_index": 0.6279974072537124,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6273557802574901,
+        "mean_timing_stress_delta_vs_clean": -0.0006416269962223442,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5588917413271888,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 483,
+              "total_tied_pairs_across_folds": 1
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5644252256451165,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 464,
+              "total_tied_pairs_across_folds": 2
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6431201693964577,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 32906,
+              "total_tied_pairs_across_folds": 21
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5336360574255294,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 894,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5512140186560914,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3656,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": 0.0001279960020823534,
+            "mean_same_fold_delta_vs_clean": 0.00012799600208226458,
+            "primary_mean_outer_fold_c_index": 0.6281254032557948
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.0004712916734228578,
+            "mean_same_fold_delta_vs_clean": -0.00047129167342292445,
+            "primary_mean_outer_fold_c_index": 0.6275261155802896
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.001301787681630251,
+            "mean_same_fold_delta_vs_clean": -0.0013017876816303398,
+            "primary_mean_outer_fold_c_index": 0.6266956195720822
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.0008011119660540356,
+            "mean_same_fold_delta_vs_clean": -0.0008011119660540133,
+            "primary_mean_outer_fold_c_index": 0.6271962952876584
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0007619396620869301,
+            "mean_same_fold_delta_vs_clean": -0.0007619396620870189,
+            "primary_mean_outer_fold_c_index": 0.6272354675916255
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6266956195720822
+      }
+    },
+    "REF_K02_AFT_XGB_ECOG_FIXED": {
+      "H_days": null,
+      "all_5_folds_complete": true,
+      "candidate_id": "REF_K02_AFT_XGB_ECOG_FIXED",
+      "clean_mean_c_index": 0.6425500328364327,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.01396242837365036,
+      "expected_fold_count": 5,
+      "family": "xgboost_aft",
+      "feature_representation": "compact_clinical",
+      "fit_runtime_seconds_total_repeat_2027": 0.145090999999411,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6159595173219151,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.644905873798174,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6587807097361238,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6831687311683964,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6099353321575544,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "xgboost_aft",
+      "pair_weighting": "uniform",
+      "role": "reference",
+      "selected_config_ids": [
+        "REF_K02_AFT_ECOG_CLEAN_fixed",
+        "REF_K02_AFT_ECOG_CLEAN_fixed",
+        "REF_K02_AFT_ECOG_CLEAN_fixed",
+        "REF_K02_AFT_ECOG_CLEAN_fixed",
+        "REF_K02_AFT_ECOG_CLEAN_fixed"
+      ],
+      "source": "m7_checkpoint_reuse",
+      "timing_summary": {
+        "candidate_id": "REF_K02_AFT_XGB_ECOG_FIXED",
+        "clean_primary_c_index": 0.6425500328364327,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6417454366456656,
+        "mean_timing_stress_delta_vs_clean": -0.0008045961907671817,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.570388384484476,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 493,
+              "total_tied_pairs_across_folds": 1
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.588962206393024,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 482,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6585274554005217,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33670,
+              "total_tied_pairs_across_folds": 21
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.550390584421806,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 921,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5583724269862852,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3705,
+              "total_tied_pairs_across_folds": 2
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.0005399265004379927,
+            "mean_same_fold_delta_vs_clean": -0.0005399265004379705,
+            "primary_mean_outer_fold_c_index": 0.6420101063359948
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.0007698655496229945,
+            "mean_same_fold_delta_vs_clean": -0.0007698655496229722,
+            "primary_mean_outer_fold_c_index": 0.6417801672868098
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0014735851737514016,
+            "mean_same_fold_delta_vs_clean": -0.0014735851737515127,
+            "primary_mean_outer_fold_c_index": 0.6410764476626813
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.0006896203267231504,
+            "mean_same_fold_delta_vs_clean": -0.0006896203267231949,
+            "primary_mean_outer_fold_c_index": 0.6418604125097096
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0005499834033003692,
+            "mean_same_fold_delta_vs_clean": -0.0005499834033003026,
+            "primary_mean_outer_fold_c_index": 0.6420000494331324
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6410764476626813
+      }
+    },
+    "REF_K03_THREE_FAMILY_ENSEMBLE": {
+      "H_days": null,
+      "all_5_folds_complete": true,
+      "candidate_id": "REF_K03_THREE_FAMILY_ENSEMBLE",
+      "clean_mean_c_index": 0.6565124612100831,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": 0.0,
+      "expected_fold_count": 5,
+      "family": "three_family_ensemble",
+      "feature_representation": "mixed_three_family",
+      "fit_runtime_seconds_total_repeat_2027": 0.0,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6370961463604515,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.664902641997253,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6762345934320456,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6794024104452628,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6249265138154027,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "k03_ensemble_from_m7_components",
+      "pair_weighting": "uniform",
+      "role": "reference",
+      "selected_config_ids": [
+        "k03_three_family_equal_weight_ecdf_reconstructed",
+        "k03_three_family_equal_weight_ecdf_reconstructed",
+        "k03_three_family_equal_weight_ecdf_reconstructed",
+        "k03_three_family_equal_weight_ecdf_reconstructed",
+        "k03_three_family_equal_weight_ecdf_reconstructed"
+      ],
+      "source": "k03_ensemble_from_m7_components",
+      "timing_summary": {
+        "candidate_id": "REF_K03_THREE_FAMILY_ENSEMBLE",
+        "clean_primary_c_index": 0.6565124612100831,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6556707895602019,
+        "mean_timing_stress_delta_vs_clean": -0.0008416716498812038,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5677885737778485,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 491,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5832199938483887,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 478,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6738150566288995,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 34466,
+              "total_tied_pairs_across_folds": 11
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.552500815111886,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 925,
+              "total_tied_pairs_across_folds": 1
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.569344640022946,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3779,
+              "total_tied_pairs_across_folds": 3
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -0.0003716454033880767,
+            "mean_same_fold_delta_vs_clean": -0.0003716454033880323,
+            "primary_mean_outer_fold_c_index": 0.656140815806695
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.00035460197242020985,
+            "mean_same_fold_delta_vs_clean": -0.0003546019724203653,
+            "primary_mean_outer_fold_c_index": 0.6561578592376629
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0024660478454794355,
+            "mean_same_fold_delta_vs_clean": -0.0024660478454795022,
+            "primary_mean_outer_fold_c_index": 0.6540464133646037
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -0.00027761666915404604,
+            "mean_same_fold_delta_vs_clean": -0.00027761666915404604,
+            "primary_mean_outer_fold_c_index": 0.6562348445409291
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.0007384463589642509,
+            "mean_same_fold_delta_vs_clean": -0.0007384463589642287,
+            "primary_mean_outer_fold_c_index": 0.6557740148511189
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6540464133646037
+      }
+    },
+    "REF_M7_RANK_TRANSFER_CLEAN": {
+      "H_days": null,
+      "all_5_folds_complete": true,
+      "candidate_id": "REF_M7_RANK_TRANSFER_CLEAN",
+      "clean_mean_c_index": 0.6390215328038992,
+      "completed_fold_count": 5,
+      "delta_vs_k03_same_fold": -0.017490928406183937,
+      "expected_fold_count": 5,
+      "family": "pairwise_ranking",
+      "feature_representation": "transfer_shared",
+      "fit_runtime_seconds_total_repeat_2027": 0.9941775749998669,
+      "fold_c_indices": [
+        {
+          "c_index": 0.6319190346438303,
+          "outer_fold": 0,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6558939969297891,
+          "outer_fold": 1,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6557200761022417,
+          "outer_fold": 2,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6463843321057917,
+          "outer_fold": 3,
+          "repeat_seed": 2027
+        },
+        {
+          "c_index": 0.6051902242378433,
+          "outer_fold": 4,
+          "repeat_seed": 2027
+        }
+      ],
+      "model_kind": "m7_pairwise_ranking_checkpoint_reuse",
+      "pair_weighting": "uniform",
+      "role": "reference",
+      "selected_config_ids": [
+        "M7_RANK_TRANSFER_CLEAN_fixed",
+        "M7_RANK_TRANSFER_CLEAN_fixed",
+        "M7_RANK_TRANSFER_CLEAN_fixed",
+        "M7_RANK_TRANSFER_CLEAN_fixed",
+        "M7_RANK_TRANSFER_CLEAN_fixed"
+      ],
+      "source": "m7_checkpoint_reuse",
+      "timing_summary": {
+        "candidate_id": "REF_M7_RANK_TRANSFER_CLEAN",
+        "clean_primary_c_index": 0.6390215328038992,
+        "fold_count": 5,
+        "mean_timing_stress_c_index": 0.6382072545404667,
+        "mean_timing_stress_delta_vs_clean": -0.0008142782634325219,
+        "pair_distance_stratified_clean": {
+          "bins": {
+            "0_to_14d": {
+              "primary_mean_outer_fold_c_index": 0.5615511335113229,
+              "total_comparable_pairs_across_folds": 863,
+              "total_concordant_pairs_across_folds": 486,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_14_to_28d": {
+              "primary_mean_outer_fold_c_index": 0.5522894860658971,
+              "total_comparable_pairs_across_folds": 823,
+              "total_concordant_pairs_across_folds": 455,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_180d": {
+              "primary_mean_outer_fold_c_index": 0.6551783103828261,
+              "total_comparable_pairs_across_folds": 51177,
+              "total_concordant_pairs_across_folds": 33531,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_28_to_56d": {
+              "primary_mean_outer_fold_c_index": 0.5446809002736046,
+              "total_comparable_pairs_across_folds": 1676,
+              "total_concordant_pairs_across_folds": 913,
+              "total_tied_pairs_across_folds": 0
+            },
+            "over_56_to_180d": {
+              "primary_mean_outer_fold_c_index": 0.5582461456642509,
+              "total_comparable_pairs_across_folds": 6627,
+              "total_concordant_pairs_across_folds": 3706,
+              "total_tied_pairs_across_folds": 0
+            }
+          },
+          "gap_definition": "observed gap time_later - time_earlier; later censored observations provide only a lower bound on true event-time gap",
+          "note": "Descriptive pair-distance-stratified official-convention concordance; not a primary pooled CV metric."
+        },
+        "repeat_seeds": [
+          2027
+        ],
+        "timing_scenarios": {
+          "T01_event_jitter_7d": {
+            "delta_vs_clean_primary": -3.873088470218722e-05,
+            "mean_same_fold_delta_vs_clean": -3.873088470225383e-05,
+            "primary_mean_outer_fold_c_index": 0.638982801919197
+          },
+          "T02_event_jitter_14d": {
+            "delta_vs_clean_primary": -0.000380893154795392,
+            "mean_same_fold_delta_vs_clean": -0.0003808931547954808,
+            "primary_mean_outer_fold_c_index": 0.6386406396491038
+          },
+          "T03_event_jitter_28d": {
+            "delta_vs_clean_primary": -0.0029036910878682543,
+            "mean_same_fold_delta_vs_clean": -0.0029036910878682543,
+            "primary_mean_outer_fold_c_index": 0.6361178417160309
+          },
+          "T04_event_detection_delay_0_14d": {
+            "delta_vs_clean_primary": -3.438135735545078e-05,
+            "mean_same_fold_delta_vs_clean": -3.438135735551739e-05,
+            "primary_mean_outer_fold_c_index": 0.6389871514465437
+          },
+          "T05_all_recorded_time_jitter_7d": {
+            "delta_vs_clean_primary": -0.000713694832441325,
+            "mean_same_fold_delta_vs_clean": -0.0007136948324413473,
+            "primary_mean_outer_fold_c_index": 0.6383078379714578
+          }
+        },
+        "worst_timing_scenario": "T03_event_jitter_28d",
+        "worst_timing_stress_c_index": 0.6361178417160309
+      }
+    }
+  },
+  "config_sha256": "3d4f29bc1b2fa1489919df2de2bdbb058c31fcc82cec5a39b3454b310932c720",
+  "date": "2026-12-24",
+  "expected_k03_same_fold_reference_c_index": 0.65651246121,
+  "experiment_fingerprint": "124ded7d9636043fa5c358e2dc87c03962721496daedf692a2041b37e5ad0ede",
+  "failures": {},
+  "k03_same_fold_reference_c_index": 0.6565124612100831,
+  "matched_weighted_vs_uniform_comparisons": {
+    "M8C3_COMPACT_RANK_WEIGHTED_H14": {
+      "both_complete": true,
+      "clean_delta": -4.947417680289945e-05,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": false,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": false,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": -4.973036231881167e-05,
+          "uniform": 0.6336859007373257,
+          "weighted": 0.6336361703750069
+        },
+        "T02_event_jitter_14d": {
+          "delta": -5.026331159763142e-05,
+          "uniform": 0.6338883120012767,
+          "weighted": 0.6338380486896791
+        },
+        "T03_event_jitter_28d": {
+          "delta": -1.4152243982490376e-05,
+          "uniform": 0.6307295072663832,
+          "weighted": 0.6307153550224007
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": -4.992633707723293e-05,
+          "uniform": 0.6333060081858023,
+          "weighted": 0.6332560818487251
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": -8.305352303239477e-05,
+          "uniform": 0.633713214569194,
+          "weighted": 0.6336301610461617
+        }
+      },
+      "timing_stress_mean_delta": -4.942515560169003e-05,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.633985756077147,
+      "uniform_mean_timing_stress": 0.6330645885519964,
+      "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H14",
+      "weighted_clean_mean": 0.6339362819003441,
+      "weighted_mean_timing_stress": 0.6330151633963947
+    },
+    "M8C3_COMPACT_RANK_WEIGHTED_H28": {
+      "both_complete": true,
+      "clean_delta": -4.672018114348919e-05,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": false,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": false,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": -4.6833853414640636e-05,
+          "uniform": 0.6336859007373257,
+          "weighted": 0.633639066883911
+        },
+        "T02_event_jitter_14d": {
+          "delta": -6.308909756103098e-05,
+          "uniform": 0.6338883120012767,
+          "weighted": 0.6338252229037157
+        },
+        "T03_event_jitter_28d": {
+          "delta": -7.852801309693458e-05,
+          "uniform": 0.6307295072663832,
+          "weighted": 0.6306509792532863
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": -6.27492604231561e-05,
+          "uniform": 0.6333060081858023,
+          "weighted": 0.6332432589253791
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": -8.035754375512738e-05,
+          "uniform": 0.633713214569194,
+          "weighted": 0.6336328570254389
+        }
+      },
+      "timing_stress_mean_delta": -6.631155365022234e-05,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.633985756077147,
+      "uniform_mean_timing_stress": 0.6330645885519964,
+      "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H28",
+      "weighted_clean_mean": 0.6339390358960035,
+      "weighted_mean_timing_stress": 0.6329982769983462
+    },
+    "M8C3_COMPACT_RANK_WEIGHTED_H56": {
+      "both_complete": true,
+      "clean_delta": -0.00021511551512143345,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": false,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": false,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": -0.00021649355036423845,
+          "uniform": 0.6336859007373257,
+          "weighted": 0.6334694071869614
+        },
+        "T02_event_jitter_14d": {
+          "delta": -0.00023333042916662272,
+          "uniform": 0.6338883120012767,
+          "weighted": 0.6336549815721101
+        },
+        "T03_event_jitter_28d": {
+          "delta": -0.00021891321160616428,
+          "uniform": 0.6307295072663832,
+          "weighted": 0.630510594054777
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": -0.0002324866424454619,
+          "uniform": 0.6333060081858023,
+          "weighted": 0.6330735215433568
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": -0.00021510950079584035,
+          "uniform": 0.633713214569194,
+          "weighted": 0.6334981050683982
+        }
+      },
+      "timing_stress_mean_delta": -0.00022326666687566554,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.633985756077147,
+      "uniform_mean_timing_stress": 0.6330645885519964,
+      "uniform_reference": "M8C3_COMPACT_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_RANK_WEIGHTED_H56",
+      "weighted_clean_mean": 0.6337706405620256,
+      "weighted_mean_timing_stress": 0.6328413218851208
+    },
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H14": {
+      "both_complete": true,
+      "clean_delta": 0.00017615785855951138,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": true,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": true,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": 0.00017727219475627276,
+          "uniform": 0.6284117558948263,
+          "weighted": 0.6285890280895826
+        },
+        "T02_event_jitter_14d": {
+          "delta": 0.000145913715633883,
+          "uniform": 0.6284646874902108,
+          "weighted": 0.6286106012058447
+        },
+        "T03_event_jitter_28d": {
+          "delta": 0.00021333381380761463,
+          "uniform": 0.6275976101903881,
+          "weighted": 0.6278109440041957
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": 0.00017800119017385985,
+          "uniform": 0.6283462677422229,
+          "weighted": 0.6285242689323968
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": 0.00019242321168200238,
+          "uniform": 0.6287960220414754,
+          "weighted": 0.6289884452531574
+        }
+      },
+      "timing_stress_mean_delta": 0.0001813888252105711,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.6290344356615366,
+      "uniform_mean_timing_stress": 0.6283232686718249,
+      "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H14",
+      "weighted_clean_mean": 0.6292105935200961,
+      "weighted_mean_timing_stress": 0.6285046574970354
+    },
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H28": {
+      "both_complete": true,
+      "clean_delta": 0.00029293932246610144,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": true,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": true,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": 0.00029475033400827577,
+          "uniform": 0.6284117558948263,
+          "weighted": 0.6287065062288346
+        },
+        "T02_event_jitter_14d": {
+          "delta": 0.00031510150425562156,
+          "uniform": 0.6284646874902108,
+          "weighted": 0.6287797889944664
+        },
+        "T03_event_jitter_28d": {
+          "delta": 0.00031617576328968333,
+          "uniform": 0.6275976101903881,
+          "weighted": 0.6279137859536777
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": 0.00029576817085530394,
+          "uniform": 0.6283462677422229,
+          "weighted": 0.6286420359130782
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": 0.00030902972089208447,
+          "uniform": 0.6287960220414754,
+          "weighted": 0.6291050517623675
+        }
+      },
+      "timing_stress_mean_delta": 0.00030616509865999397,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.6290344356615366,
+      "uniform_mean_timing_stress": 0.6283232686718249,
+      "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H28",
+      "weighted_clean_mean": 0.6293273749840027,
+      "weighted_mean_timing_stress": 0.6286294337704849
+    },
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H56": {
+      "both_complete": true,
+      "clean_delta": 0.00023836412290678677,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": true,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": true,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": 0.0002158640797109701,
+          "uniform": 0.6284117558948263,
+          "weighted": 0.6286276199745373
+        },
+        "T02_event_jitter_14d": {
+          "delta": 0.00023575051049240514,
+          "uniform": 0.6284646874902108,
+          "weighted": 0.6287004380007032
+        },
+        "T03_event_jitter_28d": {
+          "delta": 0.0003034209349962458,
+          "uniform": 0.6275976101903881,
+          "weighted": 0.6279010311253843
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": 0.0002824953271619579,
+          "uniform": 0.6283462677422229,
+          "weighted": 0.6286287630693849
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": 0.00024621287965276295,
+          "uniform": 0.6287960220414754,
+          "weighted": 0.6290422349211282
+        }
+      },
+      "timing_stress_mean_delta": 0.00025674874640269074,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.6290344356615366,
+      "uniform_mean_timing_stress": 0.6283232686718249,
+      "uniform_reference": "M8C3_COMPACT_XGBRANK_UNIFORM",
+      "weighted_candidate": "M8C3_COMPACT_XGBRANK_WEIGHTED_H56",
+      "weighted_clean_mean": 0.6292727997844434,
+      "weighted_mean_timing_stress": 0.6285800174182276
+    },
+    "M8C3_TRANSFER_RANK_WEIGHTED_H14": {
+      "both_complete": true,
+      "clean_delta": -2.419265975217577e-06,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": false,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": false,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": -3.505768319256308e-05,
+          "uniform": 0.638982801919197,
+          "weighted": 0.6389477442360044
+        },
+        "T02_event_jitter_14d": {
+          "delta": -3.534216848977145e-05,
+          "uniform": 0.6386406396491038,
+          "weighted": 0.638605297480614
+        },
+        "T03_event_jitter_28d": {
+          "delta": -3.4536354142744585e-05,
+          "uniform": 0.6361178417160309,
+          "weighted": 0.6360833053618882
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": -1.9458949698236694e-05,
+          "uniform": 0.6389871514465437,
+          "weighted": 0.6389676924968455
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": -3.477195346812678e-05,
+          "uniform": 0.6383078379714578,
+          "weighted": 0.6382730660179897
+        }
+      },
+      "timing_stress_mean_delta": -3.183342179835513e-05,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.6390215328038992,
+      "uniform_mean_timing_stress": 0.6382072545404667,
+      "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H14",
+      "weighted_clean_mean": 0.639019113537924,
+      "weighted_mean_timing_stress": 0.6381754211186683
+    },
+    "M8C3_TRANSFER_RANK_WEIGHTED_H28": {
+      "both_complete": true,
+      "clean_delta": -0.0010778597663329004,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": false,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": false,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": -0.0011527988112911558,
+          "uniform": 0.638982801919197,
+          "weighted": 0.6378300031079058
+        },
+        "T02_event_jitter_14d": {
+          "delta": -0.0007696177400260407,
+          "uniform": 0.6386406396491038,
+          "weighted": 0.6378710219090777
+        },
+        "T03_event_jitter_28d": {
+          "delta": -0.0011206904595371103,
+          "uniform": 0.6361178417160309,
+          "weighted": 0.6349971512564938
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": -0.001156931122799132,
+          "uniform": 0.6389871514465437,
+          "weighted": 0.6378302203237446
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": -0.0009586644796847343,
+          "uniform": 0.6383078379714578,
+          "weighted": 0.6373491734917731
+        }
+      },
+      "timing_stress_mean_delta": -0.0010317405226676346,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.6390215328038992,
+      "uniform_mean_timing_stress": 0.6382072545404667,
+      "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H28",
+      "weighted_clean_mean": 0.6379436730375663,
+      "weighted_mean_timing_stress": 0.637175514017799
+    },
+    "M8C3_TRANSFER_RANK_WEIGHTED_H56": {
+      "both_complete": true,
+      "clean_delta": -0.001390037004723954,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": false,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": false,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": -0.0014840823503255995,
+          "uniform": 0.638982801919197,
+          "weighted": 0.6374987195688714
+        },
+        "T02_event_jitter_14d": {
+          "delta": -0.0010546046101965745,
+          "uniform": 0.6386406396491038,
+          "weighted": 0.6375860350389072
+        },
+        "T03_event_jitter_28d": {
+          "delta": -0.0015246900610272895,
+          "uniform": 0.6361178417160309,
+          "weighted": 0.6345931516550036
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": -0.0015056906827548566,
+          "uniform": 0.6389871514465437,
+          "weighted": 0.6374814607637889
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": -0.0013015035250770746,
+          "uniform": 0.6383078379714578,
+          "weighted": 0.6370063344463808
+        }
+      },
+      "timing_stress_mean_delta": -0.0013741142458763012,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.6390215328038992,
+      "uniform_mean_timing_stress": 0.6382072545404667,
+      "uniform_reference": "M8C3_TRANSFER_RANK_UNIFORM",
+      "weighted_candidate": "M8C3_TRANSFER_RANK_WEIGHTED_H56",
+      "weighted_clean_mean": 0.6376314957991752,
+      "weighted_mean_timing_stress": 0.6368331402945904
+    },
+    "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28": {
+      "both_complete": true,
+      "clean_delta": 8.460876697813369e-05,
+      "clean_delta_minimum": 0.0,
+      "clean_noninferior": true,
+      "criterion_clean_delta_ge_minimum": true,
+      "criterion_timing_stress_delta_ge_minimum": false,
+      "noninferiority_clean_tolerance": 0.005,
+      "qualifies": true,
+      "scenario_timing_deltas": {
+        "T01_event_jitter_7d": {
+          "delta": 3.6736893886724076e-05,
+          "uniform": 0.6280886663619081,
+          "weighted": 0.6281254032557948
+        },
+        "T02_event_jitter_14d": {
+          "delta": -2.7153337423424517e-05,
+          "uniform": 0.627553268917713,
+          "weighted": 0.6275261155802896
+        },
+        "T03_event_jitter_28d": {
+          "delta": 3.984737869200394e-05,
+          "uniform": 0.6266557721933902,
+          "weighted": 0.6266956195720822
+        },
+        "T04_event_detection_delay_0_14d": {
+          "delta": 5.657123735658409e-05,
+          "uniform": 0.6271397240503018,
+          "weighted": 0.6271962952876584
+        },
+        "T05_all_recorded_time_jitter_7d": {
+          "delta": 8.451944887788443e-05,
+          "uniform": 0.6271509481427476,
+          "weighted": 0.6272354675916255
+        }
+      },
+      "timing_stress_mean_delta": 3.810432427786559e-05,
+      "timing_stress_mean_delta_minimum": 0.002,
+      "uniform_clean_mean": 0.6279127984867343,
+      "uniform_mean_timing_stress": 0.6273176759332122,
+      "uniform_reference": "M8C3_TRANSFER_XGBRANK_UNIFORM",
+      "weighted_candidate": "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28",
+      "weighted_clean_mean": 0.6279974072537124,
+      "weighted_mean_timing_stress": 0.6273557802574901
+    }
+  },
+  "notes": [
+    "Stage B is exploratory screening on repeat-2027 folds only; no outer-validation tuning was performed.",
+    "Clean-fitted pipelines are reused unchanged for hypothetical timing-stress scoring; perturbed outcomes never enter fitting or inner selection.",
+    "Progression requires Stage A/reference checks and all new candidate folds complete without failure, plus at least one predeclared weighted-vs-matched-uniform comparison satisfying the locked rule.",
+    "If proceed_to_stage_c is false, stop and report negative evidence without expanding the search."
+  ],
+  "proceed_rule": {
+    "clean_delta_minimum": 0.0,
+    "matched_comparison_rule": "compare each uncertainty-weighted candidate to its predeclared matched uniform reference on same folds/representation/family",
+    "matched_non_inferiority_clean_tolerance": 0.005,
+    "note": "Stage B is exploratory screening only; family C MLP activation also follows its locked rule.",
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "proceed_to_stage_c_if": [
+      "all Stage A verification checks pass",
+      "all predeclared new candidates complete all 5 repeat-2027 folds with valid preprocessing, fits and finite predictions",
+      "no failures, leakage or integrity violations",
+      "at least one uncertainty-weighted candidate satisfies BOTH: clean mean C-index >= matched uniform mean - 0.005, AND (clean mean delta >= 0.0 OR mean hypothetical timing-stress C-index delta across T01-T05 >= +0.002 vs matched uniform)"
+    ],
+    "repeat_seed": 2027,
+    "stop_if_not_met": "Stop after Stage B and report negative evidence; do not continue Stage C or expand search autonomously.",
+    "timing_stress_mean_delta_minimum": 0.002,
+    "timing_stress_scenarios": [
+      "T01_event_jitter_7d",
+      "T02_event_jitter_14d",
+      "T03_event_jitter_28d",
+      "T04_event_detection_delay_0_14d",
+      "T05_all_recorded_time_jitter_7d"
+    ]
+  },
+  "proceed_to_stage_c": true,
+  "qualifying_weighted_candidates": [
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H14",
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H28",
+    "M8C3_COMPACT_XGBRANK_WEIGHTED_H56",
+    "M8C3_TRANSFER_XGBRANK_WEIGHTED_H28"
+  ],
+  "reference_provenance": {
+    "all_reference_metrics_match_expected": true,
+    "m7_checkpoint_files_verified": 60,
+    "m7_checkpoint_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "m7_checkpoint_sha256_by_candidate_first_fold": {
+      "M7_RANK_TRANSFER_CLEAN": "0348af8ed7f44a355de71ce90364865b32a694b509e1e19b45a4f43d54fde0ca",
+      "M7_XGBCOX_ECOG_CLEAN": "126c1cfdf5e8dc9adc8ebf8ee5112d59fd0ece774a633d3f5283dcff8f9c476c",
+      "REF_K01_ECOG_CLEAN": "1bfbfc18afc96d244cce70af1285f8eac93b1138f9a91426503d699b5c025ddd",
+      "REF_K02_AFT_ECOG_CLEAN": "25ff32d0a4833720a1f1e01e726d6856ca60b77757989024d8f48eeb3f9cae0c"
+    },
+    "m7_config_path": "configs/m7_domain_generalization.json",
+    "m7_config_sha256": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+    "m7_experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+    "note": "Accepted M7 checkpoints were checksum/split/ID verified and not modified. K01/K02 predictions reused unchanged; K03 reconstructed with per-component training-reference ECDF normalization and equal weights.",
+    "numerical_parity_tolerance": 1e-12,
+    "reference_metrics_verified": {
+      "REF_K02_AFT_XGB_ECOG_FIXED": {
+        "clean_primary": 0.642866029254,
+        "scenario_means": {
+          "K01_S_ECOG_BASELINE_ONLY": 0.6382273329686489,
+          "K01_S_ECOG_DROPOUT": 0.6384276499405654,
+          "K01_S_ECOG_FOLLOWUP_ONLY": 0.6407677617037282,
+          "S01": 0.6428660292542433,
+          "S02_50pct": 0.6403536958572166,
+          "S02_75pct": 0.638937773024907,
+          "S03_input_ablation": 0.6428660292542433,
+          "S04": 0.6428660292542433,
+          "S05a_ecg_absent": 0.6428660292542433,
+          "S05b_qol_absent": 0.6428660292542433,
+          "S05c_ecg_and_qol_absent": 0.6428660292542433,
+          "S05d_longitudinal_absent": 0.6384276499405654,
+          "S05e_prior_history_absent": 0.6428660292542433
+        },
+        "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY",
+        "worst_stressed_primary": 0.6382273329686489
+      },
+      "REF_K03_THREE_FAMILY_ENSEMBLE": {
+        "clean_primary": 0.649927529242,
+        "mean_stressed_primary": 0.647185483631395,
+        "same_fold_2027_primary": 0.6565124612100831,
+        "scenario_means": {
+          "K01_S_ECOG_BASELINE_ONLY": 0.6457104415057936,
+          "K01_S_ECOG_DROPOUT": 0.6458771290281715,
+          "K01_S_ECOG_FOLLOWUP_ONLY": 0.648657229377832,
+          "S01": 0.6499275292421289,
+          "S02_50pct": 0.6440594252209116,
+          "S02_75pct": 0.6430472870117822,
+          "S03_input_ablation": 0.6503112490963225,
+          "S04": 0.6499275292421289,
+          "S05a_ecg_absent": 0.6487817609377104,
+          "S05b_qol_absent": 0.6493629079617275,
+          "S05c_ecg_and_qol_absent": 0.6486350990162733,
+          "S05d_longitudinal_absent": 0.6422227588859797,
+          "S05e_prior_history_absent": 0.6468909406813732
+        },
+        "worst_stress_scenario": "S05d_longitudinal_absent",
+        "worst_stressed_primary": 0.6422227588859797
+      },
+      "REF_M7_RANK_TRANSFER_CLEAN": {
+        "absolute_difference": 0.0,
+        "clean_primary": 0.629850836971,
+        "expected_clean_primary": 0.629850836971,
+        "source_m7_candidate_id": "M7_RANK_TRANSFER_CLEAN",
+        "verification_tolerance": 1e-09
+      }
+    }
+  },
+  "schema_version": "m8c3-stage-b-screening-v1",
+  "scope": {
+    "confirmation_partition_accessed": false,
+    "development_partition_only": true,
+    "hidden_test_data_accessed": false,
+    "official_combined_score_claim": false,
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "repeat_seed": 2027
+  },
+  "stage": "stage_b_exploratory_screening_only",
+  "stage_a_and_reference_checks_passed": true,
+  "stage_a_verification": {
+    "checks": {
+      "direction_metric_compatibility": {
+        "abs_diff": 0.0,
+        "direct_c_index": 0.8034343434343434,
+        "official_fold_registry_concordance": 0.8034343434343434,
+        "passed": true,
+        "reverse_c_index": 0.19656565656565655,
+        "reverse_plus_direct": 1.0,
+        "tolerance": 1e-12
+      },
+      "finite_deterministic_predictions": {
+        "linear_all_finite": true,
+        "linear_repeat_max_abs_diff": 0.0,
+        "passed": true,
+        "tolerance": 1e-12,
+        "xgb_all_finite": true,
+        "xgb_repeat_max_abs_diff": 0.0
+      },
+      "fold_isolation_guard": {
+        "passed": true,
+        "protected_row_rejected": true
+      },
+      "pair_conventions": {
+        "all_weights_positive": true,
+        "censored_censored_excluded": true,
+        "event_censor_equal_time_tie_included": true,
+        "event_event_tie_excluded": true,
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "later_event_strictly_later": true,
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "passed": true
+      },
+      "pair_distance_stratified_bins": {
+        "bin_pair_count_sum": 4950,
+        "bins_sum_to_total": true,
+        "passed": true,
+        "total_comparable_pairs": 4950
+      },
+      "pair_weight_diagnostics": {
+        "composition_counts_sum_to_n_pairs": true,
+        "composition_weight_fractions_sum_to_one": 1.0,
+        "ess": 4701.8029026020695,
+        "ess_between_one_and_n_pairs": true,
+        "n_pairs": 4950,
+        "passed": true,
+        "weight_max": 0.7160714285714287,
+        "weight_min": 0.25,
+        "weights_within_0.25_to_1": true
+      },
+      "timing_perturbation_invariants": {
+        "all_shifted_times_strictly_after_day_99": true,
+        "all_times_scenario_changed_all_rows": true,
+        "all_times_scenario_changed_observation_count": 120,
+        "clamped_count_all_times": 5,
+        "clamped_count_jitter": 11,
+        "deterministic_same_seed_exact_equal": true,
+        "event_indicators_preserved": true,
+        "minimum_shifted_time_days": 99.500001,
+        "passed": true,
+        "row_order_invariant_patient_keyed": true
+      },
+      "uniform_parity_with_accepted_m6": {
+        "fitted_coefficient_max_abs_diff": 0.0,
+        "gradient_max_abs_diff": 0.0,
+        "objective_abs_diff": 0.0,
+        "passed": true,
+        "tolerance": 1e-12
+      },
+      "uniform_weight_baseline": {
+        "all_weights_equal_one": true,
+        "passed": true
+      },
+      "weighted_linear_gradient": {
+        "max_abs_error_vs_central_finite_difference": 2.1266893801552555e-10,
+        "passed": true,
+        "tolerance": 1e-06
+      },
+      "xgb_custom_gradient_hessian": {
+        "gradient_max_abs_error_vs_finite_difference": 1.3709843850462367e-10,
+        "gradient_sum_abs": 2.7755575615628914e-17,
+        "hessian_all_nonnegative": true,
+        "hessian_max": 0.008173819148445921,
+        "hessian_min": 4.0504792152597035e-05,
+        "passed": true,
+        "tolerance": 1e-06
+      }
+    },
+    "confirmation_partition_accessed": false,
+    "date": "2026-12-24",
+    "hidden_test_data_accessed": false,
+    "schema_version": "m8c3-stage-a-verification-v1",
+    "status": "PASS",
+    "synthetic_data_only": true
+  },
+  "stage_b_thresholds": {
+    "clean_delta_minimum": 0.0,
+    "matched_non_inferiority_clean_tolerance": 0.005,
+    "timing_stress_mean_delta_minimum": 0.002
+  },
+  "timing_perturbation_diagnostics_repeat_2027": {
+    "date": "2026-12-24",
+    "limitations": [
+      "These are explicitly hypothetical bounded perturbations, not empirical measurement-error estimates or reconstructed clinical-trial imaging schedules.",
+      "Observed progression times in registries and trials remain subject to interval censoring/detection schedules; bounded jitter cannot recover true progression dates.",
+      "Clean-fitted pipelines are reused; validation outcomes are never used for fitting or model selection.",
+      "Official unmodified C-index remains primary; timing-stress results are reported separately as sensitivity analyses."
+    ],
+    "rules": [
+      "deterministic patient-level perturbations keyed by scenario seed and USUBJID, independent of row order",
+      "event indicators and censoring semantics preserved; no observation moved to <=Day99 landmark",
+      "hypothetical validation-time perturbations only; clean-fitted pipelines/models reused unchanged; no perturbed outcomes for fitting/selection",
+      "officially unmodified C-index remains primary; timing-stress C-index reported separately as hypothetical sensitivity",
+      "limitations: not empirical assessment schedule or clinical trial measurement process; bounded jitter cannot recover unobserved true progression dates"
+    ],
+    "scenarios": {
+      "T01_event_jitter_7d": {
+        "all_event_indicators_preserved": true,
+        "all_flagged_hypothetical_not_empirical": true,
+        "all_times_strictly_after_day_99_landmark": true,
+        "fold_perturbations": [
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 106,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 48.838834244700365,
+            "delta_mean_days": 23.218449846272055,
+            "delta_min_days": -6.659237836792045,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "seed": 6301
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 104,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 48.76374004218434,
+            "delta_mean_days": 21.598134152191584,
+            "delta_min_days": -6.994242353770119,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "seed": 6301
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 103,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 48.95286805407932,
+            "delta_mean_days": 23.35344144281115,
+            "delta_min_days": -5.985759996608067,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "seed": 6301
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 101,
+            "clamped_to_minimum_count": 1,
+            "delta_max_days": 48.13300114448637,
+            "delta_mean_days": 20.167506326834175,
+            "delta_min_days": -6.333475758654231,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "seed": 6301
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 101,
+            "clamped_to_minimum_count": 1,
+            "delta_max_days": 48.754631008085994,
+            "delta_mean_days": 20.68171908001547,
+            "delta_min_days": -6.663380003221619,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "seed": 6301
+          }
+        ],
+        "max_clamped_in_any_fold": 1,
+        "scenario_definition": {
+          "apply_to": "observed_events",
+          "kind": "symmetric_uniform",
+          "magnitude_days": 7,
+          "minimum_shifted_time_days": 99.5,
+          "scenario_id": "T01_event_jitter_7d",
+          "seed": 6301
+        },
+        "total_changed_observations": 515,
+        "total_clamped_observations": 2
+      },
+      "T02_event_jitter_14d": {
+        "all_event_indicators_preserved": true,
+        "all_flagged_hypothetical_not_empirical": true,
+        "all_times_strictly_after_day_99_landmark": true,
+        "fold_perturbations": [
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 106,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 97.76532497546418,
+            "delta_mean_days": 39.468357651837515,
+            "delta_min_days": -13.831690788488629,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "seed": 6302
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 104,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 97.48557400848858,
+            "delta_mean_days": 43.71598209716505,
+            "delta_min_days": -11.850684817112011,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "seed": 6302
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 103,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 97.34410314693724,
+            "delta_mean_days": 43.97869522422138,
+            "delta_min_days": -13.096094911156456,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "seed": 6302
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 101,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 97.00326652458762,
+            "delta_mean_days": 47.259327665849554,
+            "delta_min_days": -13.802499822379474,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "seed": 6302
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 101,
+            "clamped_to_minimum_count": 1,
+            "delta_max_days": 97.28344393212035,
+            "delta_mean_days": 41.30474944715102,
+            "delta_min_days": -12.522553944743777,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "seed": 6302
+          }
+        ],
+        "max_clamped_in_any_fold": 1,
+        "scenario_definition": {
+          "apply_to": "observed_events",
+          "kind": "symmetric_uniform",
+          "magnitude_days": 14,
+          "minimum_shifted_time_days": 99.5,
+          "scenario_id": "T02_event_jitter_14d",
+          "seed": 6302
+        },
+        "total_changed_observations": 515,
+        "total_clamped_observations": 1
+      },
+      "T03_event_jitter_28d": {
+        "all_event_indicators_preserved": true,
+        "all_flagged_hypothetical_not_empirical": true,
+        "all_times_strictly_after_day_99_landmark": true,
+        "fold_perturbations": [
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 106,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 193.97958287325275,
+            "delta_mean_days": 89.45747997975269,
+            "delta_min_days": -27.91952306900339,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 28.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "seed": 6303
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 104,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 195.64844856427726,
+            "delta_mean_days": 76.90201047033548,
+            "delta_min_days": -27.761279939049643,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 28.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "seed": 6303
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 103,
+            "clamped_to_minimum_count": 1,
+            "delta_max_days": 195.39295475294233,
+            "delta_mean_days": 91.53294090367474,
+            "delta_min_days": -24.334528056768477,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 28.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "seed": 6303
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 101,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 192.87068540940203,
+            "delta_mean_days": 89.46543263418782,
+            "delta_min_days": -19.11505742837926,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 28.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "seed": 6303
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 101,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 195.2943433941333,
+            "delta_mean_days": 78.06252842328578,
+            "delta_min_days": -26.46214993211953,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 28.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "seed": 6303
+          }
+        ],
+        "max_clamped_in_any_fold": 1,
+        "scenario_definition": {
+          "apply_to": "observed_events",
+          "kind": "symmetric_uniform",
+          "magnitude_days": 28,
+          "minimum_shifted_time_days": 99.5,
+          "scenario_id": "T03_event_jitter_28d",
+          "seed": 6303
+        },
+        "total_changed_observations": 515,
+        "total_clamped_observations": 1
+      },
+      "T04_event_detection_delay_0_14d": {
+        "all_event_indicators_preserved": true,
+        "all_flagged_hypothetical_not_empirical": true,
+        "all_times_strictly_after_day_99_landmark": true,
+        "fold_perturbations": [
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 106,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 55.02246335307245,
+            "delta_mean_days": 24.759933657120843,
+            "delta_min_days": 0.2980782389772685,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "nonnegative_delay",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "seed": 6304
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 104,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 55.48514742158204,
+            "delta_mean_days": 27.828168311903593,
+            "delta_min_days": 1.1845675306548173,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "nonnegative_delay",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "seed": 6304
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 103,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 55.590688467667746,
+            "delta_mean_days": 28.07030636182722,
+            "delta_min_days": 0.2760867453600895,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "nonnegative_delay",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "seed": 6304
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 101,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 55.738887090160915,
+            "delta_mean_days": 28.25737904815651,
+            "delta_min_days": 0.6124409394105328,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "nonnegative_delay",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "seed": 6304
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "observed_events",
+            "changed_observation_count": 101,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 55.99601842000311,
+            "delta_mean_days": 27.193356499960117,
+            "delta_min_days": 0.169651863514531,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "nonnegative_delay",
+            "magnitude_days": 14.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "seed": 6304
+          }
+        ],
+        "max_clamped_in_any_fold": 0,
+        "scenario_definition": {
+          "apply_to": "observed_events",
+          "kind": "nonnegative_delay",
+          "magnitude_days": 14,
+          "minimum_shifted_time_days": 99.5,
+          "scenario_id": "T04_event_detection_delay_0_14d",
+          "seed": 6304
+        },
+        "total_changed_observations": 515,
+        "total_clamped_observations": 0
+      },
+      "T05_all_recorded_time_jitter_7d": {
+        "all_event_indicators_preserved": true,
+        "all_flagged_hypothetical_not_empirical": true,
+        "all_times_strictly_after_day_99_landmark": true,
+        "fold_perturbations": [
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "all_recorded_times",
+            "changed_observation_count": 200,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 48.972360994576604,
+            "delta_mean_days": 21.717291468034773,
+            "delta_min_days": -5.182725868585976,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "seed": 6305
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "all_recorded_times",
+            "changed_observation_count": 196,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 48.956843187171785,
+            "delta_mean_days": 22.625412993127128,
+            "delta_min_days": -6.887907223437196,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "seed": 6305
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "all_recorded_times",
+            "changed_observation_count": 194,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 48.83097904765691,
+            "delta_mean_days": 18.210701755498544,
+            "delta_min_days": -6.954462246413868,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "seed": 6305
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "all_recorded_times",
+            "changed_observation_count": 192,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 48.44116800622476,
+            "delta_mean_days": 20.941923010825228,
+            "delta_min_days": -6.854716398072014,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "seed": 6305
+          },
+          {
+            "all_times_strictly_after_day_99_landmark": true,
+            "apply_to": "all_recorded_times",
+            "changed_observation_count": 192,
+            "clamped_to_minimum_count": 0,
+            "delta_max_days": 48.47782947100649,
+            "delta_mean_days": 21.861619933801602,
+            "delta_min_days": -6.314594654097107,
+            "event_indicators_preserved": true,
+            "hypothetical_stress_not_empirical_measurement_error": true,
+            "kind": "symmetric_uniform",
+            "magnitude_days": 7.0,
+            "minimum_shifted_time_days": 99.500001,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "seed": 6305
+          }
+        ],
+        "max_clamped_in_any_fold": 0,
+        "scenario_definition": {
+          "apply_to": "all_recorded_times",
+          "kind": "symmetric_uniform",
+          "magnitude_days": 7,
+          "minimum_shifted_time_days": 99.5,
+          "scenario_id": "T05_all_recorded_time_jitter_7d",
+          "seed": 6305
+        },
+        "total_changed_observations": 974,
+        "total_clamped_observations": 0
+      }
+    },
+    "schema_version": "m8c3-timing-perturbation-diagnostics-v1",
+    "status": "explicitly_hypothetical_not_empirical_assessment_schedule"
+  }
+}
