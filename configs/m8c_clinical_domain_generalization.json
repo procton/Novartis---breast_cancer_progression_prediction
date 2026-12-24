@@ -1,0 +1,1394 @@
+{
+  "bootstrap": {
+    "matched_no_prior_pairs": [
+      [
+        "M8C_COMPACT_RIDGE_LITERATURE_PRIOR",
+        "M8C_COMPACT_RIDGE_NO_PRIOR"
+      ],
+      [
+        "M8C_EXTENDED_RIDGE_LITERATURE_PRIOR",
+        "M8C_EXTENDED_RIDGE_NO_PRIOR"
+      ],
+      [
+        "M8C_EXTENDED_SOFT_DIRECTION_COX",
+        "M8C_EXTENDED_RIDGE_NO_PRIOR"
+      ]
+    ],
+    "n_resamples": 2000,
+    "note": "Patient-level paired bootstrap on fixed OOF predictions with common weights across all candidates/repeats; frequencies are not posterior probabilities.",
+    "primary_reference": "REF_K03_THREE_FAMILY_ENSEMBLE",
+    "reference_models": [
+      "REF_K01_ECOG_FIXED",
+      "REF_K02_AFT_XGB_ECOG_FIXED",
+      "REF_K03_THREE_FAMILY_ENSEMBLE"
+    ],
+    "seed": 3201
+  },
+  "candidates": [
+    {
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "candidate_id": "REF_K01_ECOG_FIXED",
+      "description": "Frozen K01 fixed B_ECOG reference reclaimed from accepted M7 checkpoints (penalizer=0.1).",
+      "family": "ridge_cox",
+      "feature_representation": "compact_clinical",
+      "feature_space": null,
+      "m7_candidate_id": "REF_K01_ECOG_CLEAN",
+      "model_kind": "clinically_regularized_cox",
+      "policy": "clinical_value_focused",
+      "prior_mode": "none",
+      "role": "reference",
+      "source": "m7_checkpoint_reuse",
+      "stage": "reference"
+    },
+    {
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "candidate_id": "REF_K02_AFT_XGB_ECOG_FIXED",
+      "description": "Frozen K02 fixed C1_AFT_XGB_ECOG reference reclaimed from accepted M7 checkpoints.",
+      "family": "xgboost_aft",
+      "feature_representation": "compact_clinical",
+      "feature_space": null,
+      "m7_candidate_id": "REF_K02_AFT_ECOG_CLEAN",
+      "model_kind": "xgboost_aft",
+      "policy": "clinical_value_focused",
+      "prior_mode": "none",
+      "role": "reference",
+      "source": "m7_checkpoint_reuse",
+      "stage": "reference"
+    },
+    {
+      "blocks": null,
+      "candidate_id": "REF_K03_THREE_FAMILY_ENSEMBLE",
+      "description": "Immutable K03 reference ENS_K02_XGBCOX_RANK reconstructed exactly from accepted M7 component checkpoints with training-reference ECDF midrank normalization and equal 1/3 weights.",
+      "family": "three_family_ensemble",
+      "feature_representation": "mixed_three_family",
+      "feature_space": null,
+      "m7_component_candidates": [
+        "REF_K02_AFT_ECOG_CLEAN",
+        "M7_XGBCOX_ECOG_CLEAN",
+        "M7_RANK_TRANSFER_CLEAN"
+      ],
+      "model_kind": "k03_ensemble_from_m7_components",
+      "policy": "clinical_value_focused",
+      "prior_mode": "not_applicable",
+      "role": "reference",
+      "source": "k03_ensemble_from_m7_components",
+      "stage": "reference"
+    },
+    {
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "candidate_id": "M8C_COMPACT_RIDGE_NO_PRIOR",
+      "description": "Compact clinical Ridge Cox without clinical priors (Efron ties; inner-CV penalizer grid).",
+      "family": "ridge_cox_prior",
+      "feature_representation": "compact_clinical",
+      "feature_space": null,
+      "grid_name": "ridge_compact_no_prior",
+      "model_kind": "clinically_regularized_cox",
+      "policy": "clinical_value_focused",
+      "prior_mode": "none",
+      "role": "clinical_candidate",
+      "stage": "C"
+    },
+    {
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "candidate_id": "M8C_COMPACT_RIDGE_LITERATURE_PRIOR",
+      "description": "Compact clinical Ridge Cox with weak literature-informed standardized-space priors (same penalizer grid and representation as no-prior counterpart).",
+      "family": "ridge_cox_prior",
+      "feature_representation": "compact_clinical",
+      "feature_space": null,
+      "grid_name": "ridge_compact_literature_prior",
+      "model_kind": "clinically_regularized_cox",
+      "policy": "clinical_value_focused",
+      "prior_mode": "literature",
+      "role": "clinical_candidate",
+      "stage": "C"
+    },
+    {
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "qs1",
+        "qs2"
+      ],
+      "candidate_id": "M8C_EXTENDED_RIDGE_NO_PRIOR",
+      "description": "Extended clinical Ridge Cox without priors (adds QoL/symptom burden and clinical enhancements; inner-CV penalizer grid).",
+      "family": "ridge_cox_prior",
+      "feature_representation": "extended_clinical",
+      "feature_space": null,
+      "grid_name": "ridge_extended_no_prior",
+      "model_kind": "clinically_regularized_cox",
+      "policy": "clinical_value_focused",
+      "prior_mode": "none",
+      "role": "clinical_candidate",
+      "stage": "C"
+    },
+    {
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "qs1",
+        "qs2"
+      ],
+      "candidate_id": "M8C_EXTENDED_RIDGE_LITERATURE_PRIOR",
+      "description": "Extended clinical Ridge Cox with weak literature-informed priors (same penalizer grid and representation as no-prior counterpart).",
+      "family": "ridge_cox_prior",
+      "feature_representation": "extended_clinical",
+      "feature_space": null,
+      "grid_name": "ridge_extended_literature_prior",
+      "model_kind": "clinically_regularized_cox",
+      "policy": "clinical_value_focused",
+      "prior_mode": "literature",
+      "role": "clinical_candidate",
+      "stage": "C"
+    },
+    {
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "qs1",
+        "qs2"
+      ],
+      "candidate_id": "M8C_EXTENDED_SOFT_DIRECTION_COX",
+      "description": "Extended clinical Cox with soft directional violation penalties only (no magnitude prior); fixed direction_penalty=0.1 and inner-CV ridge penalizer grid.",
+      "family": "directional_constraint_cox",
+      "feature_representation": "extended_clinical",
+      "feature_space": null,
+      "grid_name": "soft_direction_extended",
+      "model_kind": "clinically_regularized_cox",
+      "policy": "clinical_value_focused",
+      "prior_mode": "none_direction_only",
+      "role": "clinical_candidate",
+      "stage": "C"
+    },
+    {
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "qs1",
+        "qs2"
+      ],
+      "candidate_id": "M8C_XGBCOX_EXTENDED_STRONG",
+      "description": "Limited nonlinear prioritization comparator: strongly regularized shallow XGBoost survival:cox on extended clinical representation, predeclared fixed configuration.",
+      "family": "xgboost_cox",
+      "feature_representation": "extended_clinical",
+      "feature_space": null,
+      "grid_name": "xgboost_cox_extended_strong_fixed",
+      "model_kind": "xgboost_cox",
+      "policy": "clinical_value_focused",
+      "prior_mode": "none",
+      "role": "nonlinear_comparator",
+      "stage": "C"
+    }
+  ],
+  "clinical_prior_spec": {
+    "coefficient_space": "fold-local training-standardized encoded feature coefficients (beta_norm)",
+    "date": "2026-12-24",
+    "feature_priors": {
+      "ecog_baseline": {
+        "confidence": "moderate",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.05,
+        "prior_center_standardized_value": 0.05,
+        "prior_weight": 1.0,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F01"
+      },
+      "ecog_best": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F01"
+      },
+      "ecog_change": {
+        "confidence": "moderate",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.05,
+        "prior_center_standardized_value": 0.05,
+        "prior_weight": 1.0,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F02"
+      },
+      "ecog_improved": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F01"
+      },
+      "ecog_latest": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F01"
+      },
+      "ecog_worsened": {
+        "confidence": "moderate",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.05,
+        "prior_center_standardized_value": 0.05,
+        "prior_weight": 1.0,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F02"
+      },
+      "ecog_worst": {
+        "confidence": "moderate",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.05,
+        "prior_center_standardized_value": 0.05,
+        "prior_weight": 1.0,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F01"
+      },
+      "histologic_grade_ordinal": {
+        "confidence": "moderate",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.05,
+        "prior_center_standardized_value": 0.05,
+        "prior_weight": 1.0,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F03"
+      },
+      "metastatic_indicator": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F04"
+      },
+      "metastatic_site_count": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F04"
+      },
+      "qs1_function_baseline": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_function_best": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_function_change": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_function_latest": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_function_worst": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_global_health_baseline": {
+        "confidence": "moderate",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.05,
+        "prior_center_standardized_value": -0.05,
+        "prior_weight": 1.0,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_global_health_best": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_global_health_change": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_global_health_latest": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_global_health_worst": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_symptom_burden_baseline": {
+        "confidence": "moderate",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.05,
+        "prior_center_standardized_value": 0.05,
+        "prior_weight": 1.0,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_symptom_burden_best": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_symptom_burden_change": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_symptom_burden_latest": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs1_symptom_burden_worst": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_function_baseline": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_function_best": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_function_change": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_function_latest": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_function_worst": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": -0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": -1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_symptoms_baseline": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_symptoms_best": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_symptoms_change": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_symptoms_latest": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "qs2_symptoms_worst": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F08"
+      },
+      "stage_baseline": {
+        "confidence": "low",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.025,
+        "prior_center_standardized_value": 0.025,
+        "prior_weight": 0.5,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F05"
+      },
+      "stage_initial": {
+        "confidence": "moderate",
+        "derivation": "weak sign-informed standardized coefficient prior; not transferred hazard ratio",
+        "eligible_soft_direction": true,
+        "prior_center_standardized_magnitude": 0.05,
+        "prior_center_standardized_value": 0.05,
+        "prior_weight": 1.0,
+        "proposed_direction_sign": 1,
+        "rationale_factor_id": "F05"
+      }
+    },
+    "magnitude_by_confidence": {
+      "low": 0.025,
+      "moderate": 0.05
+    },
+    "matching_policy": "Exact base-feature columns only; missingness indicators (__missing), categorical one-hot levels (__cat_*), unseen/missing level columns and masked slot/class duplicates never receive a prior.",
+    "no_direct_hazard_ratio_transfer": true,
+    "objective": "minimize -partial_log_likelihood(beta_norm) + 0.5*n*penalizer*sum_j(w_j*(beta_j-mu_j)^2); effective ridge lambda = 0.5*n*penalizer matching accepted K01 solver convention",
+    "schema_version": "m8c-clinical-prior-spec-v1",
+    "unsupported_features_prior_weight": 1.0,
+    "weight_by_confidence": {
+      "low": 0.5,
+      "moderate": 1.0
+    },
+    "zero_centered_unsupported_or_uncertain": true,
+    "zero_prior_default": true,
+    "zero_prior_explicitly_documented": {
+      "age_group": "F09 conflicting directions across RIBANNA PFS vs early-BC distant recurrence; confounding",
+      "age_group_x_metastatic": "interaction without established direction",
+      "ethnicity": "no defensible direction from reviewed clinical evidence",
+      "histologic_grade_unknown": "missingness/unknown code not a clinical severity ordinal",
+      "locoregional_indicator": "no directional evidence in reviewed sources",
+      "menopausal_status": "F10 population and age confounding",
+      "metastatic_location_slot_1": "F11 masked slot anatomy not identifiable",
+      "metastatic_location_slot_2": "F11 masked slot anatomy not identifiable",
+      "metastatic_location_slot_3": "F11 masked slot anatomy not identifiable",
+      "metastatic_location_slot_4": "F11 masked slot anatomy not identifiable",
+      "metastatic_location_slot_5": "F11 masked slot anatomy not identifiable",
+      "metastatic_location_slot_6": "F11 masked slot anatomy not identifiable",
+      "receptor_status_slot_1": "F12 masked receptor slot not identifiable",
+      "receptor_status_slot_2": "F12 masked receptor slot not identifiable",
+      "receptor_status_slot_3": "F12 masked receptor slot not identifiable",
+      "stage_initial_baseline_gap": "derived stage change; no directional evidence",
+      "therapy_class_chemotherapy": "F07 treatment-class confounding by indication; no monotone direction",
+      "therapy_class_count": "F07 count of treatment indicators not directed prognosis",
+      "therapy_class_nsai": "F07 treatment-class confounding by indication; no monotone direction",
+      "therapy_class_sai": "F07 treatment-class confounding by indication; no monotone direction",
+      "therapy_class_serd": "F07 treatment-class confounding by indication; no monotone direction",
+      "time_since_initial_diagnosis_days": "F06 elapsed prior-time construct; not confirmed time to relapse; survivor/lead-time bias"
+    }
+  },
+  "clinical_pseudo_domains": {
+    "adequacy_rule": {
+      "censored_min": 15,
+      "comparable_pair_minimum_event_time_days": 99.0,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 50,
+      "rule": "Domain eligible only if both directions are evaluated on frozen development partition support; inadequate domains reported explicitly as skipped/descriptive-only."
+    },
+    "date": "2026-12-24",
+    "definitions": [
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "age_at_diagnosis",
+        "definition": "AGEGROUP documented ordinal age category; split at category 4 (70 years): 1-3 = younger than 70, 4-5 = 70 or older.",
+        "domains": {
+          "age_70_or_older": "AGEGROUP numeric in {4,5} (>=70 years)",
+          "age_under_70": "AGEGROUP numeric in {1,2,3} (<70 years)"
+        },
+        "outcome_used_for_definition": false,
+        "source_columns": [
+          "AGEGROUP"
+        ]
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "baseline_ecog_severity",
+        "definition": "Raw baseline ECOG grade from ECOG table at latest valid patient-day <=0 (unambiguous ordinal; missing baseline excluded from both domains, never defaulted to 0).",
+        "domains": {
+          "baseline_ecog_0_1": "raw baseline ECOG <=1",
+          "baseline_ecog_2_4": "raw baseline ECOG >=2"
+        },
+        "outcome_used_for_definition": false,
+        "source_columns": [
+          "ECOG",
+          "ECOGDAY"
+        ]
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "initial_metastatic_stage",
+        "definition": "Main-table STAGEINIT documented ordinal AJCC stage; missing excluded from both domains.",
+        "domains": {
+          "initial_stage_IV": "STAGEINIT == 8",
+          "initial_stage_below_IV": "STAGEINIT numeric in 0..7"
+        },
+        "outcome_used_for_definition": false,
+        "source_columns": [
+          "STAGEINIT"
+        ]
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "histologic_grade",
+        "definition": "Main-table HISTGRAD documented grade; 99 unknown and blank excluded from both domains; low=1-2, high=3-4.",
+        "domains": {
+          "histologic_grade_high": "HISTGRAD numeric in {3,4}",
+          "histologic_grade_low": "HISTGRAD numeric in {1,2}"
+        },
+        "outcome_used_for_definition": false,
+        "source_columns": [
+          "HISTGRAD"
+        ]
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_nsai_therapy_class",
+        "definition": "Documented baseline THERAPY2 NSAI class indicator (0/1); blank excluded; observational confounding by indication acknowledged.",
+        "domains": {
+          "nsai_class_no": "THERAPY2 == 0",
+          "nsai_class_yes": "THERAPY2 == 1"
+        },
+        "outcome_used_for_definition": false,
+        "source_columns": [
+          "THERAPY2"
+        ]
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_serd_therapy_class",
+        "definition": "Documented baseline THERAPY1 SERD class indicator (0/1); blank excluded; observational confounding by indication acknowledged.",
+        "domains": {
+          "serd_class_no": "THERAPY1 == 0",
+          "serd_class_yes": "THERAPY1 == 1"
+        },
+        "outcome_used_for_definition": false,
+        "source_columns": [
+          "THERAPY1"
+        ]
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_chemotherapy_class",
+        "definition": "Documented baseline THERAPY4 chemotherapy class indicator (0/1); preliminary development support is expected to be low and explicit support-rule skipping is reported, not hidden.",
+        "domains": {
+          "chemotherapy_class_no": "THERAPY4 == 0",
+          "chemotherapy_class_yes": "THERAPY4 == 1"
+        },
+        "outcome_used_for_definition": false,
+        "source_columns": [
+          "THERAPY4"
+        ]
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "prior_history_record_availability",
+        "definition": "Any raw rows in PriorMED, PriorRAD or PriorSUR; record presence is a collection proxy, not confirmed clinical absence.",
+        "domains": {
+          "prior_history_record_absent": "no rows in PriorMED/PriorRAD/PriorSUR (collection proxy only)",
+          "prior_history_record_present": "at least one row in any of PriorMED/PriorRAD/PriorSUR"
+        },
+        "outcome_used_for_definition": false,
+        "source_columns": [
+          "PriorMED",
+          "PriorRAD",
+          "PriorSUR"
+        ]
+      }
+    ],
+    "description": "Predeclared clinically motivated outcome-independent population-shift pseudo-domains for registry source-to-target transfer diagnostics; never interpreted as reconstructed clinical trial populations.",
+    "experiment_rules": [
+      "Restrict fitting to source subset of the authorized outer-training partition.",
+      "Evaluate only target subset of corresponding frozen outer-validation partition.",
+      "Fit preprocessing exclusively on the authorized training subset; target validation never influences preprocessing or tuning.",
+      "Predeclared fixed transfer configs avoid outcome-dependent hyperparameter transfer; no target-domain labels are used for fitting/tuning.",
+      "Report skipped/inadequate pairs and folds explicitly; no result fabrication or imputation.",
+      "No confirmation-partition or hidden-test access; no claim that pseudo-domains represent the actual hidden trial."
+    ],
+    "milestone": "M8C.1",
+    "minimum_source_training_censored": 10,
+    "minimum_source_training_events": 10,
+    "minimum_source_training_patients": 30,
+    "minimum_target_validation_comparable_pairs_per_fold": 50,
+    "sample_size_matched_controls": {
+      "evaluate_same_target_validation_subset": true,
+      "fit_preprocessing_on_control_only": true,
+      "n_controls_per_pair_fold": 1,
+      "purpose": "Distinguish population/domain-shift effects from reduced training-set sample size.",
+      "selection_method": "For each ordered pair/fold, rank all authorized outer-training IDs by SHA-256(seed:pair_id:repeat_seed:outer_fold:USUBJID) and select exactly the same number n_s as the source-restricted training subset; no outcome or validation information used.",
+      "selection_seed": 6201
+    },
+    "schema_version": "m8c-clinical-pseudo-domain-protocol-v1",
+    "stage_b_scope": {
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "purpose": "exploratory screening only",
+      "repeat_seed": 2027
+    },
+    "stage_c_scope": {
+      "outer_folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "purpose": "repeated validation separately reported",
+      "repeat_seeds": [
+        2027,
+        2028,
+        2029
+      ]
+    },
+    "transfer_models": [
+      {
+        "direction_penalty": 0.0,
+        "family": "ridge_cox",
+        "feature_representation": "compact_clinical",
+        "model_id": "REF_K01_ECOG_FIXED",
+        "model_kind": "clinically_regularized_cox",
+        "penalizer": 0.1,
+        "predeclared_fixed_config": true,
+        "prior_mode": "none",
+        "source": "accepted M7 REF_K01_ECOG_CLEAN checkpoint configuration; fixed transfer refit"
+      },
+      {
+        "family": "xgboost_aft",
+        "feature_representation": "compact_clinical",
+        "fixed_model_params": {
+          "aft_loss_distribution": "normal",
+          "aft_loss_distribution_scale": 1.0,
+          "colsample_bytree": 0.8,
+          "device": "cpu",
+          "eta": 0.05,
+          "max_depth": 2,
+          "min_child_weight": 5.0,
+          "nthread": 2,
+          "num_boost_round": 100,
+          "reg_alpha": 0.0,
+          "reg_lambda": 1.0,
+          "seed": 0,
+          "subsample": 0.8,
+          "tree_method": "hist",
+          "verbosity": 0
+        },
+        "model_id": "REF_K02_AFT_XGB_ECOG_FIXED",
+        "model_kind": "xgboost_aft",
+        "predeclared_fixed_config": true,
+        "prior_mode": "none",
+        "source": "accepted K02/M7 REF_K02_AFT_ECOG_CLEAN fixed configuration; fixed transfer refit"
+      },
+      {
+        "direction_penalty": 0.0,
+        "family": "clinically_regularized_cox",
+        "feature_representation": "compact_clinical",
+        "model_id": "M8C_COMPACT_RIDGE_NO_PRIOR_TRANSFER_FIXED",
+        "model_kind": "clinically_regularized_cox",
+        "penalizer": 0.1,
+        "predeclared_fixed_config": true,
+        "prior_mode": "none",
+        "source": "M8C compact clinical Ridge Cox, zero prior, fixed penalizer=0.1 for transfer"
+      },
+      {
+        "direction_penalty": 0.0,
+        "family": "clinically_regularized_cox",
+        "feature_representation": "compact_clinical",
+        "model_id": "M8C_COMPACT_RIDGE_PRIOR_TRANSFER_FIXED",
+        "model_kind": "clinically_regularized_cox",
+        "penalizer": 0.1,
+        "predeclared_fixed_config": true,
+        "prior_mode": "literature",
+        "source": "M8C compact clinical Ridge Cox, literature weak prior, fixed penalizer=0.1 for transfer"
+      },
+      {
+        "direction_penalty": 0.0,
+        "family": "clinically_regularized_cox",
+        "feature_representation": "extended_clinical",
+        "model_id": "M8C_EXTENDED_RIDGE_NO_PRIOR_TRANSFER_FIXED",
+        "model_kind": "clinically_regularized_cox",
+        "penalizer": 0.1,
+        "predeclared_fixed_config": true,
+        "prior_mode": "none",
+        "source": "M8C extended clinical Ridge Cox, zero prior, fixed penalizer=0.1 for transfer"
+      },
+      {
+        "direction_penalty": 0.0,
+        "family": "clinically_regularized_cox",
+        "feature_representation": "extended_clinical",
+        "model_id": "M8C_EXTENDED_RIDGE_PRIOR_TRANSFER_FIXED",
+        "model_kind": "clinically_regularized_cox",
+        "penalizer": 0.1,
+        "predeclared_fixed_config": true,
+        "prior_mode": "literature",
+        "source": "M8C extended clinical Ridge Cox, literature weak prior, fixed penalizer=0.1 for transfer"
+      },
+      {
+        "direction_penalty": 0.1,
+        "family": "clinically_regularized_cox",
+        "feature_representation": "extended_clinical",
+        "model_id": "M8C_EXTENDED_SOFT_DIRECTION_TRANSFER_FIXED",
+        "model_kind": "clinically_regularized_cox",
+        "penalizer": 0.1,
+        "predeclared_fixed_config": true,
+        "prior_mode": "none_direction_only",
+        "source": "M8C extended clinical soft directional-constraint Cox, fixed penalizer=0.1 and direction_penalty=0.1 for transfer"
+      }
+    ],
+    "transfer_ordered_pairs": [
+      {
+        "axis_id": "age_at_diagnosis",
+        "direction": "age_under_70 -> age_70_or_older",
+        "pair_id": "age_under_70__to__age_70_or_older",
+        "source": "age_under_70",
+        "target": "age_70_or_older"
+      },
+      {
+        "axis_id": "age_at_diagnosis",
+        "direction": "age_70_or_older -> age_under_70",
+        "pair_id": "age_70_or_older__to__age_under_70",
+        "source": "age_70_or_older",
+        "target": "age_under_70"
+      },
+      {
+        "axis_id": "baseline_ecog_severity",
+        "direction": "baseline_ecog_0_1 -> baseline_ecog_2_4",
+        "pair_id": "baseline_ecog_0_1__to__baseline_ecog_2_4",
+        "source": "baseline_ecog_0_1",
+        "target": "baseline_ecog_2_4"
+      },
+      {
+        "axis_id": "baseline_ecog_severity",
+        "direction": "baseline_ecog_2_4 -> baseline_ecog_0_1",
+        "pair_id": "baseline_ecog_2_4__to__baseline_ecog_0_1",
+        "source": "baseline_ecog_2_4",
+        "target": "baseline_ecog_0_1"
+      },
+      {
+        "axis_id": "initial_metastatic_stage",
+        "direction": "initial_stage_IV -> initial_stage_below_IV",
+        "pair_id": "initial_stage_IV__to__initial_stage_below_IV",
+        "source": "initial_stage_IV",
+        "target": "initial_stage_below_IV"
+      },
+      {
+        "axis_id": "initial_metastatic_stage",
+        "direction": "initial_stage_below_IV -> initial_stage_IV",
+        "pair_id": "initial_stage_below_IV__to__initial_stage_IV",
+        "source": "initial_stage_below_IV",
+        "target": "initial_stage_IV"
+      },
+      {
+        "axis_id": "histologic_grade",
+        "direction": "histologic_grade_high -> histologic_grade_low",
+        "pair_id": "histologic_grade_high__to__histologic_grade_low",
+        "source": "histologic_grade_high",
+        "target": "histologic_grade_low"
+      },
+      {
+        "axis_id": "histologic_grade",
+        "direction": "histologic_grade_low -> histologic_grade_high",
+        "pair_id": "histologic_grade_low__to__histologic_grade_high",
+        "source": "histologic_grade_low",
+        "target": "histologic_grade_high"
+      },
+      {
+        "axis_id": "documented_nsai_therapy_class",
+        "direction": "nsai_class_yes -> nsai_class_no",
+        "pair_id": "nsai_class_yes__to__nsai_class_no",
+        "source": "nsai_class_yes",
+        "target": "nsai_class_no"
+      },
+      {
+        "axis_id": "documented_nsai_therapy_class",
+        "direction": "nsai_class_no -> nsai_class_yes",
+        "pair_id": "nsai_class_no__to__nsai_class_yes",
+        "source": "nsai_class_no",
+        "target": "nsai_class_yes"
+      },
+      {
+        "axis_id": "documented_serd_therapy_class",
+        "direction": "serd_class_yes -> serd_class_no",
+        "pair_id": "serd_class_yes__to__serd_class_no",
+        "source": "serd_class_yes",
+        "target": "serd_class_no"
+      },
+      {
+        "axis_id": "documented_serd_therapy_class",
+        "direction": "serd_class_no -> serd_class_yes",
+        "pair_id": "serd_class_no__to__serd_class_yes",
+        "source": "serd_class_no",
+        "target": "serd_class_yes"
+      },
+      {
+        "axis_id": "documented_chemotherapy_class",
+        "direction": "chemotherapy_class_yes -> chemotherapy_class_no",
+        "pair_id": "chemotherapy_class_yes__to__chemotherapy_class_no",
+        "source": "chemotherapy_class_yes",
+        "target": "chemotherapy_class_no"
+      },
+      {
+        "axis_id": "documented_chemotherapy_class",
+        "direction": "chemotherapy_class_no -> chemotherapy_class_yes",
+        "pair_id": "chemotherapy_class_no__to__chemotherapy_class_yes",
+        "source": "chemotherapy_class_no",
+        "target": "chemotherapy_class_yes"
+      },
+      {
+        "axis_id": "prior_history_record_availability",
+        "direction": "prior_history_record_present -> prior_history_record_absent",
+        "pair_id": "prior_history_record_present__to__prior_history_record_absent",
+        "source": "prior_history_record_present",
+        "target": "prior_history_record_absent"
+      },
+      {
+        "axis_id": "prior_history_record_availability",
+        "direction": "prior_history_record_absent -> prior_history_record_present",
+        "pair_id": "prior_history_record_absent__to__prior_history_record_present",
+        "source": "prior_history_record_absent",
+        "target": "prior_history_record_present"
+      }
+    ]
+  },
+  "complementarity": {
+    "always_include": [
+      "REF_K01_ECOG_FIXED",
+      "REF_K02_AFT_XGB_ECOG_FIXED",
+      "REF_K03_THREE_FAMILY_ENSEMBLE"
+    ],
+    "note": "Standalone C-index plus K03 rank correlation, rank disagreement, and pairwise comparable-pair performance where K03 and candidate disagree; no ensemble weight optimization.",
+    "primary_reference": "REF_K03_THREE_FAMILY_ENSEMBLE",
+    "rank_method": "within_fold_spearman_and_pairwise_disagreement",
+    "top_k_clean_primary": 8
+  },
+  "data_root": "data",
+  "date": "2026-12-24",
+  "expected_deliverables": {
+    "candidate_comparison_csv": "reports/m8c_candidate_comparison.csv",
+    "complementarity": "reports/m8c_complementarity.json",
+    "config": "configs/m8c_clinical_domain_generalization.json",
+    "cv_results": "reports/m8c_cv_results.json",
+    "evidence_registry": "reports/m8c_clinical_evidence_registry.json",
+    "feature_audit": "reports/m8c_clinical_feature_audit.json",
+    "prior_solver_version": "numpy-scipy-efron-prior-cox-v1",
+    "pseudo_domain_protocol": "reports/m8c_pseudo_domain_protocol.json",
+    "report_markdown": "reports/M8C_1_2_clinical_domain_generalization.md",
+    "robustness_results": "reports/m8c_robustness_results.json",
+    "transfer_results": "reports/m8c_transfer_results.json"
+  },
+  "feature_representations": {
+    "compact_clinical": {
+      "acquisition_restricted": true,
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "description": "Exact K01/K02 compact clinical representation for matching feature representation and optimization budget.",
+      "expected_raw_feature_count": 30,
+      "policy": "clinical_value_focused"
+    },
+    "extended_clinical": {
+      "acquisition_restricted": true,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "qs1",
+        "qs2"
+      ],
+      "description": "Extended clinical representation adds patient-reported QoL/symptom burden and documented clinical enhancement metadata; excludes explicit acquisition proxies, ECG/vitals/prior-history high-dimensional blocks.",
+      "expected_raw_feature_count": 59,
+      "policy": "clinical_value_focused"
+    }
+  },
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "confirmation_partition_size": 172,
+    "confirmation_partition_untouched": true,
+    "development_partition_size": 974,
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m2_feature_audit_path": "reports/m2_feature_audit.csv",
+    "m5_manifest_path": "reports/m5_feature_space_manifest.json",
+    "m5_manifest_sha256": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+    "robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d"
+  },
+  "integrity_requirements": {
+    "do_not_access_confirmation_outcomes_or_hidden_test_data": true,
+    "no_gpu_campaign_execution": true,
+    "no_kaggle_notebook_generation": true,
+    "no_leaderboard_probing": true,
+    "no_m9_advancement": true,
+    "no_masked_code_mapping": true,
+    "no_submission": true,
+    "patient_level_checkpoints_only_in_ignored_artifact_dirs": true,
+    "preserve_19_raw_csv_files": true,
+    "preserve_existing_m1_m8b_evidence": true,
+    "preserve_frozen_m3_development_confirmation_partitions": true,
+    "preserve_k01_k02_k03_configurations_and_notebooks": true,
+    "preserve_m8b_scientific_configuration_and_preflight_evidence": true
+  },
+  "local_artifacts_root": "artifacts/m8c",
+  "local_references": {
+    "K01_fixed_primary_c_index": 0.628566167345,
+    "K01_worst_stressed_c_index": 0.620932570469,
+    "K02_fixed_primary_c_index": 0.642866029254,
+    "K02_worst_stressed_c_index": 0.638227332969,
+    "K03_clean_primary_c_index": 0.649927529242,
+    "K03_mean_stressed_c_index": 0.647185483631,
+    "K03_same_fold_2027_c_index": 0.65651246121,
+    "K03_worst_stressed_c_index": 0.642222758886,
+    "numerical_parity_tolerance": 1e-12
+  },
+  "m7_reference": {
+    "checkpoint_schema": "m7-fold-checkpoint-v1",
+    "config_path": "configs/m7_domain_generalization.json",
+    "config_sha256": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+    "experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+    "k03_component_checkpoint_map": {
+      "M7_RANK_TRANSFER_CLEAN": "M7_RANK_TRANSFER_CLEAN",
+      "M7_XGBCOX_ECOG_CLEAN": "M7_XGBCOX_ECOG_CLEAN",
+      "REF_K02_AFT_ECOG_CLEAN": "REF_K02_AFT_ECOG_CLEAN"
+    },
+    "k03_component_order": [
+      "REF_K02_AFT_ECOG_CLEAN",
+      "M7_XGBCOX_ECOG_CLEAN",
+      "M7_RANK_TRANSFER_CLEAN"
+    ],
+    "k03_equal_weights": {
+      "M7_RANK_TRANSFER_CLEAN": 0.3333333333333333,
+      "M7_XGBCOX_ECOG_CLEAN": 0.3333333333333333,
+      "REF_K02_AFT_ECOG_CLEAN": 0.3333333333333333
+    },
+    "k03_normalization": "training-reference ECDF midrank per component per fold, separately refit from each component training_reference_scores; equal-weight average; no validation/test normalization fitting",
+    "local_artifacts_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "reference_candidate_map": {
+      "REF_K01_ECOG_FIXED": "REF_K01_ECOG_CLEAN",
+      "REF_K02_AFT_XGB_ECOG_FIXED": "REF_K02_AFT_ECOG_CLEAN"
+    }
+  },
+  "milestone": "M8C.1-M8C.2",
+  "mission": "Clinically informed domain generalization and prior-regularized survival modeling on the frozen 974-patient development partition; no Kaggle notebook generation, GPU campaign, submission, confirmation access or M9 advancement.",
+  "model_grids": {
+    "ridge_compact_literature_prior": {
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "simplicity_rank": 2
+        },
+        {
+          "config_id": "ridge_pen_0.01",
+          "penalizer": 0.01,
+          "simplicity_rank": 3
+        }
+      ],
+      "direction_penalty": 0.0,
+      "model_kind": "clinically_regularized_cox",
+      "prior_mode": "literature"
+    },
+    "ridge_compact_no_prior": {
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "simplicity_rank": 2
+        },
+        {
+          "config_id": "ridge_pen_0.01",
+          "penalizer": 0.01,
+          "simplicity_rank": 3
+        }
+      ],
+      "direction_penalty": 0.0,
+      "model_kind": "clinically_regularized_cox",
+      "prior_mode": "none"
+    },
+    "ridge_extended_literature_prior": {
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "simplicity_rank": 2
+        },
+        {
+          "config_id": "ridge_pen_0.01",
+          "penalizer": 0.01,
+          "simplicity_rank": 3
+        }
+      ],
+      "direction_penalty": 0.0,
+      "model_kind": "clinically_regularized_cox",
+      "prior_mode": "literature"
+    },
+    "ridge_extended_no_prior": {
+      "configs": [
+        {
+          "config_id": "ridge_pen_1.0",
+          "penalizer": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "ridge_pen_0.1",
+          "penalizer": 0.1,
+          "simplicity_rank": 2
+        },
+        {
+          "config_id": "ridge_pen_0.01",
+          "penalizer": 0.01,
+          "simplicity_rank": 3
+        }
+      ],
+      "direction_penalty": 0.0,
+      "model_kind": "clinically_regularized_cox",
+      "prior_mode": "none"
+    },
+    "soft_direction_extended": {
+      "configs": [
+        {
+          "config_id": "softdir_ridge_pen_1.0",
+          "penalizer": 1.0,
+          "simplicity_rank": 1
+        },
+        {
+          "config_id": "softdir_ridge_pen_0.1",
+          "penalizer": 0.1,
+          "simplicity_rank": 2
+        },
+        {
+          "config_id": "softdir_ridge_pen_0.01",
+          "penalizer": 0.01,
+          "simplicity_rank": 3
+        }
+      ],
+      "direction_penalty": 0.1,
+      "model_kind": "clinically_regularized_cox",
+      "prior_mode": "none_direction_only"
+    },
+    "xgboost_cox_extended_strong_fixed": {
+      "configs": [
+        {
+          "config_id": "xgb_d2_eta0.05_n100_reg10",
+          "simplicity_rank": 1
+        }
+      ],
+      "fixed_configuration": true,
+      "model_kind": "xgboost_cox",
+      "prior_mode": "none",
+      "shared_params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      }
+    }
+  },
+  "nested_selection": {
+    "inner_folds": 3,
+    "inner_metric": "mean_inner_validation_fold_registry_c_index",
+    "note": "Applies to grid candidates; fixed-configuration nonlinear comparator uses locked configuration. Inner preprocessing is fitted on inner-training only.",
+    "outer_validation_used_for_selection": false,
+    "require_all_inner_folds_valid": true,
+    "tie_break": "lowest simplicity_rank (stronger regularization/simpler model first)",
+    "tie_tolerance": 1e-12
+  },
+  "objective": "Test whether weak clinical directional priors and clinically motivated transfer validation improve survival-model transportability and provide a complementary component for future M9 research.",
+  "owner_reported_external_evaluation": {
+    "candidate": "K03 ENS_K02_XGBCOX_RANK",
+    "interpretation": "Owner-reported external evidence is supplementary only; never used for tuning/selection; do not decompose into registry/trial scores or infer hidden cohort outcomes.",
+    "public_leaderboard_rank": 2068,
+    "public_score": 0.7,
+    "source": "Owner-reported K03 public leaderboard result",
+    "status": "supplementary_external_evidence_only_not_tuning_oracle"
+  },
+  "preprocessing": {
+    "constant_tolerance": 1e-12,
+    "min_encoded_support": 5,
+    "min_raw_support": 5,
+    "policy": "clinical_value_focused",
+    "scale": true,
+    "version": "m5-preprocessing-v1",
+    "winsorize_quantiles": null
+  },
+  "research_references": [
+    {
+      "reference_id": "E1",
+      "short": "RIBANNA observational study (Int J Cancer 2026; PMC13139987)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+    },
+    {
+      "reference_id": "E2",
+      "short": "Pfisterer et al. domain generalization for survival analysis (PMLR 174:32-47, 2022)",
+      "url": "https://proceedings.mlr.press/v174/pfisterer22a.html"
+    },
+    {
+      "reference_id": "E3",
+      "short": "Multimodal ML prognostic factors for PFS in MONALEESA trials (medRxiv 2026.10.09.26364892v1)",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.09.26364892v1"
+    },
+    {
+      "reference_id": "E4",
+      "short": "Differential frequency in imaging-based outcome measurement (Pharmacoepidemiol Drug Saf 2022; PMC9290806)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290806/"
+    },
+    {
+      "reference_id": "E5",
+      "short": "Howard et al. ML prediction using real-world and NATALEE data (Clin Cancer Res 2025/2026; PMC12809111)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809111/"
+    },
+    {
+      "reference_id": "E6",
+      "short": "Merzhevich et al. Survival prediction using RIBECCA and RIBANNA (AIME 2025)",
+      "url": "https://www.novartis.com/sites/novartis_de/files/Merzhevich-ML-Prediction-of-OS-PFS-in-aBC-2025.pdf"
+    },
+    {
+      "reference_id": "E7",
+      "short": "NCT02278120 MONALEESA-7 official clinical trial protocol record",
+      "url": "https://clinicaltrials.gov/study/NCT02278120"
+    }
+  ],
+  "robustness": {
+    "additional_robustness_scenarios_sha256": "cd690f8e98da113280832e834517d87b1c8240fb4000d8c376738957b013bf59",
+    "clean_fitted_pipeline_reused_on_validation_perturbations": true,
+    "no_stress_preprocessing_refit": true,
+    "note": "All 13 frozen M3/K02/M7 robustness scenarios evaluated for completed candidates with registry proxy interpretation only.",
+    "outcomes_unchanged": true,
+    "preprocessing_refit_on_stressed_validation": false,
+    "protocol_reference": "reports/m3_robustness_protocol.json",
+    "protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "scenarios_evaluated": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "subgroup_adequacy_rule": {
+      "censored_min": 30,
+      "events_min": 30,
+      "n_patients_min": 100,
+      "require_positive_comparable_pairs": true
+    }
+  },
+  "schema_version": "m8c-clinical-domain-generalization-config-v1",
+  "soft_directional_constraints": {
+    "direction_penalty_standardized_scale": 0.1,
+    "hard_monotonicity_constraints": {
+      "eligible_features_if_ever_enabled": [],
+      "enabled_in_active_panel": false,
+      "reason": "No factor had sufficiently population-invariant evidence to justify mandatory hard monotonicity; solver supports optional hard active-set constraints but active panel uses only soft penalties."
+    },
+    "objective_term": "0.5*n*direction_penalty*sum_j max(0, -sign_j*beta_j)^2 on fold-local standardized coefficients; sign uses weak registry direction only, no magnitude prior",
+    "use_registered_direction_features": true
+  },
+  "stage_b_screening": {
+    "note": "Stage B is exploratory screening only; not used to tune hyperparameters beyond predeclared inner folds; no official trial score claim.",
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "proceed_to_stage_c_if": [
+      "all Stage A implementation verification checks pass",
+      "all predeclared new candidates complete all five 2027 screening folds with valid preprocessing/fits/finite predictions",
+      "no leakage, fold-isolation or integrity violation occurs",
+      "at least one clinical-prior or soft-direction or extended candidate achieves Stage B clean mean C-index >= K03 same-fold 2027 reference minus the predeclared 0.030 practical margin OR shows a paired clean mean delta >= 0.0 versus its matched no-prior counterpart"
+    ],
+    "proceed_to_stage_c_practical_margin": 0.03,
+    "repeat_seed": 2027,
+    "same_fold_k03_reference_c_index": 0.65651246121,
+    "same_fold_reference_candidate": "REF_K03_THREE_FAMILY_ENSEMBLE",
+    "stop_and_report_if": "any integrity/leakage failure or no predeclared clinical candidate satisfies the non-inferiority/signal criterion on Stage B; do not expand search autonomously."
+  },
+  "stage_c_validation": {
+    "expected_outer_fold_count": 15,
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "predeclared_finalist_policy": "All predeclared candidates are evaluated on all 15 folds without outcome-based shortlist selection; references are not replaced by M8C candidates in this milestone.",
+    "primary_metric": "mean over repeats of per-repeat mean outer-fold registry C-index",
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  },
+  "starting_checkpoint": "7d6c5b72850b549ece7d34c1d95c3e39a71c585d"
+}

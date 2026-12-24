@@ -1,0 +1,694 @@
+{
+  "date": "2026-12-24",
+  "evidence_policy": [
+    "Use publications for methodological knowledge and clinically justified hypotheses only.",
+    "Never import patient-level external data or attempt hidden-cohort identification/reconstruction/code mapping.",
+    "Weak sign-informed priors in fold-local standardized coefficient space only; published hazard ratios are not transferred directly.",
+    "Unsupported or directionally uncertain factors receive zero-centered priors and no directional constraint.",
+    "Never infer anatomical METALOC identities, receptor RECSTATUS identities or PriorMED drug identities.",
+    "Time since diagnosis is not confirmed time to relapse."
+  ],
+  "factors": [
+    {
+      "claim_status": "supported_clinical_association_with_uncertainty",
+      "confidence_in_direction": "low_to_moderate",
+      "corresponding_kaggle_feature": [
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_worst",
+        "ecog_best",
+        "ecog_change",
+        "ecog_worsened",
+        "ecog_improved"
+      ],
+      "eligibility_for_model_integration": "weak_prior_and_soft_direction_eligible",
+      "factor_id": "F01",
+      "limitations_and_confounding": "ECOG is time-varying and treatment/health-status dependent; missingness is high and may reflect collection practice; no causal treatment effect.",
+      "population_and_endpoint": "HR+/HER2- advanced/early breast cancer; PFS/OS/DRFS; observational and trial populations differ in ECOG restriction.",
+      "prognostic_factor": "Baseline ECOG performance status",
+      "proposed_prior_direction": "+1 (higher ECOG grade -> higher progression risk) for baseline/latest/worst/change/worsened; -1 for improvement indicator as weak hypothesis.",
+      "reported_association_and_uncertainty": "RIBANNA exploratory ribociclib-cohort mPFS was 38.8 mo (ECOG 0), 33.0 mo (ECOG 1) and 35.8 mo (ECOG >1) with no formal subgroup test; Howard et al. found ECOG more influential for OS/DRFS than distant recurrence; MONALEESA-7 eligibility restricted ECOG to 0-1. Direction of association is not consistently strong for PFS across these sources.",
+      "semantic_compatibility": "Documented ordinal 0-4 ECOG grades; same-day conflicts handled as ambiguous/missing; baseline/latest/change semantics explicit.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Howard FM, Fasching PA, Santa-Maria CA, et al. Machine Learning-Based Prediction of Distant Recurrence Risk and Ribociclib Treatment Effect in HR+/HER2- Early Breast Cancer Using Real-World and NATALEE Data. Clin Cancer Res. 2025;32(2):428-437. doi:10.1158/1078-0432.CCR-25-1946.",
+          "endpoints": "Distant recurrence, DRFS, OS",
+          "evidence_type": "real-world EHR model development with external clinical-trial validation",
+          "methodological_use": "Supports higher tumor grade, nodal burden and older age as higher-risk in early breast cancer, while showing endpoint/population dependence (external C-index 0.66 vs internal 0.85); illustrates why published HRs are not directly transferred.",
+          "population": "Stage I-III HR+/HER2- early breast cancer (Flatiron Health n=7,842; NATALEE external validation)",
+          "reference_id": "E5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809111/"
+        },
+        {
+          "citation": "ClinicalTrials.gov NCT02278120 (MONALEESA-7): A Phase III Randomized, Double-blind, Placebo-controlled Study of LEE011 or Placebo in Combination With Tamoxifen and Goserelin or a Non-steroidal Aromatase Inhibitor and Goserelin for Pre-menopausal Women With HR+/HER2- Advanced Breast Cancer.",
+          "endpoints": "PFS by RECIST 1.1, OS, ORR, CBR, TTR, DOR, time to ECOG deterioration, time to QoL deterioration",
+          "evidence_type": "official clinical trial protocol registration record",
+          "methodological_use": "Documents protocol-defined ECOG and EORTC QLQ-C30 endpoints and eligibility differences across trial and real-world settings; supports population-shift scenarios but is not an outcome dataset.",
+          "population": "Premenopausal HR+/HER2- advanced breast cancer; protocol ECOG eligibility 0-1 and CNS-metastasis exclusion",
+          "reference_id": "E7",
+          "url": "https://clinicaltrials.gov/study/NCT02278120"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "claim_status": "clinically_justified_hypothesis",
+      "confidence_in_direction": "low",
+      "corresponding_kaggle_feature": [
+        "ecog_change",
+        "ecog_worsened",
+        "ecog_latest"
+      ],
+      "eligibility_for_model_integration": "weak_prior_and_soft_direction_eligible",
+      "factor_id": "F02",
+      "limitations_and_confounding": "Hypothesis-informed prior, not a direct registry association estimate; assessment timing, missing visits and treatment changes confound change scores.",
+      "population_and_endpoint": "Premenopausal HR+/HER2- advanced breast cancer trial protocol; ECOG deterioration endpoint; extrapolated hypothesis for registry PFS.",
+      "prognostic_factor": "Early ECOG deterioration (baseline to follow-up)",
+      "proposed_prior_direction": "+1 (ECOG worsening / positive change -> higher risk).",
+      "reported_association_and_uncertainty": "MONALEESA-7 predeclared time to definitive ECOG deterioration (>=1 category worsening from baseline, confirmed without later improvement) as an endpoint; this directly documents clinical importance of deterioration but does not estimate its prognostic association with PFS in this registry.",
+      "semantic_compatibility": "ecog_change is latest follow-up minus baseline requiring both endpoints on distinct days; ecog_worsened is binary positive change; no extrapolation.",
+      "supporting_citations": [
+        {
+          "citation": "ClinicalTrials.gov NCT02278120 (MONALEESA-7): A Phase III Randomized, Double-blind, Placebo-controlled Study of LEE011 or Placebo in Combination With Tamoxifen and Goserelin or a Non-steroidal Aromatase Inhibitor and Goserelin for Pre-menopausal Women With HR+/HER2- Advanced Breast Cancer.",
+          "endpoints": "PFS by RECIST 1.1, OS, ORR, CBR, TTR, DOR, time to ECOG deterioration, time to QoL deterioration",
+          "evidence_type": "official clinical trial protocol registration record",
+          "methodological_use": "Documents protocol-defined ECOG and EORTC QLQ-C30 endpoints and eligibility differences across trial and real-world settings; supports population-shift scenarios but is not an outcome dataset.",
+          "population": "Premenopausal HR+/HER2- advanced breast cancer; protocol ECOG eligibility 0-1 and CNS-metastasis exclusion",
+          "reference_id": "E7",
+          "url": "https://clinicaltrials.gov/study/NCT02278120"
+        }
+      ],
+      "supporting_publications": [
+        "E7"
+      ]
+    },
+    {
+      "claim_status": "supported_clinical_association",
+      "confidence_in_direction": "moderate",
+      "corresponding_kaggle_feature": [
+        "histologic_grade_ordinal"
+      ],
+      "eligibility_for_model_integration": "weak_prior_and_soft_direction_eligible",
+      "factor_id": "F03",
+      "limitations_and_confounding": "Diagnostic grade may be missing/unknown and inter-observer variable; GU standard not universal; not a causal biomarker.",
+      "population_and_endpoint": "Advanced and early HR+/HER2- breast cancer; PFS, distant recurrence, DRFS, OS.",
+      "prognostic_factor": "Histological grade at diagnosis",
+      "proposed_prior_direction": "+1 (higher grade -> higher risk).",
+      "reported_association_and_uncertainty": "RIBANNA: G3 mPFS 26.3 mo vs G1+G2 38.0 mo (exploratory subgroup, differences attenuated over time); MONALEESA multimodal model: higher histological grade among top risk features; Howard et al.: greater tumor grade associated with higher distant recurrence risk. Consistent direction across sources but effect magnitude/population differ.",
+      "semantic_compatibility": "Documented ordinal grade 1-4; HISTGRAD=99 unknown explicitly handled as missing ordinal with separate unknown flag.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Wang C, Paul R, Li Y, et al. Multimodal Machine Learning-Based Clinical and Genomic Prognostic Factors for Progression-Free Survival in Metastatic Breast Cancer Using Phase III MONALEESA Trials. medRxiv preprint 2026.10.09.26364892v1. doi:10.64898/2026.10.09.26364892.",
+          "endpoints": "Progression-free survival",
+          "evidence_type": "preprint; pooled phase III trial multimodal prognostic modeling",
+          "methodological_use": "Supports higher histological grade and liver involvement/early relapse as higher-risk factors and clinical/genomic multimodal fusion methodology; no genomic or anatomical-slot mapping is available locally.",
+          "population": "HR+/HER2- advanced breast cancer in MONALEESA-2/-3/-7 (n=1,355 train, n=382 test)",
+          "reference_id": "E3",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.10.09.26364892v1"
+        },
+        {
+          "citation": "Howard FM, Fasching PA, Santa-Maria CA, et al. Machine Learning-Based Prediction of Distant Recurrence Risk and Ribociclib Treatment Effect in HR+/HER2- Early Breast Cancer Using Real-World and NATALEE Data. Clin Cancer Res. 2025;32(2):428-437. doi:10.1158/1078-0432.CCR-25-1946.",
+          "endpoints": "Distant recurrence, DRFS, OS",
+          "evidence_type": "real-world EHR model development with external clinical-trial validation",
+          "methodological_use": "Supports higher tumor grade, nodal burden and older age as higher-risk in early breast cancer, while showing endpoint/population dependence (external C-index 0.66 vs internal 0.85); illustrates why published HRs are not directly transferred.",
+          "population": "Stage I-III HR+/HER2- early breast cancer (Flatiron Health n=7,842; NATALEE external validation)",
+          "reference_id": "E5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809111/"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E3",
+        "E5"
+      ]
+    },
+    {
+      "claim_status": "hypothesis_with_supported_anatomical_association_not_mappable",
+      "confidence_in_direction": "low",
+      "corresponding_kaggle_feature": [
+        "metastatic_site_count",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6"
+      ],
+      "eligibility_for_model_integration": "weak_prior_only_if_feature_retained; masked_slot_features_excluded_from_priors",
+      "factor_id": "F04",
+      "limitations_and_confounding": "Count conflates tumor burden and site biology; masked slots prevent anatomical mapping; linear dependence with slots causes M5 preprocessing to drop the count from linear spaces.",
+      "population_and_endpoint": "HR+/HER2- advanced/metastatic breast cancer; PFS.",
+      "prognostic_factor": "Recorded number of metastatic sites",
+      "proposed_prior_direction": "+1 (higher recorded site count -> higher risk) weak hypothesis; zero-centered prior for all masked slot indicators because anatomical identity is unavailable.",
+      "reported_association_and_uncertainty": "RIBANNA: CNS/liver/lung metastatic subgroup mPFS 27.1 mo vs bone-only 38.8 mo and skin/lymph/other 40.5 mo; MONALEESA and Merzhevich et al. highlight liver metastases as higher-risk. None of these references reports a validated monotone effect for a simple count of recorded sites, and anatomical identities of METALOC slots are masked.",
+      "semantic_compatibility": "metastatic_site_count is documented as count of binary METALOC slots equal to 1 (0-6), missing if any slot missing; slots are masked and cannot be mapped to liver/bone/CNS/anatomy.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Wang C, Paul R, Li Y, et al. Multimodal Machine Learning-Based Clinical and Genomic Prognostic Factors for Progression-Free Survival in Metastatic Breast Cancer Using Phase III MONALEESA Trials. medRxiv preprint 2026.10.09.26364892v1. doi:10.64898/2026.10.09.26364892.",
+          "endpoints": "Progression-free survival",
+          "evidence_type": "preprint; pooled phase III trial multimodal prognostic modeling",
+          "methodological_use": "Supports higher histological grade and liver involvement/early relapse as higher-risk factors and clinical/genomic multimodal fusion methodology; no genomic or anatomical-slot mapping is available locally.",
+          "population": "HR+/HER2- advanced breast cancer in MONALEESA-2/-3/-7 (n=1,355 train, n=382 test)",
+          "reference_id": "E3",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.10.09.26364892v1"
+        },
+        {
+          "citation": "Merzhevich T, Tanzanakis A, Salin E, et al. Machine Learning Predictions of Overall and Progression-Free Survival in Advanced Breast Cancer. In: AIME 2025, LNAI 15735, pp. 267-271. Springer. doi:10.1007/978-3-031-95841-0_50; Novartis slide/reprint.",
+          "endpoints": "OS and PFS at 6-36 months; time-dependent C-index",
+          "evidence_type": "conference paper using RIBECCA phase IIIb and RIBANNA observational cohorts",
+          "methodological_use": "Supports quality-of-life scores, prior treatment and liver metastases as influential predictors; notes shorter time between diagnosis and treatment start associated with worse outcomes; no causal claim and no patient-level import.",
+          "population": "HR+/HER2- advanced breast cancer receiving ribociclib (RIBECCA n=465; RIBANNA n=1,938)",
+          "reference_id": "E6",
+          "url": "https://www.novartis.com/sites/novartis_de/files/Merzhevich-ML-Prediction-of-OS-PFS-in-aBC-2025.pdf"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E3",
+        "E6"
+      ]
+    },
+    {
+      "claim_status": "supported_clinical_association_with_limited_variation",
+      "confidence_in_direction": "low_to_moderate",
+      "corresponding_kaggle_feature": [
+        "stage_initial",
+        "stage_baseline",
+        "stage_initial_baseline_gap"
+      ],
+      "eligibility_for_model_integration": "weak_prior_and_soft_direction_eligible",
+      "factor_id": "F05",
+      "limitations_and_confounding": "Most baseline records are stage IV; initial stage can reflect diagnostic workup era and lead time; non-identifiability of stage shift.",
+      "population_and_endpoint": "HR+/HER2- breast cancer across early and advanced stages; PFS/distant recurrence.",
+      "prognostic_factor": "Initial metastatic stage (AJCC stage at initial diagnosis/baseline)",
+      "proposed_prior_direction": "+1 (higher initial/baseline stage -> higher risk); zero prior for stage gap interaction because direction is not established.",
+      "reported_association_and_uncertainty": "Advanced/metastatic disease stage, nodal burden and liver involvement are associated with worse PFS/recurrence in RIBANNA, MONALEESA and Howard et al.; however MONALEESA-7 excluded CNS metastases and stage distributions differ between registry and trials.",
+      "semantic_compatibility": "STAGEINIT/STAGEBSL documented ordinal AJCC stage 0-8; stage_initial_baseline_gap is stage_baseline minus stage_initial.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Wang C, Paul R, Li Y, et al. Multimodal Machine Learning-Based Clinical and Genomic Prognostic Factors for Progression-Free Survival in Metastatic Breast Cancer Using Phase III MONALEESA Trials. medRxiv preprint 2026.10.09.26364892v1. doi:10.64898/2026.10.09.26364892.",
+          "endpoints": "Progression-free survival",
+          "evidence_type": "preprint; pooled phase III trial multimodal prognostic modeling",
+          "methodological_use": "Supports higher histological grade and liver involvement/early relapse as higher-risk factors and clinical/genomic multimodal fusion methodology; no genomic or anatomical-slot mapping is available locally.",
+          "population": "HR+/HER2- advanced breast cancer in MONALEESA-2/-3/-7 (n=1,355 train, n=382 test)",
+          "reference_id": "E3",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.10.09.26364892v1"
+        },
+        {
+          "citation": "Howard FM, Fasching PA, Santa-Maria CA, et al. Machine Learning-Based Prediction of Distant Recurrence Risk and Ribociclib Treatment Effect in HR+/HER2- Early Breast Cancer Using Real-World and NATALEE Data. Clin Cancer Res. 2025;32(2):428-437. doi:10.1158/1078-0432.CCR-25-1946.",
+          "endpoints": "Distant recurrence, DRFS, OS",
+          "evidence_type": "real-world EHR model development with external clinical-trial validation",
+          "methodological_use": "Supports higher tumor grade, nodal burden and older age as higher-risk in early breast cancer, while showing endpoint/population dependence (external C-index 0.66 vs internal 0.85); illustrates why published HRs are not directly transferred.",
+          "population": "Stage I-III HR+/HER2- early breast cancer (Flatiron Health n=7,842; NATALEE external validation)",
+          "reference_id": "E5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809111/"
+        },
+        {
+          "citation": "ClinicalTrials.gov NCT02278120 (MONALEESA-7): A Phase III Randomized, Double-blind, Placebo-controlled Study of LEE011 or Placebo in Combination With Tamoxifen and Goserelin or a Non-steroidal Aromatase Inhibitor and Goserelin for Pre-menopausal Women With HR+/HER2- Advanced Breast Cancer.",
+          "endpoints": "PFS by RECIST 1.1, OS, ORR, CBR, TTR, DOR, time to ECOG deterioration, time to QoL deterioration",
+          "evidence_type": "official clinical trial protocol registration record",
+          "methodological_use": "Documents protocol-defined ECOG and EORTC QLQ-C30 endpoints and eligibility differences across trial and real-world settings; supports population-shift scenarios but is not an outcome dataset.",
+          "population": "Premenopausal HR+/HER2- advanced breast cancer; protocol ECOG eligibility 0-1 and CNS-metastasis exclusion",
+          "reference_id": "E7",
+          "url": "https://clinicaltrials.gov/study/NCT02278120"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E3",
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "claim_status": "uncertain_no_prior",
+      "confidence_in_direction": "uncertain",
+      "corresponding_kaggle_feature": [
+        "time_since_initial_diagnosis_days"
+      ],
+      "eligibility_for_model_integration": "included_in_models_zero_prior_no_direction",
+      "factor_id": "F06",
+      "limitations_and_confounding": "Index-time ambiguity, diagnostic lead-time/survivor bias, prior treatment differences and no confirmation of relapse date.",
+      "population_and_endpoint": "Advanced breast cancer observational/trial cohorts; PFS/OS.",
+      "prognostic_factor": "Time since initial diagnosis (elapsed prior history)",
+      "proposed_prior_direction": "0 (zero-centered prior; direction not defensible from available sources).",
+      "reported_association_and_uncertainty": "Merzhevich et al. note shorter time between diagnosis and treatment start associated with worse outcomes (diagnosed late); RIBANNA reports shorter treatment-free interval associated with worse PFS; however elapsed time since initial diagnosis at baseline is not the same construct as TFI or confirmed time to relapse and is vulnerable to survivor/immortal-time and treatment-history confounding.",
+      "semantic_compatibility": "Mapped as -STAGEINITDAY elapsed days since initial staging before baseline; never interpreted as confirmed time to relapse.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Merzhevich T, Tanzanakis A, Salin E, et al. Machine Learning Predictions of Overall and Progression-Free Survival in Advanced Breast Cancer. In: AIME 2025, LNAI 15735, pp. 267-271. Springer. doi:10.1007/978-3-031-95841-0_50; Novartis slide/reprint.",
+          "endpoints": "OS and PFS at 6-36 months; time-dependent C-index",
+          "evidence_type": "conference paper using RIBECCA phase IIIb and RIBANNA observational cohorts",
+          "methodological_use": "Supports quality-of-life scores, prior treatment and liver metastases as influential predictors; notes shorter time between diagnosis and treatment start associated with worse outcomes; no causal claim and no patient-level import.",
+          "population": "HR+/HER2- advanced breast cancer receiving ribociclib (RIBECCA n=465; RIBANNA n=1,938)",
+          "reference_id": "E6",
+          "url": "https://www.novartis.com/sites/novartis_de/files/Merzhevich-ML-Prediction-of-OS-PFS-in-aBC-2025.pdf"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E6"
+      ]
+    },
+    {
+      "claim_status": "supported_cohort_contrast_not_directional_prior",
+      "confidence_in_direction": "uncertain",
+      "corresponding_kaggle_feature": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "therapy_class_count",
+        "priormed_recorded_class_count",
+        "priorrad_recorded_start_day_count",
+        "priorsurgery_recorded_day_count"
+      ],
+      "eligibility_for_model_integration": "included_in_models_zero_prior; used_only_as_outcome_independent_pseudo_domain_strata",
+      "factor_id": "F07",
+      "limitations_and_confounding": "Confounding by indication, era and line of therapy; class indicators may not represent random exposure; collection practices differ across registry/trial.",
+      "population_and_endpoint": "HR+/HER2- advanced breast cancer; first-line PFS/OS; observational treatment cohorts.",
+      "prognostic_factor": "Documented treatment history and prior-therapy record availability",
+      "proposed_prior_direction": "0 for treatment-class indicators and prior-history availability; no defensible single direction.",
+      "reported_association_and_uncertainty": "RIBANNA adjusted PFS HR for ET vs ribociclib reference 1.288 (95% CI 1.006-1.649) and CT vs ribociclib 1.776 (1.377-2.290); prior treatment/TFI and Merzhevich prior treatment are influential. These are treatment-cohort contrasts confounded by indication, not monotone feature directions; PriorMED class codes are masked and prior-history record absence is a collection proxy, not confirmed absence.",
+      "semantic_compatibility": "THERAPY1-4 are documented binary baseline treatment-class indicators; masked PriorMED classes cannot be mapped to drug identities; prior table presence is collection availability.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Adamson BJS, Ma X, Griffith SD, Sweeney EM, Sarkar S, Bourla AB. Differential frequency in imaging-based outcome measurement: Bias in real-world oncology comparative-effectiveness studies. Pharmacoepidemiol Drug Saf. 2022;31(1):46-54. doi:10.1002/pds.5323.",
+          "endpoints": "Real-world PFS assessed by imaging frequency",
+          "evidence_type": "real-world EHR descriptive study and simulation of surveillance bias",
+          "methodological_use": "Motivates observation-frequency/availability shift scenarios, explicit exclusion of acquisition-sensitive proxies, and cautious interpretation of longitudinal/QoL availability; not a breast-cancer-specific effect estimate.",
+          "population": "Advanced non-small-cell lung cancer real-world EHR cohort (n=3,118) and simulated comparative-effectiveness studies",
+          "reference_id": "E4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290806/"
+        },
+        {
+          "citation": "Merzhevich T, Tanzanakis A, Salin E, et al. Machine Learning Predictions of Overall and Progression-Free Survival in Advanced Breast Cancer. In: AIME 2025, LNAI 15735, pp. 267-271. Springer. doi:10.1007/978-3-031-95841-0_50; Novartis slide/reprint.",
+          "endpoints": "OS and PFS at 6-36 months; time-dependent C-index",
+          "evidence_type": "conference paper using RIBECCA phase IIIb and RIBANNA observational cohorts",
+          "methodological_use": "Supports quality-of-life scores, prior treatment and liver metastases as influential predictors; notes shorter time between diagnosis and treatment start associated with worse outcomes; no causal claim and no patient-level import.",
+          "population": "HR+/HER2- advanced breast cancer receiving ribociclib (RIBECCA n=465; RIBANNA n=1,938)",
+          "reference_id": "E6",
+          "url": "https://www.novartis.com/sites/novartis_de/files/Merzhevich-ML-Prediction-of-OS-PFS-in-aBC-2025.pdf"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E4",
+        "E6"
+      ]
+    },
+    {
+      "claim_status": "clinically_justified_weak_association",
+      "confidence_in_direction": "low",
+      "corresponding_kaggle_feature": [
+        "qs1_global_health_baseline",
+        "qs1_function_baseline",
+        "qs1_symptom_burden_baseline",
+        "qs2_symptoms_baseline",
+        "qs2_function_baseline",
+        "qs1_global_health_latest",
+        "qs1_global_health_change",
+        "qs2_symptoms_worst"
+      ],
+      "eligibility_for_model_integration": "weak_prior_and_soft_direction_eligible",
+      "factor_id": "F08",
+      "limitations_and_confounding": "Questionnaire availability/timing and missingness are observation-dependent; response shift and supportive-care confounding; no clinical-trial transport claim.",
+      "population_and_endpoint": "HR+/HER2- advanced breast cancer; PFS/OS and QoL deterioration.",
+      "prognostic_factor": "Patient-reported functionality and symptom burden (EORTC QLQ-C30/QLQ-BR23)",
+      "proposed_prior_direction": "-1 for global-health/function scales (higher better -> lower risk); +1 for symptom-burden/symptoms scales (higher worse -> higher risk); limited to weak low-confidence prior.",
+      "reported_association_and_uncertainty": "Merzhevich et al. report quality-of-life scores among influential predictors for PFS/OS; MONALEESA-7 predeclared time to definitive 10% deterioration in EORTC QLQ-C30 global health/QoL as a secondary endpoint. No precise direction/magnitude for individual QS1/QS2 scales is reported in the reviewed sources.",
+      "semantic_compatibility": "Documented 0-100 EORTC scales: higher global health/function = better; higher symptom burden/symptoms = worse; baseline/latest/change/worst/best semantics documented in M5 manifest.",
+      "supporting_citations": [
+        {
+          "citation": "Adamson BJS, Ma X, Griffith SD, Sweeney EM, Sarkar S, Bourla AB. Differential frequency in imaging-based outcome measurement: Bias in real-world oncology comparative-effectiveness studies. Pharmacoepidemiol Drug Saf. 2022;31(1):46-54. doi:10.1002/pds.5323.",
+          "endpoints": "Real-world PFS assessed by imaging frequency",
+          "evidence_type": "real-world EHR descriptive study and simulation of surveillance bias",
+          "methodological_use": "Motivates observation-frequency/availability shift scenarios, explicit exclusion of acquisition-sensitive proxies, and cautious interpretation of longitudinal/QoL availability; not a breast-cancer-specific effect estimate.",
+          "population": "Advanced non-small-cell lung cancer real-world EHR cohort (n=3,118) and simulated comparative-effectiveness studies",
+          "reference_id": "E4",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290806/"
+        },
+        {
+          "citation": "Merzhevich T, Tanzanakis A, Salin E, et al. Machine Learning Predictions of Overall and Progression-Free Survival in Advanced Breast Cancer. In: AIME 2025, LNAI 15735, pp. 267-271. Springer. doi:10.1007/978-3-031-95841-0_50; Novartis slide/reprint.",
+          "endpoints": "OS and PFS at 6-36 months; time-dependent C-index",
+          "evidence_type": "conference paper using RIBECCA phase IIIb and RIBANNA observational cohorts",
+          "methodological_use": "Supports quality-of-life scores, prior treatment and liver metastases as influential predictors; notes shorter time between diagnosis and treatment start associated with worse outcomes; no causal claim and no patient-level import.",
+          "population": "HR+/HER2- advanced breast cancer receiving ribociclib (RIBECCA n=465; RIBANNA n=1,938)",
+          "reference_id": "E6",
+          "url": "https://www.novartis.com/sites/novartis_de/files/Merzhevich-ML-Prediction-of-OS-PFS-in-aBC-2025.pdf"
+        },
+        {
+          "citation": "ClinicalTrials.gov NCT02278120 (MONALEESA-7): A Phase III Randomized, Double-blind, Placebo-controlled Study of LEE011 or Placebo in Combination With Tamoxifen and Goserelin or a Non-steroidal Aromatase Inhibitor and Goserelin for Pre-menopausal Women With HR+/HER2- Advanced Breast Cancer.",
+          "endpoints": "PFS by RECIST 1.1, OS, ORR, CBR, TTR, DOR, time to ECOG deterioration, time to QoL deterioration",
+          "evidence_type": "official clinical trial protocol registration record",
+          "methodological_use": "Documents protocol-defined ECOG and EORTC QLQ-C30 endpoints and eligibility differences across trial and real-world settings; supports population-shift scenarios but is not an outcome dataset.",
+          "population": "Premenopausal HR+/HER2- advanced breast cancer; protocol ECOG eligibility 0-1 and CNS-metastasis exclusion",
+          "reference_id": "E7",
+          "url": "https://clinicaltrials.gov/study/NCT02278120"
+        }
+      ],
+      "supporting_publications": [
+        "E4",
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "claim_status": "conflicting_associations_uncertain_no_prior",
+      "confidence_in_direction": "uncertain",
+      "corresponding_kaggle_feature": [
+        "age_group"
+      ],
+      "eligibility_for_model_integration": "included_in_models_zero_prior; used_in_pseudo_domains_only",
+      "factor_id": "F09",
+      "limitations_and_confounding": "Conflicting direction by endpoint/population; age correlated with menopausal status, comorbidity and treatment selection; no causal claim.",
+      "population_and_endpoint": "Advanced (RIBANNA) vs early (Flatiron/NATALEE) HR+/HER2- breast cancer; PFS vs distant recurrence.",
+      "prognostic_factor": "Age at diagnosis / age group",
+      "proposed_prior_direction": "0 (zero-centered prior; conflicting directions across sources).",
+      "reported_association_and_uncertainty": "RIBANNA exploratory ribociclib-cohort mPFS was 43.6 mo for >65 vs 28.0 mo for <=65 years (older appeared better); Howard et al. reported older age at diagnosis among variables associated with increased distant recurrence risk in early breast cancer; NATALEE differed in age distribution. Directions conflict across endpoints/populations and likely reflect confounding/treatment selection.",
+      "semantic_compatibility": "AGEGROUP is ordinal 1-5 (<50, 50-<60, 60-<70, 70-<80, >=80); exact age not derived.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Howard FM, Fasching PA, Santa-Maria CA, et al. Machine Learning-Based Prediction of Distant Recurrence Risk and Ribociclib Treatment Effect in HR+/HER2- Early Breast Cancer Using Real-World and NATALEE Data. Clin Cancer Res. 2025;32(2):428-437. doi:10.1158/1078-0432.CCR-25-1946.",
+          "endpoints": "Distant recurrence, DRFS, OS",
+          "evidence_type": "real-world EHR model development with external clinical-trial validation",
+          "methodological_use": "Supports higher tumor grade, nodal burden and older age as higher-risk in early breast cancer, while showing endpoint/population dependence (external C-index 0.66 vs internal 0.85); illustrates why published HRs are not directly transferred.",
+          "population": "Stage I-III HR+/HER2- early breast cancer (Flatiron Health n=7,842; NATALEE external validation)",
+          "reference_id": "E5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809111/"
+        },
+        {
+          "citation": "ClinicalTrials.gov NCT02278120 (MONALEESA-7): A Phase III Randomized, Double-blind, Placebo-controlled Study of LEE011 or Placebo in Combination With Tamoxifen and Goserelin or a Non-steroidal Aromatase Inhibitor and Goserelin for Pre-menopausal Women With HR+/HER2- Advanced Breast Cancer.",
+          "endpoints": "PFS by RECIST 1.1, OS, ORR, CBR, TTR, DOR, time to ECOG deterioration, time to QoL deterioration",
+          "evidence_type": "official clinical trial protocol registration record",
+          "methodological_use": "Documents protocol-defined ECOG and EORTC QLQ-C30 endpoints and eligibility differences across trial and real-world settings; supports population-shift scenarios but is not an outcome dataset.",
+          "population": "Premenopausal HR+/HER2- advanced breast cancer; protocol ECOG eligibility 0-1 and CNS-metastasis exclusion",
+          "reference_id": "E7",
+          "url": "https://clinicaltrials.gov/study/NCT02278120"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "claim_status": "uncertain_no_prior",
+      "confidence_in_direction": "uncertain",
+      "corresponding_kaggle_feature": [
+        "menopausal_status"
+      ],
+      "eligibility_for_model_integration": "included_in_models_zero_prior_no_direction",
+      "factor_id": "F10",
+      "limitations_and_confounding": "Age confounding, treatment era, trial eligibility; not a transportable single-direction coefficient.",
+      "population_and_endpoint": "HR+/HER2- early vs advanced breast cancer; distant recurrence/PFS.",
+      "prognostic_factor": "Menopausal status",
+      "proposed_prior_direction": "0 (zero-centered prior; population/confounding uncertainty).",
+      "reported_association_and_uncertainty": "Howard et al. reported postmenopausal status associated with lower distant recurrence risk in early breast cancer; MONALEESA-7 was premenopausal only. In advanced disease menopausal status is strongly confounded with age and prior endocrine therapy.",
+      "semantic_compatibility": "Documented categorical 1=pre/peri, 2=post; missing category explicit.",
+      "supporting_citations": [
+        {
+          "citation": "Howard FM, Fasching PA, Santa-Maria CA, et al. Machine Learning-Based Prediction of Distant Recurrence Risk and Ribociclib Treatment Effect in HR+/HER2- Early Breast Cancer Using Real-World and NATALEE Data. Clin Cancer Res. 2025;32(2):428-437. doi:10.1158/1078-0432.CCR-25-1946.",
+          "endpoints": "Distant recurrence, DRFS, OS",
+          "evidence_type": "real-world EHR model development with external clinical-trial validation",
+          "methodological_use": "Supports higher tumor grade, nodal burden and older age as higher-risk in early breast cancer, while showing endpoint/population dependence (external C-index 0.66 vs internal 0.85); illustrates why published HRs are not directly transferred.",
+          "population": "Stage I-III HR+/HER2- early breast cancer (Flatiron Health n=7,842; NATALEE external validation)",
+          "reference_id": "E5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809111/"
+        },
+        {
+          "citation": "ClinicalTrials.gov NCT02278120 (MONALEESA-7): A Phase III Randomized, Double-blind, Placebo-controlled Study of LEE011 or Placebo in Combination With Tamoxifen and Goserelin or a Non-steroidal Aromatase Inhibitor and Goserelin for Pre-menopausal Women With HR+/HER2- Advanced Breast Cancer.",
+          "endpoints": "PFS by RECIST 1.1, OS, ORR, CBR, TTR, DOR, time to ECOG deterioration, time to QoL deterioration",
+          "evidence_type": "official clinical trial protocol registration record",
+          "methodological_use": "Documents protocol-defined ECOG and EORTC QLQ-C30 endpoints and eligibility differences across trial and real-world settings; supports population-shift scenarios but is not an outcome dataset.",
+          "population": "Premenopausal HR+/HER2- advanced breast cancer; protocol ECOG eligibility 0-1 and CNS-metastasis exclusion",
+          "reference_id": "E7",
+          "url": "https://clinicaltrials.gov/study/NCT02278120"
+        }
+      ],
+      "supporting_publications": [
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "claim_status": "literature_supported_in_principle_but_not_identifiable_locally",
+      "confidence_in_direction": "not_identifiable",
+      "corresponding_kaggle_feature": [
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6"
+      ],
+      "eligibility_for_model_integration": "included_in_models_zero_prior_no_direction; forbidden_to_map_slots",
+      "factor_id": "F11",
+      "limitations_and_confounding": "Cannot align masked slots with published anatomical hazard; assigning sign would fabricate clinical meaning.",
+      "population_and_endpoint": "HR+/HER2- advanced/metastatic breast cancer; PFS.",
+      "prognostic_factor": "Anatomic metastatic site (CNS/liver/lung vs bone/skin/lymph)",
+      "proposed_prior_direction": "0 for every masked slot indicator; no anatomical interpretation.",
+      "reported_association_and_uncertainty": "RIBANNA: CNS/liver/lung mPFS 27.1 mo vs bone-only 38.8 mo and skin/lymph/other 40.5 mo; MONALEESA and Merzhevich highlight liver metastases. Local METALOC1-6 slots are masked binary indicators; their anatomical identities are unavailable and must never be inferred.",
+      "semantic_compatibility": "Masked slot indicators only; no mapping to liver/lung/bone/CNS.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Wang C, Paul R, Li Y, et al. Multimodal Machine Learning-Based Clinical and Genomic Prognostic Factors for Progression-Free Survival in Metastatic Breast Cancer Using Phase III MONALEESA Trials. medRxiv preprint 2026.10.09.26364892v1. doi:10.64898/2026.10.09.26364892.",
+          "endpoints": "Progression-free survival",
+          "evidence_type": "preprint; pooled phase III trial multimodal prognostic modeling",
+          "methodological_use": "Supports higher histological grade and liver involvement/early relapse as higher-risk factors and clinical/genomic multimodal fusion methodology; no genomic or anatomical-slot mapping is available locally.",
+          "population": "HR+/HER2- advanced breast cancer in MONALEESA-2/-3/-7 (n=1,355 train, n=382 test)",
+          "reference_id": "E3",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.10.09.26364892v1"
+        },
+        {
+          "citation": "Merzhevich T, Tanzanakis A, Salin E, et al. Machine Learning Predictions of Overall and Progression-Free Survival in Advanced Breast Cancer. In: AIME 2025, LNAI 15735, pp. 267-271. Springer. doi:10.1007/978-3-031-95841-0_50; Novartis slide/reprint.",
+          "endpoints": "OS and PFS at 6-36 months; time-dependent C-index",
+          "evidence_type": "conference paper using RIBECCA phase IIIb and RIBANNA observational cohorts",
+          "methodological_use": "Supports quality-of-life scores, prior treatment and liver metastases as influential predictors; notes shorter time between diagnosis and treatment start associated with worse outcomes; no causal claim and no patient-level import.",
+          "population": "HR+/HER2- advanced breast cancer receiving ribociclib (RIBECCA n=465; RIBANNA n=1,938)",
+          "reference_id": "E6",
+          "url": "https://www.novartis.com/sites/novartis_de/files/Merzhevich-ML-Prediction-of-OS-PFS-in-aBC-2025.pdf"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E3",
+        "E6"
+      ]
+    },
+    {
+      "claim_status": "masked_identity_not_identifiable",
+      "confidence_in_direction": "not_identifiable",
+      "corresponding_kaggle_feature": [
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "priormed_class_1",
+        "priormed_class_2",
+        "priormed_class_3",
+        "priormed_class_4",
+        "priormed_class_5",
+        "priormed_class_6"
+      ],
+      "eligibility_for_model_integration": "included_in_models_zero_prior_no_direction; prohibited_to_map_codes",
+      "factor_id": "F12",
+      "limitations_and_confounding": "Mapping would fabricate identities and potentially leak/exploit code structure.",
+      "population_and_endpoint": "HR+/HER2- breast cancer research context; not used for directional priors.",
+      "prognostic_factor": "Receptor-status slots and masked treatment classes",
+      "proposed_prior_direction": "0 for every masked slot/class indicator.",
+      "reported_association_and_uncertainty": "Published HR+/HER2- status defines the study population; local RECSTATUS slot codes and PriorMED class codes are masked and cannot be mapped to ER/PR/HER2 or drug identities.",
+      "semantic_compatibility": "Masked slot codes; identity unavailable; never map to receptor or drug names.",
+      "supporting_citations": [
+        {
+          "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+          "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+          "evidence_type": "prospective non-interventional observational cohort",
+          "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+          "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+          "reference_id": "E1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+        },
+        {
+          "citation": "Wang C, Paul R, Li Y, et al. Multimodal Machine Learning-Based Clinical and Genomic Prognostic Factors for Progression-Free Survival in Metastatic Breast Cancer Using Phase III MONALEESA Trials. medRxiv preprint 2026.10.09.26364892v1. doi:10.64898/2026.10.09.26364892.",
+          "endpoints": "Progression-free survival",
+          "evidence_type": "preprint; pooled phase III trial multimodal prognostic modeling",
+          "methodological_use": "Supports higher histological grade and liver involvement/early relapse as higher-risk factors and clinical/genomic multimodal fusion methodology; no genomic or anatomical-slot mapping is available locally.",
+          "population": "HR+/HER2- advanced breast cancer in MONALEESA-2/-3/-7 (n=1,355 train, n=382 test)",
+          "reference_id": "E3",
+          "url": "https://www.medrxiv.org/content/10.64898/2026.10.09.26364892v1"
+        },
+        {
+          "citation": "Howard FM, Fasching PA, Santa-Maria CA, et al. Machine Learning-Based Prediction of Distant Recurrence Risk and Ribociclib Treatment Effect in HR+/HER2- Early Breast Cancer Using Real-World and NATALEE Data. Clin Cancer Res. 2025;32(2):428-437. doi:10.1158/1078-0432.CCR-25-1946.",
+          "endpoints": "Distant recurrence, DRFS, OS",
+          "evidence_type": "real-world EHR model development with external clinical-trial validation",
+          "methodological_use": "Supports higher tumor grade, nodal burden and older age as higher-risk in early breast cancer, while showing endpoint/population dependence (external C-index 0.66 vs internal 0.85); illustrates why published HRs are not directly transferred.",
+          "population": "Stage I-III HR+/HER2- early breast cancer (Flatiron Health n=7,842; NATALEE external validation)",
+          "reference_id": "E5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809111/"
+        }
+      ],
+      "supporting_publications": [
+        "E1",
+        "E3",
+        "E5"
+      ]
+    }
+  ],
+  "milestone": "M8C.1",
+  "prior_confidence_scale": {
+    "low": "clinically plausible or single-source/hypothesis-level direction; mu_abs=0.025, weight=0.5",
+    "moderate": "consistent direction across at least two sources/populations but weak magnitude and non-causal; mu_abs=0.05, weight=1.0",
+    "not_identifiable": "masked identity or unavailable semantics; zero-centered prior, no directional constraint",
+    "uncertain": "conflicting or confounded direction; zero-centered prior, weight=1.0, no directional constraint"
+  },
+  "purpose": "Structured clinical knowledge registry for weak priors, soft directional constraints and outcome-independent pseudo-domains. Published associations are distinguished from hypotheses, correlative evidence and causal claims.",
+  "research_references": [
+    {
+      "citation": "Fasching PA, Brucker C, Decker T, et al. Real-world progression-free survival and overall survival in patients with HR+/HER2- advanced breast cancer treated in first-line with ribociclib, endocrine monotherapy or chemotherapy: Results from the observational RIBANNA study. Int J Cancer. 2026;159(1):210-223. doi:10.1002/ijc.70397.",
+      "endpoints": "First-line PFS and OS (descriptive; exploratory subgroup analyses)",
+      "evidence_type": "prospective non-interventional observational cohort",
+      "methodological_use": "Clinically justified hypotheses for grade, ECOG, age, metastatic pattern, prior therapy/TFI and treatment-class confounding; no hazard ratios copied into priors.",
+      "population": "HR+/HER2- advanced/metastatic breast cancer receiving first-line therapy in routine German practice (FAS n=2,174 across cohorts)",
+      "reference_id": "E1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139987/"
+    },
+    {
+      "citation": "Pfisterer F, Harbron C, Jansen G, Xu T. Evaluating Domain Generalization for Survival Analysis in Clinical Studies. Proceedings of the Conference on Health, Inference, and Learning, PMLR 174:32-47, 2022.",
+      "endpoints": "Time-to-event prediction under population/treatment shifts",
+      "evidence_type": "methodological benchmark of domain-generalization methods for clinical survival data",
+      "methodological_use": "Supports weak regularization, empirical risk minimization baselines, source-to-target transfer evaluation and sample-size-matched controls; warns that domain-generalization methods do not consistently outperform simpler baselines on low-dimensional clinical data.",
+      "population": "Real-world clinical survival datasets (methodological study; not a breast-cancer trial cohort)",
+      "reference_id": "E2",
+      "url": "https://proceedings.mlr.press/v174/pfisterer22a.html"
+    },
+    {
+      "citation": "Wang C, Paul R, Li Y, et al. Multimodal Machine Learning-Based Clinical and Genomic Prognostic Factors for Progression-Free Survival in Metastatic Breast Cancer Using Phase III MONALEESA Trials. medRxiv preprint 2026.10.09.26364892v1. doi:10.64898/2026.10.09.26364892.",
+      "endpoints": "Progression-free survival",
+      "evidence_type": "preprint; pooled phase III trial multimodal prognostic modeling",
+      "methodological_use": "Supports higher histological grade and liver involvement/early relapse as higher-risk factors and clinical/genomic multimodal fusion methodology; no genomic or anatomical-slot mapping is available locally.",
+      "population": "HR+/HER2- advanced breast cancer in MONALEESA-2/-3/-7 (n=1,355 train, n=382 test)",
+      "reference_id": "E3",
+      "url": "https://www.medrxiv.org/content/10.64898/2026.10.09.26364892v1"
+    },
+    {
+      "citation": "Adamson BJS, Ma X, Griffith SD, Sweeney EM, Sarkar S, Bourla AB. Differential frequency in imaging-based outcome measurement: Bias in real-world oncology comparative-effectiveness studies. Pharmacoepidemiol Drug Saf. 2022;31(1):46-54. doi:10.1002/pds.5323.",
+      "endpoints": "Real-world PFS assessed by imaging frequency",
+      "evidence_type": "real-world EHR descriptive study and simulation of surveillance bias",
+      "methodological_use": "Motivates observation-frequency/availability shift scenarios, explicit exclusion of acquisition-sensitive proxies, and cautious interpretation of longitudinal/QoL availability; not a breast-cancer-specific effect estimate.",
+      "population": "Advanced non-small-cell lung cancer real-world EHR cohort (n=3,118) and simulated comparative-effectiveness studies",
+      "reference_id": "E4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290806/"
+    },
+    {
+      "citation": "Howard FM, Fasching PA, Santa-Maria CA, et al. Machine Learning-Based Prediction of Distant Recurrence Risk and Ribociclib Treatment Effect in HR+/HER2- Early Breast Cancer Using Real-World and NATALEE Data. Clin Cancer Res. 2025;32(2):428-437. doi:10.1158/1078-0432.CCR-25-1946.",
+      "endpoints": "Distant recurrence, DRFS, OS",
+      "evidence_type": "real-world EHR model development with external clinical-trial validation",
+      "methodological_use": "Supports higher tumor grade, nodal burden and older age as higher-risk in early breast cancer, while showing endpoint/population dependence (external C-index 0.66 vs internal 0.85); illustrates why published HRs are not directly transferred.",
+      "population": "Stage I-III HR+/HER2- early breast cancer (Flatiron Health n=7,842; NATALEE external validation)",
+      "reference_id": "E5",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12809111/"
+    },
+    {
+      "citation": "Merzhevich T, Tanzanakis A, Salin E, et al. Machine Learning Predictions of Overall and Progression-Free Survival in Advanced Breast Cancer. In: AIME 2025, LNAI 15735, pp. 267-271. Springer. doi:10.1007/978-3-031-95841-0_50; Novartis slide/reprint.",
+      "endpoints": "OS and PFS at 6-36 months; time-dependent C-index",
+      "evidence_type": "conference paper using RIBECCA phase IIIb and RIBANNA observational cohorts",
+      "methodological_use": "Supports quality-of-life scores, prior treatment and liver metastases as influential predictors; notes shorter time between diagnosis and treatment start associated with worse outcomes; no causal claim and no patient-level import.",
+      "population": "HR+/HER2- advanced breast cancer receiving ribociclib (RIBECCA n=465; RIBANNA n=1,938)",
+      "reference_id": "E6",
+      "url": "https://www.novartis.com/sites/novartis_de/files/Merzhevich-ML-Prediction-of-OS-PFS-in-aBC-2025.pdf"
+    },
+    {
+      "citation": "ClinicalTrials.gov NCT02278120 (MONALEESA-7): A Phase III Randomized, Double-blind, Placebo-controlled Study of LEE011 or Placebo in Combination With Tamoxifen and Goserelin or a Non-steroidal Aromatase Inhibitor and Goserelin for Pre-menopausal Women With HR+/HER2- Advanced Breast Cancer.",
+      "endpoints": "PFS by RECIST 1.1, OS, ORR, CBR, TTR, DOR, time to ECOG deterioration, time to QoL deterioration",
+      "evidence_type": "official clinical trial protocol registration record",
+      "methodological_use": "Documents protocol-defined ECOG and EORTC QLQ-C30 endpoints and eligibility differences across trial and real-world settings; supports population-shift scenarios but is not an outcome dataset.",
+      "population": "Premenopausal HR+/HER2- advanced breast cancer; protocol ECOG eligibility 0-1 and CNS-metastasis exclusion",
+      "reference_id": "E7",
+      "url": "https://clinicaltrials.gov/study/NCT02278120"
+    }
+  ],
+  "schema_version": "m8c-clinical-evidence-registry-v1",
+  "software_scope_mapping": {
+    "hard_monotonicity_constraints": "disabled in active panel; no factor met a-priori requirement for a mandatory hard monotonic constraint across populations/endpoints",
+    "prior_centered_ridge_cox": "weak priors for factors marked weak_prior_and_soft_direction_eligible or weak_prior_only_if_feature_retained",
+    "pseudo_domain_transfer": "predeclared clinical characteristics/treatment strata; definitions outcome-independent; support checked with frozen development outcomes only for adequacy",
+    "soft_directional_constraint_cox": "direction-only penalties for eligible factors; zero-centered for all others"
+  }
+}

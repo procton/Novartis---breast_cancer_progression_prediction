@@ -1,0 +1,377 @@
+{
+  "adequacy_rule": {
+    "censored_min": 15,
+    "comparable_pair_minimum_event_time_days": 99.0,
+    "comparable_pairs_min": 100,
+    "events_min": 20,
+    "n_patients_min": 50,
+    "rule": "Domain eligible only if both directions are evaluated on frozen development partition support; inadequate domains reported explicitly as skipped/descriptive-only."
+  },
+  "date": "2026-12-24",
+  "definitions": [
+    {
+      "axis": "clinical_characteristic",
+      "axis_id": "age_at_diagnosis",
+      "definition": "AGEGROUP documented ordinal age category; split at category 4 (70 years): 1-3 = younger than 70, 4-5 = 70 or older.",
+      "domains": {
+        "age_70_or_older": "AGEGROUP numeric in {4,5} (>=70 years)",
+        "age_under_70": "AGEGROUP numeric in {1,2,3} (<70 years)"
+      },
+      "outcome_used_for_definition": false,
+      "source_columns": [
+        "AGEGROUP"
+      ]
+    },
+    {
+      "axis": "clinical_characteristic",
+      "axis_id": "baseline_ecog_severity",
+      "definition": "Raw baseline ECOG grade from ECOG table at latest valid patient-day <=0 (unambiguous ordinal; missing baseline excluded from both domains, never defaulted to 0).",
+      "domains": {
+        "baseline_ecog_0_1": "raw baseline ECOG <=1",
+        "baseline_ecog_2_4": "raw baseline ECOG >=2"
+      },
+      "outcome_used_for_definition": false,
+      "source_columns": [
+        "ECOG",
+        "ECOGDAY"
+      ]
+    },
+    {
+      "axis": "clinical_characteristic",
+      "axis_id": "initial_metastatic_stage",
+      "definition": "Main-table STAGEINIT documented ordinal AJCC stage; missing excluded from both domains.",
+      "domains": {
+        "initial_stage_IV": "STAGEINIT == 8",
+        "initial_stage_below_IV": "STAGEINIT numeric in 0..7"
+      },
+      "outcome_used_for_definition": false,
+      "source_columns": [
+        "STAGEINIT"
+      ]
+    },
+    {
+      "axis": "clinical_characteristic",
+      "axis_id": "histologic_grade",
+      "definition": "Main-table HISTGRAD documented grade; 99 unknown and blank excluded from both domains; low=1-2, high=3-4.",
+      "domains": {
+        "histologic_grade_high": "HISTGRAD numeric in {3,4}",
+        "histologic_grade_low": "HISTGRAD numeric in {1,2}"
+      },
+      "outcome_used_for_definition": false,
+      "source_columns": [
+        "HISTGRAD"
+      ]
+    },
+    {
+      "axis": "treatment_history_stratum",
+      "axis_id": "documented_nsai_therapy_class",
+      "definition": "Documented baseline THERAPY2 NSAI class indicator (0/1); blank excluded; observational confounding by indication acknowledged.",
+      "domains": {
+        "nsai_class_no": "THERAPY2 == 0",
+        "nsai_class_yes": "THERAPY2 == 1"
+      },
+      "outcome_used_for_definition": false,
+      "source_columns": [
+        "THERAPY2"
+      ]
+    },
+    {
+      "axis": "treatment_history_stratum",
+      "axis_id": "documented_serd_therapy_class",
+      "definition": "Documented baseline THERAPY1 SERD class indicator (0/1); blank excluded; observational confounding by indication acknowledged.",
+      "domains": {
+        "serd_class_no": "THERAPY1 == 0",
+        "serd_class_yes": "THERAPY1 == 1"
+      },
+      "outcome_used_for_definition": false,
+      "source_columns": [
+        "THERAPY1"
+      ]
+    },
+    {
+      "axis": "treatment_history_stratum",
+      "axis_id": "documented_chemotherapy_class",
+      "definition": "Documented baseline THERAPY4 chemotherapy class indicator (0/1); preliminary development support is expected to be low and explicit support-rule skipping is reported, not hidden.",
+      "domains": {
+        "chemotherapy_class_no": "THERAPY4 == 0",
+        "chemotherapy_class_yes": "THERAPY4 == 1"
+      },
+      "outcome_used_for_definition": false,
+      "source_columns": [
+        "THERAPY4"
+      ]
+    },
+    {
+      "axis": "treatment_history_stratum",
+      "axis_id": "prior_history_record_availability",
+      "definition": "Any raw rows in PriorMED, PriorRAD or PriorSUR; record presence is a collection proxy, not confirmed clinical absence.",
+      "domains": {
+        "prior_history_record_absent": "no rows in PriorMED/PriorRAD/PriorSUR (collection proxy only)",
+        "prior_history_record_present": "at least one row in any of PriorMED/PriorRAD/PriorSUR"
+      },
+      "outcome_used_for_definition": false,
+      "source_columns": [
+        "PriorMED",
+        "PriorRAD",
+        "PriorSUR"
+      ]
+    }
+  ],
+  "description": "Predeclared clinically motivated outcome-independent population-shift pseudo-domains for registry source-to-target transfer diagnostics; never interpreted as reconstructed clinical trial populations.",
+  "experiment_rules": [
+    "Restrict fitting to source subset of the authorized outer-training partition.",
+    "Evaluate only target subset of corresponding frozen outer-validation partition.",
+    "Fit preprocessing exclusively on the authorized training subset; target validation never influences preprocessing or tuning.",
+    "Predeclared fixed transfer configs avoid outcome-dependent hyperparameter transfer; no target-domain labels are used for fitting/tuning.",
+    "Report skipped/inadequate pairs and folds explicitly; no result fabrication or imputation.",
+    "No confirmation-partition or hidden-test access; no claim that pseudo-domains represent the actual hidden trial."
+  ],
+  "milestone": "M8C.1",
+  "minimum_source_training_censored": 10,
+  "minimum_source_training_events": 10,
+  "minimum_source_training_patients": 30,
+  "minimum_target_validation_comparable_pairs_per_fold": 50,
+  "sample_size_matched_controls": {
+    "evaluate_same_target_validation_subset": true,
+    "fit_preprocessing_on_control_only": true,
+    "n_controls_per_pair_fold": 1,
+    "purpose": "Distinguish population/domain-shift effects from reduced training-set sample size.",
+    "selection_method": "For each ordered pair/fold, rank all authorized outer-training IDs by SHA-256(seed:pair_id:repeat_seed:outer_fold:USUBJID) and select exactly the same number n_s as the source-restricted training subset; no outcome or validation information used.",
+    "selection_seed": 6201
+  },
+  "schema_version": "m8c-clinical-pseudo-domain-protocol-v1",
+  "stage_b_scope": {
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "purpose": "exploratory screening only",
+    "repeat_seed": 2027
+  },
+  "stage_c_scope": {
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "purpose": "repeated validation separately reported",
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  },
+  "transfer_models": [
+    {
+      "direction_penalty": 0.0,
+      "family": "ridge_cox",
+      "feature_representation": "compact_clinical",
+      "model_id": "REF_K01_ECOG_FIXED",
+      "model_kind": "clinically_regularized_cox",
+      "penalizer": 0.1,
+      "predeclared_fixed_config": true,
+      "prior_mode": "none",
+      "source": "accepted M7 REF_K01_ECOG_CLEAN checkpoint configuration; fixed transfer refit"
+    },
+    {
+      "family": "xgboost_aft",
+      "feature_representation": "compact_clinical",
+      "fixed_model_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 5.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "model_id": "REF_K02_AFT_XGB_ECOG_FIXED",
+      "model_kind": "xgboost_aft",
+      "predeclared_fixed_config": true,
+      "prior_mode": "none",
+      "source": "accepted K02/M7 REF_K02_AFT_ECOG_CLEAN fixed configuration; fixed transfer refit"
+    },
+    {
+      "direction_penalty": 0.0,
+      "family": "clinically_regularized_cox",
+      "feature_representation": "compact_clinical",
+      "model_id": "M8C_COMPACT_RIDGE_NO_PRIOR_TRANSFER_FIXED",
+      "model_kind": "clinically_regularized_cox",
+      "penalizer": 0.1,
+      "predeclared_fixed_config": true,
+      "prior_mode": "none",
+      "source": "M8C compact clinical Ridge Cox, zero prior, fixed penalizer=0.1 for transfer"
+    },
+    {
+      "direction_penalty": 0.0,
+      "family": "clinically_regularized_cox",
+      "feature_representation": "compact_clinical",
+      "model_id": "M8C_COMPACT_RIDGE_PRIOR_TRANSFER_FIXED",
+      "model_kind": "clinically_regularized_cox",
+      "penalizer": 0.1,
+      "predeclared_fixed_config": true,
+      "prior_mode": "literature",
+      "source": "M8C compact clinical Ridge Cox, literature weak prior, fixed penalizer=0.1 for transfer"
+    },
+    {
+      "direction_penalty": 0.0,
+      "family": "clinically_regularized_cox",
+      "feature_representation": "extended_clinical",
+      "model_id": "M8C_EXTENDED_RIDGE_NO_PRIOR_TRANSFER_FIXED",
+      "model_kind": "clinically_regularized_cox",
+      "penalizer": 0.1,
+      "predeclared_fixed_config": true,
+      "prior_mode": "none",
+      "source": "M8C extended clinical Ridge Cox, zero prior, fixed penalizer=0.1 for transfer"
+    },
+    {
+      "direction_penalty": 0.0,
+      "family": "clinically_regularized_cox",
+      "feature_representation": "extended_clinical",
+      "model_id": "M8C_EXTENDED_RIDGE_PRIOR_TRANSFER_FIXED",
+      "model_kind": "clinically_regularized_cox",
+      "penalizer": 0.1,
+      "predeclared_fixed_config": true,
+      "prior_mode": "literature",
+      "source": "M8C extended clinical Ridge Cox, literature weak prior, fixed penalizer=0.1 for transfer"
+    },
+    {
+      "direction_penalty": 0.1,
+      "family": "clinically_regularized_cox",
+      "feature_representation": "extended_clinical",
+      "model_id": "M8C_EXTENDED_SOFT_DIRECTION_TRANSFER_FIXED",
+      "model_kind": "clinically_regularized_cox",
+      "penalizer": 0.1,
+      "predeclared_fixed_config": true,
+      "prior_mode": "none_direction_only",
+      "source": "M8C extended clinical soft directional-constraint Cox, fixed penalizer=0.1 and direction_penalty=0.1 for transfer"
+    }
+  ],
+  "transfer_ordered_pairs": [
+    {
+      "axis_id": "age_at_diagnosis",
+      "direction": "age_under_70 -> age_70_or_older",
+      "pair_id": "age_under_70__to__age_70_or_older",
+      "source": "age_under_70",
+      "target": "age_70_or_older"
+    },
+    {
+      "axis_id": "age_at_diagnosis",
+      "direction": "age_70_or_older -> age_under_70",
+      "pair_id": "age_70_or_older__to__age_under_70",
+      "source": "age_70_or_older",
+      "target": "age_under_70"
+    },
+    {
+      "axis_id": "baseline_ecog_severity",
+      "direction": "baseline_ecog_0_1 -> baseline_ecog_2_4",
+      "pair_id": "baseline_ecog_0_1__to__baseline_ecog_2_4",
+      "source": "baseline_ecog_0_1",
+      "target": "baseline_ecog_2_4"
+    },
+    {
+      "axis_id": "baseline_ecog_severity",
+      "direction": "baseline_ecog_2_4 -> baseline_ecog_0_1",
+      "pair_id": "baseline_ecog_2_4__to__baseline_ecog_0_1",
+      "source": "baseline_ecog_2_4",
+      "target": "baseline_ecog_0_1"
+    },
+    {
+      "axis_id": "initial_metastatic_stage",
+      "direction": "initial_stage_IV -> initial_stage_below_IV",
+      "pair_id": "initial_stage_IV__to__initial_stage_below_IV",
+      "source": "initial_stage_IV",
+      "target": "initial_stage_below_IV"
+    },
+    {
+      "axis_id": "initial_metastatic_stage",
+      "direction": "initial_stage_below_IV -> initial_stage_IV",
+      "pair_id": "initial_stage_below_IV__to__initial_stage_IV",
+      "source": "initial_stage_below_IV",
+      "target": "initial_stage_IV"
+    },
+    {
+      "axis_id": "histologic_grade",
+      "direction": "histologic_grade_high -> histologic_grade_low",
+      "pair_id": "histologic_grade_high__to__histologic_grade_low",
+      "source": "histologic_grade_high",
+      "target": "histologic_grade_low"
+    },
+    {
+      "axis_id": "histologic_grade",
+      "direction": "histologic_grade_low -> histologic_grade_high",
+      "pair_id": "histologic_grade_low__to__histologic_grade_high",
+      "source": "histologic_grade_low",
+      "target": "histologic_grade_high"
+    },
+    {
+      "axis_id": "documented_nsai_therapy_class",
+      "direction": "nsai_class_yes -> nsai_class_no",
+      "pair_id": "nsai_class_yes__to__nsai_class_no",
+      "source": "nsai_class_yes",
+      "target": "nsai_class_no"
+    },
+    {
+      "axis_id": "documented_nsai_therapy_class",
+      "direction": "nsai_class_no -> nsai_class_yes",
+      "pair_id": "nsai_class_no__to__nsai_class_yes",
+      "source": "nsai_class_no",
+      "target": "nsai_class_yes"
+    },
+    {
+      "axis_id": "documented_serd_therapy_class",
+      "direction": "serd_class_yes -> serd_class_no",
+      "pair_id": "serd_class_yes__to__serd_class_no",
+      "source": "serd_class_yes",
+      "target": "serd_class_no"
+    },
+    {
+      "axis_id": "documented_serd_therapy_class",
+      "direction": "serd_class_no -> serd_class_yes",
+      "pair_id": "serd_class_no__to__serd_class_yes",
+      "source": "serd_class_no",
+      "target": "serd_class_yes"
+    },
+    {
+      "axis_id": "documented_chemotherapy_class",
+      "direction": "chemotherapy_class_yes -> chemotherapy_class_no",
+      "pair_id": "chemotherapy_class_yes__to__chemotherapy_class_no",
+      "source": "chemotherapy_class_yes",
+      "target": "chemotherapy_class_no"
+    },
+    {
+      "axis_id": "documented_chemotherapy_class",
+      "direction": "chemotherapy_class_no -> chemotherapy_class_yes",
+      "pair_id": "chemotherapy_class_no__to__chemotherapy_class_yes",
+      "source": "chemotherapy_class_no",
+      "target": "chemotherapy_class_yes"
+    },
+    {
+      "axis_id": "prior_history_record_availability",
+      "direction": "prior_history_record_present -> prior_history_record_absent",
+      "pair_id": "prior_history_record_present__to__prior_history_record_absent",
+      "source": "prior_history_record_present",
+      "target": "prior_history_record_absent"
+    },
+    {
+      "axis_id": "prior_history_record_availability",
+      "direction": "prior_history_record_absent -> prior_history_record_present",
+      "pair_id": "prior_history_record_absent__to__prior_history_record_present",
+      "source": "prior_history_record_absent",
+      "target": "prior_history_record_present"
+    }
+  ]
+}

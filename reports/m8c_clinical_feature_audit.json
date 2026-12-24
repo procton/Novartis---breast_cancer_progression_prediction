@@ -1,0 +1,2169 @@
+{
+  "block_audits": [
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "clinical_baseline",
+      "directional_prior_eligible_count": 4,
+      "notes": "documented static baseline fields; reusable compact clinical representation; masked slot/class features retained but zero-prior; no code mapping",
+      "raw_feature_count": 23,
+      "reusable_existing_feature_names": [
+        "age_group",
+        "ethnicity",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "locoregional_indicator",
+        "menopausal_status",
+        "metastatic_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "stage_baseline",
+        "stage_initial",
+        "therapy_class_chemotherapy",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_serd",
+        "time_since_initial_diagnosis_days"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "clinical_enhancements",
+      "directional_prior_eligible_count": 1,
+      "notes": "derived compact clinical features; some are linear combinations and are dropped by deterministic fold-local linear-dependence filtering in Ridge spaces",
+      "raw_feature_count": 4,
+      "reusable_existing_feature_names": [
+        "age_group_x_metastatic",
+        "metastatic_site_count",
+        "stage_initial_baseline_gap",
+        "therapy_class_count"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "ecog",
+      "directional_prior_eligible_count": 7,
+      "notes": "documented ECOG baseline/latest/change/worst/best and direction indicators; observation-dependent but clinically interpretable; missingness not imputed as zero clinical grade",
+      "raw_feature_count": 7,
+      "reusable_existing_feature_names": [
+        "ecog_baseline",
+        "ecog_best",
+        "ecog_change",
+        "ecog_improved",
+        "ecog_latest",
+        "ecog_worsened",
+        "ecog_worst"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "qs1",
+      "directional_prior_eligible_count": 15,
+      "notes": "EORTC QLQ-C30 global health/function/symptom-burden summaries; higher health/function=better, higher symptom burden=worse; availability-sensitive; values are clinical value-focused",
+      "raw_feature_count": 15,
+      "reusable_existing_feature_names": [
+        "qs1_function_baseline",
+        "qs1_function_best",
+        "qs1_function_change",
+        "qs1_function_latest",
+        "qs1_function_worst",
+        "qs1_global_health_baseline",
+        "qs1_global_health_best",
+        "qs1_global_health_change",
+        "qs1_global_health_latest",
+        "qs1_global_health_worst",
+        "qs1_symptom_burden_baseline",
+        "qs1_symptom_burden_best",
+        "qs1_symptom_burden_change",
+        "qs1_symptom_burden_latest",
+        "qs1_symptom_burden_worst"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "qs2",
+      "directional_prior_eligible_count": 10,
+      "notes": "EORTC QLQ-BR23 symptoms/function summaries; same value-focused and availability caveats; no measurement fabrication",
+      "raw_feature_count": 10,
+      "reusable_existing_feature_names": [
+        "qs2_function_baseline",
+        "qs2_function_best",
+        "qs2_function_change",
+        "qs2_function_latest",
+        "qs2_function_worst",
+        "qs2_symptoms_baseline",
+        "qs2_symptoms_best",
+        "qs2_symptoms_change",
+        "qs2_symptoms_latest",
+        "qs2_symptoms_worst"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "vitals",
+      "directional_prior_eligible_count": 0,
+      "notes": "documented vital-sign summaries; not included in extended clinical panel to avoid extra acquisition-sensitive dimension and no strong directional literature mapping in reviewed references",
+      "raw_feature_count": 33,
+      "reusable_existing_feature_names": [
+        "vs_bmi_baseline",
+        "vs_bmi_change",
+        "vs_bmi_latest",
+        "vs_diabp_baseline",
+        "vs_diabp_change",
+        "vs_diabp_latest",
+        "vs_diabp_median",
+        "vs_diabp_rel_change_pct",
+        "vs_diabp_slope_per_day",
+        "vs_height_baseline",
+        "vs_hrtrate_baseline",
+        "vs_hrtrate_change",
+        "vs_hrtrate_latest",
+        "vs_hrtrate_median",
+        "vs_hrtrate_rel_change_pct",
+        "vs_hrtrate_slope_per_day",
+        "vs_pulse_pressure_baseline",
+        "vs_pulse_pressure_change",
+        "vs_pulse_pressure_latest",
+        "vs_sysbp_baseline",
+        "vs_sysbp_change",
+        "vs_sysbp_latest",
+        "vs_sysbp_median",
+        "vs_sysbp_rel_change_pct",
+        "vs_sysbp_slope_per_day",
+        "vs_weight_baseline",
+        "vs_weight_change",
+        "vs_weight_latest",
+        "vs_weight_max",
+        "vs_weight_median",
+        "vs_weight_min",
+        "vs_weight_rel_change_pct",
+        "vs_weight_slope_per_day"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "ecg",
+      "directional_prior_eligible_count": 0,
+      "notes": "ECG measurements; observation/availability dependent; excluded from extended clinical panel; QRSINTERV/PRINTERV structurally excluded in M5",
+      "raw_feature_count": 14,
+      "reusable_existing_feature_names": [
+        "ecg_egheartrat_baseline",
+        "ecg_egheartrat_change",
+        "ecg_egheartrat_latest",
+        "ecg_qtc_category_baseline",
+        "ecg_qtc_category_latest",
+        "ecg_qtcftime_baseline",
+        "ecg_qtcftime_change",
+        "ecg_qtcftime_latest",
+        "ecg_qtinterv_baseline",
+        "ecg_qtinterv_change",
+        "ecg_qtinterv_latest",
+        "ecg_rrinterv_baseline",
+        "ecg_rrinterv_change",
+        "ecg_rrinterv_latest"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "prior_med",
+      "directional_prior_eligible_count": 0,
+      "notes": "PriorMED classes are masked and never mapped to drug names; collection/availability proxy only",
+      "raw_feature_count": 18,
+      "reusable_existing_feature_names": [
+        "priormed_class_1",
+        "priormed_class_2",
+        "priormed_class_3",
+        "priormed_class_4",
+        "priormed_class_5",
+        "priormed_class_6",
+        "priormed_days_since_earliest_known_start",
+        "priormed_days_since_latest_known_end",
+        "priormed_reason_progression_induced",
+        "priormed_recorded_class_count",
+        "priormed_response_favorable",
+        "priormed_response_progression",
+        "priormed_response_stable",
+        "priormed_setting_adjuvant",
+        "priormed_setting_neoadjuvant",
+        "priormed_setting_other",
+        "priormed_valid_duration_max_days",
+        "priormed_valid_duration_median_days"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "prior_rad",
+      "directional_prior_eligible_count": 0,
+      "notes": "prior radiotherapy record summaries; collection-dependent; no directional prior",
+      "raw_feature_count": 16,
+      "reusable_existing_feature_names": [
+        "priorrad_days_since_earliest_known_start",
+        "priorrad_days_since_latest_known_end",
+        "priorrad_distinct_location_count",
+        "priorrad_location_1",
+        "priorrad_location_2",
+        "priorrad_location_3",
+        "priorrad_location_4",
+        "priorrad_location_5",
+        "priorrad_location_6",
+        "priorrad_multiple_recorded_locations",
+        "priorrad_recorded_start_day_count",
+        "priorrad_setting_adjuvant",
+        "priorrad_setting_neoadjuvant",
+        "priorrad_setting_other",
+        "priorrad_valid_duration_max_days",
+        "priorrad_valid_duration_median_days"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 0,
+      "block": "prior_sur",
+      "directional_prior_eligible_count": 0,
+      "notes": "prior surgery record summaries; collection-dependent; no directional prior",
+      "raw_feature_count": 6,
+      "reusable_existing_feature_names": [
+        "priorsurgery_days_since_latest_surgery",
+        "priorsurgery_recorded_day_count",
+        "priorsurgery_residual_no_disease",
+        "priorsurgery_residual_not_applicable_98",
+        "priorsurgery_residual_unknown_99",
+        "priorsurgery_residual_yes_disease"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 12,
+      "block": "safety",
+      "directional_prior_eligible_count": 0,
+      "notes": "safety/event history may reflect monitoring intensity; excluded from restricted M8C representations",
+      "raw_feature_count": 12,
+      "reusable_existing_feature_names": [
+        "ctc_count_positive_without_hlg_nonzero",
+        "ctc_count_positive_without_nonzero_detail",
+        "ctc_count_total",
+        "ctc_detail_any_nonzero",
+        "ctc_hlg_nonzero_slot_count",
+        "ctc_soc_nonzero_slot_count",
+        "sae_count_positive_with_all_detail_blank",
+        "sae_count_positive_without_nonzero_detail",
+        "sae_count_total",
+        "sae_detail_any_nonzero",
+        "sae_hlg_nonzero_slot_count",
+        "sae_soc_nonzero_slot_count"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 6,
+      "block": "medical_history",
+      "directional_prior_eligible_count": 0,
+      "notes": "sparse/collection-dependent history flags; excluded from restricted M8C representations",
+      "raw_feature_count": 6,
+      "reusable_existing_feature_names": [
+        "mh_count_positive_without_any_nonzero_detail",
+        "mh_count_positive_without_hlg_nonzero",
+        "mh_count_total",
+        "mh_detail_any_nonzero",
+        "mh_hlg_nonzero_slot_count",
+        "mh_soc_nonzero_slot_count"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 2,
+      "block": "concomitant_med",
+      "directional_prior_eligible_count": 0,
+      "notes": "medication collection proxies; excluded from restricted M8C representations",
+      "raw_feature_count": 2,
+      "reusable_existing_feature_names": [
+        "cm_atc_nonzero_slot_count",
+        "cm_count_total"
+      ]
+    },
+    {
+      "acquisition_sensitive_count": 45,
+      "block": "acquisition",
+      "directional_prior_eligible_count": 0,
+      "notes": "explicit acquisition/monitoring proxies excluded from all restricted M5/M8C spaces",
+      "raw_feature_count": 45,
+      "reusable_existing_feature_names": [
+        "acq_ecg_distinct_observed_day_count",
+        "acq_ecg_first_observed_day",
+        "acq_ecg_last_observed_day",
+        "acq_ecg_observed_day_span",
+        "acq_ecg_record_count",
+        "acq_ecg_table_present",
+        "acq_ecog_distinct_observed_day_count",
+        "acq_ecog_first_observed_day",
+        "acq_ecog_last_observed_day",
+        "acq_ecog_observed_day_span",
+        "acq_ecog_record_count",
+        "acq_ecog_table_present",
+        "acq_priormed_ambiguous_reason_group_count",
+        "acq_priormed_ambiguous_response_group_count",
+        "acq_priormed_ambiguous_setting_group_count",
+        "acq_priormed_conflicting_end_group_count",
+        "acq_priormed_negative_duration_group_count",
+        "acq_priormed_record_count",
+        "acq_priormed_table_present",
+        "acq_priorrad_conflicting_end_group_count",
+        "acq_priorrad_conflicting_setting_group_count",
+        "acq_priorrad_negative_duration_row_count",
+        "acq_priorrad_record_count",
+        "acq_priorrad_table_present",
+        "acq_priorsur_conflicting_residual_group_count",
+        "acq_priorsur_record_count",
+        "acq_priorsur_table_present",
+        "acq_qs1_distinct_observed_day_count",
+        "acq_qs1_first_observed_day",
+        "acq_qs1_last_observed_day",
+        "acq_qs1_observed_day_span",
+        "acq_qs1_record_count",
+        "acq_qs1_table_present",
+        "acq_qs2_distinct_observed_day_count",
+        "acq_qs2_first_observed_day",
+        "acq_qs2_last_observed_day",
+        "acq_qs2_observed_day_span",
+        "acq_qs2_record_count",
+        "acq_qs2_table_present",
+        "acq_vs_distinct_observed_day_count",
+        "acq_vs_first_observed_day",
+        "acq_vs_last_observed_day",
+        "acq_vs_observed_day_span",
+        "acq_vs_record_count",
+        "acq_vs_table_present"
+      ]
+    }
+  ],
+  "date": "2026-12-24",
+  "existing_spaces_reviewed": {
+    "F_CLINICAL_BASELINE": [
+      "clinical_baseline"
+    ],
+    "F_CLINICAL_V2": [
+      "clinical_baseline",
+      "clinical_enhancements"
+    ],
+    "F_SHARED_TRANSFER_V2": [
+      "clinical_baseline",
+      "clinical_enhancements",
+      "ecog",
+      "vitals",
+      "qs1",
+      "qs2",
+      "ecg",
+      "prior_med",
+      "prior_rad",
+      "prior_sur"
+    ]
+  },
+  "feature_level_audit": [
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse documented AGEGROUP ordinal code 1-5 as numeric; do not derive exact age. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "age_group",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; fold-local median imputation + training-observed missing indicator.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "older category; no monotone risk direction asserted",
+      "source_columns": [
+        "AGEGROUP"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field; no temporal extrapolation. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "ordinal age group 1=<50, 2=50-<60, 3=60-<70, 4=70-<80, 5=>=80",
+      "zero_prior_reason": "F09 conflicting directions across RIBANNA PFS vs early-BC distant recurrence; confounding"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Encode documented categories 1/2 as categorical strings; blank missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "menopausal_status",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; fold-local category encoding with explicit missing indicator if training missing.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "categorical",
+      "semantic_direction": "categorical; not ordinal",
+      "source_columns": [
+        "MENOSTAT"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "categorical 1=pre/peri, 2=post",
+      "zero_prior_reason": "F10 population and age confounding"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Encode documented ETHNIC categories as categorical; blank missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "ethnicity",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; documented 97/98 kept as explicit categories; no identity inference.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "categorical",
+      "semantic_direction": "categorical; 97/98 are explicit unknown/other codes, not ordinal measurements",
+      "source_columns": [
+        "ETHNIC"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "categorical 1,2,3,97 unknown,98 other",
+      "zero_prior_reason": "no defensible direction from reviewed clinical evidence"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse documented STAGEINIT code 0-8 as ordinal numeric. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "moderate",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "stage_initial",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; fold-local median imputation + missing indicator.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "ordinal stage; 0=0, 1=IA ... 8=IV",
+      "source_columns": [
+        "STAGEINIT"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "initial diagnosis staging field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "ordinal AJCC stage 0-8",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse documented STAGEBSL code 0-8 as ordinal numeric. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "stage_baseline",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; fold-local median imputation + missing indicator.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "ordinal stage; 0=0, 1=IA ... 8=IV",
+      "source_columns": [
+        "STAGEBSL"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline staging field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "ordinal AJCC stage 0-8",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Fixed documented mapping = -STAGEINITDAY (raw day of initial staging <=99, negative prior history); blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "time_since_initial_diagnosis_days",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no fabricated date; fold-local median imputation + missing indicator.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "positive days elapsed before baseline; no monotone risk direction asserted",
+      "source_columns": [
+        "STAGEINITDAY"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "uses raw feature day <=99; negative raw days become positive elapsed prior days; no future/after-Day-99 data. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "days before baseline since initial staging",
+      "zero_prior_reason": "F06 elapsed prior-time construct; not confirmed time to relapse; survivor/lead-time bias"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse binary META 0/1 as numeric; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "metastatic_indicator",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; never zero-filled at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "metastatic disease indicator; no monotone causal claim",
+      "source_columns": [
+        "META"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary indicator 0/1",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse binary LOC 0/1 as numeric; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "locoregional_indicator",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; never zero-filled at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "locoregional indicator; no monotone causal claim",
+      "source_columns": [
+        "LOC"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary indicator 0/1",
+      "zero_prior_reason": "no directional evidence in reviewed sources"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse binary METALOC1 0/1 as numeric; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "metastatic_location_slot_1",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no mask mapping or zero-fill at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "masked site indicator; no anatomical code mapping inferred",
+      "source_columns": [
+        "METALOC1"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary masked metastatic-site slot 0/1",
+      "zero_prior_reason": "F11 masked slot anatomy not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse binary METALOC2 0/1 as numeric; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "metastatic_location_slot_2",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no mask mapping or zero-fill at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "masked site indicator; no anatomical code mapping inferred",
+      "source_columns": [
+        "METALOC2"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary masked metastatic-site slot 0/1",
+      "zero_prior_reason": "F11 masked slot anatomy not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse binary METALOC3 0/1 as numeric; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "metastatic_location_slot_3",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no mask mapping or zero-fill at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "masked site indicator; no anatomical code mapping inferred",
+      "source_columns": [
+        "METALOC3"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary masked metastatic-site slot 0/1",
+      "zero_prior_reason": "F11 masked slot anatomy not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse binary METALOC4 0/1 as numeric; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "metastatic_location_slot_4",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no mask mapping or zero-fill at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "masked site indicator; no anatomical code mapping inferred",
+      "source_columns": [
+        "METALOC4"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary masked metastatic-site slot 0/1",
+      "zero_prior_reason": "F11 masked slot anatomy not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse binary METALOC5 0/1 as numeric; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "metastatic_location_slot_5",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no mask mapping or zero-fill at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "masked site indicator; no anatomical code mapping inferred",
+      "source_columns": [
+        "METALOC5"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary masked metastatic-site slot 0/1",
+      "zero_prior_reason": "F11 masked slot anatomy not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse binary METALOC6 0/1 as numeric; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "metastatic_location_slot_6",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no mask mapping or zero-fill at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "masked site indicator; no anatomical code mapping inferred",
+      "source_columns": [
+        "METALOC6"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary masked metastatic-site slot 0/1",
+      "zero_prior_reason": "F11 masked slot anatomy not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Treat RECSTATUS1 stripped value as categorical string; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "receptor_status_slot_1",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no receptor code mapping inferred.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "categorical",
+      "semantic_direction": "categorical masked receptor slot; no code mapping or ordinality inferred",
+      "source_columns": [
+        "RECSTATUS1"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "masked categorical receptor-status slot",
+      "zero_prior_reason": "F12 masked receptor slot not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Treat RECSTATUS2 stripped value as categorical string; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "receptor_status_slot_2",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no receptor code mapping inferred.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "categorical",
+      "semantic_direction": "categorical masked receptor slot; no code mapping or ordinality inferred",
+      "source_columns": [
+        "RECSTATUS2"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "masked categorical receptor-status slot",
+      "zero_prior_reason": "F12 masked receptor slot not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Treat RECSTATUS3 stripped value as categorical string; blank -> missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "receptor_status_slot_3",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; no receptor code mapping inferred.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "categorical",
+      "semantic_direction": "categorical masked receptor slot; no code mapping or ordinality inferred",
+      "source_columns": [
+        "RECSTATUS3"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "masked categorical receptor-status slot",
+      "zero_prior_reason": "F12 masked receptor slot not identifiable"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse HISTGRAD 1-4 as ordinal numeric; 99 and blank -> missing ordinal. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "moderate",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "histologic_grade_ordinal",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "99 unknown handled explicitly via histologic_grade_unknown; blank missing; no ordinal imputation at factory.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher grade worse (documented order 1-4); 99 unknown not ordinal",
+      "source_columns": [
+        "HISTGRAD"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "ordinal grade 1-4",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Fixed flag 1 if HISTGRAD==99, 0 if documented grade 1-4, missing if blank. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "histologic_grade_unknown",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; separate from ordinal grade; no mapping inference.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "explicit unknown indicator for HISTGRAD=99",
+      "source_columns": [
+        "HISTGRAD"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline static field. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary unknown flag",
+      "zero_prior_reason": "missingness/unknown code not a clinical severity ordinal"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse documented THERAPY1 binary (SERD/Fulvestrant class) 0/1. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "therapy_class_serd",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing; THERAPY5 excluded due zero training support.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "class indicator; no monotone causal claim",
+      "source_columns": [
+        "THERAPY1"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline documented class indicator. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary therapy-class indicator 0/1",
+      "zero_prior_reason": "F07 treatment-class confounding by indication; no monotone direction"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse documented THERAPY2 binary (non-steroidal AI class) 0/1. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "therapy_class_nsai",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "class indicator; no monotone causal claim",
+      "source_columns": [
+        "THERAPY2"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline documented class indicator. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary therapy-class indicator 0/1",
+      "zero_prior_reason": "F07 treatment-class confounding by indication; no monotone direction"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse documented THERAPY3 binary (steroidal AI class) 0/1. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "therapy_class_sai",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "class indicator; no monotone causal claim",
+      "source_columns": [
+        "THERAPY3"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline documented class indicator. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary therapy-class indicator 0/1",
+      "zero_prior_reason": "F07 treatment-class confounding by indication; no monotone direction"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Parse documented THERAPY4 binary (chemotherapy class) 0/1. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "therapy_class_chemotherapy",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_baseline"
+      ],
+      "missingness_handling": "blank -> missing.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "class indicator; no monotone causal claim",
+      "source_columns": [
+        "THERAPY4"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "baseline documented class indicator. Only days <=99; negative baseline/prior days allowed.",
+      "units_semantics": "binary therapy-class indicator 0/1",
+      "zero_prior_reason": "F07 treatment-class confounding by indication; no monotone direction"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "ordinal grade 0-4; same patient-day conflicting ordinal categories -> ambiguous/missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "moderate",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "ecog_baseline",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "ecog"
+      ],
+      "missingness_handling": "same-day conflicting grades -> missing/ambiguous, not median or row-order pick",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse (increase = deterioration)",
+      "source_columns": [
+        "ECOG",
+        "ECOGDAY"
+      ],
+      "source_table": "ECOG.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=0 (Day 0 included; negative days prior history); post-Day-0 never labeled baseline. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "ordinal grade 0-4",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "ordinal grade 0-4; same patient-day conflicting ordinal categories -> ambiguous/missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "ecog_latest",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "ecog"
+      ],
+      "missingness_handling": "same-day conflicting grades -> missing/ambiguous, not median or row-order pick",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse (increase = deterioration)",
+      "source_columns": [
+        "ECOG",
+        "ECOGDAY"
+      ],
+      "source_table": "ECOG.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=99 (all records <=99); timing relative to Day 0 retained. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "ordinal grade 0-4",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "ordinal grade 0-4; fixed difference latest follow-up minus baseline; same patient-day conflicting ordinal categories -> ambiguous/missing. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "moderate",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "ecog_change",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "ecog"
+      ],
+      "missingness_handling": "same-day conflicting grades -> missing/ambiguous, not median or row-order pick",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse (increase = deterioration)",
+      "source_columns": [
+        "ECOG",
+        "ECOGDAY"
+      ],
+      "source_table": "ECOG.csv",
+      "temporal_eligibility": "Valid follow-up patient-day aggregate (0<day<=99) minus valid baseline aggregate (day<=0), requiring both endpoints on distinct days; no extrapolation or endpoint imputation. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "ordinal grade 0-4",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Across unambiguous patient-day ECOG grades <=99, take best.",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "ecog_best",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "ecog"
+      ],
+      "missingness_handling": "NaN when no unambiguous ECOG grade; fold-local median imputation only.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher ECOG worse; descriptive trajectory summary",
+      "source_columns": [
+        "ECOGDAY",
+        "ECOG"
+      ],
+      "source_table": "ECOG.csv",
+      "temporal_eligibility": "All valid patient-day grades <=99; no future data.",
+      "units_semantics": "ECOG grade 0-4 minimum valid patient-day ECOG grade through Day 99 (lower/better)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Across unambiguous patient-day ECOG grades <=99, take worst.",
+      "directional_prior_confidence": "moderate",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "ecog_worst",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "ecog"
+      ],
+      "missingness_handling": "NaN when no unambiguous ECOG grade; fold-local median imputation only.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher ECOG worse; descriptive trajectory summary",
+      "source_columns": [
+        "ECOGDAY",
+        "ECOG"
+      ],
+      "source_table": "ECOG.csv",
+      "temporal_eligibility": "All valid patient-day grades <=99; no future data.",
+      "units_semantics": "ECOG grade 0-4 maximum valid patient-day ECOG grade through Day 99 (higher/worse)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Derived from valid change requiring baseline <=0 and follow-up >0; 1 for negative change, 0 for opposite/zero, NaN when change unavailable.",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "ecog_improved",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "ecog"
+      ],
+      "missingness_handling": "NaN unless valid change exists; 0 is a genuine non-improved/non-worsened value for observed change.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "1 if valid follow-up change < 0 (ECOG grade decreased = improvement)",
+      "source_columns": [
+        "ECOGDAY",
+        "ECOG"
+      ],
+      "source_table": "ECOG.csv",
+      "temporal_eligibility": "Baseline <=0 and follow-up >0 through Day 99 on distinct days.",
+      "units_semantics": "binary direction indicator for valid ECOG baseline-to-follow-up change",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Derived from valid change requiring baseline <=0 and follow-up >0; 1 for positive change, 0 for opposite/zero, NaN when change unavailable.",
+      "directional_prior_confidence": "moderate",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "ecog_worsened",
+      "in_compact_clinical": true,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "ecog"
+      ],
+      "missingness_handling": "NaN unless valid change exists; 0 is a genuine non-improved/non-worsened value for observed change.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "1 if valid follow-up change > 0 (ECOG grade increased = deterioration)",
+      "source_columns": [
+        "ECOGDAY",
+        "ECOG"
+      ],
+      "source_table": "ECOG.csv",
+      "temporal_eligibility": "Baseline <=0 and follow-up >0 through Day 99 on distinct days.",
+      "units_semantics": "binary direction indicator for valid ECOG baseline-to-follow-up change",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Sum of binary METALOC1-6; missing if any slot missing (no partial zero fill).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "metastatic_site_count",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_enhancements"
+      ],
+      "missingness_handling": "NaN if any constituent slot missing; fold-local median imputation only.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "more recorded metastatic-site indicators; no anatomical mapping inferred",
+      "source_columns": [
+        "METALOC1",
+        "METALOC2",
+        "METALOC3",
+        "METALOC4",
+        "METALOC5",
+        "METALOC6"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "Baseline static field available by Day 0/99.",
+      "units_semantics": "count of recorded masked metastatic-site indicator slots equal to 1 (0-6)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "STAGEBSL numeric ordinal minus STAGEINIT numeric ordinal; requires both observed.",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "stage_initial_baseline_gap",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_enhancements"
+      ],
+      "missingness_handling": "NaN if either stage missing; no code mapping inferred.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "positive = higher documented ordinal stage at baseline than initial staging",
+      "source_columns": [
+        "STAGEBSL",
+        "STAGEINIT"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "Baseline static staging fields.",
+      "units_semantics": "ordinal AJCC stage units: STAGEBSL minus STAGEINIT",
+      "zero_prior_reason": "derived stage change; no directional evidence"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "Sum of binary THERAPY1-4 (THERAPY5 zero-support excluded); NaN if any missing.",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "therapy_class_count",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_enhancements"
+      ],
+      "missingness_handling": "NaN if any constituent missing; no blanket zero fill.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "more recorded supported therapy classes; no causal claim",
+      "source_columns": [
+        "THERAPY1",
+        "THERAPY2",
+        "THERAPY3",
+        "THERAPY4"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "Baseline static fields.",
+      "units_semantics": "count of supported baseline therapy-class indicators equal to 1 (0-4)",
+      "zero_prior_reason": "F07 count of treatment indicators not directed prognosis"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "AGEGROUP (1-5) multiplied by META (0/1); NaN if either missing.",
+      "directional_prior_confidence": "uncertain_or_not_identifiable",
+      "directional_prior_direction": 0,
+      "existing_m5_reusable": true,
+      "feature_name": "age_group_x_metastatic",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "clinical_enhancements"
+      ],
+      "missingness_handling": "NaN if either factor missing; no arbitrary fill.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "low_to_moderate",
+      "prior_or_direction_eligibility": "zero_centered_prior_no_direction",
+      "raw_kind": "numeric",
+      "semantic_direction": "explicitly justified baseline age-group by metastatic-disease interaction; no causal claim",
+      "source_columns": [
+        "AGEGROUP",
+        "META"
+      ],
+      "source_table": "train.csv",
+      "temporal_eligibility": "Baseline static fields.",
+      "units_semantics": "product of AGEGROUP ordinal code and META binary indicator",
+      "zero_prior_reason": "interaction without established direction"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 global health/QoL; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "moderate",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_global_health_baseline",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change = latest follow-up minus baseline (positive = improvement)",
+      "source_columns": [
+        "SCORE1",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=0 (Day 0 included; negative days prior history); post-Day-0 never labeled baseline. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 global health/QoL",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 global health/QoL; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_global_health_latest",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change = latest follow-up minus baseline (positive = improvement)",
+      "source_columns": [
+        "SCORE1",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=99 (all records <=99); timing relative to Day 0 retained. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 global health/QoL",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 global health/QoL; fixed difference latest follow-up minus baseline; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_global_health_change",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change = latest follow-up minus baseline (positive = improvement)",
+      "source_columns": [
+        "SCORE1",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "Valid follow-up patient-day aggregate (0<day<=99) minus valid baseline aggregate (day<=0), requiring both endpoints on distinct days; no extrapolation or endpoint imputation. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 global health/QoL",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 function; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_function_baseline",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change positive = improvement",
+      "source_columns": [
+        "SCORE2",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=0 (Day 0 included; negative days prior history); post-Day-0 never labeled baseline. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 function",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 function; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_function_latest",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change positive = improvement",
+      "source_columns": [
+        "SCORE2",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=99 (all records <=99); timing relative to Day 0 retained. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 function",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 function; fixed difference latest follow-up minus baseline; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_function_change",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change positive = improvement",
+      "source_columns": [
+        "SCORE2",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "Valid follow-up patient-day aggregate (0<day<=99) minus valid baseline aggregate (day<=0), requiring both endpoints on distinct days; no extrapolation or endpoint imputation. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 function",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 symptom burden; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "moderate",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_symptom_burden_baseline",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; change positive = worsening",
+      "source_columns": [
+        "SCORE3",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=0 (Day 0 included; negative days prior history); post-Day-0 never labeled baseline. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 symptom burden",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 symptom burden; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_symptom_burden_latest",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; change positive = worsening",
+      "source_columns": [
+        "SCORE3",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=99 (all records <=99); timing relative to Day 0 retained. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 symptom burden",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-C30 symptom burden; fixed difference latest follow-up minus baseline; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_symptom_burden_change",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; change positive = worsening",
+      "source_columns": [
+        "SCORE3",
+        "QSDAY"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "Valid follow-up patient-day aggregate (0<day<=99) minus valid baseline aggregate (day<=0), requiring both endpoints on distinct days; no extrapolation or endpoint imputation. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-C30 symptom burden",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "min over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_global_health_worst",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; worst score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE1"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-C30 global health/QoL; worst valid patient-day score through Day 99 (min)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "max over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_global_health_best",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; best score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE1"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-C30 global health/QoL; best valid patient-day score through Day 99 (max)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "min over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_function_worst",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; worst score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE2"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-C30 function; worst valid patient-day score through Day 99 (min)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "max over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_function_best",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; best score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE2"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-C30 function; best valid patient-day score through Day 99 (max)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "max over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_symptom_burden_worst",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; worst score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE3"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-C30 symptom burden; worst valid patient-day score through Day 99 (max)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "min over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs1_symptom_burden_best",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs1"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; best score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE3"
+      ],
+      "source_table": "QS1.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-C30 symptom burden; best valid patient-day score through Day 99 (min)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-BR23 symptoms; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_symptoms_baseline",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; change positive = worsening",
+      "source_columns": [
+        "SCORE4",
+        "QSDAY"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=0 (Day 0 included; negative days prior history); post-Day-0 never labeled baseline. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 symptoms",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-BR23 symptoms; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_symptoms_latest",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; change positive = worsening",
+      "source_columns": [
+        "SCORE4",
+        "QSDAY"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=99 (all records <=99); timing relative to Day 0 retained. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 symptoms",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-BR23 symptoms; fixed difference latest follow-up minus baseline; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_symptoms_change",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; change positive = worsening",
+      "source_columns": [
+        "SCORE4",
+        "QSDAY"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "Valid follow-up patient-day aggregate (0<day<=99) minus valid baseline aggregate (day<=0), requiring both endpoints on distinct days; no extrapolation or endpoint imputation. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 symptoms",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-BR23 function; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_function_baseline",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change positive = improvement",
+      "source_columns": [
+        "SCORE5",
+        "QSDAY"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=0 (Day 0 included; negative days prior history); post-Day-0 never labeled baseline. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 function",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-BR23 function; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_function_latest",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change positive = improvement",
+      "source_columns": [
+        "SCORE5",
+        "QSDAY"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "patient-day aggregate on the latest distinct valid observation day <=99 (all records <=99); timing relative to Day 0 retained. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 function",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "0-100 EORTC QLQ-BR23 function; fixed difference latest follow-up minus baseline; same patient-day finite continuous values aggregated by median. (exact M4 legacy definition reused.)",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_function_change",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "blank missing; same-day repeats median; no imputation at factory",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; change positive = improvement",
+      "source_columns": [
+        "SCORE5",
+        "QSDAY"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "Valid follow-up patient-day aggregate (0<day<=99) minus valid baseline aggregate (day<=0), requiring both endpoints on distinct days; no extrapolation or endpoint imputation. Only raw feature days <=99 used; negative days represent prior history; no extrapolation, fabrication or endpoint imputation.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 function",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "max over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_symptoms_worst",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; worst score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE4"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 symptoms; worst valid patient-day score through Day 99 (max)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "min over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": 1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_symptoms_best",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher worse; best score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE4"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 symptoms; best valid patient-day score through Day 99 (min)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "min over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_function_worst",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; worst score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE5"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 function; worst valid patient-day score through Day 99 (min)",
+      "zero_prior_reason": "none"
+    },
+    {
+      "acquisition_sensitive_m5_flag": false,
+      "clinically_interpretable": true,
+      "construction": "max over valid patient-day aggregates <=99 (same-day median).",
+      "directional_prior_confidence": "low",
+      "directional_prior_direction": -1,
+      "existing_m5_reusable": true,
+      "feature_name": "qs2_function_best",
+      "in_compact_clinical": false,
+      "in_extended_clinical": true,
+      "m5_blocks": [
+        "qs2"
+      ],
+      "missingness_handling": "NaN when no valid score; questionnaire unavailability is not treated as good or poor health.",
+      "new_feature_created_in_m8c": false,
+      "observation_availability_shift_vulnerability": "high",
+      "prior_or_direction_eligibility": "weak_prior_and_soft_direction_eligible",
+      "raw_kind": "numeric",
+      "semantic_direction": "higher better; best score uses clinically documented direction",
+      "source_columns": [
+        "QSDAY",
+        "SCORE5"
+      ],
+      "source_table": "QS2.csv",
+      "temporal_eligibility": "All valid patient-days <=99; no future data.",
+      "units_semantics": "0-100 EORTC QLQ-BR23 function; best valid patient-day score through Day 99 (max)",
+      "zero_prior_reason": "none"
+    }
+  ],
+  "m6_m7_existing_candidate_usage": {
+    "K01_B_ECOG": "compact clinical_baseline+ecog Ridge Cox penalizer=0.1; reference reused",
+    "K02_C1_AFT_XGB_ECOG": "compact clinical_baseline+ecog XGBoost AFT fixed; reference reused",
+    "K03_ENS_K02_XGBCOX_RANK": "equal-weight ECDF-normalized ensemble of K02 AFT, XGB Cox compact and pairwise ranking transfer; reference reconstructed from accepted M7 checkpoints",
+    "M6/M7_M7_compact_and_transfer_models": "existing M7 checkpoints reused only for references; no M7 checkpoints modified; M8C new candidates use M5 preprocessing and fold-local training"
+  },
+  "m8c_feature_representations": {
+    "compact_clinical": {
+      "acquisition_restricted": true,
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "policy": "clinical_value_focused",
+      "rationale": "Matches K01/K02 compact representation for prior-vs-no-prior and reference comparisons.",
+      "raw_feature_count": 30,
+      "raw_feature_names": [
+        "age_group",
+        "ecog_baseline",
+        "ecog_best",
+        "ecog_change",
+        "ecog_improved",
+        "ecog_latest",
+        "ecog_worsened",
+        "ecog_worst",
+        "ethnicity",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "locoregional_indicator",
+        "menopausal_status",
+        "metastatic_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "stage_baseline",
+        "stage_initial",
+        "therapy_class_chemotherapy",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_serd",
+        "time_since_initial_diagnosis_days"
+      ]
+    },
+    "extended_clinical": {
+      "acquisition_restricted": true,
+      "blocks": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "ecog",
+        "qs1",
+        "qs2"
+      ],
+      "policy": "clinical_value_focused",
+      "rationale": "Adds patient-reported QoL/symptom burden (QS1/QS2) and documented clinical enhancement metadata to compact clinical values; avoids explicit acquisition proxies and high-dimensional vitals/ECG/prior-history.",
+      "raw_feature_count": 59,
+      "raw_feature_names": [
+        "age_group",
+        "age_group_x_metastatic",
+        "ecog_baseline",
+        "ecog_best",
+        "ecog_change",
+        "ecog_improved",
+        "ecog_latest",
+        "ecog_worsened",
+        "ecog_worst",
+        "ethnicity",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "locoregional_indicator",
+        "menopausal_status",
+        "metastatic_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "metastatic_site_count",
+        "qs1_function_baseline",
+        "qs1_function_best",
+        "qs1_function_change",
+        "qs1_function_latest",
+        "qs1_function_worst",
+        "qs1_global_health_baseline",
+        "qs1_global_health_best",
+        "qs1_global_health_change",
+        "qs1_global_health_latest",
+        "qs1_global_health_worst",
+        "qs1_symptom_burden_baseline",
+        "qs1_symptom_burden_best",
+        "qs1_symptom_burden_change",
+        "qs1_symptom_burden_latest",
+        "qs1_symptom_burden_worst",
+        "qs2_function_baseline",
+        "qs2_function_best",
+        "qs2_function_change",
+        "qs2_function_latest",
+        "qs2_function_worst",
+        "qs2_symptoms_baseline",
+        "qs2_symptoms_best",
+        "qs2_symptoms_change",
+        "qs2_symptoms_latest",
+        "qs2_symptoms_worst",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "stage_baseline",
+        "stage_initial",
+        "stage_initial_baseline_gap",
+        "therapy_class_chemotherapy",
+        "therapy_class_count",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_serd",
+        "time_since_initial_diagnosis_days"
+      ]
+    }
+  },
+  "milestone": "M8C.1",
+  "missing_clinically_motivated_features_review": [
+    {
+      "candidate_clinical_factor": "Anatomic visceral metastasis indicator (liver/CNS/lung)",
+      "reason": "METALOC1-6 identities are masked; inferring anatomy is prohibited and unsupported.",
+      "status": "not_added_masked_slots"
+    },
+    {
+      "candidate_clinical_factor": "Receptor subtype / ER/PR/HER2 status",
+      "reason": "RECSTATUS slots are masked; cannot infer identities; cohort HR+/HER2- is broad context.",
+      "status": "not_added_masked_slots_or_study_population"
+    },
+    {
+      "candidate_clinical_factor": "Individual prior drug class from PriorMED masked classes",
+      "reason": "Masked class codes cannot be mapped to drug identities; only collection-aware summaries exist.",
+      "status": "not_added_prohibited_code_mapping"
+    },
+    {
+      "candidate_clinical_factor": "Treatment-free interval (TFI) / confirmed time to relapse",
+      "reason": "Registry contains STAGEINITDAY elapsed time before baseline, not confirmed relapse date or TFI; time_since_initial_diagnosis_days is not reinterpreted as TFI/relapse.",
+      "status": "not_constructed"
+    },
+    {
+      "candidate_clinical_factor": "Line of therapy / treatment exposure duration",
+      "reason": "No defensible temporal alignment and treatment class indicators are confounded; existing therapy_class_* features retained zero-prior and used only for pseudo-domain strata.",
+      "status": "not_added_as_directional_prior_feature"
+    },
+    {
+      "candidate_clinical_factor": "New M8C composite scores / engineered interactions",
+      "reason": "M5 already provides documented clinical_baseline, clinical_enhancements, ecog, qs1 and qs2 features; adding unvalidated composites would be redundant and less interpretable.",
+      "status": "not_added_to_avoid_redundant_feature_engineering"
+    }
+  ],
+  "schema_version": "m8c-clinical-feature-audit-v1",
+  "scope": "Audit of authoritative M5 feature spaces/blocks and accepted M6/M7 usage for M8C clinical representation, shift vulnerability, directional prior eligibility and non-redundant feature selection.",
+  "summary": {
+    "acquisition_sensitive_raw_features_in_m8c_spaces": 0,
+    "compact_raw_feature_count": 30,
+    "directional_prior_eligible_raw_features_count": 37,
+    "extended_raw_feature_count": 59,
+    "masked_slot_code_mapping_performed": false,
+    "new_features_added": 0,
+    "reusable_existing_features_count": 59,
+    "zero_prior_documented_raw_features_count": 22
+  }
+}
