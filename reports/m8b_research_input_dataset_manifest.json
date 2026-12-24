@@ -1,0 +1,134 @@
+{
+  "dataset_file_count": 6,
+  "default_kaggle_attachment_root": "/kaggle/input/datasets/procton/m8b-research-inputs",
+  "files": [
+    {
+      "contains_model_weights": false,
+      "contains_patient_identifiers": false,
+      "contains_python_source": false,
+      "contains_raw_patient_data": false,
+      "content_class": "static_locked_research_configuration",
+      "relative_path": "configs/m8b_gpu_research.json",
+      "repo_path": "configs/m8b_gpu_research.json",
+      "sha256": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
+      "size_bytes": 99109
+    },
+    {
+      "contains_model_weights": false,
+      "contains_patient_identifiers": false,
+      "contains_python_source": false,
+      "contains_raw_patient_data": false,
+      "content_class": "static_kaggle_attachment_manifest",
+      "relative_path": "reports/m8b_kaggle_input_manifest.json",
+      "repo_path": "reports/m8b_kaggle_input_manifest.json",
+      "sha256": "9724846da8e6ed27b9869dd6512c6b9286fc79c9977989581a7bd657d42643f0",
+      "size_bytes": 14082
+    },
+    {
+      "contains_model_weights": false,
+      "contains_patient_identifiers": false,
+      "contains_python_source": false,
+      "contains_raw_patient_data": false,
+      "content_class": "static_locked_m3_validation_configuration",
+      "relative_path": "configs/m3_validation.json",
+      "repo_path": "configs/m3_validation.json",
+      "sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "size_bytes": 3738
+    },
+    {
+      "contains_model_weights": false,
+      "contains_patient_identifiers": false,
+      "contains_python_source": false,
+      "contains_raw_patient_data": false,
+      "content_class": "static_frozen_m3_validation_reference",
+      "relative_path": "reports/m8b_locked_m3_validation_reference.json",
+      "repo_path": "reports/m8b_locked_m3_validation_reference.json",
+      "sha256": "e3848745ff2eb1cabce6622483ed5165a7cf1d77a3a35c039d1cba0be7216d99",
+      "size_bytes": 82903
+    },
+    {
+      "contains_model_weights": false,
+      "contains_patient_identifiers": false,
+      "contains_python_source": false,
+      "contains_raw_patient_data": false,
+      "content_class": "static_frozen_m3_robustness_protocol",
+      "relative_path": "reports/m3_robustness_protocol.json",
+      "repo_path": "reports/m3_robustness_protocol.json",
+      "sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "size_bytes": 29964
+    },
+    {
+      "contains_model_weights": false,
+      "contains_patient_identifiers": false,
+      "contains_python_source": false,
+      "contains_raw_patient_data": false,
+      "content_class": "static_feature_audit_metadata",
+      "relative_path": "reports/m2_feature_audit.csv",
+      "repo_path": "reports/m2_feature_audit.csv",
+      "sha256": "3aed24198826ba24d44c81be6f96b3ff718e44a4afebd04b10d90ef02b25cfe7",
+      "size_bytes": 255391
+    }
+  ],
+  "loading_contract": {
+    "externalized_notebooks": [
+      "notebooks/research/m8b_gpu_preflight.ipynb",
+      "notebooks/research/m8b_gpu_foundation_screening.ipynb",
+      "notebooks/research/m8b_gpu_stage_c_validation.ipynb",
+      "notebooks/research/m8b_gpu_stage_d_robustness.ipynb"
+    ],
+    "notebook_default_root": "/kaggle/input/datasets/procton/m8b-research-inputs",
+    "notebook_input_use": {
+      "notebooks/research/m8b_gpu_foundation_screening.ipynb": [
+        "configs/m8b_gpu_research.json",
+        "reports/m8b_kaggle_input_manifest.json",
+        "configs/m3_validation.json",
+        "reports/m8b_locked_m3_validation_reference.json",
+        "reports/m3_robustness_protocol.json",
+        "reports/m2_feature_audit.csv"
+      ],
+      "notebooks/research/m8b_gpu_preflight.ipynb": [
+        "configs/m8b_gpu_research.json",
+        "reports/m8b_kaggle_input_manifest.json",
+        "configs/m3_validation.json",
+        "reports/m8b_locked_m3_validation_reference.json",
+        "reports/m3_robustness_protocol.json",
+        "reports/m2_feature_audit.csv"
+      ],
+      "notebooks/research/m8b_gpu_stage_c_validation.ipynb": [
+        "configs/m8b_gpu_research.json",
+        "reports/m8b_kaggle_input_manifest.json",
+        "configs/m3_validation.json",
+        "reports/m8b_locked_m3_validation_reference.json",
+        "reports/m3_robustness_protocol.json",
+        "reports/m2_feature_audit.csv"
+      ],
+      "notebooks/research/m8b_gpu_stage_d_robustness.ipynb": [
+        "configs/m8b_gpu_research.json",
+        "reports/m8b_kaggle_input_manifest.json",
+        "configs/m3_validation.json",
+        "reports/m8b_locked_m3_validation_reference.json",
+        "reports/m3_robustness_protocol.json",
+        "reports/m2_feature_audit.csv"
+      ]
+    },
+    "notebook_override_env": "M8B_RESEARCH_INPUT_ROOT",
+    "owner_upload_steps": [
+      "Prepare exact-byte copies with `python scripts/build_m8b_reports.py` (materializes `kaggle_datasets/m8b-research-inputs` and verifies every file against this manifest).",
+      "Create or update a private Owner-controlled Kaggle dataset containing the exact relative paths and contents listed above (never make it public).",
+      "Attach the private dataset to each research notebook so its contents mount at the default root `/kaggle/input/datasets/procton/m8b-research-inputs` (or set `M8B_RESEARCH_INPUT_ROOT` for an alternative/local mount).",
+      "Do not include raw patient data, patient identifiers, model weights, credentials or Python source in this dataset. Model weights remain in the separate approved-model dataset `/kaggle/input/datasets/procton/m8b-approved-models`."
+    ],
+    "verification": "Each file's exact size_bytes and SHA-256 from notebook-pinned manifest must match before reading/use; missing/corrupted/modified files fail loudly."
+  },
+  "override_env": "M8B_RESEARCH_INPUT_ROOT",
+  "preparation_directory": "kaggle_datasets/m8b-research-inputs",
+  "safety_policy": {
+    "contains_model_weights": false,
+    "contains_patient_identifiers": false,
+    "contains_python_source": false,
+    "contains_raw_patient_data": false,
+    "preserve_exact_bytes_and_relative_paths": true,
+    "private_owner_dataset_only": true
+  },
+  "schema_version": "m8b-research-input-dataset-v1"
+}

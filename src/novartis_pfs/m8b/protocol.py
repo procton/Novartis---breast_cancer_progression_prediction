@@ -2608,6 +2608,381 @@ def enforce_phase_authorization(
     }
 
 
+def _finalize_research_phase_payload(
+    *,
+    started: float,
+    config: Mapping[str, Any],
+    phase: str,
+    candidate_records: Mapping[str, Any],
+    failures: Mapping[str, Any],
+    metainfo: Mapping[str, Any],
+    preflight_skipped_records: Mapping[str, Any],
+    checkpoint_fps: Mapping[str, Any],
+    preflight_gate: Mapping[str, Any] | None,
+    phase_authorization: Mapping[str, Any] | None,
+    time_budget_seconds: float | None,
+) -> dict[str, Any]:
+    records = dict(candidate_records)
+    meta = dict(metainfo)
+    if preflight_skipped_records:
+        records = {**dict(preflight_skipped_records), **records}
+        meta["resume_status"] = dict(meta["resume_status"])
+        meta["aggregate"] = dict(meta["aggregate"])
+        meta["resume_status"]["preflight_skipped_candidate_ids"] = sorted(preflight_skipped_records)
+        meta["aggregate"]["preflight_skipped_candidate_count"] = len(preflight_skipped_records)
+    resume_status = meta["resume_status"]
+    executed_records = [
+        rec for rec in records.values() if rec.get("status") != "SKIPPED"
+    ]
+    phase_ok = all(rec.get("status") == "PASS" for rec in executed_records)
+    if resume_status.get("budget_stop"):
+        phase_status = "RESUMABLE_BUDGET_STOP"
+        phase_status_reason = "configured_wall_budget_reached"
+    elif failures or not phase_ok:
+        phase_status = "PARTIAL"
+        phase_status_reason = "executed_candidate_failure_or_incomplete"
+    elif preflight_skipped_records:
+        phase_status = "PARTIAL"
+        phase_status_reason = "all_eligible_candidates_complete_unverified_candidates_skipped"
+    else:
+        phase_status = "PASS"
+        phase_status_reason = "all_selected_candidates_complete_and_preflight_eligible"
+    failures_payload = dict(failures)
+    for cid, rec in records.items():
+        if rec.get("status") not in {"PASS", "SKIPPED"}:
+            failures_payload.setdefault(
+                cid,
+                {
+                    "candidate_id": cid,
+                    "phase": phase,
+                    "error_type": "CandidateIncomplete",
+                    "error": f"status={rec.get('status')}",
+                },
+            )
+    return {
+        "bundle_type": "research_campaign",
+        "campaign_phase": phase,
+        "candidates": records,
+        "failures": failures_payload,
+        "resume_status": resume_status,
+        "aggregate_metrics": meta["aggregate"],
+        "checkpoint_fingerprints": dict(checkpoint_fps),
+        "blocked_models": {
+            family: dict(config["model_compliance"].get(family, {}))
+            for family in ("tabpfn_3_5", "tabpfn_v2_fallback", "tabfm", "tabdpt")
+        },
+        "private_oof_manifest": {},
+        "preflight_gate": dict(preflight_gate) if preflight_gate is not None else None,
+        "phase_authorization": dict(phase_authorization) if phase_authorization is not None else None,
+        "phase_status": phase_status,
+        "phase_status_reason": phase_status_reason,
+        "preflight_skipped_candidate_ids": sorted(preflight_skipped_records),
+        "budget": {
+            "time_budget_seconds": time_budget_seconds,
+            "wall_seconds_used": float(time.perf_counter() - started),
+            "conservative_stage_cap_seconds": int(config["gpu_runtime"]["target_conservative_stage_wall_seconds"]),
+        },
+        "notes": [
+            "Frozen 974-patient development partition, 15 outer folds; confirmation 172 untouched.",
+            "Hidden test inputs were never accessed by the research protocol.",
+            "Public result bundle contains aggregate metrics only; private patient-level checkpoints stay in checkpoint_root.",
+            "Outer-validation outcomes only score locked predictions; no outcome-based tuning.",
+            "Stage B admits only candidate-level PASS Stage A preflight records; unverified/failed/blocked candidates are skipped and never executed.",
+            "Stage B persists each frozen fold result and resource telemetry immediately; first fold is persisted and runtime feasibility assessed before remaining folds.",
+        ],
+    }
+
+
+def _select_requested_candidates(
+    config: Mapping[str, Any],
+    phase: str,
+    candidate_ids: Sequence[str] | None,
+) -> list[dict[str, Any]]:
+    candidates = list(select_stage_candidates(config, phase))
+    if candidate_ids is not None:
+        requested = [str(x) for x in candidate_ids]
+        allowed = {str(c["candidate_id"]) for c in candidates}
+        bad = [cid for cid in requested if cid not in allowed]
+        if bad:
+            raise ResearchProtocolError(f"Candidate IDs not predeclared for {phase}: {bad}")
+        candidates = [c for c in candidates if str(c["candidate_id"]) in set(requested)]
+    return candidates
+
+
+def run_stage_b_screening_phase(
+    *,
+    data_root: str | Path,
+    config: Mapping[str, Any],
+    config_sha: str,
+    m3_config_raw_text: str,
+    m3_manifest_raw_text: str,
+    robustness_protocol_raw_text: str,
+    m2_feature_audit_csv_text: str,
+    checkpoint_root: str | Path,
+    model_root: str | Path | None = None,
+    device: str = "cuda",
+    candidate_ids: Sequence[str] | None = None,
+    backend_registry: Mapping[str, Any] | None = None,
+    adapter_factory: Callable[[Mapping[str, Any]], Any] | None = None,
+    skip_asset_verification: bool = False,
+    refresh: bool = False,
+    time_budget_seconds: float | None = None,
+    preflight_bundle_path: str | Path | None = None,
+    preflight_checksum_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Run only the Stage B five-fold screening phase from the dedicated notebook."""
+
+    started = time.perf_counter()
+    phase = "stage_b_screen"
+    if phase not in config["gpu_runtime"]["notebook_phase_options"]:
+        raise ResearchProtocolError(f"Unsupported M8B research phase: {phase}")
+    preflight_gate = verify_preflight_execution_gate(
+        config=config,
+        config_sha=config_sha,
+        preflight_bundle_path=preflight_bundle_path,
+        preflight_checksum_path=preflight_checksum_path,
+        phase=phase,
+        candidate_ids=candidate_ids,
+    )
+    protocol = load_frozen_research_protocol(
+        data_root=data_root,
+        config=config,
+        config_sha=config_sha,
+        m3_config_raw_text=m3_config_raw_text,
+        m3_manifest_raw_text=m3_manifest_raw_text,
+        robustness_protocol_raw_text=robustness_protocol_raw_text,
+        m2_feature_audit_csv_text=m2_feature_audit_csv_text,
+    )
+    candidates = _select_requested_candidates(config, phase, candidate_ids)
+    preflight_skipped_records: dict[str, Any] = {}
+    eligible_from_gate = set(str(x) for x in preflight_gate.get("eligible_candidate_ids", []))
+    eligible_candidates = []
+    for cand in candidates:
+        cid = str(cand["candidate_id"])
+        if cid in eligible_from_gate:
+            eligible_candidates.append(cand)
+        else:
+            gate_entry = preflight_gate.get("candidate_eligibility", {}).get(cid, {})
+            preflight_skipped_records[cid] = {
+                "candidate_id": cid,
+                "family": cand.get("family"),
+                "model_kind": cand.get("model_kind"),
+                "feature_representation": cand.get("feature_representation"),
+                "stage": "B",
+                "status": "SKIPPED",
+                "skip_reason": "candidate_not_eligible_in_stage_a_preflight",
+                "preflight_ineligibility_reason": gate_entry.get("reason"),
+                "folds": [],
+                "fold_count_completed": 0,
+                "note": "Unverified, failed, blocked or excluded candidate was never admitted to Stage B execution.",
+            }
+    candidates = eligible_candidates
+    if not candidates:
+        raise ResearchProtocolError(f"No eligible predeclared candidates available for {phase}")
+    base_store = load_training_only_feature_bases(protocol, data_root)
+    ckpt_root = Path(checkpoint_root)
+    ckpt_root.mkdir(parents=True, exist_ok=True)
+    checkpoint_fps = _verify_candidate_checkpoints(
+        protocol,
+        candidates,
+        model_root=model_root,
+        skip_asset_verification=skip_asset_verification,
+        backend_registry=backend_registry,
+    )
+    candidate_records, failures, metainfo = _run_stage_bc(
+        protocol=protocol,
+        base_store=base_store,
+        data_root=data_root,
+        config=config,
+        config_sha=config_sha,
+        phase=phase,
+        candidates=candidates,
+        checkpoint_root=ckpt_root,
+        model_root=model_root,
+        device=device,
+        backend_registry=backend_registry,
+        skip_asset_verification=skip_asset_verification,
+        adapter_factory=adapter_factory,
+        time_budget_seconds=time_budget_seconds,
+        started_at=started,
+        refresh=refresh,
+    )
+    return _finalize_research_phase_payload(
+        started=started,
+        config=config,
+        phase=phase,
+        candidate_records=candidate_records,
+        failures=failures,
+        metainfo=metainfo,
+        preflight_skipped_records=preflight_skipped_records,
+        checkpoint_fps=checkpoint_fps,
+        preflight_gate=preflight_gate,
+        phase_authorization=None,
+        time_budget_seconds=time_budget_seconds,
+    )
+
+
+def run_stage_c_validation_phase(
+    *,
+    data_root: str | Path,
+    config: Mapping[str, Any],
+    config_sha: str,
+    m3_config_raw_text: str,
+    m3_manifest_raw_text: str,
+    robustness_protocol_raw_text: str,
+    m2_feature_audit_csv_text: str,
+    checkpoint_root: str | Path,
+    model_root: str | Path | None = None,
+    device: str = "cuda",
+    candidate_ids: Sequence[str] | None = None,
+    backend_registry: Mapping[str, Any] | None = None,
+    adapter_factory: Callable[[Mapping[str, Any]], Any] | None = None,
+    skip_asset_verification: bool = False,
+    refresh: bool = False,
+    time_budget_seconds: float | None = None,
+) -> dict[str, Any]:
+    """Run only the Stage C 15-fold validation phase behind the explicit authorization gate."""
+
+    started = time.perf_counter()
+    phase = "stage_c_validation"
+    if phase not in config["gpu_runtime"]["notebook_phase_options"]:
+        raise ResearchProtocolError(f"Unsupported M8B research phase: {phase}")
+    phase_authorization = enforce_phase_authorization(phase, config=config)
+    protocol = load_frozen_research_protocol(
+        data_root=data_root,
+        config=config,
+        config_sha=config_sha,
+        m3_config_raw_text=m3_config_raw_text,
+        m3_manifest_raw_text=m3_manifest_raw_text,
+        robustness_protocol_raw_text=robustness_protocol_raw_text,
+        m2_feature_audit_csv_text=m2_feature_audit_csv_text,
+    )
+    candidates = _select_requested_candidates(config, phase, candidate_ids)
+    if not candidates:
+        raise ResearchProtocolError(f"No eligible predeclared candidates available for {phase}")
+    base_store = load_training_only_feature_bases(protocol, data_root)
+    ckpt_root = Path(checkpoint_root)
+    ckpt_root.mkdir(parents=True, exist_ok=True)
+    checkpoint_fps = _verify_candidate_checkpoints(
+        protocol,
+        candidates,
+        model_root=model_root,
+        skip_asset_verification=skip_asset_verification,
+        backend_registry=backend_registry,
+    )
+    candidate_records, failures, metainfo = _run_stage_bc(
+        protocol=protocol,
+        base_store=base_store,
+        data_root=data_root,
+        config=config,
+        config_sha=config_sha,
+        phase=phase,
+        candidates=candidates,
+        checkpoint_root=ckpt_root,
+        model_root=model_root,
+        device=device,
+        backend_registry=backend_registry,
+        skip_asset_verification=skip_asset_verification,
+        adapter_factory=adapter_factory,
+        time_budget_seconds=time_budget_seconds,
+        started_at=started,
+        refresh=refresh,
+    )
+    return _finalize_research_phase_payload(
+        started=started,
+        config=config,
+        phase=phase,
+        candidate_records=candidate_records,
+        failures=failures,
+        metainfo=metainfo,
+        preflight_skipped_records={},
+        checkpoint_fps=checkpoint_fps,
+        preflight_gate=None,
+        phase_authorization=phase_authorization,
+        time_budget_seconds=time_budget_seconds,
+    )
+
+
+def run_stage_d_robustness_phase(
+    *,
+    data_root: str | Path,
+    config: Mapping[str, Any],
+    config_sha: str,
+    m3_config_raw_text: str,
+    m3_manifest_raw_text: str,
+    robustness_protocol_raw_text: str,
+    m2_feature_audit_csv_text: str,
+    checkpoint_root: str | Path,
+    model_root: str | Path | None = None,
+    device: str = "cuda",
+    candidate_ids: Sequence[str] | None = None,
+    backend_registry: Mapping[str, Any] | None = None,
+    adapter_factory: Callable[[Mapping[str, Any]], Any] | None = None,
+    skip_asset_verification: bool = False,
+    refresh: bool = False,
+    time_budget_seconds: float | None = None,
+) -> dict[str, Any]:
+    """Run only the Stage D robustness phase behind the explicit authorization gate."""
+
+    started = time.perf_counter()
+    phase = "stage_d_robustness"
+    if phase not in config["gpu_runtime"]["notebook_phase_options"]:
+        raise ResearchProtocolError(f"Unsupported M8B research phase: {phase}")
+    phase_authorization = enforce_phase_authorization(phase, config=config)
+    protocol = load_frozen_research_protocol(
+        data_root=data_root,
+        config=config,
+        config_sha=config_sha,
+        m3_config_raw_text=m3_config_raw_text,
+        m3_manifest_raw_text=m3_manifest_raw_text,
+        robustness_protocol_raw_text=robustness_protocol_raw_text,
+        m2_feature_audit_csv_text=m2_feature_audit_csv_text,
+    )
+    candidates = _select_requested_candidates(config, phase, candidate_ids)
+    if not candidates:
+        raise ResearchProtocolError(f"No eligible predeclared candidates available for {phase}")
+    base_store = load_training_only_feature_bases(protocol, data_root)
+    ckpt_root = Path(checkpoint_root)
+    ckpt_root.mkdir(parents=True, exist_ok=True)
+    checkpoint_fps = _verify_candidate_checkpoints(
+        protocol,
+        candidates,
+        model_root=model_root,
+        skip_asset_verification=skip_asset_verification,
+        backend_registry=backend_registry,
+    )
+    candidate_records, failures, metainfo = _run_stage_d(
+        protocol=protocol,
+        base_store=base_store,
+        data_root=data_root,
+        config=config,
+        config_sha=config_sha,
+        candidates=candidates,
+        checkpoint_root=ckpt_root,
+        model_root=model_root,
+        device=device,
+        backend_registry=backend_registry,
+        skip_asset_verification=skip_asset_verification,
+        adapter_factory=adapter_factory,
+        time_budget_seconds=time_budget_seconds,
+        started_at=started,
+        refresh=refresh,
+    )
+    return _finalize_research_phase_payload(
+        started=started,
+        config=config,
+        phase=phase,
+        candidate_records=candidate_records,
+        failures=failures,
+        metainfo=metainfo,
+        preflight_skipped_records={},
+        checkpoint_fps=checkpoint_fps,
+        preflight_gate=None,
+        phase_authorization=phase_authorization,
+        time_budget_seconds=time_budget_seconds,
+    )
+
+
 def run_research_phase(
     *,
     data_root: str | Path,

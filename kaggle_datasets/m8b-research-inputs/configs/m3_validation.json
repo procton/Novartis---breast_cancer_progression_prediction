@@ -1,0 +1,105 @@
+{
+  "schema_version": "m3-validation-config-v1",
+  "description": "Authoritative M3 validation configuration: official metric oracle, confirmation partition, repeated nested cross-validation, and predeclared robustness protocol seeds.",
+  "seeds": {
+    "confirmation_seed": 2030,
+    "outer_repeat_seeds": [2027, 2028, 2029],
+    "inner_seed_derivation": {
+      "algorithm": "sha256",
+      "input_template": "{repeat_seed}:inner:{outer_fold_index}",
+      "extract": "first_4_bytes_big_endian_uint32"
+    }
+  },
+  "confirmation": {
+    "target_patients": 172,
+    "target_fraction_of_labeled": 0.150087,
+    "stratify_by": "event_status_x_time_strata",
+    "allocation_method": "largest_remainder_proportional",
+    "selection_ranking_template": "{confirmation_seed}:confirm:{USUBJID}",
+    "selection_ranking": "sha256 hex digest ascending, tie-break USUBJID ascending, first k within each stratum",
+    "minimum_allocation_per_nonempty_cell": 1,
+    "fallback": "event_status_only",
+    "fallback_trigger": "any nonempty time-stratum cell receives zero confirmation allocation"
+  },
+  "outer_cv": {
+    "folds": 5,
+    "repeat_seeds": [2027, 2028, 2029],
+    "stratify_by": "event_status_x_time_strata",
+    "assignment_method": "within_stratum_sha256_rank_round_robin",
+    "ranking_template": "{repeat_seed}:outer:{USUBJID}",
+    "minimum_cell_count": 5,
+    "fallback": "event_status_only",
+    "fallback_trigger": "any nonempty time-stratum cell has count below outer folds"
+  },
+  "inner_cv": {
+    "folds": 3,
+    "stratify_by": "event_status_x_time_strata",
+    "assignment_method": "within_stratum_sha256_rank_round_robin",
+    "ranking_template": "{inner_seed}:inner:{USUBJID}",
+    "minimum_cell_count": 3,
+    "fallback": "event_status_only",
+    "fallback_trigger": "any nonempty time-stratum cell in outer-training partition has count below inner folds"
+  },
+  "time_strata": [
+    {
+      "label": "100-365",
+      "lower_exclusive": 99,
+      "upper_inclusive": 365
+    },
+    {
+      "label": "366-730",
+      "lower_exclusive": 365,
+      "upper_inclusive": 730
+    },
+    {
+      "label": "731-1095",
+      "lower_exclusive": 730,
+      "upper_inclusive": 1095
+    },
+    {
+      "label": "1096-1460",
+      "lower_exclusive": 1095,
+      "upper_inclusive": 1460
+    },
+    {
+      "label": "1461+",
+      "lower_exclusive": 1460,
+      "upper_inclusive": null
+    }
+  ],
+  "frozen_split_contract": {
+    "event_times_required_greater_than": 99,
+    "event_indicators_valid": [0, 1],
+    "patient_level_unit": "USUBJID",
+    "linked_records_follow_patient": true,
+    "patient_level_membership_committed": false,
+    "record_columns_are_never_split": true
+  },
+  "evaluation": {
+    "official_metric_reference": "lifelines.utils.concordance_index(event_times=PROGRESSDAY, predicted_scores=-prediction, event_observed=PROGRESS)",
+    "prediction_direction": "higher prediction means higher risk of earlier progression",
+    "primary_registry_metric": "mean over repeats of per-repeat mean of 5 outer validation fold registry C-indices",
+    "sensitivity_registry_metric": "comparable-pair-count-weighted mean of within-fold registry C-indices",
+    "do_not_pool_global_oof_c_index": true,
+    "floating_tolerance": 1e-12,
+    "forbidden_feature_columns": [
+      "USUBJID",
+      "STUDYTYPE",
+      "PROGRESS",
+      "PROGRESSDAY"
+    ]
+  },
+  "robustness": {
+    "status": "predeclared_not_evaluated_in_M3",
+    "observation_thinning_seed": 3101,
+    "observation_thinning_levels_percent": [75, 50],
+    "bootstrap_seed": 3201,
+    "bootstrap_resamples": 2000,
+    "subgroup_adequacy_minimum": {
+      "n_patients": 100,
+      "events": 30,
+      "censored": 30,
+      "comparable_pairs_positive": true
+    }
+  }
+}

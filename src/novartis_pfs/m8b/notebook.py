@@ -17,15 +17,25 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from novartis_pfs.m8b.config import load_m8b_config, sha256_bytes, sha256_file
+from novartis_pfs.m8b.research_inputs import (
+    RESEARCH_INPUT_DEFAULT_KAGGLE_ROOT,
+    RESEARCH_INPUT_PREPARATION_DIR,
+    RESEARCH_INPUT_ROOT_OVERRIDE_ENV,
+)
 from novartis_pfs.m8b.results import RESULT_WRITER_VERSION
 from novartis_pfs.m8b.source_export import export_m8b_readable_source
 
 NOTEBOOK_SCHEMA = "m8b-research-notebook-provenance-v1"
-GENERATOR_VERSION = "m8b-research-notebook-generator-v1"
+GENERATOR_VERSION = "m8b-research-notebook-generator-v2"
 SOURCE_EXPORTER_VERSION = "m8b-readable-source-exporter-v1"
 DATE = "2026-12-24"
+MAX_RESEARCH_NOTEBOOK_SIZE_BYTES = 900_000
 PREFLIGHT_NOTEBOOK_NAME = "m8b_gpu_preflight.ipynb"
 SCREENING_NOTEBOOK_NAME = "m8b_gpu_foundation_screening.ipynb"
+STAGE_C_NOTEBOOK_NAME = "m8b_gpu_stage_c_validation.ipynb"
+STAGE_D_NOTEBOOK_NAME = "m8b_gpu_stage_d_robustness.ipynb"
+STAGE_C_PROVENANCE_RELATIVE_PATH = "reports/m8b_gpu_stage_c_validation_notebook_provenance.json"
+STAGE_D_PROVENANCE_RELATIVE_PATH = "reports/m8b_gpu_stage_d_robustness_notebook_provenance.json"
 
 PREFLIGHT_SECTIONS: tuple[tuple[int, str, str], ...] = (
     (1, "configuration", "Configuration, imports and locked inputs"),
@@ -127,27 +137,47 @@ _PREFLIGHT_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
     ),
 }
 
-_SCREENING_SECTION_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
-    1: _PREFLIGHT_SECTION_ROOTS[1],
-    2: _PREFLIGHT_SECTION_ROOTS[2],
-    4: (
-        (
-            "novartis_pfs.m8b.protocol",
-            (
-                "PROTOCOL_VERSION", "CHECKPOINT_SCHEMA", "CLEAN_REFIT_TOLERANCE",
-                "ResearchProtocolError", "FrozenResearchProtocol", "build_frozen_scenario_specs",
-                "build_s06_subgroup_records", "load_frozen_research_protocol",
-                "load_training_only_feature_bases", "prepare_fold_representation",
-                "build_adapter_context_for_fold", "score_predictions_for_fold",
-                "assess_stage_b_first_fold_runtime_feasibility",
-                "build_stress_queries_for_fold", "run_research_phase",
-                "verify_preflight_execution_gate", "enforce_phase_authorization",
-                "compute_cross_fitted_training_references_for_fold",
-            ),
-        ),
-    ),
+_CAMPAIGN_RESULTS_ROOTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
     5: _PREFLIGHT_SECTION_ROOTS[5],
 }
+
+
+def _campaign_section_roots(phase_runner: str, include_phase_authorization: bool) -> dict[int, tuple[tuple[str, tuple[str, ...]], ...]]:
+    protocol_symbols: list[str] = [
+        "PROTOCOL_VERSION", "CHECKPOINT_SCHEMA", "ResearchProtocolError", "FrozenResearchProtocol",
+        "load_frozen_research_protocol", "load_training_only_feature_bases",
+        phase_runner,
+    ]
+    if include_phase_authorization:
+        protocol_symbols.append("enforce_phase_authorization")
+    return {
+        1: _PREFLIGHT_SECTION_ROOTS[1],
+        2: _PREFLIGHT_SECTION_ROOTS[2],
+        4: (
+            (
+                "novartis_pfs.m8b.protocol",
+                tuple(protocol_symbols),
+            ),
+        ),
+        5: _CAMPAIGN_RESULTS_ROOTS[5],
+    }
+
+
+_SCREENING_SECTION_ROOTS = _campaign_section_roots("run_stage_b_screening_phase", include_phase_authorization=False)
+_SCREENING_SECTION_ROOTS[4] = (
+    (
+        "novartis_pfs.m8b.protocol",
+        (
+            "PROTOCOL_VERSION", "CHECKPOINT_SCHEMA", "ResearchProtocolError", "FrozenResearchProtocol",
+            "load_frozen_research_protocol", "load_training_only_feature_bases",
+            "verify_preflight_execution_gate", "run_stage_b_screening_phase",
+        ),
+    ),
+)
+_STAGE_C_SECTION_ROOTS = _campaign_section_roots("run_stage_c_validation_phase", include_phase_authorization=True)
+_STAGE_D_SECTION_ROOTS = _campaign_section_roots("run_stage_d_robustness_phase", include_phase_authorization=True)
+STAGE_C_SECTIONS: tuple[tuple[int, str, str], ...] = SCREENING_SECTIONS
+STAGE_D_SECTIONS: tuple[tuple[int, str, str], ...] = SCREENING_SECTIONS
 
 _FORBIDDEN_IMPORTS = frozenset(
     {
@@ -187,13 +217,6 @@ def _cell_code(cell_id: str, source: str) -> dict[str, Any]:
         "outputs": [],
         "source": source.rstrip("\n").splitlines(keepends=True) if source.strip() else [],
     }
-
-
-def _raw_string_assignment(name: str, raw_text: str) -> str:
-    if '"""' not in raw_text and "\x00" not in raw_text and not raw_text.endswith("\\"):
-        prefix = "r" if "\\" in raw_text else ""
-        return f'{name} = {prefix}"""{raw_text}"""'
-    return f"{name} = {raw_text!r}"
 
 
 def _add_exported_cells(composer: "_Composer", entries: Sequence[dict[str, Any]], notebook_section: int, prefix: str) -> None:
@@ -414,26 +437,65 @@ def _module_versions_cell() -> str:
     ) + "\n"
 
 
-def _embedded_inputs_cell(embedded: Sequence[Mapping[str, Any]]) -> str:
-    lines = ["from __future__ import annotations", "", "# Embedded locked plain-text inputs (verified by SHA-256)."]
-    for item in embedded:
-        lines.append(_raw_string_assignment(str(item["constant_name"]), str(item["raw_text"])))
-    for item in embedded:
-        name = str(item["constant_name"])
-        expected = str(item["sha256"])
+def _research_inputs_cell(external_inputs: Sequence[Mapping[str, Any]]) -> str:
+    pins = {
+        str(item["path"]): {
+            "constant_name": str(item["constant_name"]),
+            "sha256": str(item["sha256"]),
+            "size_bytes": int(item["size_bytes"]),
+        }
+        for item in external_inputs
+    }
+    lines = [
+        "from __future__ import annotations",
+        "",
+        "# Static configuration, validation and manifest metadata are loaded from the attached private",
+        "# Kaggle dataset (never downloaded, never embedded as encoded source). Exact sizes and SHA-256",
+        "# fingerprints are independently pinned below and verified before any use.",
+        f"_M8B_RESEARCH_INPUT_DEFAULT_ROOT = {RESEARCH_INPUT_DEFAULT_KAGGLE_ROOT!r}",
+        f"_M8B_RESEARCH_INPUT_ROOT_ENV = {RESEARCH_INPUT_ROOT_OVERRIDE_ENV!r}",
+        "RESEARCH_INPUT_ROOT = Path(os.environ.get(_M8B_RESEARCH_INPUT_ROOT_ENV, _M8B_RESEARCH_INPUT_DEFAULT_ROOT))",
+        "if not RESEARCH_INPUT_ROOT.is_dir():",
+        "    raise RuntimeError('M8B research input dataset directory not found: ' + str(RESEARCH_INPUT_ROOT) + '. Attach the private dataset at ' + _M8B_RESEARCH_INPUT_DEFAULT_ROOT + ' or set ' + _M8B_RESEARCH_INPUT_ROOT_ENV + '.')",
+        "_M8B_RESEARCH_INPUT_PINS = " + json.dumps(pins, indent=4, sort_keys=True),
+        "_M8B_RESEARCH_INPUT_TEXTS = {}",
+        "_M8B_RESEARCH_INPUT_VERIFIED = {}",
+        "for _relative_path, _pin in _M8B_RESEARCH_INPUT_PINS.items():",
+        "    _input_path = RESEARCH_INPUT_ROOT / _relative_path",
+        "    if not _input_path.is_file():",
+        "        raise RuntimeError('Missing required M8B research input file: ' + str(_input_path) + ' (expected relative path ' + _relative_path + ')')",
+        "    _raw_bytes = _input_path.read_bytes()",
+        "    if len(_raw_bytes) != int(_pin['size_bytes']):",
+        "        raise RuntimeError('M8B research input size mismatch for ' + _relative_path + ': expected ' + str(_pin['size_bytes']) + ', got ' + str(len(_raw_bytes)))",
+        "    _digest = hashlib.sha256(_raw_bytes).hexdigest()",
+        "    if _digest != _pin['sha256']:",
+        "        raise RuntimeError('M8B research input SHA-256 mismatch for ' + _relative_path + ': expected ' + str(_pin['sha256']) + ', got ' + str(_digest))",
+        "    try:",
+        "        _text = _raw_bytes.decode('utf-8')",
+        "    except UnicodeDecodeError as exc:",
+        "        raise RuntimeError('M8B research input is not valid UTF-8: ' + _relative_path) from exc",
+        "    _M8B_RESEARCH_INPUT_TEXTS[_relative_path] = _text",
+        "    _M8B_RESEARCH_INPUT_VERIFIED[_relative_path] = {'path': str(_input_path), 'size_bytes': len(_raw_bytes), 'sha256': _digest, 'constant_name': _pin['constant_name']}",
+    ]
+    for item in external_inputs:
+        rel = str(item["path"])
+        lines.append(f"{item['constant_name']} = _M8B_RESEARCH_INPUT_TEXTS[{rel!r}]")
+    config_rel = next((str(i["path"]) for i in external_inputs if str(i["constant_name"]) == "CONFIG_RAW_TEXT"), None)
+    if config_rel is not None:
         lines.extend(
             [
-                f"if hashlib.sha256({name}.encode('utf-8')).hexdigest() != {expected!r}:",
-                f"    raise RuntimeError('Embedded input SHA-256 mismatch: {item['path']}')",
+                "CONFIG_FILE_SHA256 = hashlib.sha256(CONFIG_RAW_TEXT.encode('utf-8')).hexdigest()",
+                f"if CONFIG_FILE_SHA256 != _M8B_RESEARCH_INPUT_PINS[{config_rel!r}]['sha256']:",
+                "    raise RuntimeError('Verified configuration contents do not match pinned SHA-256')",
             ]
         )
-    lines.append("print('EMBEDDED_LOCKED_INPUTS_VERIFIED')")
+    lines.append("print('EXTERNAL_RESEARCH_INPUTS_VERIFIED', json.dumps({'root': str(RESEARCH_INPUT_ROOT), 'files': _M8B_RESEARCH_INPUT_VERIFIED}, sort_keys=True))")
     return "\n".join(lines) + "\n"
 
 
 def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: str) -> str:
     if notebook_kind == "preflight":
-        title = "# M8B.1d — GPU Research Preflight Notebook"
+        title = "# M8B.1d.2 — GPU Research Preflight Notebook"
         purpose = (
             "This is a **research-only** notebook for private Kaggle GPU-only candidate-level preflight and profiling. "
             "It verifies pinned dependencies, CUDA availability and attached checkpoint hashes; runs deterministic synthetic examples; "
@@ -446,22 +508,52 @@ def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: s
             "Stage A bundle. It never produces a leaderboard output file."
         )
         run_note = "Run Section 1 through Section 5 top-to-bottom on a private GPU runtime with internet disabled; candidate evidence is persisted incrementally under the results root."
-    else:
-        title = "# M8B.1d — GPU Foundation Model Research Screening Notebook"
+    elif notebook_kind == "screening":
+        title = "# M8B.1d.2 — GPU Foundation Model Stage B Screening Notebook"
         purpose = (
-            "This is a **research-only** notebook for accelerated resumable Kaggle GPU Stage B screening, Stage C validation and Stage D "
-            "robustness on the frozen M3 development partitions. Stage B requires a successful applicable candidate-level Stage A GPU preflight "
-            "bundle and admits only individually verified PASS candidates (unverified/failed/blocked candidates are skipped, never executed); "
-            "eligible candidates run in priority order TabICLv2, eligible Mitra fine-tuning and native survival. For each eligible candidate the "
-            "first frozen fold is executed, its result and resource telemetry persisted, runtime feasibility assessed, then remaining folds continue. "
-            "Stages C and D require explicit Architect/Owner authorization following Stage B review. It reads training data only, never accesses "
-            "hidden test inputs, reconstructs frozen splits from `train.csv`, fits only on training partitions with fit-once/predict-many component "
-            "lifecycles, verifies clean-stage reproducibility, and exports aggregate/checksum-verifiable bundles. It never produces a leaderboard output file."
+            "This is a **research-only** notebook dedicated to accelerated resumable Kaggle GPU Stage B screening on the five frozen "
+            "repeat-2027 outer folds of the M3 development partition. Stage B requires a successful applicable candidate-level Stage A GPU "
+            "preflight bundle and admits only individually verified PASS candidates (unverified/failed/blocked candidates are skipped, never "
+            "executed); eligible candidates run in priority order TabICLv2, eligible Mitra fine-tuning and native survival. For each eligible "
+            "candidate the first frozen fold is executed, its result and resource telemetry persisted, runtime feasibility assessed, then "
+            "remaining folds continue. Stage C validation and Stage D robustness execute only in their separate gated notebooks. It reads "
+            "training data only, never accesses hidden test inputs, reconstructs frozen splits from `train.csv`, fits only on training "
+            "partitions with fit-once/predict-many component lifecycles, and exports aggregate/checksum-verifiable bundles. It never produces a leaderboard output file."
         )
         run_note = (
-            "Run top-to-bottom on a private GPU runtime with internet disabled. Default phase is `stage_b_screen`; "
-            "the phase selector cell supports `stage_c_validation` and `stage_d_robustness` for resumable follow-up in the same working directory."
+            "Run top-to-bottom on a private GPU runtime with internet disabled. This notebook executes only Stage B (`stage_b_screen`). "
+            "Stage C and Stage D require separate notebooks and explicit authorization following Stage B review."
         )
+    elif notebook_kind == "stage_c_validation":
+        title = "# M8B.1d.2 — GPU Foundation Model Stage C Validation Notebook"
+        purpose = (
+            "This is a **research-only** notebook dedicated to the Stage C extended 15-fold validation on the frozen M3 development "
+            "partition. It requires explicit Architect/Owner authorization following Stage B review (`M8B_STAGE_C_AUTHORIZED=1` plus "
+            "non-empty `M8B_AUTHORIZATION_REFERENCE`) and refuses to execute otherwise. It reuses valid Stage B 2027 clean checkpoints from "
+            "the same private results directory when present and computes remaining frozen folds with fit-once/predict-many lifecycles and "
+            "train-only fitting. It reads training data only, never accesses hidden test inputs, and never produces a leaderboard output file."
+        )
+        run_note = (
+            "Run top-to-bottom on a private GPU runtime with internet disabled only after explicit authorization. "
+            "This notebook executes only Stage C (`stage_c_validation`)."
+        )
+    elif notebook_kind == "stage_d_robustness":
+        title = "# M8B.1d.2 — GPU Foundation Model Stage D Robustness Notebook"
+        purpose = (
+            "This is a **research-only** notebook dedicated to Stage D robustness and ensemble-readiness evaluation on the frozen M3 "
+            "validation protocol. It requires explicit Architect/Owner authorization following Stage B review "
+            "(`M8B_STAGE_D_AUTHORIZED=1` plus non-empty `M8B_AUTHORIZATION_REFERENCE`) and refuses to execute otherwise. Predeclared "
+            "shortlisted candidates require complete Stage C clean checkpoints; Stage D performs one deterministic clean-pipeline refit per "
+            "component per fold, verifies clean reproduction against accepted Stage C checkpoints within predeclared tolerances, and predicts "
+            "clean plus all 13 frozen stress scenarios from that same fitted state. It reads training data only, never accesses hidden test "
+            "inputs, reports registry robustness proxies only, and never produces a leaderboard output file."
+        )
+        run_note = (
+            "Run top-to-bottom on a private GPU runtime with internet disabled only after explicit authorization. "
+            "This notebook executes only Stage D (`stage_d_robustness`)."
+        )
+    else:
+        raise RuntimeError(f"Unsupported M8B research notebook kind: {notebook_kind}")
     dep = config["gpu_runtime_dependencies"]
     deps = ", ".join(f"`{spec}`" for spec in dep["additional_kaggle_install_dependencies"])
     native = ", ".join(f"`{pkg}=={ver}`" for pkg, ver in dep["native_runtime_packages"].items())
@@ -469,18 +561,19 @@ def _title_markdown(notebook_kind: str, config: Mapping[str, Any], config_sha: s
         [
             title,
             "",
-            f"**Status:** M8B.1d accelerated GPU research on the M8B.1b Kaggle-native runtime profile with M8B.1c automatic approved-model asset resolution from accepted starting checkpoint `{config['starting_checkpoint']}`; "
+            f"**Status:** M8B.1d.2 kernel-source-size hotfix on M8B.1d accelerated GPU research, M8B.1b Kaggle-native runtime profile and M8B.1c automatic approved-model asset resolution from accepted starting checkpoint `{config['starting_checkpoint']}`; "
             "K03 (`ENS_K02_XGBCOX_RANK`) remains the unchanged reference deployment champion.",
-            f"**Locked configuration:** `configs/m8b_gpu_research.json` SHA-256 `{config_sha}`.",
+            f"**Locked configuration:** `configs/m8b_gpu_research.json` SHA-256 `{config_sha}` (unchanged; loaded from the private research-input dataset and verified by exact size and pinned SHA-256).",
             f"**Kaggle-native runtime profile:** `{dep['runtime_profile_id']}` v{dep['runtime_profile_version']} (Python {dep['python_requires']}; NVIDIA Tesla T4 compatible; BF16 and FlashAttention not required).",
             "",
             purpose,
             "",
-            "**Research-only policy:** plain readable Python cells; no encoded/compressed source; no runtime code reconstruction; "
-            "no runtime package installation commands; no hosted inference; no automatic model downloads; no internet access; "
+            "**Research-only policy:** plain readable Python cells; no encoded/compressed source; no embedded ZIP; no runtime code reconstruction; "
+            "no dynamic source execution; no local-project imports; no runtime package installation or downloads; no hosted inference; no internet access; "
             "no leaderboard prediction output. Blocked models (TabPFN 3.5/3.5-Fast, TabPFN v2 fallback, TabFM, TabDPT) remain disabled.",
             "",
             "**Data root (exact default):** `/kaggle/input/competitions/novartis-breastcancer`; override `M8B_DATA_ROOT`. "
+            "**Research input metadata dataset (default):** `/kaggle/input/datasets/procton/m8b-research-inputs`; override `M8B_RESEARCH_INPUT_ROOT`. "
             "**Approved model source root (default):** `/kaggle/input/datasets/procton/m8b-approved-models`; override `M8B_MODEL_SOURCE_ROOT`. "
             "**Canonical model workspace (automatic):** `/kaggle/working/m8b-approved-models`; local override `M8B_MODEL_WORKSPACE_ROOT`, then `os.environ['M8B_MODEL_ROOT']` is set to the canonical root and `MODEL_ROOT = Path(os.environ['M8B_MODEL_ROOT'])`. "
             "**Results root:** `/kaggle/working/m8b_results`; override `M8B_RESULTS_ROOT`.",
@@ -518,7 +611,7 @@ def _provenance_and_notebook(
     config_path: Path,
     config: Mapping[str, Any],
     config_sha: str,
-    embedded_specs: Sequence[tuple[str, str, Path]],
+    external_inputs: Sequence[Mapping[str, Any]],
     exported: Any,
     composer: _Composer,
     validation_scan: Mapping[str, Any],
@@ -597,8 +690,25 @@ def _provenance_and_notebook(
     }
     notebook_path.parent.mkdir(parents=True, exist_ok=True)
     notebook_text = json.dumps(notebook, indent=1, ensure_ascii=False) + "\n"
-    notebook_path.write_text(notebook_text, encoding="utf-8")
-    notebook_bytes = notebook_path.read_bytes()
+    notebook_bytes = notebook_text.encode("utf-8")
+    serialized_size_bytes = len(notebook_bytes)
+    if serialized_size_bytes > MAX_RESEARCH_NOTEBOOK_SIZE_BYTES:
+        raise RuntimeError(
+            f"Generated research notebook {notebook_kind!r} serialized size {serialized_size_bytes} bytes exceeds "
+            f"maximum allowed {MAX_RESEARCH_NOTEBOOK_SIZE_BYTES} bytes: {notebook_path}"
+        )
+    notebook_path.write_bytes(notebook_bytes)
+    code_source_size_bytes = sum(
+        len("".join(cell["source"]).encode("utf-8"))
+        for cell in composer.cells
+        if cell["cell_type"] == "code"
+    )
+    markdown_source_size_bytes = sum(
+        len("".join(cell["source"]).encode("utf-8"))
+        for cell in composer.cells
+        if cell["cell_type"] == "markdown"
+    )
+    total_source_size_bytes = code_source_size_bytes + markdown_source_size_bytes
     provenance = {
         "schema_version": NOTEBOOK_SCHEMA,
         "date": DATE,
@@ -610,7 +720,15 @@ def _provenance_and_notebook(
         "config_sha256": config_sha,
         "notebook_path": _rel(root, notebook_path),
         "notebook_sha256": sha256_bytes(notebook_bytes),
-        "notebook_size_bytes": len(notebook_bytes),
+        "notebook_size_bytes": serialized_size_bytes,
+        "serialized_size_bytes": serialized_size_bytes,
+        "code_source_size_bytes": code_source_size_bytes,
+        "markdown_source_size_bytes": markdown_source_size_bytes,
+        "total_source_size_bytes": total_source_size_bytes,
+        "notebook_json_envelope_bytes": serialized_size_bytes - total_source_size_bytes,
+        "max_serialized_size_bytes": MAX_RESEARCH_NOTEBOOK_SIZE_BYTES,
+        "size_limit_enforced": True,
+        "within_size_limit": serialized_size_bytes <= MAX_RESEARCH_NOTEBOOK_SIZE_BYTES,
         "generator_version": GENERATOR_VERSION,
         "source_exporter_version": SOURCE_EXPORTER_VERSION,
         "code_only": True,
@@ -644,10 +762,21 @@ def _provenance_and_notebook(
             "third_party_imports": exported.external_imports,
             "source_definition_provenance_inspectable": True,
         },
-        "embedded_inputs": [
-            {"path": _rel(root, path), "constant_name": constant_name, "sha256": sha256_file(path), "size_bytes": path.stat().st_size}
-            for constant_name, _key, path in embedded_specs
-        ],
+        "external_inputs": [dict(item) for item in external_inputs],
+        "external_input_policy": {
+            "externalized_static_metadata": True,
+            "embedded_static_metadata_text": False,
+            "default_kaggle_attachment_root": RESEARCH_INPUT_DEFAULT_KAGGLE_ROOT,
+            "override_environment_variable": RESEARCH_INPUT_ROOT_OVERRIDE_ENV,
+            "preparation_directory": RESEARCH_INPUT_PREPARATION_DIR,
+            "exact_sizes_and_independently_pinned_sha256_verified_before_use": True,
+            "missing_corrupted_or_modified_files_fail_loudly": True,
+            "contains_raw_patient_data": False,
+            "contains_patient_identifiers": False,
+            "contains_model_weights": False,
+            "contains_python_source": False,
+            "runtime_download_or_internet_access_required": False,
+        },
         "source_payload_policy": {
             "plain_readable_python_cells": True,
             "encoded_source_present": False,
@@ -704,6 +833,8 @@ def _provenance_and_notebook(
             "model_workspace_root_override_env": config["gpu_runtime"]["model_workspace_root_override_env"],
             "model_root_override_env": config["gpu_runtime"]["model_root_override_env"],
             "model_asset_resolution_policy": dict(config["gpu_runtime"]["model_asset_resolution_policy"]),
+            "default_research_input_root": RESEARCH_INPUT_DEFAULT_KAGGLE_ROOT,
+            "research_input_root_override_env": RESEARCH_INPUT_ROOT_OVERRIDE_ENV,
             "default_results_root": config["gpu_runtime"]["default_kaggle_results_root"],
             "results_root_override_env": config["gpu_runtime"]["results_root_override_env"],
             "notebook_phase_env": config["gpu_runtime"]["notebook_phase_env"],
@@ -728,28 +859,60 @@ def _rel(root: Path, path: Path) -> str:
 
 
 def _notes_markdown(kind: str, config: Mapping[str, Any]) -> str:
+    input_dataset_note = (
+        "Attach the private research metadata dataset at the default mount "
+        f"`{RESEARCH_INPUT_DEFAULT_KAGGLE_ROOT}` (or set `{RESEARCH_INPUT_ROOT_OVERRIDE_ENV}` for an alternative/local root). "
+        f"Its exact contents are prepared under `{RESEARCH_INPUT_PREPARATION_DIR}` and listed with pinned sizes/SHA-256 in "
+        "`reports/m8b_research_input_dataset_manifest.json`. The notebook verifies every loaded file's exact size and pinned SHA-256 "
+        "before use and fails loudly on missing, modified or corrupted files. Never add raw patient data, patient identifiers, model weights or Python source to this dataset."
+    )
     if kind == "preflight":
         points = [
             "Do not replace native Kaggle packages (`numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`). In Kaggle Notebook Settings -> Install dependencies configure only: `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`. Packages are verified at startup (distribution metadata and imported module versions separately) and never installed by this notebook.",
+            input_dataset_note,
             "Attach the private approved-model Kaggle dataset at the default mount `/kaggle/input/datasets/procton/m8b-approved-models` (or set `M8B_MODEL_SOURCE_ROOT` for an alternative/local source). Before model initialization the notebook automatically finds `model.safetensors`, `config.json` and `tabicl-regressor-v2-20260212.ckpt` recursively, verifies locked sizes/SHA-256, and creates/reuses verified symlinks in `/kaggle/working/m8b-approved-models` (local workspace override `M8B_MODEL_WORKSPACE_ROOT`; `M8B_MODEL_ROOT` is then set automatically). No manual symlinks or path edits are needed. Never attach blocked checkpoints.",
             "Run on a private GPU runtime with internet disabled. The notebook verifies torch +cu130, executes a real CUDA tensor operation, and runs fresh-process import diagnostics; it fails loudly on any dependency/profile/CUDA/checkpoint mismatch. Incompatible old checkpoints from prior runtime profiles are rejected loudly and must be recomputed.",
             "Inspect the Stage A preflight summary: candidate-level statuses/eligible IDs, finite predictions, positive risk direction, query-order/batch-composition invariance on one fitted state, separate same-device independent-refit reproducibility, explicit CPU/GPU training parity `NOT_EVALUATED_GPU_ONLY` (no independent CPU training), native same-fitted-state CPU/GPU inference parity with identical learned parameters, checkpoint hashes, GPU model/available memory, measured peak memory/timing with explicit limitations, and campaign resource estimates derived from measured preflight.",
             "Candidate evidence is persisted immediately and incrementally under `/kaggle/working/m8b_results/m8b_preflight_candidates`; rerunning resumes verified candidate evidence and reuses compatible component evidence without retraining ensemble components solely for aggregation. Excluded Mitra zero-shot candidates are never present or executed; unrelated TabICLv2, Mitra fine-tuning and native survival candidates can pass independently.",
-            "Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar. Stage B requires candidate-level PASS preflight eligibility: keep the bundle private, attach it as a private Kaggle input for the screening notebook (or reuse the same working directory), and set `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` to the bundle and sidecar. A partial candidate-level PASS bundle is valid; failed/blocked/unverified candidates are never admitted.",
+            "Download `/kaggle/working/m8b_results/m8b_preflight_results.json` and its `.sha256` sidecar. The already accepted preflight bundle (file SHA-256 `34e4b3c0469c274f700e6339ea12b21abf967a5171da83b6384b94e32da5261a`) remains valid because configuration SHA, runtime profile and validation fingerprints are unchanged; Stage A does not need rerunning solely for notebook packaging. Keep the bundle private, attach it as a private Kaggle input for Stage B (or reuse the same working directory), and set `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` to the bundle and sidecar. A partial candidate-level PASS bundle is valid; failed/blocked/unverified candidates are never admitted.",
             "Run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md` for the preflight bundle.",
             "Do not publish private outputs or modify locked configurations. Return results for Architect review; no leaderboard action.",
         ]
-    else:
+    elif kind == "screening":
         points = [
             "Do not replace native Kaggle packages (`numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`). In Kaggle Notebook Settings -> Install dependencies configure only: `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`. Packages are verified at startup (distribution metadata and imported module versions separately) and never installed by this notebook.",
+            input_dataset_note,
             "Attach the private approved-model Kaggle dataset at the default mount `/kaggle/input/datasets/procton/m8b-approved-models` (or set `M8B_MODEL_SOURCE_ROOT` for an alternative/local source). The notebook automatically resolves and verifies all three approved files recursively (flattened or nested layout), creates/reuses symlinks in `/kaggle/working/m8b-approved-models` (local workspace override `M8B_MODEL_WORKSPACE_ROOT`; sets `M8B_MODEL_ROOT` automatically), and rejects missing/invalid/ambiguous/conflicting assets. Never attach blocked checkpoints. Run on a private GPU runtime with internet disabled.",
             "Only training inputs are read and the frozen M3 splits are verified dynamically before fitting; hidden test inputs are never accessed.",
-            "Stage B (`stage_b_screen`) requires a successful applicable candidate-level Stage A preflight bundle: set `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` to the verified Stage A bundle/sidecar (or keep it at `/kaggle/working/m8b_results/m8b_preflight_results.json` in the same working directory). Only candidate-level PASS records are admitted; unverified/failed/blocked candidates are skipped and never executed, while individually verified TabICLv2/Mitra-finetune/native candidates proceed in priority order. Optionally set `M8B_CANDIDATE_IDS` to request specific eligible candidates. Each eligible candidate persists its first frozen fold result/resources immediately, assesses runtime feasibility, and continues remaining folds with incremental progress files.",
-            "Stage C (`stage_c_validation`) and Stage D (`stage_d_robustness`) require explicit Architect/Owner authorization following Stage B review: set `M8B_STAGE_C_AUTHORIZED=1` or `M8B_STAGE_D_AUTHORIZED=1` plus a non-empty `M8B_AUTHORIZATION_REFERENCE` only after approval, and select the phase in the documented phase selector cell. Stage D requires complete Stage C clean checkpoints and verifies one deterministic clean-pipeline refit per component against accepted clean checkpoints before predicting clean+all stress queries from that same fitted state.",
+            "This notebook is the dedicated Stage B screening notebook (`stage_b_screen` only). It requires a successful applicable candidate-level Stage A preflight bundle: set `M8B_PREFLIGHT_BUNDLE_PATH` and `M8B_PREFLIGHT_CHECKSUM_PATH` to the verified Stage A bundle/sidecar (or keep it at `/kaggle/working/m8b_results/m8b_preflight_results.json` in the same working directory). The existing preflight bundle `34e4b3c0469c274f700e6339ea12b21abf967a5171da83b6384b94e32da5261a` remains acceptable without rerunning Stage A. Only candidate-level PASS records are admitted; unverified/failed/blocked candidates are skipped and never executed, while individually verified TabICLv2/Mitra-finetune/native candidates proceed in priority order. Optionally set `M8B_CANDIDATE_IDS` to request specific eligible candidates. Each eligible candidate persists its first frozen fold result/resources immediately, assesses runtime feasibility, and continues remaining folds with incremental progress files.",
+            "Stage C (`stage_c_validation`) and Stage D (`stage_d_robustness`) are not executed by this notebook. They have separate dedicated research notebooks and require explicit Architect/Owner authorization following Stage B review (`M8B_STAGE_C_AUTHORIZED=1` or `M8B_STAGE_D_AUTHORIZED=1` plus a non-empty `M8B_AUTHORIZATION_REFERENCE`).",
             "No outcome-based tuning: outer-validation outcomes only score locked predictions; inner-training pseudo-targets use only inner-training outcomes; inner-validation pseudo-targets use the independent add-one estimator from the frozen inner-training reference; fine-tune early stopping uses inner-validation only; stress phases reuse clean-fitted pipelines with no stress preprocessing refit.",
-            "Download `/kaggle/working/m8b_results/m8b_research_results_<selected_phase>.json` (for example `m8b_research_results_stage_b_screen.json`) and its `.sha256` sidecar, run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md`; keep checkpoints and any private patient-level artifacts private under ignored local artifact roots and never publish or commit them.",
-            "Return aggregate bundles for Architect review. K03 remains the reference deployment champion; no leaderboard action.",
+            "Download `/kaggle/working/m8b_results/m8b_research_results_stage_b_screen.json` and its `.sha256` sidecar, run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md`; keep checkpoints and any private patient-level artifacts private under ignored local artifact roots and never publish or commit them.",
+            "Return the aggregate Stage B bundle for Architect review. K03 remains the reference deployment champion; no leaderboard action.",
         ]
+    elif kind == "stage_c_validation":
+        points = [
+            "Do not replace native Kaggle packages (`numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`). In Kaggle Notebook Settings -> Install dependencies configure only: `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`. Packages are verified at startup and never installed by this notebook.",
+            input_dataset_note,
+            "Attach the private approved-model dataset at `/kaggle/input/datasets/procton/m8b-approved-models` (or `M8B_MODEL_SOURCE_ROOT`) exactly as for Stage A/B; automatic symbolic-link resolution is unchanged. Never attach blocked checkpoints. Run on a private GPU runtime with internet disabled.",
+            "Stage C requires explicit Architect/Owner authorization following Stage B review: set `M8B_STAGE_C_AUTHORIZED=1` and a non-empty `M8B_AUTHORIZATION_REFERENCE`; otherwise the notebook refuses to execute. Only the eight predeclared Stage C candidates run on all 15 frozen folds; valid Stage B 2027 clean checkpoints in the same private results directory are reused when present. Optionally set `M8B_CANDIDATE_IDS` to a predeclared subset.",
+            "Only training inputs are read and frozen M3 splits are verified dynamically before fitting; hidden test inputs are never accessed. Confirm all completed Stage C clean checkpoints are retained privately for a separately authorized Stage D notebook.",
+            "Download `/kaggle/working/m8b_results/m8b_research_results_stage_c_validation.json` and `.sha256`, run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md`, and keep checkpoints/private artifacts private and ignored. Return the aggregate Stage C bundle for Architect review.",
+            "Do not modify locked configuration/validation semantics or tuning based on outcomes. K03 remains the reference deployment champion; no leaderboard action.",
+        ]
+    elif kind == "stage_d_robustness":
+        points = [
+            "Do not replace native Kaggle packages (`numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`). In Kaggle Notebook Settings -> Install dependencies configure only: `mitra-finetune==0.3.0`, `autogluon.tabular[mitra]==1.6.4`, `tabarena==0.1.0`, `tabicl==2.2.1`, `lifelines==0.30.3`. Packages are verified at startup and never installed by this notebook.",
+            input_dataset_note,
+            "Attach the private approved-model dataset at `/kaggle/input/datasets/procton/m8b-approved-models` (or `M8B_MODEL_SOURCE_ROOT`) exactly as for Stage A/B/C; automatic symbolic-link resolution is unchanged. Never attach blocked checkpoints. Run on a private GPU runtime with internet disabled.",
+            "Stage D requires explicit Architect/Owner authorization following Stage B review: set `M8B_STAGE_D_AUTHORIZED=1` and a non-empty `M8B_AUTHORIZATION_REFERENCE`; otherwise the notebook refuses to execute. Predeclared shortlisted candidates require complete Stage C clean checkpoints under the same private results root; incomplete candidates are marked `NOT_READY_FOR_ROBUSTNESS` without fitting.",
+            "Stage D deterministically refits the clean-fitted pipeline once per component per fold, verifies reproduction against accepted Stage C clean checkpoints within predeclared tolerances, and predicts clean plus all 13 frozen stress queries from that same fitted state. A mismatch marks the candidate failed/incomplete. Outcomes are unchanged and stress queries never refit preprocessing.",
+            "Only training inputs are read and frozen M3 splits are verified dynamically; hidden test inputs are never accessed. S06 subgroup diagnostics are registry development proxies only; inadequate subgroups are descriptive only.",
+            "Download `/kaggle/working/m8b_results/m8b_research_results_stage_d_robustness.json` and `.sha256`, run the local checksum-verified import command from `reports/M8B_1_gpu_research_readiness.md`, and keep checkpoints/private artifacts private and ignored. Return the aggregate Stage D bundle for Architect review.",
+            "Do not publish private outputs or modify locked configurations. K03 remains the reference deployment champion; no leaderboard action.",
+        ]
+    else:
+        raise RuntimeError(f"Unsupported M8B research notebook kind: {kind}")
     lines = ["## Owner execution notes", ""]
     for i, point in enumerate(points, start=1):
         lines.append(f"{i}. {point}")
@@ -762,31 +925,52 @@ def build_gpu_preflight_notebook(
     config_path: str | Path = "configs/m8b_gpu_research.json",
     input_manifest_path: str | Path = "reports/m8b_kaggle_input_manifest.json",
     dependency_manifest_path: str | Path = "reports/m8b_gpu_dependency_manifest.json",
+    m3_config_path: str | Path = "configs/m3_validation.json",
+    m3_manifest_path: str | Path = "reports/m3_fold_manifest.json",
+    robustness_protocol_path: str | Path = "reports/m3_robustness_protocol.json",
+    m2_feature_audit_path: str | Path = "reports/m2_feature_audit.csv",
     notebook_path: str | Path = "notebooks/research/m8b_gpu_preflight.ipynb",
     provenance_path: str | Path = "reports/m8b_gpu_preflight_notebook_provenance.json",
 ) -> dict[str, Any]:
     root = Path(repo_root).resolve()
-    config_file = Path(config_path) if Path(config_path).is_absolute() else root / config_path
+
+    def _abs(p: str | Path) -> Path:
+        return Path(p) if Path(p).is_absolute() else root / p
+
+    config_file = _abs(config_path)
     config, config_sha = load_m8b_config(config_file)
-    input_path = Path(input_manifest_path) if Path(input_manifest_path).is_absolute() else root / input_manifest_path
-    dep_path = Path(dependency_manifest_path) if Path(dependency_manifest_path).is_absolute() else root / dependency_manifest_path
-    if not input_path.is_file():
-        raise RuntimeError(f"Missing M8B Kaggle input manifest: {input_path}")
-    if not dep_path.is_file():
-        raise RuntimeError(f"Missing M8B dependency manifest: {dep_path}")
+    input_path = _abs(input_manifest_path)
+    dep_path = _abs(dependency_manifest_path)
+    m3_cfg_path = _abs(m3_config_path)
+    m3_man_path = _abs(m3_manifest_path)
+    rob_path = _abs(robustness_protocol_path)
+    audit_path = _abs(m2_feature_audit_path)
+    m3_ref_path = _abs("reports/m8b_locked_m3_validation_reference.json")
+    for path in (input_path, dep_path, m3_cfg_path, m3_man_path, rob_path, audit_path, m3_ref_path):
+        if not path.is_file():
+            raise RuntimeError(f"Missing M8B preflight input file: {path}")
     exported = export_m8b_readable_source(root, _PREFLIGHT_SECTION_ROOTS)
-    embedded_specs = [
-        ("CONFIG_RAW_TEXT", "configs/m8b_gpu_research.json", config_file),
-        ("INPUT_MANIFEST_RAW_TEXT", "reports/m8b_kaggle_input_manifest.json", input_path),
+    external_specs = [
+        ("CONFIG_RAW_TEXT", config_file),
+        ("INPUT_MANIFEST_RAW_TEXT", input_path),
+        ("M3_CONFIG_RAW_TEXT", m3_cfg_path),
+        ("M3_LOCKED_REFERENCE_RAW_TEXT", m3_ref_path),
+        ("ROBUSTNESS_PROTOCOL_RAW_TEXT", rob_path),
+        ("M2_FEATURE_AUDIT_CSV_TEXT", audit_path),
     ]
-    embedded = [
-        {"constant_name": name, "path": _rel(root, path), "raw_text": path.read_text(encoding="utf-8"), "sha256": sha256_file(path)}
-        for name, _key, path in embedded_specs
+    external_inputs = [
+        {
+            "path": _rel(root, path),
+            "constant_name": name,
+            "sha256": sha256_file(path),
+            "size_bytes": path.stat().st_size,
+        }
+        for name, path in external_specs
     ]
     composer = _Composer()
     composer.add_markdown("m8b-preflight-title", _title_markdown("preflight", config, config_sha))
     section_descriptions = {
-        1: "Import pinned third-party libraries directly, load embedded locked configuration/manifests with SHA-256 verification, and verify runtime dependency versions.",
+        1: "Import pinned third-party libraries directly, load locked configuration and input metadata from the attached private research-input dataset with exact size/SHA-256 verification, and verify runtime dependency versions.",
         2: "Verbatim authoritative local source definitions exported in dependency order; no local-project imports remain in notebook code.",
         3: "Verify native/external dependency versions separately for distribution metadata and imported module versions, verify torch +cu130 CUDA build and actual GPU tensor execution, run fresh-process import diagnostics, detect GPU/CUDA capabilities and available memory, resolve training-only data, recursively resolve+verify approved Mitra-v2/TabICLv2 files from the source dataset and create/reuse canonical symbolic links automatically, and print verification metadata.",
         4: "Run GPU-only candidate-level Stage A deterministic synthetic preflight for active eligible GPU candidates: checkpoint hash verification, finite outputs, risk direction, same-fitted-state query order/batch invariance, separate same-device independent-refit reproducibility, explicit NOT_EVALUATED_GPU_ONLY CPU/GPU training parity (no CPU training), native same-fitted-state CPU/GPU inference parity with identical learned parameters, measured GPU memory/loading/fit/inference timing with explicit limitations, immediate per-candidate evidence persistence, resumable verification, compatible component-evidence reuse without ensemble retraining, and campaign resource estimation from measured preflight.",
@@ -797,7 +981,7 @@ def build_gpu_preflight_notebook(
         composer.add_markdown(f"m8b-preflight-s{section:02d}-heading", _section_heading(section, title, section_descriptions[section]), section=section)
         if section == 1:
             composer.add_code("m8b-preflight-s01-imports", _imports_cell(exported, config["gpu_runtime_dependencies"]["required_import_modules"]), section=1, role="direct_imports", description="Standard-library and pinned third-party direct imports.")
-            composer.add_code("m8b-preflight-s01-embedded-inputs", _embedded_inputs_cell(embedded), section=1, role="embedded_locked_inputs", description="Locked configuration and input/dependency manifests with SHA-256 verification.")
+            composer.add_code("m8b-preflight-s01-external-inputs", _research_inputs_cell(external_inputs), section=1, role="external_locked_inputs", description="Load pinned static research metadata from the attached private dataset and verify exact sizes/SHA-256 before use.")
         if section == 2:
             _add_exported_cells(composer, _exported_sections(exported), 2, "m8b-preflight")
         if section == 3:
@@ -836,7 +1020,7 @@ def build_gpu_preflight_notebook(
         config_path=config_file,
         config=config,
         config_sha=config_sha,
-        embedded_specs=embedded_specs,
+        external_inputs=external_inputs,
         exported=exported,
         composer=composer,
         validation_scan=validation_scan,
@@ -847,6 +1031,8 @@ def build_gpu_preflight_notebook(
             "preflight_gpu_only": True,
             "preflight_cpu_gpu_training_parity_status": "NOT_EVALUATED_GPU_ONLY",
             "preflight_representative_model_kinds": ["mitra_finetune", "tabicl_zero_shot", "tabicl_finetune", "native_discrete_time"],
+            "preflight_accepts_existing_bundle_file_sha256": "34e4b3c0469c274f700e6339ea12b21abf967a5171da83b6384b94e32da5261a",
+            "preflight_existing_bundle_remains_valid_without_stage_a_rerun": True,
             "runtime_profile_id": config["gpu_runtime_dependencies"]["runtime_profile_id"],
             "runtime_profile_version": config["gpu_runtime_dependencies"]["runtime_profile_version"],
         },
@@ -1052,7 +1238,9 @@ def _preflight_export_cell(exported: Any, config: Mapping[str, Any]) -> str:
             "    'generator_version': _GENERATOR_VERSION,",
             "    'source_exporter_version': _SOURCE_EXPORTER_VERSION,",
             "    'source_closure_sha256': _SOURCE_CLOSURE_SHA256,",
-            "    'embedded_config_sha256': CONFIG_FILE_SHA256,",
+            "    'config_sha256': CONFIG_FILE_SHA256,",
+            "    'research_input_root': str(RESEARCH_INPUT_ROOT),",
+            "    'research_input_files_verified': _M8B_RESEARCH_INPUT_VERIFIED,",
             "    'runtime_profile_id': CONFIG['gpu_runtime_dependencies']['runtime_profile_id'],",
             "    'runtime_profile_version': CONFIG['gpu_runtime_dependencies']['runtime_profile_version'],",
             "    'library_versions': dict(_DISTRIBUTION_VERSIONS),",
@@ -1114,6 +1302,158 @@ def _preflight_export_cell(exported: Any, config: Mapping[str, Any]) -> str:
     ) + "\n"
 
 
+def _build_campaign_notebook(
+    *,
+    notebook_kind: str,
+    section_roots: Mapping[int, Sequence[tuple[str, Sequence[str]]]],
+    default_notebook_path: str,
+    default_provenance_path: str,
+    repo_root: str | Path,
+    config_path: str | Path,
+    input_manifest_path: str | Path,
+    dependency_manifest_path: str | Path,
+    m3_config_path: str | Path,
+    m3_manifest_path: str | Path,
+    robustness_protocol_path: str | Path,
+    m2_feature_audit_path: str | Path,
+    notebook_path: str | Path | None,
+    provenance_path: str | Path | None,
+) -> dict[str, Any]:
+    root = Path(repo_root).resolve()
+
+    def _abs(p: str | Path) -> Path:
+        return Path(p) if Path(p).is_absolute() else root / p
+
+    config_file = _abs(config_path)
+    config, config_sha = load_m8b_config(config_file)
+    input_path = _abs(input_manifest_path)
+    dep_path = _abs(dependency_manifest_path)
+    m3_cfg_path = _abs(m3_config_path)
+    m3_man_path = _abs(m3_manifest_path)
+    rob_path = _abs(robustness_protocol_path)
+    audit_path = _abs(m2_feature_audit_path)
+    m3_ref_path = _abs("reports/m8b_locked_m3_validation_reference.json")
+    for path in (input_path, dep_path, m3_cfg_path, m3_man_path, rob_path, audit_path, m3_ref_path):
+        if not path.is_file():
+            raise RuntimeError(f"Missing M8B {notebook_kind} input file: {path}")
+    exported = export_m8b_readable_source(root, section_roots)
+    external_specs = [
+        ("CONFIG_RAW_TEXT", config_file),
+        ("INPUT_MANIFEST_RAW_TEXT", input_path),
+        ("M3_CONFIG_RAW_TEXT", m3_cfg_path),
+        ("M3_LOCKED_REFERENCE_RAW_TEXT", m3_ref_path),
+        ("ROBUSTNESS_PROTOCOL_RAW_TEXT", rob_path),
+        ("M2_FEATURE_AUDIT_CSV_TEXT", audit_path),
+    ]
+    external_inputs = [
+        {
+            "path": _rel(root, path),
+            "constant_name": name,
+            "sha256": sha256_file(path),
+            "size_bytes": path.stat().st_size,
+        }
+        for name, path in external_specs
+    ]
+    prefix = {
+        "screening": "m8b-screening",
+        "stage_c_validation": "m8b-stage-c",
+        "stage_d_robustness": "m8b-stage-d",
+    }[notebook_kind]
+    phase = {
+        "screening": "stage_b_screen",
+        "stage_c_validation": "stage_c_validation",
+        "stage_d_robustness": "stage_d_robustness",
+    }[notebook_kind]
+    composer = _Composer()
+    composer.add_markdown(f"{prefix}-title", _title_markdown(notebook_kind, config, config_sha))
+    if notebook_kind == "screening":
+        execution_description = (
+            "Run the dedicated resumable Stage B screen (`stage_b_screen`): requires candidate-level PASS Stage A preflight "
+            "eligibility; unverified/failed/blocked candidates are skipped and never executed; first frozen fold result/resources "
+            "are persisted and feasibility-assessed before remaining folds, with strict partition-local pseudo-targets, train-only "
+            "fitting and private checkpoints."
+        )
+    elif notebook_kind == "stage_c_validation":
+        execution_description = (
+            "Run the dedicated resumable Stage C validation (`stage_c_validation`, explicit Architect/Owner authorization required): "
+            "all 15 frozen folds for predeclared candidates, reusing valid 2027 checkpoints, with partition-local pseudo-targets, "
+            "train-only fitting and private checkpoints."
+        )
+    else:
+        execution_description = (
+            "Run the dedicated resumable Stage D robustness evaluation (`stage_d_robustness`, explicit Architect/Owner authorization "
+            "required): complete Stage C clean checkpoints required, one deterministic clean-pipeline refit per component per fold "
+            "verified against accepted clean checkpoints, then clean plus all 13 frozen stress scenarios from that same fitted state."
+        )
+    section_descriptions = {
+        1: "Import pinned third-party libraries directly and load static locked configuration, provenance manifests and frozen M3 validation metadata from the attached private research-input dataset with exact size and SHA-256 verification.",
+        2: "Verbatim authoritative local source definitions exported in dependency order for this stage; no local-project imports remain in notebook code.",
+        3: "Verify native/external dependency versions (distribution metadata and imported modules separately), torch +cu130 CUDA build, actual GPU tensor execution and fresh-process import diagnostics; detect environment/free memory and resolve training-only data/results roots, recursively resolve+verify approved model assets into canonical symbolic-link workspace automatically, and resolve the Stage A preflight bundle path when applicable.",
+        4: "Reconstruct frozen M3 splits from `train.csv` only and verify 974 development patients, 15 outer folds and untouched 172 confirmation partition before any model fitting.",
+        5: execution_description,
+        6: "Build and write checksum-verifiable aggregate result bundle under results root; patient-level checkpoints remain private and are not included in public bundle JSON.",
+        7: "Owner execution, attachment, stage gate authorization and local import instructions.",
+    }
+    for section, _key, title in SCREENING_SECTIONS:
+        composer.add_markdown(f"{prefix}-s{section:02d}-heading", _section_heading(section, title, section_descriptions[section]), section=section)
+        if section == 1:
+            composer.add_code(f"{prefix}-s01-imports", _imports_cell(exported, config["gpu_runtime_dependencies"]["required_import_modules"]), section=1, role="direct_imports", description="Standard-library and pinned third-party direct imports.")
+            composer.add_code(f"{prefix}-s01-external-inputs", _research_inputs_cell(external_inputs), section=1, role="external_locked_inputs", description="Load pinned static research metadata from the attached private research-input dataset after exact size and SHA-256 verification.")
+        if section == 2:
+            _add_exported_cells(composer, _exported_sections(exported), 2, prefix)
+        if section == 3:
+            composer.add_code(f"{prefix}-s03-runtime-verification", _campaign_runtime_cell(notebook_kind), section=3, role="runtime_gpu_dependency_verification", description="Verify dependencies and CUDA GPU; resolve training-only data/model/results roots and gate inputs.")
+        if section == 4:
+            composer.add_code(f"{prefix}-s04-frozen-validation", _screening_validation_cell(), section=4, role="frozen_m3_reconstruction_verification", description="Reconstruct and fingerprint-verify frozen M3 development/confirmation splits from train.csv only.")
+        if section == 5:
+            composer.add_code(f"{prefix}-s05-stage-setup", _campaign_setup_cell(notebook_kind), section=5, role="stage_selection", description=f"Configure dedicated {phase} run inputs and report authorization/preflight gate status.")
+            composer.add_code(f"{prefix}-s05-execute", _campaign_execute_cell(notebook_kind), section=5, role="resumable_campaign_execution", description="Execute this dedicated predeclared GPU research stage with training-only fitting and private checkpoints.")
+        if section == 6:
+            composer.add_code(f"{prefix}-s06-export", _campaign_export_cell(notebook_kind, exported), section=6, role="campaign_result_bundle_export", description="Build and write checksum-verifiable aggregate campaign result bundle.")
+    notes = _notes_markdown(notebook_kind, config)
+    composer.add_markdown(f"{prefix}-owner-notes", notes)
+    validation_scan = validate_research_notebook_cells(composer.cells, SCREENING_SECTIONS)
+    nb_path = _abs(notebook_path if notebook_path is not None else default_notebook_path)
+    prov_path = _abs(provenance_path if provenance_path is not None else default_provenance_path)
+    extra_metadata = {
+        "dedicated_stage_notebook": True,
+        "executed_phase": phase,
+        "phase_selector_default": phase,
+        "candidate_level_preflight_eligibility": notebook_kind == "screening",
+        "accelerated_first_fold_first_screening": notebook_kind == "screening",
+        "phase_options": list(config["gpu_runtime"]["notebook_phase_options"]),
+        "frozen_development_partition_size": config["validation"]["development_partition_size"],
+        "frozen_confirmation_partition_size": config["validation"]["confirmation_partition_size"],
+        "frozen_outer_fold_count": 15,
+        "runtime_profile_id": config["gpu_runtime_dependencies"]["runtime_profile_id"],
+        "runtime_profile_version": config["gpu_runtime_dependencies"]["runtime_profile_version"],
+    }
+    if notebook_kind == "screening":
+        extra_metadata.update(
+            {
+                "preflight_bundle_file_sha256_preserved_without_stage_a_rerun": "34e4b3c0469c274f700e6339ea12b21abf967a5171da83b6384b94e32da5261a",
+                "stage_b_accepts_existing_preflight_bundle_unchanged_gate": True,
+                "stage_c_and_stage_d_separate_notebooks": True,
+            }
+        )
+    return _provenance_and_notebook(
+        root=root,
+        notebook_kind=notebook_kind,
+        notebook_path=nb_path,
+        provenance_path=prov_path,
+        config_path=config_file,
+        config=config,
+        config_sha=config_sha,
+        external_inputs=external_inputs,
+        exported=exported,
+        composer=composer,
+        validation_scan=validation_scan,
+        sections=SCREENING_SECTIONS,
+        notes_markdown=notes,
+        extra_metadata=extra_metadata,
+    )
+
+
 def build_gpu_screening_notebook(
     *,
     repo_root: str | Path,
@@ -1127,94 +1467,87 @@ def build_gpu_screening_notebook(
     notebook_path: str | Path = "notebooks/research/m8b_gpu_foundation_screening.ipynb",
     provenance_path: str | Path = "reports/m8b_gpu_foundation_screening_notebook_provenance.json",
 ) -> dict[str, Any]:
-    root = Path(repo_root).resolve()
-    def _abs(p: str | Path) -> Path:
-        return Path(p) if Path(p).is_absolute() else root / p
-    config_file = _abs(config_path)
-    config, config_sha = load_m8b_config(config_file)
-    input_path = _abs(input_manifest_path)
-    dep_path = _abs(dependency_manifest_path)
-    m3_cfg_path = _abs(m3_config_path)
-    m3_man_path = _abs(m3_manifest_path)
-    rob_path = _abs(robustness_protocol_path)
-    audit_path = _abs(m2_feature_audit_path)
-    m3_ref_path = _abs("reports/m8b_locked_m3_validation_reference.json")
-    for path in (input_path, dep_path, m3_cfg_path, m3_man_path, rob_path, audit_path, m3_ref_path):
-        if not path.is_file():
-            raise RuntimeError(f"Missing M8B screening input file: {path}")
-    exported = export_m8b_readable_source(root, _SCREENING_SECTION_ROOTS)
-    embedded_specs = [
-        ("CONFIG_RAW_TEXT", "configs/m8b_gpu_research.json", config_file),
-        ("INPUT_MANIFEST_RAW_TEXT", "reports/m8b_kaggle_input_manifest.json", input_path),
-        ("M3_CONFIG_RAW_TEXT", "configs/m3_validation.json", m3_cfg_path),
-        ("M3_LOCKED_REFERENCE_RAW_TEXT", "reports/m8b_locked_m3_validation_reference.json", m3_ref_path),
-        ("ROBUSTNESS_PROTOCOL_RAW_TEXT", "reports/m3_robustness_protocol.json", rob_path),
-        ("M2_FEATURE_AUDIT_CSV_TEXT", "reports/m2_feature_audit.csv", audit_path),
-    ]
-    embedded = [
-        {"constant_name": name, "path": _rel(root, path), "raw_text": path.read_text(encoding="utf-8"), "sha256": sha256_file(path)}
-        for name, _key, path in embedded_specs
-    ]
-    composer = _Composer()
-    composer.add_markdown("m8b-screening-title", _title_markdown("screening", config, config_sha))
-    section_descriptions = {
-        1: "Import pinned third-party libraries directly and load embedded locked configuration, provenance manifests and frozen M3 validation inputs with SHA-256 verification.",
-        2: "Verbatim authoritative local source definitions exported in dependency order: feature factory/preprocessing, pseudo-target layer, adapters/native model, frozen protocol, robustness/S06 and result bundle helpers.",
-        3: "Verify native/external dependency versions (distribution metadata and imported modules separately), torch +cu130 CUDA build, actual GPU tensor execution and fresh-process import diagnostics; detect environment/free memory and resolve training-only data/results roots, recursively resolve+verify approved model assets into canonical symbolic-link workspace automatically, and resolve the Stage A preflight bundle path.",
-        4: "Reconstruct frozen M3 splits from `train.csv` only and verify 974 development patients, 15 outer folds and untouched 172 confirmation partition before any model fitting.",
-        5: "Run the predeclared resumable stage (`stage_b_screen` default requires candidate-level PASS Stage A preflight eligibility; unverified/failed/blocked candidates are skipped and never executed; first frozen fold result/resources are persisted and feasibility-assessed before remaining folds; `stage_c_validation`/`stage_d_robustness` require explicit Architect/Owner authorization following Stage B review) with strict partition-local pseudo-targets, train-only fitting and private checkpoints.",
-        6: "Build and write checksum-verifiable aggregate result bundle under results root; patient-level checkpoints remain private and are not included in public bundle JSON.",
-        7: "Owner execution, attachment, Stage gate authorization, phase continuation and local import instructions.",
-    }
-    for section, _key, title in SCREENING_SECTIONS:
-        composer.add_markdown(f"m8b-screening-s{section:02d}-heading", _section_heading(section, title, section_descriptions[section]), section=section)
-        if section == 1:
-            composer.add_code("m8b-screening-s01-imports", _imports_cell(exported, config["gpu_runtime_dependencies"]["required_import_modules"]), section=1, role="direct_imports", description="Standard-library and pinned third-party direct imports.")
-            composer.add_code("m8b-screening-s01-embedded-inputs", _embedded_inputs_cell(embedded), section=1, role="embedded_locked_inputs", description="Locked configuration, manifests and frozen M3 inputs embedded as plain text with SHA-256 verification.")
-        if section == 2:
-            _add_exported_cells(composer, _exported_sections(exported), 2, "m8b-screening")
-        if section == 3:
-            composer.add_code("m8b-screening-s03-runtime-verification", _screening_runtime_cell(), section=3, role="runtime_gpu_dependency_verification", description="Verify dependencies and CUDA GPU; resolve training-only data/model/results roots.")
-        if section == 4:
-            composer.add_code("m8b-screening-s04-frozen-validation", _screening_validation_cell(), section=4, role="frozen_m3_reconstruction_verification", description="Reconstruct and fingerprint-verify frozen M3 development/confirmation splits from train.csv only.")
-        if section == 5:
-            composer.add_code("m8b-screening-s05-select-phase", _screening_phase_selector_cell(), section=5, role="phase_selection", description="Select predeclared resumable research phase (default stage_b_screen).")
-            composer.add_code("m8b-screening-s05-execute", _screening_execute_cell(), section=5, role="resumable_campaign_execution", description="Execute selected predeclared GPU research phase with training-only fitting and private checkpoints.")
-        if section == 6:
-            composer.add_code("m8b-screening-s06-export", _screening_export_cell(exported), section=6, role="campaign_result_bundle_export", description="Build and write checksum-verifiable aggregate campaign result bundle.")
-    composer.add_markdown("m8b-screening-owner-notes", _notes_markdown("screening", config))
-    validation_scan = validate_research_notebook_cells(composer.cells, SCREENING_SECTIONS)
-    nb_path = _abs(notebook_path)
-    prov_path = _abs(provenance_path)
-    return _provenance_and_notebook(
-        root=root,
+    return _build_campaign_notebook(
         notebook_kind="screening",
-        notebook_path=nb_path,
-        provenance_path=prov_path,
-        config_path=config_file,
-        config=config,
-        config_sha=config_sha,
-        embedded_specs=embedded_specs,
-        exported=exported,
-        composer=composer,
-        validation_scan=validation_scan,
-        sections=SCREENING_SECTIONS,
-        notes_markdown=_notes_markdown("screening", config),
-        extra_metadata={
-            "phase_selector_default": config["gpu_runtime"]["notebook_default_phase"],
-            "candidate_level_preflight_eligibility": True,
-            "accelerated_first_fold_first_screening": True,
-            "phase_options": list(config["gpu_runtime"]["notebook_phase_options"]),
-            "frozen_development_partition_size": config["validation"]["development_partition_size"],
-            "frozen_confirmation_partition_size": config["validation"]["confirmation_partition_size"],
-            "frozen_outer_fold_count": 15,
-            "runtime_profile_id": config["gpu_runtime_dependencies"]["runtime_profile_id"],
-            "runtime_profile_version": config["gpu_runtime_dependencies"]["runtime_profile_version"],
-        },
+        section_roots=_SCREENING_SECTION_ROOTS,
+        default_notebook_path="notebooks/research/m8b_gpu_foundation_screening.ipynb",
+        default_provenance_path="reports/m8b_gpu_foundation_screening_notebook_provenance.json",
+        repo_root=repo_root,
+        config_path=config_path,
+        input_manifest_path=input_manifest_path,
+        dependency_manifest_path=dependency_manifest_path,
+        m3_config_path=m3_config_path,
+        m3_manifest_path=m3_manifest_path,
+        robustness_protocol_path=robustness_protocol_path,
+        m2_feature_audit_path=m2_feature_audit_path,
+        notebook_path=notebook_path,
+        provenance_path=provenance_path,
     )
 
 
-def _screening_runtime_cell() -> str:
+def build_gpu_stage_c_validation_notebook(
+    *,
+    repo_root: str | Path,
+    config_path: str | Path = "configs/m8b_gpu_research.json",
+    input_manifest_path: str | Path = "reports/m8b_kaggle_input_manifest.json",
+    dependency_manifest_path: str | Path = "reports/m8b_gpu_dependency_manifest.json",
+    m3_config_path: str | Path = "configs/m3_validation.json",
+    m3_manifest_path: str | Path = "reports/m3_fold_manifest.json",
+    robustness_protocol_path: str | Path = "reports/m3_robustness_protocol.json",
+    m2_feature_audit_path: str | Path = "reports/m2_feature_audit.csv",
+    notebook_path: str | Path = "notebooks/research/m8b_gpu_stage_c_validation.ipynb",
+    provenance_path: str | Path = STAGE_C_PROVENANCE_RELATIVE_PATH,
+) -> dict[str, Any]:
+    return _build_campaign_notebook(
+        notebook_kind="stage_c_validation",
+        section_roots=_STAGE_C_SECTION_ROOTS,
+        default_notebook_path="notebooks/research/m8b_gpu_stage_c_validation.ipynb",
+        default_provenance_path=STAGE_C_PROVENANCE_RELATIVE_PATH,
+        repo_root=repo_root,
+        config_path=config_path,
+        input_manifest_path=input_manifest_path,
+        dependency_manifest_path=dependency_manifest_path,
+        m3_config_path=m3_config_path,
+        m3_manifest_path=m3_manifest_path,
+        robustness_protocol_path=robustness_protocol_path,
+        m2_feature_audit_path=m2_feature_audit_path,
+        notebook_path=notebook_path,
+        provenance_path=provenance_path,
+    )
+
+
+def build_gpu_stage_d_robustness_notebook(
+    *,
+    repo_root: str | Path,
+    config_path: str | Path = "configs/m8b_gpu_research.json",
+    input_manifest_path: str | Path = "reports/m8b_kaggle_input_manifest.json",
+    dependency_manifest_path: str | Path = "reports/m8b_gpu_dependency_manifest.json",
+    m3_config_path: str | Path = "configs/m3_validation.json",
+    m3_manifest_path: str | Path = "reports/m3_fold_manifest.json",
+    robustness_protocol_path: str | Path = "reports/m3_robustness_protocol.json",
+    m2_feature_audit_path: str | Path = "reports/m2_feature_audit.csv",
+    notebook_path: str | Path = "notebooks/research/m8b_gpu_stage_d_robustness.ipynb",
+    provenance_path: str | Path = STAGE_D_PROVENANCE_RELATIVE_PATH,
+) -> dict[str, Any]:
+    return _build_campaign_notebook(
+        notebook_kind="stage_d_robustness",
+        section_roots=_STAGE_D_SECTION_ROOTS,
+        default_notebook_path="notebooks/research/m8b_gpu_stage_d_robustness.ipynb",
+        default_provenance_path=STAGE_D_PROVENANCE_RELATIVE_PATH,
+        repo_root=repo_root,
+        config_path=config_path,
+        input_manifest_path=input_manifest_path,
+        dependency_manifest_path=dependency_manifest_path,
+        m3_config_path=m3_config_path,
+        m3_manifest_path=m3_manifest_path,
+        robustness_protocol_path=robustness_protocol_path,
+        m2_feature_audit_path=m2_feature_audit_path,
+        notebook_path=notebook_path,
+        provenance_path=provenance_path,
+    )
+
+
+def _campaign_runtime_cell(notebook_kind: str) -> str:
     lines = [
         "from __future__ import annotations",
         "",
@@ -1303,83 +1636,110 @@ def _screening_validation_cell() -> str:
     ) + "\n"
 
 
-def _screening_phase_selector_cell() -> str:
-    return "\n".join(
-        [
-            "from __future__ import annotations",
-            "",
-            "# To continue in a resumable follow-up inside the same Kaggle working session, set",
-            "# this override to 'stage_c_validation' or 'stage_d_robustness' and rerun top-to-bottom.",
-            "M8B_PHASE_OVERRIDE = ''",
-            "PHASE = M8B_PHASE_OVERRIDE.strip() or os.environ.get(CONFIG['gpu_runtime']['notebook_phase_env'], CONFIG['gpu_runtime']['notebook_default_phase'])",
-            "if PHASE not in CONFIG['gpu_runtime']['notebook_phase_options']:",
-            "    raise RuntimeError('Unknown M8B research phase: ' + repr(PHASE))",
-            "_CANDIDATE_IDS_ENV = os.environ.get(CONFIG['gpu_runtime']['notebook_candidate_subset_env'], '').strip()",
-            "CANDIDATE_IDS = [item.strip() for item in _CANDIDATE_IDS_ENV.split(',') if item.strip()] or None",
-            "_BUDGET_ENV = os.environ.get(CONFIG['gpu_runtime']['notebook_budget_env'], '').strip()",
-            "TIME_BUDGET_SECONDS = float(_BUDGET_ENV) if _BUDGET_ENV else float(CONFIG['gpu_runtime']['target_conservative_stage_wall_seconds'])",
-            "_AUTH_INFO = {}",
-            "for _p in ('stage_c_validation', 'stage_d_robustness'):",
-            "    _gate = CONFIG['gpu_runtime']['stage_gates'][_p]",
-            "    _AUTH_INFO[_p] = {'authorization_env': _gate['authorization_env'], 'authorization_env_set_to_1': os.environ.get(_gate['authorization_env']) == '1', 'authorization_reference_present': bool(os.environ.get(_gate['authorization_reference_env'], '').strip())}",
-            "print(json.dumps({'selected_phase': PHASE, 'candidate_ids_override': CANDIDATE_IDS, 'time_budget_seconds': TIME_BUDGET_SECONDS, 'preflight_bundle_path': str(PREFLIGHT_BUNDLE_PATH), 'stage_b_requires_candidate_level_verified_preflight': True, 'stage_b_admits_only_only_pass_candidates': True, 'stage_b_first_fold_first_persistence': True, 'stage_authorization_status': _AUTH_INFO}, indent=2, sort_keys=True))",
-        ]
-    ) + "\n"
+def _campaign_setup_cell(notebook_kind: str) -> str:
+    phase = {
+        "screening": "stage_b_screen",
+        "stage_c_validation": "stage_c_validation",
+        "stage_d_robustness": "stage_d_robustness",
+    }[notebook_kind]
+    lines = [
+        "from __future__ import annotations",
+        "",
+        f"_STAGE_PHASE = {phase!r}",
+        "_CANDIDATE_IDS_ENV = os.environ.get(CONFIG['gpu_runtime']['notebook_candidate_subset_env'], '').strip()",
+        "CANDIDATE_IDS = [item.strip() for item in _CANDIDATE_IDS_ENV.split(',') if item.strip()] or None",
+        "_BUDGET_ENV = os.environ.get(CONFIG['gpu_runtime']['notebook_budget_env'], '').strip()",
+        "TIME_BUDGET_SECONDS = float(_BUDGET_ENV) if _BUDGET_ENV else float(CONFIG['gpu_runtime']['target_conservative_stage_wall_seconds'])",
+        "_AUTH_INFO = {}",
+        "for _p in ('stage_c_validation', 'stage_d_robustness'):",
+        "    _gate = CONFIG['gpu_runtime']['stage_gates'][_p]",
+        "    _AUTH_INFO[_p] = {'authorization_env': _gate['authorization_env'], 'authorization_env_set_to_1': os.environ.get(_gate['authorization_env']) == '1', 'authorization_reference_present': bool(os.environ.get(_gate['authorization_reference_env'], '').strip())}",
+    ]
+    if notebook_kind == "screening":
+        lines.append(
+            "print(json.dumps({'notebook_phase': _STAGE_PHASE, 'candidate_ids_override': CANDIDATE_IDS, 'time_budget_seconds': TIME_BUDGET_SECONDS, 'preflight_bundle_path': str(PREFLIGHT_BUNDLE_PATH), 'stage_b_requires_candidate_level_verified_preflight': True, 'stage_b_admits_only_pass_candidates': True, 'stage_b_first_fold_first_persistence': True, 'stage_authorization_status': _AUTH_INFO}, indent=2, sort_keys=True))"
+        )
+    else:
+        lines.append(
+            "print(json.dumps({'notebook_phase': _STAGE_PHASE, 'candidate_ids_override': CANDIDATE_IDS, 'time_budget_seconds': TIME_BUDGET_SECONDS, 'stage_authorization_status': _AUTH_INFO, 'requires_explicit_authorization': True}, indent=2, sort_keys=True))"
+        )
+    return "\n".join(lines) + "\n"
 
 
-def _screening_execute_cell() -> str:
-    return "\n".join(
-        [
-            "from __future__ import annotations",
-            "",
-            "_CAMPAIGN_DATA = run_research_phase(",
-            "    data_root=DATA_ROOT,",
-            "    config=CONFIG,",
-            "    config_sha=CONFIG_FILE_SHA256,",
-            "    m3_config_raw_text=M3_CONFIG_RAW_TEXT,",
-            "    m3_manifest_raw_text=M3_LOCKED_REFERENCE_RAW_TEXT,",
-            "    robustness_protocol_raw_text=ROBUSTNESS_PROTOCOL_RAW_TEXT,",
-            "    m2_feature_audit_csv_text=M2_FEATURE_AUDIT_CSV_TEXT,",
-            "    phase=PHASE,",
-            "    checkpoint_root=CHECKPOINT_ROOT,",
-            "    model_root=MODEL_ROOT,",
-            "    device='cuda',",
-            "    candidate_ids=CANDIDATE_IDS,",
-            "    time_budget_seconds=TIME_BUDGET_SECONDS,",
+def _campaign_execute_cell(notebook_kind: str) -> str:
+    if notebook_kind == "screening":
+        runner = "run_stage_b_screening_phase"
+        extra_args = [
             "    preflight_bundle_path=PREFLIGHT_BUNDLE_PATH,",
             "    preflight_checksum_path=PREFLIGHT_CHECKSUM_PATH,",
-            ")",
-            "_CAMPAIGN_SUMMARY = {",
-            "    'phase': PHASE,",
-            "    'phase_status': _CAMPAIGN_DATA['phase_status'],",
-            "    'phase_status_reason': _CAMPAIGN_DATA.get('phase_status_reason'),",
-            "    'preflight_gate': _CAMPAIGN_DATA.get('preflight_gate'),",
-            "    'preflight_skipped_candidate_ids': _CAMPAIGN_DATA.get('preflight_skipped_candidate_ids', []),",
-            "    'phase_authorization': _CAMPAIGN_DATA.get('phase_authorization'),",
-            "    'resume_status': _CAMPAIGN_DATA['resume_status'],",
-            "    'aggregate_metrics': _CAMPAIGN_DATA['aggregate_metrics'],",
-            "    'budget': _CAMPAIGN_DATA['budget'],",
-            "    'failure_count': len(_CAMPAIGN_DATA['failures']),",
-            "    'candidates': {",
-            "        cid: {",
-            "            'status': rec.get('status'),",
-            "            'fold_count_completed': rec.get('fold_count_completed'),",
-            "            'aggregate_metrics': rec.get('aggregate_metrics'),",
-            "            'first_fold_runtime_feasibility': rec.get('first_fold_runtime_feasibility'),",
-            "            'first_fold_result_persisted_before_remaining_folds': rec.get('first_fold_result_persisted_before_remaining_folds'),",
-            "            'skip_reason': rec.get('skip_reason'),",
-            "            'scenario_count': len(rec.get('scenarios', {})) if isinstance(rec.get('scenarios'), dict) else 0,",
-            "        }",
-            "        for cid, rec in _CAMPAIGN_DATA['candidates'].items()",
-            "    },",
-            "}",
-            "print(json.dumps(_CAMPAIGN_SUMMARY, indent=2, sort_keys=True))",
-            "print('RESEARCH_PHASE_COMPLETED', PHASE, _CAMPAIGN_DATA['phase_status'])",
         ]
-    ) + "\n"
+    elif notebook_kind == "stage_c_validation":
+        runner = "run_stage_c_validation_phase"
+        extra_args = []
+    elif notebook_kind == "stage_d_robustness":
+        runner = "run_stage_d_robustness_phase"
+        extra_args = []
+    else:
+        raise RuntimeError(f"Unsupported M8B campaign notebook kind: {notebook_kind}")
+    lines = [
+        "from __future__ import annotations",
+        "",
+        "_CAMPAIGN_DATA = " + runner + "(",
+        "    data_root=DATA_ROOT,",
+        "    config=CONFIG,",
+        "    config_sha=CONFIG_FILE_SHA256,",
+        "    m3_config_raw_text=M3_CONFIG_RAW_TEXT,",
+        "    m3_manifest_raw_text=M3_LOCKED_REFERENCE_RAW_TEXT,",
+        "    robustness_protocol_raw_text=ROBUSTNESS_PROTOCOL_RAW_TEXT,",
+        "    m2_feature_audit_csv_text=M2_FEATURE_AUDIT_CSV_TEXT,",
+        "    checkpoint_root=CHECKPOINT_ROOT,",
+        "    model_root=MODEL_ROOT,",
+        "    device='cuda',",
+        "    candidate_ids=CANDIDATE_IDS,",
+        "    time_budget_seconds=TIME_BUDGET_SECONDS,",
+        *extra_args,
+        ")",
+        "_CAMPAIGN_SUMMARY = {",
+        "    'phase': _STAGE_PHASE,",
+        "    'phase_status': _CAMPAIGN_DATA['phase_status'],",
+        "    'phase_status_reason': _CAMPAIGN_DATA.get('phase_status_reason'),",
+        "    'preflight_gate': _CAMPAIGN_DATA.get('preflight_gate'),",
+        "    'preflight_skipped_candidate_ids': _CAMPAIGN_DATA.get('preflight_skipped_candidate_ids', []),",
+        "    'phase_authorization': _CAMPAIGN_DATA.get('phase_authorization'),",
+        "    'resume_status': _CAMPAIGN_DATA['resume_status'],",
+        "    'aggregate_metrics': _CAMPAIGN_DATA['aggregate_metrics'],",
+        "    'budget': _CAMPAIGN_DATA['budget'],",
+        "    'failure_count': len(_CAMPAIGN_DATA['failures']),",
+        "    'candidates': {",
+        "        cid: {",
+        "            'status': rec.get('status'),",
+        "            'fold_count_completed': rec.get('fold_count_completed'),",
+        "            'aggregate_metrics': rec.get('aggregate_metrics'),",
+        "            'first_fold_runtime_feasibility': rec.get('first_fold_runtime_feasibility'),",
+        "            'first_fold_result_persisted_before_remaining_folds': rec.get('first_fold_result_persisted_before_remaining_folds'),",
+        "            'skip_reason': rec.get('skip_reason'),",
+        "            'scenario_count': len(rec.get('scenarios', {})) if isinstance(rec.get('scenarios'), dict) else 0,",
+        "        }",
+        "        for cid, rec in _CAMPAIGN_DATA['candidates'].items()",
+        "    },",
+        "}",
+        "print(json.dumps(_CAMPAIGN_SUMMARY, indent=2, sort_keys=True))",
+        "print('RESEARCH_PHASE_COMPLETED', _STAGE_PHASE, _CAMPAIGN_DATA['phase_status'])",
+    ]
+    return "\n".join(lines) + "\n"
 
 
-def _screening_export_cell(exported: Any) -> str:
+def _campaign_export_cell(notebook_kind: str, exported: Any) -> str:
+    notebook_name = {
+        "screening": SCREENING_NOTEBOOK_NAME,
+        "stage_c_validation": STAGE_C_NOTEBOOK_NAME,
+        "stage_d_robustness": STAGE_D_NOTEBOOK_NAME,
+    }[notebook_kind]
+    provenance_rel = {
+        "screening": "reports/m8b_gpu_foundation_screening_notebook_provenance.json",
+        "stage_c_validation": STAGE_C_PROVENANCE_RELATIVE_PATH,
+        "stage_d_robustness": STAGE_D_PROVENANCE_RELATIVE_PATH,
+    }[notebook_kind]
     definition_rows = sorted(
         (entry["source_file"], entry["source_line_start"], entry["primary_name"], entry["source_definition_sha256"])
         for entry in _exported_sections(exported)
@@ -1394,15 +1754,15 @@ def _screening_export_cell(exported: Any) -> str:
             f"_SOURCE_EXPORTER_VERSION = {SOURCE_EXPORTER_VERSION!r}",
             f"_WRITER_VERSION = {RESULT_WRITER_VERSION!r}",
             "_CODE_PROVENANCE = {",
-            "    'notebook_name': 'm8b_gpu_foundation_screening.ipynb',",
+            f"    'notebook_name': {notebook_name!r},",
             "    'notebook_sha256': 'verified_by_committed_provenance_report',",
-            "    'notebook_sha256_resolution': 'reports/m8b_gpu_foundation_screening_notebook_provenance.json',",
+            f"    'notebook_sha256_resolution': {provenance_rel!r},",
             "    'starting_checkpoint': CONFIG['starting_checkpoint'],",
             "    'writer_version': _WRITER_VERSION,",
             "    'generator_version': _GENERATOR_VERSION,",
             "    'source_exporter_version': _SOURCE_EXPORTER_VERSION,",
             "    'source_closure_sha256': _SOURCE_CLOSURE_SHA256,",
-            "    'embedded_config_sha256': CONFIG_FILE_SHA256,",
+            "    'config_sha256': CONFIG_FILE_SHA256,",
             "    'runtime_profile_id': CONFIG['gpu_runtime_dependencies']['runtime_profile_id'],",
             "    'runtime_profile_version': CONFIG['gpu_runtime_dependencies']['runtime_profile_version'],",
             "    'library_versions': dict(_DISTRIBUTION_VERSIONS),",
@@ -1411,6 +1771,8 @@ def _screening_export_cell(exported: Any) -> str:
             "    'model_asset_resolution_method': _MODEL_ASSET_RESOLUTION['resolution_method'],",
             "    'model_source_root': _MODEL_ASSET_RESOLUTION['source_root'],",
             "    'model_workspace_root': _MODEL_ASSET_RESOLUTION['workspace_root'],",
+            "    'research_input_root': str(RESEARCH_INPUT_ROOT),",
+            "    'research_input_files_verified': _M8B_RESEARCH_INPUT_VERIFIED,",
             "}",
             "_RUNTIME_ENVIRONMENT = {",
             "    'python_version': platform.python_version(),",
@@ -1438,9 +1800,9 @@ def _screening_export_cell(exported: Any) -> str:
             "    code_provenance=_CODE_PROVENANCE,",
             "    runtime_environment=_RUNTIME_ENVIRONMENT,",
             ")",
-            "_CAMPAIGN_BUNDLE_PATH = RESULTS_ROOT / ('m8b_research_results_' + PHASE + '.json')",
+            "_CAMPAIGN_BUNDLE_PATH = RESULTS_ROOT / ('m8b_research_results_' + _STAGE_PHASE + '.json')",
             "_CAMPAIGN_EXPORT = write_result_bundle(_CAMPAIGN_PAYLOAD, _CAMPAIGN_BUNDLE_PATH)",
-            "print(json.dumps({'bundle_export': _CAMPAIGN_EXPORT, 'phase': PHASE, 'phase_status': _CAMPAIGN_PAYLOAD['phase_status']}, indent=2, sort_keys=True))",
+            "print(json.dumps({'bundle_export': _CAMPAIGN_EXPORT, 'phase': _STAGE_PHASE, 'phase_status': _CAMPAIGN_PAYLOAD['phase_status']}, indent=2, sort_keys=True))",
             "print('RESEARCH_CAMPAIGN_BUNDLE_READY', str(_CAMPAIGN_BUNDLE_PATH))",
         ]
     ) + "\n"
@@ -1453,19 +1815,41 @@ def verify_research_notebook_policy(notebook_path: str | Path) -> dict[str, Any]
     kind = meta.get("notebook_kind")
     if kind == "preflight":
         sections = PREFLIGHT_SECTIONS
-    elif kind == "screening":
+    elif kind in {"screening", "stage_c_validation", "stage_d_robustness"}:
         sections = SCREENING_SECTIONS
     else:
         raise RuntimeError(f"Unknown M8B research notebook kind: {kind!r}")
     scan = validate_research_notebook_cells(notebook["cells"], sections)
+    notebook_bytes = nb_path.read_bytes()
+    if len(notebook_bytes) > MAX_RESEARCH_NOTEBOOK_SIZE_BYTES:
+        raise RuntimeError(
+            f"Research notebook serialized size {len(notebook_bytes)} bytes exceeds maximum allowed "
+            f"{MAX_RESEARCH_NOTEBOOK_SIZE_BYTES} bytes: {nb_path}"
+        )
     full_text = nb_path.read_text(encoding="utf-8")
     if "submission.csv" in full_text.lower():
         raise RuntimeError("Research notebook contains a prohibited leaderboard output filename literal")
+    code_source_size = sum(
+        len("".join(cell["source"]).encode("utf-8"))
+        for cell in notebook["cells"]
+        if cell["cell_type"] == "code"
+    )
+    markdown_source_size = sum(
+        len("".join(cell["source"]).encode("utf-8"))
+        for cell in notebook["cells"]
+        if cell["cell_type"] == "markdown"
+    )
     return {
         "notebook_path": str(nb_path),
         "notebook_kind": kind,
         "policy_scan": scan,
         "leaderboard_output_filename_absent": True,
+        "serialized_size_bytes": len(notebook_bytes),
+        "code_source_size_bytes": code_source_size,
+        "markdown_source_size_bytes": markdown_source_size,
+        "total_source_size_bytes": code_source_size + markdown_source_size,
+        "max_serialized_size_bytes": MAX_RESEARCH_NOTEBOOK_SIZE_BYTES,
+        "within_size_limit": len(notebook_bytes) <= MAX_RESEARCH_NOTEBOOK_SIZE_BYTES,
     }
 
 
@@ -1486,13 +1870,67 @@ def verify_research_notebook_provenance(
     actual_sha = sha256_file(nb_path)
     if actual_sha != provenance.get("notebook_sha256"):
         raise RuntimeError("Notebook SHA-256 differs from provenance record")
+    actual_bytes = nb_path.read_bytes()
+    actual_serialized_size = len(actual_bytes)
+    if actual_serialized_size > MAX_RESEARCH_NOTEBOOK_SIZE_BYTES:
+        raise RuntimeError(
+            f"Notebook serialized size {actual_serialized_size} exceeds maximum allowed {MAX_RESEARCH_NOTEBOOK_SIZE_BYTES}"
+        )
+    if int(provenance.get("notebook_size_bytes", -1)) != actual_serialized_size:
+        raise RuntimeError("Notebook serialized size differs from provenance record")
+    if int(provenance.get("serialized_size_bytes", -1)) != actual_serialized_size:
+        raise RuntimeError("Notebook serialized_size_bytes differs from provenance record")
+    if provenance.get("max_serialized_size_bytes") != MAX_RESEARCH_NOTEBOOK_SIZE_BYTES or provenance.get("size_limit_enforced") is not True:
+        raise RuntimeError("Notebook size-limit enforcement provenance missing or mismatched")
     if provenance.get("generator_version") != GENERATOR_VERSION or provenance.get("source_exporter_version") != SOURCE_EXPORTER_VERSION:
         raise RuntimeError("Notebook generator/source-exporter version mismatch")
     policy = verify_research_notebook_policy(nb_path)
     if policy["policy_scan"] != provenance["source_payload_policy"]["notebook_cell_validation_scan"]:
         raise RuntimeError("Notebook policy scan differs from provenance record")
     notebook = json.loads(nb_path.read_text(encoding="utf-8"))
+    actual_code_size = policy["code_source_size_bytes"]
+    actual_markdown_size = policy["markdown_source_size_bytes"]
+    if int(provenance.get("code_source_size_bytes", -1)) != actual_code_size:
+        raise RuntimeError("Notebook code-source size differs from provenance record")
+    if int(provenance.get("markdown_source_size_bytes", -1)) != actual_markdown_size:
+        raise RuntimeError("Notebook markdown-source size differs from provenance record")
+    if int(provenance.get("total_source_size_bytes", -1)) != actual_code_size + actual_markdown_size:
+        raise RuntimeError("Notebook total source size differs from provenance record")
     cells = notebook["cells"]
+    loader_cells = [
+        (idx, "".join(cell["source"]))
+        for idx, cell in enumerate(cells)
+        if cell.get("cell_type") == "code" and "EXTERNAL_RESEARCH_INPUTS_VERIFIED" in "".join(cell["source"])
+    ]
+    if len(loader_cells) != 1:
+        raise RuntimeError("Research notebook must contain exactly one external-research-input loader cell")
+    loader_idx, loader_source = loader_cells[0]
+    if "CONFIG_FILE_SHA256 = hashlib.sha256(CONFIG_RAW_TEXT.encode('utf-8')).hexdigest()" not in loader_source:
+        raise RuntimeError("External-research-input loader must define CONFIG_FILE_SHA256 from verified configuration contents")
+    for idx, cell in enumerate(cells):
+        if cell.get("cell_type") != "code":
+            continue
+        source = "".join(cell["source"])
+        if idx != loader_idx and "CONFIG_FILE_SHA256" in source and idx < loader_idx:
+            raise RuntimeError("CONFIG_FILE_SHA256 is referenced before the verified configuration loader cell")
+    external_inputs = provenance.get("external_inputs", [])
+    if not external_inputs:
+        raise RuntimeError("Provenance has no externalized research inputs")
+    if not provenance.get("external_input_policy", {}).get("externalized_static_metadata"):
+        raise RuntimeError("Externalized research metadata policy missing")
+    seen_external_paths: set[str] = set()
+    for item in external_inputs:
+        rel = str(item["path"])
+        if rel.startswith("/") or ".." in Path(rel).parts or rel in seen_external_paths:
+            raise RuntimeError(f"Invalid or duplicate external research input path in provenance: {rel}")
+        seen_external_paths.add(rel)
+        path = root / rel
+        if not path.is_file():
+            raise RuntimeError(f"External research input file missing: {rel}")
+        if int(item.get("size_bytes", -1)) != path.stat().st_size:
+            raise RuntimeError(f"External research input size changed: {rel}")
+        if sha256_file(path) != item["sha256"]:
+            raise RuntimeError(f"External research input file SHA-256 changed: {rel}")
     source_defs = provenance.get("source_definitions", [])
     if not source_defs:
         raise RuntimeError("Provenance has no source definitions")
@@ -1527,10 +1965,6 @@ def verify_research_notebook_provenance(
     expected_closure = sha256_bytes(json.dumps(definition_rows, separators=(",", ":")).encode("utf-8"))
     if provenance["source_provenance"]["source_closure_sha256"] != expected_closure:
         raise RuntimeError("Provenance source closure SHA-256 inconsistent")
-    for item in provenance.get("embedded_inputs", []):
-        path = root / item["path"]
-        if not path.is_file() or sha256_file(path) != item["sha256"]:
-            raise RuntimeError(f"Embedded input file SHA-256 changed: {item['path']}")
     extra = provenance.get("extra", {})
     if extra.get("ready_for_kaggle_gpu_execution") is True:
         raise RuntimeError("Local preparation must not claim Kaggle GPU execution")

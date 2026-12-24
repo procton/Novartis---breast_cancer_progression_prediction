@@ -5,6 +5,7 @@
     "total": 48
   },
   "code_only": true,
+  "code_source_size_bytes": 365730,
   "config_path": "configs/m8b_gpu_research.json",
   "config_sha256": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
   "date": "2026-12-24",
@@ -17,20 +18,6 @@
     "raw_competition_records_embedded": false,
     "test_data_accessed_by_research_pipeline": false
   },
-  "embedded_inputs": [
-    {
-      "constant_name": "CONFIG_RAW_TEXT",
-      "path": "configs/m8b_gpu_research.json",
-      "sha256": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
-      "size_bytes": 99109
-    },
-    {
-      "constant_name": "INPUT_MANIFEST_RAW_TEXT",
-      "path": "reports/m8b_kaggle_input_manifest.json",
-      "sha256": "9724846da8e6ed27b9869dd6512c6b9286fc79c9977989581a7bd657d42643f0",
-      "size_bytes": 14082
-    }
-  ],
   "execution_counts_present": false,
   "execution_defaults": {
     "confirmation_partition_used": false,
@@ -39,6 +26,7 @@
     "default_kaggle_competition_data_root": "/kaggle/input/competitions/novartis-breastcancer",
     "default_model_root": "/kaggle/working/m8b-approved-models",
     "default_model_source_root": "/kaggle/input/datasets/procton/m8b-approved-models",
+    "default_research_input_root": "/kaggle/input/datasets/procton/m8b-research-inputs",
     "default_results_root": "/kaggle/working/m8b_results",
     "internet_access_prohibited": true,
     "model_asset_resolution_policy": {
@@ -68,12 +56,67 @@
       "stage_c_validation",
       "stage_d_robustness"
     ],
+    "research_input_root_override_env": "M8B_RESEARCH_INPUT_ROOT",
     "results_root_override_env": "M8B_RESULTS_ROOT",
     "test_data_access_prohibited": true
   },
+  "external_input_policy": {
+    "contains_model_weights": false,
+    "contains_patient_identifiers": false,
+    "contains_python_source": false,
+    "contains_raw_patient_data": false,
+    "default_kaggle_attachment_root": "/kaggle/input/datasets/procton/m8b-research-inputs",
+    "embedded_static_metadata_text": false,
+    "exact_sizes_and_independently_pinned_sha256_verified_before_use": true,
+    "externalized_static_metadata": true,
+    "missing_corrupted_or_modified_files_fail_loudly": true,
+    "override_environment_variable": "M8B_RESEARCH_INPUT_ROOT",
+    "preparation_directory": "kaggle_datasets/m8b-research-inputs",
+    "runtime_download_or_internet_access_required": false
+  },
+  "external_inputs": [
+    {
+      "constant_name": "CONFIG_RAW_TEXT",
+      "path": "configs/m8b_gpu_research.json",
+      "sha256": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
+      "size_bytes": 99109
+    },
+    {
+      "constant_name": "INPUT_MANIFEST_RAW_TEXT",
+      "path": "reports/m8b_kaggle_input_manifest.json",
+      "sha256": "9724846da8e6ed27b9869dd6512c6b9286fc79c9977989581a7bd657d42643f0",
+      "size_bytes": 14082
+    },
+    {
+      "constant_name": "M3_CONFIG_RAW_TEXT",
+      "path": "configs/m3_validation.json",
+      "sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "size_bytes": 3738
+    },
+    {
+      "constant_name": "M3_LOCKED_REFERENCE_RAW_TEXT",
+      "path": "reports/m8b_locked_m3_validation_reference.json",
+      "sha256": "e3848745ff2eb1cabce6622483ed5165a7cf1d77a3a35c039d1cba0be7216d99",
+      "size_bytes": 82903
+    },
+    {
+      "constant_name": "ROBUSTNESS_PROTOCOL_RAW_TEXT",
+      "path": "reports/m3_robustness_protocol.json",
+      "sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "size_bytes": 29964
+    },
+    {
+      "constant_name": "M2_FEATURE_AUDIT_CSV_TEXT",
+      "path": "reports/m2_feature_audit.csv",
+      "sha256": "3aed24198826ba24d44c81be6f96b3ff718e44a4afebd04b10d90ef02b25cfe7",
+      "size_bytes": 255391
+    }
+  ],
   "extra": {
+    "preflight_accepts_existing_bundle_file_sha256": "34e4b3c0469c274f700e6339ea12b21abf967a5171da83b6384b94e32da5261a",
     "preflight_candidate_level": true,
     "preflight_cpu_gpu_training_parity_status": "NOT_EVALUATED_GPU_ONLY",
+    "preflight_existing_bundle_remains_valid_without_stage_a_rerun": true,
     "preflight_gpu_only": true,
     "preflight_representative_model_kinds": [
       "mitra_finetune",
@@ -94,10 +137,10 @@
       "source_kind": "notebook_generated_utility"
     },
     {
-      "cell_id": "m8b-preflight-s01-embedded-inputs",
+      "cell_id": "m8b-preflight-s01-external-inputs",
       "cell_index": 3,
-      "description": "Locked configuration and input/dependency manifests with SHA-256 verification.",
-      "role": "embedded_locked_inputs",
+      "description": "Load pinned static research metadata from the attached private dataset and verify exact sizes/SHA-256 before use.",
+      "role": "external_locked_inputs",
       "section": 1,
       "source_kind": "notebook_generated_utility"
     },
@@ -406,16 +449,19 @@
       "source_kind": "notebook_generated_utility"
     }
   ],
-  "generator_version": "m8b-research-notebook-generator-v1",
+  "generator_version": "m8b-research-notebook-generator-v2",
+  "markdown_source_size_bytes": 10525,
+  "max_serialized_size_bytes": 900000,
   "milestone": "M8B.1",
   "notebook_has_outputs": false,
+  "notebook_json_envelope_bytes": 77739,
   "notebook_kind": "preflight",
   "notebook_path": "notebooks/research/m8b_gpu_preflight.ipynb",
   "notebook_sections": [
     {
       "code_cell_ids": [
         "m8b-preflight-s01-imports",
-        "m8b-preflight-s01-embedded-inputs"
+        "m8b-preflight-s01-external-inputs"
       ],
       "code_cell_indices": [
         2,
@@ -633,8 +679,8 @@
       "title": "Owner execution notes"
     }
   ],
-  "notebook_sha256": "2adec7a505acfa36a0058e1dcb5d0049a13caaa875253b895fab861e9182afe1",
-  "notebook_size_bytes": 589758,
+  "notebook_sha256": "cd7efeff1f43d1146afc4542aef5a4b6528e1af6475883e145a61daf267663e3",
+  "notebook_size_bytes": 453994,
   "runtime_dependency_manifest": {
     "additional_kaggle_install_dependencies": [
       "mitra-finetune==0.3.0",
@@ -763,6 +809,8 @@
     }
   },
   "schema_version": "m8b-research-notebook-provenance-v1",
+  "serialized_size_bytes": 453994,
+  "size_limit_enforced": true,
   "source_definitions": [
     {
       "aliases": [],
@@ -4292,5 +4340,7 @@
     ]
   },
   "starting_checkpoint": "d4d9b300bf73448ab7defeb9762c6d48b1520081",
-  "starting_repository_commit": "d4d9b300bf73448ab7defeb9762c6d48b1520081"
+  "starting_repository_commit": "d4d9b300bf73448ab7defeb9762c6d48b1520081",
+  "total_source_size_bytes": 376255,
+  "within_size_limit": true
 }

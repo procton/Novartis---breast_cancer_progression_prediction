@@ -14,6 +14,8 @@ from novartis_pfs.m8b.config import load_m8b_config, sha256_file  # noqa: E402
 from novartis_pfs.m8b.notebook import (  # noqa: E402
     build_gpu_preflight_notebook,
     build_gpu_screening_notebook,
+    build_gpu_stage_c_validation_notebook,
+    build_gpu_stage_d_robustness_notebook,
     verify_research_notebook_policy,
     verify_research_notebook_provenance,
 )
@@ -21,12 +23,17 @@ from novartis_pfs.m8b.provenance import (  # noqa: E402
     build_campaign_plan_markdown,
     build_dependency_manifest,
     build_kaggle_input_manifest,
+    build_m8b_1d_2_kaggle_kernel_size_hotfix_report_markdown,
     build_model_provenance_registry,
     build_kaggle_native_runtime_alignment_report_markdown,
     build_model_asset_resolution_report_markdown,
     build_m8b_1d_accelerated_gpu_research_report_markdown,
     build_readiness_markdown,
     write_json_report,
+)
+from novartis_pfs.m8b.research_inputs import (  # noqa: E402
+    prepare_research_input_dataset,
+    verify_research_input_dataset,
 )
 
 
@@ -69,26 +76,44 @@ def main() -> int:
     (REPO_ROOT / "reports" / "m8b_locked_m3_validation_reference.json").write_text(
         _json.dumps(locked_ref, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
+    research_input_dataset = prepare_research_input_dataset(REPO_ROOT)
+    input_dataset_verify = verify_research_input_dataset(REPO_ROOT)
 
     preflight_prov = build_gpu_preflight_notebook(repo_root=REPO_ROOT)
     screening_prov = build_gpu_screening_notebook(repo_root=REPO_ROOT)
+    stage_c_prov = build_gpu_stage_c_validation_notebook(repo_root=REPO_ROOT)
+    stage_d_prov = build_gpu_stage_d_robustness_notebook(repo_root=REPO_ROOT)
     preflight_nb = REPO_ROOT / config["notebooks"]["preflight"]["path"]
     screening_nb = REPO_ROOT / config["notebooks"]["screening"]["path"]
+    stage_c_nb = REPO_ROOT / "notebooks" / "research" / "m8b_gpu_stage_c_validation.ipynb"
+    stage_d_nb = REPO_ROOT / "notebooks" / "research" / "m8b_gpu_stage_d_robustness.ipynb"
     preflight_prov_path = REPO_ROOT / config["notebooks"]["preflight"]["provenance_path"]
     screening_prov_path = REPO_ROOT / config["notebooks"]["screening"]["provenance_path"]
-    verify_research_notebook_policy(preflight_nb)
-    verify_research_notebook_policy(screening_nb)
-    verify_research_notebook_provenance(preflight_nb, preflight_prov_path, repo_root=REPO_ROOT)
-    verify_research_notebook_provenance(screening_nb, screening_prov_path, repo_root=REPO_ROOT)
+    stage_c_prov_path = REPO_ROOT / "reports" / "m8b_gpu_stage_c_validation_notebook_provenance.json"
+    stage_d_prov_path = REPO_ROOT / "reports" / "m8b_gpu_stage_d_robustness_notebook_provenance.json"
+    for nb, prov in (
+        (preflight_nb, preflight_prov_path),
+        (screening_nb, screening_prov_path),
+        (stage_c_nb, stage_c_prov_path),
+        (stage_d_nb, stage_d_prov_path),
+    ):
+        verify_research_notebook_policy(nb)
+        verify_research_notebook_provenance(nb, prov, repo_root=REPO_ROOT)
 
     campaign_plan = build_campaign_plan_markdown(config, config_sha)
     (REPO_ROOT / reports["campaign_plan"]).write_text(campaign_plan + "\n", encoding="utf-8")
+    research_input_manifest_path = REPO_ROOT / "reports" / "m8b_research_input_dataset_manifest.json"
     artifact_hashes = {
         "configs/m8b_gpu_research.json": sha256_file(config_path),
         "notebooks/research/m8b_gpu_preflight.ipynb": sha256_file(preflight_nb),
         "notebooks/research/m8b_gpu_foundation_screening.ipynb": sha256_file(screening_nb),
+        "notebooks/research/m8b_gpu_stage_c_validation.ipynb": sha256_file(stage_c_nb),
+        "notebooks/research/m8b_gpu_stage_d_robustness.ipynb": sha256_file(stage_d_nb),
         "reports/m8b_gpu_preflight_notebook_provenance.json": sha256_file(preflight_prov_path),
         "reports/m8b_gpu_foundation_screening_notebook_provenance.json": sha256_file(screening_prov_path),
+        "reports/m8b_gpu_stage_c_validation_notebook_provenance.json": sha256_file(stage_c_prov_path),
+        "reports/m8b_gpu_stage_d_robustness_notebook_provenance.json": sha256_file(stage_d_prov_path),
+        "reports/m8b_research_input_dataset_manifest.json": sha256_file(research_input_manifest_path),
         "reports/m8b_model_provenance_registry.json": sha256_file(REPO_ROOT / reports["provenance_registry"]),
         "reports/m8b_gpu_dependency_manifest.json": sha256_file(REPO_ROOT / reports["dependency_manifest"]),
         "reports/m8b_kaggle_input_manifest.json": sha256_file(REPO_ROOT / reports["input_manifest"]),
@@ -124,20 +149,62 @@ def main() -> int:
         test_summary=args.test_summary,
     )
     (REPO_ROOT / reports["accelerated_gpu_research"]).write_text(accelerated_report + "\n", encoding="utf-8")
+    hotfix_report = build_m8b_1d_2_kaggle_kernel_size_hotfix_report_markdown(
+        config,
+        config_sha,
+        notebook_provenance={
+            "preflight": preflight_prov,
+            "screening": screening_prov,
+            "stage_c_validation": stage_c_prov,
+            "stage_d_robustness": stage_d_prov,
+        },
+        research_input_manifest=research_input_dataset,
+        artifact_hashes=artifact_hashes,
+        test_summary=args.test_summary,
+    )
+    hotfix_report_path = REPO_ROOT / "reports" / "M8B_1d_2_kaggle_kernel_size_hotfix.md"
+    hotfix_report_path.write_text(hotfix_report + "\n", encoding="utf-8")
+    artifact_hashes["reports/M8B_1d_2_kaggle_kernel_size_hotfix.md"] = sha256_file(hotfix_report_path)
     readiness = build_readiness_markdown(
         config,
         config_sha,
-        notebook_provenance={"preflight": preflight_prov, "screening": screening_prov},
+        notebook_provenance={
+            "preflight": preflight_prov,
+            "screening": screening_prov,
+            "stage_c_validation": stage_c_prov,
+            "stage_d_robustness": stage_d_prov,
+        },
         artifact_hashes=artifact_hashes,
         test_summary=args.test_summary,
     )
     (REPO_ROOT / reports["readiness"]).write_text(readiness + "\n", encoding="utf-8")
     print("M8B reports built:")
     print(f"config_sha256={config_sha}")
-    for name, digest in artifact_hashes.items():
+    print(f"research_input_dataset_verification={input_dataset_verify['status']}")
+    for name, digest in sorted(artifact_hashes.items()):
         print(f"{digest}  {name}")
-    print(f"notebook_cells=preflight:{preflight_prov['cell_counts']} screening:{screening_prov['cell_counts']}")
-    print(f"source_defs=preflight:{preflight_prov['source_provenance']['source_definition_count']} screening:{screening_prov['source_provenance']['source_definition_count']}")
+    print(
+        "notebook_sizes_bytes="
+        f"preflight:{preflight_prov['notebook_size_bytes']} "
+        f"screening:{screening_prov['notebook_size_bytes']} "
+        f"stage_c:{stage_c_prov['notebook_size_bytes']} "
+        f"stage_d:{stage_d_prov['notebook_size_bytes']}"
+    )
+    print(
+        "code_source_size_bytes="
+        f"preflight:{preflight_prov['code_source_size_bytes']} "
+        f"screening:{screening_prov['code_source_size_bytes']} "
+        f"stage_c:{stage_c_prov['code_source_size_bytes']} "
+        f"stage_d:{stage_d_prov['code_source_size_bytes']}"
+    )
+    print(f"notebook_cells=preflight:{preflight_prov['cell_counts']} screening:{screening_prov['cell_counts']} stage_c:{stage_c_prov['cell_counts']} stage_d:{stage_d_prov['cell_counts']}")
+    print(
+        "source_defs="
+        f"preflight:{preflight_prov['source_provenance']['source_definition_count']} "
+        f"screening:{screening_prov['source_provenance']['source_definition_count']} "
+        f"stage_c:{stage_c_prov['source_provenance']['source_definition_count']} "
+        f"stage_d:{stage_d_prov['source_provenance']['source_definition_count']}"
+    )
     return 0
 
 

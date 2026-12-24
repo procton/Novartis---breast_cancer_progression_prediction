@@ -69,7 +69,7 @@ K03 (`ENS_K02_XGBCOX_RANK`) remains the immutable reference deployment champion 
 
 ## 4. Regression tests and verification
 
-- Full local regression suite: 219 passed, 0 failed, 0 skipped in 129.62 s (GNU wall 130.03 s; max RSS 266,624 KiB; CPU-only)
+- Full local regression suite: Full local regression suite: 223 passed, 0 failed, 0 skipped in 149.08 s (GNU wall 149.49 s; max RSS 269,312 KiB; CPU-only).
 - M8B.1d regression coverage added/updated: GPU-only preflight no CPU training with `NOT_EVALUATED_GPU_ONLY`; native lifecycle metadata contract and same-fitted-state parity/independent-sensitivity fields; Mitra zero-shot/ensemble exclusion and adapter/config/asset guards; root-cause upstream evidence in config/registry; config active/excluded counts and priorities; resumable candidate-level state persistence/immediate write/resume/failed retry/reuse; benchmark of candidate-level eligibility gate accepting partial PASS, rejecting failed/blocked/unrequested/requested-unverified and skipping unverified without adapter invocation; component evidence reuse for ensemble deterministic aggregation without retraining; first-fold-first checkpoint/progress persistence and runtime feasibility assessment with budget stop/resume; report/notebook deterministic regeneration; M8B.1c asset resolution and M8B.1b runtime verification preserved; no patient IDs/forbidden output.
 - Report and notebook generation deterministic; both research notebooks regenerated with plain read-only source, policy/provenance scans PASS; config SHA and artifact hashes recorded below.
 
@@ -80,11 +80,18 @@ K03 (`ENS_K02_XGBCOX_RANK`) remains the immutable reference deployment champion 
 - **Local actual-upstream validation (no Kaggle execution):** extracted the actual `tabicl==2.2.1` PyPI wheel in `/tmp/opencode/tabicl_wheel_extract` and ran in the existing isolated M8A CPU environment with a minimal `transformers` import stub for the unused fine-tune scheduler symbols. Actual `TabICLRegressor` constructor+fit+predict and actual `FinetunedTabICLRegressor` constructor+fit+predict completed successfully on tiny synthetic CPU data with finite predictions; constructor signatures matched the adapter translation/routing contract. Regression tests also cover exact 2.2.1 API signatures, unsupported-control failure, memory-budget translation, fine-tune `extra_regressor_kwargs` routing, realistic mocked CUDA memory values and invalid sample rejection.
 - **Scope preserved:** active candidate configurations, excluded Mitra zero-shot/ensemble configs, priority order, GPU-only preflight, incremental candidate eligibility, automatic asset resolution, Kaggle-native runtime profile, frozen M3 validation, K03 champion and compliance restrictions are unchanged.
 
+## 4b. M8B.1d.2 Kaggle kernel-source size hotfix (post-execution packaging correction)
+
+- **Root cause:** Kaggle rejected the pre-hotfix screening notebook (1,501,552 serialized UTF-8 bytes, including a ~487 KB embedded static-metadata cell) with `The kernel source must be less than 1 megabytes in size.`
+- **Externalized static metadata:** six static configuration/validation/manifest files are copied byte-identically under `kaggle_datasets/m8b-research-inputs` and loaded from the private Kaggle research-input dataset at default `/kaggle/input/datasets/procton/m8b-research-inputs` (`M8B_RESEARCH_INPUT_ROOT` override), with exact sizes and pinned SHA-256 verified before use and loud failure on missing/corrupted/modified files. Exact manifest: `reports/m8b_research_input_dataset_manifest.json`.
+- **Dedicated stage notebooks:** `m8b_gpu_foundation_screening.ipynb` is Stage B only (`run_stage_b_screening_phase`); Stage C and Stage D run in separate `m8b_gpu_stage_c_validation.ipynb` (`run_stage_c_validation_phase`) and `m8b_gpu_stage_d_robustness.ipynb` (`run_stage_d_robustness_phase`) with explicit authorization gates preserved. Generator enforces serialized UTF-8 size <=900,000 bytes, reports code-source vs serialized size separately, remains deterministic and emits no outputs/execution counts; `CONFIG_FILE_SHA256` is defined from verified configuration contents before all export references.
+- **Preserved preflight evidence:** locked configuration SHA-256, runtime profile, frozen M3 fingerprints, checkpoint pins, scientific configurations and eligibility gates are unchanged; existing Stage A preflight bundle `34e4b3c0469c274f700e6339ea12b21abf967a5171da83b6384b94e32da5261a` remains accepted by the unchanged gate without requiring Stage A rerun solely for packaging. See `reports/M8B_1d_2_kaggle_kernel_size_hotfix.md`.
+
 ## 5. Exact Owner Kaggle execution instructions
 
 ### 5.1 Dependencies and data/model attachments (unchanged from M8B.1b/1c)
 
-1. Use a private Kaggle notebook with a GPU runtime (NVIDIA Tesla T4 compatible; >=16 GiB recommended for Mitra; estimate unverified), internet disabled, and attach competition training data at exact `/kaggle/input/competitions/novartis-breastcancer` (local override `M8B_DATA_ROOT`).
+1. Use a private Kaggle notebook with a GPU runtime (NVIDIA Tesla T4 compatible; >=16 GiB recommended for Mitra; estimate unverified), internet disabled, and attach competition training data at exact `/kaggle/input/competitions/novartis-breastcancer` (local override `M8B_DATA_ROOT`). Also attach the private research metadata dataset at `/kaggle/input/datasets/procton/m8b-research-inputs` (override `M8B_RESEARCH_INPUT_ROOT`); exact six-file preparation directory is `kaggle_datasets/m8b-research-inputs` and manifest `reports/m8b_research_input_dataset_manifest.json` (never add raw patient data, identifiers, model weights or source code).
 2. **Do not replace/upgrade native Kaggle packages.** Verify native Python 3.13 has `numpy==2.1.3`, `pandas==2.3.3`, `scipy==1.16.3`, `scikit-learn==1.6.1`, `torch==2.11.0+cu130`. In Kaggle Notebook Settings -> Install dependencies configure only:
 
 ```text
@@ -114,15 +121,15 @@ novartis-pfs m8b-import-results \
 
 ### 5.3 Run Stage B accelerated screening
 
-1. Open `notebooks/research/m8b_gpu_foundation_screening.ipynb` privately; attach/retain the newly generated Stage A bundle and `.sha256` (set `M8B_PREFLIGHT_BUNDLE_PATH`/`M8B_PREFLIGHT_CHECKSUM_PATH` if not at `/kaggle/working/m8b_results/m8b_preflight_results.json(.sha256)`). Use a clean results directory for current-profile checkpoints (`/kaggle/working/m8b_results/checkpoints`).
-2. Keep default phase `stage_b_screen`. Optionally set `M8B_CANDIDATE_IDS` to a comma-separated subset of eligible candidate IDs (for example the first eligible TabICLv2 candidate) for focused execution; any requested ineligible ID fails loudly. With default all selections, eligible candidates proceed in priority order while unverified/failed ones are skipped (`SKIPPED`) and never executed.
+1. Open the dedicated Stage B notebook `notebooks/research/m8b_gpu_foundation_screening.ipynb` privately with research-input and approved-model datasets attached; attach/retain the Stage A bundle and `.sha256` (set `M8B_PREFLIGHT_BUNDLE_PATH`/`M8B_PREFLIGHT_CHECKSUM_PATH` if not at `/kaggle/working/m8b_results/m8b_preflight_results.json(.sha256)`). Existing bundle `34e4b3c0469c274f700e6339ea12b21abf967a5171da83b6384b94e32da5261a` remains valid; no Stage A rerun is required for packaging. Use a clean results directory for current-profile checkpoints (`/kaggle/working/m8b_results/checkpoints`).
+2. This notebook executes Stage B only (`stage_b_screen`; no phase selector). Optionally set `M8B_CANDIDATE_IDS` to a comma-separated subset of eligible candidate IDs (for example the first eligible TabICLv2 candidate) for focused execution; any requested ineligible ID fails loudly. With default all selections, eligible candidates proceed in priority order while unverified/failed ones are skipped (`SKIPPED`) and never executed.
 3. For each eligible candidate the first frozen fold `(2027,0)` is executed first, checkpointed with resource telemetry, progress JSON written under `/kaggle/working/m8b_results/checkpoints/progress/stage_b_screen/`, runtime feasibility assessed, then remaining folds `(2027,1-4)` continue. If the wall budget stops execution, status is `RESUMABLE_BUDGET_STOP`; rerun in the same working directory to resume completed folds. Inspect `first_fold_runtime_feasibility` and measured timing/memory.
 4. Download `/kaggle/working/m8b_results/m8b_research_results_stage_b_screen.json` + `.sha256`; run the local import command with `--bundle`/`--checksum` for Stage B. Keep checkpoints private and return aggregate bundle for Architect review.
 
 ### 5.4 Stage C/D (only after explicit authorization following Stage B review)
 
-1. Stage C requires `M8B_STAGE_C_AUTHORIZED=1` and non-empty `M8B_AUTHORIZATION_REFERENCE`; set phase `stage_c_validation`, reuse valid 2027 checkpoints, run remaining folds, return bundle for review.
-2. Stage D requires `M8B_STAGE_D_AUTHORIZED=1` and non-empty `M8B_AUTHORIZATION_REFERENCE`, complete Stage C clean checkpoints, phase `stage_d_robustness`; deterministic single-fitted-state refit verification and 13 frozen stress scenarios unchanged.
+1. Stage C requires `M8B_STAGE_C_AUTHORIZED=1` and non-empty `M8B_AUTHORIZATION_REFERENCE`; open the dedicated `notebooks/research/m8b_gpu_stage_c_validation.ipynb` in the same private results directory, reuse valid 2027 checkpoints, run remaining folds, return bundle for review.
+2. Stage D requires `M8B_STAGE_D_AUTHORIZED=1` and non-empty `M8B_AUTHORIZATION_REFERENCE`, complete Stage C clean checkpoints, and uses the dedicated `notebooks/research/m8b_gpu_stage_d_robustness.ipynb`; deterministic single-fitted-state refit verification and 13 frozen stress scenarios unchanged.
 
 ## 6. Realistic remaining limitations
 
@@ -138,15 +145,20 @@ novartis-pfs m8b-import-results \
 | Artifact | SHA-256 |
 |---|---|
 | `configs/m8b_gpu_research.json` | `b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8` |
-| `notebooks/research/m8b_gpu_foundation_screening.ipynb` | `f287ccd598600e60bf24dea921674f54c438a00e4c3423c977475caa7675271b` |
-| `notebooks/research/m8b_gpu_preflight.ipynb` | `2adec7a505acfa36a0058e1dcb5d0049a13caaa875253b895fab861e9182afe1` |
+| `notebooks/research/m8b_gpu_foundation_screening.ipynb` | `4fe26b2033d9a6cebba786c798efda7849c7545a976b006242f577b3769a2264` |
+| `notebooks/research/m8b_gpu_preflight.ipynb` | `cd7efeff1f43d1146afc4542aef5a4b6528e1af6475883e145a61daf267663e3` |
+| `notebooks/research/m8b_gpu_stage_c_validation.ipynb` | `fd85b6d89a42bc8fbd06700309678719f2c577bc7d4d5ba4b7f884b410c3b258` |
+| `notebooks/research/m8b_gpu_stage_d_robustness.ipynb` | `2affee58a5bb0f1b660525ac74f05ef3c0d5ff5b9071488b53f61df313b75736` |
 | `reports/M8B_1b_kaggle_native_runtime_alignment.md` | `7ff63c94decdd9fe237b0028161db8f4b2d2219597cc3547e363eaf85f4deef5` |
 | `reports/M8B_1c_model_asset_resolution.md` | `099b99394258c4ceef97b22a94d49796caabe7101ee40b8cc8802f3cc0e566a5` |
 | `reports/m8b_gpu_dependency_manifest.json` | `b54aa4fa8ae53246c4236c4d9a07965173785815102cb683bb87a2dfe3058435` |
-| `reports/m8b_gpu_foundation_screening_notebook_provenance.json` | `13ada46e6d30c11a599e4d056911414e091aff1b6ae7b688d55148508138d664` |
-| `reports/m8b_gpu_preflight_notebook_provenance.json` | `fcb0816e370d8ad5149fb0afe6deef22440d38b840941c7f8cfc7c1f63aa337e` |
+| `reports/m8b_gpu_foundation_screening_notebook_provenance.json` | `ef277f77e5901a2b026dffa17b058b0a9d1469337c07f34968a85219c097978a` |
+| `reports/m8b_gpu_preflight_notebook_provenance.json` | `8f1fd3b2674095552a3468a26fdaa3a60ca5e05de683de8cf5d3346bd14cdacd` |
+| `reports/m8b_gpu_stage_c_validation_notebook_provenance.json` | `c030be9ca28a9e3cdf08105a94088402814d6943fac58c8ac37519fb4952e8a8` |
+| `reports/m8b_gpu_stage_d_robustness_notebook_provenance.json` | `81e10e0884fe089c383da6bc7621ffbd6f8248785ebf78e39f2bd5613f432812` |
 | `reports/m8b_kaggle_input_manifest.json` | `9724846da8e6ed27b9869dd6512c6b9286fc79c9977989581a7bd657d42643f0` |
 | `reports/m8b_model_provenance_registry.json` | `023382c556e101ac8d182a0b145395cbe2c180760cc1f60f067e23b20dffbeea` |
+| `reports/m8b_research_input_dataset_manifest.json` | `9feceb7bd9ece8c8e06f1d97d35cdcd719e7259a8938ffae3afb29bcc4907d5f` |
 
 ## 8. Recommended next action
 
