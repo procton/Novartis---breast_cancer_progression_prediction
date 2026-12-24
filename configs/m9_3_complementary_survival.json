@@ -1,0 +1,1589 @@
+{
+  "assessment_criteria": {
+    "close_branch_if_no_candidate_passes": true,
+    "distinguish_standalone_vs_ensemble_contribution": true,
+    "engineering_screening_thresholds_not_statistical_guarantees": true,
+    "improvement_vs_m9_1_w10_definition": "descriptive paired clean/frozen/schedule/pseudo-domain deltas and bootstrap comparisons for all 26 rows; distinct from screening vs K03; no retrospective M9.1 promotion.",
+    "operational_contradiction_definition": "Route B requires schedule mean stress delta vs K03 >= -0.002 and mean eligible clinical pseudo-domain C-index delta vs K03 >= -0.003; no material contradictory pattern if predeclared bounds satisfied and full per-scenario/domain results reported.",
+    "reference_rows_context_only": [
+      "REF_K03",
+      "REF_M9_1_W10"
+    ],
+    "report_improvement_vs_m9_1_w10": true,
+    "route_a_clean_improvement": {
+      "clean_delta_vs_k03_min": 0.003,
+      "mean_frozen_stress_delta_vs_k03_min": -0.002,
+      "worst_frozen_stress_delta_vs_k03_min": -0.002
+    },
+    "route_b_robustness_improvement": {
+      "clean_delta_vs_k03_min": -0.002,
+      "mean_eligible_within_domain_delta_vs_k03_min": -0.003,
+      "mean_frozen_stress_delta_vs_k03_min": 0.0,
+      "mean_schedule_stress_delta_vs_k03_min": -0.002,
+      "worst_frozen_stress_delta_vs_k03_min": 0.005
+    },
+    "same_development_partition_previous_selection_note": "Exploratory development evidence only; the 974-patient development partition has supported prior model-selection decisions; accumulated model-selection uncertainty is acknowledged.",
+    "screening_eligible_roles": [
+      "standalone_native_component",
+      "complementary_ensemble_candidate"
+    ],
+    "statistical_significance_claim_prohibited_when_ci_includes_zero": true
+  },
+  "bootstrap": {
+    "ensemble_minus_standalone_comparisons": [
+      [
+        "M9_3_A15_CPU_CATBOOST_COX_COMPACT",
+        "CPU_CATBOOST_COX_COMPACT"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_COX_TRANSFER",
+        "CPU_CATBOOST_COX_TRANSFER"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_AFT_COMPACT",
+        "CPU_CATBOOST_AFT_COMPACT"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_AFT_TRANSFER",
+        "CPU_CATBOOST_AFT_TRANSFER"
+      ],
+      [
+        "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT"
+      ],
+      [
+        "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER"
+      ],
+      [
+        "M9_3_A15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT"
+      ],
+      [
+        "M9_3_A15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_COX_COMPACT",
+        "CPU_CATBOOST_COX_COMPACT"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_COX_TRANSFER",
+        "CPU_CATBOOST_COX_TRANSFER"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_AFT_COMPACT",
+        "CPU_CATBOOST_AFT_COMPACT"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_AFT_TRANSFER",
+        "CPU_CATBOOST_AFT_TRANSFER"
+      ],
+      [
+        "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT"
+      ],
+      [
+        "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER"
+      ],
+      [
+        "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT"
+      ],
+      [
+        "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+      ]
+    ],
+    "n_resamples": 2000,
+    "note": "Paired patient-level bootstrap fixed OOF common weights across all 26 panel rows and repeats; frequencies are not posterior probabilities; no significance claim when CI includes zero.",
+    "panel_comparisons_vs_k03": [
+      [
+        "REF_M9_1_W10",
+        "REF_K03"
+      ],
+      [
+        "CPU_CATBOOST_COX_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "CPU_CATBOOST_COX_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "CPU_CATBOOST_AFT_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "CPU_CATBOOST_AFT_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_COX_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_COX_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_COX_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_COX_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_AFT_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_AFT_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_AFT_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_AFT_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "M9_3_A15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "REF_K03"
+      ],
+      [
+        "M9_3_A15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "REF_K03"
+      ],
+      [
+        "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "REF_K03"
+      ]
+    ],
+    "panel_comparisons_vs_m9_1_w10": [
+      [
+        "REF_K03",
+        "REF_M9_1_W10"
+      ],
+      [
+        "CPU_CATBOOST_COX_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "CPU_CATBOOST_COX_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "CPU_CATBOOST_AFT_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "CPU_CATBOOST_AFT_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_COX_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_COX_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_COX_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_COX_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_AFT_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_AFT_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_A15_CPU_CATBOOST_AFT_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_B15_CPU_CATBOOST_AFT_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_A15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_A15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "REF_M9_1_W10"
+      ],
+      [
+        "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "REF_M9_1_W10"
+      ]
+    ],
+    "primary_reference": "REF_K03",
+    "secondary_reference": "REF_M9_1_W10",
+    "seed": 3201
+  },
+  "data_root": "data",
+  "date": "2026-12-24",
+  "expected_deliverables": {
+    "adapter_verification": "reports/m9_3_adapter_verification.json",
+    "candidate_comparison_csv": "reports/m9_3_candidate_comparison.csv",
+    "complementarity": "reports/m9_3_complementarity.json",
+    "config": "configs/m9_3_complementary_survival.json",
+    "cv_results": "reports/m9_3_cv_results.json",
+    "paired_comparisons": "reports/m9_3_paired_comparisons.json",
+    "report_markdown": "reports/M9_3_complementary_survival_models.md",
+    "robustness_results": "reports/m9_3_robustness_results.json",
+    "runtime_resources": "reports/m9_3_runtime_resources.json",
+    "schedule_robustness": "reports/m9_3_schedule_robustness.json"
+  },
+  "feature_representations": {
+    "compact_encoded": {
+      "acquisition_restricted": true,
+      "blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "description": "Accepted K02/K03 compact clinical baseline + ECOG representation with training-only preprocessing.",
+      "feature_space": null,
+      "kind": "m5_encoded",
+      "policy": "clinical_value_focused",
+      "raw_feature_count": 30
+    },
+    "transfer_encoded": {
+      "acquisition_restricted": true,
+      "blocks": null,
+      "description": "Accepted M5/M7 acquisition-restricted transfer representation with training-only preprocessing.",
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "kind": "m5_encoded",
+      "policy": "clinical_value_focused",
+      "raw_feature_count": 146
+    }
+  },
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "confirmation_partition_sha256": "d91d2c9d56883419ff0a9f81347608498a57df15bb07ec946a118b62ed40dc5e",
+    "confirmation_partition_size": 172,
+    "confirmation_partition_untouched": true,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_partition_size": 974,
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m5_manifest_path": "reports/m5_feature_space_manifest.json",
+    "m5_manifest_sha256": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+    "robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d"
+  },
+  "integrity_requirements": {
+    "committed_reports_aggregate_only_no_patient_ids": true,
+    "confirmation_partition_untouched": true,
+    "do_not_modify_main_accepted_environment": true,
+    "no_confirmation_evaluation": true,
+    "no_deployment_promotion": true,
+    "no_full_data_refitting": true,
+    "no_gpu_execution_under_m9_3": true,
+    "no_hidden_test_access": true,
+    "no_independent_model_retraining_for_each_stress_scenario": true,
+    "no_kaggle_notebook_generation": true,
+    "no_kaggle_submission": true,
+    "no_m10_advancement": true,
+    "no_m9_1_threshold_changes": true,
+    "no_masked_code_identification": true,
+    "no_new_hyperparameter_combinations": true,
+    "no_pseudo_labeling": true,
+    "no_public_leaderboard_tuning": true,
+    "no_seed_count_or_weight_search": true,
+    "no_tabicl_retraining": true,
+    "no_transductive_fitting": true,
+    "patient_level_predictions_fitted_states_and_artifacts_only_in_ignored_private_artifacts": true,
+    "preserve_19_raw_csv_files": true,
+    "preserve_existing_isolated_environments": true,
+    "preserve_frozen_m3_development_confirmation_partitions": true,
+    "preserve_k01_k02_k03_configs_notebooks": true,
+    "preserve_m1_m9_2_evidence": true,
+    "preserve_m8a_config_checkpoints_artifacts": true,
+    "preserve_m8b_config_checkpoints_artifacts_smoke_reports": true,
+    "preserved_artifact_sha256": {
+      "configs/k03_calibration.json": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "configs/m3_validation.json": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "configs/m7_domain_generalization.json": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+      "configs/m8a_foundation_models.json": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+      "configs/m8b_gpu_research.json": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
+      "configs/m8c4_temporal_harmonization.json": "23d77c605440dc88b5087f71097a66b0ead585102f92525b4cd14735a300e717",
+      "configs/m8c_clinical_domain_generalization.json": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a",
+      "configs/m9_2_variance_reduction.json": "844c92ae7aabe599899f6a97e6dedd5979c8eea4eda36593bf4453a5068212dd",
+      "configs/m9_ensemble_research.json": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+      "experiments/local/m8a/checkpoints/tabicl-regressor-v2-20260212.ckpt": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+      "notebooks/k03_three_family_ensemble.ipynb": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+      "reports/M9_1_robust_ensemble_research.md": "73bf0215edfe6d3717beb1a3dfe3c513d4185254f771180df66033b429c39fcb",
+      "reports/M9_2_variance_reduced_survival_ensemble.md": "22774f8b9779af3e24de55ec75997eae98cdd8ac8d1b9843bbacf0aab583c089",
+      "reports/k03_fixed_config_cv.json": "d76f329531ffbf1bdd511b07e8664490ec2dfde199dbb5c673713d70ed002e5b",
+      "reports/k03_robustness_results.json": "cfea3b8e8bce864725ecf069c33ed35475dc181686ddd91a9ae080fe37c5e63e",
+      "reports/m3_fold_manifest.json": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+      "reports/m3_robustness_protocol.json": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "reports/m5_feature_space_manifest.json": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+      "reports/m8a_cv_results.json": "f6ff975c10242251d0fb624ea4330b95dae4fd6bfa44756a8ca1b7005ef05f07",
+      "reports/m8a_robustness_results.json": "e2f13d78ebd100a7bda0a3252be5e8098c94a08702f2672a3a0d62c0bb1ece1f",
+      "reports/m8b_cpu_adapter_smoke.json": "5b9ddeda9e47b59b88ce0d1d0d470b2fe15fd94f63b42857f1731b7b0d8db8d7",
+      "reports/m8c4_schedule_robustness.json": "e5c0e19e2ba0b2b63d0fdd766bbfce4991e03d05551341373368cd16367eea06",
+      "reports/m9_2_candidate_comparison.csv": "c73f15f43b678df7cc43fae838670bc82bca479ff0e2f06042d7b298c3ad47e1",
+      "reports/m9_2_complementarity.json": "ebde973c41cf4dfd991bacb301080827597039266b439b5b0d4184b0bb5cc786",
+      "reports/m9_2_component_stability.json": "db211b0a8461d1cc254944793fbfef428f03c5903828459ac60d41a608b48099",
+      "reports/m9_2_cv_results.json": "bb4854af05131b627995b8b9bd00320ad93f1b5c07e540f15b6c708e54c4e8dc",
+      "reports/m9_2_paired_comparisons.json": "3d6a34f73904021db78d40dbbfcc6fbd5616dc651144ce7556f3da524f3b2857",
+      "reports/m9_2_robustness_results.json": "2b1f1cb1f6723aed8e2597477ceeace1e13022f0a3df244ad22492a146531d8d",
+      "reports/m9_2_runtime_resources.json": "c53e253c5ca81e96fba713647d48c3507c9f95976190478208f5d711fd72ec92",
+      "reports/m9_2_schedule_robustness.json": "c87d6a4ce078404f98234150063d240c36a47aca18b16d4049208180552ced51",
+      "reports/m9_candidate_comparison.csv": "062a4505b75d9c6bb888f21686a9b874182935785d6d6bd32cc687abc6b86dab",
+      "reports/m9_complementarity.json": "a8fe02526052985e3ed0dbaa6c27473663db83b516c52bfdf258e27700efb7e4",
+      "reports/m9_component_registry.json": "8c57321c8888a21ce2fc62581cb4cd18326222c0ddabc6c71477f22e85fe564e",
+      "reports/m9_ensemble_cv_results.json": "a2fee9dca3d75b0d50dcb01d32dd742f7b076d6ff0f0de77f164a80bec8af125",
+      "reports/m9_paired_comparisons.json": "4ce85b40db1b8c97d73c52d71a0949510f33cda5365788c094fafc52ebe14671",
+      "reports/m9_reference_normalization.json": "bf4c16c3cfbe4e2785d229072563afd392bb7c18fd567f149f016930c5980592",
+      "reports/m9_robustness_results.json": "7efc2a4ba4e2998d1a6798a35b00e48468249310cdf5cd32df0d874001bc558f",
+      "reports/m9_schedule_robustness.json": "1a0473d3570fabbb641cd1eb72a321d3f55a60f3594555111f842b3afcdab8cf",
+      "src/novartis_pfs/m8b/adapters.py": "5cbdc65744c0a6b74e15542536a2c63087f26926ff977354458ae74ecea12efa",
+      "src/novartis_pfs/m8b/config.py": "15a69d81f161f54e45c4fc3f2674194af37f1c1b17cd1a24caab4c34044f6129",
+      "src/novartis_pfs/m8b/cpu_survival.py": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274"
+    },
+    "use_only_frozen_974_development_partition": true
+  },
+  "k03_reference": {
+    "candidate_id": "ENS_K02_XGBCOX_RANK",
+    "config_path": "configs/k03_calibration.json",
+    "config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+    "expected_clean_primary_c_index": 0.649927529242,
+    "expected_mean_stressed_c_index": 0.647185483631395,
+    "expected_worst_stressed_c_index": 0.6422227588859797,
+    "fixed_cv_path": "reports/k03_fixed_config_cv.json",
+    "fixed_cv_sha256": "d76f329531ffbf1bdd511b07e8664490ec2dfde199dbb5c673713d70ed002e5b",
+    "notebook_path": "notebooks/k03_three_family_ensemble.ipynb",
+    "notebook_sha256": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+    "numerical_parity_tolerance": 1e-12,
+    "robustness_path": "reports/k03_robustness_results.json",
+    "robustness_sha256": "cfea3b8e8bce864725ecf069c33ed35475dc181686ddd91a9ae080fe37c5e63e"
+  },
+  "local_artifacts_root": "artifacts/m9_3",
+  "m8b_cpu_reference": {
+    "accepted_smoke_report_config_note": "Archived accepted M8B.1 CPU smoke report records an earlier M8B config hash; current accepted M8B config SHA is b9972df0... (M8B.1d.2). No CPU candidate definition/implementation changed; M9.3 verifies environment, candidate definitions and fresh synthetic adapter smoke against the accepted report and records any provenance nuance.",
+    "accepted_smoke_report_config_sha256": "c35c425ba8fc22a5b33413b071d41c4c152c2ebe5d0a3611e34dfcfc3193a9ef",
+    "accepted_smoke_report_path": "reports/m8b_cpu_adapter_smoke.json",
+    "accepted_smoke_report_sha256": "5b9ddeda9e47b59b88ce0d1d0d470b2fe15fd94f63b42857f1731b7b0d8db8d7",
+    "adapter_source_paths": [
+      "src/novartis_pfs/m8b/cpu_survival.py",
+      "src/novartis_pfs/m8b/adapters.py",
+      "src/novartis_pfs/m8b/config.py"
+    ],
+    "adapter_source_sha256": {
+      "src/novartis_pfs/m8b/adapters.py": "5cbdc65744c0a6b74e15542536a2c63087f26926ff977354458ae74ecea12efa",
+      "src/novartis_pfs/m8b/config.py": "15a69d81f161f54e45c4fc3f2674194af37f1c1b17cd1a24caab4c34044f6129",
+      "src/novartis_pfs/m8b/cpu_survival.py": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274"
+    },
+    "candidate_entries": [
+      {
+        "candidate_id": "CPU_CATBOOST_COX_COMPACT",
+        "description": "CatBoost native Cox survival objective on acquisition-restricted M5 features; labels signed event time (positive observed event, negative censored time); risk = native Cox margin.",
+        "device": "cpu",
+        "execution_scope": "local_cpu_isolated",
+        "family": "cpu_catboost_cox",
+        "feature_representation": "compact_encoded",
+        "included_in_gpu_notebook": false,
+        "model_config": {
+          "allow_writing_files": false,
+          "depth": 3,
+          "device": "cpu",
+          "iterations": 300,
+          "l2_leaf_reg": 3.0,
+          "learning_rate": 0.05,
+          "random_seed": 0,
+          "risk_conversion": "catboost_cox_native_margin",
+          "thread_count": 4,
+          "verbose": false
+        },
+        "model_kind": "catboost_cox",
+        "primary_risk_conversion": "catboost_cox_native_margin",
+        "priority": 101,
+        "risk_conversions": [
+          "catboost_cox_native_margin"
+        ],
+        "role": "local_cpu_complementary",
+        "stage_b_planned": true,
+        "stage_c_planned": true,
+        "stage_d_planned": false,
+        "target_kind": "native_observed_survival"
+      },
+      {
+        "candidate_id": "CPU_CATBOOST_COX_TRANSFER",
+        "description": "CatBoost native Cox survival objective on acquisition-restricted M5 features; labels signed event time (positive observed event, negative censored time); risk = native Cox margin.",
+        "device": "cpu",
+        "execution_scope": "local_cpu_isolated",
+        "family": "cpu_catboost_cox",
+        "feature_representation": "transfer_encoded",
+        "included_in_gpu_notebook": false,
+        "model_config": {
+          "allow_writing_files": false,
+          "depth": 3,
+          "device": "cpu",
+          "iterations": 300,
+          "l2_leaf_reg": 3.0,
+          "learning_rate": 0.05,
+          "random_seed": 0,
+          "risk_conversion": "catboost_cox_native_margin",
+          "thread_count": 4,
+          "verbose": false
+        },
+        "model_kind": "catboost_cox",
+        "primary_risk_conversion": "catboost_cox_native_margin",
+        "priority": 102,
+        "risk_conversions": [
+          "catboost_cox_native_margin"
+        ],
+        "role": "local_cpu_complementary",
+        "stage_b_planned": true,
+        "stage_c_planned": true,
+        "stage_d_planned": false,
+        "target_kind": "native_observed_survival"
+      },
+      {
+        "candidate_id": "CPU_CATBOOST_AFT_COMPACT",
+        "description": "CatBoost native SurvivalAft objective on acquisition-restricted M5 features; 2D target lower=time, upper=time for events/-1 for right-censoring; risk = negative predicted survival time.",
+        "device": "cpu",
+        "execution_scope": "local_cpu_isolated",
+        "family": "cpu_catboost_aft",
+        "feature_representation": "compact_encoded",
+        "included_in_gpu_notebook": false,
+        "model_config": {
+          "allow_writing_files": false,
+          "depth": 3,
+          "device": "cpu",
+          "iterations": 300,
+          "l2_leaf_reg": 3.0,
+          "learning_rate": 0.05,
+          "loss_dist": "Normal",
+          "loss_scale": 1.0,
+          "random_seed": 0,
+          "risk_conversion": "catboost_survival_aft_negative_predicted_time",
+          "thread_count": 4,
+          "verbose": false
+        },
+        "model_kind": "catboost_survival_aft",
+        "primary_risk_conversion": "catboost_survival_aft_negative_predicted_time",
+        "priority": 103,
+        "risk_conversions": [
+          "catboost_survival_aft_negative_predicted_time"
+        ],
+        "role": "local_cpu_complementary",
+        "stage_b_planned": true,
+        "stage_c_planned": true,
+        "stage_d_planned": false,
+        "target_kind": "native_observed_survival"
+      },
+      {
+        "candidate_id": "CPU_CATBOOST_AFT_TRANSFER",
+        "description": "CatBoost native SurvivalAft objective on acquisition-restricted M5 features; 2D target lower=time, upper=time for events/-1 for right-censoring; risk = negative predicted survival time.",
+        "device": "cpu",
+        "execution_scope": "local_cpu_isolated",
+        "family": "cpu_catboost_aft",
+        "feature_representation": "transfer_encoded",
+        "included_in_gpu_notebook": false,
+        "model_config": {
+          "allow_writing_files": false,
+          "depth": 3,
+          "device": "cpu",
+          "iterations": 300,
+          "l2_leaf_reg": 3.0,
+          "learning_rate": 0.05,
+          "loss_dist": "Normal",
+          "loss_scale": 1.0,
+          "random_seed": 0,
+          "risk_conversion": "catboost_survival_aft_negative_predicted_time",
+          "thread_count": 4,
+          "verbose": false
+        },
+        "model_kind": "catboost_survival_aft",
+        "primary_risk_conversion": "catboost_survival_aft_negative_predicted_time",
+        "priority": 104,
+        "risk_conversions": [
+          "catboost_survival_aft_negative_predicted_time"
+        ],
+        "role": "local_cpu_complementary",
+        "stage_b_planned": true,
+        "stage_c_planned": true,
+        "stage_d_planned": false,
+        "target_kind": "native_observed_survival"
+      },
+      {
+        "candidate_id": "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "description": "scikit-survival RandomSurvivalForest comparator on acquisition-restricted M5 features; native risk score higher = greater risk.",
+        "device": "cpu",
+        "execution_scope": "local_cpu_isolated",
+        "family": "cpu_survival_forest",
+        "feature_representation": "compact_encoded",
+        "included_in_gpu_notebook": false,
+        "model_config": {
+          "device": "cpu",
+          "max_features": "sqrt",
+          "min_samples_leaf": 5,
+          "min_samples_split": 10,
+          "n_estimators": 300,
+          "n_jobs": 4,
+          "random_state": 0,
+          "risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk"
+        },
+        "model_kind": "random_survival_forest",
+        "primary_risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+        "priority": 105,
+        "risk_conversions": [
+          "sksurv_native_risk_score_higher_is_higher_risk"
+        ],
+        "role": "local_cpu_complementary",
+        "stage_b_planned": true,
+        "stage_c_planned": true,
+        "stage_d_planned": false,
+        "target_kind": "native_observed_survival"
+      },
+      {
+        "candidate_id": "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "description": "scikit-survival RandomSurvivalForest comparator on acquisition-restricted M5 features; native risk score higher = greater risk.",
+        "device": "cpu",
+        "execution_scope": "local_cpu_isolated",
+        "family": "cpu_survival_forest",
+        "feature_representation": "transfer_encoded",
+        "included_in_gpu_notebook": false,
+        "model_config": {
+          "device": "cpu",
+          "max_features": "sqrt",
+          "min_samples_leaf": 5,
+          "min_samples_split": 10,
+          "n_estimators": 300,
+          "n_jobs": 4,
+          "random_state": 0,
+          "risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk"
+        },
+        "model_kind": "random_survival_forest",
+        "primary_risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+        "priority": 106,
+        "risk_conversions": [
+          "sksurv_native_risk_score_higher_is_higher_risk"
+        ],
+        "role": "local_cpu_complementary",
+        "stage_b_planned": true,
+        "stage_c_planned": true,
+        "stage_d_planned": false,
+        "target_kind": "native_observed_survival"
+      },
+      {
+        "candidate_id": "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "description": "scikit-survival ExtraSurvivalTrees comparator on acquisition-restricted M5 features; native risk score higher = greater risk.",
+        "device": "cpu",
+        "execution_scope": "local_cpu_isolated",
+        "family": "cpu_survival_forest",
+        "feature_representation": "compact_encoded",
+        "included_in_gpu_notebook": false,
+        "model_config": {
+          "device": "cpu",
+          "max_features": "sqrt",
+          "min_samples_leaf": 5,
+          "min_samples_split": 10,
+          "n_estimators": 300,
+          "n_jobs": 4,
+          "random_state": 0,
+          "risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk"
+        },
+        "model_kind": "extra_survival_trees",
+        "primary_risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+        "priority": 107,
+        "risk_conversions": [
+          "sksurv_native_risk_score_higher_is_higher_risk"
+        ],
+        "role": "local_cpu_complementary",
+        "stage_b_planned": true,
+        "stage_c_planned": true,
+        "stage_d_planned": false,
+        "target_kind": "native_observed_survival"
+      },
+      {
+        "candidate_id": "CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "description": "scikit-survival ExtraSurvivalTrees comparator on acquisition-restricted M5 features; native risk score higher = greater risk.",
+        "device": "cpu",
+        "execution_scope": "local_cpu_isolated",
+        "family": "cpu_survival_forest",
+        "feature_representation": "transfer_encoded",
+        "included_in_gpu_notebook": false,
+        "model_config": {
+          "device": "cpu",
+          "max_features": "sqrt",
+          "min_samples_leaf": 5,
+          "min_samples_split": 10,
+          "n_estimators": 300,
+          "n_jobs": 4,
+          "random_state": 0,
+          "risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk"
+        },
+        "model_kind": "extra_survival_trees",
+        "primary_risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+        "priority": 108,
+        "risk_conversions": [
+          "sksurv_native_risk_score_higher_is_higher_risk"
+        ],
+        "role": "local_cpu_complementary",
+        "stage_b_planned": true,
+        "stage_c_planned": true,
+        "stage_d_planned": false,
+        "target_kind": "native_observed_survival"
+      }
+    ],
+    "candidate_ids": [
+      "CPU_CATBOOST_COX_COMPACT",
+      "CPU_CATBOOST_COX_TRANSFER",
+      "CPU_CATBOOST_AFT_COMPACT",
+      "CPU_CATBOOST_AFT_TRANSFER",
+      "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+      "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+      "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+    ],
+    "config_path": "configs/m8b_gpu_research.json",
+    "config_sha256": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
+    "expected_environment": {
+      "packages": {
+        "catboost": "1.2.10",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "scikit-survival": "0.28.0",
+        "scipy": "1.18.1",
+        "xgboost-cpu": "3.5.0"
+      },
+      "python_version": "3.12.12"
+    },
+    "isolated_venv_python": "experiments/local/m8b/venv_cpu/bin/python",
+    "main_accepted_environment_unchanged": true,
+    "probe_script": "src/novartis_pfs/m9_3/adapter_probe.py",
+    "worker_script": "src/novartis_pfs/m9_3/cpu_worker.py"
+  },
+  "m8c4_schedule_reference": {
+    "config_path": "configs/m8c4_temporal_harmonization.json",
+    "config_sha256": "23d77c605440dc88b5087f71097a66b0ead585102f92525b4cd14735a300e717",
+    "schedule_report_path": "reports/m8c4_schedule_robustness.json",
+    "schedule_report_sha256": "e5c0e19e2ba0b2b63d0fdd766bbfce4991e03d05551341373368cd16367eea06",
+    "schedule_scenarios": [
+      {
+        "description": "Approximate 28-day cadence: retain baseline days <=0 plus at most one existing follow-up observation per patient/table in each of W28/W56/W84 closest to anchor (tie earlier day).",
+        "kind": "cadence_windows",
+        "scenario_id": "SCHED_28D_CADENCE",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "anchor": 28.0,
+            "label": "W28",
+            "lower": 14.0,
+            "upper": 42.0
+          },
+          {
+            "anchor": 56.0,
+            "label": "W56",
+            "lower": 43.0,
+            "upper": 69.0
+          },
+          {
+            "anchor": 84.5,
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "description": "Approximate 56-day cadence: retain baseline days <=0 plus at most one existing follow-up observation per patient/table in early [1,55] anchor 28 and late [56,99] anchor 84 (tie earlier day).",
+        "kind": "cadence_windows",
+        "scenario_id": "SCHED_56D_CADENCE",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "anchor": 28.0,
+            "label": "early",
+            "lower": 1.0,
+            "upper": 55.0
+          },
+          {
+            "anchor": 84.0,
+            "label": "late",
+            "lower": 56.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "description": "Retain baseline <=0 and existing early follow-up observations in W28 [14,42]; remove all other follow-up observations.",
+        "kind": "retain_windows",
+        "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "label": "W28",
+            "lower": 14.0,
+            "upper": 42.0
+          }
+        ]
+      },
+      {
+        "description": "Retain baseline <=0 and existing late follow-up observations in W84 [70,99]; remove all other follow-up observations.",
+        "kind": "retain_windows",
+        "scenario_id": "SCHED_LATE_FOLLOWUP_RETAINED",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "anchor": 50.0,
+        "description": "Retain baseline <=0 plus at most one existing follow-up observation per patient/table (ECOG, VS, QS1, QS2 treated as table-modalities) across days 1-99 closest to day 50 (tie earlier day).",
+        "kind": "one_followup",
+        "scenario_id": "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ]
+      },
+      {
+        "description": "Remove all existing observations in late window W84 [70,99]; retain baseline <=0 and follow-up days 1-69.",
+        "kind": "remove_window",
+        "remove_windows": [
+          {
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ],
+        "scenario_id": "SCHED_MISSING_LATE_FOLLOWUP",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ]
+      },
+      {
+        "description": "Remove all QS1 and QS2 observations (including baseline and follow-up); leave ECOG and VS untouched.",
+        "kind": "complete_qol_dropout",
+        "scenario_id": "SCHED_COMPLETE_QOL_DROPOUT",
+        "tables": [
+          "QS1",
+          "QS2"
+        ]
+      }
+    ],
+    "schedule_version": "m8c4-schedule-stress-v1"
+  },
+  "m8c_clinical_pseudo_domain_reference": {
+    "config_path": "configs/m8c_clinical_domain_generalization.json",
+    "config_sha256": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a",
+    "section": "clinical_pseudo_domains"
+  },
+  "m9_1_reference": {
+    "artifact_root": "artifacts/m9_1",
+    "config_path": "configs/m9_ensemble_research.json",
+    "config_sha256": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+    "expected_m9_1_w10_clean_primary_c_index": 0.651638516494,
+    "expected_m9_1_w10_mean_frozen_primary_c_index": 0.648559823,
+    "expected_m9_1_w10_worst_frozen_primary_c_index": 0.643065125,
+    "expected_t730_normalized_clean_primary_c_index": 0.642519950438,
+    "reference_numerical_tolerance": 1e-12,
+    "report_hashes": {
+      "reports/M9_1_robust_ensemble_research.md": "73bf0215edfe6d3717beb1a3dfe3c513d4185254f771180df66033b429c39fcb",
+      "reports/m9_candidate_comparison.csv": "062a4505b75d9c6bb888f21686a9b874182935785d6d6bd32cc687abc6b86dab",
+      "reports/m9_complementarity.json": "a8fe02526052985e3ed0dbaa6c27473663db83b516c52bfdf258e27700efb7e4",
+      "reports/m9_component_registry.json": "8c57321c8888a21ce2fc62581cb4cd18326222c0ddabc6c71477f22e85fe564e",
+      "reports/m9_ensemble_cv_results.json": "a2fee9dca3d75b0d50dcb01d32dd742f7b076d6ff0f0de77f164a80bec8af125",
+      "reports/m9_paired_comparisons.json": "4ce85b40db1b8c97d73c52d71a0949510f33cda5365788c094fafc52ebe14671",
+      "reports/m9_reference_normalization.json": "bf4c16c3cfbe4e2785d229072563afd392bb7c18fd567f149f016930c5980592",
+      "reports/m9_robustness_results.json": "7efc2a4ba4e2998d1a6798a35b00e48468249310cdf5cd32df0d874001bc558f",
+      "reports/m9_schedule_robustness.json": "1a0473d3570fabbb641cd1eb72a321d3f55a60f3594555111f842b3afcdab8cf"
+    },
+    "reuse_checksum_verified_t730_artifacts_without_retraining": true
+  },
+  "m9_2_reference": {
+    "artifact_root": "artifacts/m9_2",
+    "config_path": "configs/m9_2_variance_reduction.json",
+    "config_sha256": "844c92ae7aabe599899f6a97e6dedd5979c8eea4eda36593bf4453a5068212dd",
+    "fold_artifact_reconstruction_role": "M9.3 Stage A loads checksum-verified M9.2 fold artifacts (config/fold/split/member/npz fingerprints) for exact K03, M9.1 W10 and T730 clean/stress predictions and fold scores; no M9.2 member models are refit.",
+    "reference_numerical_tolerance": 1e-12,
+    "report_hashes": {
+      "reports/M9_2_variance_reduced_survival_ensemble.md": "22774f8b9779af3e24de55ec75997eae98cdd8ac8d1b9843bbacf0aab583c089",
+      "reports/m9_2_candidate_comparison.csv": "c73f15f43b678df7cc43fae838670bc82bca479ff0e2f06042d7b298c3ad47e1",
+      "reports/m9_2_complementarity.json": "ebde973c41cf4dfd991bacb301080827597039266b439b5b0d4184b0bb5cc786",
+      "reports/m9_2_component_stability.json": "db211b0a8461d1cc254944793fbfef428f03c5903828459ac60d41a608b48099",
+      "reports/m9_2_cv_results.json": "bb4854af05131b627995b8b9bd00320ad93f1b5c07e540f15b6c708e54c4e8dc",
+      "reports/m9_2_paired_comparisons.json": "3d6a34f73904021db78d40dbbfcc6fbd5616dc651144ce7556f3da524f3b2857",
+      "reports/m9_2_robustness_results.json": "2b1f1cb1f6723aed8e2597477ceeace1e13022f0a3df244ad22492a146531d8d",
+      "reports/m9_2_runtime_resources.json": "c53e253c5ca81e96fba713647d48c3507c9f95976190478208f5d711fd72ec92",
+      "reports/m9_2_schedule_robustness.json": "c87d6a4ce078404f98234150063d240c36a47aca18b16d4049208180552ced51"
+    }
+  },
+  "milestone": "M9.3",
+  "mission": "Bounded complementary native survival-model research evaluating exactly the eight accepted M8B CPU CatBoost/RSF/ExtraTrees candidates on frozen 974-patient development folds and their fixed 15% K03 or 75/10/15 K03-T730-K03 complementary ensembles; no new hyperparameters, seeds, weights, promotion or confirmation access.",
+  "normalization_protocol": {
+    "applied_to": "clean and all 20 stress validation predictions using the same frozen per-candidate per-fold reference",
+    "combined_ensemble_formula_arithmetic_preserves_component_ties": true,
+    "fitted_exclusively_on_outer_training_partition_reference_predictions": true,
+    "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+    "k03_normalization_preserved_from_accepted_artifacts": true,
+    "method": "training_reference_empirical_cdf_midrank",
+    "no_second_normalization_of_combined_k03": true,
+    "reference_source": "for each candidate and outer fold, predictions of the fitted model on its complete outer-training partition; no validation/test distribution used",
+    "t730_reused_from_verified_m9_1_m9_2_artifacts": true
+  },
+  "owner_reported_external_evaluation": {
+    "K03_public_leaderboard_rank": 2068,
+    "K03_public_score": 0.7,
+    "note": "Owner-reported public leaderboard values are supplementary external evidence only; never used for tuning or optimization; no decomposition into hidden trial/registry component scores inferred.",
+    "status": "supplementary_external_evidence_only_not_tuning_oracle"
+  },
+  "panel_candidates": [
+    {
+      "candidate_id": "REF_K03",
+      "candidate_type": "reference_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 1.0,
+        "T730": 0.0
+      },
+      "description": "Unchanged accepted K03 ENS_K02_XGBCOX_RANK normalized ensemble.",
+      "formula": "K03",
+      "role": "reference",
+      "screening_eligible": false
+    },
+    {
+      "candidate_id": "REF_M9_1_W10",
+      "candidate_type": "reference_m9_1_candidate",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.9,
+        "T730": 0.1
+      },
+      "description": "Accepted M9.1 fixed 10% normalized TabICLv2 RMST730 ensemble reference.",
+      "formula": "0.90 * K03 + 0.10 * T730",
+      "role": "reference",
+      "screening_eligible": false
+    },
+    {
+      "candidate_id": "CPU_CATBOOST_COX_COMPACT",
+      "candidate_type": "native_survival_component",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 1.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.0,
+        "T730": 0.0
+      },
+      "description": "Standalone accepted M8B CPU native survival candidate CPU_CATBOOST_COX_COMPACT (catboost_cox, compact_encoded); normalized by its own outer-training ECDF reference.",
+      "formula": "P_(CPU_CATBOOST_COX_COMPACT)",
+      "role": "standalone_native_component",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "CPU_CATBOOST_COX_TRANSFER",
+      "candidate_type": "native_survival_component",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 1.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.0,
+        "T730": 0.0
+      },
+      "description": "Standalone accepted M8B CPU native survival candidate CPU_CATBOOST_COX_TRANSFER (catboost_cox, transfer_encoded); normalized by its own outer-training ECDF reference.",
+      "formula": "P_(CPU_CATBOOST_COX_TRANSFER)",
+      "role": "standalone_native_component",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "CPU_CATBOOST_AFT_COMPACT",
+      "candidate_type": "native_survival_component",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 1.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.0,
+        "T730": 0.0
+      },
+      "description": "Standalone accepted M8B CPU native survival candidate CPU_CATBOOST_AFT_COMPACT (catboost_survival_aft, compact_encoded); normalized by its own outer-training ECDF reference.",
+      "formula": "P_(CPU_CATBOOST_AFT_COMPACT)",
+      "role": "standalone_native_component",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "CPU_CATBOOST_AFT_TRANSFER",
+      "candidate_type": "native_survival_component",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 1.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.0,
+        "T730": 0.0
+      },
+      "description": "Standalone accepted M8B CPU native survival candidate CPU_CATBOOST_AFT_TRANSFER (catboost_survival_aft, transfer_encoded); normalized by its own outer-training ECDF reference.",
+      "formula": "P_(CPU_CATBOOST_AFT_TRANSFER)",
+      "role": "standalone_native_component",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "candidate_type": "native_survival_component",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 1.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.0,
+        "T730": 0.0
+      },
+      "description": "Standalone accepted M8B CPU native survival candidate CPU_RANDOM_SURVIVAL_FOREST_COMPACT (random_survival_forest, compact_encoded); normalized by its own outer-training ECDF reference.",
+      "formula": "P_(CPU_RANDOM_SURVIVAL_FOREST_COMPACT)",
+      "role": "standalone_native_component",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+      "candidate_type": "native_survival_component",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 1.0,
+        "K03": 0.0,
+        "T730": 0.0
+      },
+      "description": "Standalone accepted M8B CPU native survival candidate CPU_RANDOM_SURVIVAL_FOREST_TRANSFER (random_survival_forest, transfer_encoded); normalized by its own outer-training ECDF reference.",
+      "formula": "P_(CPU_RANDOM_SURVIVAL_FOREST_TRANSFER)",
+      "role": "standalone_native_component",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+      "candidate_type": "native_survival_component",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 1.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.0,
+        "T730": 0.0
+      },
+      "description": "Standalone accepted M8B CPU native survival candidate CPU_EXTRA_SURVIVAL_TREES_COMPACT (extra_survival_trees, compact_encoded); normalized by its own outer-training ECDF reference.",
+      "formula": "P_(CPU_EXTRA_SURVIVAL_TREES_COMPACT)",
+      "role": "standalone_native_component",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+      "candidate_type": "native_survival_component",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 1.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.0,
+        "T730": 0.0
+      },
+      "description": "Standalone accepted M8B CPU native survival candidate CPU_EXTRA_SURVIVAL_TREES_TRANSFER (extra_survival_trees, transfer_encoded); normalized by its own outer-training ECDF reference.",
+      "formula": "P_(CPU_EXTRA_SURVIVAL_TREES_TRANSFER)",
+      "role": "standalone_native_component",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_A15_CPU_CATBOOST_COX_COMPACT",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.15,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.85,
+        "T730": 0.0
+      },
+      "description": "Fixed native complementary ensemble Variant A: 85% K03 + 15% normalized CPU_CATBOOST_COX_COMPACT.",
+      "formula": "0.85 * K03 + 0.15 * CPU_CATBOOST_COX_COMPACT",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_B15_CPU_CATBOOST_COX_COMPACT",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.15,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.75,
+        "T730": 0.1
+      },
+      "description": "Fixed native and foundation complementary ensemble Variant B: 75% K03 + 10% normalized TabICLv2 RMST730 + 15% normalized CPU_CATBOOST_COX_COMPACT.",
+      "formula": "0.75 * K03 + 0.10 * T730 + 0.15 * CPU_CATBOOST_COX_COMPACT",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_A15_CPU_CATBOOST_COX_TRANSFER",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.15,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.85,
+        "T730": 0.0
+      },
+      "description": "Fixed native complementary ensemble Variant A: 85% K03 + 15% normalized CPU_CATBOOST_COX_TRANSFER.",
+      "formula": "0.85 * K03 + 0.15 * CPU_CATBOOST_COX_TRANSFER",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_B15_CPU_CATBOOST_COX_TRANSFER",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.15,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.75,
+        "T730": 0.1
+      },
+      "description": "Fixed native and foundation complementary ensemble Variant B: 75% K03 + 10% normalized TabICLv2 RMST730 + 15% normalized CPU_CATBOOST_COX_TRANSFER.",
+      "formula": "0.75 * K03 + 0.10 * T730 + 0.15 * CPU_CATBOOST_COX_TRANSFER",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_A15_CPU_CATBOOST_AFT_COMPACT",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.15,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.85,
+        "T730": 0.0
+      },
+      "description": "Fixed native complementary ensemble Variant A: 85% K03 + 15% normalized CPU_CATBOOST_AFT_COMPACT.",
+      "formula": "0.85 * K03 + 0.15 * CPU_CATBOOST_AFT_COMPACT",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_B15_CPU_CATBOOST_AFT_COMPACT",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.15,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.75,
+        "T730": 0.1
+      },
+      "description": "Fixed native and foundation complementary ensemble Variant B: 75% K03 + 10% normalized TabICLv2 RMST730 + 15% normalized CPU_CATBOOST_AFT_COMPACT.",
+      "formula": "0.75 * K03 + 0.10 * T730 + 0.15 * CPU_CATBOOST_AFT_COMPACT",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_A15_CPU_CATBOOST_AFT_TRANSFER",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.15,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.85,
+        "T730": 0.0
+      },
+      "description": "Fixed native complementary ensemble Variant A: 85% K03 + 15% normalized CPU_CATBOOST_AFT_TRANSFER.",
+      "formula": "0.85 * K03 + 0.15 * CPU_CATBOOST_AFT_TRANSFER",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_B15_CPU_CATBOOST_AFT_TRANSFER",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.15,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.75,
+        "T730": 0.1
+      },
+      "description": "Fixed native and foundation complementary ensemble Variant B: 75% K03 + 10% normalized TabICLv2 RMST730 + 15% normalized CPU_CATBOOST_AFT_TRANSFER.",
+      "formula": "0.75 * K03 + 0.10 * T730 + 0.15 * CPU_CATBOOST_AFT_TRANSFER",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.15,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.85,
+        "T730": 0.0
+      },
+      "description": "Fixed native complementary ensemble Variant A: 85% K03 + 15% normalized CPU_RANDOM_SURVIVAL_FOREST_COMPACT.",
+      "formula": "0.85 * K03 + 0.15 * CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.15,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.75,
+        "T730": 0.1
+      },
+      "description": "Fixed native and foundation complementary ensemble Variant B: 75% K03 + 10% normalized TabICLv2 RMST730 + 15% normalized CPU_RANDOM_SURVIVAL_FOREST_COMPACT.",
+      "formula": "0.75 * K03 + 0.10 * T730 + 0.15 * CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.15,
+        "K03": 0.85,
+        "T730": 0.0
+      },
+      "description": "Fixed native complementary ensemble Variant A: 85% K03 + 15% normalized CPU_RANDOM_SURVIVAL_FOREST_TRANSFER.",
+      "formula": "0.85 * K03 + 0.15 * CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.15,
+        "K03": 0.75,
+        "T730": 0.1
+      },
+      "description": "Fixed native and foundation complementary ensemble Variant B: 75% K03 + 10% normalized TabICLv2 RMST730 + 15% normalized CPU_RANDOM_SURVIVAL_FOREST_TRANSFER.",
+      "formula": "0.75 * K03 + 0.10 * T730 + 0.15 * CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_A15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.15,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.85,
+        "T730": 0.0
+      },
+      "description": "Fixed native complementary ensemble Variant A: 85% K03 + 15% normalized CPU_EXTRA_SURVIVAL_TREES_COMPACT.",
+      "formula": "0.85 * K03 + 0.15 * CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.15,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.75,
+        "T730": 0.1
+      },
+      "description": "Fixed native and foundation complementary ensemble Variant B: 75% K03 + 10% normalized TabICLv2 RMST730 + 15% normalized CPU_EXTRA_SURVIVAL_TREES_COMPACT.",
+      "formula": "0.75 * K03 + 0.10 * T730 + 0.15 * CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_A15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.15,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.85,
+        "T730": 0.0
+      },
+      "description": "Fixed native complementary ensemble Variant A: 85% K03 + 15% normalized CPU_EXTRA_SURVIVAL_TREES_TRANSFER.",
+      "formula": "0.85 * K03 + 0.15 * CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    },
+    {
+      "candidate_id": "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+      "candidate_type": "fixed_complementary_ensemble",
+      "component_weights": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.0,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.0,
+        "CPU_CATBOOST_COX_COMPACT": 0.0,
+        "CPU_CATBOOST_COX_TRANSFER": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 0.0,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 0.15,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 0.0,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 0.0,
+        "K03": 0.75,
+        "T730": 0.1
+      },
+      "description": "Fixed native and foundation complementary ensemble Variant B: 75% K03 + 10% normalized TabICLv2 RMST730 + 15% normalized CPU_EXTRA_SURVIVAL_TREES_TRANSFER.",
+      "formula": "0.75 * K03 + 0.10 * T730 + 0.15 * CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+      "role": "complementary_ensemble_candidate",
+      "screening_eligible": true
+    }
+  ],
+  "panel_freezing": {
+    "allowed_panel_size": 26,
+    "fixed_before_execution": true,
+    "n_ensemble_candidate_rows": 16,
+    "n_reference_rows": 2,
+    "n_standalone_component_rows": 8,
+    "no_adaptive_optimization": true,
+    "no_additional_weights": true,
+    "no_public_leaderboard_optimization": true,
+    "no_renormalization_of_combined_scores": true,
+    "no_seed_search": true,
+    "no_stacking": true,
+    "no_subgroup_routing": true,
+    "variant_a_formula": "0.85 * K03 + 0.15 * P_i",
+    "variant_b_formula": "0.75 * K03 + 0.10 * T730 + 0.15 * P_i"
+  },
+  "preprocessing": {
+    "constant_tolerance": 1e-12,
+    "min_encoded_support": 5,
+    "min_raw_support": 5,
+    "policy": "clinical_value_focused",
+    "scale": true,
+    "version": "m5-preprocessing-v1",
+    "winsorize_quantiles": null
+  },
+  "robustness": {
+    "clean_fitted_pipeline_reused_across_all_scenarios": true,
+    "ensemble_weights_unchanged": true,
+    "fit_once_per_outer_fold_reuse_same_fitted_state_all_scenarios": true,
+    "fitted_preprocessing_unchanged": true,
+    "frozen_scenarios": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "no_independent_retraining_per_stress_scenario": true,
+    "preprocessing_refit_on_stressed_validation": false,
+    "protocol_reference": "reports/m3_robustness_protocol.json",
+    "protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "pseudo_domain_adequacy_rule_source": "accepted M8C clinical pseudo-domain protocol",
+    "reconstruct_k03_and_m9_1_w10_stresses_on_identical_folds": true,
+    "schedule_scenarios": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "schedule_version": "m8c4-schedule-stress-v1",
+    "stress_only_validation_features": true,
+    "training_derived_normalization_references_unchanged": true,
+    "training_outcomes_unchanged": true,
+    "verify_m9_2_reference_stresses_exact": true
+  },
+  "runtime_policy": {
+    "allow_gpu_execution": false,
+    "deterministic_cache_invalidation": true,
+    "feasibility_fold": {
+      "outer_fold": 0,
+      "repeat_seed": 2027
+    },
+    "fold_level_and_candidate_level_checkpoint_persistence": true,
+    "isolated_venv_python": "experiments/local/m8b/venv_cpu/bin/python",
+    "max_parallel_workers": 1,
+    "max_total_compute_threads": 6,
+    "model_thread_count_fixed": 4,
+    "no_deployment_promotion": true,
+    "no_kaggle_notebook_generation": true,
+    "no_kaggle_submission": true,
+    "no_model_download": true,
+    "no_runtime_package_installation": true,
+    "parallelism_note": "Each accepted CPU model config fixes thread_count=4 (CatBoost) or n_jobs=4 (sksurv); bounded effective worker parallelism is 1 to keep total training computation threads <=6. Sequential fold/candidate execution; worker process handles one fold and fits its missing candidates once each.",
+    "process_tree_memory_target_gib": 10.0,
+    "require_feasibility_fold_before_full_scaling": true,
+    "worker_script": "src/novartis_pfs/m9_3/cpu_worker.py",
+    "worker_timeout_seconds": 1800
+  },
+  "schema_version": "m9-3-complementary-survival-config-v1",
+  "stage_c_evaluation": {
+    "all_eight_candidates_15_folds_no_outcome_based_shortlist": true,
+    "fit_once_per_outer_fold_and_reuse_for_all_scenarios": true,
+    "fold_local_feature_preprocessing": true,
+    "no_hyperparameter_selection": true,
+    "no_independent_retraining_per_stress_scenario": true,
+    "no_new_hyperparameter_combinations": true,
+    "no_outer_validation_early_stopping": true,
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "total_folds": 15,
+    "training_only_transformations": true
+  },
+  "starting_checkpoint": "940694739d7cc495bb5a2366130e4218f4bbe4b3"
+}

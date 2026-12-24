@@ -1,0 +1,1810 @@
+{
+  "adapter_probe_seconds": 2.5097219589952147,
+  "candidate_assessment_decision": {
+    "complementary_branch_closed": true,
+    "deployment_promotion_authorized": false,
+    "interpretation": "No locked M9.3 candidate meets either predeclared M9.1 route; K03 remains immutable reference deployment champion and the complementary native-model research branch is closed with a documented negative result. No automatic promotion, full-data refit, confirmation evaluation, M10 or further search is authorized.",
+    "m10_or_confirmation_authorized": false,
+    "m9_1_thresholds_unchanged": true,
+    "recommended_candidates": [],
+    "retain_k03": true,
+    "same_development_partition_prior_selection_note": "Exploratory development evidence only; the 974-patient development partition has supported prior model-selection decisions; accumulated model-selection uncertainty is acknowledged.",
+    "status": "RETAIN_K03_NO_CANDIDATE_MEETS_PREDECLARED_ROUTE",
+    "thresholds_are_engineering_screening_criteria_not_statistical_guarantees": true
+  },
+  "config_sha256": "03f58d538fb8d66907ee5dfcfcb8cd0b132faf4eceb8c79649495acf18958ef0",
+  "date": "2026-12-24",
+  "execution_scope": {
+    "gpu_execution": false,
+    "isolated_venv_python": "experiments/local/m8b/venv_cpu/bin/python",
+    "kaggle_execution": false,
+    "kaggle_notebook_generated": false,
+    "local_isolated_cpu_only": true,
+    "max_parallel_workers_allowed": 1,
+    "max_total_compute_threads": 6,
+    "model_thread_count_fixed": 4,
+    "parallelism_note": "Bounded sequential fold worker parallelism: accepted model configs fix thread_count/n_jobs=4, so one isolated worker process is used to keep total training computation threads within <=6.",
+    "process_tree_memory_target_gib": 10.0,
+    "submission_created": false,
+    "tabicl_retraining": false,
+    "workers_used_full_campaign": 1
+  },
+  "feasibility_fold_measurement": {
+    "adapter_verification_status": "PASS",
+    "candidate_count": 8,
+    "candidates_refit": 8,
+    "config_sha256": "03f58d538fb8d66907ee5dfcfcb8cd0b132faf4eceb8c79649495acf18958ef0",
+    "feasibility_fold": {
+      "outer_fold": 0,
+      "repeat_seed": 2027
+    },
+    "fold_execution_system_seconds_self_delta": 0.11935400000000002,
+    "fold_execution_user_seconds_self_delta": 11.857298000000002,
+    "fold_execution_wall_seconds": 30.335423141004867,
+    "fold_result_summary": {
+      "candidate_fit_seconds_sum": 18.41454715000873,
+      "component_adapter_call_seconds": {
+        "CPU_CATBOOST_AFT_COMPACT": 0.09672977399895899,
+        "CPU_CATBOOST_AFT_TRANSFER": 0.23126100200170185,
+        "CPU_CATBOOST_COX_COMPACT": 0.3334752889932133,
+        "CPU_CATBOOST_COX_TRANSFER": 0.23003432000405155,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.806067597004585,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9522038439899916,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.424657844007015,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.340117480009212
+      },
+      "component_worker_peak_rss_kb": {
+        "CPU_CATBOOST_AFT_COMPACT": 289952,
+        "CPU_CATBOOST_AFT_TRANSFER": 289952,
+        "CPU_CATBOOST_COX_COMPACT": 289952,
+        "CPU_CATBOOST_COX_TRANSFER": 289952,
+        "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 976152,
+        "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 986020,
+        "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 803768,
+        "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 976152
+      },
+      "fold_assembly_wall_seconds_recorded": 0.7484413789934479,
+      "fold_wall_seconds": 30.334668002004037,
+      "from_cache": false,
+      "worker_runtime": {
+        "completed_candidates": [
+          "CPU_CATBOOST_COX_COMPACT",
+          "CPU_CATBOOST_COX_TRANSFER",
+          "CPU_CATBOOST_AFT_COMPACT",
+          "CPU_CATBOOST_AFT_TRANSFER",
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+        ],
+        "jobs_submitted": 8,
+        "worker_call_wall_seconds": 18.758806452999124,
+        "worker_peak_rss_kb": 986232,
+        "worker_reported_max_rss_kb": 986020,
+        "worker_stdout_summary": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "status": "PASS"
+        }
+      }
+    },
+    "milestone": "M9.3",
+    "note": "Predeclared folded (2027,0) was force-refitted for all eight accepted M8B CPU candidates before scaling to the complete 15-fold campaign; candidate/fold artifacts were persisted and reused.",
+    "process_peak_rss_kb_after_fold": 289952,
+    "reference_verification": {
+      "all_passed": true,
+      "reference_fold_score_max_abs_diff_vs_m9_2": 0.0,
+      "tolerance": 1e-12,
+      "w10_component_reconstruction_max_abs_diff": 0.0
+    },
+    "schema_version": "m9-3-feasibility-fold-measurement-v1",
+    "stage_a_reference_verification_status": "PASS",
+    "stress_checks": {
+      "all_component_metadata_checks_passed": true,
+      "candidate_count": 8,
+      "candidate_scenario_predictions_from_single_fitted_state": 160,
+      "candidates_retrained_per_stress_scenario": 0,
+      "clean_fitted_pipeline_reused_for_all_stress": true,
+      "invariant_violations": 0,
+      "preprocessing_refit_on_stress": false,
+      "scenario_count_per_candidate": 20,
+      "single_adapter_call_same_fitted_state_for_all_cases": true,
+      "stress_only_validation_features": true,
+      "training_normalization_reference_unchanged_for_all_stress": true,
+      "training_outcomes_unchanged": true
+    }
+  },
+  "full_campaign_session": {
+    "fold_execution_phase_wall_seconds": 435.05389110100805,
+    "fold_runtime_records": [
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.09672977399895899,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.23126100200170185,
+          "CPU_CATBOOST_COX_COMPACT": 0.3334752889932133,
+          "CPU_CATBOOST_COX_TRANSFER": 0.23003432000405155,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.806067597004585,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9522038439899916,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.424657844007015,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.340117480009212
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 289952,
+          "CPU_CATBOOST_AFT_TRANSFER": 289952,
+          "CPU_CATBOOST_COX_COMPACT": 289952,
+          "CPU_CATBOOST_COX_TRANSFER": 289952,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 976152,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 986020,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 803768,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 976152
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7484413789934479,
+        "outer_fold": 0,
+        "repeat_seed": 2027,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.758806452999124,
+          "worker_peak_rss_kb": 986232,
+          "worker_reported_max_rss_kb": 986020,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.1045896549912868,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.255481514002895,
+          "CPU_CATBOOST_COX_COMPACT": 0.3375065729924245,
+          "CPU_CATBOOST_COX_TRANSFER": 0.28620780499477405,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.55994242199813,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.806083563991706,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.197007028997177,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.189602625992848
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 975904,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 1053888,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 794772,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 975904
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7679862340010004,
+        "outer_fold": 1,
+        "repeat_seed": 2027,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.106151993997628,
+          "worker_peak_rss_kb": 1053072,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.081411360995844,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2433166929986328,
+          "CPU_CATBOOST_COX_COMPACT": 0.33899849400040694,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2641985649970593,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.501931771999807,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.64459971699398,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.123827012008405,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.233166697988054
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 953608,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 953608,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 785932,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 953608
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7742026399937458,
+        "outer_fold": 2,
+        "repeat_seed": 2027,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 17.77232064900454,
+          "worker_peak_rss_kb": 953652,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.07961300799797755,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.26568018800753634,
+          "CPU_CATBOOST_COX_COMPACT": 0.33883059199433774,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2608628279995173,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7051537950028433,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.803493215003982,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.282940264994977,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.325519457997871
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 959492,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 998528,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 790456,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 959492
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7649563640006818,
+        "outer_fold": 3,
+        "repeat_seed": 2027,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.39363116300956,
+          "worker_peak_rss_kb": 998680,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08058265400177334,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.25707779900403693,
+          "CPU_CATBOOST_COX_COMPACT": 0.33951693499693647,
+          "CPU_CATBOOST_COX_TRANSFER": 0.26009272699593566,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7647813160001533,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8450111740094144,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.4583619970071595,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.468305208996753
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 975660,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 975660,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 800032,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 975660
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7364569209894398,
+        "outer_fold": 4,
+        "repeat_seed": 2027,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.798430405004183,
+          "worker_peak_rss_kb": 975796,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08652281400281936,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.27279580099275336,
+          "CPU_CATBOOST_COX_COMPACT": 0.3548337590036681,
+          "CPU_CATBOOST_COX_TRANSFER": 0.25328464299673215,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7937067650054814,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9210085030063055,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.568579158993089,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.38930392000475
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 960316,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 960316,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 791084,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 960316
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7787635400018189,
+        "outer_fold": 0,
+        "repeat_seed": 2028,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.966931656003,
+          "worker_peak_rss_kb": 960648,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.0897814530035248,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2629194300097879,
+          "CPU_CATBOOST_COX_COMPACT": 0.339106471001287,
+          "CPU_CATBOOST_COX_TRANSFER": 0.26305918299476616,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.761882536986377,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8723932139982935,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.427542136007105,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.379569683995214
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 950940,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 991548,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 795252,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 950940
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7719267100037541,
+        "outer_fold": 1,
+        "repeat_seed": 2028,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.76033839098818,
+          "worker_peak_rss_kb": 991912,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.09043332999863196,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.28476540799601935,
+          "CPU_CATBOOST_COX_COMPACT": 0.34067550698819105,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2633010340068722,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.67380497699196,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.83040930799325,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.344804940992617,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.406409008006449
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 944312,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 989740,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 801200,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 944312
+        },
+        "fold_assembly_wall_seconds_recorded": 0.8059511400060728,
+        "outer_fold": 2,
+        "repeat_seed": 2028,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.566811598007916,
+          "worker_peak_rss_kb": 990120,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08419709000736475,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.28127492500061635,
+          "CPU_CATBOOST_COX_COMPACT": 0.3461481309932424,
+          "CPU_CATBOOST_COX_TRANSFER": 0.26956039600190707,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.770901740004774,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8736533780029276,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.457026213000063,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.3799820090061985
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 972968,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 972968,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 802760,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 972968
+        },
+        "fold_assembly_wall_seconds_recorded": 0.8423447459936142,
+        "outer_fold": 3,
+        "repeat_seed": 2028,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.790875144011807,
+          "worker_peak_rss_kb": 973216,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.07975184799579438,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2609164030000102,
+          "CPU_CATBOOST_COX_COMPACT": 0.33985724500962533,
+          "CPU_CATBOOST_COX_TRANSFER": 0.266857821989106,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.669258174006245,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9800069619959686,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.415924542001449,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.378976553998655
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 966468,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 985072,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 797780,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 966468
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7827621819888009,
+        "outer_fold": 4,
+        "repeat_seed": 2028,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.75073727100971,
+          "worker_peak_rss_kb": 985188,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08832314898609184,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2677058150002267,
+          "CPU_CATBOOST_COX_COMPACT": 0.34717635400011204,
+          "CPU_CATBOOST_COX_TRANSFER": 0.26804786900174804,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7784056600066833,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9542661989980843,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.516113997990033,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.581706440003472
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 972612,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 972612,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 798256,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 972612
+        },
+        "fold_assembly_wall_seconds_recorded": 0.8178132949979044,
+        "outer_fold": 0,
+        "repeat_seed": 2029,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 19.143328507008846,
+          "worker_peak_rss_kb": 972996,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08550386100250762,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2667192249937216,
+          "CPU_CATBOOST_COX_COMPACT": 0.34193758000037633,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2621212700032629,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7175493569957325,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8012507100065704,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.413526950011146,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.381049239003914
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 962152,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 962152,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 806644,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 962152
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7933375040011015,
+        "outer_fold": 1,
+        "repeat_seed": 2029,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.606322286999784,
+          "worker_peak_rss_kb": 962268,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.0841588490002323,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2595082170009846,
+          "CPU_CATBOOST_COX_COMPACT": 0.34279555999091826,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2775020859990036,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.6636044079932617,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8403334470058326,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.39600869800779,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.310331700995448
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 952792,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 1008336,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 779892,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 952792
+        },
+        "fold_assembly_wall_seconds_recorded": 0.8291770729993004,
+        "outer_fold": 2,
+        "repeat_seed": 2029,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.516850141008035,
+          "worker_peak_rss_kb": 1008532,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.07830733500304632,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2709034080035053,
+          "CPU_CATBOOST_COX_COMPACT": 0.3502881210006308,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2853700679988833,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7488080250041094,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.801263419998577,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.445305142988218,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.540452451008605
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 964724,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 986700,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 810644,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 964724
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7850539890059736,
+        "outer_fold": 3,
+        "repeat_seed": 2029,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.840460783991148,
+          "worker_peak_rss_kb": 987044,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.09329256499768235,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2738982279988704,
+          "CPU_CATBOOST_COX_COMPACT": 0.3521982029924402,
+          "CPU_CATBOOST_COX_TRANSFER": 0.28517385000304785,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.732321256000432,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.7056318090035347,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.414074087995687,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.450478387007024
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 968656,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 968656,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 797952,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 968656
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7695077469979879,
+        "outer_fold": 4,
+        "repeat_seed": 2029,
+        "worker_runtime_measurements_recorded": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.666306458006147,
+          "worker_peak_rss_kb": 969172,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      }
+    ],
+    "fold_summaries": [
+      {
+        "candidate_fit_seconds_sum": 0.0,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.09672977399895899,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.23126100200170185,
+          "CPU_CATBOOST_COX_COMPACT": 0.3334752889932133,
+          "CPU_CATBOOST_COX_TRANSFER": 0.23003432000405155,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.806067597004585,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9522038439899916,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.424657844007015,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.340117480009212
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 289952,
+          "CPU_CATBOOST_AFT_TRANSFER": 289952,
+          "CPU_CATBOOST_COX_COMPACT": 289952,
+          "CPU_CATBOOST_COX_TRANSFER": 289952,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 976152,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 986020,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 803768,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 976152
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7484413789934479,
+        "fold_wall_seconds": 0.0,
+        "fold_wall_seconds_this_run": 0.04274751999764703,
+        "from_cache": true,
+        "outer_fold": 0,
+        "repeat_seed": 2027,
+        "worker_runtime": {
+          "jobs_submitted": 0,
+          "worker_call_wall_seconds": 0.0
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 17.73642118796124,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.1045896549912868,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.255481514002895,
+          "CPU_CATBOOST_COX_COMPACT": 0.3375065729924245,
+          "CPU_CATBOOST_COX_TRANSFER": 0.28620780499477405,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.55994242199813,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.806083563991706,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.197007028997177,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.189602625992848
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 975904,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 1053888,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 794772,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 975904
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7679862340010004,
+        "fold_wall_seconds": 29.951487769998494,
+        "fold_wall_seconds_this_run": 29.95249522398808,
+        "from_cache": false,
+        "outer_fold": 1,
+        "repeat_seed": 2027,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.106151993997628,
+          "worker_peak_rss_kb": 1053072,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 17.43145031198219,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.081411360995844,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2433166929986328,
+          "CPU_CATBOOST_COX_COMPACT": 0.33899849400040694,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2641985649970593,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.501931771999807,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.64459971699398,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.123827012008405,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.233166697988054
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 953608,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 953608,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 785932,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 953608
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7742026399937458,
+        "fold_wall_seconds": 30.08814210598939,
+        "fold_wall_seconds_this_run": 30.089431781001622,
+        "from_cache": false,
+        "outer_fold": 2,
+        "repeat_seed": 2027,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 17.77232064900454,
+          "worker_peak_rss_kb": 953652,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.062093348999042,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.07961300799797755,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.26568018800753634,
+          "CPU_CATBOOST_COX_COMPACT": 0.33883059199433774,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2608628279995173,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7051537950028433,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.803493215003982,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.282940264994977,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.325519457997871
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 959492,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 998528,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 790456,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 959492
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7649563640006818,
+        "fold_wall_seconds": 30.600168618999305,
+        "fold_wall_seconds_this_run": 30.60134233100689,
+        "from_cache": false,
+        "outer_fold": 3,
+        "repeat_seed": 2027,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.39363116300956,
+          "worker_peak_rss_kb": 998680,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.473729811012163,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08058265400177334,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.25707779900403693,
+          "CPU_CATBOOST_COX_COMPACT": 0.33951693499693647,
+          "CPU_CATBOOST_COX_TRANSFER": 0.26009272699593566,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7647813160001533,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8450111740094144,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.4583619970071595,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.468305208996753
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 975660,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 975660,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 800032,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 975660
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7364569209894398,
+        "fold_wall_seconds": 30.885451775000547,
+        "fold_wall_seconds_this_run": 30.88666690500395,
+        "from_cache": false,
+        "outer_fold": 4,
+        "repeat_seed": 2027,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.798430405004183,
+          "worker_peak_rss_kb": 975796,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.6400353640056,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08652281400281936,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.27279580099275336,
+          "CPU_CATBOOST_COX_COMPACT": 0.3548337590036681,
+          "CPU_CATBOOST_COX_TRANSFER": 0.25328464299673215,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7937067650054814,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9210085030063055,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.568579158993089,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.38930392000475
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 960316,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 960316,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 791084,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 960316
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7787635400018189,
+        "fold_wall_seconds": 31.466902865999145,
+        "fold_wall_seconds_this_run": 31.467973035993055,
+        "from_cache": false,
+        "outer_fold": 0,
+        "repeat_seed": 2028,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.966931656003,
+          "worker_peak_rss_kb": 960648,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.396254107996356,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.0897814530035248,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2629194300097879,
+          "CPU_CATBOOST_COX_COMPACT": 0.339106471001287,
+          "CPU_CATBOOST_COX_TRANSFER": 0.26305918299476616,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.761882536986377,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8723932139982935,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.427542136007105,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.379569683995214
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 950940,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 991548,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 795252,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 950940
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7719267100037541,
+        "fold_wall_seconds": 31.143165190005675,
+        "fold_wall_seconds_this_run": 31.14433715499763,
+        "from_cache": false,
+        "outer_fold": 1,
+        "repeat_seed": 2028,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.76033839098818,
+          "worker_peak_rss_kb": 991912,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.23460351297399,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.09043332999863196,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.28476540799601935,
+          "CPU_CATBOOST_COX_COMPACT": 0.34067550698819105,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2633010340068722,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.67380497699196,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.83040930799325,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.344804940992617,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.406409008006449
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 944312,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 989740,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 801200,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 944312
+        },
+        "fold_assembly_wall_seconds_recorded": 0.8059511400060728,
+        "fold_wall_seconds": 31.035479811995174,
+        "fold_wall_seconds_this_run": 31.036430056992685,
+        "from_cache": false,
+        "outer_fold": 2,
+        "repeat_seed": 2028,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.566811598007916,
+          "worker_peak_rss_kb": 990120,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.462743882017094,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08419709000736475,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.28127492500061635,
+          "CPU_CATBOOST_COX_COMPACT": 0.3461481309932424,
+          "CPU_CATBOOST_COX_TRANSFER": 0.26956039600190707,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.770901740004774,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8736533780029276,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.457026213000063,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.3799820090061985
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 972968,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 972968,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 802760,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 972968
+        },
+        "fold_assembly_wall_seconds_recorded": 0.8423447459936142,
+        "fold_wall_seconds": 31.408570770989172,
+        "fold_wall_seconds_this_run": 31.409498859997257,
+        "from_cache": false,
+        "outer_fold": 3,
+        "repeat_seed": 2028,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.790875144011807,
+          "worker_peak_rss_kb": 973216,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.391549549996853,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.07975184799579438,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2609164030000102,
+          "CPU_CATBOOST_COX_COMPACT": 0.33985724500962533,
+          "CPU_CATBOOST_COX_TRANSFER": 0.266857821989106,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.669258174006245,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9800069619959686,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.415924542001449,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.378976553998655
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 966468,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 985072,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 797780,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 966468
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7827621819888009,
+        "fold_wall_seconds": 31.13422584500222,
+        "fold_wall_seconds_this_run": 31.135349821997806,
+        "from_cache": false,
+        "outer_fold": 4,
+        "repeat_seed": 2028,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.75073727100971,
+          "worker_peak_rss_kb": 985188,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.80174548398645,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08832314898609184,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2677058150002267,
+          "CPU_CATBOOST_COX_COMPACT": 0.34717635400011204,
+          "CPU_CATBOOST_COX_TRANSFER": 0.26804786900174804,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7784056600066833,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.9542661989980843,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.516113997990033,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.581706440003472
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 972612,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 972612,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 798256,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 972612
+        },
+        "fold_assembly_wall_seconds_recorded": 0.8178132949979044,
+        "fold_wall_seconds": 31.86803949800378,
+        "fold_wall_seconds_this_run": 31.869133669009898,
+        "from_cache": false,
+        "outer_fold": 0,
+        "repeat_seed": 2029,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 19.143328507008846,
+          "worker_peak_rss_kb": 972996,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.269658192017232,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.08550386100250762,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2667192249937216,
+          "CPU_CATBOOST_COX_COMPACT": 0.34193758000037633,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2621212700032629,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7175493569957325,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8012507100065704,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.413526950011146,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.381049239003914
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 962152,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 962152,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 806644,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 962152
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7933375040011015,
+        "fold_wall_seconds": 31.612562470996636,
+        "fold_wall_seconds_this_run": 31.613620151998475,
+        "from_cache": false,
+        "outer_fold": 1,
+        "repeat_seed": 2029,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.606322286999784,
+          "worker_peak_rss_kb": 962268,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.17424296599347,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.0841588490002323,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2595082170009846,
+          "CPU_CATBOOST_COX_COMPACT": 0.34279555999091826,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2775020859990036,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.6636044079932617,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.8403334470058326,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.39600869800779,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.310331700995448
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 952792,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 1008336,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 779892,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 952792
+        },
+        "fold_assembly_wall_seconds_recorded": 0.8291770729993004,
+        "fold_wall_seconds": 31.405444654010353,
+        "fold_wall_seconds_this_run": 31.40681752699311,
+        "from_cache": false,
+        "outer_fold": 2,
+        "repeat_seed": 2029,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.516850141008035,
+          "worker_peak_rss_kb": 1008532,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.520697971005575,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.07830733500304632,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2709034080035053,
+          "CPU_CATBOOST_COX_COMPACT": 0.3502881210006308,
+          "CPU_CATBOOST_COX_TRANSFER": 0.2853700679988833,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.7488080250041094,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.801263419998577,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.445305142988218,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.540452451008605
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 964724,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 986700,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 810644,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 964724
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7850539890059736,
+        "fold_wall_seconds": 31.470036430997425,
+        "fold_wall_seconds_this_run": 31.471232953001163,
+        "from_cache": false,
+        "outer_fold": 3,
+        "repeat_seed": 2029,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.840460783991148,
+          "worker_peak_rss_kb": 987044,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      },
+      {
+        "candidate_fit_seconds_sum": 18.30706838599872,
+        "component_adapter_call_seconds": {
+          "CPU_CATBOOST_AFT_COMPACT": 0.09329256499768235,
+          "CPU_CATBOOST_AFT_TRANSFER": 0.2738982279988704,
+          "CPU_CATBOOST_COX_COMPACT": 0.3521982029924402,
+          "CPU_CATBOOST_COX_TRANSFER": 0.28517385000304785,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 3.732321256000432,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 3.7056318090035347,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 4.414074087995687,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 5.450478387007024
+        },
+        "component_worker_peak_rss_kb": {
+          "CPU_CATBOOST_AFT_COMPACT": 292832,
+          "CPU_CATBOOST_AFT_TRANSFER": 292832,
+          "CPU_CATBOOST_COX_COMPACT": 292832,
+          "CPU_CATBOOST_COX_TRANSFER": 292832,
+          "CPU_EXTRA_SURVIVAL_TREES_COMPACT": 968656,
+          "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": 968656,
+          "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": 797952,
+          "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": 968656
+        },
+        "fold_assembly_wall_seconds_recorded": 0.7695077469979879,
+        "fold_wall_seconds": 30.925547802995425,
+        "fold_wall_seconds_this_run": 30.926650758003234,
+        "from_cache": false,
+        "outer_fold": 4,
+        "repeat_seed": 2029,
+        "worker_runtime": {
+          "completed_candidates": [
+            "CPU_CATBOOST_COX_COMPACT",
+            "CPU_CATBOOST_COX_TRANSFER",
+            "CPU_CATBOOST_AFT_COMPACT",
+            "CPU_CATBOOST_AFT_TRANSFER",
+            "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+            "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+            "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+            "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+          ],
+          "jobs_submitted": 8,
+          "worker_call_wall_seconds": 18.666306458006147,
+          "worker_peak_rss_kb": 969172,
+          "worker_reported_max_rss_kb": 1053888,
+          "worker_stdout_summary": {
+            "completed_candidates": [
+              "CPU_CATBOOST_COX_COMPACT",
+              "CPU_CATBOOST_COX_TRANSFER",
+              "CPU_CATBOOST_AFT_COMPACT",
+              "CPU_CATBOOST_AFT_TRANSFER",
+              "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+              "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+              "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+              "CPU_EXTRA_SURVIVAL_TREES_TRANSFER"
+            ],
+            "status": "PASS"
+          }
+        }
+      }
+    ],
+    "folds_freshly_fit_this_run": 14,
+    "folds_reused_from_cache_this_run": 1,
+    "max_component_worker_peak_rss_kb": 1053888,
+    "max_rss_kb_children": 1053888,
+    "max_rss_kb_self": 347976,
+    "note": "Feasibility fold was measured in a prior invocation and reused by the full campaign. Full campaign session values include all folds and deterministic report generation.",
+    "system_seconds_children": 216.280202,
+    "system_seconds_self": 2.111678,
+    "total_candidate_adapter_call_seconds_recorded": 274.3168412259547,
+    "user_seconds_children": 764.828201,
+    "user_seconds_self": 198.026634,
+    "wall_seconds": 457.41201537101006
+  },
+  "milestone": "M9.3",
+  "reference_verification": {
+    "adapter_verification_status": "PASS",
+    "m9_1_w10_reconstruction_max_abs_diff": 0.0,
+    "m9_2_reference_fold_score_max_abs_diff": 0.0,
+    "protected_artifact_count": 41,
+    "protected_artifacts_verified": true,
+    "stage_a_reference_verification_status": "PASS"
+  },
+  "schema_version": "m9-3-runtime-resources-v1",
+  "starting_checkpoint": "940694739d7cc495bb5a2366130e4218f4bbe4b3"
+}

@@ -1,0 +1,346 @@
+{
+  "candidate_verification": {
+    "CPU_CATBOOST_AFT_COMPACT": {
+      "accepted_smoke_correlation_abs_diff": 0.0,
+      "accepted_smoke_risk_direction_correlation": 0.8712382995562162,
+      "adapter_metadata": {
+        "depth": 3,
+        "iterations": 300,
+        "label_semantics": "2D target lower=landmark-relative time, upper=time for observed event and -1 for right-censoring",
+        "loss_function": "SurvivalAft:dist=Normal;scale=1.0",
+        "model_kind": "catboost_survival_aft",
+        "native_output": "predicted survival time; risk = negative predicted survival time",
+        "risk_conversion": "catboost_survival_aft_negative_predicted_time",
+        "thread_count": 4
+      },
+      "all_target_semantics_checks_passed": true,
+      "candidate_id": "CPU_CATBOOST_AFT_COMPACT",
+      "feature_representation": "compact_encoded",
+      "finite": true,
+      "fresh_synthetic_risk_direction_correlation": 0.8712382995562162,
+      "label_semantics": "2D target lower=landmark-relative time, upper=time for observed event and -1 for right-censoring",
+      "model_kind": "catboost_survival_aft",
+      "native_output": "predicted survival time; risk = negative predicted survival time",
+      "primary_risk_conversion": "catboost_survival_aft_negative_predicted_time",
+      "risk_direction_positive": true,
+      "status": "PASS",
+      "target_semantics_checks": {
+        "aft_output_scale_negative_predicted_time_verified": true,
+        "fixed_params_preserved": true,
+        "interval_bound_semantics_verified": true,
+        "risk_direction_higher_means_greater_risk": true
+      }
+    },
+    "CPU_CATBOOST_AFT_TRANSFER": {
+      "accepted_smoke_correlation_abs_diff": 0.0,
+      "accepted_smoke_risk_direction_correlation": 0.8765027843823355,
+      "adapter_metadata": {
+        "depth": 3,
+        "iterations": 300,
+        "label_semantics": "2D target lower=landmark-relative time, upper=time for observed event and -1 for right-censoring",
+        "loss_function": "SurvivalAft:dist=Normal;scale=1.0",
+        "model_kind": "catboost_survival_aft",
+        "native_output": "predicted survival time; risk = negative predicted survival time",
+        "risk_conversion": "catboost_survival_aft_negative_predicted_time",
+        "thread_count": 4
+      },
+      "all_target_semantics_checks_passed": true,
+      "candidate_id": "CPU_CATBOOST_AFT_TRANSFER",
+      "feature_representation": "transfer_encoded",
+      "finite": true,
+      "fresh_synthetic_risk_direction_correlation": 0.8765027843823355,
+      "label_semantics": "2D target lower=landmark-relative time, upper=time for observed event and -1 for right-censoring",
+      "model_kind": "catboost_survival_aft",
+      "native_output": "predicted survival time; risk = negative predicted survival time",
+      "primary_risk_conversion": "catboost_survival_aft_negative_predicted_time",
+      "risk_direction_positive": true,
+      "status": "PASS",
+      "target_semantics_checks": {
+        "aft_output_scale_negative_predicted_time_verified": true,
+        "fixed_params_preserved": true,
+        "interval_bound_semantics_verified": true,
+        "risk_direction_higher_means_greater_risk": true
+      }
+    },
+    "CPU_CATBOOST_COX_COMPACT": {
+      "accepted_smoke_correlation_abs_diff": 0.0,
+      "accepted_smoke_risk_direction_correlation": 0.9146478989470493,
+      "adapter_metadata": {
+        "depth": 3,
+        "iterations": 300,
+        "label_semantics": "positive time for observed event, negative time for right-censored",
+        "loss_function": "Cox",
+        "model_kind": "catboost_cox",
+        "native_output": "Cox risk margin; higher = greater risk",
+        "risk_conversion": "catboost_cox_native_margin",
+        "thread_count": 4
+      },
+      "all_target_semantics_checks_passed": true,
+      "candidate_id": "CPU_CATBOOST_COX_COMPACT",
+      "feature_representation": "compact_encoded",
+      "finite": true,
+      "fresh_synthetic_risk_direction_correlation": 0.9146478989470493,
+      "label_semantics": "positive time for observed event, negative time for right-censored",
+      "model_kind": "catboost_cox",
+      "native_output": "Cox risk margin; higher = greater risk",
+      "primary_risk_conversion": "catboost_cox_native_margin",
+      "risk_direction_positive": true,
+      "status": "PASS",
+      "target_semantics_checks": {
+        "fixed_params_preserved": true,
+        "risk_conversion_matches_expected": true,
+        "risk_direction_higher_means_greater_risk": true,
+        "signed_label_semantics_verified": true
+      }
+    },
+    "CPU_CATBOOST_COX_TRANSFER": {
+      "accepted_smoke_correlation_abs_diff": 0.0,
+      "accepted_smoke_risk_direction_correlation": 0.8870542834847515,
+      "adapter_metadata": {
+        "depth": 3,
+        "iterations": 300,
+        "label_semantics": "positive time for observed event, negative time for right-censored",
+        "loss_function": "Cox",
+        "model_kind": "catboost_cox",
+        "native_output": "Cox risk margin; higher = greater risk",
+        "risk_conversion": "catboost_cox_native_margin",
+        "thread_count": 4
+      },
+      "all_target_semantics_checks_passed": true,
+      "candidate_id": "CPU_CATBOOST_COX_TRANSFER",
+      "feature_representation": "transfer_encoded",
+      "finite": true,
+      "fresh_synthetic_risk_direction_correlation": 0.8870542834847515,
+      "label_semantics": "positive time for observed event, negative time for right-censored",
+      "model_kind": "catboost_cox",
+      "native_output": "Cox risk margin; higher = greater risk",
+      "primary_risk_conversion": "catboost_cox_native_margin",
+      "risk_direction_positive": true,
+      "status": "PASS",
+      "target_semantics_checks": {
+        "fixed_params_preserved": true,
+        "risk_conversion_matches_expected": true,
+        "risk_direction_higher_means_greater_risk": true,
+        "signed_label_semantics_verified": true
+      }
+    },
+    "CPU_EXTRA_SURVIVAL_TREES_COMPACT": {
+      "accepted_smoke_correlation_abs_diff": 1.1102230246251565e-16,
+      "accepted_smoke_risk_direction_correlation": 0.8843927097975851,
+      "adapter_metadata": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "model_kind": "extra_survival_trees",
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "native_output": "ensemble cumulative-hazard risk score (higher = greater risk)",
+        "risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+        "structured_target": "scikit-survival structured event/time directly from observed indicators and landmark-relative times"
+      },
+      "all_target_semantics_checks_passed": true,
+      "candidate_id": "CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+      "feature_representation": "compact_encoded",
+      "finite": true,
+      "fresh_synthetic_risk_direction_correlation": 0.8843927097975852,
+      "label_semantics": "scikit-survival structured event/time directly from observed indicators and landmark-relative times",
+      "model_kind": "extra_survival_trees",
+      "native_output": "ensemble cumulative-hazard risk score (higher = greater risk)",
+      "primary_risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+      "risk_direction_positive": true,
+      "status": "PASS",
+      "target_semantics_checks": {
+        "fixed_params_preserved": true,
+        "native_risk_direction_verified": true,
+        "risk_conversion_matches_expected": true,
+        "structured_observed_event_time_semantics_verified": true
+      }
+    },
+    "CPU_EXTRA_SURVIVAL_TREES_TRANSFER": {
+      "accepted_smoke_correlation_abs_diff": 0.0,
+      "accepted_smoke_risk_direction_correlation": 0.9330959123061232,
+      "adapter_metadata": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "model_kind": "extra_survival_trees",
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "native_output": "ensemble cumulative-hazard risk score (higher = greater risk)",
+        "risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+        "structured_target": "scikit-survival structured event/time directly from observed indicators and landmark-relative times"
+      },
+      "all_target_semantics_checks_passed": true,
+      "candidate_id": "CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+      "feature_representation": "transfer_encoded",
+      "finite": true,
+      "fresh_synthetic_risk_direction_correlation": 0.9330959123061232,
+      "label_semantics": "scikit-survival structured event/time directly from observed indicators and landmark-relative times",
+      "model_kind": "extra_survival_trees",
+      "native_output": "ensemble cumulative-hazard risk score (higher = greater risk)",
+      "primary_risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+      "risk_direction_positive": true,
+      "status": "PASS",
+      "target_semantics_checks": {
+        "fixed_params_preserved": true,
+        "native_risk_direction_verified": true,
+        "risk_conversion_matches_expected": true,
+        "structured_observed_event_time_semantics_verified": true
+      }
+    },
+    "CPU_RANDOM_SURVIVAL_FOREST_COMPACT": {
+      "accepted_smoke_correlation_abs_diff": 0.0,
+      "accepted_smoke_risk_direction_correlation": 0.8821106912290712,
+      "adapter_metadata": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "model_kind": "random_survival_forest",
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "native_output": "ensemble cumulative-hazard risk score (higher = greater risk)",
+        "risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+        "structured_target": "scikit-survival structured event/time directly from observed indicators and landmark-relative times"
+      },
+      "all_target_semantics_checks_passed": true,
+      "candidate_id": "CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "feature_representation": "compact_encoded",
+      "finite": true,
+      "fresh_synthetic_risk_direction_correlation": 0.8821106912290712,
+      "label_semantics": "scikit-survival structured event/time directly from observed indicators and landmark-relative times",
+      "model_kind": "random_survival_forest",
+      "native_output": "ensemble cumulative-hazard risk score (higher = greater risk)",
+      "primary_risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+      "risk_direction_positive": true,
+      "status": "PASS",
+      "target_semantics_checks": {
+        "fixed_params_preserved": true,
+        "native_risk_direction_verified": true,
+        "risk_conversion_matches_expected": true,
+        "structured_observed_event_time_semantics_verified": true
+      }
+    },
+    "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER": {
+      "accepted_smoke_correlation_abs_diff": 0.0,
+      "accepted_smoke_risk_direction_correlation": 0.8431245202633628,
+      "adapter_metadata": {
+        "max_features": "sqrt",
+        "min_samples_leaf": 5,
+        "model_kind": "random_survival_forest",
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "native_output": "ensemble cumulative-hazard risk score (higher = greater risk)",
+        "risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+        "structured_target": "scikit-survival structured event/time directly from observed indicators and landmark-relative times"
+      },
+      "all_target_semantics_checks_passed": true,
+      "candidate_id": "CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+      "feature_representation": "transfer_encoded",
+      "finite": true,
+      "fresh_synthetic_risk_direction_correlation": 0.8431245202633628,
+      "label_semantics": "scikit-survival structured event/time directly from observed indicators and landmark-relative times",
+      "model_kind": "random_survival_forest",
+      "native_output": "ensemble cumulative-hazard risk score (higher = greater risk)",
+      "primary_risk_conversion": "sksurv_native_risk_score_higher_is_higher_risk",
+      "risk_direction_positive": true,
+      "status": "PASS",
+      "target_semantics_checks": {
+        "fixed_params_preserved": true,
+        "native_risk_direction_verified": true,
+        "risk_conversion_matches_expected": true,
+        "structured_observed_event_time_semantics_verified": true
+      }
+    }
+  },
+  "config_sha256": "03f58d538fb8d66907ee5dfcfcb8cd0b132faf4eceb8c79649495acf18958ef0",
+  "date": "2026-12-24",
+  "environment": {
+    "accepted_smoke_packages": {
+      "catboost": "1.2.10",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pytest": "9.2.0",
+      "scikit-learn": "1.9.1",
+      "scikit-survival": "0.28.0",
+      "scipy": "1.18.1",
+      "xgboost-cpu": "3.5.0"
+    },
+    "accepted_smoke_python_version": "3.12.12",
+    "environment_matches_accepted_smoke_provenance": true,
+    "expected_packages": {
+      "catboost": "1.2.10",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "scikit-survival": "0.28.0",
+      "scipy": "1.18.1",
+      "xgboost-cpu": "3.5.0"
+    },
+    "expected_python_version": "3.12.12",
+    "isolated_packages": {
+      "catboost": "1.2.10",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "scikit-survival": "0.28.0",
+      "scipy": "1.18.1",
+      "xgboost-cpu": "3.5.0"
+    },
+    "isolated_python_version": "3.12.12",
+    "isolated_venv_path": "experiments/local/m8b/venv_cpu",
+    "main_environment_modified_by_m9_3": false,
+    "main_environment_observed_unchanged": {
+      "packages": {
+        "lifelines": "0.30.3",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit-learn": null,
+        "scipy": "1.18.1",
+        "xgboost-cpu": "3.5.0"
+      },
+      "python_version": "3.13.7"
+    }
+  },
+  "fresh_synthetic_smoke": {
+    "all_candidates_pass": true,
+    "censored_count": 15,
+    "contains_real_patient_data": false,
+    "correlation_tolerance": 1e-12,
+    "event_count": 125,
+    "max_abs_correlation_diff_vs_accepted_smoke": 1.1102230246251565e-16,
+    "n_rows": 140,
+    "synthetic_only": true,
+    "time_max": 322.61004000802546,
+    "time_min": 11.612326692667699
+  },
+  "limitations": [
+    "Synthetic smoke verifies environment/adapter compatibility and risk direction only; never used as real model-selection evidence.",
+    "Accepted M8B.1 smoke report records an earlier M8B config hash; current accepted M8B config hash is verified separately and all eight CPU candidate definitions/adapters are unchanged."
+  ],
+  "m8b_cpu_reference": {
+    "accepted_smoke_report_path": "reports/m8b_cpu_adapter_smoke.json",
+    "accepted_smoke_report_recorded_config_sha256": "c35c425ba8fc22a5b33413b071d41c4c152c2ebe5d0a3611e34dfcfc3193a9ef",
+    "accepted_smoke_report_sha256": "5b9ddeda9e47b59b88ce0d1d0d470b2fe15fd94f63b42857f1731b7b0d8db8d7",
+    "adapter_source_sha256": {
+      "src/novartis_pfs/m8b/adapters.py": "5cbdc65744c0a6b74e15542536a2c63087f26926ff977354458ae74ecea12efa",
+      "src/novartis_pfs/m8b/config.py": "15a69d81f161f54e45c4fc3f2674194af37f1c1b17cd1a24caab4c34044f6129",
+      "src/novartis_pfs/m8b/cpu_survival.py": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274"
+    },
+    "candidate_entries_exact_match_current_m8b_config": true,
+    "config_hash_provenance_note": "Archived accepted M8B.1 CPU smoke report records an earlier M8B config hash; current accepted M8B config SHA is b9972df0... (M8B.1d.2). No CPU candidate definition/implementation changed; M9.3 verifies environment, candidate definitions and fresh synthetic adapter smoke against the accepted report and records any provenance nuance.",
+    "config_path": "configs/m8b_gpu_research.json",
+    "current_m8b_config_sha256": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
+    "isolated_venv_python": "experiments/local/m8b/venv_cpu/bin/python",
+    "main_accepted_environment_unchanged": true,
+    "probe_script": "src/novartis_pfs/m9_3/adapter_probe.py",
+    "worker_script": "src/novartis_pfs/m9_3/cpu_worker.py"
+  },
+  "milestone": "M9.3",
+  "schema_version": "m9-3-adapter-verification-v1",
+  "status": "PASS",
+  "target_semantics_summary": {
+    "all_censored_times_preserved_without_imputation": true,
+    "all_risk_directions_verified_positive": true,
+    "all_risk_scores_finite": true,
+    "catboost_cox": "signed landmark-relative survival time label: positive for observed progression event, negative for right-censoring; native Cox risk margin; higher = greater progression risk.",
+    "catboost_survival_aft": "native CatBoost SurvivalAft:dist=Normal;scale=1.0 2D target lower=landmark-relative time, upper=time for observed events and -1 for right-censoring; native predicted survival time converted to risk = negative predicted survival time; higher = greater progression risk.",
+    "survival_forests": "scikit-survival structured event/time from observed event indicators and landmark-relative survival times (censored rows keep their censored time, no censored progression time imputed); native cumulative-hazard risk score; higher = greater progression risk."
+  }
+}
