@@ -1,0 +1,3499 @@
+{
+  "all_checks_passed": true,
+  "checkpoint_sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+  "config_sha256": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+  "date": "2026-12-24",
+  "horizons": {
+    "1095": {
+      "aggregate_reference_quantile_mean": {
+        "q00": -1055.8303100585938,
+        "q01": -999.1877645670575,
+        "q05": -926.6771112060546,
+        "q100": -312.4332997639974,
+        "q25": -839.103114827474,
+        "q50": -775.3153137207031,
+        "q75": -683.5192901611329,
+        "q95": -516.6517997233074,
+        "q99": -426.7415802815755
+      },
+      "all_folds_confirmation_excluded_from_reference": true,
+      "all_folds_numerical_stability_passed": true,
+      "all_folds_outer_validation_excluded_from_reference": true,
+      "all_folds_reference_size_complete": true,
+      "all_folds_self_target_exposure_prevented": true,
+      "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+      "fold_count": 15,
+      "folds": [
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 513,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 633,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 518,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 628,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 518,
+          "inner_training_count_median": 517.0,
+          "inner_training_count_min": 513,
+          "inner_validation_count_max": 261,
+          "inner_validation_count_min": 256,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987080103359173,
+            "normalized_min": 0.014211886304909561,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.014211886304909561,
+              "q01": 0.020645994832041343,
+              "q05": 0.043669250645994834,
+              "q100": 0.9987080103359173,
+              "q25": 0.23643410852713176,
+              "q50": 0.5174418604651163,
+              "q75": 0.7684108527131783,
+              "q95": 0.971640826873385,
+              "q99": 0.9909819121447028
+            },
+            "normalized_validation_score_tie_excess_count": 40,
+            "normalized_validation_score_tie_excess_fraction": 0.2,
+            "normalized_validation_score_unique_count": 160,
+            "numerical_stability_passed": true,
+            "query_count": 200,
+            "raw_validation_score_quantiles": {
+              "q00": -1042.39208984375,
+              "q01": -1009.8570532226563,
+              "q05": -913.0294250488281,
+              "q100": -344.1074523925781,
+              "q25": -832.0721282958984,
+              "q50": -762.5936889648438,
+              "q75": -659.9447631835938,
+              "q95": -473.8678497314454,
+              "q99": -404.93471282958996
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 0,
+          "outer_training_reference_size": 774,
+          "outer_validation_query_count": 200,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 774,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 774
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2027_0.npz",
+          "private_reference_artifact_sha256": "a181a11d806e0886589ac960631798ebdcace48b9e99dc463e9cd40839c06774",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012919896640826874,
+            "finite": true,
+            "max": -335.1020202636719,
+            "mean": -745.9619940627144,
+            "min": -1107.5491943359375,
+            "quantiles": {
+              "q00": -1107.5491943359375,
+              "q01": -1064.957098388672,
+              "q05": -906.6088165283203,
+              "q100": -335.1020202636719,
+              "q25": -826.6138153076172,
+              "q50": -768.5838317871094,
+              "q75": -673.2635345458984,
+              "q95": -514.8497131347658,
+              "q99": -411.20432952880867
+            },
+            "sd_ddof1": 125.77172872473764,
+            "unique_count": 773
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 515,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 631,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 520,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 626,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 521,
+          "inner_training_count_median": 520.0,
+          "inner_training_count_min": 515,
+          "inner_validation_count_max": 263,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9948586118251928,
+            "normalized_min": 0.005141388174807198,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.005141388174807198,
+              "q01": 0.005141388174807198,
+              "q05": 0.02570694087403599,
+              "q100": 0.9948586118251928,
+              "q25": 0.1629177377892031,
+              "q50": 0.36953727506426737,
+              "q75": 0.679305912596401,
+              "q95": 0.9489074550128535,
+              "q99": 0.9787917737789205
+            },
+            "normalized_validation_score_tie_excess_count": 46,
+            "normalized_validation_score_tie_excess_fraction": 0.23469387755102042,
+            "normalized_validation_score_unique_count": 150,
+            "numerical_stability_passed": true,
+            "query_count": 196,
+            "raw_validation_score_quantiles": {
+              "q00": -1018.028564453125,
+              "q01": -1012.644482421875,
+              "q05": -971.2934265136719,
+              "q100": -356.1829528808594,
+              "q25": -878.9696044921875,
+              "q50": -821.2456970214844,
+              "q75": -718.1259002685547,
+              "q95": -507.3149948120117,
+              "q99": -417.2727371215817
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 1,
+          "outer_training_reference_size": 778,
+          "outer_validation_query_count": 196,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 778,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 778
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2027_1.npz",
+          "private_reference_artifact_sha256": "eaf4f68a437252a2d814d9aa9d67d12d6c575dbc1d566440c169ab5ed63970db",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -190.4280242919922,
+            "mean": -759.1148191515769,
+            "min": -1039.4560546875,
+            "quantiles": {
+              "q00": -1039.4560546875,
+              "q01": -995.4655798339844,
+              "q05": -947.051123046875,
+              "q100": -190.4280242919922,
+              "q25": -854.2223968505859,
+              "q50": -788.1181030273438,
+              "q75": -678.6162719726562,
+              "q95": -499.74121398925786,
+              "q99": -389.6328424072265
+            },
+            "sd_ddof1": 136.3952469962602,
+            "unique_count": 778
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 516,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 630,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 523,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 623,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 523,
+          "inner_training_count_median": 521.0,
+          "inner_training_count_min": 516,
+          "inner_validation_count_max": 264,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 1.0,
+            "normalized_min": 0.002564102564102564,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.002564102564102564,
+              "q01": 0.025935897435897436,
+              "q05": 0.10083333333333333,
+              "q100": 1.0,
+              "q25": 0.32403846153846155,
+              "q50": 0.5955128205128205,
+              "q75": 0.7961538461538461,
+              "q95": 0.9317948717948717,
+              "q99": 0.9916538461538461
+            },
+            "normalized_validation_score_tie_excess_count": 42,
+            "normalized_validation_score_tie_excess_fraction": 0.21649484536082475,
+            "normalized_validation_score_unique_count": 152,
+            "numerical_stability_passed": true,
+            "query_count": 194,
+            "raw_validation_score_quantiles": {
+              "q00": -1019.8010864257812,
+              "q01": -960.295161743164,
+              "q05": -899.9053100585937,
+              "q100": -382.4198913574219,
+              "q25": -814.8218078613281,
+              "q50": -748.2604675292969,
+              "q75": -655.5627288818359,
+              "q95": -532.0917663574219,
+              "q99": -430.78388366699244
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 2,
+          "outer_training_reference_size": 780,
+          "outer_validation_query_count": 194,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 780,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 780
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2027_2.npz",
+          "private_reference_artifact_sha256": "a64fbb6ac7764c54ba5d75da0f73c59e1ddfa5860dfb749172a3b963530dc24a",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -397.2125549316406,
+            "mean": -754.3413681030273,
+            "min": -1035.263671875,
+            "quantiles": {
+              "q00": -1035.263671875,
+              "q01": -982.664780883789,
+              "q05": -932.7575744628906,
+              "q100": -397.2125549316406,
+              "q25": -838.0301055908203,
+              "q50": -773.7787780761719,
+              "q75": -682.1900634765625,
+              "q95": -522.4301239013672,
+              "q99": -448.3416799926755
+            },
+            "sd_ddof1": 122.18353566638908,
+            "unique_count": 780
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9974424552429667,
+            "normalized_min": 0.0076726342710997444,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0076726342710997444,
+              "q01": 0.0076726342710997444,
+              "q05": 0.021739130434782608,
+              "q100": 0.9974424552429667,
+              "q25": 0.20588235294117646,
+              "q50": 0.6023017902813299,
+              "q75": 0.8248081841432225,
+              "q95": 0.9629156010230179,
+              "q99": 0.9974424552429667
+            },
+            "normalized_validation_score_tie_excess_count": 46,
+            "normalized_validation_score_tie_excess_fraction": 0.23958333333333334,
+            "normalized_validation_score_unique_count": 146,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -963.8406982421875,
+              "q01": -954.2302691650391,
+              "q05": -931.4533203125,
+              "q100": -406.3815002441406,
+              "q25": -846.5217590332031,
+              "q50": -749.6185913085938,
+              "q75": -638.6346435546875,
+              "q95": -513.3505035400391,
+              "q99": -428.273169555664
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 3,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2027_3.npz",
+          "private_reference_artifact_sha256": "ca065afe319502931cd90bae282a71b38431e7e9e0df40d12ff4d739de787c41",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -382.0061340332031,
+            "mean": -754.639324061401,
+            "min": -1002.0314331054688,
+            "quantiles": {
+              "q00": -1002.0314331054688,
+              "q01": -948.5360357666016,
+              "q05": -907.0506011962891,
+              "q100": -382.0061340332031,
+              "q25": -832.6688079833984,
+              "q50": -773.4068603515625,
+              "q75": -687.7992706298828,
+              "q95": -535.9495758056642,
+              "q99": -474.27068664550796
+            },
+            "sd_ddof1": 111.18683406430065,
+            "unique_count": 782
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987212276214834,
+            "normalized_min": 0.0,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0,
+              "q01": 0.003721227621483376,
+              "q05": 0.026854219948849106,
+              "q100": 0.9987212276214834,
+              "q25": 0.20971867007672634,
+              "q50": 0.4961636828644501,
+              "q75": 0.7650255754475703,
+              "q95": 0.9532608695652174,
+              "q99": 0.9948849104859335
+            },
+            "normalized_validation_score_tie_excess_count": 31,
+            "normalized_validation_score_tie_excess_fraction": 0.16145833333333334,
+            "normalized_validation_score_unique_count": 161,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -1077.947509765625,
+              "q01": -1021.481849975586,
+              "q05": -955.2366638183594,
+              "q100": -344.6424560546875,
+              "q25": -854.4960021972656,
+              "q50": -784.6875,
+              "q75": -683.9255065917969,
+              "q95": -519.6854370117188,
+              "q99": -372.1093341064453
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 4,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2027_4.npz",
+          "private_reference_artifact_sha256": "dabec6dd0f66a194023d88a30ad5c9d7a2d0b5a319941ff386ab2fa920c82177",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -325.0783386230469,
+            "mean": -760.0296943840164,
+            "min": -1064.4578857421875,
+            "quantiles": {
+              "q00": -1064.4578857421875,
+              "q01": -992.7200787353515,
+              "q05": -934.169189453125,
+              "q100": -325.0783386230469,
+              "q25": -845.2112579345703,
+              "q50": -783.537841796875,
+              "q75": -693.2636566162109,
+              "q95": -526.2316314697267,
+              "q99": -415.6839895629888
+            },
+            "sd_ddof1": 124.68289825841738,
+            "unique_count": 782
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 513,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 633,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 518,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 628,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 518,
+          "inner_training_count_median": 517.0,
+          "inner_training_count_min": 513,
+          "inner_validation_count_max": 261,
+          "inner_validation_count_min": 256,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987080103359173,
+            "normalized_min": 0.0,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0,
+              "q01": 0.0038501291989664083,
+              "q05": 0.03204134366925065,
+              "q100": 0.9987080103359173,
+              "q25": 0.22157622739018087,
+              "q50": 0.42377260981912146,
+              "q75": 0.7661498708010336,
+              "q95": 0.9419896640826873,
+              "q99": 0.9897028423772609
+            },
+            "normalized_validation_score_tie_excess_count": 38,
+            "normalized_validation_score_tie_excess_fraction": 0.19,
+            "normalized_validation_score_unique_count": 162,
+            "numerical_stability_passed": true,
+            "query_count": 200,
+            "raw_validation_score_quantiles": {
+              "q00": -1071.5133056640625,
+              "q01": -1016.581533203125,
+              "q05": -945.2059509277343,
+              "q100": -320.16326904296875,
+              "q25": -846.8786468505859,
+              "q50": -795.6925964355469,
+              "q75": -679.8810119628906,
+              "q95": -524.5416717529298,
+              "q99": -431.75456756591814
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 0,
+          "outer_training_reference_size": 774,
+          "outer_validation_query_count": 200,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 774,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 774
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2028_0.npz",
+          "private_reference_artifact_sha256": "34ea85b9800e494eeab7be8abf4cf5867a84c164980b6e0dc2038a4652663b2e",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -311.80230712890625,
+            "mean": -755.0223431254542,
+            "min": -1056.9317626953125,
+            "quantiles": {
+              "q00": -1056.9317626953125,
+              "q01": -988.4546441650391,
+              "q05": -921.8215484619141,
+              "q100": -311.80230712890625,
+              "q25": -838.3822631835938,
+              "q50": -773.4500427246094,
+              "q75": -690.8358917236328,
+              "q95": -512.7602386474613,
+              "q99": -434.62109954833994
+            },
+            "sd_ddof1": 122.27272909342501,
+            "unique_count": 774
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 515,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 631,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 520,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 626,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 521,
+          "inner_training_count_median": 520.0,
+          "inner_training_count_min": 515,
+          "inner_validation_count_max": 263,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9845758354755784,
+            "normalized_min": 0.012853470437017995,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.012853470437017995,
+              "q01": 0.02532133676092545,
+              "q05": 0.09190231362467866,
+              "q100": 0.9845758354755784,
+              "q25": 0.24003856041131105,
+              "q50": 0.5353470437017995,
+              "q75": 0.7432519280205655,
+              "q95": 0.9617609254498715,
+              "q99": 0.9794344473007712
+            },
+            "normalized_validation_score_tie_excess_count": 38,
+            "normalized_validation_score_tie_excess_fraction": 0.19387755102040816,
+            "normalized_validation_score_unique_count": 158,
+            "numerical_stability_passed": true,
+            "query_count": 196,
+            "raw_validation_score_quantiles": {
+              "q00": -1010.3614501953125,
+              "q01": -971.0525939941406,
+              "q05": -894.9254455566406,
+              "q100": -446.3013610839844,
+              "q25": -822.0646514892578,
+              "q50": -743.9691772460938,
+              "q75": -673.7840270996094,
+              "q95": -511.07615661621094,
+              "q99": -465.27770538330077
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 1,
+          "outer_training_reference_size": 778,
+          "outer_validation_query_count": 196,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 778,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 778
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2028_1.npz",
+          "private_reference_artifact_sha256": "e4f7dc306214da684e7db086da98e67963f5ade934567043eafa728bceaac1a8",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -302.9429016113281,
+            "mean": -742.4772188240581,
+            "min": -1064.69140625,
+            "quantiles": {
+              "q00": -1064.69140625,
+              "q01": -1019.6474920654297,
+              "q05": -928.5430908203125,
+              "q100": -302.9429016113281,
+              "q25": -820.210693359375,
+              "q50": -753.6682739257812,
+              "q75": -669.7750396728516,
+              "q95": -526.9909606933594,
+              "q99": -403.38390777587887
+            },
+            "sd_ddof1": 123.39615618354703,
+            "unique_count": 778
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 516,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 630,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 523,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 623,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 523,
+          "inner_training_count_median": 521.0,
+          "inner_training_count_min": 516,
+          "inner_validation_count_max": 264,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 1.0,
+            "normalized_min": 0.0,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0,
+              "q01": 0.0,
+              "q05": 0.03461538461538462,
+              "q100": 1.0,
+              "q25": 0.2141025641025641,
+              "q50": 0.5717948717948718,
+              "q75": 0.8105769230769231,
+              "q95": 0.9630128205128204,
+              "q99": 0.9964230769230769
+            },
+            "normalized_validation_score_tie_excess_count": 42,
+            "normalized_validation_score_tie_excess_fraction": 0.21649484536082475,
+            "normalized_validation_score_unique_count": 152,
+            "numerical_stability_passed": true,
+            "query_count": 194,
+            "raw_validation_score_quantiles": {
+              "q00": -1055.84716796875,
+              "q01": -1018.2112194824218,
+              "q05": -945.2904754638672,
+              "q100": -277.491943359375,
+              "q25": -867.8250732421875,
+              "q50": -771.9213256835938,
+              "q75": -649.8115844726562,
+              "q95": -475.46860198974616,
+              "q99": -364.22707031250064
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 2,
+          "outer_training_reference_size": 780,
+          "outer_validation_query_count": 194,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 780,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 780
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2028_2.npz",
+          "private_reference_artifact_sha256": "6921079076e2343f1be13d4eea294242a2be26a2ee4f692dd389bd4e2e3d542a",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -299.04583740234375,
+            "mean": -762.0656622470954,
+            "min": -1015.9859619140625,
+            "quantiles": {
+              "q00": -1015.9859619140625,
+              "q01": -985.5538464355469,
+              "q05": -933.1679534912109,
+              "q100": -299.04583740234375,
+              "q25": -858.1492767333984,
+              "q50": -796.5173034667969,
+              "q75": -693.3870544433594,
+              "q95": -483.7369186401367,
+              "q99": -416.98328613281217
+            },
+            "sd_ddof1": 133.88024596605644,
+            "unique_count": 780
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9974424552429667,
+            "normalized_min": 0.016624040920716114,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.016624040920716114,
+              "q01": 0.01778772378516624,
+              "q05": 0.06803069053708441,
+              "q100": 0.9974424552429667,
+              "q25": 0.239769820971867,
+              "q50": 0.45076726342710993,
+              "q75": 0.7148337595907929,
+              "q95": 0.9613810741687979,
+              "q99": 0.9938363171355499
+            },
+            "normalized_validation_score_tie_excess_count": 31,
+            "normalized_validation_score_tie_excess_fraction": 0.16145833333333334,
+            "normalized_validation_score_unique_count": 161,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -991.6296997070312,
+              "q01": -986.9547650146484,
+              "q05": -919.9429290771484,
+              "q100": -345.88543701171875,
+              "q25": -847.2570037841797,
+              "q50": -789.2708740234375,
+              "q75": -697.9487152099609,
+              "q95": -527.5311187744142,
+              "q99": -393.9529486083983
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 3,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2028_3.npz",
+          "private_reference_artifact_sha256": "42204545194ea179cb51a0f61affdb3f4c032e396e00798bd96999e7110c75dc",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -265.1684265136719,
+            "mean": -759.7546080762468,
+            "min": -1074.88427734375,
+            "quantiles": {
+              "q00": -1074.88427734375,
+              "q01": -1020.9788153076172,
+              "q05": -940.9956512451172,
+              "q100": -265.1684265136719,
+              "q25": -844.8794403076172,
+              "q50": -775.7537536621094,
+              "q75": -679.1032257080078,
+              "q95": -543.9303527832034,
+              "q99": -436.84815612792977
+            },
+            "sd_ddof1": 121.76348087500836,
+            "unique_count": 782
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 1.0,
+            "normalized_min": 0.005115089514066497,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.005115089514066497,
+              "q01": 0.0062787723785166245,
+              "q05": 0.023017902813299233,
+              "q100": 1.0,
+              "q25": 0.29251918158567775,
+              "q50": 0.5294117647058824,
+              "q75": 0.7765345268542199,
+              "q95": 0.9781329923273657,
+              "q99": 0.995
+            },
+            "normalized_validation_score_tie_excess_count": 37,
+            "normalized_validation_score_tie_excess_fraction": 0.19270833333333334,
+            "normalized_validation_score_unique_count": 155,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -1030.245361328125,
+              "q01": -1022.9227642822266,
+              "q05": -967.5904022216797,
+              "q100": -356.8191223144531,
+              "q25": -824.0651702880859,
+              "q50": -761.5241088867188,
+              "q75": -686.8414154052734,
+              "q95": -483.728517150879,
+              "q99": -427.58190856933595
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 4,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2028_4.npz",
+          "private_reference_artifact_sha256": "267440dd4df035b9fa970d0c08c4e1488dcf30669c5079d2cba4baa47471fa4a",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -359.3782653808594,
+            "mean": -754.7561717313879,
+            "min": -1066.9205322265625,
+            "quantiles": {
+              "q00": -1066.9205322265625,
+              "q01": -1010.4040270996094,
+              "q05": -918.7573486328125,
+              "q100": -359.3782653808594,
+              "q25": -837.4674530029297,
+              "q50": -770.1563720703125,
+              "q75": -697.0739898681641,
+              "q95": -522.2057647705078,
+              "q99": -454.7547564697274
+            },
+            "sd_ddof1": 119.3636470088343,
+            "unique_count": 782
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 513,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 633,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 518,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 628,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 518,
+          "inner_training_count_median": 517.0,
+          "inner_training_count_min": 513,
+          "inner_validation_count_max": 261,
+          "inner_validation_count_min": 256,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9922480620155039,
+            "normalized_min": 0.0012919896640826874,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0012919896640826874,
+              "q01": 0.007751937984496124,
+              "q05": 0.03352713178294574,
+              "q100": 0.9922480620155039,
+              "q25": 0.19993540051679587,
+              "q50": 0.40310077519379844,
+              "q75": 0.7093023255813953,
+              "q95": 0.9215762273901807,
+              "q99": 0.9563178294573641
+            },
+            "normalized_validation_score_tie_excess_count": 47,
+            "normalized_validation_score_tie_excess_fraction": 0.235,
+            "normalized_validation_score_unique_count": 153,
+            "numerical_stability_passed": true,
+            "query_count": 200,
+            "raw_validation_score_quantiles": {
+              "q00": -1035.6851806640625,
+              "q01": -985.1945275878907,
+              "q05": -932.3200103759766,
+              "q100": -388.8440856933594,
+              "q25": -851.1017303466797,
+              "q50": -797.0637817382812,
+              "q75": -698.6918029785156,
+              "q95": -536.4000793457033,
+              "q99": -484.7391653442387
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 0,
+          "outer_training_reference_size": 774,
+          "outer_validation_query_count": 200,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 774,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 774
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2029_0.npz",
+          "private_reference_artifact_sha256": "2708b0d84f40dbe7494d1e47caed4913222d2cdc8cdeed7f248dc214f152f783",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 2,
+            "exact_tie_fraction_of_reference_entries": 0.002583979328165375,
+            "finite": true,
+            "max": -313.398681640625,
+            "mean": -746.9518067510245,
+            "min": -1043.018798828125,
+            "quantiles": {
+              "q00": -1043.018798828125,
+              "q01": -969.4976843261719,
+              "q05": -915.8139923095703,
+              "q100": -313.398681640625,
+              "q25": -834.7581634521484,
+              "q50": -767.4007263183594,
+              "q75": -678.3329620361328,
+              "q95": -492.04680328369153,
+              "q99": -403.91738433837895
+            },
+            "sd_ddof1": 127.20487101835624,
+            "unique_count": 772
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 515,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 631,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 520,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 626,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 521,
+          "inner_training_count_median": 520.0,
+          "inner_training_count_min": 515,
+          "inner_validation_count_max": 263,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987146529562982,
+            "normalized_min": 0.008997429305912597,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.008997429305912597,
+              "q01": 0.017802056555269924,
+              "q05": 0.048843187660668384,
+              "q100": 0.9987146529562982,
+              "q25": 0.2249357326478149,
+              "q50": 0.519280205655527,
+              "q75": 0.7673521850899743,
+              "q95": 0.9791131105398457,
+              "q99": 0.9974935732647815
+            },
+            "normalized_validation_score_tie_excess_count": 43,
+            "normalized_validation_score_tie_excess_fraction": 0.2193877551020408,
+            "normalized_validation_score_unique_count": 153,
+            "numerical_stability_passed": true,
+            "query_count": 196,
+            "raw_validation_score_quantiles": {
+              "q00": -1032.530517578125,
+              "q01": -999.409521484375,
+              "q05": -925.6265869140625,
+              "q100": -305.7179870605469,
+              "q25": -840.9534606933594,
+              "q50": -759.9675903320312,
+              "q75": -667.2454223632812,
+              "q95": -480.16929626464844,
+              "q99": -376.2597534179679
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 1,
+          "outer_training_reference_size": 778,
+          "outer_validation_query_count": 196,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 778,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 778
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2029_1.npz",
+          "private_reference_artifact_sha256": "3e47f71ac298f720184544fb83d8072f237a357586fb161e1aaa9311937abe9d",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012853470437017994,
+            "finite": true,
+            "max": -270.18359375,
+            "mean": -751.4077188839949,
+            "min": -1080.797119140625,
+            "quantiles": {
+              "q00": -1080.797119140625,
+              "q01": -1021.8602624511718,
+              "q05": -922.3790435791016,
+              "q100": -270.18359375,
+              "q25": -832.6445159912109,
+              "q50": -765.910888671875,
+              "q75": -672.1883087158203,
+              "q95": -521.4963623046876,
+              "q99": -461.2859008789062
+            },
+            "sd_ddof1": 122.88067995404272,
+            "unique_count": 777
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 516,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 630,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 523,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 623,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 523,
+          "inner_training_count_median": 521.0,
+          "inner_training_count_min": 516,
+          "inner_validation_count_max": 264,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987179487179487,
+            "normalized_min": 0.0,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0,
+              "q01": 0.015769230769230768,
+              "q05": 0.04314102564102564,
+              "q100": 0.9987179487179487,
+              "q25": 0.2653846153846154,
+              "q50": 0.4967948717948718,
+              "q75": 0.7631410256410256,
+              "q95": 0.941025641025641,
+              "q99": 0.9961538461538462
+            },
+            "normalized_validation_score_tie_excess_count": 34,
+            "normalized_validation_score_tie_excess_fraction": 0.17525773195876287,
+            "normalized_validation_score_unique_count": 160,
+            "numerical_stability_passed": true,
+            "query_count": 194,
+            "raw_validation_score_quantiles": {
+              "q00": -1088.8492431640625,
+              "q01": -984.7672637939453,
+              "q05": -938.1441436767578,
+              "q100": -349.87872314453125,
+              "q25": -832.1937713623047,
+              "q50": -773.7468566894531,
+              "q75": -678.2344665527344,
+              "q95": -546.6699829101562,
+              "q99": -417.28699523925786
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 2,
+          "outer_training_reference_size": 780,
+          "outer_validation_query_count": 194,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 780,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 780
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2029_2.npz",
+          "private_reference_artifact_sha256": "91464065549f8796a8eee2fadc2b7c2d52bb821ea00f03890b02f1e3867dd630",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -285.1708984375,
+            "mean": -756.4571066831932,
+            "min": -1077.96533203125,
+            "quantiles": {
+              "q00": -1077.96533203125,
+              "q01": -994.6502703857421,
+              "q05": -927.6374969482422,
+              "q100": -285.1708984375,
+              "q25": -834.9385223388672,
+              "q50": -773.1468505859375,
+              "q75": -686.799560546875,
+              "q95": -537.0415039062501,
+              "q99": -454.4361364746093
+            },
+            "sd_ddof1": 117.43842086413134,
+            "unique_count": 780
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9974424552429667,
+            "normalized_min": 0.011508951406649617,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.011508951406649617,
+              "q01": 0.018951406649616368,
+              "q05": 0.048017902813299235,
+              "q100": 0.9974424552429667,
+              "q25": 0.22634271099744246,
+              "q50": 0.48081841432225064,
+              "q75": 0.7471227621483376,
+              "q95": 0.9698849104859335,
+              "q99": 0.9877877237851662
+            },
+            "normalized_validation_score_tie_excess_count": 36,
+            "normalized_validation_score_tie_excess_fraction": 0.1875,
+            "normalized_validation_score_unique_count": 156,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -993.6234130859375,
+              "q01": -976.6491546630859,
+              "q05": -934.017202758789,
+              "q100": -376.7747497558594,
+              "q25": -851.7737426757812,
+              "q50": -788.0877990722656,
+              "q75": -686.0726165771484,
+              "q95": -469.91818847656253,
+              "q99": -417.24276000976556
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 3,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2029_3.npz",
+          "private_reference_artifact_sha256": "522a5c75642d52394edfe4e8808c3002b5e984e7fbc4c282fff5870e881fa9f1",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012787723785166241,
+            "finite": true,
+            "max": -348.9336242675781,
+            "mean": -758.7108229224945,
+            "min": -1071.1529541015625,
+            "quantiles": {
+              "q00": -1071.1529541015625,
+              "q01": -996.3489453125,
+              "q05": -932.6523742675781,
+              "q100": -348.9336242675781,
+              "q25": -845.4105682373047,
+              "q50": -783.78271484375,
+              "q75": -683.8992156982422,
+              "q95": -514.5387176513676,
+              "q99": -409.0174401855469
+            },
+            "sd_ddof1": 126.49071034491767,
+            "unique_count": 781
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST1095_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 1095.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9961636828644501,
+            "normalized_min": 0.028132992327365727,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.028132992327365727,
+              "q01": 0.03952685421994885,
+              "q05": 0.08126598465473146,
+              "q100": 0.9961636828644501,
+              "q25": 0.28324808184143224,
+              "q50": 0.5812020460358056,
+              "q75": 0.8286445012787724,
+              "q95": 0.9501278772378516,
+              "q99": 0.9780179028132994
+            },
+            "normalized_validation_score_tie_excess_count": 34,
+            "normalized_validation_score_tie_excess_fraction": 0.17708333333333334,
+            "normalized_validation_score_unique_count": 158,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -962.4723510742188,
+              "q01": -946.4342199707031,
+              "q05": -900.8355438232422,
+              "q100": -341.5019836425781,
+              "q25": -835.0529937744141,
+              "q50": -760.1156311035156,
+              "q75": -634.4686431884766,
+              "q95": -491.3705261230469,
+              "q99": -432.71310821533194
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 4,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST1095_COMPACT/fold_2029_4.npz",
+          "private_reference_artifact_sha256": "1369626e7cc5769488de7c69671432bbe83d39c6859a9cc22640fa1ae8608b51",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012787723785166241,
+            "finite": true,
+            "max": -300.64788818359375,
+            "mean": -755.7147775245139,
+            "min": -1036.3482666015625,
+            "quantiles": {
+              "q00": -1036.3482666015625,
+              "q01": -996.0769073486329,
+              "q05": -930.750863647461,
+              "q100": -300.64788818359375,
+              "q25": -842.9594421386719,
+              "q50": -782.5173645019531,
+              "q75": -686.2613067626953,
+              "q95": -495.8271148681646,
+              "q99": -386.7421081542969
+            },
+            "sd_ddof1": 129.5007807755157,
+            "unique_count": 781
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        }
+      ],
+      "horizon_days": 1095.0,
+      "normalized_query_tie_excess_fraction_max": 0.23958333333333334,
+      "normalized_query_tie_excess_fraction_mean": 0.2000665515347032,
+      "normalized_query_ties_note": "Stepwise ECDF midrank maps distinct raw scores that fall between the same consecutive reference values to identical normalized values; these deterministic ties are tie-aware in midrank normalization and in official concordance computation. Reference exact-value tie frequency is reported separately.",
+      "reference_exact_tie_fraction_max": 0.002583979328165375
+    },
+    "730": {
+      "aggregate_reference_quantile_mean": {
+        "q00": -716.4512003580729,
+        "q01": -694.642381225586,
+        "q05": -661.878912556966,
+        "q100": -269.9405985514323,
+        "q25": -619.6596455891927,
+        "q50": -585.0618611653646,
+        "q75": -525.7592091878255,
+        "q95": -412.72352142333995,
+        "q99": -355.15668634033216
+      },
+      "all_folds_confirmation_excluded_from_reference": true,
+      "all_folds_numerical_stability_passed": true,
+      "all_folds_outer_validation_excluded_from_reference": true,
+      "all_folds_reference_size_complete": true,
+      "all_folds_self_target_exposure_prevented": true,
+      "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+      "fold_count": 15,
+      "folds": [
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 513,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 633,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 518,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 628,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 518,
+          "inner_training_count_median": 517.0,
+          "inner_training_count_min": 513,
+          "inner_validation_count_max": 261,
+          "inner_validation_count_min": 256,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987080103359173,
+            "normalized_min": 0.00904392764857881,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.00904392764857881,
+              "q01": 0.01808785529715762,
+              "q05": 0.054005167958656335,
+              "q100": 0.9987080103359173,
+              "q25": 0.21931524547803616,
+              "q50": 0.5032299741602067,
+              "q75": 0.751937984496124,
+              "q95": 0.9628552971576226,
+              "q99": 0.9883850129198966
+            },
+            "normalized_validation_score_tie_excess_count": 37,
+            "normalized_validation_score_tie_excess_fraction": 0.185,
+            "normalized_validation_score_unique_count": 163,
+            "numerical_stability_passed": true,
+            "query_count": 200,
+            "raw_validation_score_quantiles": {
+              "q00": -712.4454345703125,
+              "q01": -696.2710717773438,
+              "q05": -651.0226226806641,
+              "q100": -313.49407958984375,
+              "q25": -616.1781463623047,
+              "q50": -579.7665405273438,
+              "q75": -521.8453369140625,
+              "q95": -404.40723724365256,
+              "q99": -358.55066467285155
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 0,
+          "outer_training_reference_size": 774,
+          "outer_validation_query_count": 200,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 774,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 774
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2027_0.npz",
+          "private_reference_artifact_sha256": "929aa0076776823545d8af381286045ca002e82d3832d5ccb74f0d29b4ac574f",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012919896640826874,
+            "finite": true,
+            "max": -299.1081848144531,
+            "mean": -562.6980054594134,
+            "min": -725.8070068359375,
+            "quantiles": {
+              "q00": -725.8070068359375,
+              "q01": -709.6073876953125,
+              "q05": -653.1418884277343,
+              "q100": -299.1081848144531,
+              "q25": -612.7849731445312,
+              "q50": -580.3424682617188,
+              "q75": -522.4196624755859,
+              "q95": -415.78650665283203,
+              "q99": -357.0726983642579
+            },
+            "sd_ddof1": 74.08494768215078,
+            "unique_count": 773
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 515,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 631,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 520,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 626,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 521,
+          "inner_training_count_median": 520.0,
+          "inner_training_count_min": 515,
+          "inner_validation_count_max": 263,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9961439588688946,
+            "normalized_min": 0.0038560411311053984,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0038560411311053984,
+              "q01": 0.005077120822622108,
+              "q05": 0.021529562982005142,
+              "q100": 0.9961439588688946,
+              "q25": 0.15681233933161953,
+              "q50": 0.35154241645244216,
+              "q75": 0.6552056555269923,
+              "q95": 0.9514781491002571,
+              "q99": 0.9850899742930592
+            },
+            "normalized_validation_score_tie_excess_count": 48,
+            "normalized_validation_score_tie_excess_fraction": 0.24489795918367346,
+            "normalized_validation_score_unique_count": 148,
+            "numerical_stability_passed": true,
+            "query_count": 196,
+            "raw_validation_score_quantiles": {
+              "q00": -704.1295166015625,
+              "q01": -698.2390350341797,
+              "q05": -684.4552917480469,
+              "q100": -288.2745056152344,
+              "q25": -641.7727661132812,
+              "q50": -611.4898681640625,
+              "q75": -553.5837554931641,
+              "q95": -403.06681060791016,
+              "q99": -345.677516174316
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 1,
+          "outer_training_reference_size": 778,
+          "outer_validation_query_count": 196,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 778,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 778
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2027_1.npz",
+          "private_reference_artifact_sha256": "3d39bd7377098546bd6dd7642eab5540dcc495fe549e2aef3b79cf0be5ba08d4",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -184.17555236816406,
+            "mean": -567.3147998211623,
+            "min": -714.6318359375,
+            "quantiles": {
+              "q00": -714.6318359375,
+              "q01": -693.016323852539,
+              "q05": -669.8707489013672,
+              "q100": -184.17555236816406,
+              "q25": -626.88232421875,
+              "q50": -589.6676635742188,
+              "q75": -522.7879180908203,
+              "q95": -405.4906875610352,
+              "q99": -335.1541882324218
+            },
+            "sd_ddof1": 83.26340268509396,
+            "unique_count": 778
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 516,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 630,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 523,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 623,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 523,
+          "inner_training_count_median": 521.0,
+          "inner_training_count_min": 516,
+          "inner_validation_count_max": 264,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 1.0,
+            "normalized_min": 0.0038461538461538464,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0038461538461538464,
+              "q01": 0.016128205128205127,
+              "q05": 0.10205128205128206,
+              "q100": 1.0,
+              "q25": 0.3076923076923077,
+              "q50": 0.5935897435897436,
+              "q75": 0.7919871794871794,
+              "q95": 0.937628205128205,
+              "q99": 0.9976153846153846
+            },
+            "normalized_validation_score_tie_excess_count": 42,
+            "normalized_validation_score_tie_excess_fraction": 0.21649484536082475,
+            "normalized_validation_score_unique_count": 152,
+            "numerical_stability_passed": true,
+            "query_count": 194,
+            "raw_validation_score_quantiles": {
+              "q00": -704.75537109375,
+              "q01": -683.2965936279297,
+              "q05": -646.566781616211,
+              "q100": -327.2764587402344,
+              "q25": -606.0126190185547,
+              "q50": -567.0791320800781,
+              "q75": -509.06871795654297,
+              "q95": -422.0201919555665,
+              "q99": -351.56360626220714
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 2,
+          "outer_training_reference_size": 780,
+          "outer_validation_query_count": 194,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 780,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 780
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2027_2.npz",
+          "private_reference_artifact_sha256": "efd8f01e08b7603fa962de916237731b77710218e448ac5cb3a57badc85571b6",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -342.1514892578125,
+            "mean": -565.7520115387746,
+            "min": -709.0929565429688,
+            "quantiles": {
+              "q00": -709.0929565429688,
+              "q01": -687.7265222167969,
+              "q05": -663.2352355957031,
+              "q100": -342.1514892578125,
+              "q25": -615.9498443603516,
+              "q50": -582.5367431640625,
+              "q75": -527.3634338378906,
+              "q95": -415.5195617675782,
+              "q99": -367.2304919433593
+            },
+            "sd_ddof1": 73.92733253935604,
+            "unique_count": 780
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987212276214834,
+            "normalized_min": 0.0012787723785166241,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0012787723785166241,
+              "q01": 0.0048849104859335045,
+              "q05": 0.024296675191815855,
+              "q100": 0.9987212276214834,
+              "q25": 0.20460358056265984,
+              "q50": 0.5812020460358056,
+              "q75": 0.8491048593350383,
+              "q95": 0.9755754475703324,
+              "q99": 0.9963938618925832
+            },
+            "normalized_validation_score_tie_excess_count": 37,
+            "normalized_validation_score_tie_excess_fraction": 0.19270833333333334,
+            "normalized_validation_score_unique_count": 155,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -697.7327880859375,
+              "q01": -685.5023248291016,
+              "q05": -664.4097534179688,
+              "q100": -335.6151428222656,
+              "q25": -622.0793151855469,
+              "q50": -567.5920715332031,
+              "q75": -481.44507598876953,
+              "q95": -397.4997192382813,
+              "q99": -361.86181610107417
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 3,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2027_3.npz",
+          "private_reference_artifact_sha256": "55cc57d001a2315fea766f88b3a5257d766e565d3f2fb9dd01fa22a7b16cea9e",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -302.5462341308594,
+            "mean": -565.1483688159367,
+            "min": -704.9039306640625,
+            "quantiles": {
+              "q00": -704.9039306640625,
+              "q01": -677.5595526123047,
+              "q05": -652.5572509765625,
+              "q100": -302.5462341308594,
+              "q25": -615.6571960449219,
+              "q50": -581.5687866210938,
+              "q75": -523.5831604003906,
+              "q95": -423.3996002197268,
+              "q99": -381.9404522705079
+            },
+            "sd_ddof1": 69.65416644312597,
+            "unique_count": 782
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 1.0,
+            "normalized_min": 0.0,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0,
+              "q01": 0.0024424552429667522,
+              "q05": 0.028132992327365727,
+              "q100": 1.0,
+              "q25": 0.24520460358056267,
+              "q50": 0.5236572890025576,
+              "q75": 0.7583120204603581,
+              "q95": 0.9569693094629155,
+              "q99": 0.9939514066496163
+            },
+            "normalized_validation_score_tie_excess_count": 38,
+            "normalized_validation_score_tie_excess_fraction": 0.19791666666666666,
+            "normalized_validation_score_unique_count": 154,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -723.1961669921875,
+              "q01": -704.6704467773437,
+              "q05": -678.3750366210937,
+              "q100": -245.7042694091797,
+              "q25": -628.5469512939453,
+              "q50": -588.49072265625,
+              "q75": -526.5774993896484,
+              "q95": -415.27063446044923,
+              "q99": -314.4578079223632
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 4,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2027_4.npz",
+          "private_reference_artifact_sha256": "0dd7cc1888085ac169dd1d4034e48df5f0aa7455c28739732b345d5587d1f9d1",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -287.7043762207031,
+            "mean": -571.3078713185342,
+            "min": -712.294921875,
+            "quantiles": {
+              "q00": -712.294921875,
+              "q01": -692.4856719970703,
+              "q05": -664.555630493164,
+              "q100": -287.7043762207031,
+              "q25": -627.6581115722656,
+              "q50": -592.22900390625,
+              "q75": -530.5778198242188,
+              "q95": -420.0985107421876,
+              "q99": -348.64617462158236
+            },
+            "sd_ddof1": 78.54250912812869,
+            "unique_count": 782
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2027,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 513,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 633,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 518,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 628,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 518,
+          "inner_training_count_median": 517.0,
+          "inner_training_count_min": 513,
+          "inner_validation_count_max": 261,
+          "inner_validation_count_min": 256,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987080103359173,
+            "normalized_min": 0.0012919896640826874,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0012919896640826874,
+              "q01": 0.0103359173126615,
+              "q05": 0.04728682170542636,
+              "q100": 0.9987080103359173,
+              "q25": 0.22739018087855298,
+              "q50": 0.419250645994832,
+              "q75": 0.7677648578811369,
+              "q95": 0.9485142118863048,
+              "q99": 0.9897416020671834
+            },
+            "normalized_validation_score_tie_excess_count": 35,
+            "normalized_validation_score_tie_excess_fraction": 0.175,
+            "normalized_validation_score_unique_count": 165,
+            "numerical_stability_passed": true,
+            "query_count": 200,
+            "raw_validation_score_quantiles": {
+              "q00": -718.63134765625,
+              "q01": -688.5551251220703,
+              "q05": -661.4995025634765,
+              "q100": -300.5646057128906,
+              "q25": -620.2577514648438,
+              "q50": -594.6927490234375,
+              "q75": -524.1295166015625,
+              "q95": -409.10756072998055,
+              "q99": -359.0095370483403
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 0,
+          "outer_training_reference_size": 774,
+          "outer_validation_query_count": 200,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 774,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 774
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2028_0.npz",
+          "private_reference_artifact_sha256": "b08272ccef9d3c94f4ddffdeed061e5b9d60bb7b84d03906e58df3099201254e",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -267.7010803222656,
+            "mean": -565.4732992877024,
+            "min": -720.564453125,
+            "quantiles": {
+              "q00": -720.564453125,
+              "q01": -689.488060913086,
+              "q05": -659.6224334716796,
+              "q100": -267.7010803222656,
+              "q25": -618.1688232421875,
+              "q50": -581.4237060546875,
+              "q75": -529.3903045654297,
+              "q95": -408.2286422729494,
+              "q99": -360.497975769043
+            },
+            "sd_ddof1": 75.35750220525148,
+            "unique_count": 774
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 515,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 631,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 520,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 626,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 521,
+          "inner_training_count_median": 520.0,
+          "inner_training_count_min": 515,
+          "inner_validation_count_max": 263,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9922879177377892,
+            "normalized_min": 0.006426735218508998,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.006426735218508998,
+              "q01": 0.02879177377892031,
+              "q05": 0.07583547557840617,
+              "q100": 0.9922879177377892,
+              "q25": 0.2541773778920308,
+              "q50": 0.5289203084832905,
+              "q75": 0.737146529562982,
+              "q95": 0.9537275064267352,
+              "q99": 0.9773136246786633
+            },
+            "normalized_validation_score_tie_excess_count": 37,
+            "normalized_validation_score_tie_excess_fraction": 0.18877551020408162,
+            "normalized_validation_score_unique_count": 159,
+            "numerical_stability_passed": true,
+            "query_count": 196,
+            "raw_validation_score_quantiles": {
+              "q00": -703.0386962890625,
+              "q01": -680.3988342285156,
+              "q05": -645.0307159423828,
+              "q100": -330.3941650390625,
+              "q25": -612.3496246337891,
+              "q50": -570.4683532714844,
+              "q75": -520.3655090332031,
+              "q95": -406.77784729003906,
+              "q99": -380.92843017578105
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 1,
+          "outer_training_reference_size": 778,
+          "outer_validation_query_count": 196,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 778,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 778
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2028_1.npz",
+          "private_reference_artifact_sha256": "269f9d54b459a0663512eb5908eeee2523b7f515c77c76be0fed790b323708ef",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -277.6885986328125,
+            "mean": -559.0599745723459,
+            "min": -734.9310302734375,
+            "quantiles": {
+              "q00": -734.9310302734375,
+              "q01": -699.9893560791015,
+              "q05": -657.0171752929688,
+              "q100": -277.6885986328125,
+              "q25": -612.7180938720703,
+              "q50": -574.7053527832031,
+              "q75": -517.7437591552734,
+              "q95": -409.606217956543,
+              "q99": -352.2020516967773
+            },
+            "sd_ddof1": 76.46769289839924,
+            "unique_count": 778
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 516,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 630,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 523,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 623,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 523,
+          "inner_training_count_median": 521.0,
+          "inner_training_count_min": 516,
+          "inner_validation_count_max": 264,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 1.0,
+            "normalized_min": 0.0,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0,
+              "q01": 0.0,
+              "q05": 0.05467948717948718,
+              "q100": 1.0,
+              "q25": 0.2653846153846154,
+              "q50": 0.591025641025641,
+              "q75": 0.7903846153846154,
+              "q95": 0.9628846153846153,
+              "q99": 0.9916538461538461
+            },
+            "normalized_validation_score_tie_excess_count": 53,
+            "normalized_validation_score_tie_excess_fraction": 0.27319587628865977,
+            "normalized_validation_score_unique_count": 141,
+            "numerical_stability_passed": true,
+            "query_count": 194,
+            "raw_validation_score_quantiles": {
+              "q00": -716.0504150390625,
+              "q01": -702.608910522461,
+              "q05": -665.4709381103515,
+              "q100": -216.88070678710938,
+              "q25": -628.3236846923828,
+              "q50": -579.682861328125,
+              "q75": -512.8246231079102,
+              "q95": -388.3596862792969,
+              "q99": -333.583016967774
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 2,
+          "outer_training_reference_size": 780,
+          "outer_validation_query_count": 194,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 780,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 780
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2028_2.npz",
+          "private_reference_artifact_sha256": "55ae52e76c4a5f83556f6546dcef892df90ac36de4d56351f80deb06c1927528",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -269.0025329589844,
+            "mean": -570.9649748973358,
+            "min": -693.818603515625,
+            "quantiles": {
+              "q00": -693.818603515625,
+              "q01": -683.5837316894531,
+              "q05": -667.3869903564453,
+              "q100": -269.0025329589844,
+              "q25": -630.5816192626953,
+              "q50": -597.8304443359375,
+              "q75": -531.3956909179688,
+              "q95": -398.18424224853516,
+              "q99": -342.9014514160155
+            },
+            "sd_ddof1": 83.16528407710095,
+            "unique_count": 780
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9974424552429667,
+            "normalized_min": 0.015345268542199489,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.015345268542199489,
+              "q01": 0.016624040920716114,
+              "q05": 0.05370843989769821,
+              "q100": 0.9974424552429667,
+              "q25": 0.21739130434782608,
+              "q50": 0.4801790281329923,
+              "q75": 0.7487212276214834,
+              "q95": 0.9588235294117646,
+              "q99": 0.9938363171355499
+            },
+            "normalized_validation_score_tie_excess_count": 39,
+            "normalized_validation_score_tie_excess_fraction": 0.203125,
+            "normalized_validation_score_unique_count": 153,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -691.0631103515625,
+              "q01": -687.9738226318359,
+              "q05": -662.0517028808594,
+              "q100": -278.61090087890625,
+              "q25": -626.3121643066406,
+              "q50": -590.4982604980469,
+              "q75": -526.4153900146484,
+              "q95": -414.48566894531257,
+              "q99": -318.66022064208977
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 3,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2028_3.npz",
+          "private_reference_artifact_sha256": "4bd1f5dec7d54dd0c426ab0c8179bbfcd64d10da0a9baf0fece7d2d279cc92df",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -222.78970336914062,
+            "mean": -568.151790862803,
+            "min": -713.09814453125,
+            "quantiles": {
+              "q00": -713.09814453125,
+              "q01": -695.7942864990234,
+              "q05": -665.1355255126953,
+              "q100": -222.78970336914062,
+              "q25": -622.2334747314453,
+              "q50": -586.059326171875,
+              "q75": -526.1704711914062,
+              "q95": -430.70833129882817,
+              "q99": -352.72041564941486
+            },
+            "sd_ddof1": 75.45237502680448,
+            "unique_count": 782
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987212276214834,
+            "normalized_min": 0.0025575447570332483,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0025575447570332483,
+              "q01": 0.006048593350383632,
+              "q05": 0.02058823529411765,
+              "q100": 0.9987212276214834,
+              "q25": 0.27941176470588236,
+              "q50": 0.5217391304347826,
+              "q75": 0.7647058823529411,
+              "q95": 0.967710997442455,
+              "q99": 0.9900000000000001
+            },
+            "normalized_validation_score_tie_excess_count": 41,
+            "normalized_validation_score_tie_excess_fraction": 0.21354166666666666,
+            "normalized_validation_score_unique_count": 151,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -710.8848876953125,
+              "q01": -704.8105023193359,
+              "q05": -683.490591430664,
+              "q100": -317.7950744628906,
+              "q25": -613.4038238525391,
+              "q50": -579.7013854980469,
+              "q75": -529.0869903564453,
+              "q95": -400.76634674072295,
+              "q99": -370.20484161376953
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 4,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2028_4.npz",
+          "private_reference_artifact_sha256": "2837cfa715509608bfa4cbde87b9e40f92e8f88f1139970526152d87f93403b1",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -304.6446228027344,
+            "mean": -567.2954812988905,
+            "min": -721.7615356445312,
+            "quantiles": {
+              "q00": -721.7615356445312,
+              "q01": -697.5550769042969,
+              "q05": -665.245068359375,
+              "q100": -304.6446228027344,
+              "q25": -617.9366760253906,
+              "q50": -583.1830139160156,
+              "q75": -532.79443359375,
+              "q95": -417.1487472534181,
+              "q99": -375.1310656738285
+            },
+            "sd_ddof1": 73.601163147535,
+            "unique_count": 782
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2028,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 513,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 633,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 518,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 628,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 518,
+          "inner_training_count_median": 517.0,
+          "inner_training_count_min": 513,
+          "inner_validation_count_max": 261,
+          "inner_validation_count_min": 256,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9896640826873385,
+            "normalized_min": 0.0,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0,
+              "q01": 0.0038501291989664083,
+              "q05": 0.025839793281653745,
+              "q100": 0.9896640826873385,
+              "q25": 0.18604651162790697,
+              "q50": 0.4198966408268734,
+              "q75": 0.7147932816537468,
+              "q95": 0.9337855297157619,
+              "q99": 0.9729198966408268
+            },
+            "normalized_validation_score_tie_excess_count": 33,
+            "normalized_validation_score_tie_excess_fraction": 0.165,
+            "normalized_validation_score_unique_count": 167,
+            "numerical_stability_passed": true,
+            "query_count": 200,
+            "raw_validation_score_quantiles": {
+              "q00": -708.0698852539062,
+              "q01": -692.1344946289063,
+              "q05": -665.1628448486329,
+              "q100": -344.0772399902344,
+              "q25": -626.48388671875,
+              "q50": -594.8984375,
+              "q75": -537.6165618896484,
+              "q95": -422.16562957763705,
+              "q99": -370.4675869750977
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 0,
+          "outer_training_reference_size": 774,
+          "outer_validation_query_count": 200,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 774,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 774
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2029_0.npz",
+          "private_reference_artifact_sha256": "219c52eaae4cf5fd684ff008c7e651d205558b48798e56957edd5557ad63529d",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012919896640826874,
+            "finite": true,
+            "max": -261.8544616699219,
+            "mean": -562.3987057708031,
+            "min": -705.5924072265625,
+            "quantiles": {
+              "q00": -705.5924072265625,
+              "q01": -679.9451800537109,
+              "q05": -653.4271240234375,
+              "q100": -261.8544616699219,
+              "q25": -616.4765625,
+              "q50": -584.0287170410156,
+              "q75": -522.0075988769531,
+              "q95": -404.935986328125,
+              "q99": -343.3331414794923
+            },
+            "sd_ddof1": 77.66712501643194,
+            "unique_count": 773
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 515,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 631,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 520,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 626,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 521,
+          "inner_training_count_median": 520.0,
+          "inner_training_count_min": 515,
+          "inner_validation_count_max": 263,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 1.0,
+            "normalized_min": 0.012853470437017995,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.012853470437017995,
+              "q01": 0.02056555269922879,
+              "q05": 0.07165809768637532,
+              "q100": 1.0,
+              "q25": 0.2352185089974293,
+              "q50": 0.5462724935732648,
+              "q75": 0.7708868894601543,
+              "q95": 0.980719794344473,
+              "q99": 0.9926735218508999
+            },
+            "normalized_validation_score_tie_excess_count": 44,
+            "normalized_validation_score_tie_excess_fraction": 0.22448979591836735,
+            "normalized_validation_score_unique_count": 152,
+            "numerical_stability_passed": true,
+            "query_count": 196,
+            "raw_validation_score_quantiles": {
+              "q00": -706.44384765625,
+              "q01": -688.5532043457031,
+              "q05": -652.8835754394531,
+              "q100": -260.50946044921875,
+              "q25": -622.8702545166016,
+              "q50": -576.1629943847656,
+              "q75": -518.08203125,
+              "q95": -391.8206329345703,
+              "q99": -337.3111907958977
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 1,
+          "outer_training_reference_size": 778,
+          "outer_validation_query_count": 196,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 778,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 778
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2029_1.npz",
+          "private_reference_artifact_sha256": "fd8f5d0284e2af030914a2131b61dfe0cff2c127959b7765ad849efcd389e888",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012853470437017994,
+            "finite": true,
+            "max": -275.03759765625,
+            "mean": -567.1123920823125,
+            "min": -726.3916625976562,
+            "quantiles": {
+              "q00": -726.3916625976562,
+              "q01": -714.3066918945312,
+              "q05": -657.7100860595704,
+              "q100": -275.03759765625,
+              "q25": -621.0820007324219,
+              "q50": -585.6779174804688,
+              "q75": -521.8927459716797,
+              "q95": -421.6840591430664,
+              "q99": -365.5370520019531
+            },
+            "sd_ddof1": 74.93871706751396,
+            "unique_count": 777
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666666,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 516,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 630,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 521,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 625,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 523,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 623,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 523,
+          "inner_training_count_median": 521.0,
+          "inner_training_count_min": 516,
+          "inner_validation_count_max": 264,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9987179487179487,
+            "normalized_min": 0.0,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.0,
+              "q01": 0.014397435897435897,
+              "q05": 0.039294871794871795,
+              "q100": 0.9987179487179487,
+              "q25": 0.2644230769230769,
+              "q50": 0.5057692307692307,
+              "q75": 0.7612179487179487,
+              "q95": 0.9350641025641026,
+              "q99": 0.9901923076923077
+            },
+            "normalized_validation_score_tie_excess_count": 43,
+            "normalized_validation_score_tie_excess_fraction": 0.22164948453608246,
+            "normalized_validation_score_unique_count": 151,
+            "numerical_stability_passed": true,
+            "query_count": 194,
+            "raw_validation_score_quantiles": {
+              "q00": -727.312744140625,
+              "q01": -693.8779467773437,
+              "q05": -673.0836761474609,
+              "q100": -291.5237731933594,
+              "q25": -614.3130645751953,
+              "q50": -580.2987976074219,
+              "q75": -523.1701049804688,
+              "q95": -431.5824462890625,
+              "q99": -365.5394558715821
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 2,
+          "outer_training_reference_size": 780,
+          "outer_validation_query_count": 194,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 780,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 780
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2029_2.npz",
+          "private_reference_artifact_sha256": "6d2db20f66f7c8dad5c65d517ec0fba712cb6409ffd05bc8324ce777626d7dff",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 0,
+            "exact_tie_fraction_of_reference_entries": 0.0,
+            "finite": true,
+            "max": -246.0102081298828,
+            "mean": -566.3269518534343,
+            "min": -721.8236083984375,
+            "quantiles": {
+              "q00": -721.8236083984375,
+              "q01": -697.3040612792969,
+              "q05": -666.4299041748047,
+              "q100": -246.0102081298828,
+              "q25": -617.0656127929688,
+              "q50": -581.2963562011719,
+              "q75": -526.7229309082031,
+              "q95": -413.5773162841797,
+              "q99": -367.03240386962887
+            },
+            "sd_ddof1": 73.97794173281582,
+            "unique_count": 780
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9974424552429667,
+            "normalized_min": 0.008951406649616368,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.008951406649616368,
+              "q01": 0.02442455242966752,
+              "q05": 0.04373401534526855,
+              "q100": 0.9974424552429667,
+              "q25": 0.19309462915601022,
+              "q50": 0.5044757033248082,
+              "q75": 0.7650255754475703,
+              "q95": 0.9664961636828644,
+              "q99": 0.9886061381074168
+            },
+            "normalized_validation_score_tie_excess_count": 35,
+            "normalized_validation_score_tie_excess_fraction": 0.18229166666666666,
+            "normalized_validation_score_unique_count": 157,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -695.909423828125,
+              "q01": -681.6391619873046,
+              "q05": -666.5314239501953,
+              "q100": -323.3048400878906,
+              "q25": -627.2549896240234,
+              "q50": -589.2191772460938,
+              "q75": -522.0123901367188,
+              "q95": -390.50309753417974,
+              "q99": -344.27576141357423
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 3,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2029_3.npz",
+          "private_reference_artifact_sha256": "4e70a058bfd7700c64d78f2761aeb1f278da13d329207c30b83d41f8230956ac",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012787723785166241,
+            "finite": true,
+            "max": -294.6556396484375,
+            "mean": -567.7640265345268,
+            "min": -720.3092041015625,
+            "quantiles": {
+              "q00": -720.3092041015625,
+              "q01": -695.0243402099609,
+              "q05": -662.3088195800781,
+              "q100": -294.6556396484375,
+              "q25": -620.3284759521484,
+              "q50": -589.989501953125,
+              "q75": -526.9508972167969,
+              "q95": -416.38373565673845,
+              "q99": -342.734608459473
+            },
+            "sd_ddof1": 76.30133399680089,
+            "unique_count": 781
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        },
+        {
+          "candidate_id": "TABICL_V2_PSEUDO_RMST730_COMPACT",
+          "context_size_ratio_inner_train_to_outer_train": 0.6666666666666667,
+          "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+          "fold_isolation_verification": {
+            "inner_folds": [
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 517,
+                "inner_fold": 0,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 629,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 522,
+                "inner_fold": 1,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 624,
+                "self_target_exposure_excluded": true
+              },
+              {
+                "confirmation_excluded_from_fit_and_target": true,
+                "fit_ids_count": 525,
+                "inner_fold": 2,
+                "inner_train_inner_val_disjoint": true,
+                "outer_validation_excluded_from_fit_and_target": true,
+                "protected_ids_count": 621,
+                "self_target_exposure_excluded": true
+              }
+            ]
+          },
+          "horizon_days": 730.0,
+          "inner_training_count_max": 525,
+          "inner_training_count_median": 522.0,
+          "inner_training_count_min": 517,
+          "inner_validation_count_max": 265,
+          "inner_validation_count_min": 257,
+          "normalization_application": {
+            "finite": true,
+            "formula": "F(x) = (count(ref < x) + 0.5*count(ref == x)) / n_ref",
+            "monotonic_nondecreasing": true,
+            "normalized_max": 0.9961636828644501,
+            "normalized_min": 0.03580562659846547,
+            "normalized_validation_score_quantiles": {
+              "q00": 0.03580562659846547,
+              "q01": 0.04755754475703325,
+              "q05": 0.09367007672634273,
+              "q100": 0.9961636828644501,
+              "q25": 0.3088235294117647,
+              "q50": 0.49424552429667523,
+              "q75": 0.8152173913043478,
+              "q95": 0.9480179028132991,
+              "q99": 0.9780179028132994
+            },
+            "normalized_validation_score_tie_excess_count": 39,
+            "normalized_validation_score_tie_excess_fraction": 0.203125,
+            "normalized_validation_score_unique_count": 153,
+            "numerical_stability_passed": true,
+            "query_count": 192,
+            "raw_validation_score_quantiles": {
+              "q00": -682.0755615234375,
+              "q01": -674.7501116943359,
+              "q05": -648.5240264892578,
+              "q100": -306.8051452636719,
+              "q25": -612.9275054931641,
+              "q50": -586.5072631835938,
+              "q75": -496.2106475830078,
+              "q95": -393.2111648559571,
+              "q99": -356.2831958007812
+            },
+            "within_0_1": true
+          },
+          "outer_fold": 4,
+          "outer_training_reference_size": 782,
+          "outer_validation_query_count": 192,
+          "prediction_coverage": {
+            "exactly_once_coverage": true,
+            "expected_outer_training_patients": 782,
+            "no_confirmation_patients": true,
+            "no_outer_validation_patients": true,
+            "reference_patients_collected": 782
+          },
+          "private_reference_artifact": "artifacts/m9_1/reference_normalization/TABICL_V2_PSEUDO_RMST730_COMPACT/fold_2029_4.npz",
+          "private_reference_artifact_sha256": "ae9652b59e4eaf6c39a8b63db1db8859f9949362a1e27cbea9fc499372bdf25c",
+          "reference_distribution": {
+            "exact_tie_entry_count_n_minus_unique": 1,
+            "exact_tie_fraction_of_reference_entries": 0.0012787723785166241,
+            "finite": true,
+            "max": -214.0386962890625,
+            "mean": -564.3005097137998,
+            "min": -721.7467041015625,
+            "quantiles": {
+              "q00": -721.7467041015625,
+              "q01": -706.2494744873047,
+              "q05": -670.5398071289062,
+              "q100": -214.0386962890625,
+              "q25": -619.3708953857422,
+              "q50": -585.388916015625,
+              "q75": -524.5873107910156,
+              "q95": -390.1006759643558,
+              "q99": -335.2161236572266
+            },
+            "sd_ddof1": 82.92942291674268,
+            "unique_count": 781
+          },
+          "reference_scores_saved_only_in_ignored_private_artifacts": true,
+          "repeat_seed": 2029,
+          "self_target_exposure_prevented": true
+        }
+      ],
+      "horizon_days": 730.0,
+      "normalized_query_tie_excess_fraction_max": 0.27319587628865977,
+      "normalized_query_tie_excess_fraction_mean": 0.20581412032166818,
+      "normalized_query_ties_note": "Stepwise ECDF midrank maps distinct raw scores that fall between the same consecutive reference values to identical normalized values; these deterministic ties are tie-aware in midrank normalization and in official concordance computation. Reference exact-value tie frequency is reported separately.",
+      "reference_exact_tie_fraction_max": 0.0012919896640826874
+    }
+  },
+  "independence_of_horizons": "T730 and T1095 each use their own independently cross-fitted horizon-specific reference distribution; each is normalized before any ensemble combination.",
+  "limitations": [
+    "Inner-training context (~517 patients) is smaller than full outer-training context (~776 patients); potential normalization-scale sensitivity is documented, not corrected by validation data.",
+    "Cross-fitted inner-validation predictions are not predictions from the full outer-training model; ECDF normalization is applied unchanged to full outer-training model validation predictions as predeclared.",
+    "Kaplan-Meier RMST pseudo targets rely on non-informative censoring; this is inherited unchanged from accepted M8A."
+  ],
+  "m8a_config_sha256": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+  "method": "training_only_cross_fitted_inner_validation_empirical_cdf_midrank",
+  "milestone": "M9.1",
+  "normalized_query_ties_note": "Because the training-only ECDF is a step function with reference_size finite values, distinct raw validation scores can deterministically map to the same normalized level when no reference score lies between them. This tie frequency is reported per fold; official concordance and midrank ECDF handling remain tie-aware.",
+  "protocol": {
+    "context_size_sensitivity_note": "Inner-training models use approximately two-thirds of outer-training context size (~517 vs ~776 patients); normalization reference is cross-fitted within outer-training only. Potential scale differences between inner-context reference predictions and full outer-context validation predictions are documented; no validation distribution is used for normalization.",
+    "inner_fold_source": "frozen M3 inner_folds within each outer-training partition",
+    "method": "training_only_cross_fitted_inner_validation_empirical_cdf_midrank",
+    "numerical_stability_checks": [
+      "finite reference/query scores",
+      "reference size non-zero",
+      "normalized values within [0,1]",
+      "monotonic nondecreasing transform",
+      "deterministic tie midrank"
+    ],
+    "outer_validation_or_test_reference_prohibited": true,
+    "quantile_levels": [
+      0.0,
+      0.01,
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95,
+      0.99,
+      1.0
+    ],
+    "reference_size": "exact outer-training patient count; validates complete one-to-one coverage",
+    "scope": "each TabICLv2 horizon normalized independently using its own frozen per-fold reference distribution; K03 normalization preserved exactly with no second normalization",
+    "self_target_exposure_prohibited": true,
+    "steps": [
+      "For each outer fold and inner fold, fit M5 preprocessing on inner-training rows only.",
+      "Construct Kaplan-Meier jackknife RMST pseudo targets for the selected horizon using inner-training outcomes only.",
+      "Fit TabICLv2 on inner-training encoded features and predict held-out inner-validation encoded features.",
+      "Collect exactly one cross-fitted reference prediction per outer-training patient across the inner folds.",
+      "Fit TrainingReferenceECDF midrank F(x)=(count(ref<x)+0.5*count(ref==x))/n_ref on those outer-training reference predictions only.",
+      "Apply the frozen fold/horizon reference to full outer-training-model predictions on outer-validation patients; for stress scenarios apply the same frozen reference unchanged."
+    ],
+    "tie_handling": "deterministic midrank tie-aware ECDF; report tie counts/fractions"
+  },
+  "schema_version": "m9-reference-normalization-v1"
+}

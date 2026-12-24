@@ -1,0 +1,81 @@
+{
+  "candidate_assessment_decision": {
+    "deployment_promotion_authorized": false,
+    "interpretation": "No locked M9_* ensemble candidate meets either predeclared route; K03 remains immutable reference deployment champion and this is documented as a negative research result.",
+    "m9_2_or_further_search_authorized": false,
+    "recommended_candidates": [],
+    "retain_k03": true,
+    "same_development_partition_prior_selection_note": "Exploratory development evidence only; the 974-patient development partition has supported earlier model-selection decisions.",
+    "status": "RETAIN_K03_NO_CANDIDATE_MEETS_PREDECLARED_ROUTE",
+    "thresholds_are_engineering_screening_criteria_not_statistical_guarantees": true
+  },
+  "checkpointed_fresh_campaign_summary": {
+    "all_isolated_worker_invocation_count": 70,
+    "all_isolated_worker_peak_rss_kb_max": 1688832,
+    "all_isolated_worker_peak_rss_mib_max": 1649.25,
+    "all_isolated_worker_wall_seconds_sum": 2358.356942914994,
+    "final_cached_evidence_regeneration_max_rss_kb": 288660,
+    "final_cached_evidence_regeneration_wall_seconds": 25.893986768991454,
+    "fresh_campaign_execution": "checkpointed/resumed local CPU invocations due report-stage bug fixes; all patient-level caches under ignored artifacts/m9_1 were reused on resume",
+    "k03_schedule_refit_all_15_folds_wall_seconds_measured": 87.44671249389648,
+    "note": "Worker invocation sums are measured from persisted worker metadata for all 70 fresh worker calls of the campaign (10 RMST1095 supplemental clean folds + 15 folds x 2 horizons x 3-job inner reference calls = 30 calls + 15 folds x 2 horizons stress calls = 30 calls). The final script session ran entirely from verified caches to regenerate deterministic reports."
+  },
+  "config_sha256": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+  "date": "2026-12-24",
+  "execution_scope": {
+    "gpu_execution": false,
+    "kaggle_execution": false,
+    "kaggle_notebook_generated": false,
+    "local_cpu_only": true,
+    "max_parallel_worker_calls": 1,
+    "process_tree_memory_target": "10 GiB (not exceeded; see worker peak RSS below)",
+    "sequential_isolated_worker_calls_only": true,
+    "submission_created": false
+  },
+  "milestone": "M9.1",
+  "run_session_measurements": {
+    "max_rss_kb_children": 0,
+    "max_rss_kb_self": 288660,
+    "note": "Session include cached/resumed artifacts available at execution time; fresh campaign and cached-resume measurements are internally consistent within logged timings. Worker invocation peak RSS comes from persisted isolated worker metadata and subprocess RSS sampling in the M8A runner.",
+    "runner_internal_compute_and_report_wall_seconds": 25.89397284699953,
+    "system_seconds_children": 0.0,
+    "system_seconds_self": 0.412261,
+    "user_seconds_children": 0.0,
+    "user_seconds_self": 70.549512,
+    "wall_seconds": 25.893986768991454
+  },
+  "schema_version": "m9-runtime-resources-v1",
+  "starting_checkpoint": "c305856b63b42f1f4d2a5a3a86435ebebf26d06a",
+  "worker_resources_by_phase": {
+    "inner_reference_normalization_invocations": {
+      "invocation_count": 30,
+      "peak_rss_kb_max": 1395860,
+      "peak_rss_kb_median": 1361472,
+      "peak_rss_mib_max": 1363.14453125,
+      "wall_seconds_max": 31.538919794998947,
+      "wall_seconds_median": 29.155179950001184,
+      "wall_seconds_sum": 874.7593505770055
+    },
+    "note": "Worker resource values are measured from persisted isolated M8A CPU worker invocation metadata; inner-reference invocation metadata is deduplicated across the inner folds batched in one worker call. Reused cached calls are included because they belong to the completed campaign artifacts.",
+    "overall_worker_peak_rss_kb_max": 1688832,
+    "overall_worker_peak_rss_mib_max": 1649.25,
+    "rmst1095_supplemental_clean_folds": {
+      "invocation_count": 10,
+      "peak_rss_kb_max": 1581412,
+      "peak_rss_kb_median": 1534104,
+      "peak_rss_mib_max": 1544.34765625,
+      "wall_seconds_max": 13.703710151996347,
+      "wall_seconds_median": 13.31434178899508,
+      "wall_seconds_sum": 131.565551615
+    },
+    "tabicl_robustness_and_schedule_stress_invocations": {
+      "invocation_count": 30,
+      "peak_rss_kb_max": 1688832,
+      "peak_rss_kb_median": 1663268,
+      "peak_rss_mib_max": 1649.25,
+      "wall_seconds_max": 46.275090520997765,
+      "wall_seconds_median": 45.14897056001064,
+      "wall_seconds_sum": 1352.0320407229883
+    }
+  }
+}
