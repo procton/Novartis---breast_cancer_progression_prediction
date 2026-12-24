@@ -1,0 +1,1066 @@
+{
+  "bootstrap": {
+    "matched_pairs": "all matched_representation_pairs",
+    "n_resamples": 2000,
+    "note": "Paired patient-level bootstrap B=2000 seed=3201 fixed OOF common weights; frequencies not posterior probabilities.",
+    "primary_reference": "REF_K03_THREE_FAMILY_ENSEMBLE",
+    "reference_models": [
+      "REF_K03_THREE_FAMILY_ENSEMBLE",
+      "REF_K02_AFT_XGB_ECOG_FIXED",
+      "REF_K01_ECOG_FIXED"
+    ],
+    "seed": 3201
+  },
+  "candidates": [
+    {
+      "candidate_id": "REF_K01_ECOG_FIXED",
+      "description": "Accepted K01 fixed Ridge Cox E_ECOG reference reused unchanged from accepted M7 checkpoints.",
+      "family": "ridge_cox",
+      "model_config_id": "k01_fixed",
+      "model_kind": "ridge_cox",
+      "representation_id": null,
+      "role": "reference",
+      "source": "m7_accepted_checkpoint_reuse",
+      "stage": "reference"
+    },
+    {
+      "candidate_id": "REF_K02_AFT_XGB_ECOG_FIXED",
+      "description": "Accepted fixed K02 XGBoost AFT ECOG reference (M5 clinical baseline + ECOG blocks) reused unchanged from accepted M7 checkpoints.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "B_LEGACY_ECOG",
+      "role": "reference",
+      "source": "m7_accepted_checkpoint_reuse",
+      "stage": "reference"
+    },
+    {
+      "candidate_id": "REF_K03_THREE_FAMILY_ENSEMBLE",
+      "description": "Immutable K03 ENS_K02_XGBCOX_RANK reconstructed exactly from accepted M7 component checkpoints (third-equal training-reference ECDF midrank).",
+      "family": "three_family_ensemble",
+      "model_config_id": "k03_equal_weight_ecdf",
+      "model_kind": "k03_ensemble_from_m7_components",
+      "representation_id": "mixed_three_family",
+      "role": "reference",
+      "source": "m7_accepted_checkpoint_reconstruction",
+      "stage": "reference"
+    },
+    {
+      "candidate_id": "M8C4_A_CLINICAL_BASELINE_AFT",
+      "description": "A_CLINICAL_BASELINE representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "A_CLINICAL_BASELINE",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_A_CLINICAL_BASELINE_XGBCOX",
+      "description": "A_CLINICAL_BASELINE representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "A_CLINICAL_BASELINE",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_B_LEGACY_ECOG_AFT",
+      "description": "B_LEGACY_ECOG representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "B_LEGACY_ECOG",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_B_LEGACY_ECOG_XGBCOX",
+      "description": "B_LEGACY_ECOG representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "B_LEGACY_ECOG",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_C_HARMONIZED_ECOG_AFT",
+      "description": "C_HARMONIZED_ECOG representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "C_HARMONIZED_ECOG",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_C_HARMONIZED_ECOG_XGBCOX",
+      "description": "C_HARMONIZED_ECOG representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "C_HARMONIZED_ECOG",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_D_LEGACY_ECOG_WEIGHT_AFT",
+      "description": "D_LEGACY_ECOG_WEIGHT representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "D_LEGACY_ECOG_WEIGHT",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_D_LEGACY_ECOG_WEIGHT_XGBCOX",
+      "description": "D_LEGACY_ECOG_WEIGHT representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "D_LEGACY_ECOG_WEIGHT",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_E_HARMONIZED_ECOG_WEIGHT_AFT",
+      "description": "E_HARMONIZED_ECOG_WEIGHT representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "E_HARMONIZED_ECOG_WEIGHT",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_E_HARMONIZED_ECOG_WEIGHT_XGBCOX",
+      "description": "E_HARMONIZED_ECOG_WEIGHT representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "E_HARMONIZED_ECOG_WEIGHT",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_F_LEGACY_ECOG_QOL_AFT",
+      "description": "F_LEGACY_ECOG_QOL representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "F_LEGACY_ECOG_QOL",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_F_LEGACY_ECOG_QOL_XGBCOX",
+      "description": "F_LEGACY_ECOG_QOL representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "F_LEGACY_ECOG_QOL",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_G_HARMONIZED_ECOG_QOL_AFT",
+      "description": "G_HARMONIZED_ECOG_QOL representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "G_HARMONIZED_ECOG_QOL",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_G_HARMONIZED_ECOG_QOL_XGBCOX",
+      "description": "G_HARMONIZED_ECOG_QOL representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "G_HARMONIZED_ECOG_QOL",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_H_HARMONIZED_COMBINED_AFT",
+      "description": "H_HARMONIZED_COMBINED representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "H_HARMONIZED_COMBINED",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_H_HARMONIZED_COMBINED_XGBCOX",
+      "description": "H_HARMONIZED_COMBINED representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "H_HARMONIZED_COMBINED",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_D2_LEGACY_ECOG_WEIGHT_HRBP_AFT",
+      "description": "D2_LEGACY_ECOG_WEIGHT_HRBP representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "D2_LEGACY_ECOG_WEIGHT_HRBP",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_D2_LEGACY_ECOG_WEIGHT_HRBP_XGBCOX",
+      "description": "D2_LEGACY_ECOG_WEIGHT_HRBP representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "D2_LEGACY_ECOG_WEIGHT_HRBP",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_E2_HARMONIZED_ECOG_WEIGHT_HRBP_AFT",
+      "description": "E2_HARMONIZED_ECOG_WEIGHT_HRBP representation with locked xgboost_aft configuration.",
+      "family": "xgboost_aft",
+      "model_config_id": "xgboost_aft_k02_fixed",
+      "model_kind": "xgboost_aft",
+      "representation_id": "E2_HARMONIZED_ECOG_WEIGHT_HRBP",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    },
+    {
+      "candidate_id": "M8C4_E2_HARMONIZED_ECOG_WEIGHT_HRBP_XGBCOX",
+      "description": "E2_HARMONIZED_ECOG_WEIGHT_HRBP representation with locked xgboost_cox configuration.",
+      "family": "xgboost_cox",
+      "model_config_id": "xgboost_cox_k03_component_fixed",
+      "model_kind": "xgboost_cox",
+      "representation_id": "E2_HARMONIZED_ECOG_WEIGHT_HRBP",
+      "role": "candidate",
+      "source": "m8c4_local_fit",
+      "stage": "C"
+    }
+  ],
+  "complementarity": {
+    "metrics": [
+      "within_fold_spearman_with_k03",
+      "rank_disagreement",
+      "normalized_rank_difference",
+      "candidate_and_k03_concordance_on_k03_disagreement_comparable_pairs"
+    ],
+    "no_ensemble_weight_optimization": true,
+    "primary_reference": "REF_K03_THREE_FAMILY_ENSEMBLE"
+  },
+  "data_root": "data",
+  "date": "2026-12-24",
+  "expected_deliverables": {
+    "candidate_comparison_csv": "reports/m8c4_candidate_comparison.csv",
+    "complementarity": "reports/m8c4_complementarity.json",
+    "config": "configs/m8c4_temporal_harmonization.json",
+    "coverage": "reports/m8c4_temporal_coverage.json",
+    "cv_results": "reports/m8c4_cv_results.json",
+    "feature_manifest": "reports/m8c4_feature_manifest.json",
+    "report_markdown": "reports/M8C_4_temporal_harmonization.md",
+    "runner_module": "src/novartis_pfs/modeling/m8c4_runner.py",
+    "schedule_module": "src/novartis_pfs/features/m8c4_schedule.py",
+    "schedule_robustness": "reports/m8c4_schedule_robustness.json",
+    "schedule_version": "m8c4-schedule-stress-v1",
+    "temporal_module": "src/novartis_pfs/features/m8c4_temporal.py",
+    "temporal_version": "m8c4-temporal-harmonization-v1"
+  },
+  "frozen_m3": {
+    "config_path": "configs/m3_validation.json",
+    "config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "confirmation_partition_size": 172,
+    "confirmation_partition_untouched": true,
+    "development_partition_size": 974,
+    "fold_manifest_path": "reports/m3_fold_manifest.json",
+    "fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m2_feature_audit_path": "reports/m2_feature_audit.csv",
+    "m5_manifest_path": "reports/m5_feature_space_manifest.json",
+    "m5_manifest_sha256": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+    "robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d"
+  },
+  "integrity_requirements": {
+    "do_not_access_confirmation_outcomes_or_hidden_test_data": true,
+    "no_confirmation_or_synthetic_hidden_trial_patients": true,
+    "no_deployment_weight_optimization": true,
+    "no_gpu_execution_authorized": true,
+    "no_kaggle_notebook_generation": true,
+    "no_leaderboard_feedback_tuning": true,
+    "no_m9_advancement": true,
+    "no_masked_code_mapping": true,
+    "no_submission": true,
+    "no_transductive_pseudo_labeling": true,
+    "patient_level_checkpoints_only_in_ignored_artifact_dirs": true,
+    "preserve_19_raw_csv_files": true,
+    "preserve_existing_m1_m8c3_evidence": true,
+    "preserve_existing_m5_feature_factory_semantics_and_k03_artifacts": true,
+    "preserve_frozen_m3_development_confirmation_partitions": true,
+    "preserve_k01_k02_k03_configs_notebooks": true,
+    "preserve_m8b_artifacts": true,
+    "use_only_m8c4_development_partition": true
+  },
+  "local_artifacts_root": "artifacts/m8c4",
+  "local_references": {
+    "K01_fixed_primary_c_index": 0.628566167345,
+    "K01_worst_stressed_c_index": 0.620932570469,
+    "K02_fixed_primary_c_index": 0.642866029254,
+    "K02_worst_stressed_c_index": 0.638227332969,
+    "K03_clean_primary_c_index": 0.649927529242,
+    "K03_mean_stressed_c_index": 0.647185483631,
+    "K03_same_fold_2027_c_index": 0.65651246121,
+    "K03_worst_stressed_c_index": 0.642222758886,
+    "numerical_parity_tolerance": 1e-12
+  },
+  "m7_reference": {
+    "checkpoint_schema": "m7-fold-checkpoint-v1",
+    "config_path": "configs/m7_domain_generalization.json",
+    "config_sha256": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+    "experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+    "k03_component_checkpoint_map": {
+      "M7_RANK_TRANSFER_CLEAN": "M7_RANK_TRANSFER_CLEAN",
+      "M7_XGBCOX_ECOG_CLEAN": "M7_XGBCOX_ECOG_CLEAN",
+      "REF_K02_AFT_ECOG_CLEAN": "REF_K02_AFT_ECOG_CLEAN"
+    },
+    "k03_component_order": [
+      "REF_K02_AFT_ECOG_CLEAN",
+      "M7_XGBCOX_ECOG_CLEAN",
+      "M7_RANK_TRANSFER_CLEAN"
+    ],
+    "k03_equal_weights": {
+      "M7_RANK_TRANSFER_CLEAN": 0.3333333333333333,
+      "M7_XGBCOX_ECOG_CLEAN": 0.3333333333333333,
+      "REF_K02_AFT_ECOG_CLEAN": 0.3333333333333333
+    },
+    "local_artifacts_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "reference_candidate_map": {
+      "REF_K01_ECOG_FIXED": "REF_K01_ECOG_CLEAN",
+      "REF_K02_AFT_XGB_ECOG_FIXED": "REF_K02_AFT_ECOG_CLEAN"
+    }
+  },
+  "m8c_clinical_pseudo_domain_reference": {
+    "config_path": "configs/m8c_clinical_domain_generalization.json",
+    "config_sha256": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a",
+    "purpose": "Reuse accepted M8C clinical pseudo-domain definitions for descriptive Stage C diagnostics only.",
+    "section": "clinical_pseudo_domains"
+  },
+  "matched_representation_pairs": [
+    {
+      "harmonized_candidate": "M8C4_C_HARMONIZED_ECOG_AFT",
+      "legacy_candidate": "M8C4_B_LEGACY_ECOG_AFT",
+      "model_kind": "xgboost_aft",
+      "pair_id": "M8C4_MATCH_ECOG_AFT",
+      "representation_family": "ECOG"
+    },
+    {
+      "harmonized_candidate": "M8C4_E_HARMONIZED_ECOG_WEIGHT_AFT",
+      "legacy_candidate": "M8C4_D_LEGACY_ECOG_WEIGHT_AFT",
+      "model_kind": "xgboost_aft",
+      "pair_id": "M8C4_MATCH_WEIGHT_AFT",
+      "representation_family": "WEIGHT"
+    },
+    {
+      "harmonized_candidate": "M8C4_G_HARMONIZED_ECOG_QOL_AFT",
+      "legacy_candidate": "M8C4_F_LEGACY_ECOG_QOL_AFT",
+      "model_kind": "xgboost_aft",
+      "pair_id": "M8C4_MATCH_QOL_AFT",
+      "representation_family": "QOL"
+    },
+    {
+      "harmonized_candidate": "M8C4_E2_HARMONIZED_ECOG_WEIGHT_HRBP_AFT",
+      "legacy_candidate": "M8C4_D2_LEGACY_ECOG_WEIGHT_HRBP_AFT",
+      "model_kind": "xgboost_aft",
+      "pair_id": "M8C4_MATCH_SECONDARY_HRBP_AFT",
+      "representation_family": "SECONDARY_HRBP"
+    },
+    {
+      "harmonized_candidate": "M8C4_C_HARMONIZED_ECOG_XGBCOX",
+      "legacy_candidate": "M8C4_B_LEGACY_ECOG_XGBCOX",
+      "model_kind": "xgboost_cox",
+      "pair_id": "M8C4_MATCH_ECOG_XGBCOX",
+      "representation_family": "ECOG"
+    },
+    {
+      "harmonized_candidate": "M8C4_E_HARMONIZED_ECOG_WEIGHT_XGBCOX",
+      "legacy_candidate": "M8C4_D_LEGACY_ECOG_WEIGHT_XGBCOX",
+      "model_kind": "xgboost_cox",
+      "pair_id": "M8C4_MATCH_WEIGHT_XGBCOX",
+      "representation_family": "WEIGHT"
+    },
+    {
+      "harmonized_candidate": "M8C4_G_HARMONIZED_ECOG_QOL_XGBCOX",
+      "legacy_candidate": "M8C4_F_LEGACY_ECOG_QOL_XGBCOX",
+      "model_kind": "xgboost_cox",
+      "pair_id": "M8C4_MATCH_QOL_XGBCOX",
+      "representation_family": "QOL"
+    },
+    {
+      "harmonized_candidate": "M8C4_E2_HARMONIZED_ECOG_WEIGHT_HRBP_XGBCOX",
+      "legacy_candidate": "M8C4_D2_LEGACY_ECOG_WEIGHT_HRBP_XGBCOX",
+      "model_kind": "xgboost_cox",
+      "pair_id": "M8C4_MATCH_SECONDARY_HRBP_XGBCOX",
+      "representation_family": "SECONDARY_HRBP"
+    }
+  ],
+  "milestone": "M8C.4",
+  "mission": "Investigate whether clinically meaningful temporally harmonized fixed-window longitudinal features improve registry survival prediction and robustness to outcome-independent hypothetical assessment-schedule differences, as a bounded feature-representation experiment without architecture/hyperparameter expansion.",
+  "models": {
+    "xgboost_aft_k02_fixed": {
+      "description": "Locked accepted K02 XGBoost AFT fixed configuration (aft_d2_eta0.05_n100) unchanged.",
+      "model_kind": "xgboost_aft",
+      "offset_days": 99.0,
+      "params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 5.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      }
+    },
+    "xgboost_cox_k03_component_fixed": {
+      "description": "Locked accepted K03 XGBoost Cox component configuration (M7_XGBCOX_ECOG_CLEAN parameters) unchanged.",
+      "model_kind": "xgboost_cox",
+      "params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      }
+    }
+  },
+  "owner_reported_external_evaluation": {
+    "candidate": "K03 ENS_K02_XGBCOX_RANK",
+    "interpretation": "Supplementary external evidence only; never used for tuning/selection; no trial/registry score decomposition inferred.",
+    "public_score": 0.7,
+    "source": "Owner-reported K03 public leaderboard result",
+    "status": "supplementary_external_evidence_only_not_tuning_oracle"
+  },
+  "preprocessing": {
+    "constant_tolerance": 1e-12,
+    "min_encoded_support": 5,
+    "min_raw_support": 5,
+    "policy": "clinical_value_focused",
+    "scale": true,
+    "version": "m5-preprocessing-v1",
+    "winsorize_quantiles": null
+  },
+  "pseudo_domain_diagnostics": {
+    "purpose": "Reuse accepted M8C.1 clinical pseudo-domains for descriptive within-domain OOF diagnostics; never interpret as trial populations or use for promotion.",
+    "stage_c_only": true,
+    "use_m8c_clinical_pseudo_domains": true
+  },
+  "representations": {
+    "A_CLINICAL_BASELINE": {
+      "description": "A: clinical baseline only (M5 clinical_baseline block, 23 raw features).",
+      "expected_raw_feature_count": 23,
+      "include_columns": null,
+      "kind": "m5_legacy",
+      "m5_blocks": [
+        "clinical_baseline"
+      ]
+    },
+    "B_LEGACY_ECOG": {
+      "description": "B: clinical baseline + existing M5 ECOG representation (7 legacy ECOG features).",
+      "expected_raw_feature_count": 30,
+      "include_columns": null,
+      "kind": "m5_legacy",
+      "m5_blocks": [
+        "clinical_baseline",
+        "ecog"
+      ]
+    },
+    "C_HARMONIZED_ECOG": {
+      "description": "C: clinical baseline + fixed-window temporally harmonized ECOG representation.",
+      "expected_raw_feature_count": 35,
+      "harmonized_groups": [
+        "ecog"
+      ],
+      "kind": "harmonized"
+    },
+    "D2_LEGACY_ECOG_WEIGHT_HRBP": {
+      "description": "D2: D plus existing M5 HR/SYSBP/DIABP summaries (bounded secondary representation legacy comparator).",
+      "expected_raw_feature_count": 50,
+      "include_columns": [
+        "age_group",
+        "menopausal_status",
+        "ethnicity",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "metastatic_indicator",
+        "locoregional_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst",
+        "ecog_improved",
+        "ecog_worsened",
+        "vs_weight_baseline",
+        "vs_weight_latest",
+        "vs_weight_change",
+        "vs_weight_rel_change_pct",
+        "vs_weight_slope_per_day",
+        "vs_weight_median",
+        "vs_weight_min",
+        "vs_weight_max",
+        "vs_hrtrate_baseline",
+        "vs_hrtrate_latest",
+        "vs_hrtrate_change",
+        "vs_hrtrate_rel_change_pct",
+        "vs_sysbp_baseline",
+        "vs_sysbp_latest",
+        "vs_sysbp_change",
+        "vs_sysbp_rel_change_pct",
+        "vs_diabp_baseline",
+        "vs_diabp_latest",
+        "vs_diabp_change",
+        "vs_diabp_rel_change_pct"
+      ],
+      "kind": "m5_legacy",
+      "m5_blocks": [
+        "clinical_baseline",
+        "ecog",
+        "vitals"
+      ]
+    },
+    "D_LEGACY_ECOG_WEIGHT": {
+      "description": "D: clinical baseline + existing M5 ECOG + existing M5 weight summary features (8 weight features).",
+      "expected_raw_feature_count": 38,
+      "include_columns": [
+        "age_group",
+        "menopausal_status",
+        "ethnicity",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "metastatic_indicator",
+        "locoregional_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst",
+        "ecog_improved",
+        "ecog_worsened",
+        "vs_weight_baseline",
+        "vs_weight_latest",
+        "vs_weight_change",
+        "vs_weight_rel_change_pct",
+        "vs_weight_slope_per_day",
+        "vs_weight_median",
+        "vs_weight_min",
+        "vs_weight_max"
+      ],
+      "kind": "m5_legacy",
+      "m5_blocks": [
+        "clinical_baseline",
+        "ecog",
+        "vitals"
+      ]
+    },
+    "E2_HARMONIZED_ECOG_WEIGHT_HRBP": {
+      "description": "E2: E plus bounded harmonized secondary heart-rate/SYSBP/DIABP baseline-W84 levels/changes.",
+      "expected_raw_feature_count": 56,
+      "harmonized_groups": [
+        "ecog",
+        "weight",
+        "secondary_vitals"
+      ],
+      "kind": "harmonized"
+    },
+    "E_HARMONIZED_ECOG_WEIGHT": {
+      "description": "E: clinical baseline + harmonized ECOG and harmonized weight trajectories.",
+      "expected_raw_feature_count": 47,
+      "harmonized_groups": [
+        "ecog",
+        "weight"
+      ],
+      "kind": "harmonized"
+    },
+    "F_LEGACY_ECOG_QOL": {
+      "description": "F: clinical baseline + existing M5 ECOG + existing M5 QoL summaries (QS1+QS2 blocks).",
+      "expected_raw_feature_count": 55,
+      "include_columns": null,
+      "kind": "m5_legacy",
+      "m5_blocks": [
+        "clinical_baseline",
+        "ecog",
+        "qs1",
+        "qs2"
+      ]
+    },
+    "G_HARMONIZED_ECOG_QOL": {
+      "description": "G: clinical baseline + harmonized ECOG and harmonized QoL levels/changes (baseline and late W84 only; no sparse early QoL changes or slopes).",
+      "expected_raw_feature_count": 50,
+      "harmonized_groups": [
+        "ecog",
+        "qol"
+      ],
+      "kind": "harmonized"
+    },
+    "H_HARMONIZED_COMBINED": {
+      "description": "H: compact combined harmonized ECOG + weight + QoL representation (included because outcome-independent fold support rules passed).",
+      "expected_raw_feature_count": 62,
+      "harmonized_groups": [
+        "ecog",
+        "weight",
+        "qol"
+      ],
+      "kind": "harmonized"
+    }
+  },
+  "robustness": {
+    "clean_fitted_pipeline_reused_on_validation_perturbations": true,
+    "outcomes_unchanged": true,
+    "preprocessing_refit_on_stressed_validation": false,
+    "protocol_reference": "reports/m3_robustness_protocol.json",
+    "protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "scenarios_evaluated": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "subgroup_adequacy_rule": {
+      "censored_min": 30,
+      "events_min": 30,
+      "n_patients_min": 100,
+      "require_positive_comparable_pairs": true
+    }
+  },
+  "schedule_stress": {
+    "rules": [
+      "Construct stresses exclusively by deterministic selection or removal of existing raw longitudinal observations.",
+      "Never move observations to fictitious days, invent measurements or alter progression outcomes/main covariates.",
+      "Apply stresses identically at patient level independent of row order; evaluate clean-fitted preprocessing/models on perturbed held-out validation only without refitting.",
+      "Not claimed to reproduce hidden clinical trial assessment schedules."
+    ],
+    "scenarios": [
+      {
+        "description": "Approximate 28-day cadence: retain baseline days <=0 plus at most one existing follow-up observation per patient/table in each of W28/W56/W84 closest to anchor (tie earlier day).",
+        "kind": "cadence_windows",
+        "scenario_id": "SCHED_28D_CADENCE",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "anchor": 28.0,
+            "label": "W28",
+            "lower": 14.0,
+            "upper": 42.0
+          },
+          {
+            "anchor": 56.0,
+            "label": "W56",
+            "lower": 43.0,
+            "upper": 69.0
+          },
+          {
+            "anchor": 84.5,
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "description": "Approximate 56-day cadence: retain baseline days <=0 plus at most one existing follow-up observation per patient/table in early [1,55] anchor 28 and late [56,99] anchor 84 (tie earlier day).",
+        "kind": "cadence_windows",
+        "scenario_id": "SCHED_56D_CADENCE",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "anchor": 28.0,
+            "label": "early",
+            "lower": 1.0,
+            "upper": 55.0
+          },
+          {
+            "anchor": 84.0,
+            "label": "late",
+            "lower": 56.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "description": "Retain baseline <=0 and existing early follow-up observations in W28 [14,42]; remove all other follow-up observations.",
+        "kind": "retain_windows",
+        "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "label": "W28",
+            "lower": 14.0,
+            "upper": 42.0
+          }
+        ]
+      },
+      {
+        "description": "Retain baseline <=0 and existing late follow-up observations in W84 [70,99]; remove all other follow-up observations.",
+        "kind": "retain_windows",
+        "scenario_id": "SCHED_LATE_FOLLOWUP_RETAINED",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ],
+        "windows": [
+          {
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ]
+      },
+      {
+        "anchor": 50.0,
+        "description": "Retain baseline <=0 plus at most one existing follow-up observation per patient/table (ECOG, VS, QS1, QS2 treated as table-modalities) across days 1-99 closest to day 50 (tie earlier day).",
+        "kind": "one_followup",
+        "scenario_id": "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ]
+      },
+      {
+        "description": "Remove all existing observations in late window W84 [70,99]; retain baseline <=0 and follow-up days 1-69.",
+        "kind": "remove_window",
+        "remove_windows": [
+          {
+            "label": "W84",
+            "lower": 70.0,
+            "upper": 99.0
+          }
+        ],
+        "scenario_id": "SCHED_MISSING_LATE_FOLLOWUP",
+        "tables": [
+          "ECOG",
+          "VS",
+          "QS1",
+          "QS2"
+        ]
+      },
+      {
+        "description": "Remove all QS1 and QS2 observations (including baseline and follow-up); leave ECOG and VS untouched.",
+        "kind": "complete_qol_dropout",
+        "scenario_id": "SCHED_COMPLETE_QOL_DROPOUT",
+        "tables": [
+          "QS1",
+          "QS2"
+        ]
+      }
+    ],
+    "status": "explicitly_hypothetical_not_hidden_trial_reconstruction",
+    "version": "m8c4-schedule-stress-v1"
+  },
+  "schema_version": "m8c4-temporal-harmonization-config-v1",
+  "stage_b_screening": {
+    "matched_rule": {
+      "exact_rule": "For any predeclared matched harmonized-vs-legacy pair with identical model_kind: clean_delta = harmonized clean repeat-2027 mean - legacy clean repeat-2027 mean; schedule_mean_delta = mean over the 7 schedule-stress scenarios of (harmonized stressed mean - legacy stressed mean). Pass if clean_delta >= +0.003 OR (schedule_mean_delta >= +0.005 AND clean_delta >= -0.003).",
+      "max_clean_degradation_for_schedule_route": 0.003,
+      "min_clean_improvement": 0.003,
+      "min_schedule_stress_mean_improvement": 0.005,
+      "schedule_scenarios": [
+        "SCHED_28D_CADENCE",
+        "SCHED_56D_CADENCE",
+        "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "SCHED_LATE_FOLLOWUP_RETAINED",
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "SCHED_MISSING_LATE_FOLLOWUP",
+        "SCHED_COMPLETE_QOL_DROPOUT"
+      ]
+    },
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "proceed_requirements": [
+      "Stage A verification PASS",
+      "all fixed K01/K02/K03 references reconstructed exactly",
+      "all 20 new candidates complete all 5 repeat-2027 folds without failure",
+      "no leakage/integrity violations",
+      "at least one matched harmonized-vs-legacy comparison satisfies locked rule"
+    ],
+    "repeat_seed": 2027,
+    "same_fold_k03_reference_c_index": 0.65651246121,
+    "same_fold_reference_candidate": "REF_K03_THREE_FAMILY_ENSEMBLE",
+    "stop_if_not_met": "Stop after Stage B and report negative evidence; do not expand search or run Stage C."
+  },
+  "stage_c_validation": {
+    "expected_outer_fold_count": 15,
+    "outer_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "predeclared_finalist_policy": "If Stage B passes, evaluate all 23 predeclared candidates (3 refs + 20 new) on all 15 frozen folds without outcome-based shortlist selection.",
+    "primary_metric": "mean over repeats of per-repeat mean outer-fold registry C-index (official unmodified times)",
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  },
+  "starting_checkpoint": "1303e5e6f102c6c045d041499a338127dca25e24",
+  "supplementary_representation_pairs": [
+    {
+      "left_candidate": "M8C4_H_HARMONIZED_COMBINED_AFT",
+      "model_kind": "xgboost_aft",
+      "pair_id": "M8C4_SUPP_H_VS_E_AFT",
+      "right_candidate": "M8C4_E_HARMONIZED_ECOG_WEIGHT_AFT"
+    },
+    {
+      "left_candidate": "M8C4_H_HARMONIZED_COMBINED_AFT",
+      "model_kind": "xgboost_aft",
+      "pair_id": "M8C4_SUPP_H_VS_G_AFT",
+      "right_candidate": "M8C4_G_HARMONIZED_ECOG_QOL_AFT"
+    },
+    {
+      "left_candidate": "M8C4_H_HARMONIZED_COMBINED_XGBCOX",
+      "model_kind": "xgboost_cox",
+      "pair_id": "M8C4_SUPP_H_VS_E_XGBCOX",
+      "right_candidate": "M8C4_E_HARMONIZED_ECOG_WEIGHT_XGBCOX"
+    },
+    {
+      "left_candidate": "M8C4_H_HARMONIZED_COMBINED_XGBCOX",
+      "model_kind": "xgboost_cox",
+      "pair_id": "M8C4_SUPP_H_VS_G_XGBCOX",
+      "right_candidate": "M8C4_G_HARMONIZED_ECOG_QOL_XGBCOX"
+    }
+  ],
+  "temporal_harmonization": {
+    "acquisition_proxy_restrictions": [
+      "Raw visit counts, visit days, window-availability indicators, recording-frequency features and missingness indicators for non-baseline harmonized features are not exposed as predictors.",
+      "Selected measurement days are used only internally for constructing time-normalized weight rates; raw day columns are never model inputs."
+    ],
+    "duplicate_conflict_policy": "Reuse accepted M5 patient-day rules: continuous values same-day median; ordinal ECOG conflicting same-day values ambiguous/missing; never row-order selected.",
+    "early_qol_policy": "Early W28/W56 QoL change features are not constructed because baseline-paired W28 coverage is only 4 patients (audit); late W84 baseline levels and change only; no higher-order QoL trajectories/slopes.",
+    "expected_group_feature_counts": {
+      "ecog": 12,
+      "qol": 15,
+      "secondary_vitals": 9,
+      "weight": 12
+    },
+    "feature_groups": {
+      "ecog": [
+        "m8c4_ecog_baseline",
+        "m8c4_ecog_w28",
+        "m8c4_ecog_w56",
+        "m8c4_ecog_w84",
+        "m8c4_ecog_change_w28",
+        "m8c4_ecog_change_w56",
+        "m8c4_ecog_change_w84",
+        "m8c4_ecog_early_late_change_delta",
+        "m8c4_ecog_worsened_w84",
+        "m8c4_ecog_improved_w84",
+        "m8c4_ecog_persistent_worsening",
+        "m8c4_ecog_recovery_after_worsening"
+      ],
+      "qol": [
+        "m8c4_qs1_global_health_baseline",
+        "m8c4_qs1_global_health_w84",
+        "m8c4_qs1_global_health_change_w84",
+        "m8c4_qs1_function_baseline",
+        "m8c4_qs1_function_w84",
+        "m8c4_qs1_function_change_w84",
+        "m8c4_qs1_symptom_burden_baseline",
+        "m8c4_qs1_symptom_burden_w84",
+        "m8c4_qs1_symptom_burden_change_w84",
+        "m8c4_qs2_symptoms_baseline",
+        "m8c4_qs2_symptoms_w84",
+        "m8c4_qs2_symptoms_change_w84",
+        "m8c4_qs2_function_baseline",
+        "m8c4_qs2_function_w84",
+        "m8c4_qs2_function_change_w84"
+      ],
+      "secondary_vitals": [
+        "m8c4_hrtrate_baseline",
+        "m8c4_hrtrate_w84",
+        "m8c4_hrtrate_change_w84",
+        "m8c4_sysbp_baseline",
+        "m8c4_sysbp_w84",
+        "m8c4_sysbp_change_w84",
+        "m8c4_diabp_baseline",
+        "m8c4_diabp_w84",
+        "m8c4_diabp_change_w84"
+      ],
+      "weight": [
+        "m8c4_weight_baseline",
+        "m8c4_weight_w28",
+        "m8c4_weight_w56",
+        "m8c4_weight_w84",
+        "m8c4_weight_rel_change_pct_w28",
+        "m8c4_weight_rel_change_pct_w56",
+        "m8c4_weight_rel_change_pct_w84",
+        "m8c4_weight_rate_pct_per_28d_w28",
+        "m8c4_weight_rate_pct_per_28d_w56",
+        "m8c4_weight_rate_pct_per_28d_w84",
+        "m8c4_weight_persistent_loss",
+        "m8c4_weight_persistent_gain"
+      ]
+    },
+    "qol_direction_semantics": {
+      "SCORE1": "global health/QoL higher better",
+      "SCORE2": "function higher better",
+      "SCORE3": "symptom burden higher worse",
+      "SCORE4": "BR23 symptoms higher worse",
+      "SCORE5": "BR23 function higher better"
+    },
+    "residual_acquisition_dependence_notes": [
+      "Harmonized missing windows remain missing at extraction and are median-imputed fold-locally without missingness indicators for non-baseline blocks; imputation patterns may still indirectly reflect assessment availability.",
+      "Schedule-stress cases are hypothetical selection/removal of existing observations and do not reproduce hidden clinical-trial assessment processes."
+    ],
+    "support_rule": {
+      "applies_to": "new_m8c4_harmonized_features_only",
+      "drop_policy": "unsupported harmonized raw columns dropped deterministically before preprocessing and documented per fold",
+      "evaluated_on": "authorized outer-training partition only; outcome-independent",
+      "legacy_m5_features": "existing accepted M5 fold-local preprocessing rules remain unchanged",
+      "min_fold_training_nonmissing": 100,
+      "min_unique_values": 2
+    },
+    "version": "m8c4-temporal-harmonization-v1",
+    "weight_rate_formula": "100*(weight_window - weight_baseline)/weight_baseline * 28/(observed_day_window - observed_day_baseline), requiring finite positive baseline and actual endpoint separation >=14 days; observed rate only, never extrapolated",
+    "weight_rate_minimum_time_separation_days": 14.0,
+    "windows": {
+      "W28": {
+        "anchor": 28.0,
+        "lower": 14.0,
+        "rule": "valid patient-day aggregate in [14, 42] closest to anchor day 28",
+        "upper": 42.0
+      },
+      "W56": {
+        "anchor": 56.0,
+        "lower": 43.0,
+        "rule": "valid patient-day aggregate in [43, 69] closest to anchor day 56",
+        "upper": 69.0
+      },
+      "W84": {
+        "anchor": 84.5,
+        "lower": 70.0,
+        "rule": "valid patient-day aggregate in [70, 99] closest to anchor day 84.5",
+        "upper": 99.0
+      },
+      "baseline": {
+        "anchor": 0.0,
+        "lower": null,
+        "rule": "latest valid patient-day aggregate with day <= 0 (Day 0 included)",
+        "upper": 0.0
+      },
+      "recent_baseline": {
+        "anchor": 0.0,
+        "lower": -28.0,
+        "rule": "valid patient-day aggregate in [-28, 0] closest to anchor 0 (latest)",
+        "upper": 0.0
+      }
+    }
+  }
+}
