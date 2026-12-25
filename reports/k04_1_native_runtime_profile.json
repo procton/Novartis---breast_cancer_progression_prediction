@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-26",
+  "expected_native_versions": {
+    "backend": {
+      "device": "cpu",
+      "gpu_required": false,
+      "tree_method": "hist"
+    },
+    "kaggle_install_dependencies": [],
+    "numpy": "2.1.3",
+    "owner_observed_native_python_patch_reference": "3.13.18",
+    "pandas": "2.3.3",
+    "python_minor_series": "3.13",
+    "python_requirement": ">=3.13,<3.14",
+    "require_exactly_one_compatible_xgboost_distribution": true,
+    "scipy": "1.18.1",
+    "xgboost_accepted_distribution_names": [
+      "xgboost",
+      "xgboost-cpu"
+    ],
+    "xgboost_distribution_version": "3.5.0",
+    "xgboost_module": "3.5.0"
+  },
+  "failure_action": "Stop immediately, leave Kaggle Install dependencies completely empty, do not install, replace, upgrade or downgrade any native package, and request Architect review.",
+  "kaggle_install_dependencies_required": [],
+  "kaggle_install_dependencies_section_must_be_empty": true,
+  "limitations": [
+    "Owner-observed native Kaggle Python patch is 3.13.18; the isolated local compatibility environment available on this host is Python 3.13.7 (same required 3.13 minor series). Python patch-level behavior at 3.13.18 is not executed locally; the notebook performs strict runtime diagnostics on Kaggle and requests Architect review on any mismatch.",
+    "The isolated local compatibility environment uses native-compatible numpy==2.1.3, pandas==2.3.3, scipy==1.18.1 and xgboost distribution xgboost==3.5.0 with imported module 3.5.0. The original local reference environment uses numpy==2.5.5 and distribution xgboost-cpu==3.5.0/module 3.5.0; accepted original K04 reference environment remains unchanged.",
+    "The isolated local compatibility environment's xgboost wheel reports USE_CUDA=True in build metadata, but all verification executed with explicit device=cpu and tree_method=hist with finite survival:cox/survival:aft CPU probes; no GPU was used.",
+    "The isolated compatibility environment additionally contains lifelines==0.30.3 and its transitive dependencies solely because importing the local repository validation package chain requires lifelines; K04.1 notebook/Kaggle execution does not import or require lifelines and no base Kaggle-style package was replaced or upgraded for K04.1.",
+    "Cross-runtime tolerances are prospective engineering compatibility thresholds, not statistical guarantees or evidence of improved leaderboard performance. No Kaggle cloud execution or submission was performed."
+  ],
+  "milestone": "K04.1",
+  "native_runtime_policy": "kaggle_native_runtime_first",
+  "original_k04_local_reference_profile": {
+    "original_k04_config_sha256": "02a8397ab1949ee669cd47afba597e72e06ba17e9246514a9f251dcb9a683448",
+    "original_k04_local_reference_versions": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "python": "3.13.7",
+      "scipy": "1.18.1",
+      "xgboost_distribution": "xgboost-cpu==3.5.0",
+      "xgboost_module": "3.5.0"
+    },
+    "original_k04_notebook_sha256": "b70dbc9a81567f8ecbcf624d2912df6b3e1d9da6ab09d460758d5aa06a5c54f3",
+    "original_k04_parity_sha256": "87a3fa5098322eb39ce616b593605c4206a3fd3d69ff07b73497033f27c654f1",
+    "original_k04_provenance_sha256": "20e8b6bec1f75984fb2e11118db6dca0f68d1668ac6bd2bbb3745af350ed3f01",
+    "original_local_reference_environment_unchanged": true,
+    "profile_id": "original-local-k04-python313-numpy255-pandas233-scipy1181-xgboostcpu350-cpu-v1"
+  },
+  "owner_reported_observed_native_runtime": {
+    "accelerator": "CPU",
+    "external_model_checkpoints": false,
+    "internet_enabled": false,
+    "kaggle_install_dependencies": [],
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "python_version": "3.13.18",
+    "scipy": "1.18.1",
+    "xgboost_distribution_name": "NOT_REPORTED_REQUIRES_RUNTIME_DIAGNOSTIC_VERIFICATION",
+    "xgboost_module_version": "3.5.0"
+  },
+  "profile_contract": {
+    "backend_requirements": {
+      "actionable_failure_requires_architect_review": true,
+      "cpu_only": true,
+      "device": "cpu",
+      "forbid_runtime_install_commands": true,
+      "gpu_required": false,
+      "kaggle_install_dependencies_must_be_empty": true,
+      "never_install_or_replace_native_packages": true,
+      "require_xgboost_cpu_training_and_prediction_probe": true,
+      "runtime_dependency_diagnostics_required": true,
+      "runtime_dependency_mismatch_fails_before_training": true,
+      "tree_method": "hist"
+    },
+    "cross_runtime_tolerances": {
+      "ensemble_spearman_min": 0.999,
+      "max_abs_normalized_ensemble_prediction_diff": 0.002,
+      "same_runtime_deterministic_parity": "exact within established 1e-12 tolerance"
+    },
+    "expected_distribution_versions": {
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1"
+    },
+    "expected_module_versions": {
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "xgboost": "3.5.0"
+    },
+    "native_runtime_policy": "kaggle_native_runtime_first",
+    "original_k04_local_reference": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "python": "3.13.7",
+      "scipy": "1.18.1",
+      "xgboost_distribution": "xgboost-cpu==3.5.0",
+      "xgboost_module": "3.5.0"
+    },
+    "owner_reported_observed_native_runtime": {
+      "accelerator": "CPU",
+      "external_model_checkpoints": false,
+      "internet_enabled": false,
+      "kaggle_install_dependencies": [],
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "python_version": "3.13.18",
+      "scipy": "1.18.1",
+      "xgboost_distribution_name": "NOT_REPORTED_REQUIRES_RUNTIME_DIAGNOSTIC_VERIFICATION",
+      "xgboost_module_version": "3.5.0"
+    },
+    "profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1181-xgboost350-cpu-v1",
+    "profile_version": "1",
+    "python_minor_series": "3.13",
+    "python_requirement": ">=3.13,<3.14",
+    "require_exactly_one_compatible_xgboost_distribution": true,
+    "xgboost_accepted_distribution_names": [
+      "xgboost",
+      "xgboost-cpu"
+    ],
+    "xgboost_expected_version": "3.5.0"
+  },
+  "runtime_dependency_diagnostics_required": true,
+  "runtime_dependency_mismatch_fails_before_training": true,
+  "runtime_profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1181-xgboost350-cpu-v1",
+  "runtime_profile_version": "1",
+  "schema_version": "k04-1-native-runtime-profile-v1",
+  "starting_checkpoint": "fcfa32e53213d833ce3e60faf7eb0300636033b9",
+  "status": "PASS",
+  "tested_isolated_local_compatibility_environment": {
+    "distribution_available": {
+      "numpy": true,
+      "pandas": true,
+      "scipy": true,
+      "xgboost": true,
+      "xgboost-cpu": false
+    },
+    "distribution_metadata": {
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "xgboost": "3.5.0"
+    },
+    "distribution_name_resolved_by_diagnostics": "xgboost",
+    "environment_ignored_not_committed": true,
+    "imported_module_versions": {
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "xgboost": "3.5.0"
+    },
+    "inspection": {
+      "distribution_available": {
+        "numpy": true,
+        "pandas": true,
+        "scipy": true,
+        "xgboost": true,
+        "xgboost-cpu": false
+      },
+      "distribution_versions": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "xgboost": "3.5.0"
+      },
+      "imported_module_versions": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "xgboost": "3.5.0"
+      },
+      "kaggle_install_dependencies_required": [],
+      "observed_native_python_patch_reference": "3.13.18",
+      "python_minor_series": "3.13",
+      "python_version": "3.13.7",
+      "python_version_info": [
+        3,
+        13,
+        7
+      ],
+      "xgboost_distribution_candidates_checked": [
+        "xgboost",
+        "xgboost-cpu"
+      ],
+      "xgboost_distribution_candidates_present": [
+        "xgboost"
+      ],
+      "xgboost_distribution_name": "xgboost",
+      "xgboost_distribution_version": "3.5.0"
+    },
+    "kaggle_install_dependencies_required": [],
+    "local_test_harness_extra_dependency_note": "lifelines==0.30.3 and transitive dependencies are present in the ignored isolated test environment only because the local repository validation package import chain imports lifelines; K04.1 notebook and Kaggle runtime do not require lifelines and no native base library was replaced.",
+    "profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1181-xgboost350-cpu-v1",
+    "profile_version": "1",
+    "python_executable": "experiments/local/k04_1/venv_kaggle_native/bin/python",
+    "python_minor_series_matches_profile": true,
+    "python_patch_actually_tested_locally": "3.13.7",
+    "python_patch_matches_owner_reference": false,
+    "python_patch_reference_observed_by_owner": "3.13.18",
+    "runtime_verification": {
+      "backend_probe": {
+        "booster_config_checks": [
+          {
+            "generic_device": "cpu",
+            "tree_method": "hist"
+          },
+          {
+            "generic_device": "cpu",
+            "tree_method": "hist"
+          }
+        ],
+        "booster_config_device": "cpu",
+        "booster_config_tree_method": "hist",
+        "cpu_execution_verified": true,
+        "descriptive_predictions_only_not_patient_data": true,
+        "gpu_used": false,
+        "predictions_finite": true,
+        "required_apis_present": true,
+        "survival_aft_cpu_training_and_prediction_passed": true,
+        "survival_cox_cpu_training_and_prediction_passed": true,
+        "xgboost_build_info_use_cuda": true
+      },
+      "cpu_only_execution": true,
+      "distribution_available": {
+        "numpy": true,
+        "pandas": true,
+        "scipy": true,
+        "xgboost": true,
+        "xgboost-cpu": false
+      },
+      "distribution_versions": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "xgboost": "3.5.0"
+      },
+      "exactly_one_compatible_xgboost_distribution": true,
+      "external_checkpoints_required": false,
+      "failure_action": "Stop immediately, leave Kaggle Install dependencies completely empty, do not install, replace, upgrade or downgrade any native package, and request Architect review.",
+      "gpu_required": false,
+      "gpu_used": false,
+      "imported_module_versions": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "xgboost": "3.5.0"
+      },
+      "internet_required": false,
+      "kaggle_install_dependencies_must_remain_empty": true,
+      "kaggle_install_dependencies_required": [],
+      "native_runtime_policy": "kaggle_native_runtime_first",
+      "owner_reported_observed_native_python_patch_reference": "3.13.18",
+      "python_minor_series": "3.13",
+      "python_minor_series_matches_profile": true,
+      "python_patch_matches_owner_reference": false,
+      "python_requirement": ">=3.13,<3.14",
+      "python_version": "3.13.7",
+      "required_native_versions_match_profile": true,
+      "runtime_dependency_diagnostics_required": true,
+      "runtime_dependency_mismatch_fails_before_training": true,
+      "runtime_profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1181-xgboost350-cpu-v1",
+      "runtime_profile_version": "1",
+      "status": "PASS",
+      "xgboost_distribution_candidates_checked": [
+        "xgboost",
+        "xgboost-cpu"
+      ],
+      "xgboost_distribution_candidates_present": [
+        "xgboost"
+      ],
+      "xgboost_distribution_name": "xgboost",
+      "xgboost_distribution_version": "3.5.0",
+      "xgboost_module_version": "3.5.0"
+    },
+    "worker_local_peak_rss_kb": 196356,
+    "worker_local_wall_seconds": 7.604980797012104,
+    "worker_notebook_peak_rss_kb": 212468,
+    "worker_notebook_wall_seconds": 30.714379398006713,
+    "xgboost_module_version": "3.5.0"
+  }
+}
