@@ -77,6 +77,7 @@ def test_m7_evidence_files_exist_and_preserve_frozen_integrity() -> None:
         "k01_ecog_calibration.ipynb",
         "k02_xgb_aft_ecog.ipynb",
         "k03_three_family_ensemble.ipynb",
+        "k04_full_data_three_family_ensemble.ipynb",
     ]
     assert not (REPO_ROOT / "submission.csv").exists()
     cfg_loaded, cfg_loaded_sha = load_k02_config(REPO_ROOT / "configs" / "k02_calibration.json")
