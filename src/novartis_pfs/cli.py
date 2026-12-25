@@ -221,7 +221,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     m94_execute_parser = subparsers.add_parser(
         "m9-4-execute-confirmation",
-        help="M9.4B EXECUTE_CONFIRMATION (requires separate explicit Owner authorization and locked protocol hash).",
+        help="M9.4B EXECUTE_CONFIRMATION (explicit Owner authorization + locked protocol hash; canonical location; fail-closed access-intent marker; verify-only requires completed receipt).",
     )
     m94_execute_parser.add_argument("--data-root", default="data")
     m94_execute_parser.add_argument("--protocol", default="configs/m9_4_confirmation_protocol.json")

@@ -653,6 +653,7 @@ def test_authorization_gate_prediction_before_scoring_receipt_and_privacy() -> N
             prediction_factory=prediction_factory, target_loader=target_loader,
             output_root=out_root, reports_dir=reports_dir, m3_config=m3_config,
             authorization_env=valid_env, expected_protocol_sha256=cfg_sha,
+            test_only_root=True,
         )
         assert call_order == ["prediction_generated", "target_opened"]
         assert result["status"] == "COMPLETED"
@@ -662,8 +663,12 @@ def test_authorization_gate_prediction_before_scoring_receipt_and_privacy() -> N
         assert receipt["targets_opened_after_prediction_freeze"] is True
         assert receipt["prediction_artifact_checksum_sha256"] == result["prediction_freeze"]["checksum_sha256"]
         marker = json.loads((out_root / "confirmation_access_marker.json").read_text())
-        assert marker["marker_written_after_prediction_freeze_before_scoring"] is True
+        assert marker["schema_version"] == "m9-4-confirmation-access-intent-v1"
+        assert marker["access_intent_persisted_before_target_loader"] is True
+        assert marker["access_intent_persistent_on_failure"] is True
+        assert marker["confirmation_partition_access_intent"] is True
         assert marker["artifact_checksum_sha256"] == receipt["access_marker_sha256"]
+        assert receipt["access_intent_marker_persisted_before_target_loader"] is True
         manifest = json.loads((out_root / "predictions" / "confirmation_predictions_manifest.json").read_text())
         assert manifest["confirmation_outcomes_in_artifact"] is False and manifest["patient_id_count"] == 172
         assert "USUBJID" not in (out_root / "predictions" / "confirmation_predictions_manifest.json").read_text()
@@ -703,6 +708,7 @@ def test_authorization_gate_prediction_before_scoring_receipt_and_privacy() -> N
             prediction_factory=prediction_factory, target_loader=target_loader,
             output_root=out_root, reports_dir=reports_dir, m3_config=m3_config,
             authorization_env=valid_env, expected_protocol_sha256=cfg_sha, verify_only=True,
+            test_only_root=True,
         )
         assert verify_res["status"] == "VERIFIED_EXACT_REPRODUCTION"
         # Modified predictions in verify-only fail loudly.
@@ -716,4 +722,5 @@ def test_authorization_gate_prediction_before_scoring_receipt_and_privacy() -> N
                 prediction_factory=modified_prediction_factory, target_loader=target_loader,
                 output_root=out_root, reports_dir=reports_dir, m3_config=m3_config,
                 authorization_env=valid_env, expected_protocol_sha256=cfg_sha, verify_only=True,
+                test_only_root=True,
             )

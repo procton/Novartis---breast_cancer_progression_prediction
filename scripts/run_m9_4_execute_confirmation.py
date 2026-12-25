@@ -6,11 +6,16 @@ Requires separate explicit Owner authorization via environment:
   M9_4_AUTHORIZATION_REFERENCE=<non-empty owner authorization reference>
   M9_4_LOCKED_PROTOCOL_SHA256=<locked protocol SHA-256>
 and matching --expected-protocol-sha256. Verifies protocol hash before any
-confirmation feature/outcome access; fits development-only models; freezes and
-checksums clean+stressed confirmation predictions before opening targets;
-scores the locked two-model panel in one predeclared batch; writes access
-marker and immutable evaluation receipt. Only exact reproduction verification
-(--verify-only) is permitted afterward.
+confirmation feature/outcome access; enforces the canonical protocol execution/
+marker/receipt location (non-canonical --output-root/--reports-dir refused);
+acquires an exclusive execution lock; fits development-only models; freezes
+and verifies clean+stressed confirmation predictions from disk; exclusively
+persists a persistent access-intent marker BEFORE invoking the target loader;
+scores only the verified frozen arrays loaded from disk in one predeclared
+batch; and exclusively writes an immutable evaluation receipt. The access-intent
+marker persists on failure and blocks all new primary executions. --verify-only
+requires an existing valid completed receipt and runs exact reproduction in an
+isolated temporary directory without modifying any original artifact.
 """
 
 from __future__ import annotations
