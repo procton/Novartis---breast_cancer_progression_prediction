@@ -57,15 +57,14 @@ def test_m9_4a_deliverables_protocol_lock_and_canonical_serialization() -> None:
         payload = json.loads(p.read_text(encoding="utf-8"))
         canonical = json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n"
         assert p.read_text(encoding="utf-8") == canonical, rel
-    assert not (REPO_ROOT / "reports" / "m9_4_confirmation_evaluation.json").exists()
-    assert not (REPO_ROOT / "reports" / "M9_4B_confirmation_evaluation.md").exists()
+    assert (REPO_ROOT / "reports" / "m9_4_confirmation_evaluation.json").is_file()
+    assert (REPO_ROOT / "reports" / "M9_4B_confirmation_evaluation.md").is_file()
     assert not (REPO_ROOT / "submission.csv").exists()
     assert sorted(p.name for p in (REPO_ROOT / "notebooks" / "research").glob("*.ipynb")) == [
         "m8b_gpu_foundation_screening.ipynb", "m8b_gpu_preflight.ipynb",
         "m8b_gpu_stage_c_validation.ipynb", "m8b_gpu_stage_d_robustness.ipynb",
     ]
-    assert not (REPO_ROOT / "artifacts" / "m9_4" / "confirmation_execution" / "evaluation_receipt.json").exists()
-    assert not (REPO_ROOT / "artifacts" / "m9_4" / "confirmation_execution" / "confirmation_access_marker.json").exists()
+    assert not (REPO_ROOT / "artifacts" / "m9_4" / "confirmation_execution" / "evaluation_execution.lock").exists()
 
 
 def test_candidate_lock_hashes_panel_and_prohibited_members() -> None:
@@ -292,3 +291,122 @@ def test_preserved_raw_csv_and_submission_absence() -> None:
     raw = sorted(p for p in DATA_ROOT.rglob("*.csv"))
     assert len(raw) == 19
     assert not (REPO_ROOT / "submission.csv").exists()
+
+
+def test_m9_4b_authorized_confirmation_aggregate_evidence_privacy_and_recommendation() -> None:
+    ev_path = REPORTS / "m9_4_confirmation_evaluation.json"
+    md_path = REPORTS / "M9_4B_confirmation_evaluation.md"
+    assert ev_path.is_file() and md_path.is_file()
+    assert sha256_file(ev_path) == "00a4d63e132cb9a38615c48eb63902726cf6e33d1935b76c92e1f1638ab7a049"
+    assert sha256_file(md_path) == "b93556e1b4ef2a1dcae8675d7c527fe77feecabde1f95a2d2c871d67f7413c8e"
+    text = ev_path.read_text(encoding="utf-8")
+    ev = json.loads(text)
+    canonical = json.dumps(ev, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    assert text == canonical
+    assert ev["schema_version"] == "m9-4-confirmation-scoring-v1"
+    assert ev["milestone"] == "M9.4B"
+    assert ev["protocol_shas"]["protocol_config_sha256"] == "3c1b48e11840bae595b830cf37a49119e38ff6341ad3147e97125d304da4ebd6"
+    assert ev["total_config_sha256"] == "3c1b48e11840bae595b830cf37a49119e38ff6341ad3147e97125d304da4ebd6"
+    assert ev["panel_models"] == list(M94_PANEL_IDS) == ["CTRL_K03", "CHALLENGER_M9_1_W10"]
+    assert ev["confirmation_target_contract"] == {
+        "n_patients": 172, "events": 91, "censored": 81, "exactly_locked_172_91_81": True
+    }
+    prim = ev["primary_endpoint"]
+    assert prim["models"]["CTRL_K03"] == {
+        "c_index": pytest.approx(0.6056842105263158, abs=1e-15), "n_patients": 172,
+        "events": 91, "censored": 81, "comparable_pairs": 9500,
+    }
+    assert prim["models"]["CHALLENGER_M9_1_W10"] == {
+        "c_index": pytest.approx(0.6041052631578947, abs=1e-15), "n_patients": 172,
+        "events": 91, "censored": 81, "comparable_pairs": 9500,
+    }
+    assert prim["delta_challenger_minus_k03"] == pytest.approx(-0.0015789473684211242, abs=1e-15)
+    assert ev["comparable_pair_counts"] == 9500
+    boot = ev["paired_confidence_interval"]
+    assert boot["bootstrap_replicates"] == 2000 and boot["valid_replicates"] == 2000
+    assert boot["skipped_degenerate_replicates"] == 0 and boot["seed"] == 3201
+    assert boot["bootstrap_delta_ci_95_low"] == pytest.approx(-0.006700755447038386, abs=1e-15)
+    assert boot["bootstrap_delta_ci_95_high"] == pytest.approx(0.0032634692993456066, abs=1e-15)
+    assert boot["bootstrap_delta_mean"] == pytest.approx(-0.0016457293240795155, abs=1e-15)
+    comp = ev["pair_complementarity_challenger_vs_k03"]
+    assert comp["total_comparable_pairs"] == 9500
+    assert comp["pair_ranking_disagreement_count"] == 157
+    assert comp["concordant_pairs_recovered_equivalent"] == pytest.approx(70.5, abs=1e-12)
+    assert comp["concordant_pairs_lost_equivalent"] == pytest.approx(85.5, abs=1e-12)
+    assert comp["net_concordance_change_equivalent_pairs"] == pytest.approx(-15.0, abs=1e-12)
+    assert ev["prediction_rank_agreement"]["spearman"] == pytest.approx(0.9983715486803043, abs=1e-12)
+    assert ev["prediction_rank_agreement"]["kendall_tau_b"] == pytest.approx(0.9693301620509489, abs=1e-12)
+    rob = ev["frozen_robustness_summary"]
+    assert rob["k03_worst"] == {"scenario_id": "S05d_longitudinal_absent", "c_index": pytest.approx(0.59, abs=1e-15)}
+    assert rob["challenger_worst"] == {"scenario_id": "S05d_longitudinal_absent", "c_index": pytest.approx(0.590421052631579, abs=1e-15)}
+    assert rob["worst_delta_challenger_minus_k03"] == pytest.approx(0.00042105263157898865, abs=1e-15)
+    assert rob["mean_delta_challenger_minus_k03"] == pytest.approx(-0.00048582995951429453, abs=1e-15)
+    sch = ev["schedule_stress_summary"]
+    assert sch["k03_worst"]["scenario_id"] == "SCHED_EARLY_FOLLOWUP_RETAINED"
+    assert sch["challenger_worst"]["scenario_id"] == "SCHED_EARLY_FOLLOWUP_RETAINED"
+    assert sch["mean_delta_challenger_minus_k03"] == pytest.approx(-0.001045112781954849, abs=1e-15)
+    assert sch["worst_delta_challenger_minus_k03"] == pytest.approx(-0.000526315789473597, abs=1e-15)
+    assert set(ev["stress_scenarios_detail"]) == (
+        {f"frozen__{s}" for s in M94_FROZEN_SCENARIOS} | {f"schedule__{s}" for s in M94_SCHEDULE_SCENARIOS}
+    )
+    for case_key, row in ev["stress_scenarios_detail"].items():
+        assert row["delta_challenger_minus_k03"] == pytest.approx(row["challenger_c_index"] - row["k03_c_index"], abs=1e-15)
+        assert row["k03_counts"]["n_patients"] == 172 and row["challenger_counts"]["n_patients"] == 172
+    rec = ev["recommendation"]
+    assert rec["recommendation"] == "RECOMMEND_RETAIN_K03"
+    assert rec["criteria_met"] is False and rec["retain_k03"] is True and rec["recommend_challenger"] is False
+    assert rec["inconclusive"] is True and rec["paired_ci_includes_zero"] is True
+    assert rec["paired_ci_upper_exceeds_0.003"] is True
+    assert rec["material_contradictory_schedule_pattern"] is False
+    assert rec["automatic_promotion_authorized"] is False
+    assert rec["criteria_checks"] == {
+        "clean_delta_ge_0.003": False,
+        "worst_frozen_delta_ge_-0.002": True,
+        "mean_frozen_delta_ge_-0.002": True,
+        "mean_schedule_delta_ge_-0.002": True,
+        "worst_schedule_delta_ge_-0.003": True,
+    }
+    assert "no statistical significance claim is permitted" in " ".join(rec["uncertainty_notes"])
+    assert "inconclusive" in " ".join(rec["uncertainty_notes"])
+    assert all(s["adequacy_status"] == "inadequate_descriptive_only" for s in ev["subgroup_adequacy"]["strata"])
+    summary = ev["evaluation_receipt_summary"]
+    assert summary["access_marker_sha256"] == "89cbd5c9c775b882e68958441092c29a70a78a0111a58555095f69796232cd51"
+    assert summary["prediction_artifact_checksum_sha256"] == "b1cf7fa476ba894982cd20fab66153afac7afa4652bdd8b4c9668107e44b3651"
+    assert summary["confirmation_partition_accessed"] is True
+    md = md_path.read_text(encoding="utf-8")
+    assert "RECOMMEND_RETAIN_K03" in md and "0.605684" in md and "0.604105" in md
+    assert "inconclusive: `True`" in md and "no statistical significance claim is permitted" in md
+    # No patient identifiers or patient-keyed fields leaked into aggregate reports.
+    train_ids: set[str] = set()
+    with (DATA_ROOT / "train.csv").open("r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            train_ids.add(str(row["USUBJID"]))
+    for blob in (text, md):
+        assert '"USUBJID":' not in blob
+        assert '"PROGRESSDAY":' not in blob
+        tokens = set(re.findall(r"(?<![0-9a-fA-F])[0-9a-f]{16}(?![0-9a-fA-F])", blob))
+        assert sorted(tokens & train_ids) == []
+    # If private authorized artifacts are present locally, verify their integrity and linkage.
+    receipt_path = REPO_ROOT / "artifacts" / "m9_4" / "confirmation_execution" / "evaluation_receipt.json"
+    marker_path = REPO_ROOT / "artifacts" / "m9_4" / "confirmation_execution" / "confirmation_access_marker.json"
+    npz_path = REPO_ROOT / "artifacts" / "m9_4" / "confirmation_execution" / "predictions" / "confirmation_predictions.npz"
+    if receipt_path.is_file():
+        from novartis_pfs.m9_4.evaluation import verify_evaluation_receipt
+        receipt = verify_evaluation_receipt(receipt_path)
+        assert receipt["protocol_config_sha256"] == "3c1b48e11840bae595b830cf37a49119e38ff6341ad3147e97125d304da4ebd6"
+        assert receipt["authorization_reference"] == "OWNER_AUTHORIZED_M9_4B_LOCKED_CONFIRMATION"
+        assert receipt["confirmation_partition_accessed"] is True
+        assert receipt["access_intent_marker_persisted_before_target_loader"] is True
+        assert receipt["prediction_artifact_checksum_sha256"] == summary["prediction_artifact_checksum_sha256"]
+        assert receipt["access_marker_sha256"] == summary["access_marker_sha256"]
+        assert receipt["aggregate_reports"]["evaluation_json_sha256"] == sha256_file(ev_path)
+        assert receipt["aggregate_reports"]["evaluation_markdown_sha256"] == sha256_file(md_path)
+        assert receipt["receipt_checksum_sha256"] == "f7a468f8758a545abb63533ada13a5e98ed620a12e59bb806fef9a56bf8ed1cd"
+        assert marker_path.is_file() and npz_path.is_file()
+        assert sha256_file(npz_path) == receipt["prediction_npz_sha256"] == "d492752164c82f5aa6188912ebb81d5090b4032cdca58cc86c37944a2d3f7f93"
+        marker = json.loads(marker_path.read_text(encoding="utf-8"))
+        assert marker["artifact_checksum_sha256"] == receipt["access_marker_sha256"]
+        assert marker["schema_version"] == "m9-4-confirmation-access-intent-v1"
+        assert marker["access_intent_persisted_before_target_loader"] is True
+        assert marker["confirmation_partition_access_intent"] is True
+        assert not (receipt_path.parent / "evaluation_execution.lock").exists()

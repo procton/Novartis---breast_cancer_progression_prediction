@@ -1,0 +1,647 @@
+{
+  "comparable_pair_counts": 9500,
+  "confirmation_target_contract": {
+    "censored": 81,
+    "events": 91,
+    "exactly_locked_172_91_81": true,
+    "n_patients": 172
+  },
+  "date": "2026-12-24",
+  "evaluation_receipt_summary": {
+    "access_marker_sha256": "89cbd5c9c775b882e68958441092c29a70a78a0111a58555095f69796232cd51",
+    "aggregate_only_no_patient_ids": true,
+    "confirmation_partition_accessed": true,
+    "prediction_artifact_checksum_sha256": "b1cf7fa476ba894982cd20fab66153afac7afa4652bdd8b4c9668107e44b3651",
+    "targets_opened_after_prediction_freeze": true
+  },
+  "frozen_robustness_summary": {
+    "challenger_mean": 0.601744939271255,
+    "challenger_worst": {
+      "c_index": 0.590421052631579,
+      "scenario_id": "S05d_longitudinal_absent"
+    },
+    "k03_mean": 0.6022307692307693,
+    "k03_worst": {
+      "c_index": 0.59,
+      "scenario_id": "S05d_longitudinal_absent"
+    },
+    "mean_delta_challenger_minus_k03": -0.00048582995951429453,
+    "worst_delta_challenger_minus_k03": 0.00042105263157898865
+  },
+  "limitations": [
+    "Single independent holdout; repeated CV aggregation does not apply.",
+    "Paired bootstrap intervals are conditional on frozen fitted predictions and do not include refitting, model-selection or selection uncertainty.",
+    "Confirmation registry concordance is not clinical-trial performance or the official combined trial/registry score; trial outcomes are unavailable locally.",
+    "Bootstrap probabilities are not posterior probabilities; no statistical significance claim is made if the 95% CI includes zero.",
+    "Pseudo-domain / subgroup diagnostics use accepted adequacy criteria; sparse subgroups are descriptive only and never promotion criteria.",
+    "The challenger was selected for development consistency and simplicity, not because it passed previous screening thresholds; no automatic deployment promotion is authorized."
+  ],
+  "milestone": "M9.4B",
+  "pair_complementarity_challenger_vs_k03": {
+    "challenger_concordance_on_disagreement_pairs": 0.45222929936305734,
+    "concordant_pairs_lost_equivalent": 85.5,
+    "concordant_pairs_recovered_equivalent": 70.5,
+    "net_concordance_change_equivalent_pairs": -15.0,
+    "net_concordance_change_equivalent_pairs_per_total_pairs": -0.0015789473684210526,
+    "pair_ranking_disagreement_count": 157,
+    "pair_ranking_disagreement_fraction": 0.016526315789473684,
+    "reference_concordance_on_disagreement_pairs": 0.5477707006369427,
+    "strictly_lost_pairs": 85,
+    "strictly_recovered_pairs": 70,
+    "total_comparable_pairs": 9500
+  },
+  "paired_confidence_interval": {
+    "bootstrap_delta_ci_95_high": 0.0032634692993456066,
+    "bootstrap_delta_ci_95_low": -0.006700755447038386,
+    "bootstrap_delta_mean": -0.0016457293240795155,
+    "bootstrap_delta_sd": 0.0025828272863809808,
+    "bootstrap_probability_delta_gt_zero": 0.2475,
+    "bootstrap_replicates": 2000,
+    "common_patient_resampling_weights": true,
+    "conditional_on_frozen_predictions_not_refitting": true,
+    "frequencies_not_posterior_probabilities": true,
+    "method": "paired patient-level stratified bootstrap on fixed OOF predictions",
+    "models": {
+      "CHALLENGER_M9_1_W10": {
+        "bootstrap_primary_ci_95_high": 0.6619348768505132,
+        "bootstrap_primary_ci_95_low": 0.5436623728249323,
+        "bootstrap_primary_mean": 0.6051986059933335,
+        "bootstrap_primary_sd": 0.030200532157044165,
+        "observed_primary_mean_outer_fold_c_index": 0.6041052631578947
+      },
+      "CTRL_K03": {
+        "bootstrap_primary_ci_95_high": 0.6642375717841559,
+        "bootstrap_primary_ci_95_low": 0.5457629006786345,
+        "bootstrap_primary_mean": 0.6068443353174131,
+        "bootstrap_primary_sd": 0.03018930612833329,
+        "observed_primary_mean_outer_fold_c_index": 0.6056842105263158
+      }
+    },
+    "paired_candidate_champion_resamples": true,
+    "repeat_cv_aggregation_applies": false,
+    "resampling_unit": "patient identifier; single frozen 172-patient confirmation holdout",
+    "seed": 3201,
+    "single_independent_holdout": true,
+    "skipped_degenerate_replicates": 0,
+    "stratification": "accepted M3 event status x five observed-time strata",
+    "valid_replicates": 2000
+  },
+  "panel_models": [
+    "CTRL_K03",
+    "CHALLENGER_M9_1_W10"
+  ],
+  "prediction_rank_agreement": {
+    "constant_prediction_rank_undefined": false,
+    "kendall_tau_b": 0.9693301620509489,
+    "spearman": 0.9983715486803043
+  },
+  "primary_endpoint": {
+    "delta_challenger_minus_k03": -0.0015789473684211242,
+    "direction": "higher prediction = higher risk of earlier progression",
+    "metric": "lifelines.utils.concordance_index(PROGRESSDAY, -prediction, PROGRESS)",
+    "models": {
+      "CHALLENGER_M9_1_W10": {
+        "c_index": 0.6041052631578947,
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "CTRL_K03": {
+        "c_index": 0.6056842105263158,
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    }
+  },
+  "protocol_shas": {
+    "candidate_lock_sha256": "ad69286418d5fbddc70dc4bbe097128f62085938ace324d588a09d5d11fcf918",
+    "protocol_config_sha256": "3c1b48e11840bae595b830cf37a49119e38ff6341ad3147e97125d304da4ebd6",
+    "reference_split_manifest_sha256": "97ec08a5c54ac04061424b824120cb0fa1523e12e784efc1b42fe51efa9e9b72"
+  },
+  "recommendation": {
+    "automatic_promotion_authorized": false,
+    "challenger": "CHALLENGER_M9_1_W10",
+    "criteria_checks": {
+      "clean_delta_ge_0.003": false,
+      "mean_frozen_delta_ge_-0.002": true,
+      "mean_schedule_delta_ge_-0.002": true,
+      "worst_frozen_delta_ge_-0.002": true,
+      "worst_schedule_delta_ge_-0.003": true
+    },
+    "criteria_met": false,
+    "date": "2026-12-24",
+    "default_champion": "CTRL_K03",
+    "inconclusive": true,
+    "interpretation": "One or more prospective confirmation criteria not met; recommend retaining K03 as deployment champion. Result explicitly marked inconclusive under predeclared CI uncertainty rule.",
+    "material_contradictory_schedule_pattern": false,
+    "paired_ci_includes_zero": true,
+    "paired_ci_upper_exceeds_0.003": true,
+    "prospective_engineering_criteria_not_statistical_guarantees": true,
+    "recommend_challenger": false,
+    "recommendation": "RECOMMEND_RETAIN_K03",
+    "retain_k03": true,
+    "schema_version": "m9-4-confirmation-recommendation-v1",
+    "thresholds": {
+      "confirmation_clean_c_index_delta_vs_k03_min": 0.003,
+      "mean_frozen_robustness_delta_vs_k03_min": -0.002,
+      "mean_schedule_stress_delta_vs_k03_min": -0.002,
+      "worst_frozen_robustness_delta_vs_k03_min": -0.002,
+      "worst_schedule_stress_delta_vs_k03_min": -0.003
+    },
+    "uncertainty_notes": [
+      "paired bootstrap 95% CI includes zero; no statistical significance claim is permitted",
+      "criteria not met, but paired CI does not exclude the +0.003 clean-delta threshold; result is inconclusive"
+    ]
+  },
+  "schedule_stress_summary": {
+    "challenger_mean": 0.6057443609022556,
+    "challenger_worst": {
+      "c_index": 0.6029473684210527,
+      "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED"
+    },
+    "k03_mean": 0.6067894736842104,
+    "k03_worst": {
+      "c_index": 0.6034736842105263,
+      "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED"
+    },
+    "mean_delta_challenger_minus_k03": -0.001045112781954849,
+    "scenario_deltas": {
+      "SCHED_28D_CADENCE": -0.0022105263157895516,
+      "SCHED_56D_CADENCE": -0.001789473684210452,
+      "SCHED_COMPLETE_QOL_DROPOUT": 0.00031578947368426924,
+      "SCHED_EARLY_FOLLOWUP_RETAINED": -0.000526315789473597,
+      "SCHED_LATE_FOLLOWUP_RETAINED": -0.0007894736842105621,
+      "SCHED_MISSING_LATE_FOLLOWUP": -0.0006842105263157316,
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": -0.0016315789473684283
+    },
+    "worst_delta_challenger_minus_k03": -0.000526315789473597
+  },
+  "schema_version": "m9-4-confirmation-scoring-v1",
+  "stress_scenarios_detail": {
+    "frozen__K01_S_ECOG_BASELINE_ONLY": {
+      "challenger_c_index": 0.6102105263157894,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0008421052631579773,
+      "k03_c_index": 0.6110526315789474,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__K01_S_ECOG_DROPOUT": {
+      "challenger_c_index": 0.5906315789473684,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.001052631578947416,
+      "k03_c_index": 0.5916842105263158,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__K01_S_ECOG_FOLLOWUP_ONLY": {
+      "challenger_c_index": 0.6017894736842105,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0007894736842105621,
+      "k03_c_index": 0.6025789473684211,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S01": {
+      "challenger_c_index": 0.6041052631578947,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0015789473684211242,
+      "k03_c_index": 0.6056842105263158,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S02_50pct": {
+      "challenger_c_index": 0.596421052631579,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0014736842105262937,
+      "k03_c_index": 0.5978947368421053,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S02_75pct": {
+      "challenger_c_index": 0.6074736842105263,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": 0.0001578947368420236,
+      "k03_c_index": 0.6073157894736843,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S03_input_ablation": {
+      "challenger_c_index": 0.6054736842105263,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.00031578947368426924,
+      "k03_c_index": 0.6057894736842105,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S04": {
+      "challenger_c_index": 0.6041052631578947,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0015789473684211242,
+      "k03_c_index": 0.6056842105263158,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S05a_ecg_absent": {
+      "challenger_c_index": 0.604421052631579,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0010000000000000009,
+      "k03_c_index": 0.605421052631579,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S05b_qol_absent": {
+      "challenger_c_index": 0.6069473684210527,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": 0.00031578947368426924,
+      "k03_c_index": 0.6066315789473684,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S05c_ecg_and_qol_absent": {
+      "challenger_c_index": 0.6048421052631578,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0014210526315789895,
+      "k03_c_index": 0.6062631578947368,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S05d_longitudinal_absent": {
+      "challenger_c_index": 0.590421052631579,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": 0.00042105263157898865,
+      "k03_c_index": 0.59,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "frozen__S05e_prior_history_absent": {
+      "challenger_c_index": 0.5958421052631578,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": 0.002842105263157868,
+      "k03_c_index": 0.593,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "schedule__SCHED_28D_CADENCE": {
+      "challenger_c_index": 0.6033684210526316,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0022105263157895516,
+      "k03_c_index": 0.6055789473684211,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "schedule__SCHED_56D_CADENCE": {
+      "challenger_c_index": 0.6036842105263158,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.001789473684210452,
+      "k03_c_index": 0.6054736842105263,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "schedule__SCHED_COMPLETE_QOL_DROPOUT": {
+      "challenger_c_index": 0.6069473684210527,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": 0.00031578947368426924,
+      "k03_c_index": 0.6066315789473684,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "schedule__SCHED_EARLY_FOLLOWUP_RETAINED": {
+      "challenger_c_index": 0.6029473684210527,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.000526315789473597,
+      "k03_c_index": 0.6034736842105263,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "schedule__SCHED_LATE_FOLLOWUP_RETAINED": {
+      "challenger_c_index": 0.608578947368421,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0007894736842105621,
+      "k03_c_index": 0.6093684210526316,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "schedule__SCHED_MISSING_LATE_FOLLOWUP": {
+      "challenger_c_index": 0.6111578947368421,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0006842105263157316,
+      "k03_c_index": 0.6118421052631579,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    },
+    "schedule__SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+      "challenger_c_index": 0.6035263157894737,
+      "challenger_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      },
+      "delta_challenger_minus_k03": -0.0016315789473684283,
+      "k03_c_index": 0.6051578947368421,
+      "k03_counts": {
+        "censored": 81,
+        "comparable_pairs": 9500,
+        "events": 91,
+        "n_patients": 172
+      }
+    }
+  },
+  "subgroup_adequacy": {
+    "rule": {
+      "censored_min": 30,
+      "events_min": 30,
+      "n_patients_min": 100,
+      "require_positive_comparable_pairs": true
+    },
+    "sparse_subgroups_descriptive_only_no_metrics": true,
+    "strata": [
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 14,
+        "challenger_c_index": null,
+        "comparable_pairs": 0,
+        "delta_challenger_minus_k03": null,
+        "events": 0,
+        "k03_c_index": null,
+        "n_patients": 14,
+        "stratum": "event0_100-365"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 12,
+        "challenger_c_index": null,
+        "comparable_pairs": 0,
+        "delta_challenger_minus_k03": null,
+        "events": 0,
+        "k03_c_index": null,
+        "n_patients": 12,
+        "stratum": "event0_1096-1460"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 37,
+        "challenger_c_index": null,
+        "comparable_pairs": 0,
+        "delta_challenger_minus_k03": null,
+        "events": 0,
+        "k03_c_index": null,
+        "n_patients": 37,
+        "stratum": "event0_1461+"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 10,
+        "challenger_c_index": null,
+        "comparable_pairs": 0,
+        "delta_challenger_minus_k03": null,
+        "events": 0,
+        "k03_c_index": null,
+        "n_patients": 10,
+        "stratum": "event0_366-730"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 8,
+        "challenger_c_index": null,
+        "comparable_pairs": 0,
+        "delta_challenger_minus_k03": null,
+        "events": 0,
+        "k03_c_index": null,
+        "n_patients": 8,
+        "stratum": "event0_731-1095"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 0,
+        "challenger_c_index": null,
+        "comparable_pairs": 404,
+        "delta_challenger_minus_k03": null,
+        "events": 29,
+        "k03_c_index": null,
+        "n_patients": 29,
+        "stratum": "event1_100-365"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 0,
+        "challenger_c_index": null,
+        "comparable_pairs": 55,
+        "delta_challenger_minus_k03": null,
+        "events": 11,
+        "k03_c_index": null,
+        "n_patients": 11,
+        "stratum": "event1_1096-1460"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 0,
+        "challenger_c_index": null,
+        "comparable_pairs": 10,
+        "delta_challenger_minus_k03": null,
+        "events": 5,
+        "k03_c_index": null,
+        "n_patients": 5,
+        "stratum": "event1_1461+"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 0,
+        "challenger_c_index": null,
+        "comparable_pairs": 376,
+        "delta_challenger_minus_k03": null,
+        "events": 28,
+        "k03_c_index": null,
+        "n_patients": 28,
+        "stratum": "event1_366-730"
+      },
+      {
+        "adequacy_status": "inadequate_descriptive_only",
+        "censored": 0,
+        "challenger_c_index": null,
+        "comparable_pairs": 152,
+        "delta_challenger_minus_k03": null,
+        "events": 18,
+        "k03_c_index": null,
+        "n_patients": 18,
+        "stratum": "event1_731-1095"
+      }
+    ]
+  },
+  "total_config_sha256": "3c1b48e11840bae595b830cf37a49119e38ff6341ad3147e97125d304da4ebd6"
+}
