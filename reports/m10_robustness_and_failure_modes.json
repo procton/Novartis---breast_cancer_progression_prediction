@@ -1,0 +1,991 @@
+{
+  "committed_confirmation_aggregate_context": {
+    "all_subgroups_inadequate_descriptive_only": true,
+    "confirmation_censored": 81,
+    "confirmation_comparable_pairs": 9500,
+    "confirmation_events": 91,
+    "confirmation_patients": 172,
+    "frozen_mean_c_index": 0.6022307692307693,
+    "frozen_worst_c_index": 0.59,
+    "frozen_worst_scenario": "S05d_longitudinal_absent",
+    "note": "Confirmation registry concordance is not clinical-trial performance or the official combined score; all confirmation subgroup rows are inadequate/descriptive only.",
+    "primary_confirmation_c_index": 0.6056842105263158,
+    "schedule_mean_c_index": 0.6067894736842104,
+    "schedule_worst_c_index": 0.6034736842105263,
+    "schedule_worst_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED",
+    "source": "reports/m9_4_confirmation_evaluation.json",
+    "status": "previously_committed_single_authorized_m9_4b_aggregate_only_no_new_access_or_scoring_in_m10",
+    "subgroup_count": 10
+  },
+  "config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+  "development_clean_primary_c_index": 0.649927529242,
+  "development_frozen_stress": {
+    "best_c_index": 0.650311249096,
+    "best_delta_vs_clean": 0.0003837198539999864,
+    "best_scenario": "S03_input_ablation",
+    "cross_check_original_k03_report_max_abs_diff": 3.7325698087897763e-13,
+    "mean_c_index": 0.6471854836313846,
+    "mean_delta_vs_clean": -0.002742045610615418,
+    "ranked_by_degradation": [
+      {
+        "c_index": 0.642222758886,
+        "degradation_clean_minus_stressed": 0.007704770356000035,
+        "delta_vs_clean": -0.007704770356000035,
+        "description": "All follow-up longitudinal assessments absent (baseline-only longitudinal summaries).",
+        "fold_count": 15,
+        "fold_max": 0.6729996652159357,
+        "fold_min": 0.6110311547578734,
+        "scenario_id": "S05d_longitudinal_absent"
+      },
+      {
+        "c_index": 0.643047287012,
+        "degradation_clean_minus_stressed": 0.006880242230000055,
+        "delta_vs_clean": -0.006880242230000055,
+        "description": "Longitudinal observations thinned to retain approximately 75% per table.",
+        "fold_count": 15,
+        "fold_max": 0.6760074830462234,
+        "fold_min": 0.6138643067846608,
+        "scenario_id": "S02_75pct"
+      },
+      {
+        "c_index": 0.644059425221,
+        "degradation_clean_minus_stressed": 0.00586810402100002,
+        "delta_vs_clean": -0.00586810402100002,
+        "description": "Longitudinal observations thinned to retain approximately 50% per table.",
+        "fold_count": 15,
+        "fold_max": 0.6827084030800133,
+        "fold_min": 0.6140925506004871,
+        "scenario_id": "S02_50pct"
+      },
+      {
+        "c_index": 0.645710441506,
+        "degradation_clean_minus_stressed": 0.004217087736000047,
+        "delta_vs_clean": -0.004217087736000047,
+        "description": "Only baseline ECOG retained; follow-up ECOG observations removed.",
+        "fold_count": 15,
+        "fold_max": 0.684633411449615,
+        "fold_min": 0.6244453094589334,
+        "scenario_id": "K01_S_ECOG_BASELINE_ONLY"
+      },
+      {
+        "c_index": 0.645877129028,
+        "degradation_clean_minus_stressed": 0.0040504002140000495,
+        "delta_vs_clean": -0.0040504002140000495,
+        "description": "ECOG observations dropped from validation features (ECOG availability stress).",
+        "fold_count": 15,
+        "fold_max": 0.6708654168061601,
+        "fold_min": 0.6150948188283102,
+        "scenario_id": "K01_S_ECOG_DROPOUT"
+      },
+      {
+        "c_index": 0.646890940681,
+        "degradation_clean_minus_stressed": 0.0030365885610000865,
+        "delta_vs_clean": -0.0030365885610000865,
+        "description": "Prior medication/radiotherapy/surgery history tables absent from validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6765148978908604,
+        "fold_min": 0.6173006134969325,
+        "scenario_id": "S05e_prior_history_absent"
+      },
+      {
+        "c_index": 0.648635099016,
+        "degradation_clean_minus_stressed": 0.0012924302260000076,
+        "delta_vs_clean": -0.0012924302260000076,
+        "description": "Both ECG and quality-of-life assessments absent from validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6772263140274523,
+        "fold_min": 0.618159509202454,
+        "scenario_id": "S05c_ecg_and_qol_absent"
+      },
+      {
+        "c_index": 0.648657229378,
+        "degradation_clean_minus_stressed": 0.0012702998640000684,
+        "delta_vs_clean": -0.0012702998640000684,
+        "description": "Only follow-up ECOG retained; baseline ECOG removed.",
+        "fold_count": 15,
+        "fold_max": 0.682582859055909,
+        "fold_min": 0.6225031605562579,
+        "scenario_id": "K01_S_ECOG_FOLLOWUP_ONLY"
+      },
+      {
+        "c_index": 0.648781760938,
+        "degradation_clean_minus_stressed": 0.0011457683040000388,
+        "delta_vs_clean": -0.0011457683040000388,
+        "description": "All ECG assessments absent from validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6825410110478741,
+        "fold_min": 0.6216931216931217,
+        "scenario_id": "S05a_ecg_absent"
+      },
+      {
+        "c_index": 0.649362907962,
+        "degradation_clean_minus_stressed": 0.0005646212800000106,
+        "delta_vs_clean": -0.0005646212800000106,
+        "description": "All quality-of-life (QS1/QS2) assessments absent from validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6771426180113826,
+        "fold_min": 0.619959100204499,
+        "scenario_id": "S05b_qol_absent"
+      },
+      {
+        "c_index": 0.649927529242,
+        "degradation_clean_minus_stressed": 0.0,
+        "delta_vs_clean": 0.0,
+        "description": "Raw-input masking invariant stress; clean-fitted pipeline predictions unchanged.",
+        "fold_count": 15,
+        "fold_max": 0.6798269545560839,
+        "fold_min": 0.6232310838445808,
+        "scenario_id": "S01"
+      },
+      {
+        "c_index": 0.649927529242,
+        "degradation_clean_minus_stressed": 0.0,
+        "delta_vs_clean": 0.0,
+        "description": "Zero-support / unsupported-column structural exclusion invariant stress.",
+        "fold_count": 15,
+        "fold_max": 0.6798269545560839,
+        "fold_min": 0.6232310838445808,
+        "scenario_id": "S04"
+      },
+      {
+        "c_index": 0.650311249096,
+        "degradation_clean_minus_stressed": -0.0003837198539999864,
+        "delta_vs_clean": 0.0003837198539999864,
+        "description": "Preprocessing input-ablation stress applied to encoded validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6797879803570037,
+        "fold_min": 0.6234764826175869,
+        "scenario_id": "S03_input_ablation"
+      }
+    ],
+    "scenario_count": 13,
+    "scenarios": {
+      "K01_S_ECOG_BASELINE_ONLY": {
+        "c_index": 0.645710441506,
+        "degradation_clean_minus_stressed": 0.004217087736000047,
+        "delta_vs_clean": -0.004217087736000047,
+        "description": "Only baseline ECOG retained; follow-up ECOG observations removed.",
+        "fold_count": 15,
+        "fold_max": 0.684633411449615,
+        "fold_min": 0.6244453094589334,
+        "scenario_id": "K01_S_ECOG_BASELINE_ONLY"
+      },
+      "K01_S_ECOG_DROPOUT": {
+        "c_index": 0.645877129028,
+        "degradation_clean_minus_stressed": 0.0040504002140000495,
+        "delta_vs_clean": -0.0040504002140000495,
+        "description": "ECOG observations dropped from validation features (ECOG availability stress).",
+        "fold_count": 15,
+        "fold_max": 0.6708654168061601,
+        "fold_min": 0.6150948188283102,
+        "scenario_id": "K01_S_ECOG_DROPOUT"
+      },
+      "K01_S_ECOG_FOLLOWUP_ONLY": {
+        "c_index": 0.648657229378,
+        "degradation_clean_minus_stressed": 0.0012702998640000684,
+        "delta_vs_clean": -0.0012702998640000684,
+        "description": "Only follow-up ECOG retained; baseline ECOG removed.",
+        "fold_count": 15,
+        "fold_max": 0.682582859055909,
+        "fold_min": 0.6225031605562579,
+        "scenario_id": "K01_S_ECOG_FOLLOWUP_ONLY"
+      },
+      "S01": {
+        "c_index": 0.649927529242,
+        "degradation_clean_minus_stressed": 0.0,
+        "delta_vs_clean": 0.0,
+        "description": "Raw-input masking invariant stress; clean-fitted pipeline predictions unchanged.",
+        "fold_count": 15,
+        "fold_max": 0.6798269545560839,
+        "fold_min": 0.6232310838445808,
+        "scenario_id": "S01"
+      },
+      "S02_50pct": {
+        "c_index": 0.644059425221,
+        "degradation_clean_minus_stressed": 0.00586810402100002,
+        "delta_vs_clean": -0.00586810402100002,
+        "description": "Longitudinal observations thinned to retain approximately 50% per table.",
+        "fold_count": 15,
+        "fold_max": 0.6827084030800133,
+        "fold_min": 0.6140925506004871,
+        "scenario_id": "S02_50pct"
+      },
+      "S02_75pct": {
+        "c_index": 0.643047287012,
+        "degradation_clean_minus_stressed": 0.006880242230000055,
+        "delta_vs_clean": -0.006880242230000055,
+        "description": "Longitudinal observations thinned to retain approximately 75% per table.",
+        "fold_count": 15,
+        "fold_max": 0.6760074830462234,
+        "fold_min": 0.6138643067846608,
+        "scenario_id": "S02_75pct"
+      },
+      "S03_input_ablation": {
+        "c_index": 0.650311249096,
+        "degradation_clean_minus_stressed": -0.0003837198539999864,
+        "delta_vs_clean": 0.0003837198539999864,
+        "description": "Preprocessing input-ablation stress applied to encoded validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6797879803570037,
+        "fold_min": 0.6234764826175869,
+        "scenario_id": "S03_input_ablation"
+      },
+      "S04": {
+        "c_index": 0.649927529242,
+        "degradation_clean_minus_stressed": 0.0,
+        "delta_vs_clean": 0.0,
+        "description": "Zero-support / unsupported-column structural exclusion invariant stress.",
+        "fold_count": 15,
+        "fold_max": 0.6798269545560839,
+        "fold_min": 0.6232310838445808,
+        "scenario_id": "S04"
+      },
+      "S05a_ecg_absent": {
+        "c_index": 0.648781760938,
+        "degradation_clean_minus_stressed": 0.0011457683040000388,
+        "delta_vs_clean": -0.0011457683040000388,
+        "description": "All ECG assessments absent from validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6825410110478741,
+        "fold_min": 0.6216931216931217,
+        "scenario_id": "S05a_ecg_absent"
+      },
+      "S05b_qol_absent": {
+        "c_index": 0.649362907962,
+        "degradation_clean_minus_stressed": 0.0005646212800000106,
+        "delta_vs_clean": -0.0005646212800000106,
+        "description": "All quality-of-life (QS1/QS2) assessments absent from validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6771426180113826,
+        "fold_min": 0.619959100204499,
+        "scenario_id": "S05b_qol_absent"
+      },
+      "S05c_ecg_and_qol_absent": {
+        "c_index": 0.648635099016,
+        "degradation_clean_minus_stressed": 0.0012924302260000076,
+        "delta_vs_clean": -0.0012924302260000076,
+        "description": "Both ECG and quality-of-life assessments absent from validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6772263140274523,
+        "fold_min": 0.618159509202454,
+        "scenario_id": "S05c_ecg_and_qol_absent"
+      },
+      "S05d_longitudinal_absent": {
+        "c_index": 0.642222758886,
+        "degradation_clean_minus_stressed": 0.007704770356000035,
+        "delta_vs_clean": -0.007704770356000035,
+        "description": "All follow-up longitudinal assessments absent (baseline-only longitudinal summaries).",
+        "fold_count": 15,
+        "fold_max": 0.6729996652159357,
+        "fold_min": 0.6110311547578734,
+        "scenario_id": "S05d_longitudinal_absent"
+      },
+      "S05e_prior_history_absent": {
+        "c_index": 0.646890940681,
+        "degradation_clean_minus_stressed": 0.0030365885610000865,
+        "delta_vs_clean": -0.0030365885610000865,
+        "description": "Prior medication/radiotherapy/surgery history tables absent from validation features.",
+        "fold_count": 15,
+        "fold_max": 0.6765148978908604,
+        "fold_min": 0.6173006134969325,
+        "scenario_id": "S05e_prior_history_absent"
+      }
+    },
+    "worst_c_index": 0.642222758886,
+    "worst_delta_vs_clean": -0.007704770356000035,
+    "worst_scenario": "S05d_longitudinal_absent"
+  },
+  "ecog_availability_sensitivity": {
+    "scenarios": [
+      {
+        "c_index": 0.645877129028,
+        "degradation_clean_minus_stressed": 0.0040504002140000495,
+        "delta_vs_clean": -0.0040504002140000495,
+        "description": "ECOG observations dropped from validation features (ECOG availability stress).",
+        "fold_count": 15,
+        "fold_max": 0.6708654168061601,
+        "fold_min": 0.6150948188283102,
+        "scenario_id": "K01_S_ECOG_DROPOUT"
+      },
+      {
+        "c_index": 0.645710441506,
+        "degradation_clean_minus_stressed": 0.004217087736000047,
+        "delta_vs_clean": -0.004217087736000047,
+        "description": "Only baseline ECOG retained; follow-up ECOG observations removed.",
+        "fold_count": 15,
+        "fold_max": 0.684633411449615,
+        "fold_min": 0.6244453094589334,
+        "scenario_id": "K01_S_ECOG_BASELINE_ONLY"
+      },
+      {
+        "c_index": 0.648657229378,
+        "degradation_clean_minus_stressed": 0.0012702998640000684,
+        "delta_vs_clean": -0.0012702998640000684,
+        "description": "Only follow-up ECOG retained; baseline ECOG removed.",
+        "fold_count": 15,
+        "fold_max": 0.682582859055909,
+        "fold_min": 0.6225031605562579,
+        "scenario_id": "K01_S_ECOG_FOLLOWUP_ONLY"
+      }
+    ],
+    "worst_delta_vs_clean": -0.004217087736000047,
+    "worst_scenario": "K01_S_ECOG_BASELINE_ONLY"
+  },
+  "eligible_clinical_subgroup_pseudo_domain_performance": {
+    "best_domain": "baseline_ecog_2_4",
+    "best_domain_c_index": 0.7033145751587068,
+    "domains": [
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "age_at_diagnosis",
+        "censored": 211,
+        "comparable_pairs": 36051,
+        "definition_uses_outcome": false,
+        "domain": "age_70_or_older",
+        "events": 162,
+        "full_fold_support": true,
+        "mean_c_index": 0.6437086038543208,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 373,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6392275110236192,
+          0.6373998578940521,
+          0.6544984426452911
+        ],
+        "rule": "AGEGROUP in {4,5}"
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "age_at_diagnosis",
+        "censored": 248,
+        "comparable_pairs": 130575,
+        "definition_uses_outcome": false,
+        "domain": "age_under_70",
+        "events": 353,
+        "full_fold_support": true,
+        "mean_c_index": 0.6391194387755289,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 601,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6499804091205136,
+          0.6401795138887572,
+          0.6271983933173161
+        ],
+        "rule": "AGEGROUP in {1,2,3}"
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "baseline_ecog_severity",
+        "censored": 371,
+        "comparable_pairs": 200864,
+        "definition_uses_outcome": false,
+        "domain": "baseline_ecog_0_1",
+        "events": 414,
+        "full_fold_support": true,
+        "mean_c_index": 0.6584138761160901,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 785,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.66471867654127,
+          0.6583750067947937,
+          0.6521479450122067
+        ],
+        "rule": "raw baseline ECOG <=1"
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "baseline_ecog_severity",
+        "censored": 36,
+        "comparable_pairs": 1397,
+        "definition_uses_outcome": false,
+        "domain": "baseline_ecog_2_4",
+        "events": 34,
+        "full_fold_support": true,
+        "mean_c_index": 0.7033145751587068,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 70,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.702783315276273,
+          0.7249716718466719,
+          0.6821887383531757
+        ],
+        "rule": "raw baseline ECOG >=2"
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_chemotherapy_class",
+        "censored": 450,
+        "comparable_pairs": 298597,
+        "definition_uses_outcome": false,
+        "domain": "chemotherapy_class_no",
+        "events": 510,
+        "full_fold_support": true,
+        "mean_c_index": 0.649926779248619,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 960,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6565331167244923,
+          0.6504214073977078,
+          0.6428258136236569
+        ],
+        "rule": "THERAPY4 == 0"
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "histologic_grade",
+        "censored": 97,
+        "comparable_pairs": 21126,
+        "definition_uses_outcome": false,
+        "domain": "histologic_grade_high",
+        "events": 143,
+        "full_fold_support": true,
+        "mean_c_index": 0.6228607850591595,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 240,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6280257062495257,
+          0.6298260825056378,
+          0.6107305664223149
+        ],
+        "rule": "HISTGRAD in {3,4}"
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "histologic_grade",
+        "censored": 311,
+        "comparable_pairs": 130435,
+        "definition_uses_outcome": false,
+        "domain": "histologic_grade_low",
+        "events": 338,
+        "full_fold_support": true,
+        "mean_c_index": 0.6504202806708937,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 649,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6588541128923293,
+          0.6503704271261043,
+          0.642036301994248
+        ],
+        "rule": "HISTGRAD in {1,2}"
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "initial_metastatic_stage",
+        "censored": 175,
+        "comparable_pairs": 37153,
+        "definition_uses_outcome": false,
+        "domain": "initial_stage_IV",
+        "events": 176,
+        "full_fold_support": true,
+        "mean_c_index": 0.6011326809092412,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 351,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6117067345889147,
+          0.5987831919887643,
+          0.5929081161500448
+        ],
+        "rule": "STAGEINIT == 8"
+      },
+      {
+        "axis": "clinical_characteristic",
+        "axis_id": "initial_metastatic_stage",
+        "censored": 252,
+        "comparable_pairs": 112081,
+        "definition_uses_outcome": false,
+        "domain": "initial_stage_below_IV",
+        "events": 322,
+        "full_fold_support": true,
+        "mean_c_index": 0.6656382611654881,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 574,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6677991598158972,
+          0.6645350468480868,
+          0.6645805768324802
+        ],
+        "rule": "STAGEINIT numeric in 0..7"
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_nsai_therapy_class",
+        "censored": 100,
+        "comparable_pairs": 18093,
+        "definition_uses_outcome": false,
+        "domain": "nsai_class_no",
+        "events": 131,
+        "full_fold_support": true,
+        "mean_c_index": 0.6753443966821037,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 231,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6606971956022019,
+          0.6821434931527776,
+          0.6831925012913314
+        ],
+        "rule": "THERAPY2 == 0"
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_nsai_therapy_class",
+        "censored": 359,
+        "comparable_pairs": 175476,
+        "definition_uses_outcome": false,
+        "domain": "nsai_class_yes",
+        "events": 384,
+        "full_fold_support": true,
+        "mean_c_index": 0.6387587498918396,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 743,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6494288722999861,
+          0.6417321841384063,
+          0.6251151932371265
+        ],
+        "rule": "THERAPY2 == 1"
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "prior_history_record_availability",
+        "censored": 134,
+        "comparable_pairs": 27050,
+        "definition_uses_outcome": false,
+        "domain": "prior_history_record_absent",
+        "events": 155,
+        "full_fold_support": true,
+        "mean_c_index": 0.6117581475355084,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 289,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6256159479782816,
+          0.6099787795028464,
+          0.599679715125397
+        ],
+        "rule": "no rows in PriorMED/PriorRAD/PriorSUR (collection proxy)"
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "prior_history_record_availability",
+        "censored": 325,
+        "comparable_pairs": 151485,
+        "definition_uses_outcome": false,
+        "domain": "prior_history_record_present",
+        "events": 360,
+        "full_fold_support": true,
+        "mean_c_index": 0.6668441865675893,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 685,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.672220501953688,
+          0.6658791890337838,
+          0.6624328687152959
+        ],
+        "rule": "any row in PriorMED/PriorRAD/PriorSUR"
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_serd_therapy_class",
+        "censored": 376,
+        "comparable_pairs": 190813,
+        "definition_uses_outcome": false,
+        "domain": "serd_class_no",
+        "events": 400,
+        "full_fold_support": true,
+        "mean_c_index": 0.6425769517250085,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 776,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6532730717597869,
+          0.644983283486855,
+          0.6294744999283836
+        ],
+        "rule": "THERAPY1 == 0"
+      },
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_serd_therapy_class",
+        "censored": 83,
+        "comparable_pairs": 13586,
+        "definition_uses_outcome": false,
+        "domain": "serd_class_yes",
+        "events": 115,
+        "full_fold_support": true,
+        "mean_c_index": 0.6585002736702499,
+        "metric_status": "eligible_within_domain_registry_diagnostic",
+        "n_patients": 198,
+        "promotion_or_trial_claim": false,
+        "repeat_mean_c_indices": [
+          0.6452628671757388,
+          0.6643044870493048,
+          0.6659334667857062
+        ],
+        "rule": "THERAPY1 == 1"
+      }
+    ],
+    "eligible_domain_count": 15,
+    "insufficient_domains": [
+      {
+        "axis": "treatment_history_stratum",
+        "axis_id": "documented_chemotherapy_class",
+        "censored": 9,
+        "comparable_pairs": 51,
+        "domain": "chemotherapy_class_yes",
+        "events": 5,
+        "metric_status": "descriptive_only_insufficient_support",
+        "n_patients": 14,
+        "note": "Insufficient support; descriptive only, no subgroup metric or promotion claim.",
+        "rule": "THERAPY4 == 1"
+      }
+    ],
+    "interpretation": "Outcome-independent clinical pseudo-domains evaluated within-domain on registry development folds; descriptive registry diagnostics only, not clinical-trial subgroup evidence.",
+    "mean_eligible_c_index": 0.6485545324686898,
+    "reported_mean_eligible_c_index": 0.6485545324686899,
+    "worst_domain": "initial_stage_IV",
+    "worst_domain_c_index": 0.6011326809092412
+  },
+  "empirical_vs_unsupported_claim_boundaries": {
+    "empirical_scope": [
+      "Frozen 15-fold development registry sensitivity to predeclared stress scenarios",
+      "Deterministic selection/removal schedule stress diagnostics on frozen registry folds",
+      "Outcome-independent within-domain pseudo-domain registry diagnostics",
+      "Owner-reported public leaderboard score as supplementary external evidence only",
+      "Previously committed single-batch confirmation registry aggregate from M9.4B"
+    ],
+    "not_supported": [
+      "Clinical-trial performance or C_trial value",
+      "Official combined score estimate",
+      "Causal effects of any feature or modality",
+      "Treatment recommendations or clinical deployment claims",
+      "Transfer guarantee under unseen trial documentation schedules or populations"
+    ]
+  },
+  "limitations": [
+    "Registry-only outcomes; no trial labels exist locally and hidden test outcomes are unavailable.",
+    "Pseudo-domain and subgroup analyses are descriptive and not powered prospective claims.",
+    "Schedule stresses use deterministic selection/removal of existing records, not actual trial schedules.",
+    "Previously committed confirmation stress aggregates are conditional on the single authorized M9.4B access; no additional confirmation access or scoring is performed in M10.",
+    "C-index differences do not imply causal feature effects; permutation/importance associations are predictive only."
+  ],
+  "longitudinal_absence_sensitivity": {
+    "c_index": 0.642222758886,
+    "degradation_clean_minus_stressed": 0.007704770356000035,
+    "delta_vs_clean": -0.007704770356000035,
+    "description": "All follow-up longitudinal assessments absent (baseline-only longitudinal summaries).",
+    "fold_count": 15,
+    "fold_max": 0.6729996652159357,
+    "fold_min": 0.6110311547578734,
+    "scenario_id": "S05d_longitudinal_absent"
+  },
+  "milestone": "M10",
+  "most_consequential_missing_modalities": [
+    {
+      "c_index": 0.642222758886,
+      "degradation_clean_minus_stressed": 0.007704770356000035,
+      "delta_vs_clean": -0.007704770356000035,
+      "description": "All follow-up longitudinal assessments absent (baseline-only longitudinal summaries).",
+      "fold_count": 15,
+      "fold_max": 0.6729996652159357,
+      "fold_min": 0.6110311547578734,
+      "scenario_id": "S05d_longitudinal_absent"
+    },
+    {
+      "c_index": 0.643047287012,
+      "degradation_clean_minus_stressed": 0.006880242230000055,
+      "delta_vs_clean": -0.006880242230000055,
+      "description": "Longitudinal observations thinned to retain approximately 75% per table.",
+      "fold_count": 15,
+      "fold_max": 0.6760074830462234,
+      "fold_min": 0.6138643067846608,
+      "scenario_id": "S02_75pct"
+    },
+    {
+      "c_index": 0.644059425221,
+      "degradation_clean_minus_stressed": 0.00586810402100002,
+      "delta_vs_clean": -0.00586810402100002,
+      "description": "Longitudinal observations thinned to retain approximately 50% per table.",
+      "fold_count": 15,
+      "fold_max": 0.6827084030800133,
+      "fold_min": 0.6140925506004871,
+      "scenario_id": "S02_50pct"
+    },
+    {
+      "c_index": 0.645710441506,
+      "degradation_clean_minus_stressed": 0.004217087736000047,
+      "delta_vs_clean": -0.004217087736000047,
+      "description": "Only baseline ECOG retained; follow-up ECOG observations removed.",
+      "fold_count": 15,
+      "fold_max": 0.684633411449615,
+      "fold_min": 0.6244453094589334,
+      "scenario_id": "K01_S_ECOG_BASELINE_ONLY"
+    },
+    {
+      "c_index": 0.645877129028,
+      "degradation_clean_minus_stressed": 0.0040504002140000495,
+      "delta_vs_clean": -0.0040504002140000495,
+      "description": "ECOG observations dropped from validation features (ECOG availability stress).",
+      "fold_count": 15,
+      "fold_max": 0.6708654168061601,
+      "fold_min": 0.6150948188283102,
+      "scenario_id": "K01_S_ECOG_DROPOUT"
+    }
+  ],
+  "prior_history_availability_sensitivity": {
+    "c_index": 0.646890940681,
+    "degradation_clean_minus_stressed": 0.0030365885610000865,
+    "delta_vs_clean": -0.0030365885610000865,
+    "description": "Prior medication/radiotherapy/surgery history tables absent from validation features.",
+    "fold_count": 15,
+    "fold_max": 0.6765148978908604,
+    "fold_min": 0.6173006134969325,
+    "scenario_id": "S05e_prior_history_absent"
+  },
+  "schedule_sensitivity": {
+    "best_c_index": 0.649362907962,
+    "best_delta_vs_clean": -0.0005646212800000106,
+    "best_scenario": "SCHED_COMPLETE_QOL_DROPOUT",
+    "mean_c_index": 0.6481294850005713,
+    "mean_delta_vs_clean": -0.001798044241428709,
+    "ranked_by_degradation": [
+      {
+        "c_index": 0.645894920163,
+        "degradation_clean_minus_stressed": 0.004032609079000049,
+        "delta_vs_clean": -0.004032609079000049,
+        "description": "Selection/removal schedule stress retaining early follow-up observations.",
+        "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED"
+      },
+      {
+        "c_index": 0.647970167458,
+        "degradation_clean_minus_stressed": 0.001957361784000078,
+        "delta_vs_clean": -0.001957361784000078,
+        "description": "Deterministic selection/removal stress approximating 56-day follow-up windows.",
+        "scenario_id": "SCHED_56D_CADENCE"
+      },
+      {
+        "c_index": 0.648110797158,
+        "degradation_clean_minus_stressed": 0.0018167320840000167,
+        "delta_vs_clean": -0.0018167320840000167,
+        "description": "At most one follow-up observation retained per table modality.",
+        "scenario_id": "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY"
+      },
+      {
+        "c_index": 0.648159285862,
+        "degradation_clean_minus_stressed": 0.0017682433800000341,
+        "delta_vs_clean": -0.0017682433800000341,
+        "description": "Selection/removal schedule stress retaining late follow-up observations.",
+        "scenario_id": "SCHED_LATE_FOLLOWUP_RETAINED"
+      },
+      {
+        "c_index": 0.648642551498,
+        "degradation_clean_minus_stressed": 0.0012849777440000487,
+        "delta_vs_clean": -0.0012849777440000487,
+        "description": "Late follow-up observations absent in the schedule stress.",
+        "scenario_id": "SCHED_MISSING_LATE_FOLLOWUP"
+      },
+      {
+        "c_index": 0.648765764903,
+        "degradation_clean_minus_stressed": 0.0011617643390000598,
+        "delta_vs_clean": -0.0011617643390000598,
+        "description": "Deterministic selection/removal stress approximating 28-day follow-up windows.",
+        "scenario_id": "SCHED_28D_CADENCE"
+      },
+      {
+        "c_index": 0.649362907962,
+        "degradation_clean_minus_stressed": 0.0005646212800000106,
+        "delta_vs_clean": -0.0005646212800000106,
+        "description": "Complete quality-of-life dropout schedule stress.",
+        "scenario_id": "SCHED_COMPLETE_QOL_DROPOUT"
+      }
+    ],
+    "scenario_count": 7,
+    "scenarios": {
+      "SCHED_28D_CADENCE": {
+        "c_index": 0.648765764903,
+        "degradation_clean_minus_stressed": 0.0011617643390000598,
+        "delta_vs_clean": -0.0011617643390000598,
+        "description": "Deterministic selection/removal stress approximating 28-day follow-up windows.",
+        "scenario_id": "SCHED_28D_CADENCE"
+      },
+      "SCHED_56D_CADENCE": {
+        "c_index": 0.647970167458,
+        "degradation_clean_minus_stressed": 0.001957361784000078,
+        "delta_vs_clean": -0.001957361784000078,
+        "description": "Deterministic selection/removal stress approximating 56-day follow-up windows.",
+        "scenario_id": "SCHED_56D_CADENCE"
+      },
+      "SCHED_COMPLETE_QOL_DROPOUT": {
+        "c_index": 0.649362907962,
+        "degradation_clean_minus_stressed": 0.0005646212800000106,
+        "delta_vs_clean": -0.0005646212800000106,
+        "description": "Complete quality-of-life dropout schedule stress.",
+        "scenario_id": "SCHED_COMPLETE_QOL_DROPOUT"
+      },
+      "SCHED_EARLY_FOLLOWUP_RETAINED": {
+        "c_index": 0.645894920163,
+        "degradation_clean_minus_stressed": 0.004032609079000049,
+        "delta_vs_clean": -0.004032609079000049,
+        "description": "Selection/removal schedule stress retaining early follow-up observations.",
+        "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED"
+      },
+      "SCHED_LATE_FOLLOWUP_RETAINED": {
+        "c_index": 0.648159285862,
+        "degradation_clean_minus_stressed": 0.0017682433800000341,
+        "delta_vs_clean": -0.0017682433800000341,
+        "description": "Selection/removal schedule stress retaining late follow-up observations.",
+        "scenario_id": "SCHED_LATE_FOLLOWUP_RETAINED"
+      },
+      "SCHED_MISSING_LATE_FOLLOWUP": {
+        "c_index": 0.648642551498,
+        "degradation_clean_minus_stressed": 0.0012849777440000487,
+        "delta_vs_clean": -0.0012849777440000487,
+        "description": "Late follow-up observations absent in the schedule stress.",
+        "scenario_id": "SCHED_MISSING_LATE_FOLLOWUP"
+      },
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+        "c_index": 0.648110797158,
+        "degradation_clean_minus_stressed": 0.0018167320840000167,
+        "delta_vs_clean": -0.0018167320840000167,
+        "description": "At most one follow-up observation retained per table modality.",
+        "scenario_id": "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY"
+      }
+    },
+    "worst_c_index": 0.645894920163,
+    "worst_delta_vs_clean": -0.004032609079000049,
+    "worst_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+  },
+  "schema_version": "m10-robustness-and-failure-modes-v1",
+  "scope": "Stage D reuse of accepted K03 development robustness, schedule-stress and eligible pseudo-domain evidence; no new stress optimization or confirmation access.",
+  "structural_study_shift_risks": [
+    {
+      "description": "Loss of all follow-up longitudinal observations is the largest observed K03 development missing-modality degradation.",
+      "development_evidence": {
+        "c_index": 0.642222758886,
+        "delta_vs_clean": -0.007704770356000035,
+        "scenario_id": "S05d_longitudinal_absent"
+      },
+      "evidence_status": "empirical_registry_development_sensitivity",
+      "risk_id": "longitudinal_modality_absence",
+      "unsupported_generalization": "Cannot assert a specific clinical-trial follow-up availability rate or C_trial impact from registry-only data."
+    },
+    {
+      "description": "Prior medication/radiotherapy/surgery history summaries are partial-record-dependent; missing history tables do not confirm absence.",
+      "development_evidence": {
+        "c_index": 0.646890940681,
+        "delta_vs_clean": -0.0030365885610000865,
+        "scenario_id": "S05e_prior_history_absent"
+      },
+      "evidence_status": "empirical_registry_development_sensitivity",
+      "risk_id": "prior_history_record_availability",
+      "unsupported_generalization": "Trial prior-history documentation completeness is unknown; cannot claim trial performance preserved."
+    },
+    {
+      "description": "ECOG baseline/follow-up recording availability affects performance, including dropout and baseline/follow-up-only patterns.",
+      "development_evidence": {
+        "scenarios": [
+          {
+            "c_index": 0.645877129028,
+            "delta_vs_clean": -0.0040504002140000495,
+            "scenario_id": "K01_S_ECOG_DROPOUT"
+          },
+          {
+            "c_index": 0.645710441506,
+            "delta_vs_clean": -0.004217087736000047,
+            "scenario_id": "K01_S_ECOG_BASELINE_ONLY"
+          },
+          {
+            "c_index": 0.648657229378,
+            "delta_vs_clean": -0.0012702998640000684,
+            "scenario_id": "K01_S_ECOG_FOLLOWUP_ONLY"
+          }
+        ]
+      },
+      "evidence_status": "empirical_registry_development_sensitivity",
+      "risk_id": "ecog_availability",
+      "unsupported_generalization": "Trial ECOG assessment cadence/completeness is not observed locally; transfer is a hypothesis only."
+    },
+    {
+      "description": "ECG and quality-of-life absence/modalities are tested individually and jointly as registry missingness sensitivity proxies.",
+      "development_evidence": {
+        "scenarios": [
+          {
+            "c_index": 0.648781760938,
+            "delta_vs_clean": -0.0011457683040000388,
+            "scenario_id": "S05a_ecg_absent"
+          },
+          {
+            "c_index": 0.649362907962,
+            "delta_vs_clean": -0.0005646212800000106,
+            "scenario_id": "S05b_qol_absent"
+          },
+          {
+            "c_index": 0.648635099016,
+            "delta_vs_clean": -0.0012924302260000076,
+            "scenario_id": "S05c_ecg_and_qol_absent"
+          }
+        ]
+      },
+      "evidence_status": "empirical_registry_development_sensitivity",
+      "risk_id": "ecg_and_qol_availability",
+      "unsupported_generalization": "Does not establish clinical-trial ECG/QoL availability or outcomes."
+    },
+    {
+      "description": "Follow-up assessment schedule selection/removal stresses show bounded sensitivity in the accepted registry development stress design.",
+      "development_evidence": {
+        "mean_delta_vs_clean": -0.001798044241428709,
+        "worst_c_index": 0.645894920163,
+        "worst_delta_vs_clean": -0.004032609079000049,
+        "worst_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+      },
+      "evidence_status": "empirical_registry_development_hypothetical_schedule_stress",
+      "risk_id": "observation_schedule_shift",
+      "unsupported_generalization": "Schedule stresses are deterministic selection/removal proxies, not actual hidden clinical-trial schedules."
+    },
+    {
+      "description": "Training labels are registry STUDYTYPE=2 only; hidden evaluation includes clinical-trial subjects and no trial outcomes exist locally.",
+      "development_evidence": null,
+      "evidence_status": "structural_limitation_not_empirically_testable_locally",
+      "risk_id": "study_population_mix_and_trial_outcomes_unavailable",
+      "unsupported_generalization": "C_trial and the official 0.5*C_trial + 0.5*C_registry score are unmeasured; no trial-generalization claim is supported."
+    },
+    {
+      "description": "Clinical pseudo-domain diagnostics are outcome-independent descriptive registry partitions, not trial subgroup evidence.",
+      "development_evidence": {
+        "eligible_domain_count": 15,
+        "insufficient_domain_count": 1,
+        "mean_eligible_c_index": 0.6485545324686898,
+        "range_high": 0.7033145751587068,
+        "range_low": 0.6011326809092412
+      },
+      "evidence_status": "empirical_registry_descriptive_pseudo_domain_diagnostics",
+      "risk_id": "subgroup_sparsity_and_pseudo_domain_scope",
+      "unsupported_generalization": "Sparse or inadequate strata cannot support subgroup claims; labels and multiplicity are not a prospective subgroup analysis."
+    },
+    {
+      "description": "Owner-reported public leaderboard score 0.70 is supplementary external evidence on a mixed hidden population with unknown composition.",
+      "development_evidence": null,
+      "evidence_status": "supplementary_external_evidence_only",
+      "risk_id": "public_leaderboard_and_external_evidence",
+      "unsupported_generalization": "Never a tuning oracle or proof of trial/registry component performance; public/private split uncertainty applies."
+    },
+    {
+      "description": "If a later authorized K04 fits all 1,146 labeled patients, the 172 confirmation patients enter training and are no longer an independent holdout.",
+      "development_evidence": null,
+      "evidence_status": "prospective_protocol_limitation_not_executed_in_m10",
+      "risk_id": "confirmation_non_independence_after_future_full_refit",
+      "unsupported_generalization": "Previously reported confirmation C-index cannot be treated as unbiased for a full-data refit model; future validation requires separate design."
+    }
+  ]
+}

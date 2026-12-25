@@ -1,0 +1,375 @@
+{
+  "config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+  "deployment_dependencies": {
+    "all_pinned_dependencies_match": true,
+    "dependency_notes": [
+      "Components A and B use native CPU XGBoost (xgboost-cpu==3.5.0) with hist trees, device=cpu and fixed nthread=2.",
+      "Component C uses NumPy/SciPy L-BFGS pairwise survival ranking; feature construction/preprocessing use NumPy and pandas.",
+      "Actual Kaggle/cloud dependency availability and runtime are not verified in M10 and require separate release verification."
+    ],
+    "expected_python_series": ">=3.13,<3.14",
+    "expected_runtime_environment": {
+      "cpu_only": true,
+      "gpu_required": false,
+      "nthread_per_component": 2,
+      "resource_note": "Expected production fit/inference is CPU-only and modest in memory; measured M10 development-fit/fold timings are reported as local evidence, not cloud guarantees.",
+      "tree_method": "hist",
+      "xgboost_device": "cpu"
+    },
+    "installed_packages": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "xgboost-cpu": "3.5.0"
+    },
+    "installed_python": "3.13.7",
+    "lifelines_required_for_deployment": false,
+    "required_packages_pinned": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "xgboost-cpu": "3.5.0"
+    },
+    "torch_or_scikit_survival_required": false,
+    "xgboost_cpu_backend_used": true
+  },
+  "expected_cpu_gpu_needs_for_k04": {
+    "cpu_only_sufficient": true,
+    "expected_memory_profile": "Low-to-moderate CPU memory; measured local production development fit and 15-fold audit are far below the local 10 GiB process-tree target.",
+    "expected_runtime_profile": "CPU-only fit is expected to scale modestly with 1,146 vs 974 training rows; exact full-data runtime is not claimed until an authorized K04 run.",
+    "gpu_required": false,
+    "model_device_configuration": {
+      "component_A_B_nthread": 2,
+      "tree_method": "hist",
+      "xgboost_device": "cpu"
+    }
+  },
+  "full_data_refit_executed_in_m10": false,
+  "kaggle_notebook_generated_in_m10": false,
+  "limitations": [
+    "This is a readiness assessment, not an executed full-data refit; learned K04 parameters and normalization references do not yet exist.",
+    "Local CPU timing/memory measurements are environment-specific and not cloud guarantees.",
+    "After full-data refit the previously known confirmation C-index becomes in-sample/non-independent and must not be reported as independent validation.",
+    "Registry-only outcomes and lack of trial labels continue to limit any combined-score or clinical-generalization claim."
+  ],
+  "measured_local_resource_assessment": {
+    "config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+    "cpu_only": true,
+    "fold_audit": {
+      "component_refit_seconds_count_fresh": 45,
+      "component_refit_seconds_max_fresh": 0.5011397890048102,
+      "component_refit_seconds_sum_fresh": 9.430622502084589,
+      "fold_count": 15,
+      "fold_execution_wall_seconds_max_fresh": 7.821544534992427,
+      "fold_execution_wall_seconds_sum_fresh": 112.21003372903215,
+      "folds_freshly_refit_this_run": 15,
+      "folds_reused_from_cache_this_run": 0
+    },
+    "full_audit_session_wall_seconds": 125.13162212600582,
+    "gpu_used": false,
+    "note": "Persisted once by a fresh run under ignored artifacts/m10 and reused for deterministic report regeneration.",
+    "process_peak_rss_kb": 260772,
+    "production_fit_full_974_development": {
+      "process_peak_rss_kb_after": 260772,
+      "wall_seconds": 4.293857605021913
+    },
+    "schema_version": "m10-local-resource-measurement-v1",
+    "scope": "local CPU-only M10 audit measurement in this environment; not a cloud or hidden-cohort runtime guarantee"
+  },
+  "milestone": "M10",
+  "planned_k04_training_contract": {
+    "allowed_changes_after_full_data_refit": [
+      "Training population membership (all 1,146 labeled registry patients instead of the 974-patient development partition)",
+      "Learned fold-local-equivalent preprocessing parameters fitted once on all 1,146 training patients (medians, bounds if any, categorical support, scaling statistics and retained encoded columns)",
+      "Learned model parameters (XGBoost trees for components A and B; regularized linear ranking coefficients for component C)",
+      "Training-reference raw score distributions and therefore training-reference empirical CDF midrank normalization references for each component"
+    ],
+    "confirmation_non_independence_note": "After the authorized full-data refit, the 172 confirmation patients become training members; previously reported confirmation C-index can no longer be treated as an independent holdout estimate for the refitted model and may be optimistic/in-sample.",
+    "confirmation_partition_patients_becoming_training_members": 172,
+    "confirmation_patients_become_non_independent_after_refit": true,
+    "current_locked_k03_fit_partition_patients": 974,
+    "forbidden_changes": [
+      "No change to model families, feature definitions, block membership or accepted feature spaces",
+      "No change to hyperparameters, objectives, loss distributions, boosting rounds, seeds, regularization or prediction conventions",
+      "No change to component order, equal 1/3 weights, risk direction or normalization method",
+      "No new features, feature selection, hyperparameter tuning, model selection or second normalization",
+      "No outer-fold model averaging and no clinical-trial labels or hidden-test access"
+    ],
+    "only_training_population_and_learned_parameters_change": true,
+    "planned_refit_notes": [
+      "Plan one deterministic full-data fit of each locked component on all 1,146 labeled registry patients only after separate Owner authorization for K04.",
+      "Recompute training-only preprocessing parameters, model parameters, training-reference raw score distributions and empirical-CDF normalization references from that full training population only.",
+      "Do not perform CV grid search, feature selection, hyperparameter/weight changes or outer-fold model averaging in K04.",
+      "Preserve accepted feature definitions, objective functions, fixed boosting budget, pairwise-ranking regularization, component order and equal 1/3 weights.",
+      "After refit, the 172 previously held-out confirmation patients are training members and no longer constitute an independent holdout; report that limitation explicitly."
+    ],
+    "planned_training_population": {
+      "observed_events": 606,
+      "registry_study_type_only": true,
+      "right_censored_observations": 540,
+      "source_file": "data/train.csv",
+      "total_labeled_patients": 1146
+    },
+    "previously_recorded_confirmation_estimate_remains_independent_for_refit_model": false,
+    "requires_separate_milestone_owner_authorization": true,
+    "verified_counts": {
+      "accepted_confirmation_partition_counts_from_committed_aggregate": {
+        "censored": 81,
+        "events": 91,
+        "n_patients": 172
+      },
+      "accepted_development_partition_counts": {
+        "censored": 459,
+        "events": 515,
+        "n_patients": 974
+      },
+      "consistency_sums": {
+        "censored_equal_development_plus_confirmation": true,
+        "events_equal_development_plus_confirmation": true,
+        "patients_equal_development_plus_confirmation": true
+      },
+      "data_file": "data/train.csv",
+      "observed_events": 606,
+      "registry_study_type_only": true,
+      "right_censored_observations": 540,
+      "total_labeled_patients": 1146
+    }
+  },
+  "protected_evidence_verification": {
+    "accepted_research_notebooks": [
+      "m8b_gpu_foundation_screening.ipynb",
+      "m8b_gpu_preflight.ipynb",
+      "m8b_gpu_stage_c_validation.ipynb",
+      "m8b_gpu_stage_d_robustness.ipynb"
+    ],
+    "m9_4b_private_artifacts": {
+      "all_present_local_artifacts_unchanged": true,
+      "artifacts": {
+        "artifacts/m9_4/confirmation_execution/confirmation_access_marker.json": {
+          "actual_sha256": "27c31c785ffbc4928997690a3df1186871c01c4fe5cd86de9da60443735b2f04",
+          "expected_sha256": "27c31c785ffbc4928997690a3df1186871c01c4fe5cd86de9da60443735b2f04",
+          "hash_matches_expected": true,
+          "present": true
+        },
+        "artifacts/m9_4/confirmation_execution/evaluation_receipt.json": {
+          "actual_sha256": "05c7f0688fb7578269df9a69a511192b0d39d270d5768b6891bb3b26594d15e7",
+          "expected_sha256": "05c7f0688fb7578269df9a69a511192b0d39d270d5768b6891bb3b26594d15e7",
+          "hash_matches_expected": true,
+          "present": true
+        },
+        "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions.npz": {
+          "actual_sha256": "d492752164c82f5aa6188912ebb81d5090b4032cdca58cc86c37944a2d3f7f93",
+          "expected_sha256": "d492752164c82f5aa6188912ebb81d5090b4032cdca58cc86c37944a2d3f7f93",
+          "hash_matches_expected": true,
+          "present": true
+        },
+        "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions_manifest.json": {
+          "actual_sha256": "cd06a191a7ef0ecc62674f1007453c469c46ad50291b3af879c6a1b935b9bcdf",
+          "expected_sha256": "cd06a191a7ef0ecc62674f1007453c469c46ad50291b3af879c6a1b935b9bcdf",
+          "hash_matches_expected": true,
+          "present": true
+        }
+      },
+      "expected_count": 4,
+      "policy": "hash_only_never_parse_private_arrays_or_targets",
+      "present_count": 4
+    },
+    "protected_tracked_file_count": 326,
+    "protected_tracked_files_all_unchanged": true,
+    "raw_csv_file_count": 19,
+    "raw_csv_hashes_verified": true,
+    "research_notebook_set_unchanged": true,
+    "status": "PASS",
+    "submission_csv_absent": true
+  },
+  "readiness_checks": {
+    "all_checks_passed": true,
+    "confirmation_non_independence_recorded": true,
+    "dependencies_pinned_and_locally_verified": true,
+    "gpu_not_required": true,
+    "k03_architecture_locked": true,
+    "no_confirmation_reaccess": true,
+    "no_full_data_refit_executed": true,
+    "no_notebook_generated": true,
+    "only_allowed_changes_documented": true,
+    "population_counts_verified": true
+  },
+  "readiness_status": "READY_FOR_SEPARATE_K04_FULL_DATA_REFIT_AUTHORIZATION_WITH_DOCUMENTED_LIMITATIONS",
+  "required_future_authorization_and_prerequisites": [
+    "Separate Architect review and Owner authorization for K04 full-data refit.",
+    "Create a separate locked K04 configuration explicitly authorizing fit on all 1,146 labeled patients with unchanged model families, features, hyperparameters, objectives and weights.",
+    "Regenerate any future submission notebook only from the exact authorized K04 commit/config under the established human-readable notebook architecture; M10 generates none.",
+    "Re-verify pinned deployment dependencies in the target runtime before release.",
+    "Record that the previous 172-patient confirmation estimate is no longer an independent holdout for the refitted model and that trial-component performance remains unmeasured."
+  ],
+  "schema_version": "m10-production-readiness-v1",
+  "selected_architecture_locked": {
+    "candidate_id": "ENS_K02_XGBCOX_RANK",
+    "component_feature_specs": {
+      "component_a_aft_ecog": {
+        "blocks": [
+          "clinical_baseline",
+          "ecog"
+        ],
+        "feature_space": null,
+        "production_encoded_feature_count": 39,
+        "raw_feature_count": 30
+      },
+      "component_b_xgbcox_ecog": {
+        "blocks": [
+          "clinical_baseline",
+          "ecog"
+        ],
+        "feature_space": null,
+        "production_encoded_feature_count": 39,
+        "raw_feature_count": 30
+      },
+      "component_c_rank_transfer": {
+        "blocks": null,
+        "feature_space": "F_SHARED_TRANSFER_V2",
+        "production_encoded_feature_count": 151,
+        "raw_feature_count": 146
+      }
+    },
+    "component_m7_ids": {
+      "component_a_aft_ecog": "REF_K02_AFT_ECOG_CLEAN",
+      "component_b_xgbcox_ecog": "M7_XGBCOX_ECOG_CLEAN",
+      "component_c_rank_transfer": "M7_RANK_TRANSFER_CLEAN"
+    },
+    "component_model_kinds": {
+      "component_a_aft_ecog": "xgboost_aft",
+      "component_b_xgbcox_ecog": "xgboost_cox",
+      "component_c_rank_transfer": "pairwise_ranking"
+    },
+    "component_order": [
+      "component_a_aft_ecog",
+      "component_b_xgbcox_ecog",
+      "component_c_rank_transfer"
+    ],
+    "component_weights": {
+      "component_a_aft_ecog": 0.3333333333333333,
+      "component_b_xgbcox_ecog": 0.3333333333333333,
+      "component_c_rank_transfer": 0.3333333333333333
+    },
+    "ensemble_weight_rule": "equal_one_third_each_component",
+    "k03_config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+    "normalization": {
+      "fit_on_validation_or_test_data": false,
+      "method": "training_reference_empirical_cdf_midrank",
+      "no_second_normalization_of_combined_score": true
+    },
+    "production_model_fingerprints": {
+      "component_a_aft_ecog": "082de1fdd83ef7eadcfcea20608b9d9f7a5799e3d0caf024fba0959a762749b6",
+      "component_b_xgbcox_ecog": "1728a0f470f50f15451f4e6b72333a9de9c214f6109efa8e4e84b48972b329a7",
+      "component_c_rank_transfer": "da15257c29df2626e76e70b5aca70cd5e0c09beea10745f1f7b051adc1f1a763"
+    },
+    "risk_direction": "higher_prediction_means_higher_risk_of_earlier_progression"
+  },
+  "stage_a_and_integrity_verification": {
+    "all_reference_checks_passed": true,
+    "comparison_limitations": [
+      "Development repeated-CV C-index is a registry development estimate averaged over 15 folds/repeats and is not directly comparable to a single independent confirmation split.",
+      "Previously recorded confirmation C-index is from one frozen 172-patient registry confirmation partition with limited events and its bootstrap interval; it is not clinical-trial performance or the official combined score.",
+      "Owner-reported public leaderboard score is supplementary external evidence from a mixed hidden target population with unknown trial/registry composition and is never a tuning oracle.",
+      "Registry-only outcomes do not identify C_trial; the official combined score is 0.5*C_trial + 0.5*C_registry and remains unmeasured locally."
+    ],
+    "config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+    "confirmation_evidence_source_only": "reports/m9_4_confirmation_evaluation.json",
+    "confirmation_partition_accessed_in_m10": false,
+    "m9_2_stage_a_verification_diffs": {
+      "all_passed": true,
+      "config_expected_value_tolerance": 1e-09,
+      "exact_tolerance": 1e-12,
+      "k03_clean_fold_vs_accepted_registry_max_abs_diff": 0.0,
+      "k03_scenario_fold_vs_accepted_report_max_abs_diff": 0.0,
+      "m91_clean_primary_vs_report_max_abs_diff": 0.0,
+      "m91_scenario_primary_vs_report_max_abs_diff": 0.0,
+      "t730_normalized_clean_vs_m9_1_report_max_abs_diff": 0.0,
+      "t730_normalized_scenario_vs_m9_1_report_max_abs_diff": 0.0
+    },
+    "owner_public_evidence_source": "configs/m9_4_confirmation_protocol.json",
+    "owner_reported_public_leaderboard": {
+      "rank": 2068,
+      "score": 0.7,
+      "status": "supplementary_external_evidence_only_not_tuning_oracle"
+    },
+    "previously_recorded_confirmation_k03_c_index": 0.6056842105263158,
+    "reconstructed_development_clean_primary_c_index": 0.649927529242,
+    "reconstructed_development_mean_frozen_c_index": 0.6471854836313846,
+    "reconstructed_development_schedule_mean_c_index": 0.6481294850005713,
+    "reconstructed_development_schedule_worst_c_index": 0.645894920163,
+    "reconstructed_development_schedule_worst_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED",
+    "reconstructed_development_worst_frozen_c_index": 0.642222758886,
+    "reconstructed_development_worst_frozen_scenario": "S05d_longitudinal_absent",
+    "reconstruction_method": "Reused verified M7 component checkpoints with accepted training-reference ECDFs and equal 1/3 ensemble average through M9.2 Stage A verifier; no confirmation fitting or inference.",
+    "reference_check_count": 10,
+    "reference_checks": {
+      "development_clean_primary_c_index": {
+        "abs_diff": 0.0,
+        "actual": 0.649927529242,
+        "expected": 0.649927529242,
+        "matches": true,
+        "tolerance": 1e-09
+      },
+      "development_mean_frozen_stress_c_index": {
+        "abs_diff": 3.8458125573015423e-13,
+        "actual": 0.6471854836313846,
+        "expected": 0.647185483631,
+        "matches": true,
+        "tolerance": 1e-09
+      },
+      "development_schedule_mean_stress_c_index": {
+        "abs_diff": 0.0,
+        "actual": 0.6481294850005713,
+        "expected": 0.6481294850005713,
+        "matches": true,
+        "tolerance": 1e-09
+      },
+      "development_schedule_worst_stress_c_index": {
+        "abs_diff": 0.0,
+        "actual": 0.645894920163,
+        "expected": 0.645894920163,
+        "matches": true,
+        "tolerance": 1e-09
+      },
+      "development_schedule_worst_stress_scenario": {
+        "actual": "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "expected": "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "matches": true
+      },
+      "development_worst_frozen_stress_c_index": {
+        "abs_diff": 0.0,
+        "actual": 0.642222758886,
+        "expected": 0.642222758886,
+        "matches": true,
+        "tolerance": 1e-09
+      },
+      "development_worst_frozen_stress_scenario": {
+        "actual": "S05d_longitudinal_absent",
+        "expected": "S05d_longitudinal_absent",
+        "matches": true
+      },
+      "owner_reported_public_leaderboard_rank": {
+        "actual": 2068,
+        "expected": 2068,
+        "matches": true
+      },
+      "owner_reported_public_leaderboard_score": {
+        "abs_diff": 0.0,
+        "actual": 0.7,
+        "expected": 0.7,
+        "matches": true,
+        "tolerance": 1e-09
+      },
+      "previously_recorded_confirmation_c_index": {
+        "abs_diff": 0.0,
+        "actual": 0.6056842105263158,
+        "expected": 0.6056842105263158,
+        "matches": true,
+        "tolerance": 1e-09
+      }
+    },
+    "status": "PASS"
+  },
+  "submission_created_in_m10": false
+}
