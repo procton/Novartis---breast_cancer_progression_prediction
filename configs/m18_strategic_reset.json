@@ -1,0 +1,459 @@
+{
+  "schema_version": "m18-strategic-reset-config-v1",
+  "config_version": "1",
+  "milestone": "M18",
+  "title": "M18 strategic reset and domain-shift-aware survival learning",
+  "objective": "Learn survival risk representations that generalize across heterogeneous patient populations rather than exclusively maximizing average registry cross-validation concordance.",
+  "starting_checkpoint": "761da55e521b89e37c743328aa2056afaa84116e",
+  "m18d_local_update_checkpoint": "0b5fd92113255e328b49c4ea6b76d3b60f928a5f",
+  "date": "2026-12-26",
+  "owner_reported_external_evaluation": {
+    "current_deployment_solution": "K04.1a",
+    "public_leaderboard_score": 0.7,
+    "best_previously_reported_public_score": 0.82,
+    "interpretation": "supplementary contextual evidence only; never used for tuning, weighting, selection or thresholding"
+  },
+  "scope_and_constraints": {
+    "cpu_only": true,
+    "no_gpu_or_cuda": true,
+    "no_new_dependencies": true,
+    "preserve_existing_local_and_isolated_environments": true,
+    "follow_kaggle_native_runtime_first_policy": true,
+    "kaggle_install_dependencies": [],
+    "allowed_packages": ["python_stdlib", "numpy", "pandas", "scipy", "xgboost"],
+    "no_runtime_package_installation": true,
+    "frozen_development_partition_only": true,
+    "development_partition_size": 974,
+    "confirmation_partition_access": "PROHIBITED_ALREADY_CONSUMED",
+    "confirmation_partition_never_rescored_or_used_for_selection": true,
+    "no_hidden_test_access": true,
+    "no_hidden_test_identity_or_outcome_inference": true,
+    "six_row_placeholder_never_used_for_population_estimation": true,
+    "no_manufactured_trial_population_or_claim_that_pseudo_domains_are_trial": true,
+    "no_external_patient_level_acquisition_or_training": true,
+    "no_external_pretrained_model_execution": true,
+    "no_leaderboard_probing_or_score_driven_weight_optimization": true,
+    "no_reverse_engineering_hidden_outcomes": true,
+    "no_inferred_masked_identifier_mappings": true,
+    "no_post_day_99_information_in_predictors": true,
+    "studietype_never_an_ordinary_predictor": true,
+    "studietype_routing_not_implemented_or_evaluated_as_trial_estimate": true,
+    "no_patient_identifiers_or_patient_level_predictions_in_committed_reports": true,
+    "patient_level_checkpoints_only_under_ignored_artifacts_m18": true,
+    "preserve_all_historical_negative_and_positive_evidence": true,
+    "preserve_k03_and_k04_1a_immutable": true,
+    "no_historical_report_config_notebook_decision_overwrite": true,
+    "no_full_data_refit": true,
+    "no_deployment_or_notebook_generation_or_execution": true,
+    "no_kaggle_execution_or_submission": true,
+    "no_automatic_promotion": true,
+    "no_automatic_next_milestone": true,
+    "do_not_execute_third_party_notebook": true,
+    "do_not_launch_m18d_integrated_benchmark_until_architect_and_owner_authorize": true,
+    "public_notebook_quarantined_in_local_other_uncommitted": true
+  },
+  "runtime_policy": {
+    "policy_ids": ["ADR-057", "ADR-058", "ADR-060", "ADR-061", "ADR-064", "ADR-067", "ADR-068", "ADR-069", "ADR-070"],
+    "new_dependencies_prohibited": true,
+    "kaggle_install_dependencies_empty": true,
+    "cpu_only_default": true
+  },
+  "resource_policy": {
+    "cpu_only": true,
+    "no_gpu": true,
+    "initial_campaign_wall_budget_seconds": 5400,
+    "max_total_compute_threads": 4,
+    "max_workers": 1,
+    "process_tree_memory_target_gib": 2.0,
+    "hard_process_tree_ceiling_gib": 10.0,
+    "measure_first_fold_runtime": true,
+    "resumable_checksum_verified_checkpoints": true,
+    "budget_stop_safe_resumable_progress": true,
+    "private_artifacts_root": "artifacts/m18"
+  },
+  "validation": {
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "confirmation_partition_size": 172,
+    "confirmation_partition_used_for_modeling": false,
+    "frozen_outer_folds": 15,
+    "frozen_outer_folds_per_repeat": 5,
+    "repeat_seeds": [2027, 2028, 2029]
+  },
+  "reference_k03": {
+    "config_path": "configs/k03_calibration.json",
+    "config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+    "component_m7_candidate_ids": {
+      "component_a_aft_ecog": "REF_K02_AFT_ECOG_CLEAN",
+      "component_b_xgbcox_ecog": "M7_XGBCOX_ECOG_CLEAN",
+      "component_c_rank_transfer": "M7_RANK_TRANSFER_CLEAN"
+    },
+    "component_order": ["component_a_aft_ecog", "component_b_xgbcox_ecog", "component_c_rank_transfer"],
+    "expected_component_checkpoints": 45,
+    "expected_schedule_caches": 15,
+    "k03_schedule_cache_root": "artifacts/m9_1/k03_schedule",
+    "k03_schedule_schema": "m9-k03-schedule-fold-v1",
+    "m7_checkpoint_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "m7_checkpoint_schema": "m7-fold-checkpoint-v1",
+    "m7_experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+    "m9_reference_config_sha256": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4"
+  },
+  "expected_k03_reference": {
+    "clean_primary": 0.649927529242,
+    "repeat_2027_primary": 0.65651246121,
+    "worst_frozen_scenario": "S05d_longitudinal_absent",
+    "worst_frozen_primary": 0.642222758886,
+    "mean_frozen_primary": 0.647185483631,
+    "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED",
+    "worst_schedule_primary": 0.645894920163,
+    "mean_schedule_primary": 0.648129485001
+  },
+  "m18a": {
+    "reference_numerical_tolerance": 1e-9,
+    "validation_objective_levels": [
+      "in_distribution_registry_discrimination",
+      "generalization_under_observable_registry_population_shifts",
+      "robustness_to_acquisition_and_documentation_changes",
+      "conditional_subgroup_discrimination",
+      "clinical_trial_discrimination_unobservable_locally"
+    ],
+    "historical_opportunity_report_sources": [
+      "reports/m7_cv_results.json", "reports/m7_pseudo_domain_results.json", "reports/m7_complementarity.json",
+      "reports/m8c_cv_results.json", "reports/m8c_transfer_results.json", "reports/m8c_complementarity.json",
+      "reports/m8c3_cv_results.json", "reports/m8c3_complementarity.json",
+      "reports/m8c4_cv_results.json", "reports/m8c4_complementarity.json", "reports/m8c4_schedule_robustness.json",
+      "reports/m12c_cv_results.json", "reports/m12c_complementarity.json",
+      "reports/m13_cv_results.json", "reports/m13_complementarity.json",
+      "reports/m14b_cv_results.json", "reports/m14b_complementarity.json",
+      "reports/m15_cv_results.json", "reports/m15_ensemble_opportunity_audit.json",
+      "reports/m16_1_cv_results.json", "reports/m16_1_screening_results.json",
+      "reports/m16_2_cv_results.json", "reports/m16_2_complementarity.json",
+      "reports/m18d_static_methodology_audit.json"
+    ],
+    "m17a_reconciliation": {
+      "historical_config_path": "configs/m17a_targeted_cdk46_external_qualification.json",
+      "historical_report_paths": [
+        "reports/M17A_targeted_cdk46_external_qualification.md",
+        "reports/m17a_qualification_decision.json",
+        "reports/m17a_shared_feature_matrix.csv"
+      ],
+      "corrected_minimum_informative_compatible_features": 5,
+      "m17a_recorded_minimum": 10,
+      "e13_status": "M17A_NOT_FEASIBLE_OR_BLOCKED_PRESERVED_UNDER_CORRECTION",
+      "e13_actual_informative_shared_features": 2,
+      "partial_public_cohort_availability_automatic_disqualifier": false,
+      "e14": {"identifier": "Zenodo record 10055012", "classification": "NOT_EVALUATED", "reason": "insufficient adequate existing metadata evidence locally; outside authorized patient-level research scope and no broad search authorized"},
+      "e15": {"identifier": "Mendeley Data DOI 10.17632/6xhbthd425.1", "classification": "NOT_EVALUATED", "reason": "insufficient adequate existing metadata evidence locally; outside authorized patient-level research scope and no broad search authorized"},
+      "no_new_external_search": true,
+      "historical_m17a_files_preserved_unchanged": true
+    }
+  },
+  "m18b": {
+    "hypothesis": "Unlabeled target-domain covariates may improve transfer by adjusting source training distribution via covariate-shift importance weights.",
+    "simulation_only_within_frozen_registry_development_partition": true,
+    "no_actual_kaggle_target_domain_data": true,
+    "axes": [
+      {
+        "axis_id": "age_at_diagnosis",
+        "domains": ["age_under_70", "age_70_or_older"],
+        "discriminator_excluded_domain_defining_or_derivative_columns": ["age_group"]
+      },
+      {
+        "axis_id": "baseline_ecog_severity",
+        "domains": ["baseline_ecog_0_1", "baseline_ecog_2_4"],
+        "discriminator_excluded_domain_defining_or_derivative_columns": [
+          "ecog_baseline", "ecog_latest", "ecog_change", "ecog_best", "ecog_worst", "ecog_improved", "ecog_worsened"
+        ]
+      },
+      {
+        "axis_id": "initial_metastatic_stage",
+        "domains": ["initial_stage_IV", "initial_stage_below_IV"],
+        "discriminator_excluded_domain_defining_or_derivative_columns": ["stage_initial", "stage_baseline"]
+      },
+      {
+        "axis_id": "histologic_grade",
+        "domains": ["histologic_grade_high", "histologic_grade_low"],
+        "discriminator_excluded_domain_defining_or_derivative_columns": ["histologic_grade_ordinal", "histologic_grade_unknown"]
+      },
+      {
+        "axis_id": "documented_nsai_therapy_class",
+        "domains": ["nsai_class_yes", "nsai_class_no"],
+        "discriminator_excluded_domain_defining_or_derivative_columns": ["therapy_class_nsai"]
+      }
+    ],
+    "ordered_directions": "both directions for every eligible axis",
+    "domain_definition_source": "documented M8C outcome-independent clinical pseudo-domain definitions; no category merging or fabrication",
+    "adequacy_rule": {
+      "m8c_full_support_thresholds": {"n_patients_min": 50, "events_min": 20, "censored_min": 15, "comparable_pairs_min": 100},
+      "additional_minimum_target_domain_covariate_records_in_outer_training": 30,
+      "per_fold_source_min": {"n_patients_min": 50, "events_min": 20, "censored_min": 15, "comparable_pairs_min": 100},
+      "per_fold_target_validation_requires_positive_comparable_pairs": true,
+      "domains_with_insufficient_support_reported_explicitly": true,
+      "no_fabricated_domain_membership": true,
+      "no_selection_based_on_survival_results": true
+    },
+    "experiment_families": {
+      "B_CTRL_1": {"id": "B_CTRL1_SOURCE_AFT", "description": "unadapted source-only control: accepted compact XGBoost AFT on source training subset"},
+      "B_CTRL_2": {"id": "B_CTRL2_SOURCE_RANK", "description": "unadapted source-only rank control: accepted linear pairwise ranking on approved F_SHARED_TRANSFER_V2 representation on source training subset"},
+      "B_ADAPT_1": {"id": "B_ADAPT1_WEIGHTED_AFT", "description": "covariate-shift-weighted accepted compact XGBoost AFT using clipped normalized density-ratio weights"},
+      "B_ADAPT_2": {"id": "B_ADAPT2_WEIGHTED_RANK", "description": "covariate-shift-weighted accepted linear pairwise ranking using clipped normalized density-ratio weights as pair-weight products normalized to preserve uniform objective scale"},
+      "B_CTRL_3": {"id_prefix": "B_CTRL3_FULL", "description": "unchanged models fit on complete outer-training partition as supervised contextual comparator, not unsupervised adaptation or theoretical upper bound", "models": ["B_CTRL3_FULL_AFT", "B_CTRL3_FULL_RANK"]},
+      "REF_K03": {"id": "REF_K03", "description": "accepted full K03 reference on identical target validation patients"}
+    },
+    "model_contracts": {
+      "aft_feature_blocks": ["clinical_baseline", "ecog"],
+      "aft_params_source": "accepted K02 fixed configuration REF_K02_AFT_ECOG_CLEAN",
+      "ranking_feature_space": "F_SHARED_TRANSFER_V2",
+      "ranking_l2": 1.0,
+      "ranking_max_iter": 400,
+      "ranking_optimizer": {"method": "L-BFGS-B", "ftol": 1e-13, "gtol": 1e-8, "maxls": 50},
+      "preprocessing_policy": "clinical_value_focused",
+      "preprocessing_min_raw_support": 5,
+      "preprocessing_min_encoded_support": 5,
+      "preprocessing_constant_tolerance": 1e-12,
+      "scale": true,
+      "winsorize_quantiles": null,
+      "model_preprocessing_fitted_on_source_training_only": true,
+      "full_control_preprocessing_fitted_on_full_outer_training_only": true,
+      "validation_and_target_adaptation_never_in_model_preprocessing_fit": true
+    },
+    "density_ratio_discriminator": {
+      "implementation": "NumPy/SciPy regularized logistic domain discriminator; no new dependencies",
+      "covariate_source": "compact baseline+ECOG raw predictors after excluding axis domain-defining/deterministic derivative columns and any acquisition-sensitive proxies",
+      "exclude_identifiers_outcomes_acquisition_proxies": true,
+      "preprocessing": "median imputation and mean/std scaling fitted only on source training covariates plus unlabeled target adaptation covariates; no validation covariates",
+      "l2_regularization": 0.1,
+      "optimizer": {"method": "L-BFGS-B", "maxiter": 300, "ftol": 1e-12, "gtol": 1e-7, "maxls": 50},
+      "source_cross_fitting_folds": 3,
+      "cross_fit_assignment": "deterministic sorted source-row index modulo 3; outcomes never used",
+      "density_ratio_formula": "p_target(x)/p_source(x) = odds(P(target|x)) * (n_source_fold / n_target_adaptation) using the fitted discriminator mixture probabilities, followed by clipping and normalisation",
+      "sample_proportion_correction": true,
+      "clip_weights": [0.25, 4.0],
+      "clip_before_mean_normalization": true,
+      "mean_normalize_weights_to": 1.0,
+      "minimum_effective_sample_size_fraction_of_unweighted_source": 0.5,
+      "effective_sample_size_formula": "(sum w)^2 / sum(w^2) divided by unweighted source n",
+      "inadequate_overlap_or_invalid_weights_policy": "explicit adaptation ineligibility; no silent fallback or fabricated success",
+      "no_target_outcome_in_discriminator": true,
+      "overlap_limitations_documented": true,
+      "report_metrics": ["weight_quantiles_before_after", "clipped_fraction", "ess", "ess_fraction", "discriminator_auc", "discriminator_logloss", "optimizer_convergence", "standardized_mean_difference_before_after"],
+      "pair_weight_products_for_ranking": "w_i*w_j for eligible comparable source pairs normalized so mean pair weight = 1 (sum = number of pairs), preserving censoring-aware comparable-pair semantics"
+    },
+    "evaluation": {
+      "within_target_domain_concordance": "official Harrell C-index on target-domain patients in corresponding outer-validation partition",
+      "primary_repeated_measure": "mean over repeats of per-repeat mean fold target-domain C-index (equal-weight repeated CV; pooled OOF not used)",
+      "equal_domain_macro_average_paired_improvement": "unweighted mean over adequately evaluated ordered domains of candidate-minus-matched-control domain primary improvement",
+      "worst_eligible_domain_improvement": "minimum over adequately evaluated ordered domains of candidate-minus-matched-control domain primary improvement",
+      "compare_only_identical_target_patient_subsets": true,
+      "overlapping_axes_not_independent_replicates": true,
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 3201,
+      "bootstrap_method": "paired patient-level stratified bootstrap with common weights shared across models/domains/folds; weighted comparable-pair C-index; fixed predictions, no refitting; replicate counts recorded and frequencies not posterior probabilities",
+      "fold_and_repeat_stability_reported": true
+    },
+    "qualification_rule": {
+      "equal_domain_mean_improvement_min": 0.005,
+      "positive_domain_fraction_min": 0.6,
+      "worst_domain_deterioration_limit": -0.015,
+      "overlap_and_numerical_safeguards_must_pass": true,
+      "dominance_rule": "not dominated by one domain or one repeat: minimum leave-one-domain-out equal-domain mean improvement >= 0.002 and equal-domain mean improvement positive in every repeat",
+      "requires_all_15_folds_eligible_per_domain": true,
+      "minimum_eligible_domains_for_macro_evaluation": 5,
+      "prospective_research_thresholds_not_deployment_criteria": true,
+      "not_required_to_outperform_full_supervised_K03": true,
+      "positive_result_does_not_establish_trial_performance": true
+    }
+  },
+  "m18c": {
+    "hypothesis": "Feature-level distributionally robust survival ranking directly penalises poor performance across observable clinical environments rather than reweighting already-fitted predictions.",
+    "environment_source": "eligible outcome-independent clinical environments from M18B five axes (both domains per axis)",
+    "environments_constructed_only_from_outer_training_records": true,
+    "environment_eligibility_rule_on_outer_training": {"n_patients_min": 50, "events_min": 20, "censored_min": 15, "comparable_pairs_min": 100},
+    "unknown_domain_memberships_remain_eligible_for_global_objective": true,
+    "overlapping_environments_not_independent_observations": true,
+    "objectives": {
+      "global_loss": "accepted mean pairwise logistic loss over all training comparable pairs including cross-environment pairs; normalized by eligible pair count",
+      "environment_loss": "mean comparable-pair logistic loss within environment normalized by that environment's eligible pair count",
+      "regularization": "accepted K03 ranking component L2 penalty 0.5*l2*||beta||^2 with l2=1.0",
+      "J0_uniform_reference": "L_global + R(beta)",
+      "J1_environment_balanced": "0.5*L_global + 0.5/G * sum_g L_g + R(beta)",
+      "J2_smooth_worst_environment": "0.5*L_global + 0.5*tau*log((1/G) * sum_g exp(L_g/tau)) + R(beta), tau=0.1, stable log-sum-exp",
+      "tau": 0.1,
+      "global_weight": 0.5,
+      "environment_weight": 0.5,
+      "no_pair_by_feature_tensor_materialization": true,
+      "comparable_pair_conventions_and_prediction_direction_match_accepted_k03_component_c": true
+    },
+    "model_contracts": {
+      "feature_space": "F_SHARED_TRANSFER_V2",
+      "preprocessing_policy": "clinical_value_focused",
+      "preprocessing_min_raw_support": 5,
+      "preprocessing_min_encoded_support": 5,
+      "preprocessing_constant_tolerance": 1e-12,
+      "scale": true,
+      "winsorize_quantiles": null,
+      "ranking_l2": 1.0,
+      "optimizer": {"method": "L-BFGS-B", "maxiter": 400, "ftol": 1e-13, "gtol": 1e-8, "maxls": 50},
+      "training_only_preprocessing": true,
+      "normalization": "training-reference ECDF midrank fitted only on clean outer-training raw component scores; same ECDF refit method as accepted K03",
+      "components_a_b_unchanged": true,
+      "component_order_unchanged": ["component_a_aft_ecog", "component_b_xgbcox_ecog", "component_c_rank_transfer"],
+      "equal_one_third_ensemble_weights": true,
+      "no_blend_weight_optimization": true
+    },
+    "panel": [
+      {"candidate_id": "REF_K03", "role": "reference", "replaces_component_c": false},
+      {"candidate_id": "CTRL_UNIFORM_RANK_TRANSFER", "role": "matched_control", "replaces_component_c": false, "objective": "J0_uniform_reference"},
+      {"candidate_id": "M18_BALANCED_RANK_TRANSFER", "role": "candidate", "replaces_component_c": false, "objective": "J1_environment_balanced"},
+      {"candidate_id": "M18_WORST_ENV_RANK_TRANSFER", "role": "candidate", "replaces_component_c": false, "objective": "J2_smooth_worst_environment"},
+      {"candidate_id": "M18_K03_BALANCED_COMPONENT_C", "role": "candidate", "replaces_component_c": true, "component": "M18_BALANCED_RANK_TRANSFER"},
+      {"candidate_id": "M18_K03_WORST_ENV_COMPONENT_C", "role": "candidate", "replaces_component_c": true, "component": "M18_WORST_ENV_RANK_TRANSFER"}
+    ],
+    "scenarios": {
+      "frozen_robustness_count": 13,
+      "frozen_robustness": [
+        "S01", "S02_75pct", "S02_50pct", "S04", "S05a_ecg_absent", "S05b_qol_absent",
+        "S05c_ecg_and_qol_absent", "S05d_longitudinal_absent", "S05e_prior_history_absent",
+        "S03_input_ablation", "K01_S_ECOG_DROPOUT", "K01_S_ECOG_BASELINE_ONLY", "K01_S_ECOG_FOLLOWUP_ONLY"
+      ],
+      "schedule_stresses": [
+        "SCHED_28D_CADENCE", "SCHED_56D_CADENCE", "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "SCHED_LATE_FOLLOWUP_RETAINED", "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "SCHED_MISSING_LATE_FOLLOWUP", "SCHED_COMPLETE_QOL_DROPOUT"
+      ],
+      "m12c_feature_block_stresses": [
+        "M12C_S_TOX_DETAIL_UNAVAILABLE", "M12C_S_TOXICITY_ABSENT", "M12C_S_MH_DETAIL_ABSENT",
+        "M12C_S_CM_DETAIL_ABSENT", "M12C_S_PRIOR_SEQUENCE_DEGRADED", "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+      ],
+      "all_scenarios_count": 26,
+      "validation_stress_reuses_clean_fitted_model_and_preprocessor": true,
+      "no_validation_stress_refit": true,
+      "outcomes_unchanged": true,
+      "s03_input_ablation_applied_to_clean_encoded_validation_matrix": true
+    },
+    "evaluation": {
+      "folds": 15,
+      "clean_registry_c_index": true,
+      "within_domain_macro_average_c_index": "unweighted mean over eligible environments of environment-level primary repeated-CV C-index",
+      "worst_eligible_domain_c_index": "minimum eligible environment primary C-index; also report per-domain delta vs K03",
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 3201,
+      "bootstrap_method": "paired patient-level stratified bootstrap on fixed OOF predictions with common weights; also domain-macro paired bootstrap",
+      "complementarity_with_k03": true,
+      "environment_loss_and_effective_pair_counts": true,
+      "fold_and_repeat_stability": true
+    },
+    "qualification_rules": {
+      "routes_kept_separate": true,
+      "amounts_are_deltas_vs_k03": true,
+      "route_A_general_discrimination": {
+        "clean_delta_min": 0.003,
+        "accepted_robustness_guardrails": {
+          "worst_all_robustness_delta_min": -0.003,
+          "mean_all_robustness_delta_min": -0.001,
+          "worst_schedule_delta_min": -0.004,
+          "mean_schedule_delta_min": -0.001
+        }
+      },
+      "route_B_population_shift_robustness": {
+        "macro_domain_delta_min": 0.003,
+        "worst_domain_delta_min": 0.005,
+        "clean_delta_min": -0.005,
+        "mean_frozen_delta_min": -0.002,
+        "mean_schedule_delta_min": -0.002,
+        "not_concentrated_rule": "macro-domain delta positive in at least 2 of 3 repeats and minimum leave-one-domain-out macro-domain delta >= 0.002"
+      },
+      "report_uncertainty_even_when_thresholds_met": true,
+      "research_qualification_not_deployment_promotion": true
+    }
+  },
+  "m18d": {
+    "source_availability": "AVAILABLE_LOCALLY_VERIFIED",
+    "filename": "day-99-a-second-opinion-beyond-0-73.ipynb",
+    "local_path": "other/day-99-a-second-opinion-beyond-0-73.ipynb",
+    "expected_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "expected_size_bytes": 171873,
+    "previously_reported_public_leaderboard_score": 0.73,
+    "source_integrity_previous_audit_path": "reports/m18d_static_methodology_audit.json",
+    "source_integrity_previous_audit_sha256": "30c23d17d39ba69569fd5a6bcf9e0c0c02a6ae3e0820c2e329c003a9b806a40d",
+    "source_not_available_status": "M18D_SOURCE_NOT_AVAILABLE_OWNER_ACTION_REQUIRED",
+    "do_not_execute_third_party_notebook": true,
+    "do_not_launch_integrated_benchmark": true,
+    "deliverables": [
+      "reports/m18_public_notebook_integrated_audit.json",
+      "reports/m18_public_notebook_benchmark_proposal.json"
+    ],
+    "benchmark_dependency_contract": {
+      "cpu_only": true,
+      "kaggle_install_dependencies_empty": true,
+      "allowed_runtime_packages": ["python_stdlib", "numpy", "pandas", "scipy", "xgboost"],
+      "no_runtime_installation": true,
+      "no_external_checkpoints_or_blocked_models": true,
+      "blocked_or_deferred": ["TabPFN v2 (BLOCKED_PENDING_APPROVAL)", "SurvivalPFN (re-run not justified; M8A/M8B negative)", "CatBoost/SurvivalAft requires separate dependency authorization", "leaderboard-derived weights/solver"],
+      "exclude_ranking_list": [
+        "hidden_score_inference", "leaderboard_optimized_constants", "unsupported_masked_code_interpretations",
+        "validation_fitted_preprocessing", "runtime_package_installations", "unqualified_model_checkpoints",
+        "prohibited_or_unverifiable_data_sources", "transductive_test_cohort_solvers"
+      ]
+    }
+  },
+  "m18e": {
+    "synthesis_dimensions": [
+      "confirmed_negative_results", "inadequate_statistical_support", "insufficient_covariate_overlap",
+      "positive_matched_control_evidence", "positive_registry_wide_evidence",
+      "positive_population_shift_proxy_evidence", "untested_hypotheses"
+    ],
+    "future_direction_options": [
+      "registry_specialized_survival_models", "trial_oriented_invariant_survival_models",
+      "governed_unsupervised_target_adaptation_subject_to_rule_verification_and_authorization",
+      "integrated_public_notebook_inspired_architecture_clean_reimplementation",
+      "stronger_foundation_models_if_compatible_licensed_and_compute_authorized"
+    ],
+    "status_definitions": {
+      "M18_BLOCKED_INTEGRITY_OR_PROTOCOL": "reference, preservation, numerical, isolation or protocol integrity failure",
+      "M18_PARTIAL_RESUMABLE": "budget/stop before complete evaluations; checkpoints resumable",
+      "M18_NO_QUALIFIED_RESEARCH_DIRECTION": "no M18B or M18C candidate meets predeclared prospective research qualification rule",
+      "M18_PROMISING_DOMAIN_ADAPTATION_PENDING_REVIEW": "at least one M18B adaptation candidate qualifies and no M18C candidate qualifies",
+      "M18_PROMISING_ROBUST_SURVIVAL_MODEL_PENDING_REVIEW": "at least one M18C candidate qualifies route A or B and no M18B adaptation candidate qualifies",
+      "M18_MULTIPLE_PROMISING_DIRECTIONS_PENDING_REVIEW": "at least one M18B adaptation candidate and at least one M18C robust model candidate qualify"
+    },
+    "no_proxy_domain_to_trial_claim": true,
+    "no_promotion_on_novelty_or_complementarity_alone": true,
+    "no_dismissal_solely_for_registry_wide_failure_when_transfer_evidence_positive": true
+  },
+  "integrity_requirements": {
+    "m10_integrity_config_path": "configs/m10_interpretability_audit.json",
+    "m10_integrity_config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+    "use_m10_preserved_tracked_files_and_raw_csv_and_private_m9_4b_hashes": true,
+    "private_m9_4b_hash_only_no_patient_level_content_parsing": true,
+    "raw_competition_csv_files_must_remain_unchanged": true,
+    "runtime_profile_registry_preserved": true,
+    "source_availability_hash": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076"
+  },
+  "expected_deliverables": [
+    "configs/m18_strategic_reset.json",
+    "reports/m18_strategic_audit.json",
+    "reports/m18_validation_gap_analysis.json",
+    "reports/m18_historical_opportunity_matrix.csv",
+    "reports/M17A_1_protocol_reconciliation.md",
+    "reports/m18_adaptation_protocol.json",
+    "reports/m18_overlap_diagnostics.json",
+    "reports/m18_domain_transfer_results.json",
+    "reports/m18_adaptation_paired_comparisons.json",
+    "reports/m18_robust_objective_verification.json",
+    "reports/m18_environment_learning_results.json",
+    "reports/m18_robustness_results.json",
+    "reports/m18_paired_comparisons.json",
+    "reports/m18_complementarity.json",
+    "reports/m18_public_notebook_integrated_audit.json",
+    "reports/m18_public_notebook_benchmark_proposal.json",
+    "reports/m18_candidate_comparison.csv",
+    "reports/m18_runtime_resources.json",
+    "reports/M18_strategic_reset_and_domain_shift.md"
+  ]
+}

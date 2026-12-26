@@ -1,0 +1,153 @@
+{
+  "all_checks_passed": true,
+  "comparable_pair_censoring_semantics": {
+    "expected_pairs": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "hand_example_pairs": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "passed": true
+  },
+  "deterministic_row_order": {
+    "gradient_max_abs_diff": 1.1102230246251565e-16,
+    "objective_abs_diff": 1.1102230246251565e-16,
+    "passed": true
+  },
+  "finite_predictions_and_convergence": {
+    "convergence_status": "converged",
+    "optimizer_success": true,
+    "passed": true,
+    "predictions_finite": true
+  },
+  "gradient_checks": {
+    "balanced": {
+      "gradient_abs_error_max": 1.200584076599398e-11,
+      "gradient_relative_error": 1.200584076599398e-11,
+      "passed": true,
+      "value": 0.8877884948772827
+    },
+    "uniform": {
+      "gradient_abs_error_max": 4.212352688881538e-12,
+      "gradient_relative_error": 4.212352688881538e-12,
+      "passed": true,
+      "value": 0.9104401410441362
+    },
+    "worst_env": {
+      "gradient_abs_error_max": 1.515915171168558e-11,
+      "gradient_relative_error": 1.4919948137362072e-11,
+      "passed": true,
+      "value": 0.983806578813325
+    }
+  },
+  "limitations": [
+    "Synthetic numerical checks verify gradient, objective, deterministic and isolation semantics; they are not performance evidence.",
+    "Environments overlap clinically and are not independent observations; no causal or trial-transport claim is made."
+  ],
+  "milestone": "M18C",
+  "patient_identifier_invariance": {
+    "environment_masks_are_covariate_derived_boolean_arrays": true,
+    "fit_api_accepts_no_patient_identifier_argument": true,
+    "passed": true
+  },
+  "schema_version": "m18-robust-objective-verification-v1",
+  "synthetic_data_only": true,
+  "synthetic_dimensions": {
+    "G": 3,
+    "n": 64,
+    "p": 7
+  },
+  "uniform_equivalence_to_accepted_m6": {
+    "gradient_max_abs_diff": 0.0,
+    "objective_abs_diff": 0.0,
+    "passed": true
+  },
+  "validation_cannot_influence_environment_construction": {
+    "outer_training_pair_structure_unchanged_after_validation_masks_mutated": true,
+    "passed": true
+  },
+  "validation_mutation_cannot_influence_learned_coefficients": {
+    "fit_api_accepts_only_training_matrix_and_outcomes": true,
+    "identical_refit_max_abs_coefficient_diff": 0.0,
+    "passed": true,
+    "validation_features_not_passed_to_fit": true
+  }
+}

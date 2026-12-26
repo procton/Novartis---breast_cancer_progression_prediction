@@ -1,0 +1,219 @@
+{
+  "adequacy_rule": {
+    "additional_minimum_target_domain_covariate_records_in_outer_training": 30,
+    "domains_with_insufficient_support_reported_explicitly": true,
+    "m8c_full_support_thresholds": {
+      "censored_min": 15,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 50
+    },
+    "no_fabricated_domain_membership": true,
+    "no_selection_based_on_survival_results": true,
+    "per_fold_source_min": {
+      "censored_min": 15,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 50
+    },
+    "per_fold_target_validation_requires_positive_comparable_pairs": true
+  },
+  "axes": [
+    {
+      "axis_id": "age_at_diagnosis",
+      "discriminator_excluded_domain_defining_or_derivative_columns": [
+        "age_group"
+      ],
+      "domains": [
+        "age_under_70",
+        "age_70_or_older"
+      ]
+    },
+    {
+      "axis_id": "baseline_ecog_severity",
+      "discriminator_excluded_domain_defining_or_derivative_columns": [
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst",
+        "ecog_improved",
+        "ecog_worsened"
+      ],
+      "domains": [
+        "baseline_ecog_0_1",
+        "baseline_ecog_2_4"
+      ]
+    },
+    {
+      "axis_id": "initial_metastatic_stage",
+      "discriminator_excluded_domain_defining_or_derivative_columns": [
+        "stage_initial",
+        "stage_baseline"
+      ],
+      "domains": [
+        "initial_stage_IV",
+        "initial_stage_below_IV"
+      ]
+    },
+    {
+      "axis_id": "histologic_grade",
+      "discriminator_excluded_domain_defining_or_derivative_columns": [
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown"
+      ],
+      "domains": [
+        "histologic_grade_high",
+        "histologic_grade_low"
+      ]
+    },
+    {
+      "axis_id": "documented_nsai_therapy_class",
+      "discriminator_excluded_domain_defining_or_derivative_columns": [
+        "therapy_class_nsai"
+      ],
+      "domains": [
+        "nsai_class_yes",
+        "nsai_class_no"
+      ]
+    }
+  ],
+  "config_sha256": "ef381cc871fcbd74058f8b2c8f359ea4b322a5bcebff60d2991089dd8906a09c",
+  "density_ratio_discriminator": {
+    "clip_before_mean_normalization": true,
+    "clip_weights": [
+      0.25,
+      4.0
+    ],
+    "covariate_source": "compact baseline+ECOG raw predictors after excluding axis domain-defining/deterministic derivative columns and any acquisition-sensitive proxies",
+    "cross_fit_assignment": "deterministic sorted source-row index modulo 3; outcomes never used",
+    "density_ratio_formula": "p_target(x)/p_source(x) = odds(P(target|x)) * (n_source_fold / n_target_adaptation) using the fitted discriminator mixture probabilities, followed by clipping and normalisation",
+    "effective_sample_size_formula": "(sum w)^2 / sum(w^2) divided by unweighted source n",
+    "exclude_identifiers_outcomes_acquisition_proxies": true,
+    "implementation": "NumPy/SciPy regularized logistic domain discriminator; no new dependencies",
+    "inadequate_overlap_or_invalid_weights_policy": "explicit adaptation ineligibility; no silent fallback or fabricated success",
+    "l2_regularization": 0.1,
+    "mean_normalize_weights_to": 1.0,
+    "minimum_effective_sample_size_fraction_of_unweighted_source": 0.5,
+    "no_target_outcome_in_discriminator": true,
+    "optimizer": {
+      "ftol": 1e-12,
+      "gtol": 1e-07,
+      "maxiter": 300,
+      "maxls": 50,
+      "method": "L-BFGS-B"
+    },
+    "overlap_limitations_documented": true,
+    "pair_weight_products_for_ranking": "w_i*w_j for eligible comparable source pairs normalized so mean pair weight = 1 (sum = number of pairs), preserving censoring-aware comparable-pair semantics",
+    "preprocessing": "median imputation and mean/std scaling fitted only on source training covariates plus unlabeled target adaptation covariates; no validation covariates",
+    "report_metrics": [
+      "weight_quantiles_before_after",
+      "clipped_fraction",
+      "ess",
+      "ess_fraction",
+      "discriminator_auc",
+      "discriminator_logloss",
+      "optimizer_convergence",
+      "standardized_mean_difference_before_after"
+    ],
+    "sample_proportion_correction": true,
+    "source_cross_fitting_folds": 3
+  },
+  "evaluation": {
+    "bootstrap_method": "paired patient-level stratified bootstrap with common weights shared across models/domains/folds; weighted comparable-pair C-index; fixed predictions, no refitting; replicate counts recorded and frequencies not posterior probabilities",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 3201,
+    "compare_only_identical_target_patient_subsets": true,
+    "equal_domain_macro_average_paired_improvement": "unweighted mean over adequately evaluated ordered domains of candidate-minus-matched-control domain primary improvement",
+    "fold_and_repeat_stability_reported": true,
+    "overlapping_axes_not_independent_replicates": true,
+    "primary_repeated_measure": "mean over repeats of per-repeat mean fold target-domain C-index (equal-weight repeated CV; pooled OOF not used)",
+    "within_target_domain_concordance": "official Harrell C-index on target-domain patients in corresponding outer-validation partition",
+    "worst_eligible_domain_improvement": "minimum over adequately evaluated ordered domains of candidate-minus-matched-control domain primary improvement"
+  },
+  "experiment_families": {
+    "B_ADAPT_1": {
+      "description": "covariate-shift-weighted accepted compact XGBoost AFT using clipped normalized density-ratio weights",
+      "id": "B_ADAPT1_WEIGHTED_AFT"
+    },
+    "B_ADAPT_2": {
+      "description": "covariate-shift-weighted accepted linear pairwise ranking using clipped normalized density-ratio weights as pair-weight products normalized to preserve uniform objective scale",
+      "id": "B_ADAPT2_WEIGHTED_RANK"
+    },
+    "B_CTRL_1": {
+      "description": "unadapted source-only control: accepted compact XGBoost AFT on source training subset",
+      "id": "B_CTRL1_SOURCE_AFT"
+    },
+    "B_CTRL_2": {
+      "description": "unadapted source-only rank control: accepted linear pairwise ranking on approved F_SHARED_TRANSFER_V2 representation on source training subset",
+      "id": "B_CTRL2_SOURCE_RANK"
+    },
+    "B_CTRL_3": {
+      "description": "unchanged models fit on complete outer-training partition as supervised contextual comparator, not unsupervised adaptation or theoretical upper bound",
+      "id_prefix": "B_CTRL3_FULL",
+      "models": [
+        "B_CTRL3_FULL_AFT",
+        "B_CTRL3_FULL_RANK"
+      ]
+    },
+    "REF_K03": {
+      "description": "accepted full K03 reference on identical target validation patients",
+      "id": "REF_K03"
+    }
+  },
+  "frozen_development_only": true,
+  "hypothesis": "Unlabeled target-domain covariates may improve transfer by adjusting source training distribution via covariate-shift importance weights.",
+  "milestone": "M18B",
+  "model_contracts": {
+    "aft_feature_blocks": [
+      "clinical_baseline",
+      "ecog"
+    ],
+    "aft_params_source": "accepted K02 fixed configuration REF_K02_AFT_ECOG_CLEAN",
+    "full_control_preprocessing_fitted_on_full_outer_training_only": true,
+    "model_preprocessing_fitted_on_source_training_only": true,
+    "preprocessing_constant_tolerance": 1e-12,
+    "preprocessing_min_encoded_support": 5,
+    "preprocessing_min_raw_support": 5,
+    "preprocessing_policy": "clinical_value_focused",
+    "ranking_feature_space": "F_SHARED_TRANSFER_V2",
+    "ranking_l2": 1.0,
+    "ranking_max_iter": 400,
+    "ranking_optimizer": {
+      "ftol": 1e-13,
+      "gtol": 1e-08,
+      "maxls": 50,
+      "method": "L-BFGS-B"
+    },
+    "scale": true,
+    "validation_and_target_adaptation_never_in_model_preprocessing_fit": true,
+    "winsorize_quantiles": null
+  },
+  "no_actual_kaggle_target_data": true,
+  "ordered_domains": [
+    "age_under_70__to__age_70_or_older",
+    "age_70_or_older__to__age_under_70",
+    "baseline_ecog_0_1__to__baseline_ecog_2_4",
+    "baseline_ecog_2_4__to__baseline_ecog_0_1",
+    "initial_stage_IV__to__initial_stage_below_IV",
+    "initial_stage_below_IV__to__initial_stage_IV",
+    "histologic_grade_high__to__histologic_grade_low",
+    "histologic_grade_low__to__histologic_grade_high",
+    "nsai_class_yes__to__nsai_class_no",
+    "nsai_class_no__to__nsai_class_yes"
+  ],
+  "qualification_rule": {
+    "dominance_rule": "not dominated by one domain or one repeat: minimum leave-one-domain-out equal-domain mean improvement >= 0.002 and equal-domain mean improvement positive in every repeat",
+    "equal_domain_mean_improvement_min": 0.005,
+    "minimum_eligible_domains_for_macro_evaluation": 5,
+    "not_required_to_outperform_full_supervised_K03": true,
+    "overlap_and_numerical_safeguards_must_pass": true,
+    "positive_domain_fraction_min": 0.6,
+    "positive_result_does_not_establish_trial_performance": true,
+    "prospective_research_thresholds_not_deployment_criteria": true,
+    "requires_all_15_folds_eligible_per_domain": true,
+    "worst_domain_deterioration_limit": -0.015
+  },
+  "schema_version": "m18-adaptation-protocol-v1",
+  "source_target_ordered_direction_rule": "source domain subset and unlabeled target adaptation subset both from the same outer-training partition; target validation subset from corresponding outer-validation partition; no validation covariates participate in fitting, discriminator preprocessing or adaptation"
+}

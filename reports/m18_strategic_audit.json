@@ -1,0 +1,704 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "ef381cc871fcbd74058f8b2c8f359ea4b322a5bcebff60d2991089dd8906a09c",
+  "date": "2026-12-26",
+  "limitations": [
+    "All results are registry development-partition research on 974 patients; hidden clinical-trial outcomes are unavailable and no combined competition score is claimed.",
+    "Pseudo-domain population shifts are simulated registry proxies with overlapping environments, not reconstructed clinical-trial populations.",
+    "Repeated outer folds share patients and are dependent; bootstrap intervals are descriptive and frequencies are not posterior probabilities.",
+    "No M18D benchmark was executed; its protocol is proposed only.",
+    "No model was promoted; K03 and K04.1a remain immutable reference deployment solutions."
+  ],
+  "m18a_historical_opportunity_audit": {
+    "checkpoint_scope": "existing aggregate reports only; no new unrestricted feature/model/hyperparameter/ensemble-weight search performed",
+    "report_path": "reports/m18_historical_opportunity_matrix.csv",
+    "summary": {
+      "feature_block_utility_variation_evidence": [
+        "M8C/M8C3/M8C4 and M12C aggregate reports document representation/domain-dependent effect sizes; no new unrestricted feature search was performed.",
+        "M8C source-restricted transfer source-vs-size-matched control deltas were below controls; M8C.4 harmonized representations changed clean and schedule metrics modestly without passing routes.",
+        "M12C added documented clinical blocks and TOXICITY_CODED produced a small clean gain (+0.000470 on 15 folds) but failed research routes; feature-block stress deltas varied."
+      ],
+      "nonnegative_mean_robustness_count": 45,
+      "nonnegative_within_domain_count": 24,
+      "pooled_vs_within_population_note": "Pooled OOF concordance is never computed; previous reports use repeated within-fold C-index and within-domain C-index separately. Pooled patient discrimination can hide between-population calibration/ranking differences and is not comparable to trial C-index.",
+      "practical_effect_size_note": "All entries are aggregate effect sizes from existing reports (no p-value-only interpretation); no historical decisions are rewritten.",
+      "rows": 163,
+      "rows_with_clean_delta": 157,
+      "small_clean_loss_within_0p01_count": 68,
+      "stable_candidates_small_clean_loss_and_nonnegative_robustness": [
+        "M12B_DUPLICATION_CONTROL_1X",
+        "M12B_DUPLICATION_CONTROL_3X",
+        "M12C_TOXICITY_COMPACT",
+        "M13_ENS_K03_PSEUDO_RMST730_XGB_COMPACT",
+        "M13_ENS_K03_PWE_XGB_COMPACT",
+        "M9_2_FULL16_TABICL",
+        "M9_2_RANK16",
+        "M9_2_SEED16_TABICL",
+        "M9_3_A15_CPU_CATBOOST_AFT_TRANSFER",
+        "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+        "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+        "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+        "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+        "REF_K03",
+        "REF_K03_CLEAN"
+      ]
+    }
+  },
+  "m18a_m17a_reconciliation": {
+    "corrected_minimum_informative_compatible_features": 5,
+    "e13_informative_shared_features": 2,
+    "e13_remains_unqualified": true,
+    "e14_zenodo_10055012": "NOT_EVALUATED",
+    "e15_mendeley_10_17632_6xhbthd425_1": "NOT_EVALUATED",
+    "historical_m17a_files_preserved": true,
+    "historical_minimum_recorded": 10,
+    "partial_public_cohort_not_automatic_disqualifier": true,
+    "report_path": "reports/M17A_1_protocol_reconciliation.md"
+  },
+  "m18a_reference_reconstruction": {
+    "all_reference_checks_passed": true,
+    "checks": {
+      "clean_primary": true,
+      "mean_frozen_primary": true,
+      "mean_schedule_primary": true,
+      "repeat_2027_primary": true,
+      "worst_frozen_primary": true,
+      "worst_frozen_scenario": true,
+      "worst_schedule_primary": true,
+      "worst_schedule_scenario": true
+    },
+    "component_definitions": {
+      "aggregation": "equal one-third average of normalized component predictions",
+      "component_c_feature_space": "F_SHARED_TRANSFER_V2",
+      "component_m7_candidate_ids": {
+        "component_a_aft_ecog": "REF_K02_AFT_ECOG_CLEAN",
+        "component_b_xgbcox_ecog": "M7_XGBCOX_ECOG_CLEAN",
+        "component_c_rank_transfer": "M7_RANK_TRANSFER_CLEAN"
+      },
+      "component_order": [
+        "component_a_aft_ecog",
+        "component_b_xgbcox_ecog",
+        "component_c_rank_transfer"
+      ],
+      "components_a_b_compact_blocks": [
+        "clinical_baseline",
+        "ecog"
+      ],
+      "normalization": "training-reference empirical CDF midrank fitted on outer-training component predictions",
+      "prediction_direction": "higher means greater progression risk (earlier progression)"
+    },
+    "frozen_scenario_primaries": {
+      "K01_S_ECOG_BASELINE_ONLY": 0.6457104415057936,
+      "K01_S_ECOG_DROPOUT": 0.6458771290281715,
+      "K01_S_ECOG_FOLLOWUP_ONLY": 0.648657229377832,
+      "S01": 0.6499275292421289,
+      "S02_50pct": 0.6440594252209116,
+      "S02_75pct": 0.6430472870117822,
+      "S03_input_ablation": 0.6503112490963225,
+      "S04": 0.6499275292421289,
+      "S05a_ecg_absent": 0.6487817609377104,
+      "S05b_qol_absent": 0.6493629079617275,
+      "S05c_ecg_and_qol_absent": 0.6486350990162733,
+      "S05d_longitudinal_absent": 0.6422227588859797,
+      "S05e_prior_history_absent": 0.6468909406813732
+    },
+    "integrity_verification": {
+      "m10_integrity_config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+      "preserved_tracked_files_checked": 326,
+      "private_artifacts_hash_only_no_patient_content_parsed": true,
+      "private_m9_4b_artifacts_expected": 4,
+      "private_m9_4b_artifacts_present_and_hash_verified": 4,
+      "raw_csv_files_checked": 19,
+      "runtime_profile_registry_preserved": true,
+      "status": "PASS",
+      "submission_csv_absent": true
+    },
+    "k03_config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+    "k03_schedule_caches_verified": 15,
+    "m7_checkpoint_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "m7_component_checkpoints_verified": 45,
+    "numerical_parity_tolerance": 1e-09,
+    "reconstructed_clean_primary": 0.6499275292421289,
+    "reconstructed_clean_repeat_means": {
+      "2027": 0.6565124612100831,
+      "2028": 0.6509086630280919,
+      "2029": 0.6423614634882118
+    },
+    "reconstructed_mean_frozen_primary": 0.647185483631395,
+    "reconstructed_mean_schedule_primary": 0.6481294850005804,
+    "reconstructed_worst_frozen_primary": 0.6422227588859797,
+    "reconstructed_worst_frozen_scenario": "S05d_longitudinal_absent",
+    "reconstructed_worst_schedule_primary": 0.6458949201631937,
+    "reconstructed_worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED",
+    "schedule_scenario_primaries": {
+      "SCHED_28D_CADENCE": 0.6487657649025536,
+      "SCHED_56D_CADENCE": 0.6479701674580768,
+      "SCHED_COMPLETE_QOL_DROPOUT": 0.6493629079617275,
+      "SCHED_EARLY_FOLLOWUP_RETAINED": 0.6458949201631937,
+      "SCHED_LATE_FOLLOWUP_RETAINED": 0.6481592858616044,
+      "SCHED_MISSING_LATE_FOLLOWUP": 0.6486425514984403,
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": 0.6481107971584669
+    },
+    "status": "PASS"
+  },
+  "m18a_validation_objective_reconsideration": {
+    "five_levels": [
+      "in_distribution_registry_discrimination",
+      "generalization_under_observable_registry_population_shifts",
+      "robustness_to_acquisition_and_documentation_changes",
+      "conditional_subgroup_discrimination",
+      "clinical_trial_discrimination_unobservable_locally"
+    ],
+    "historical_decisions_not_rewritten": true,
+    "report_path": "reports/m18_validation_gap_analysis.json",
+    "trial_discrimination_not_estimable_locally": true
+  },
+  "m18b_summary": {
+    "overlap_domains_all_folds_eligible": 8,
+    "qualifications": {
+      "B_ADAPT1_WEIGHTED_AFT": {
+        "dominance_rule_passed": false,
+        "eligible_ordered_domains": [
+          "age_under_70__to__age_70_or_older",
+          "age_70_or_older__to__age_under_70",
+          "baseline_ecog_0_1__to__baseline_ecog_2_4",
+          "baseline_ecog_2_4__to__baseline_ecog_0_1",
+          "initial_stage_IV__to__initial_stage_below_IV",
+          "histologic_grade_high__to__histologic_grade_low",
+          "histologic_grade_low__to__histologic_grade_high",
+          "nsai_class_no__to__nsai_class_yes"
+        ],
+        "equal_domain_macro_average_improvement": -0.001686811539739666,
+        "fraction_domains_positive": 0.375,
+        "inadequate_or_ineligible_domains": [
+          "initial_stage_below_IV__to__initial_stage_IV",
+          "nsai_class_yes__to__nsai_class_no"
+        ],
+        "leave_one_domain_out_macro_min": -0.0044311630264684465,
+        "matched_source_only_control": "B_CTRL1_SOURCE_AFT",
+        "note": "Prospective research qualification only; does not imply clinical-trial performance or deployment.",
+        "overlap_and_numerical_safeguards_passed": true,
+        "qualified": false,
+        "repeat_macro_improvement": {
+          "2027": -0.0012331267408323132,
+          "2028": -0.0016161992125172109,
+          "2029": -0.002211108665869474
+        },
+        "thresholds": {
+          "dominance_rule": "not dominated by one domain or one repeat: minimum leave-one-domain-out equal-domain mean improvement >= 0.002 and equal-domain mean improvement positive in every repeat",
+          "equal_domain_mean_improvement_min": 0.005,
+          "minimum_eligible_domains_for_macro_evaluation": 5,
+          "not_required_to_outperform_full_supervised_K03": true,
+          "overlap_and_numerical_safeguards_must_pass": true,
+          "positive_domain_fraction_min": 0.6,
+          "positive_result_does_not_establish_trial_performance": true,
+          "prospective_research_thresholds_not_deployment_criteria": true,
+          "requires_all_15_folds_eligible_per_domain": true,
+          "worst_domain_deterioration_limit": -0.015
+        },
+        "worst_eligible_domain_improvement": -0.04262044840287138
+      },
+      "B_ADAPT2_WEIGHTED_RANK": {
+        "dominance_rule_passed": false,
+        "eligible_ordered_domains": [
+          "age_under_70__to__age_70_or_older",
+          "age_70_or_older__to__age_under_70",
+          "baseline_ecog_0_1__to__baseline_ecog_2_4",
+          "baseline_ecog_2_4__to__baseline_ecog_0_1",
+          "initial_stage_IV__to__initial_stage_below_IV",
+          "histologic_grade_high__to__histologic_grade_low",
+          "histologic_grade_low__to__histologic_grade_high",
+          "nsai_class_no__to__nsai_class_yes"
+        ],
+        "equal_domain_macro_average_improvement": -0.005716114952691913,
+        "fraction_domains_positive": 0.375,
+        "inadequate_or_ineligible_domains": [
+          "initial_stage_below_IV__to__initial_stage_IV",
+          "nsai_class_yes__to__nsai_class_no"
+        ],
+        "leave_one_domain_out_macro_min": -0.007279344466263271,
+        "matched_source_only_control": "B_CTRL2_SOURCE_RANK",
+        "note": "Prospective research qualification only; does not imply clinical-trial performance or deployment.",
+        "overlap_and_numerical_safeguards_passed": true,
+        "qualified": false,
+        "repeat_macro_improvement": {
+          "2027": -0.008948233920610456,
+          "2028": 2.9948707764140825e-05,
+          "2029": -0.0082300596452295
+        },
+        "thresholds": {
+          "dominance_rule": "not dominated by one domain or one repeat: minimum leave-one-domain-out equal-domain mean improvement >= 0.002 and equal-domain mean improvement positive in every repeat",
+          "equal_domain_mean_improvement_min": 0.005,
+          "minimum_eligible_domains_for_macro_evaluation": 5,
+          "not_required_to_outperform_full_supervised_K03": true,
+          "overlap_and_numerical_safeguards_must_pass": true,
+          "positive_domain_fraction_min": 0.6,
+          "positive_result_does_not_establish_trial_performance": true,
+          "prospective_research_thresholds_not_deployment_criteria": true,
+          "requires_all_15_folds_eligible_per_domain": true,
+          "worst_domain_deterioration_limit": -0.015
+        },
+        "worst_eligible_domain_improvement": -0.04296902832096222
+      }
+    },
+    "qualified_candidates": [],
+    "report_paths": [
+      "reports/m18_adaptation_protocol.json",
+      "reports/m18_overlap_diagnostics.json",
+      "reports/m18_domain_transfer_results.json",
+      "reports/m18_adaptation_paired_comparisons.json"
+    ]
+  },
+  "m18c_summary": {
+    "candidate_assessments": {
+      "CTRL_UNIFORM_RANK_TRANSFER": {
+        "clean_delta_vs_k03": -0.020024818772263364,
+        "clean_fold_stability": {
+          "fold_max": 0.6563787670679486,
+          "fold_min": 0.590897597977244,
+          "fold_sd_ddof1": 0.019722967176934728
+        },
+        "clean_primary_c_index": 0.6299027104698656,
+        "domain_deltas_vs_k03": {
+          "age_70_or_older": -0.011357089358342343,
+          "age_under_70": -0.026452099751040903,
+          "baseline_ecog_0_1": -0.022698453469952695,
+          "baseline_ecog_2_4": -0.05152687797334998,
+          "histologic_grade_high": -0.018356877873461297,
+          "histologic_grade_low": -0.024905853648524268,
+          "initial_stage_IV": -0.034548760003868195,
+          "initial_stage_below_IV": -0.018234337051395877,
+          "nsai_class_no": -0.005762380341694517,
+          "nsai_class_yes": -0.027295870567636604
+        },
+        "leave_one_domain_out_macro_delta_min": -0.02615291329973024,
+        "macro_average_environment_c_index": 0.6257573048244106,
+        "macro_domain_delta_vs_k03": -0.02411386000392668,
+        "qualified_any_route": false,
+        "repeat_macro_deltas_vs_k03": {
+          "2027": -0.021749518170369873,
+          "2028": -0.02248959088469855,
+          "2029": -0.02810247095671158
+        },
+        "role": "matched_control",
+        "route_A_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "mean_all_robustness_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "worst_all_robustness_delta_min": false,
+            "worst_schedule_delta_min": false
+          },
+          "passed": false
+        },
+        "route_B_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": false,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "not_concentrated": false,
+            "worst_domain_delta_min": false
+          },
+          "passed": false
+        },
+        "worst_domain_delta_vs_k03": -0.05152687797334998,
+        "worst_domain_for_delta": "baseline_ecog_2_4",
+        "worst_environment": "initial_stage_IV",
+        "worst_environment_c_index": 0.566583920905373
+      },
+      "M18_BALANCED_RANK_TRANSFER": {
+        "clean_delta_vs_k03": -0.01964841417494323,
+        "clean_fold_stability": {
+          "fold_max": 0.6594489779429588,
+          "fold_min": 0.5981458069953646,
+          "fold_sd_ddof1": 0.0187303655232986
+        },
+        "clean_primary_c_index": 0.6302791150671857,
+        "domain_deltas_vs_k03": {
+          "age_70_or_older": -0.012005440434567527,
+          "age_under_70": -0.02579563283278896,
+          "baseline_ecog_0_1": -0.02180239036506526,
+          "baseline_ecog_2_4": -0.06458133323028892,
+          "histologic_grade_high": -0.019838436126563774,
+          "histologic_grade_low": -0.02427082740822062,
+          "initial_stage_IV": -0.03270747853158562,
+          "initial_stage_below_IV": -0.017641183071978483,
+          "nsai_class_no": -0.0055502202382855526,
+          "nsai_class_yes": -0.025964109828189752
+        },
+        "leave_one_domain_out_macro_delta_min": -0.027178536869916545,
+        "macro_average_environment_c_index": 0.6248554596215838,
+        "macro_domain_delta_vs_k03": -0.025015705206753447,
+        "notes": "Route assessments are research qualification criteria only, not deployment promotion; bootstrap uncertainty is reported separately.",
+        "qualified_any_route": false,
+        "repeat_macro_deltas_vs_k03": {
+          "2027": -0.025136339246644546,
+          "2028": -0.022135348525494803,
+          "2029": -0.027775427848121047
+        },
+        "role": "candidate",
+        "route_A_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "mean_all_robustness_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "worst_all_robustness_delta_min": false,
+            "worst_schedule_delta_min": false
+          },
+          "passed": false
+        },
+        "route_B_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": false,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "not_concentrated": false,
+            "worst_domain_delta_min": false
+          },
+          "passed": false
+        },
+        "worst_domain_delta_vs_k03": -0.06458133323028892,
+        "worst_domain_for_delta": "baseline_ecog_2_4",
+        "worst_environment": "initial_stage_IV",
+        "worst_environment_c_index": 0.5684252023776556
+      },
+      "M18_K03_BALANCED_COMPONENT_C": {
+        "clean_delta_vs_k03": 0.0001606455275272589,
+        "clean_fold_stability": {
+          "fold_max": 0.6775274768103515,
+          "fold_min": 0.6236247585453935,
+          "fold_sd_ddof1": 0.020509959068998107
+        },
+        "clean_primary_c_index": 0.6500881747696562,
+        "domain_deltas_vs_k03": {
+          "age_70_or_older": -0.0005230674892329201,
+          "age_under_70": 9.326883719051882e-05,
+          "baseline_ecog_0_1": 0.0005397891629201901,
+          "baseline_ecog_2_4": -0.0009279947451990012,
+          "histologic_grade_high": 0.0006129271342047993,
+          "histologic_grade_low": 0.0003686439104395589,
+          "initial_stage_IV": 0.0008795313873400934,
+          "initial_stage_below_IV": 1.1194092263688837e-05,
+          "nsai_class_no": -0.0008201398906584334,
+          "nsai_class_yes": 5.3943758210328596e-05
+        },
+        "leave_one_domain_out_macro_delta_min": -6.571502554014113e-05,
+        "macro_average_environment_c_index": 0.6498999744440851,
+        "macro_domain_delta_vs_k03": 2.8809615747804607e-05,
+        "notes": "Route assessments are research qualification criteria only, not deployment promotion; bootstrap uncertainty is reported separately.",
+        "qualified_any_route": false,
+        "repeat_macro_deltas_vs_k03": {
+          "2027": -0.0006567116689402686,
+          "2028": 0.001843808064981789,
+          "2029": -0.001100667548797929
+        },
+        "role": "candidate",
+        "route_A_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "mean_all_robustness_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "worst_all_robustness_delta_min": true,
+            "worst_schedule_delta_min": true
+          },
+          "passed": false
+        },
+        "route_B_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": true,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "not_concentrated": false,
+            "worst_domain_delta_min": false
+          },
+          "passed": false
+        },
+        "worst_domain_delta_vs_k03": -0.0009279947451990012,
+        "worst_domain_for_delta": "baseline_ecog_2_4",
+        "worst_environment": "initial_stage_IV",
+        "worst_environment_c_index": 0.6020122122965813
+      },
+      "M18_K03_WORST_ENV_COMPONENT_C": {
+        "clean_delta_vs_k03": 7.837339135274846e-05,
+        "clean_fold_stability": {
+          "fold_max": 0.6781888182122531,
+          "fold_min": 0.6239606953892668,
+          "fold_sd_ddof1": 0.02048332891770914
+        },
+        "clean_primary_c_index": 0.6500059026334817,
+        "domain_deltas_vs_k03": {
+          "age_70_or_older": -0.0008691946275046769,
+          "age_under_70": 4.0310807128629556e-05,
+          "baseline_ecog_0_1": 0.00011416981600764764,
+          "baseline_ecog_2_4": -0.002861917304121442,
+          "histologic_grade_high": 0.00030252526431506777,
+          "histologic_grade_low": 0.00030508980644416983,
+          "initial_stage_IV": 0.0008786516751312368,
+          "initial_stage_below_IV": -0.00017569310255471926,
+          "nsai_class_no": -0.0012929943103975328,
+          "nsai_class_yes": -6.437604280629117e-05
+        },
+        "leave_one_domain_out_macro_delta_min": -0.0005002310770543497,
+        "macro_average_environment_c_index": 0.6495088220265015,
+        "macro_domain_delta_vs_k03": -0.00036234280183577994,
+        "notes": "Route assessments are research qualification criteria only, not deployment promotion; bootstrap uncertainty is reported separately.",
+        "qualified_any_route": false,
+        "repeat_macro_deltas_vs_k03": {
+          "2027": -0.0008915838707199586,
+          "2028": 0.0009360742524203824,
+          "2029": -0.001131518787207908
+        },
+        "role": "candidate",
+        "route_A_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "mean_all_robustness_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "worst_all_robustness_delta_min": true,
+            "worst_schedule_delta_min": true
+          },
+          "passed": false
+        },
+        "route_B_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": true,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "not_concentrated": false,
+            "worst_domain_delta_min": false
+          },
+          "passed": false
+        },
+        "worst_domain_delta_vs_k03": -0.002861917304121442,
+        "worst_domain_for_delta": "baseline_ecog_2_4",
+        "worst_environment": "initial_stage_IV",
+        "worst_environment_c_index": 0.6020113325843724
+      },
+      "M18_WORST_ENV_RANK_TRANSFER": {
+        "clean_delta_vs_k03": -0.019713987109885922,
+        "clean_fold_stability": {
+          "fold_max": 0.6600145431041448,
+          "fold_min": 0.5956173619890434,
+          "fold_sd_ddof1": 0.019277205336323128
+        },
+        "clean_primary_c_index": 0.630213542132243,
+        "domain_deltas_vs_k03": {
+          "age_70_or_older": -0.010989312994210465,
+          "age_under_70": -0.02619105274934963,
+          "baseline_ecog_0_1": -0.022254722446221953,
+          "baseline_ecog_2_4": -0.06440030710310185,
+          "histologic_grade_high": -0.018900495002982964,
+          "histologic_grade_low": -0.024379284214105845,
+          "initial_stage_IV": -0.032369923076509655,
+          "initial_stage_below_IV": -0.018006487316572617,
+          "nsai_class_no": -0.004815054763051885,
+          "nsai_class_yes": -0.02643082311539069
+        },
+        "leave_one_domain_out_macro_delta_min": -0.027102489779827297,
+        "macro_average_environment_c_index": 0.6249974185501874,
+        "macro_domain_delta_vs_k03": -0.024873746278149866,
+        "notes": "Route assessments are research qualification criteria only, not deployment promotion; bootstrap uncertainty is reported separately.",
+        "qualified_any_route": false,
+        "repeat_macro_deltas_vs_k03": {
+          "2027": -0.024637325860951166,
+          "2028": -0.02238890985505655,
+          "2029": -0.02759500311844163
+        },
+        "role": "candidate",
+        "route_A_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "mean_all_robustness_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "worst_all_robustness_delta_min": false,
+            "worst_schedule_delta_min": false
+          },
+          "passed": false
+        },
+        "route_B_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": false,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "not_concentrated": false,
+            "worst_domain_delta_min": false
+          },
+          "passed": false
+        },
+        "worst_domain_delta_vs_k03": -0.06440030710310185,
+        "worst_domain_for_delta": "baseline_ecog_2_4",
+        "worst_environment": "initial_stage_IV",
+        "worst_environment_c_index": 0.5687627578327316
+      },
+      "REF_K03": {
+        "clean_delta_vs_k03": 0.0,
+        "clean_fold_stability": {
+          "fold_max": 0.6798269545560839,
+          "fold_min": 0.6232310838445808,
+          "fold_sd_ddof1": 0.02100440332676807
+        },
+        "clean_primary_c_index": 0.6499275292421289,
+        "domain_deltas_vs_k03": {
+          "age_70_or_older": 0.0,
+          "age_under_70": 0.0,
+          "baseline_ecog_0_1": 0.0,
+          "baseline_ecog_2_4": 0.0,
+          "histologic_grade_high": 0.0,
+          "histologic_grade_low": 0.0,
+          "initial_stage_IV": 0.0,
+          "initial_stage_below_IV": 0.0,
+          "nsai_class_no": 0.0,
+          "nsai_class_yes": 0.0
+        },
+        "leave_one_domain_out_macro_delta_min": 0.0,
+        "macro_average_environment_c_index": 0.6498711648283373,
+        "macro_domain_delta_vs_k03": 0.0,
+        "qualified_any_route": false,
+        "repeat_macro_deltas_vs_k03": {
+          "2027": 0.0,
+          "2028": 0.0,
+          "2029": 0.0
+        },
+        "role": "reference",
+        "route_A_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "mean_all_robustness_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "worst_all_robustness_delta_min": true,
+            "worst_schedule_delta_min": true
+          },
+          "passed": false
+        },
+        "route_B_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": true,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "not_concentrated": false,
+            "worst_domain_delta_min": false
+          },
+          "passed": false
+        },
+        "worst_domain_delta_vs_k03": 0.0,
+        "worst_domain_for_delta": "age_70_or_older",
+        "worst_environment": "initial_stage_IV",
+        "worst_environment_c_index": 0.6011326809092412
+      }
+    },
+    "objective_verification_all_checks_passed": true,
+    "qualified_candidates": [],
+    "report_paths": [
+      "reports/m18_robust_objective_verification.json",
+      "reports/m18_environment_learning_results.json",
+      "reports/m18_robustness_results.json",
+      "reports/m18_paired_comparisons.json",
+      "reports/m18_complementarity.json"
+    ]
+  },
+  "m18d_benchmark_proposal_path": "reports/m18_public_notebook_benchmark_proposal.json",
+  "m18d_integrated_audit_path": "reports/m18_public_notebook_integrated_audit.json",
+  "m18d_local_update_checkpoint": "0b5fd92113255e328b49c4ea6b76d3b60f928a5f",
+  "m18d_source_availability": {
+    "available_locally": true,
+    "committed_to_repository": false,
+    "excluded_from_commit": true,
+    "executed_by_executor": false,
+    "expected_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "file_unmodified": true,
+    "hash_discrepancy": false,
+    "leaderboard_score_used_for_selection_or_tuning": false,
+    "local_path": "other/day-99-a-second-opinion-beyond-0-73.ipynb",
+    "observed_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "previously_recorded_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "prior_detailed_audit_path": "reports/m18d_static_methodology_audit.json",
+    "prior_detailed_audit_sha256": "30c23d17d39ba69569fd5a6bcf9e0c0c02a6ae3e0820c2e329c003a9b806a40d",
+    "prior_markdown_report_path": "reports/M18D_public_notebook_static_methodology_audit.md",
+    "reported_public_leaderboard_score_contextual_only": 0.73,
+    "source_unavailable_status_not_triggered": "M18D_SOURCE_NOT_AVAILABLE_OWNER_ACTION_REQUIRED",
+    "status": "AVAILABLE_LOCAL_VERIFIED",
+    "status_enum_used": "AVAILABLE_LOCAL_VERIFIED"
+  },
+  "m18e_decision": {
+    "M18B_qualified_adaptation_candidates": [],
+    "M18C_qualified_robust_models": [],
+    "allowed_status_used": true,
+    "evidence_classification": {
+      "confirmed_negative_results": [
+        "Historical M8C source-restricted supervised transfer, M8C.3 timing-weighted ranking, M8C.4 temporal harmonization, M12B augmentation, M12C clinical feature recovery, M13 multi-horizon survival, M14B external transfer, M15 stacking, M16 joint latent reconstruction, M16.1 independent EB survival, M16.2 kernel/multiview and M17A external qualification remain preserved as previously reported.",
+        "M18B: any adaptation candidate not qualified under the predeclared matched-control rule.",
+        "M18C: any robust-ranking candidate not qualified under Route A or Route B."
+      ],
+      "inadequate_statistical_support": [
+        "Domain-specific validation subsets vary in size; small domains (e.g., baseline ECOG 2-4 validation subsets) have wide uncertainty; bootstrap CIs are reported rather than significance claims.",
+        "Residual predeclared thresholds are prospective research rules, not deployment criteria; inability to meet them is not proof of no effect."
+      ],
+      "insufficient_covariate_overlap": [
+        "initial_stage_below_IV__to__initial_stage_IV",
+        "nsai_class_yes__to__nsai_class_no"
+      ],
+      "positive_matched_control_evidence": [],
+      "positive_population_shift_proxy_evidence": [],
+      "positive_registry_wide_evidence": [],
+      "untested_hypotheses": [
+        "Clean M18D integrated multi-family/multi-view architecture (protocol proposed, not authorized or launched).",
+        "Clean conditional KM log-time target XGBoost and interval-hazard classifier interactions outside the M18C objective swap.",
+        "Any trial-oriented invariant model or STUDYTYPE routing mechanism requiring rule verification and separate authorization; no trial outcomes available locally.",
+        "Foundation-model architectures other than already-blocked/negative TabPFN v2, SurvivalPFN and TabICLv2 branches; blocked pending compatibility/licensing/Owner compute."
+      ]
+    },
+    "future_direction_evaluation": {
+      "governed_unsupervised_target_adaptation": {
+        "assessment": "M18B tested covariate-shift weighting on simulated registry source-target domains only; no actual target-domain unlabeled Kaggle data used and competition-rule verification is required before any future trial use.",
+        "supported": false
+      },
+      "integrated_public_notebook_inspired_architecture": {
+        "assessment": "Not launched; clean benchmark protocol with explicit matched controls and CPU empty-install dependency contract proposed for Architect review/Owner authorization.",
+        "status": "UNEXECUTED_PROPOSAL",
+        "supported": false
+      },
+      "registry_specialized_survival_models": {
+        "assessment": "Not prioritized by M18B/C evidence alone; M18C Route A would qualify registry-wide gains if any pass; registry-only specialization remains subject to trial gap.",
+        "supported": false
+      },
+      "stronger_foundation_models": {
+        "assessment": "No new foundation model authorized/acquired; TabPFN v2 remains BLOCKED_PENDING_APPROVAL, SurvivalPFN already evaluated negative, TabICLv2 negative; stronger models require compatibility/licensing/Owner compute authorization.",
+        "supported": false
+      },
+      "trial_oriented_invariant_survival_models": {
+        "assessment": "Cannot estimate trial C-index locally; M18C Route B and M18B only proxy registry population shifts. Any trial-oriented model must be justified via robustness/invariance evidence and separately evaluated after authorization.",
+        "supported": false
+      }
+    },
+    "milestone": "M18E",
+    "no_automatic_promotion_or_next_milestone": true,
+    "no_promotion_on_novelty_or_complementarity_alone": true,
+    "no_proxy_domain_to_trial_claim": true,
+    "principal_final_status": "M18_NO_QUALIFIED_RESEARCH_DIRECTION",
+    "recommended_next_milestone": "Architect review of M18 evidence before any execution. No M18 adaptation or robust-ranking candidate met the predeclared qualification rules; do not launch M18D benchmark or another broad search automatically. If the program continues, prioritize a focused Architect-reviewed evaluation of one clean M18D integrated benchmark interaction or a hypothesis not already rejected, with explicit stopping rules.",
+    "schema_version": "m18-strategic-decision-v1",
+    "source_availability_status": "AVAILABLE_LOCAL_VERIFIED",
+    "source_unavailable_status_not_triggered": "M18D_SOURCE_NOT_AVAILABLE_OWNER_ACTION_REQUIRED"
+  },
+  "milestone": "M18",
+  "protected_evidence_verification": {
+    "m10_integrity_config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+    "preserved_tracked_files_checked": 326,
+    "private_artifacts_hash_only_no_patient_content_parsed": true,
+    "private_m9_4b_artifacts_expected": 4,
+    "private_m9_4b_artifacts_present_and_hash_verified": 4,
+    "raw_csv_files_checked": 19,
+    "runtime_profile_registry_preserved": true,
+    "status": "PASS",
+    "submission_csv_absent": true
+  },
+  "schema_version": "m18-strategic-audit-v1",
+  "starting_checkpoint": "761da55e521b89e37c743328aa2056afaa84116e"
+}

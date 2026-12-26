@@ -1,0 +1,376 @@
+{
+  "audit_decision": {
+    "benchmark_launch_authorized": false,
+    "limitations": [
+      "Static inspection only; the third-party notebook was not executed, imported, or tested at runtime by the Executor.",
+      "No model checkpoints, wheels or attachments were downloaded, inspected, unpickled or executed; license analysis is based on notebook text and prior project records, not legal advice.",
+      "Saved outputs in the notebook JSON are prior third-party execution artifacts (including a 6-row placeholder test run) and are not validation evidence or target population estimates.",
+      "No hidden test or confirmation partition data was accessed; no model performance was recomputed or verified; the notebook's public leaderboard claims (e.g., 0.72/0.73 references and embedded historical scores) are contextual only and never used as an oracle.",
+      "Static code inspection cannot prove absence of all runtime behaviors, library version differences, or untracked files; findings cover the pinned 171,873-byte notebook hash only.",
+      "Raw schema day check is aggregate-only over supplied tracked competition CSVs; test placeholder rows are synthetic fixtures and not representative.",
+      "This audit does not constitute M18 model research, model selection, candidate execution, or authorization for any future milestone."
+    ],
+    "no_third_party_code_or_weights_copied": true,
+    "not_adopted": true,
+    "notebook_executed": false,
+    "source_is_available_and_hash_verified": true
+  },
+  "interactions_never_evaluated_in_project": [
+    {
+      "description": "Combining tree survival models (XGBoost AFT/Cox), linear Ridge Cox, pairwise rankers (linear/kernel), and interval-hazard discrete classifiers across multiple clean feature views via fixed within-study rank averaging.",
+      "interaction_id": "I01_MULTIFAMILY_VIEW_RANK_STACK",
+      "prior_evidence": "K03 combines only XGBoost AFT + XGBoost Cox + linear pairwise ranker on two fixed representations; M15 learned stacking of only those three components failed; M16.2 tested kernel/martingale/multiview additions individually and fixed K03 ensembles negatively.",
+      "why_not_tested": "The specific multi-family multi-view integrated architecture with rank-averaged heterogeneous survival objectives and view-specific representations has not been reimplemented identically."
+    },
+    {
+      "description": "Combining discrete interval-hazard classifiers (with known-status weighting and early-interval emphasis) with continuous-time tree survival and pairwise ranking models.",
+      "interaction_id": "I02_INTERVAL_HAZARD_PLUS_TREE_SURVIVAL",
+      "prior_evidence": "M13 tested IPCW multi-horizon XGBoost, Poisson PWE XGBoost and pseudo-RMST XGBoost standalone and 2/3-K03 fixed ensembles; no bagged interval-hazard classifier rank-averaged with tree survival/Cox/ranking families was tested.",
+      "why_not_tested": "Different objective formulation and feature-view coupling; hypothesis only, requires clean independent implementation and matched controls."
+    },
+    {
+      "description": "Leave-one-visit-table-out five-view rank averaging applied to a broader multi-family ensemble rather than only K03 fixed models.",
+      "interaction_id": "I03_MULTI_VIEW_OMISSION_RANK_AVERAGING_BEYOND_K03",
+      "prior_evidence": "M16.2 evaluated five-view K03 inference only (negative); M7/M9 stress robustness used omissions as perturbations, not as an expanded multi-family inference ensemble.",
+      "why_not_tested": "Only fixed K03 states were tested; broader family interaction not evaluated."
+    },
+    {
+      "description": "Conditional Kaplan-Meier log-time imputation target and martingale/residual rank blends in the integrated multi-family stack.",
+      "interaction_id": "I04_CONDITIONAL_KM_TARGET_REGRESSION",
+      "prior_evidence": "M8A/M9 used KM jackknife RMST pseudo-observations; M16.2 tested martingale XGBoost; conditional KM log-time XGBoost was not in the locked panel.",
+      "why_not_tested": "Hypothesis not previously in locked panel; requires independent implementation and clean validation."
+    }
+  ],
+  "legitimate_predictive_mechanisms_separated_from_leaderboard_procedures": {
+    "leaderboard_dependent_or_prohibited": [
+      "Offline WEIGHTS solved from public leaderboard scores; embedded 15 historical score observations + 7 constraints at 0.72; 5 board-order constraints; 2 sent weight vectors.",
+      "Live l26 Bayesian GP/Gibbs latent score posterior + SLSQP trial weight solver using public scores and hidden-trial rank correlations (min 100 trial rows; shrink 0.85/0.15; cap=2.0; neg=4.0).",
+      "REGISTRY_PULL=0.08 and V1LP 0.14/0.04 probe constants tuned from board feedback.",
+      "Inferred masked code identity mappings (METALOC/RECSTATUS/PTMEDNAM) and clinical composites built from them.",
+      "Test-cohort rank(pct=True) count features and inference-time correlation/rank adaptation.",
+      "Runtime pip installation and blocked TabPFN v2 checkpoints/Prior Labs License; SurvivalPFN re-execution without new hypothesis.",
+      "Broad exception fallback that can silently export backup Cox or fixed-weight route."
+    ],
+    "legitimate_or_hypothesis_worthy": [
+      "PSD kernel / polynomial / RBF / additive survival rankers with training-only rank-Gaussian features (M16.2 tested polynomial kernel controls negatively; other families remain hypotheses only).",
+      "Multi-family rank averaging across heterogeneous survival objectives and feature views (requires clean independent implementation and matched controls; prior M15 stacking negative, not this exact family combination).",
+      "Interval-horizon discrete hazard classifiers with censoring-aware horizon weighting (related to M13 IPCW/PWE but distinct tree/classifier implementation; hypothesis only).",
+      "Conditional KM log-time imputation and martingale/rank pseudo-target regression (martingale XGB tested negatively M16.2; conditional log-time target untested).",
+      "Leave-one-visit-table-out view averaging (fixed five-view K03 already tested negatively M16.2)."
+    ]
+  },
+  "methodological_differences_vs_project": [
+    "Uses full 1,146 labelled training patients for final fit, whereas current development research requires frozen 974-patient development partition and untouched consumed confirmation partition.",
+    "No frozen M3 repeated nested CV or local validation protocol; internal folds only bag models and store unused OOF c-index.",
+    "Offline weights and live trial solver depend on public leaderboard scores/order and hidden-test-cohort rank correlations; project forbids leaderboard probing/score-driven optimization and test-time transductive fitting.",
+    "Infers masked clinical identities (METALOC liver/bone/visceral, RECSTATUS PR/ER, PriorMED class endocrine/chemo); project forbids inferred mappings.",
+    "Uses test-cohort percentile ranks in domain_pair_table and within-study rank normalization; project requires train-only preprocessing.",
+    "Uses runtime pip install offline TabPFN wheels and attaches TabPFN v2/SurvivalPFN model assets; project requires empty Kaggle Install dependencies and has TabPFN v2 blocked pending license; SurvivalPFN already evaluated negative in M8A/M8B.",
+    "Heterogeneous missingness/scaling policies across models including missingness flags; project M5 clinical_value_focused/acquisition-restricted spaces avoid generic missingness proxies.",
+    "Fail-open broad try/except fallback routes can export a valid file from reduced/backup models; project requires fail-closed behavior.",
+    "Combines seven-model public recipe plus secondary rankings with multiple feature tables and rank ensembles; project has not tested this specific integrated multi-family architecture end-to-end."
+  ],
+  "milestone": "M18D",
+  "schema_version": "m18-public-notebook-integrated-audit-v1",
+  "source_availability": {
+    "available_locally": true,
+    "committed_to_repository": false,
+    "excluded_from_commit": true,
+    "executed_by_executor": false,
+    "expected_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "file_unmodified": true,
+    "hash_discrepancy": false,
+    "leaderboard_score_used_for_selection_or_tuning": false,
+    "local_path": "other/day-99-a-second-opinion-beyond-0-73.ipynb",
+    "observed_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "previously_recorded_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "prior_detailed_audit_path": "reports/m18d_static_methodology_audit.json",
+    "prior_detailed_audit_sha256": "30c23d17d39ba69569fd5a6bcf9e0c0c02a6ae3e0820c2e329c003a9b806a40d",
+    "prior_markdown_report_path": "reports/M18D_public_notebook_static_methodology_audit.md",
+    "reported_public_leaderboard_score_contextual_only": 0.73,
+    "source_unavailable_status_not_triggered": "M18D_SOURCE_NOT_AVAILABLE_OWNER_ACTION_REQUIRED",
+    "status": "AVAILABLE_LOCAL_VERIFIED",
+    "status_enum_used": "AVAILABLE_LOCAL_VERIFIED"
+  },
+  "static_pipeline_audit": {
+    "censoring_handling_audit": {
+      "competition_endpoint_orientation": "higher prediction = earlier progression risk; Harrell comparable pairs; XGBoost AFT uses landmark-relative tau = PROGRESSDAY - 99 with censored upper bound +inf; SurvivalPFN receives T-99 and event indicator.",
+      "limitations": "SurvivalPFN and TabPFN external models not verified locally; intermediate landmark binary models exclude censored-before-horizon patients with reweighting; no calibration of survival probabilities is attempted.",
+      "pair_construction": "Accurate official comparable-pair logic appears implemented in PairEngine; ties count one half; censoring preserved in survival objectives."
+    },
+    "feature_engineering_summary": {
+      "feature_sources": [
+        "Patient-level baseline/staging/demographics/therapy fields from train.csv/test.csv",
+        "Longitudinal visit tables VS, ECOG, ECG, QS1, QS2 summarised as trajectory statistics (first, last, min, max, mean, slope per 30 days, nearest baseline up to day 14, late >= day 56, late-minus-baseline, visit counts and distinct days)",
+        "PriorMED/PriorRAD/PriorSUR history counts, timing recency/fading, response/reason/setting indicators, and masked slot counts",
+        "Fixed derived clinical composites and ratios (pulse pressure, shock index, BSA, QTc,rata summaries, QoL principal composites, weight change)",
+        "Additional public-recipe tables: 155-column probit-like table, clinical trio views, domain-pair table, recency table, landmark-window table"
+      ],
+      "preprocessing_issues": [
+        "domain_pair_table computes within-current-cohort percentile ranks for CTCCOUNT/SAECOUNT/MHCOUNT (b[['CTCCOUNT','SAECOUNT','MHCOUNT']].rank(pct=True)). When called on test rows, these feature values depend on the test cohort distribution rather than a fixed training reference, violating strict train-only feature transformation.",
+        "Inference-time rank normalization inside each study group and the live l26 solver recompute correlations/weights on the hidden test cohort rows; ranks are monotone within study for the final prediction but the correlation/weight step is transductive inference-time adaptation.",
+        "No outer fold/holdout preprocessing or feature selection; all medians, quantile bounds, rank-Gaussian reference arrays, usable-column selection, and model fits use the full 1,146 training rows."
+      ],
+      "raw_day_boundary_check_all_le_99": true,
+      "saved_run_feature_counts": {
+        "domain_table_shape": [
+          1146,
+          94
+        ],
+        "menus": {
+          "CORE": 225,
+          "NOSCHED": 352,
+          "PP": 75,
+          "PPR": 79,
+          "PPRS": 99,
+          "TRIAL": 93
+        },
+        "usable_columns": 363,
+        "v1_table_shape": [
+          1146,
+          348
+        ],
+        "wide_feature_table_columns": 506,
+        "wide_table_shape": [
+          1146,
+          387
+        ]
+      },
+      "temporal_contract_reliance": "The supplied competition data contract states all feature day values are <=99 inclusive; the aggregate raw-schema check confirms no >99 day values in the provided train split or six-row test placeholder. The Python code does not enforce <=99 inside every public blend feature builder (e.g., trajectory uses abs day without upper clipping), relying on that data contract; the secondary _inputs path explicitly filters visit days <=99.",
+      "training_only_preprocessing_present": false
+    },
+    "masked_identifier_audit": {
+      "documented_fields_handled_compactly": [
+        "PriorMED PTMEDSET/PTMEDBRESP/PTMEDREAS/PTMEDNAM slots treated numerically/one-hot/count; docs define SET/BRESP/REAS semantics and mask end/BRESP/REAS when end>99; notebook includes blank-end ongoing/AER calculations.",
+        "PriorRAD uses RADIOSET/RADIOLOC numeric category counts; RADIOLOC labels are documented by competition (1 Lymph nodes, 2 Breast, 3 Brain, 4 Thorax, 5 Abdomen unobserved, 6 Other) though notebook does not name them in features.",
+        "PriorSUR SURGERYRESIDIS numeric 0/1/98/99 handled as counts; docs document these categories.",
+        "AEACNRIB 1/2 handled as opaque one-hot; SAE/CTC/MH/CM sparse slots treated as opaque counts."
+      ],
+      "inferred_mappings_observed_in_code": [
+        {
+          "evidence": "domain_features defines liver=flag(g('p_metaloc4')==1) and product engineering; probit_table sets liver=b.METALOC4",
+          "name": "METALOC4 treated as liver metastasis",
+          "status": "REJECTED \u2014 masked site identity must not be inferred"
+        },
+        {
+          "evidence": "p_bone_only uses p_metaloc2==1; p_visceral_n sums p_metaloc1/3/4/5",
+          "name": "METALOC2 treated as bone-only and METALOC1/3/4/5 as visceral count",
+          "status": "REJECTED \u2014 masked site identity must not be inferred"
+        },
+        {
+          "evidence": "domain_features prneg uses p_rec2==0; probit_table sets pr=b.RECSTATUS2 and p_er_or_pr_neg uses RECSTATUS3==0",
+          "name": "RECSTATUS2 / RECSTATUS3 treated as PR/ER receptor negatives",
+          "status": "REJECTED \u2014 masked receptor identity must not be inferred"
+        },
+        {
+          "evidence": "composites docstring states classes 1-4 long regimens (endocrine-like), 5-6 short (chemo-like); creates m_et_* and m_ch_* features",
+          "name": "PriorMED PTMEDNAM classes 1-4 treated as endocrine and 5-6 as chemotherapy",
+          "status": "REJECTED \u2014 masked treatment class identity must not be inferred"
+        }
+      ],
+      "inferred_masked_identities_detected": true,
+      "project_policy_verdict": "FAIL \u2014 notebook relies on inferred clinical identities for multiple masked variable categories, directly prohibited by project competition integrity and data governance; these cannot be copied into project code/features."
+    },
+    "normalization_and_blending_audit": {
+      "fallback_behavior": {
+        "broad_try_except_handlers_present": true,
+        "fail_closed": false,
+        "fallback_routes_observed": [
+          "Cells 37/39 wrap seven-model fit, secondary ranking fit, and per-study enhancement in broad try/except and call issue() then continue.",
+          "Always writes a first backup Cox prediction before advanced fit; if advanced models fail, backup Cox or seven-model blend remains exported.",
+          "l26_apply catches all exceptions and falls back to fixed weights or prior sent weights; status printed as route names."
+        ],
+        "risk": "A run can produce a valid submission.csv from a reduced/unreviewed model route despite advanced-model failure; markdown asks human to inspect warnings and Final routes."
+      },
+      "leaderboard_dependent_weights": {
+        "additional_public_score_constraints_at_0_72_count": 7,
+        "does_not_call_leaderboard_api_or_read_hidden_labels_static": true,
+        "embedded_board_order_constraints_count": 5,
+        "embedded_historical_public_score_observations_count": 15,
+        "embedded_sent_weight_vectors_count": 2,
+        "fixed_public_recipe_weights_embedded": true,
+        "leaderboard_probing_or_overfitting_risk": "HIGH \u2014 explicit repeated public-score-driven weighting and hidden-trial-cohort overlap conditioning; prohibited for project adoption and cannot be used as an oracle or tuning signal.",
+        "public_blend_shares_embedded": true,
+        "public_leaderboard_usage_summary": [
+          "WEIGHTS dictionary comments: solved offline from own public scores, negative ones capped.",
+          "L26_SCORES contains tuples mapping old ranking names to observed public leaderboard scores (0.55 to 0.72).",
+          "L26_ORDER encodes pairwise ordering read from the public board; L26_SENT stores two previously submitted mix weight vectors at 0.72; L26_PRIOR stores fixed latent-score prior/hyperparameters.",
+          "l26_levels runs 4,000 Gibbs draws (800 burn-in, seed 0) to infer latent ranking levels using public score intervals, order constraints and reference correlation matrices R/T.",
+          "l26_apply uses live hidden-trial rank correlations, shrink .85/.15 to stored L26_T, minimizes a negative expected-score ratio with SLSQP (cap=2.0, neg=4.0), minimum trial rows 100, minimum correlation with 0.72 blend .90, and fallback to L26_SENT[0] if refused/too few rows/error.",
+          "REGISTRY_PULL=0.08 adds M rank pull with clip \u00b10.25 and max shift guard; V1LP probe adds +0.14 line2 +0.04 failed step tuned via board feedback per comment.",
+          "Notebook Limits explicitly states solving after every score is a way to overfit faster and keep one submission that never saw the board."
+        ],
+        "saved_placeholder_step_h_observation": "Recorded run output shows step_H L 3 0 0.000 0.000 0.000 0.0000 too few patients because the 6-row placeholder had 3 trial rows (<100). On real hidden test trial rows >=100, the live solver would activate; its behaviour is unverified locally and must not be executed or reproduced.",
+        "score_driven_weight_optimization_present": true,
+        "weights_solved_offline_from_public_scores": true
+      },
+      "live_trial_weight_solver": [
+        "WEIGHTS dictionary comments: solved offline from own public scores, negative ones capped.",
+        "L26_SCORES contains tuples mapping old ranking names to observed public leaderboard scores (0.55 to 0.72).",
+        "L26_ORDER encodes pairwise ordering read from the public board; L26_SENT stores two previously submitted mix weight vectors at 0.72; L26_PRIOR stores fixed latent-score prior/hyperparameters.",
+        "l26_levels runs 4,000 Gibbs draws (800 burn-in, seed 0) to infer latent ranking levels using public score intervals, order constraints and reference correlation matrices R/T.",
+        "l26_apply uses live hidden-trial rank correlations, shrink .85/.15 to stored L26_T, minimizes a negative expected-score ratio with SLSQP (cap=2.0, neg=4.0), minimum trial rows 100, minimum correlation with 0.72 blend .90, and fallback to L26_SENT[0] if refused/too few rows/error.",
+        "REGISTRY_PULL=0.08 adds M rank pull with clip \u00b10.25 and max shift guard; V1LP probe adds +0.14 line2 +0.04 failed step tuned via board feedback per comment.",
+        "Notebook Limits explicitly states solving after every score is a way to overfit faster and keep one submission that never saw the board."
+      ],
+      "rank01_based_blending": true,
+      "within_study_rank_normalization": true
+    },
+    "runtime_and_dependencies": {
+      "external_models": [
+        "SurvivalPFN v0.1 weights (survivalpfn_v0.1.pt; runtime SHA-256 check matches M8A verified hash a7b84480...)",
+        "TabPFN v2 classifier and regressor checkpoints from prior-labsai/tabpfn-v2-models",
+        "TabPFN offline wheel dataset"
+      ],
+      "imports": [
+        "catboost",
+        "concurrent",
+        "gc",
+        "glob",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "pandas",
+        "pathlib",
+        "re",
+        "scipy",
+        "sklearn",
+        "subprocess",
+        "survivalpfn",
+        "sys",
+        "tabpfn",
+        "time",
+        "torch",
+        "traceback",
+        "types",
+        "warnings",
+        "xgboost"
+      ],
+      "kaggle_metadata": {
+        "accelerator": "none (CPU)",
+        "data_source_count": 4,
+        "data_sources_metadata": [
+          {
+            "sourceId": 176269,
+            "sourceType": "competition"
+          },
+          {
+            "sourceId": 24441768,
+            "sourceType": "datasetVersion"
+          },
+          {
+            "sourceId": 24499703,
+            "sourceType": "datasetVersion"
+          },
+          {
+            "sourceId": 617924,
+            "sourceType": "modelInstanceVersion"
+          }
+        ],
+        "internet_enabled": false,
+        "is_gpu_enabled": false,
+        "language_info_version": "3.13.18"
+      },
+      "native_runtime_policy_compatible": false,
+      "network_calls_detected": false,
+      "runtime_pip_install_present": true
+    },
+    "structure": {
+      "cells_total": 42,
+      "cells_with_saved_outputs": 6,
+      "code_cells": 25,
+      "code_lines": 3035,
+      "executed_code_cells": 25,
+      "markdown_cells": 17,
+      "nbformat": 4,
+      "nbformat_minor": 5,
+      "saved_execution_metadata": {
+        "code_source_sha256_combined_utf8": "cd41abae2c92a70ee96a6543c9c6620dc8284e2565ff03c7fee6ea20f25bbb4c",
+        "kaggle_metadata": {
+          "accelerator": "none",
+          "dataSources": [
+            {
+              "sourceId": 176269,
+              "sourceType": "competition"
+            },
+            {
+              "sourceId": 24441768,
+              "sourceType": "datasetVersion"
+            },
+            {
+              "sourceId": 24499703,
+              "sourceType": "datasetVersion"
+            },
+            {
+              "sourceId": 617924,
+              "sourceType": "modelInstanceVersion"
+            }
+          ],
+          "isGpuEnabled": false,
+          "isInternetEnabled": false,
+          "language": "python",
+          "sourceType": "notebook"
+        },
+        "kernelspec": {
+          "display_name": "Python 3",
+          "language": "python",
+          "name": "python3"
+        },
+        "language_info": {
+          "codemirror_mode": {
+            "name": "ipython",
+            "version": 3
+          },
+          "file_extension": ".py",
+          "mimetype": "text/x-python",
+          "name": "python",
+          "nbconvert_exporter": "python",
+          "pygments_lexer": "ipython3",
+          "version": "3.13.18"
+        },
+        "papermill": {
+          "duration_seconds": 2605.482491,
+          "end_time": "2026-12-26T07:08:38.867933+00:00",
+          "environment_variables": {},
+          "exception": null,
+          "start_time": "2026-12-26T06:25:13.385442+00:00"
+        },
+        "saved_state_observation": "The notebook JSON contains execution counts and stored outputs from a prior third-party execution (papermill metadata), not from the Executor. It was not executed for this audit.",
+        "stored_outputs_are_not_validation_evidence": true
+      },
+      "saved_output_items": 6
+    },
+    "validation_and_transduction_audit": {
+      "confirmation_partition_separated": false,
+      "frozen_development_partition_used": false,
+      "internal_cross_validation_present": true,
+      "internal_cv_role": [
+        "ProbitEnsemble fits 5-fold x 5-repeat (seed 2026) bag models plus a full-data model; stores OOF C-index values but does not use them to select weights or models.",
+        "BaggedHazard fits 5-fold x 5-repeat RepeatedStratifiedKFold (random_state 2026) bag models plus a full-data model; combines both.",
+        "make_folds stratifies on event and time quartile for internal bags only; not an outer evaluation protocol."
+      ],
+      "local_validation_metric_reported_for_audit_decision": false,
+      "local_validation_metrics_used_for_model_or_weight_selection": false,
+      "nested_cross_validation_for_model_selection": false,
+      "non_determinism_or_instability_risks": [
+        "Notebook uses randomness in bagging/model seeds but fixes many seeds; library/thread nondeterminism not audited.",
+        "Inference-time rank correlations and test-cohort composition affect trial weights and some features; predictions can change with batch composition/cohort size.",
+        "Broad exception handlers can silently substitute backup/fixed routes."
+      ],
+      "public_leaderboard_used_for_weights_or_derivation": true,
+      "test_cohort_transductive_transformations": [
+        "domain_pair_table percentile ranks of three count features within the current prediction group",
+        "rank01 rank normalization applied within each study group (monotone, metric-invariant for final score but batch-size dependent for blending)",
+        "l26_apply computes rank correlation matrix of candidate rankings on hidden trial rows, shrinks toward stored reference matrix, solves weights via Gaussian-process posterior conditioned on public scores and order constraints",
+        "SequentialPFN predicts all test rows in one batch then subsets ranks by study rows"
+      ],
+      "test_ids_used_only_for_alignment_and_table_subsetting": true,
+      "test_labels_used": false,
+      "test_studytype_as_predictor_column": false,
+      "validation_verdict": "FAIL for project research adoption: no frozen 974-patient development evaluation, no confirmation isolation, no nested selection, full 1,146 training refit in saved run, and test-cohort/leaderboard-driven adaptation."
+    }
+  },
+  "status": "AVAILABLE_LOCAL_VERIFIED_STATIC_AUDIT_COMPLETE_NOT_ADOPTED"
+}

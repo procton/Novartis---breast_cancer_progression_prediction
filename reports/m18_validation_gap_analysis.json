@@ -1,0 +1,114 @@
+{
+  "M18_design_response": {
+    "M18B": "Equal-domain macro-average adapted-minus-matched-source-only improvement, 60% positive ordered domains, worst domain deterioration limit and overlap/ESS safeguards.",
+    "M18C": "Separate Route A general discrimination and Route B population-shift robustness with macro/worst domain improvements and non-concentration conditions.",
+    "no_automatic_promotion": true
+  },
+  "config_sha256": "ef381cc871fcbd74058f8b2c8f359ea4b322a5bcebff60d2991089dd8906a09c",
+  "historical_selection_gates_and_transfer_blind_spots": [
+    {
+      "gate_id": "repeat_2027_clean_delta_and_folds",
+      "historical_use": "M9.x/M13/M14B/M15/M16.x used repeat-2027 five folds with clean delta thresholds and fold nonnegativity as screening.",
+      "potentially_rejects_useful_transfer_candidate": true,
+      "reason": "A model whose benefit is concentrated in shifted/robust subpopulations but average registry discrimination is flat can fail a clean average delta threshold and fold nonnegativity even when macro-domain or worst-domain evidence is positive. M18B and M18C therefore evaluate all 15 folds and add equal-domain macro/worst-domain criteria instead of using repeat-2027 clean mean as the sole elimination gate."
+    },
+    {
+      "gate_id": "worst_and_mean_frozen_stress_guardrails",
+      "historical_use": "M15/M16.2 required worst frozen/robustness and schedule stress deltas near zero relative to K03.",
+      "potentially_rejects_useful_transfer_candidate": true,
+      "reason": "These guardrails are necessary for robustness, but combined with a clean-primary gate they can reject a candidate that trades a small clean loss for improved population-shift robustness. M18C keeps guardrails within Route A and defines separate Route B with explicit allowable clean degradation and required macro/worst-domain gains."
+    },
+    {
+      "gate_id": "single_component_or_single_aspect_thresholds",
+      "historical_use": "Individual phenotype/feature-block/ensemble screens often require positive average improvement across all folds/targets.",
+      "potentially_rejects_useful_transfer_candidate": true,
+      "reason": "Aggregated single-number thresholds can hide clinically heterogeneous domain effects; M18B/M18C require matched controls, domain-level effects, overlap/ESS safeguards and worst-domain criteria plus uncertainty reporting."
+    },
+    {
+      "gate_id": "no_trial_label_proxy_substitution",
+      "historical_use": "All accepted local gates evaluated registry outcomes only despite official equal trial/registry weighting.",
+      "potentially_rejects_useful_transfer_candidate": true,
+      "reason": "Registry-wide concordance is an incomplete proxy for the competition objective. Equal-domain and worst-domain proxy criteria are added only as research qualification, never as substitute trial estimates."
+    },
+    {
+      "gate_id": "complementarity_or_novelty_only",
+      "historical_use": "Complementarity and novelty reports have been descriptive; no automatic promotion on novelty/complementarity alone.",
+      "potentially_rejects_useful_transfer_candidate": false,
+      "reason": "Retained: complementarity/novelty alone does not qualify a model."
+    }
+  ],
+  "local_registry_proxy_limit": "Local labels cover only 974 registry development patients. Trial concordance cannot be estimated locally; M18B/C proxy-domain results establish at most usefulness under simulated registry shifts.",
+  "milestone": "M18A",
+  "no_retroactive_rewrite": true,
+  "objective_levels": [
+    {
+      "definition": "Official within-registry Harrell C-index on frozen M3 development folds (primary repeated means over repeats/folds).",
+      "level_id": "in_distribution_registry_discrimination",
+      "limitation": "Measures average ranking within registry patients only; blind to trial population differences and conditional subgroup harm.",
+      "local_measure": "repeated outer-fold registry C-index; no pooled global OOF C-index",
+      "observable_locally": true
+    },
+    {
+      "definition": "Discrimination within observable clinical/treatment strata and across ordered source-to-target domain shifts using outcome-independent registry proxies.",
+      "level_id": "generalization_under_observable_registry_population_shifts",
+      "limitation": "Pseudo-domains are registry proxies with covariate overlap limitations; overlapping axes are not independent populations and do not reconstruct the hidden trial.",
+      "local_measure": "M8C/M18B within-domain and equal-domain macro-average C-index, worst eligible domain, paired matched controls",
+      "observable_locally": true
+    },
+    {
+      "definition": "Sensitivity to thinning, missing tables/modalities, ECOG availability, schedule changes and feature-block unavailability.",
+      "level_id": "robustness_to_acquisition_and_documentation_changes",
+      "limitation": "Hypothetical stress perturbations are not measured trial acquisition schedules; stress definitions can only approximate transportability.",
+      "local_measure": "13 frozen robustness, 7 schedule and 6 M12C feature-block stresses on validation features using clean-fitted states",
+      "observable_locally": true
+    },
+    {
+      "definition": "Discrimination within predeclared clinical subgroups and population case-mix compositions.",
+      "level_id": "conditional_subgroup_discrimination",
+      "limitation": "Small subgroup sizes yield weak statistical support; inadequate subgroups are descriptive-only; repeated folds share patients.",
+      "local_measure": "M8C S06 subgroup metrics (adequate groups only; inadequate descriptive-only), domain conditional metrics, case-mix sensitivity summaries",
+      "observable_locally": true
+    },
+    {
+      "definition": "Official Harrell C-index on hidden clinical-trial population, which contributes half of the competition objective.",
+      "level_id": "clinical_trial_discrimination",
+      "limitation": "No trial labels locally; cannot be estimated from registry labels; no proxy-domain result is a trial performance estimate; any future STUDYTYPE routing requires separate rule verification and authorization.",
+      "local_measure": null,
+      "observable_locally": false
+    }
+  ],
+  "opportunity_summary": {
+    "feature_block_utility_variation_evidence": [
+      "M8C/M8C3/M8C4 and M12C aggregate reports document representation/domain-dependent effect sizes; no new unrestricted feature search was performed.",
+      "M8C source-restricted transfer source-vs-size-matched control deltas were below controls; M8C.4 harmonized representations changed clean and schedule metrics modestly without passing routes.",
+      "M12C added documented clinical blocks and TOXICITY_CODED produced a small clean gain (+0.000470 on 15 folds) but failed research routes; feature-block stress deltas varied."
+    ],
+    "nonnegative_mean_robustness_count": 45,
+    "nonnegative_within_domain_count": 24,
+    "pooled_vs_within_population_note": "Pooled OOF concordance is never computed; previous reports use repeated within-fold C-index and within-domain C-index separately. Pooled patient discrimination can hide between-population calibration/ranking differences and is not comparable to trial C-index.",
+    "practical_effect_size_note": "All entries are aggregate effect sizes from existing reports (no p-value-only interpretation); no historical decisions are rewritten.",
+    "rows": 163,
+    "rows_with_clean_delta": 157,
+    "small_clean_loss_within_0p01_count": 68,
+    "stable_candidates_small_clean_loss_and_nonnegative_robustness": [
+      "M12B_DUPLICATION_CONTROL_1X",
+      "M12B_DUPLICATION_CONTROL_3X",
+      "M12C_TOXICITY_COMPACT",
+      "M13_ENS_K03_PSEUDO_RMST730_XGB_COMPACT",
+      "M13_ENS_K03_PWE_XGB_COMPACT",
+      "M9_2_FULL16_TABICL",
+      "M9_2_RANK16",
+      "M9_2_SEED16_TABICL",
+      "M9_3_A15_CPU_CATBOOST_AFT_TRANSFER",
+      "M9_3_A15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_COMPACT",
+      "M9_3_B15_CPU_EXTRA_SURVIVAL_TREES_TRANSFER",
+      "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_COMPACT",
+      "M9_3_B15_CPU_RANDOM_SURVIVAL_FOREST_TRANSFER",
+      "REF_K03",
+      "REF_K03_CLEAN"
+    ]
+  },
+  "schema_version": "m18-validation-gap-analysis-v1",
+  "scope": "Conceptual validation-objective review; no new outcomes or selection performed in this document."
+}

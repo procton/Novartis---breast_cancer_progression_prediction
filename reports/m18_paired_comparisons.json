@@ -1,0 +1,636 @@
+{
+  "clean_primary_bootstrap": {
+    "bootstrap_protocol": {
+      "bootstrap_replicates": 2000,
+      "frequencies_not_posterior_probabilities": true,
+      "method": "paired patient-level stratified bootstrap on fixed OOF predictions",
+      "resampling_unit": "USUBJID; all linked records, outcomes, fold memberships and predictions move with patient",
+      "seed": 3201,
+      "skipped_degenerate_replicates": 0,
+      "stratification": "event status x five frozen observed-time strata within development partition",
+      "valid_replicates": 2000
+    },
+    "comparisons": [
+      {
+        "bootstrap_delta_ci_95_high": -0.006273169770784375,
+        "bootstrap_delta_ci_95_low": -0.0331783520430368,
+        "bootstrap_delta_mean": -0.019786594296557054,
+        "bootstrap_delta_sd": 0.006922736790238372,
+        "bootstrap_probability_delta_gt_zero": 0.0015,
+        "candidate": "CTRL_UNIFORM_RANK_TRANSFER",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.020024818772263364
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0026792726441359875,
+        "bootstrap_delta_ci_95_low": -0.0020077153408206453,
+        "bootstrap_delta_mean": 0.00035042765606440663,
+        "bootstrap_delta_sd": 0.0011988460630684653,
+        "bootstrap_probability_delta_gt_zero": 0.618,
+        "candidate": "M18_BALANCED_RANK_TRANSFER",
+        "champion": "CTRL_UNIFORM_RANK_TRANSFER",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.00037640459732013465
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.002616459216065151,
+        "bootstrap_delta_ci_95_low": -0.001963518537353304,
+        "bootstrap_delta_mean": 0.00029028278021572487,
+        "bootstrap_delta_sd": 0.0011799003517841287,
+        "bootstrap_probability_delta_gt_zero": 0.5925,
+        "candidate": "M18_WORST_ENV_RANK_TRANSFER",
+        "champion": "CTRL_UNIFORM_RANK_TRANSFER",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.0003108316623774421
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0013277748825335416,
+        "bootstrap_delta_ci_95_low": -0.0009360043995718964,
+        "bootstrap_delta_mean": 0.00017126220766972288,
+        "bootstrap_delta_sd": 0.0005617235772364606,
+        "bootstrap_probability_delta_gt_zero": 0.6235,
+        "candidate": "M18_K03_BALANCED_COMPONENT_C",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.0001606455275272589
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0011830022586153009,
+        "bootstrap_delta_ci_95_low": -0.0010131715579971474,
+        "bootstrap_delta_mean": 8.572629271062988e-05,
+        "bootstrap_delta_sd": 0.0005547904853403114,
+        "bootstrap_probability_delta_gt_zero": 0.5635,
+        "candidate": "M18_K03_WORST_ENV_COMPONENT_C",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 7.837339135274846e-05
+      },
+      {
+        "bootstrap_delta_ci_95_high": -0.005475635490348987,
+        "bootstrap_delta_ci_95_low": -0.03262825644435437,
+        "bootstrap_delta_mean": -0.01943616664049265,
+        "bootstrap_delta_sd": 0.006869868778847822,
+        "bootstrap_probability_delta_gt_zero": 0.0015,
+        "candidate": "M18_BALANCED_RANK_TRANSFER",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.01964841417494323
+      },
+      {
+        "bootstrap_delta_ci_95_high": -0.005642399059017024,
+        "bootstrap_delta_ci_95_low": -0.03288590740375627,
+        "bootstrap_delta_mean": -0.019496311516341333,
+        "bootstrap_delta_sd": 0.006904468737009988,
+        "bootstrap_probability_delta_gt_zero": 0.0015,
+        "candidate": "M18_WORST_ENV_RANK_TRANSFER",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.019713987109885922
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.03273904740977924,
+        "bootstrap_delta_ci_95_low": 0.006020730253055032,
+        "bootstrap_delta_mean": 0.01960742884816237,
+        "bootstrap_delta_sd": 0.006877795722744124,
+        "bootstrap_probability_delta_gt_zero": 0.9985,
+        "candidate": "M18_K03_BALANCED_COMPONENT_C",
+        "champion": "M18_BALANCED_RANK_TRANSFER",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.01980905970247049
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.03277170543020074,
+        "bootstrap_delta_ci_95_low": 0.005982647318236267,
+        "bootstrap_delta_mean": 0.01958203780905196,
+        "bootstrap_delta_sd": 0.00690225459315425,
+        "bootstrap_probability_delta_gt_zero": 0.9985,
+        "candidate": "M18_K03_WORST_ENV_COMPONENT_C",
+        "champion": "M18_WORST_ENV_RANK_TRANSFER",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.01979236050123867
+      }
+    ],
+    "limitations": [
+      "Fixed-OOF-prediction resampling does not include model refitting, hyperparameter-selection or preprocessing-estimation uncertainty.",
+      "Repeated folds overlap and bootstrap resamples cannot make repeated-fold scores independent.",
+      "Intervals do not address trial transportability, measurement shift, model misspecification or residual confounding.",
+      "Confirmation partition is excluded from development resampling.",
+      "Bootstrap intervals are descriptive uncertainty summaries, not causal or clinical evidence."
+    ],
+    "models": {
+      "CTRL_UNIFORM_RANK_TRANSFER": {
+        "bootstrap_primary_ci_95_high": 0.6535862602671737,
+        "bootstrap_primary_ci_95_low": 0.6046544078080222,
+        "bootstrap_primary_mean": 0.6302636998033665,
+        "bootstrap_primary_sd": 0.012385776786631547,
+        "observed_primary_mean_outer_fold_c_index": 0.6299027104698656
+      },
+      "M18_BALANCED_RANK_TRANSFER": {
+        "bootstrap_primary_ci_95_high": 0.6542603809485762,
+        "bootstrap_primary_ci_95_low": 0.6050352625510388,
+        "bootstrap_primary_mean": 0.6306141274594309,
+        "bootstrap_primary_sd": 0.012338868353631582,
+        "observed_primary_mean_outer_fold_c_index": 0.6302791150671857
+      },
+      "M18_K03_BALANCED_COMPONENT_C": {
+        "bootstrap_primary_ci_95_high": 0.6734698992866178,
+        "bootstrap_primary_ci_95_low": 0.6262930124327998,
+        "bootstrap_primary_mean": 0.6502215563075934,
+        "bootstrap_primary_sd": 0.012151733163809198,
+        "observed_primary_mean_outer_fold_c_index": 0.6500881747696562
+      },
+      "M18_K03_WORST_ENV_COMPONENT_C": {
+        "bootstrap_primary_ci_95_high": 0.6735153889709236,
+        "bootstrap_primary_ci_95_low": 0.6263125269808396,
+        "bootstrap_primary_mean": 0.6501360203926342,
+        "bootstrap_primary_sd": 0.012141578131522543,
+        "observed_primary_mean_outer_fold_c_index": 0.6500059026334817
+      },
+      "M18_WORST_ENV_RANK_TRANSFER": {
+        "bootstrap_primary_ci_95_high": 0.6544455240942912,
+        "bootstrap_primary_ci_95_low": 0.6053247625645808,
+        "bootstrap_primary_mean": 0.6305539825835822,
+        "bootstrap_primary_sd": 0.012354436006405215,
+        "observed_primary_mean_outer_fold_c_index": 0.630213542132243
+      },
+      "REF_K03": {
+        "bootstrap_primary_ci_95_high": 0.6734357478237867,
+        "bootstrap_primary_ci_95_low": 0.6261574311913134,
+        "bootstrap_primary_mean": 0.6500502940999235,
+        "bootstrap_primary_sd": 0.012140011821912199,
+        "observed_primary_mean_outer_fold_c_index": 0.6499275292421289
+      }
+    }
+  },
+  "config_sha256": "ef381cc871fcbd74058f8b2c8f359ea4b322a5bcebff60d2991089dd8906a09c",
+  "macro_domain_bootstrap": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 3201,
+    "comparisons": [
+      {
+        "bootstrap_ci95_high": 0.002476161729615228,
+        "bootstrap_ci95_low": -0.004412455519326533,
+        "bootstrap_delta_mean": -0.0008208551969845988,
+        "bootstrap_delta_sd": 0.001782451519944227,
+        "bootstrap_probability_delta_gt_zero_not_posterior": 0.3335,
+        "candidate": "M18_BALANCED_RANK_TRANSFER",
+        "comparator": "CTRL_UNIFORM_RANK_TRANSFER",
+        "delta_definition": "equal-domain macro-average target C-index candidate minus comparator",
+        "per_domain_bootstrap": {
+          "age_70_or_older": {
+            "bootstrap_delta_mean": -0.0006972411065642155,
+            "bootstrap_probability_positive": 0.389,
+            "valid_replicates": 2000
+          },
+          "age_under_70": {
+            "bootstrap_delta_mean": 0.0006406958530480118,
+            "bootstrap_probability_positive": 0.6475,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_0_1": {
+            "bootstrap_delta_mean": 0.0008902325370717456,
+            "bootstrap_probability_positive": 0.7445,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_2_4": {
+            "bootstrap_delta_mean": -0.012119513881722107,
+            "bootstrap_probability_positive": 0.148,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_high": {
+            "bootstrap_delta_mean": -0.0014470445231726358,
+            "bootstrap_probability_positive": 0.326,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_low": {
+            "bootstrap_delta_mean": 0.0006192558517251015,
+            "bootstrap_probability_positive": 0.6475,
+            "valid_replicates": 2000
+          },
+          "initial_stage_IV": {
+            "bootstrap_delta_mean": 0.0018064441066380978,
+            "bootstrap_probability_positive": 0.7445,
+            "valid_replicates": 2000
+          },
+          "initial_stage_below_IV": {
+            "bootstrap_delta_mean": 0.000568531185605198,
+            "bootstrap_probability_positive": 0.6305,
+            "valid_replicates": 2000
+          },
+          "nsai_class_no": {
+            "bootstrap_delta_mean": 0.00021262549804609742,
+            "bootstrap_probability_positive": 0.5285,
+            "valid_replicates": 2000
+          },
+          "nsai_class_yes": {
+            "bootstrap_delta_mean": 0.0013174625094787198,
+            "bootstrap_probability_positive": 0.833,
+            "valid_replicates": 2000
+          }
+        },
+        "requested_replicates": 2000,
+        "skipped_replicates": 0,
+        "valid_replicates": 2000
+      },
+      {
+        "bootstrap_ci95_high": 0.0025916364124749197,
+        "bootstrap_ci95_low": -0.004001506938711855,
+        "bootstrap_delta_mean": -0.0007043299825564568,
+        "bootstrap_delta_sd": 0.0017149455585879648,
+        "bootstrap_probability_delta_gt_zero_not_posterior": 0.3425,
+        "candidate": "M18_WORST_ENV_RANK_TRANSFER",
+        "comparator": "CTRL_UNIFORM_RANK_TRANSFER",
+        "delta_definition": "equal-domain macro-average target C-index candidate minus comparator",
+        "per_domain_bootstrap": {
+          "age_70_or_older": {
+            "bootstrap_delta_mean": 0.0003362098079041349,
+            "bootstrap_probability_positive": 0.553,
+            "valid_replicates": 2000
+          },
+          "age_under_70": {
+            "bootstrap_delta_mean": 0.0002417901071120502,
+            "bootstrap_probability_positive": 0.5535,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_0_1": {
+            "bootstrap_delta_mean": 0.00043789031349388496,
+            "bootstrap_probability_positive": 0.6295,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_2_4": {
+            "bootstrap_delta_mean": -0.01218711416964977,
+            "bootstrap_probability_positive": 0.127,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_high": {
+            "bootstrap_delta_mean": -0.0004997866616765557,
+            "bootstrap_probability_positive": 0.438,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_low": {
+            "bootstrap_delta_mean": 0.0005138499892966701,
+            "bootstrap_probability_positive": 0.623,
+            "valid_replicates": 2000
+          },
+          "initial_stage_IV": {
+            "bootstrap_delta_mean": 0.002172137822347384,
+            "bootstrap_probability_positive": 0.7795,
+            "valid_replicates": 2000
+          },
+          "initial_stage_below_IV": {
+            "bootstrap_delta_mean": 0.00019100288316958508,
+            "bootstrap_probability_positive": 0.543,
+            "valid_replicates": 2000
+          },
+          "nsai_class_no": {
+            "bootstrap_delta_mean": 0.0009017109505837183,
+            "bootstrap_probability_positive": 0.6185,
+            "valid_replicates": 2000
+          },
+          "nsai_class_yes": {
+            "bootstrap_delta_mean": 0.0008490091318543337,
+            "bootstrap_probability_positive": 0.7285,
+            "valid_replicates": 2000
+          }
+        },
+        "requested_replicates": 2000,
+        "skipped_replicates": 0,
+        "valid_replicates": 2000
+      },
+      {
+        "bootstrap_ci95_high": 0.001738231907672402,
+        "bootstrap_ci95_low": -0.0019298524010597673,
+        "bootstrap_delta_mean": 8.409325496107012e-06,
+        "bootstrap_delta_sd": 0.0009191269841231462,
+        "bootstrap_probability_delta_gt_zero_not_posterior": 0.5085,
+        "candidate": "M18_K03_BALANCED_COMPONENT_C",
+        "comparator": "REF_K03",
+        "delta_definition": "equal-domain macro-average target C-index candidate minus comparator",
+        "per_domain_bootstrap": {
+          "age_70_or_older": {
+            "bootstrap_delta_mean": -0.0004822719251620502,
+            "bootstrap_probability_positive": 0.37,
+            "valid_replicates": 2000
+          },
+          "age_under_70": {
+            "bootstrap_delta_mean": 0.0001000462613665833,
+            "bootstrap_probability_positive": 0.549,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_0_1": {
+            "bootstrap_delta_mean": 0.0005438689045407803,
+            "bootstrap_probability_positive": 0.796,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_2_4": {
+            "bootstrap_delta_mean": -0.0013105179137225154,
+            "bootstrap_probability_positive": 0.4095,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_high": {
+            "bootstrap_delta_mean": 0.0006730273572435106,
+            "bootstrap_probability_positive": 0.6425,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_low": {
+            "bootstrap_delta_mean": 0.0003639686403744524,
+            "bootstrap_probability_positive": 0.6695,
+            "valid_replicates": 2000
+          },
+          "initial_stage_IV": {
+            "bootstrap_delta_mean": 0.0009339370172346578,
+            "bootstrap_probability_positive": 0.7185,
+            "valid_replicates": 2000
+          },
+          "initial_stage_below_IV": {
+            "bootstrap_delta_mean": 1.4417965511254183e-05,
+            "bootstrap_probability_positive": 0.5265,
+            "valid_replicates": 2000
+          },
+          "nsai_class_no": {
+            "bootstrap_delta_mean": -0.0008174918232736871,
+            "bootstrap_probability_positive": 0.34,
+            "valid_replicates": 2000
+          },
+          "nsai_class_yes": {
+            "bootstrap_delta_mean": 6.51087708480696e-05,
+            "bootstrap_probability_positive": 0.5315,
+            "valid_replicates": 2000
+          }
+        },
+        "requested_replicates": 2000,
+        "skipped_replicates": 0,
+        "valid_replicates": 2000
+      },
+      {
+        "bootstrap_ci95_high": 0.0012331163922708705,
+        "bootstrap_ci95_low": -0.002186524620408456,
+        "bootstrap_delta_mean": -0.0003637488920053249,
+        "bootstrap_delta_sd": 0.0008681130614535213,
+        "bootstrap_probability_delta_gt_zero_not_posterior": 0.3305,
+        "candidate": "M18_K03_WORST_ENV_COMPONENT_C",
+        "comparator": "REF_K03",
+        "delta_definition": "equal-domain macro-average target C-index candidate minus comparator",
+        "per_domain_bootstrap": {
+          "age_70_or_older": {
+            "bootstrap_delta_mean": -0.0008590071233792975,
+            "bootstrap_probability_positive": 0.277,
+            "valid_replicates": 2000
+          },
+          "age_under_70": {
+            "bootstrap_delta_mean": 4.51408463089078e-05,
+            "bootstrap_probability_positive": 0.522,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_0_1": {
+            "bootstrap_delta_mean": 0.00012204024238650158,
+            "bootstrap_probability_positive": 0.572,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_2_4": {
+            "bootstrap_delta_mean": -0.0030160275684847655,
+            "bootstrap_probability_positive": 0.262,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_high": {
+            "bootstrap_delta_mean": 0.0003523915058655229,
+            "bootstrap_probability_positive": 0.5755,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_low": {
+            "bootstrap_delta_mean": 0.00029609206900808784,
+            "bootstrap_probability_positive": 0.6435,
+            "valid_replicates": 2000
+          },
+          "initial_stage_IV": {
+            "bootstrap_delta_mean": 0.0009299131367554705,
+            "bootstrap_probability_positive": 0.72,
+            "valid_replicates": 2000
+          },
+          "initial_stage_below_IV": {
+            "bootstrap_delta_mean": -0.00017696604362045076,
+            "bootstrap_probability_positive": 0.4235,
+            "valid_replicates": 2000
+          },
+          "nsai_class_no": {
+            "bootstrap_delta_mean": -0.0012741620541757228,
+            "bootstrap_probability_positive": 0.2625,
+            "valid_replicates": 2000
+          },
+          "nsai_class_yes": {
+            "bootstrap_delta_mean": -5.69039307175066e-05,
+            "bootstrap_probability_positive": 0.4585,
+            "valid_replicates": 2000
+          }
+        },
+        "requested_replicates": 2000,
+        "skipped_replicates": 0,
+        "valid_replicates": 2000
+      },
+      {
+        "bootstrap_ci95_high": -0.009459990257301798,
+        "bootstrap_ci95_low": -0.03910740233231745,
+        "bootstrap_delta_mean": -0.024766129823376167,
+        "bootstrap_delta_sd": 0.0076451439691688034,
+        "bootstrap_probability_delta_gt_zero_not_posterior": 0.0005,
+        "candidate": "M18_BALANCED_RANK_TRANSFER",
+        "comparator": "REF_K03",
+        "delta_definition": "equal-domain macro-average target C-index candidate minus comparator",
+        "per_domain_bootstrap": {
+          "age_70_or_older": {
+            "bootstrap_delta_mean": -0.011839851361779395,
+            "bootstrap_probability_positive": 0.1795,
+            "valid_replicates": 2000
+          },
+          "age_under_70": {
+            "bootstrap_delta_mean": -0.0257000400695055,
+            "bootstrap_probability_positive": 0.002,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_0_1": {
+            "bootstrap_delta_mean": -0.021703752285042646,
+            "bootstrap_probability_positive": 0.0015,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_2_4": {
+            "bootstrap_delta_mean": -0.06385034370390251,
+            "bootstrap_probability_positive": 0.023,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_high": {
+            "bootstrap_delta_mean": -0.019453046148210276,
+            "bootstrap_probability_positive": 0.0595,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_low": {
+            "bootstrap_delta_mean": -0.02409972742011081,
+            "bootstrap_probability_positive": 0.0035,
+            "valid_replicates": 2000
+          },
+          "initial_stage_IV": {
+            "bootstrap_delta_mean": -0.032427423227361175,
+            "bootstrap_probability_positive": 0.0165,
+            "valid_replicates": 2000
+          },
+          "initial_stage_below_IV": {
+            "bootstrap_delta_mean": -0.01755455587432395,
+            "bootstrap_probability_positive": 0.0225,
+            "valid_replicates": 2000
+          },
+          "nsai_class_no": {
+            "bootstrap_delta_mean": -0.005302407133207027,
+            "bootstrap_probability_positive": 0.3615,
+            "valid_replicates": 2000
+          },
+          "nsai_class_yes": {
+            "bootstrap_delta_mean": -0.025730151010318402,
+            "bootstrap_probability_positive": 0.0005,
+            "valid_replicates": 2000
+          }
+        },
+        "requested_replicates": 2000,
+        "skipped_replicates": 0,
+        "valid_replicates": 2000
+      },
+      {
+        "bootstrap_ci95_high": -0.009393003166943656,
+        "bootstrap_ci95_low": -0.03930876922665929,
+        "bootstrap_delta_mean": -0.024649604608948026,
+        "bootstrap_delta_sd": 0.007650715029568725,
+        "bootstrap_probability_delta_gt_zero_not_posterior": 0.0005,
+        "candidate": "M18_WORST_ENV_RANK_TRANSFER",
+        "comparator": "REF_K03",
+        "delta_definition": "equal-domain macro-average target C-index candidate minus comparator",
+        "per_domain_bootstrap": {
+          "age_70_or_older": {
+            "bootstrap_delta_mean": -0.010806400447311045,
+            "bootstrap_probability_positive": 0.202,
+            "valid_replicates": 2000
+          },
+          "age_under_70": {
+            "bootstrap_delta_mean": -0.02609894581544146,
+            "bootstrap_probability_positive": 0.0015,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_0_1": {
+            "bootstrap_delta_mean": -0.02215609450862051,
+            "bootstrap_probability_positive": 0.0015,
+            "valid_replicates": 2000
+          },
+          "baseline_ecog_2_4": {
+            "bootstrap_delta_mean": -0.06391794399183016,
+            "bootstrap_probability_positive": 0.0195,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_high": {
+            "bootstrap_delta_mean": -0.018505788286714196,
+            "bootstrap_probability_positive": 0.065,
+            "valid_replicates": 2000
+          },
+          "histologic_grade_low": {
+            "bootstrap_delta_mean": -0.02420513328253924,
+            "bootstrap_probability_positive": 0.0035,
+            "valid_replicates": 2000
+          },
+          "initial_stage_IV": {
+            "bootstrap_delta_mean": -0.03206172951165189,
+            "bootstrap_probability_positive": 0.018,
+            "valid_replicates": 2000
+          },
+          "initial_stage_below_IV": {
+            "bootstrap_delta_mean": -0.017932084176759563,
+            "bootstrap_probability_positive": 0.022,
+            "valid_replicates": 2000
+          },
+          "nsai_class_no": {
+            "bootstrap_delta_mean": -0.004613321680669406,
+            "bootstrap_probability_positive": 0.3815,
+            "valid_replicates": 2000
+          },
+          "nsai_class_yes": {
+            "bootstrap_delta_mean": -0.026198604387942786,
+            "bootstrap_probability_positive": 0.0005,
+            "valid_replicates": 2000
+          }
+        },
+        "requested_replicates": 2000,
+        "skipped_replicates": 0,
+        "valid_replicates": 2000
+      }
+    ],
+    "domain_count": 10,
+    "domains": [
+      "age_70_or_older",
+      "age_under_70",
+      "baseline_ecog_0_1",
+      "baseline_ecog_2_4",
+      "histologic_grade_high",
+      "histologic_grade_low",
+      "initial_stage_IV",
+      "initial_stage_below_IV",
+      "nsai_class_no",
+      "nsai_class_yes"
+    ],
+    "method": "paired patient-level stratified bootstrap with common weights; weighted comparable-pair C-index; fixed predictions; no refitting",
+    "models": {
+      "CTRL_UNIFORM_RANK_TRANSFER": {
+        "bootstrap_macro_ci95_high": 0.6500070696966884,
+        "bootstrap_macro_ci95_low": 0.6008757357219513,
+        "bootstrap_macro_mean": 0.6261657953048607,
+        "bootstrap_macro_sd": 0.012928787870469912,
+        "requested_replicates": 2000,
+        "valid_macro_replicates": 2000
+      },
+      "M18_BALANCED_RANK_TRANSFER": {
+        "bootstrap_macro_ci95_high": 0.6491312165352867,
+        "bootstrap_macro_ci95_low": 0.6001980602660647,
+        "bootstrap_macro_mean": 0.6253449401078761,
+        "bootstrap_macro_sd": 0.012897665965858547,
+        "requested_replicates": 2000,
+        "valid_macro_replicates": 2000
+      },
+      "M18_K03_BALANCED_COMPONENT_C": {
+        "bootstrap_macro_ci95_high": 0.6738269310569789,
+        "bootstrap_macro_ci95_low": 0.6248578315488862,
+        "bootstrap_macro_mean": 0.6501194792567483,
+        "bootstrap_macro_sd": 0.012591017489760666,
+        "requested_replicates": 2000,
+        "valid_macro_replicates": 2000
+      },
+      "M18_K03_WORST_ENV_COMPONENT_C": {
+        "bootstrap_macro_ci95_high": 0.6732363511425568,
+        "bootstrap_macro_ci95_low": 0.6245454543450935,
+        "bootstrap_macro_mean": 0.6497473210392469,
+        "bootstrap_macro_sd": 0.012554100654343448,
+        "requested_replicates": 2000,
+        "valid_macro_replicates": 2000
+      },
+      "M18_WORST_ENV_RANK_TRANSFER": {
+        "bootstrap_macro_ci95_high": 0.6491662460061298,
+        "bootstrap_macro_ci95_low": 0.6000997310057182,
+        "bootstrap_macro_mean": 0.6254614653223042,
+        "bootstrap_macro_sd": 0.01291481830948039,
+        "requested_replicates": 2000,
+        "valid_macro_replicates": 2000
+      },
+      "REF_K03": {
+        "bootstrap_macro_ci95_high": 0.6737209909383843,
+        "bootstrap_macro_ci95_low": 0.6249158929426408,
+        "bootstrap_macro_mean": 0.6501110699312522,
+        "bootstrap_macro_sd": 0.012568427808629615,
+        "requested_replicates": 2000,
+        "valid_macro_replicates": 2000
+      }
+    },
+    "note": "Bootstrap frequencies are not posterior probabilities; replicates with degenerate and missing domain evidence are recorded by valid counts.",
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "strata": "accepted M3 event-status x observed-time-stratum labels"
+  },
+  "milestone": "M18C",
+  "schema_version": "m18-paired-comparisons-v1"
+}

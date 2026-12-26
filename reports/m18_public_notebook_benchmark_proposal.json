@@ -1,0 +1,225 @@
+{
+  "authorization_required": [
+    "Architect review of this complete specification",
+    "Separate Owner authorization before any execution",
+    "No benchmark execution, model fitting or evaluation performed in M18D"
+  ],
+  "clean_architecture_specification": {
+    "excluded_components_and_procedures": [
+      "All leaderboard-derived weights, public score lists, board order constraints, sent weight vectors, registry pull/probe constants and live test-cohort GP/SLSQP solver.",
+      "All inferred masked identifier mappings and derived clinical products from MetALOC/RECSTATUS/PTMEDNAM semantic guesses.",
+      "Test-cohort percentile rank features, transductive rank normalization and hidden-test-cohort correlation adaptation.",
+      "Runtime package installation, TabPFN v2 weights/wheels, SurvivalPFN re-run, unqualified external checkpoints, external patient data.",
+      "Broad try/except fallback exporting reduced models without explicit fail-closed stop; any hidden-score inference.",
+      "STUDYTYPE predictor or trial-specific weight optimization in local registry development."
+    ],
+    "feature_views": [
+      {
+        "allowed": true,
+        "source": "Accepted M5 clinical_baseline + ecog raw features (30 features); train-only clinical_value_focused preprocessing",
+        "view_id": "COMPACT_ACCEPTED"
+      },
+      {
+        "allowed": true,
+        "source": "Accepted M5 F_SHARED_TRANSFER_V2 (146 raw features); acquisition_restricted=True; train-only clinical_value_focused preprocessing",
+        "view_id": "TRANSFER_ACCEPTED"
+      },
+      {
+        "allowed": "Requires explicit predeclared fixed list before any execution",
+        "source": "Fixed documented M5/M8C4 harmonized temporal features only if predeclared; no new inferred composite semantics and no masked code mappings",
+        "view_id": "LANDMARK_TRAJECTORY_ACCEPTED"
+      }
+    ],
+    "inspiration_only": "Independent implementation of general methodological interactions; no notebook code, constants, weights, leaderboard data or inferred semantic mappings copied.",
+    "integrated_candidates_predeclared": [
+      {
+        "candidate_id": "M18D_CLEAN_EQ_K03",
+        "definition": "Predeclared control: exact accepted equal-weight K03 ensemble reference.",
+        "role": "reference"
+      },
+      {
+        "candidate_id": "M18D_CLEAN_MULTIFAMILY_EQUAL",
+        "definition": "Fixed equal-weight within-study rank average of clean standalone models BM_XGB_AFT, BM_XGB_COX, BM_LINEAR_RANK, BM_KERNEL_RANK, BM_INTERVAL_HAZARD and BM_LOG_TARGET_XGB (weights fixed a priori, no optimization).",
+        "role": "candidate"
+      },
+      {
+        "candidate_id": "M18D_CLEAN_TREE_PLUS_RANK",
+        "definition": "Fixed equal-weight average of BM_XGB_AFT/BM_XGB_COX/BM_LINEAR_RANK/BM_KERNEL_RANK only, isolating tree+linear/kernel interaction without added hazards/log-target.",
+        "role": "candidate"
+      },
+      {
+        "candidate_id": "M18D_CLEAN_HAZARD_PLUS_K03",
+        "definition": "Fixed 2/3 K03 + 1/3 BM_INTERVAL_HAZARD normalized rank average, matching accepted fixed-complementary-ensemble style.",
+        "role": "candidate"
+      },
+      {
+        "candidate_id": "M18D_CLEAN_LOGTARGET_PLUS_K03",
+        "definition": "Fixed 2/3 K03 + 1/3 BM_LOG_TARGET_XGB normalized rank average.",
+        "role": "candidate"
+      },
+      {
+        "candidate_id": "M18D_CLEAN_VIEW_OMISSION_MULTIFAMILY",
+        "definition": "Predeclared fixed multi-view inference averaging clean multifamily predictions across clean view plus deterministic omission views (fixed equal weights), only if Architect approves view definitions before execution.",
+        "role": "candidate"
+      }
+    ],
+    "matched_controls": [
+      {
+        "candidate_component": "BM_KERNEL_RANK",
+        "isolates": "kernel nonlinearity vs preprocessing",
+        "matched_control": "linear ranker with standard preprocessing and linear ranker with rank-Gaussian preprocessing (no kernel)"
+      },
+      {
+        "candidate_component": "BM_INTERVAL_HAZARD",
+        "isolates": "weighting/hazard formulation",
+        "matched_control": "unweighted horizon classifier and accepted multi-horizon comparator where available"
+      },
+      {
+        "candidate_component": "BM_LOG_TARGET_XGB",
+        "isolates": "pseudo-target choice",
+        "matched_control": "accepted pseudo-RMST/martingale XGBoost comparator where reproducible"
+      },
+      {
+        "candidate_component": "M18D_CLEAN_MULTIFAMILY_EQUAL",
+        "isolates": "adding hazard and log-target families",
+        "matched_control": "each standalone family and M18D_CLEAN_TREE_PLUS_RANK"
+      },
+      {
+        "candidate_component": "M18D_CLEAN_HAZARD_PLUS_K03",
+        "isolates": "complementary ensemble effect",
+        "matched_control": "REF_K03 and BM_INTERVAL_HAZARD standalone"
+      },
+      {
+        "candidate_component": "M18D_CLEAN_LOGTARGET_PLUS_K03",
+        "isolates": "complementary ensemble effect",
+        "matched_control": "REF_K03 and BM_LOG_TARGET_XGB standalone"
+      }
+    ],
+    "model_families": [
+      {
+        "family_id": "BM_XGB_AFT",
+        "implementation": "Accepted K02 fixed XGBoost AFT on compact representation (must reproduce accepted K02 component behavior as sanity anchor).",
+        "matched_control_role": "control_and_component"
+      },
+      {
+        "family_id": "BM_XGB_COX",
+        "implementation": "Accepted K03 component B fixed XGBoost Cox on compact representation.",
+        "matched_control_role": "control_and_component"
+      },
+      {
+        "family_id": "BM_LINEAR_RANK",
+        "implementation": "Accepted K03 component C linear pairwise ranking on F_SHARED_TRANSFER_V2 (l2=1.0, max_iter=400).",
+        "matched_control_role": "control_and_component"
+      },
+      {
+        "family_id": "BM_KERNEL_RANK",
+        "implementation": "Clean polynomial/RBF pairwise ranking with training-only rank-Gaussian preprocessing following accepted M16.2 patterns; fixed predeclared kernel and L2.",
+        "matched_control_role": "component_with_rank_gaussian_control"
+      },
+      {
+        "family_id": "BM_INTERVAL_HAZARD",
+        "implementation": "Clean independent discrete-time interval-hazard model using permitted XGBoost binary:logistic across fixed accepted intervals/horizons, training-only censoring-aware sample weights; no CatBoost and no new feature semantics.",
+        "matched_control_role": "component_with_unweighted_horizon_control"
+      },
+      {
+        "family_id": "BM_LOG_TARGET_XGB",
+        "implementation": "Clean conditional-KM log-time pseudo-target XGBoost regressor on compact representation with training-only target construction.",
+        "matched_control_role": "component_with_alternative_target_control"
+      }
+    ]
+  },
+  "data_and_validation_contract": {
+    "all_normalization_references_fitted_on_outer_training_predictions_only": true,
+    "all_preprocessing_fitted_on_outer_training_only": true,
+    "confirmation_partition_never_reopened_or_rescored": true,
+    "development_partition_only": true,
+    "development_patients": 974,
+    "feature_days_all_le_99_and_no_post_day99_features": true,
+    "frozen_m3_folds": 15,
+    "hidden_test_never_accessed": true,
+    "no_inferred_masked_identifier_mappings": true,
+    "no_leaderboard_probing_or_public_score_feedback": true,
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "studietype_never_predictor_or_routing_in_local_registry_experiment": true
+  },
+  "dependency_contract": {
+    "allowed_runtime_packages": [
+      "python_stdlib",
+      "numpy",
+      "pandas",
+      "scipy",
+      "xgboost"
+    ],
+    "blocked_or_deferred": {
+      "astroid_leaderboard_solver_and_public_score_weights": "permanently excluded",
+      "catboost_survivalaft_and_classifiers": "deferred pending separate Owner dependency authorization and isolated environment contract; not silently substituted",
+      "survivalpfn": "not included in clean benchmark (M8A/M8B negative and external asset); no re-run without new hypothesis",
+      "tabpfn_v2": "BLOCKED_PENDING_APPROVAL (Prior Labs License; not acquired/executed)"
+    },
+    "cpu_only": true,
+    "kaggle_install_dependencies": [],
+    "native_runtime_policy": "Follows ADR-057/ADR-058: preserve native libraries, empty Install dependencies, no runtime installs.",
+    "no_external_checkpoints_weights_or_downloads": true,
+    "no_gpu_or_cuda": true,
+    "no_runtime_pip_or_package_replacement": true
+  },
+  "excluded_ranking_list_confirmed": [
+    "hidden_score_inference",
+    "leaderboard_optimized_constants",
+    "unsupported_masked_code_interpretations",
+    "validation_fitted_preprocessing",
+    "runtime_package_installations",
+    "unqualified_model_checkpoints",
+    "prohibited_or_unverifiable_data_sources",
+    "transductive_test_cohort_solvers"
+  ],
+  "limitations": [
+    "Proposal only; no component of this benchmark has been implemented or executed in M18D.",
+    "No claim that notebook-inspired interactions will improve performance; prior related campaigns were negative.",
+    "No clinical-trial performance estimate is possible from local registry data."
+  ],
+  "milestone": "M18D",
+  "proposed_evaluation_protocol_if_authorized": {
+    "fail_closed": true,
+    "folds": "all 15 frozen M3 outer folds; no Stage B repeat-2027-only elimination gate",
+    "no_automatic_promotion": true,
+    "primary_metrics": [
+      "clean primary repeated registry C-index",
+      "equal-domain macro-average C-index across eligible M8B/M8C clinical domains",
+      "worst eligible domain C-index and paired domain deltas vs K03",
+      "all 13 frozen robustness, 7 schedule and 6 M12C feature-block stresses on clean-fitted state"
+    ],
+    "resource_budget_proposed": "CPU-only; measured first-fold probe before scaling; initial wall budget <= 90 minutes; target peak memory < 2 GiB; persist checksum-verified checkpoints incrementally under ignored artifacts/m18d_benchmark/ and resume safely.",
+    "routes": {
+      "Route_A_general_discrimination": "clean delta vs K03 >= +0.003 with accepted robustness/schedule guardrails (same guardrails as M18C Route A)",
+      "Route_B_population_shift_robustness": "macro-domain delta >= +0.003, worst-domain delta >= +0.005, clean delta >= -0.005, mean frozen/schedule deltas >= -0.002, non-concentration criteria"
+    },
+    "stop_conditions": [
+      "M18D_BENCHMARK_BLOCKED_INTEGRITY_OR_PROTOCOL",
+      "M18D_BENCHMARK_PARTIAL_RESUMABLE",
+      "M18D_BENCHMARK_NO_QUALIFIED_CANDIDATE",
+      "M18D_BENCHMARK_CANDIDATE_QUALIFIED_PENDING_REVIEW"
+    ],
+    "uncertainty": "Paired patient-level stratified bootstrap B=2000 seed=3201 fixed OOF common weights; frequencies not posterior probabilities; domain macro bootstrap too."
+  },
+  "research_question": "Does a clean, independently implemented integrated architecture inspired by the public notebook's legitimate multi-family/multi-view rank-averaging interactions improve registry-wide or population-shift survival ranking versus predeclared matched controls under the project's leakage-free frozen protocol?",
+  "schema_version": "m18-public-notebook-benchmark-proposal-v1",
+  "smoke_and_verification_requirements_if_authorized": [
+    "Unit tests for every clean component objective, gradient, comparable-pair semantics, training-only preprocessing and deterministic row order.",
+    "Exact reproduction checks for anchor components (accepted K02 XGB AFT, K03 component B/C) before new candidate scoring.",
+    "Validation mutation isolation, no-validation-in-preprocessing, no-post-Day99 features, no masked code mappings, no runtime installation, empty dependency contract.",
+    "Checkpoint checksum and resume verification; no benchmark result may be reported until all 15 folds complete."
+  ],
+  "source_integrity_requirement": {
+    "expected_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "filename": "day-99-a-second-opinion-beyond-0-73.ipynb",
+    "must_not_execute_third_party_notebook": true,
+    "prior_static_audit": "reports/m18d_static_methodology_audit.json"
+  },
+  "source_not_available_enum_not_triggered": "M18D_SOURCE_NOT_AVAILABLE_OWNER_ACTION_REQUIRED",
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED"
+}
