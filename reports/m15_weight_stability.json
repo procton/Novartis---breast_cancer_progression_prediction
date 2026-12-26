@@ -1,0 +1,615 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "7fc371aca1854967b2d19f9d4d6f4cf38b7995ebb9829e546100dc61950e3b32",
+  "date": "2026-12-27",
+  "interpretation": "Weights are fitted independently per outer fold using outer-training cross-fitted component scores only; cross-fold variation is reported descriptively and no weight tuning or selection is performed.",
+  "milestone": "M15",
+  "schema_version": "m15-report-v1",
+  "stage": "Learned weight stability across nested outer folds",
+  "stage_c1": {
+    "aggregate_only_no_patient_identifiers": true,
+    "config_sha256": "7fc371aca1854967b2d19f9d4d6f4cf38b7995ebb9829e546100dc61950e3b32",
+    "date": "2026-12-27",
+    "folds": [
+      "2027:0",
+      "2027:1",
+      "2027:2",
+      "2027:3",
+      "2027:4"
+    ],
+    "interpretation": "Weights are learned independently per outer fold from cross-fitted outer-training component scores only; stability reports across folds are descriptive and do not trigger tuning or weight selection.",
+    "learned_candidates": {
+      "M15_CONDITIONAL_ROBUST_STACK": {
+        "all_optimizations_converged": true,
+        "candidate_id": "M15_CONDITIONAL_ROBUST_STACK",
+        "conditional": true,
+        "conditional_fallback_clean_row_count_by_fold": [
+          20,
+          24,
+          22,
+          28,
+          25
+        ],
+        "conditional_profile_difference_max_abs": {
+          "max": 0.18667618847240894,
+          "mean": 0.1039768518069549,
+          "min": 0.015283036180532228
+        },
+        "folds_evaluated": 5,
+        "objective_value_range": {
+          "max": 1.0619196623834162,
+          "min": 1.0111684902142832
+        },
+        "optimizer_records_by_fold": [
+          {
+            "final_objective": 1.0111684902142832,
+            "interior_coordinate_gradient_spread_max": 6.943908216205941e-07,
+            "iterations": 11,
+            "n_comparable_pairs": 193908,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0619196623834162,
+            "interior_coordinate_gradient_spread_max": 2.4273201432167824e-07,
+            "iterations": 10,
+            "n_comparable_pairs": 195857,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0579057060235812,
+            "interior_coordinate_gradient_spread_max": 1.1591714083047933e-07,
+            "iterations": 11,
+            "n_comparable_pairs": 196961,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0587959248632253,
+            "interior_coordinate_gradient_spread_max": 4.550348012832828e-07,
+            "iterations": 12,
+            "n_comparable_pairs": 197535,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0198242936830653,
+            "interior_coordinate_gradient_spread_max": 2.004258208287979e-07,
+            "iterations": 12,
+            "n_comparable_pairs": 197719,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          }
+        ],
+        "stage_scope": "Stage C1 repeat-2027 five folds",
+        "weight_bounds": {
+          "all_within_predeclared_bounds": true,
+          "max": 0.5,
+          "min": 0.1712196513312846
+        },
+        "weight_sum_stats": {
+          "all_close_to_one": true,
+          "max": 1.0,
+          "min": 1.0
+        },
+        "weights_by_profile_component": {
+          "profile_0": {
+            "component_a_aft_ecog": {
+              "max": 0.3287803486687154,
+              "mean": 0.2909083968359507,
+              "min": 0.24576935962495708,
+              "sd_ddof1": 0.036196710560183976,
+              "values_by_fold": [
+                0.3287803486687154,
+                0.24576935962495708,
+                0.3034638648908561,
+                0.2600032188569538,
+                0.3165251921382713
+              ]
+            },
+            "component_b_xgbcox_ecog": {
+              "max": 0.3334471925116998,
+              "mean": 0.25769202305541644,
+              "min": 0.1712196513312846,
+              "sd_ddof1": 0.07158183507833966,
+              "values_by_fold": [
+                0.1712196513312846,
+                0.3302020285430672,
+                0.21929083893420662,
+                0.3334471925116998,
+                0.2343004039568239
+              ]
+            },
+            "component_c_rank_transfer": {
+              "max": 0.5,
+              "mean": 0.4513995801086329,
+              "min": 0.40654958863134644,
+              "sd_ddof1": 0.03806456653388193,
+              "values_by_fold": [
+                0.5,
+                0.42402861183197577,
+                0.4772452961749374,
+                0.40654958863134644,
+                0.4491744039049049
+              ]
+            }
+          },
+          "profile_1": {
+            "component_a_aft_ecog": {
+              "max": 0.3347009954147572,
+              "mean": 0.2736182921297983,
+              "min": 0.2372069867698597,
+              "sd_ddof1": 0.03775482930510429,
+              "values_by_fold": [
+                0.2631364171927851,
+                0.2372069867698597,
+                0.28125933331682396,
+                0.2517877279547656,
+                0.3347009954147572
+              ]
+            },
+            "component_b_xgbcox_ecog": {
+              "max": 0.3886591574202637,
+              "mean": 0.3580337142070741,
+              "min": 0.3454850647235994,
+              "sd_ddof1": 0.017730867486574885,
+              "values_by_fold": [
+                0.35789583980369355,
+                0.3454850647235994,
+                0.34984746868864375,
+                0.3886591574202637,
+                0.3482810403991702
+              ]
+            },
+            "component_c_rank_transfer": {
+              "max": 0.4173079485065409,
+              "mean": 0.3683479936631276,
+              "min": 0.3170179641860726,
+              "sd_ddof1": 0.036132656024350035,
+              "values_by_fold": [
+                0.37896774300352143,
+                0.4173079485065409,
+                0.3688931979945323,
+                0.35955311462497075,
+                0.3170179641860726
+              ]
+            }
+          }
+        }
+      },
+      "M15_CONDITIONAL_STACK": {
+        "all_optimizations_converged": true,
+        "candidate_id": "M15_CONDITIONAL_STACK",
+        "conditional": true,
+        "conditional_fallback_clean_row_count_by_fold": [
+          20,
+          24,
+          22,
+          28,
+          25
+        ],
+        "conditional_profile_difference_max_abs": {
+          "max": 0.2068160693746602,
+          "mean": 0.11686779141816905,
+          "min": 0.019204232230763563
+        },
+        "folds_evaluated": 5,
+        "objective_value_range": {
+          "max": 1.0673876623576426,
+          "min": 1.0136710212319238
+        },
+        "optimizer_records_by_fold": [
+          {
+            "final_objective": 1.0136710212319238,
+            "interior_coordinate_gradient_spread_max": 4.332869760759195e-07,
+            "iterations": 11,
+            "n_comparable_pairs": 193908,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0673876623576426,
+            "interior_coordinate_gradient_spread_max": 3.9686938685390416e-07,
+            "iterations": 11,
+            "n_comparable_pairs": 195857,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0618145230024534,
+            "interior_coordinate_gradient_spread_max": 9.975264975148335e-08,
+            "iterations": 11,
+            "n_comparable_pairs": 196961,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0592243612033365,
+            "interior_coordinate_gradient_spread_max": 8.142204682703991e-07,
+            "iterations": 12,
+            "n_comparable_pairs": 197535,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0206603644444099,
+            "interior_coordinate_gradient_spread_max": 4.4899779549911756e-07,
+            "iterations": 11,
+            "n_comparable_pairs": 197719,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          }
+        ],
+        "stage_scope": "Stage C1 repeat-2027 five folds",
+        "weight_bounds": {
+          "all_within_predeclared_bounds": true,
+          "max": 0.5,
+          "min": 0.1701998974116574
+        },
+        "weight_sum_stats": {
+          "all_close_to_one": true,
+          "max": 1.0,
+          "min": 1.0
+        },
+        "weights_by_profile_component": {
+          "profile_0": {
+            "component_a_aft_ecog": {
+              "max": 0.3298001025883426,
+              "mean": 0.29000672306758424,
+              "min": 0.24408868055440527,
+              "sd_ddof1": 0.038556481754950495,
+              "values_by_fold": [
+                0.3298001025883426,
+                0.24408868055440527,
+                0.30291270454310953,
+                0.25448452199154425,
+                0.3187476056605194
+              ]
+            },
+            "component_b_xgbcox_ecog": {
+              "max": 0.34072971919245926,
+              "mean": 0.26165550041772095,
+              "min": 0.1701998974116574,
+              "sd_ddof1": 0.07421412956386793,
+              "values_by_fold": [
+                0.1701998974116574,
+                0.335095786221885,
+                0.22227962656843825,
+                0.34072971919245926,
+                0.23997247269416497
+              ]
+            },
+            "component_c_rank_transfer": {
+              "max": 0.5,
+              "mean": 0.44833777651469486,
+              "min": 0.4047857588159965,
+              "sd_ddof1": 0.038966992360448635,
+              "values_by_fold": [
+                0.5,
+                0.4208155332237097,
+                0.4748076688884523,
+                0.4047857588159965,
+                0.4412799216453157
+              ]
+            }
+          },
+          "profile_1": {
+            "component_a_aft_ecog": {
+              "max": 0.3377703638340663,
+              "mean": 0.2718951130514432,
+              "min": 0.2387831159750725,
+              "sd_ddof1": 0.03928982376317497,
+              "values_by_fold": [
+                0.2565893711053348,
+                0.2387831159750725,
+                0.2764358691133697,
+                0.24989684522937264,
+                0.3377703638340663
+              ]
+            },
+            "component_b_xgbcox_ecog": {
+              "max": 0.40242671255751,
+              "mean": 0.3747187402011806,
+              "min": 0.3543000184526486,
+              "sd_ddof1": 0.01757845629110701,
+              "values_by_fold": [
+                0.3770159667863176,
+                0.3543000184526486,
+                0.3701755515012993,
+                0.40242671255751,
+                0.36967545170812766
+              ]
+            },
+            "component_c_rank_transfer": {
+              "max": 0.40691686557227885,
+              "mean": 0.3533861467473762,
+              "min": 0.29255418445780607,
+              "sd_ddof1": 0.041133586330374124,
+              "values_by_fold": [
+                0.36639466210834765,
+                0.40691686557227885,
+                0.3533885793853311,
+                0.34767644221311733,
+                0.29255418445780607
+              ]
+            }
+          }
+        }
+      },
+      "M15_GLOBAL_ROBUST_STACK": {
+        "all_optimizations_converged": true,
+        "candidate_id": "M15_GLOBAL_ROBUST_STACK",
+        "conditional": false,
+        "conditional_fallback_clean_row_count_by_fold": [],
+        "conditional_profile_difference_max_abs": {
+          "max": null,
+          "mean": null,
+          "min": null
+        },
+        "folds_evaluated": 5,
+        "objective_value_range": {
+          "max": 1.0609912807175383,
+          "min": 1.016292881802765
+        },
+        "optimizer_records_by_fold": [
+          {
+            "final_objective": 1.016292881802765,
+            "interior_coordinate_gradient_spread_max": 1.783285195067208e-07,
+            "iterations": 6,
+            "n_comparable_pairs": 193908,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0609912807175383,
+            "interior_coordinate_gradient_spread_max": 3.565626238710706e-08,
+            "iterations": 9,
+            "n_comparable_pairs": 195857,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0605907702540516,
+            "interior_coordinate_gradient_spread_max": 3.7361249805023533e-07,
+            "iterations": 5,
+            "n_comparable_pairs": 196961,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0589238216691725,
+            "interior_coordinate_gradient_spread_max": 9.166043168917781e-08,
+            "iterations": 8,
+            "n_comparable_pairs": 197535,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0236619424047482,
+            "interior_coordinate_gradient_spread_max": 2.4781577878663086e-07,
+            "iterations": 8,
+            "n_comparable_pairs": 197719,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          }
+        ],
+        "stage_scope": "Stage C1 repeat-2027 five folds",
+        "weight_bounds": {
+          "all_within_predeclared_bounds": true,
+          "max": 0.46592842127909473,
+          "min": 0.21770206628156763
+        },
+        "weight_sum_stats": {
+          "all_close_to_one": true,
+          "max": 1.0,
+          "min": 1.0
+        },
+        "weights_by_profile_component": {
+          "profile_0": {
+            "component_a_aft_ecog": {
+              "max": 0.33148177639885246,
+              "mean": 0.2708867120363602,
+              "min": 0.21770206628156763,
+              "sd_ddof1": 0.0452293845207176,
+              "values_by_fold": [
+                0.2822047820052026,
+                0.21770206628156763,
+                0.28778026351747854,
+                0.23526467197869994,
+                0.33148177639885246
+              ]
+            },
+            "component_b_xgbcox_ecog": {
+              "max": 0.3746494214761008,
+              "mean": 0.30507749794363004,
+              "min": 0.2518667967157027,
+              "sd_ddof1": 0.05427991425311683,
+              "values_by_fold": [
+                0.2518667967157027,
+                0.35140778739825596,
+                0.2727326044727444,
+                0.3746494214761008,
+                0.2747308796553463
+              ]
+            },
+            "component_c_rank_transfer": {
+              "max": 0.46592842127909473,
+              "mean": 0.4240357900200098,
+              "min": 0.3900859065451993,
+              "sd_ddof1": 0.03204793987622899,
+              "values_by_fold": [
+                0.46592842127909473,
+                0.4308901463201764,
+                0.43948713200977707,
+                0.3900859065451993,
+                0.3937873439458012
+              ]
+            }
+          }
+        }
+      },
+      "M15_GLOBAL_STACK": {
+        "all_optimizations_converged": true,
+        "candidate_id": "M15_GLOBAL_STACK",
+        "conditional": false,
+        "conditional_fallback_clean_row_count_by_fold": [],
+        "conditional_profile_difference_max_abs": {
+          "max": null,
+          "mean": null,
+          "min": null
+        },
+        "folds_evaluated": 5,
+        "objective_value_range": {
+          "max": 1.0665457615594105,
+          "min": 1.0206521873302739
+        },
+        "optimizer_records_by_fold": [
+          {
+            "final_objective": 1.0206521873302739,
+            "interior_coordinate_gradient_spread_max": 3.7788969509122694e-08,
+            "iterations": 7,
+            "n_comparable_pairs": 193908,
+            "outer_fold": 0,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0665457615594105,
+            "interior_coordinate_gradient_spread_max": 4.80610350406252e-08,
+            "iterations": 9,
+            "n_comparable_pairs": 195857,
+            "outer_fold": 1,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.065761923946542,
+            "interior_coordinate_gradient_spread_max": 6.26435696648997e-08,
+            "iterations": 8,
+            "n_comparable_pairs": 196961,
+            "outer_fold": 2,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0596329278875585,
+            "interior_coordinate_gradient_spread_max": 4.291970445713389e-08,
+            "iterations": 8,
+            "n_comparable_pairs": 197535,
+            "outer_fold": 3,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          },
+          {
+            "final_objective": 1.0260677480931224,
+            "interior_coordinate_gradient_spread_max": 3.2607084132774133e-07,
+            "iterations": 8,
+            "n_comparable_pairs": 197719,
+            "outer_fold": 4,
+            "repeat_seed": 2027,
+            "success": true,
+            "weight_sum_constraint_max_abs_error": 0.0
+          }
+        ],
+        "stage_scope": "Stage C1 repeat-2027 five folds",
+        "weight_bounds": {
+          "all_within_predeclared_bounds": true,
+          "max": 0.46153871377711353,
+          "min": 0.21712943535442086
+        },
+        "weight_sum_stats": {
+          "all_close_to_one": true,
+          "max": 1.0,
+          "min": 1.0
+        },
+        "weights_by_profile_component": {
+          "profile_0": {
+            "component_a_aft_ecog": {
+              "max": 0.3330769114379967,
+              "mean": 0.2676963288904477,
+              "min": 0.21712943535442086,
+              "sd_ddof1": 0.04608857749717627,
+              "values_by_fold": [
+                0.2750993748242886,
+                0.21712943535442086,
+                0.2826973453802165,
+                0.23047857745531566,
+                0.3330769114379967
+              ]
+            },
+            "component_b_xgbcox_ecog": {
+              "max": 0.3865515174915332,
+              "mean": 0.3173933497099766,
+              "min": 0.263361911398598,
+              "sd_ddof1": 0.05281285030682325,
+              "values_by_fold": [
+                0.263361911398598,
+                0.3597699038931025,
+                0.2869903488469735,
+                0.3865515174915332,
+                0.290293066919676
+              ]
+            },
+            "component_c_rank_transfer": {
+              "max": 0.46153871377711353,
+              "mean": 0.41491032139957573,
+              "min": 0.37663002164232734,
+              "sd_ddof1": 0.03522811839621296,
+              "values_by_fold": [
+                0.46153871377711353,
+                0.4231006607524767,
+                0.43031230577280993,
+                0.38296990505315115,
+                0.37663002164232734
+              ]
+            }
+          }
+        }
+      }
+    },
+    "milestone": "M15",
+    "schema_version": "m15-report-v1",
+    "stage": "Weight stability and optimization diagnostics (Stage C1 repeat-2027 five folds)",
+    "starting_checkpoint": "6d5304b984184a14af01198cbf8328833782c006"
+  },
+  "stage_c2": {
+    "status": "NOT_ACTIVATED_NO_STAGE_C1_QUALIFIED_LEARNED_CANDIDATE"
+  },
+  "stage_c2_activated": false,
+  "starting_checkpoint": "6d5304b984184a14af01198cbf8328833782c006"
+}

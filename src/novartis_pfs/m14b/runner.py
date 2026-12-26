@@ -2953,6 +2953,33 @@ def write_candidate_comparison_csv(
     tmp.replace(path)
 
 
+def protected_evidence_counts_from_runtime(runtime: Mapping[str, Any]) -> dict[str, int]:
+    """Read authoritative protected-evidence counts from the nested runtime report.
+
+    M14B historical Markdown rendered zeros because it looked for top-level keys
+    while the runtime JSON stores counts under ``protected_evidence_integrity``.
+    This corrected accessor preserves backwards compatibility with top-level
+    keys if present and is the single source used by the Markdown builder.
+    """
+    nested = runtime.get("protected_evidence_integrity", {})
+    if not isinstance(nested, Mapping):
+        nested = {}
+    keys = (
+        "protected_files_verified",
+        "raw_csvs_verified",
+        "m14a_reports_verified",
+        "private_reference_artifacts_verified",
+    )
+    out: dict[str, int] = {}
+    for key in keys:
+        value = nested.get(key, runtime.get(key, 0))
+        try:
+            out[key] = int(value)
+        except Exception:
+            out[key] = 0
+    return out
+
+
 def build_markdown_report(
     *,
     context: M14BContext,
@@ -3123,7 +3150,8 @@ def build_markdown_report(
     lines.append("")
     lines.append(f"- Runtime: total program wall {runtime.get('total_program_wall_seconds', 0.0):.2f} s; first complete outer-fold probe {runtime.get('first_fold_probe', {}).get('wall_seconds_complete_fold', 0.0):.2f} s; peak process RSS {runtime.get('peak_rss_kib', 0)} KiB (~{runtime.get('peak_rss_kib', 0)/1048576:.2f} GiB), below 2 GiB target / 10 GiB hard ceiling; CPU-only, max 4 compute threads policy (XGBoost fixed nthread=2, BLAS/OpenMP capped to 1).")
     lines.append(f"- Resumability: checksum-verified per-fold candidate checkpoints, component-C scenario cache and saved external models under ignored `artifacts/m14b/`; checkpoint files created/loaded recorded in `reports/m14b_runtime_resources.json`.")
-    lines.append(f"- Protected evidence integrity PASS: {runtime.get('protected_files_verified', 0)} tracked files, {runtime.get('raw_csvs_verified', 0)} raw CSVs, {runtime.get('m14a_reports_verified', 0)} M14A reports and {runtime.get('private_reference_artifacts_verified', 0)} private reference artifacts verified unchanged; no repository-root `submission.csv`.")
+    prot_counts = protected_evidence_counts_from_runtime(runtime)
+    lines.append(f"- Protected evidence integrity PASS: {prot_counts['protected_files_verified']} tracked files, {prot_counts['raw_csvs_verified']} raw CSVs, {prot_counts['m14a_reports_verified']} M14A reports and {prot_counts['private_reference_artifacts_verified']} private reference artifacts verified unchanged; no repository-root `submission.csv`.")
     lines.append("- Limitations: external E10 cohort is a different population/disease setting (HER2-positive Chinese trial on pyrotinib/placebo plus trastuzumab/docetaxel) with different endpoint censoring rules, sparse longitudinal release and only four defensible common clinical concepts; external source validation shows near-chance discrimination within arms; repeated registry CV is exploratory and dependent; no trial outcomes, test outcomes or combined score are available locally; bootstrap intervals are fixed-OOF summaries, not posterior probabilities; no clinical or causal claim is made.")
     lines.append("")
     lines.append("## 7. Deliverables and evidence paths")

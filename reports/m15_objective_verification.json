@@ -1,0 +1,192 @@
+{
+  "aggregate_synthetic_only": true,
+  "checks": {
+    "all_checks_passed": true,
+    "conditional_profiles_and_fallback": {
+      "all_weights_within_bounds": true,
+      "each_profile_sum_close_to_one": true,
+      "fallback_output_equals_mean_profile_exact": true,
+      "fallback_rows_count": 27,
+      "passed": true,
+      "profiles": [
+        [
+          0.16666666666666666,
+          0.5,
+          0.33333333333333354
+        ],
+        [
+          0.45482645500065816,
+          0.16666666666666666,
+          0.37850687833267516
+        ]
+      ],
+      "profiles_differ": true
+    },
+    "constraint_checks": {
+      "all_bounds_satisfied": true,
+      "all_solver_converged": true,
+      "all_weight_sum_errors": [
+        0.0,
+        0.0,
+        2.220446049250313e-16,
+        0.0,
+        0.0
+      ],
+      "passed": true
+    },
+    "finite_difference_gradient_checks": {
+      "all_within_1e-5": true,
+      "conditional_clean_max_abs_error": 9.023309877065344e-11,
+      "conditional_clean_relative_error": 9.023309877065344e-11,
+      "conditional_robust_max_abs_error": 1.5081944026995586e-10,
+      "conditional_robust_relative_error": 1.5081944026995586e-10,
+      "global_clean_max_abs_error": 5.101831457299255e-11,
+      "global_clean_relative_error": 5.101831457299255e-11,
+      "global_robust_max_abs_error": 1.2785739134102414e-10,
+      "global_robust_relative_error": 1.2785739134102414e-10
+    },
+    "identical_components_recover_equal_weights": {
+      "max_abs_deviation_from_one_third": 0.0,
+      "passed": true,
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    "informative_component_and_bounds": {
+      "all_within_bounds": true,
+      "dominant_component_weight_exceeds_uniform": true,
+      "passed": true,
+      "sum": 1.0,
+      "weight_sum_close_to_one": true,
+      "weights": [
+        0.5,
+        0.2629660498371841,
+        0.23703395016281587
+      ]
+    },
+    "pair_convention_edge_cases": {
+      "censored_after_event_included": true,
+      "censored_at_same_time_as_event_included": true,
+      "event_after_earlier_event_included": true,
+      "event_event_same_time_tie_excluded": true,
+      "exact_pair_set_matches_manual": true,
+      "n_pairs": 6
+    },
+    "prediction_invariants": {
+      "all_within_unit_interval": true,
+      "finite": true,
+      "passed": true,
+      "row_order_equivariance_max_abs_diff": 0.0,
+      "shape_n": true
+    },
+    "robust_objective_and_determinism": {
+      "clean_weights": [
+        0.38533062532828233,
+        0.3976211809388392,
+        0.2170481937328785
+      ],
+      "deterministic_repeat_exact": true,
+      "passed": true,
+      "robust_clean_weight": 0.75,
+      "robust_differs_from_clean": true,
+      "robust_stressed_weights": {
+        "K01_S_ECOG_BASELINE_ONLY": 0.0625,
+        "K01_S_ECOG_DROPOUT": 0.0625,
+        "S05d_longitudinal_absent": 0.0625,
+        "S05e_prior_history_absent": 0.0625
+      },
+      "robust_total_weight_equals_one": true,
+      "robust_weights": [
+        0.38438621334095613,
+        0.4006167076500632,
+        0.21499707900898074
+      ]
+    }
+  },
+  "config_sha256": "7fc371aca1854967b2d19f9d4d6f4cf38b7995ebb9829e546100dc61950e3b32",
+  "config_stacking_contract": {
+    "components": [
+      "component_a_aft_ecog",
+      "component_b_xgbcox_ecog",
+      "component_c_rank_transfer"
+    ],
+    "conditional_gating": "observed baseline ECOG raw feature ecog_baseline: 0 -> profile0; finite 1..4 -> profile1; missing or unsupported/other -> arithmetic mean of profiles fallback",
+    "conditional_gating_only_by_observed_baseline_ecog": true,
+    "conditional_uses_all_pairs_including_cross_ecog_group_pairs": true,
+    "cross_fitted_only_meta_training": true,
+    "ecog_availability_not_learned_risk_predictor": true,
+    "ecog_unavailable_or_unsupported_uses_arithmetic_mean_profile_fallback": true,
+    "equal_reference_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "inner_validation_only_perturbations_with_clean_fitted_inner_models": true,
+    "l2_shrinkage_to_equal_weights": 0.1,
+    "meta_features": "exactly three training-reference ECDF normalized accepted K03 component scores",
+    "no_additional_gating_variables_or_subgroup_search": true,
+    "no_ids_row_order_or_technical_metadata_as_meta_features": true,
+    "no_independent_subgroup_cindex_optimization": true,
+    "no_insample_base_predictions_as_meta_training": true,
+    "no_outer_validation_outcomes_in_weights": true,
+    "no_refit_on_stressed_validation_inputs": true,
+    "no_temperature_regularization_or_bound_search": true,
+    "no_validation_rank_normalization": true,
+    "objective_formula": "weighted mean over comparable pairs of softplus((s_j-s_i)/0.1) + L2 shrinkage penalties; weights sum to 1; weights within [1/6,1/2]",
+    "optimizer_ftol": 1e-12,
+    "optimizer_maxiter": 600,
+    "optimizer_method": "SLSQP",
+    "penalty_formula": "0.5*0.1*sum_profiles||w_p-1/3||^2 + 0.5*0.1*||w_ecog0-w_ecog1||^2 (conditional only)",
+    "profile_between_l2_shrinkage": 0.1,
+    "profile_update_rule": "sum_weights_equals_one_and_each_weight_between_1_6_and_1_2",
+    "robust_clean_weight": 0.75,
+    "robust_inner_validation_stresses": [
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_DROPOUT",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent"
+    ],
+    "robust_stressed_weight_total": 0.25,
+    "temperature": 0.1,
+    "weight_bounds": [
+      0.16666666666666666,
+      0.5
+    ],
+    "weight_sum": 1.0
+  },
+  "date": "2026-12-27",
+  "fixture_seed": 1515,
+  "milestone": "M15",
+  "objective_definition": {
+    "comparable_pairs": "exact accepted Harrell conventions: event i paired with event j iff time_j>time_i, or censored j iff time_j>=time_i; event/event ties and censored/censored excluded",
+    "equal_reference_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "l2_shrinkage_to_equal_weights": 0.1,
+    "optimizer": "SLSQP",
+    "profile_between_l2_shrinkage": 0.1,
+    "risk_direction": "higher score = higher progression risk; discordant pair loss softplus((s_j-s_i)/temperature)",
+    "robust_clean_weight": 0.75,
+    "robust_stressed_total_weight": 0.25,
+    "robust_stresses": [
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_DROPOUT",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent"
+    ],
+    "temperature": 0.1,
+    "type": "regularized pairwise logistic ranking",
+    "weight_bounds": [
+      0.16666666666666666,
+      0.5
+    ],
+    "weight_sum": 1.0
+  },
+  "schema_version": "m15-report-v1",
+  "starting_checkpoint": "6d5304b984184a14af01198cbf8328833782c006",
+  "synthetic_only_no_real_patient_outcomes": true
+}

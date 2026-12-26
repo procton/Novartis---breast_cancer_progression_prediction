@@ -1,0 +1,213 @@
+{
+  "accumulated_development_selection_uncertainty_disclosure": "The 974-patient development partition and its frozen folds have been repeatedly used across M4-M15 and multiple research campaigns; all Stage C1/C2 evidence is exploratory development evidence with accumulated selection uncertainty, not independent confirmation. Bootstrap intervals do not account for model, feature, weight, gate, threshold or campaign selection history.",
+  "all_comparisons": [
+    {
+      "bootstrap_delta_ci_95_high": 0.002800305102893887,
+      "bootstrap_delta_ci_95_low": -0.0026753777679246723,
+      "bootstrap_delta_mean": 1.0999836952927778e-05,
+      "bootstrap_delta_sd": 0.0014071164699566824,
+      "bootstrap_probability_delta_gt_zero": 0.4895,
+      "bootstrap_probability_note": "frequency on fixed OOF resamples; not a posterior probability",
+      "candidate": "M15_GLOBAL_STACK",
+      "candidate_bootstrap_ci_95": [
+        0.6317639003781305,
+        0.6808627572019084
+      ],
+      "comparator": "REF_K03",
+      "comparator_bootstrap_ci_95": [
+        0.6319831657174705,
+        0.6806000112032091
+      ],
+      "observed_primary_delta": -2.92211204035997e-05,
+      "stage": "stage_c1"
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.0030332077341836752,
+      "bootstrap_delta_ci_95_low": -0.0027020134308848196,
+      "bootstrap_delta_mean": 9.997550711998577e-05,
+      "bootstrap_delta_sd": 0.0014831474705726006,
+      "bootstrap_probability_delta_gt_zero": 0.5145,
+      "bootstrap_probability_note": "frequency on fixed OOF resamples; not a posterior probability",
+      "candidate": "M15_GLOBAL_ROBUST_STACK",
+      "candidate_bootstrap_ci_95": [
+        0.6317485542698431,
+        0.6810727053897392
+      ],
+      "comparator": "REF_K03",
+      "comparator_bootstrap_ci_95": [
+        0.6319831657174705,
+        0.6806000112032091
+      ],
+      "observed_primary_delta": 5.989826659458242e-05,
+      "stage": "stage_c1"
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.003561080228700344,
+      "bootstrap_delta_ci_95_low": -0.0020864288790138352,
+      "bootstrap_delta_mean": 0.0006185101458728856,
+      "bootstrap_delta_sd": 0.0014632335601046896,
+      "bootstrap_probability_delta_gt_zero": 0.652,
+      "bootstrap_probability_note": "frequency on fixed OOF resamples; not a posterior probability",
+      "candidate": "M15_CONDITIONAL_STACK",
+      "candidate_bootstrap_ci_95": [
+        0.6323330193994655,
+        0.6810179604588734
+      ],
+      "comparator": "REF_K03",
+      "comparator_bootstrap_ci_95": [
+        0.6319831657174705,
+        0.6806000112032091
+      ],
+      "observed_primary_delta": 0.00057398361278993,
+      "stage": "stage_c1"
+    },
+    {
+      "bootstrap_delta_ci_95_high": 0.0033557255873721157,
+      "bootstrap_delta_ci_95_low": -0.0022966915428607932,
+      "bootstrap_delta_mean": 0.00037933013135048473,
+      "bootstrap_delta_sd": 0.001487096616957681,
+      "bootstrap_probability_delta_gt_zero": 0.584,
+      "bootstrap_probability_note": "frequency on fixed OOF resamples; not a posterior probability",
+      "candidate": "M15_CONDITIONAL_ROBUST_STACK",
+      "candidate_bootstrap_ci_95": [
+        0.631868743266976,
+        0.6807690180434456
+      ],
+      "comparator": "REF_K03",
+      "comparator_bootstrap_ci_95": [
+        0.6319831657174705,
+        0.6806000112032091
+      ],
+      "observed_primary_delta": 0.00033348471380434397,
+      "stage": "stage_c1"
+    }
+  ],
+  "bootstrap_protocol": {
+    "common_patient_weights_across_candidates_and_comparators": true,
+    "comparators": [
+      "REF_K03"
+    ],
+    "confidence_interval": "95% percentile interval of paired candidate-minus-REF_K03 primary delta",
+    "fixed_oof_predictions": true,
+    "interpretation": "Bootstrap frequencies summarize sampling uncertainty on fixed OOF predictions and are NOT posterior probabilities; intervals exclude refitting, weight-selection, nested-CV fold-selection and accumulated development reuse uncertainty.",
+    "method": "paired patient-level stratified bootstrap on fixed OOF predictions",
+    "n_resamples": 2000,
+    "seed": 3201
+  },
+  "config_sha256": "7fc371aca1854967b2d19f9d4d6f4cf38b7995ebb9829e546100dc61950e3b32",
+  "date": "2026-12-27",
+  "milestone": "M15",
+  "schema_version": "m15-report-v1",
+  "stage_c1": {
+    "bootstrap_protocol": {
+      "bootstrap_replicates": 2000,
+      "common_weights_across_models_and_repeats": true,
+      "fixed_oof_resampling_not_refitting_or_selection": true,
+      "frequencies_not_posterior_probabilities": true,
+      "method": "paired patient-level stratified bootstrap on fixed OOF predictions",
+      "paired_candidate_champion_resamples": true,
+      "resampling_unit": "USUBJID; all linked records, outcomes, fold memberships and predictions move with patient",
+      "seed": 3201,
+      "skipped_degenerate_replicates": 0,
+      "stratification": "event status x five frozen observed-time strata within development partition",
+      "valid_replicates": 2000
+    },
+    "comparisons": [
+      {
+        "bootstrap_delta_ci_95_high": 0.002800305102893887,
+        "bootstrap_delta_ci_95_low": -0.0026753777679246723,
+        "bootstrap_delta_mean": 1.0999836952927778e-05,
+        "bootstrap_delta_sd": 0.0014071164699566824,
+        "bootstrap_probability_delta_gt_zero": 0.4895,
+        "candidate": "M15_GLOBAL_STACK",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -2.92211204035997e-05
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0030332077341836752,
+        "bootstrap_delta_ci_95_low": -0.0027020134308848196,
+        "bootstrap_delta_mean": 9.997550711998577e-05,
+        "bootstrap_delta_sd": 0.0014831474705726006,
+        "bootstrap_probability_delta_gt_zero": 0.5145,
+        "candidate": "M15_GLOBAL_ROBUST_STACK",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 5.989826659458242e-05
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.003561080228700344,
+        "bootstrap_delta_ci_95_low": -0.0020864288790138352,
+        "bootstrap_delta_mean": 0.0006185101458728856,
+        "bootstrap_delta_sd": 0.0014632335601046896,
+        "bootstrap_probability_delta_gt_zero": 0.652,
+        "candidate": "M15_CONDITIONAL_STACK",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.00057398361278993
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0033557255873721157,
+        "bootstrap_delta_ci_95_low": -0.0022966915428607932,
+        "bootstrap_delta_mean": 0.00037933013135048473,
+        "bootstrap_delta_sd": 0.001487096616957681,
+        "bootstrap_probability_delta_gt_zero": 0.584,
+        "candidate": "M15_CONDITIONAL_ROBUST_STACK",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.00033348471380434397
+      }
+    ],
+    "date": "2026-12-27",
+    "limitations": [
+      "Fixed-OOF-prediction resampling does not include model refitting, hyperparameter-selection or preprocessing-estimation uncertainty.",
+      "Repeated folds overlap and bootstrap resamples cannot make repeated-fold scores independent.",
+      "Intervals do not address trial transportability, measurement shift, model misspecification or residual confounding.",
+      "Confirmation partition is excluded from development resampling.",
+      "Bootstrap intervals are descriptive uncertainty summaries, not causal or clinical evidence."
+    ],
+    "models": {
+      "M15_CONDITIONAL_ROBUST_STACK": {
+        "bootstrap_primary_ci_95_high": 0.6807690180434456,
+        "bootstrap_primary_ci_95_low": 0.631868743266976,
+        "bootstrap_primary_mean": 0.6571254731784779,
+        "bootstrap_primary_sd": 0.012452802648552088,
+        "observed_primary_mean_outer_fold_c_index": 0.6568459459238875
+      },
+      "M15_CONDITIONAL_STACK": {
+        "bootstrap_primary_ci_95_high": 0.6810179604588734,
+        "bootstrap_primary_ci_95_low": 0.6323330193994655,
+        "bootstrap_primary_mean": 0.6573646531930003,
+        "bootstrap_primary_sd": 0.012454782335656977,
+        "observed_primary_mean_outer_fold_c_index": 0.657086444822873
+      },
+      "M15_GLOBAL_ROBUST_STACK": {
+        "bootstrap_primary_ci_95_high": 0.6810727053897392,
+        "bootstrap_primary_ci_95_low": 0.6317485542698431,
+        "bootstrap_primary_mean": 0.6568461185542475,
+        "bootstrap_primary_sd": 0.012482137465268498,
+        "observed_primary_mean_outer_fold_c_index": 0.6565723594766777
+      },
+      "M15_GLOBAL_STACK": {
+        "bootstrap_primary_ci_95_high": 0.6808627572019084,
+        "bootstrap_primary_ci_95_low": 0.6317639003781305,
+        "bootstrap_primary_mean": 0.6567571428840804,
+        "bootstrap_primary_sd": 0.012479952669057345,
+        "observed_primary_mean_outer_fold_c_index": 0.6564832400896795
+      },
+      "REF_K03": {
+        "bootstrap_primary_ci_95_high": 0.6806000112032091,
+        "bootstrap_primary_ci_95_low": 0.6319831657174705,
+        "bootstrap_primary_mean": 0.6567461430471273,
+        "bootstrap_primary_sd": 0.012547562313144698,
+        "observed_primary_mean_outer_fold_c_index": 0.6565124612100831
+      }
+    },
+    "schema_version": "m15-paired-bootstrap-v1"
+  },
+  "stage_c2": {
+    "status": "NOT_ACTIVATED_NO_STAGE_C1_QUALIFIED_LEARNED_CANDIDATE"
+  },
+  "stage_c2_activated": false,
+  "starting_checkpoint": "6d5304b984184a14af01198cbf8328833782c006"
+}

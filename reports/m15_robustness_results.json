@@ -1,0 +1,925 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "7fc371aca1854967b2d19f9d4d6f4cf38b7995ebb9829e546100dc61950e3b32",
+  "date": "2026-12-27",
+  "limitations": [
+    "All stress scenarios are registry proxy perturbations with unchanged outcomes and validation-only stressed features; they do not reproduce hidden trial assessment schedules or treatment effects.",
+    "No trial outcomes or official combined score are available locally."
+  ],
+  "milestone": "M15",
+  "scenario_definitions": {
+    "all_evaluation_scenarios": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "feature_block_dropout_6": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "robustness_guardrail_pool_19": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ]
+  },
+  "schema_version": "m15-report-v1",
+  "stage": "Robustness, schedule and missing-modality stress results",
+  "stage_c1": {
+    "candidates": {
+      "M15_CONDITIONAL_ROBUST_STACK": {
+        "candidate_id": "M15_CONDITIONAL_ROBUST_STACK",
+        "clean_primary_c_index": 0.6568459459238875,
+        "conditional": true,
+        "delta_vs_k03_clean": 0.00033348471380434397,
+        "description": "Two conditional observed-ECOG profiles fitted using 75% clean + 25% mean four-stress inner-validation pairwise loss.",
+        "family": "conditional_ecog_robust_pairwise_logistic_stack",
+        "mean_feature_block_dropout_delta_vs_k03": -3.4737917283848376e-05,
+        "mean_frozen_delta_vs_k03": 0.00032581050508810713,
+        "mean_robustness_delta_vs_k03": 0.00021195310854959484,
+        "mean_schedule_delta_vs_k03": 0.0007014049440850093,
+        "robust": true,
+        "role": "learned_stack",
+        "scenarios": {
+          "K01_S_ECOG_BASELINE_ONLY": {
+            "candidate_primary_c_index": 0.651530486427435,
+            "delta_vs_k03": 5.496339998256605e-05,
+            "k03_primary_c_index": 0.6514755230274525
+          },
+          "K01_S_ECOG_DROPOUT": {
+            "candidate_primary_c_index": 0.6488347923166394,
+            "delta_vs_k03": 0.0002951966222557445,
+            "k03_primary_c_index": 0.6485395956943837
+          },
+          "K01_S_ECOG_FOLLOWUP_ONLY": {
+            "candidate_primary_c_index": 0.6558751488541359,
+            "delta_vs_k03": 0.0001491123144327089,
+            "k03_primary_c_index": 0.6557260365397032
+          },
+          "M12C_S_CM_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.6568459459238875,
+            "delta_vs_k03": 0.00033348471380434397,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_MH_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.6568459459238875,
+            "delta_vs_k03": 0.00033348471380434397,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_PRIOR_MODALITIES_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.650289755586335,
+            "delta_vs_k03": -0.001429922880230472,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "M12C_S_PRIOR_SEQUENCE_DEGRADED": {
+            "candidate_primary_c_index": 0.6556748797771033,
+            "delta_vs_k03": -0.00011244347868999416,
+            "k03_primary_c_index": 0.6557873232557933
+          },
+          "M12C_S_TOXICITY_ABSENT": {
+            "candidate_primary_c_index": 0.6568459459238875,
+            "delta_vs_k03": 0.00033348471380434397,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_TOX_DETAIL_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.6568459459238875,
+            "delta_vs_k03": 0.00033348471380434397,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S01": {
+            "candidate_primary_c_index": 0.6568459459238875,
+            "delta_vs_k03": 0.00033348471380434397,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S02_50pct": {
+            "candidate_primary_c_index": 0.6497681136758885,
+            "delta_vs_k03": 0.0007946683726645087,
+            "k03_primary_c_index": 0.648973445303224
+          },
+          "S02_75pct": {
+            "candidate_primary_c_index": 0.6497279703274808,
+            "delta_vs_k03": 0.0008409929392768634,
+            "k03_primary_c_index": 0.6488869773882039
+          },
+          "S03_input_ablation": {
+            "candidate_primary_c_index": 0.6578975524909536,
+            "delta_vs_k03": 0.0010568756258012568,
+            "k03_primary_c_index": 0.6568406768651524
+          },
+          "S04": {
+            "candidate_primary_c_index": 0.6568459459238875,
+            "delta_vs_k03": 0.00033348471380434397,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S05a_ecg_absent": {
+            "candidate_primary_c_index": 0.6555457486784755,
+            "delta_vs_k03": -0.0001243130885535404,
+            "k03_primary_c_index": 0.655670061767029
+          },
+          "S05b_qol_absent": {
+            "candidate_primary_c_index": 0.656243878729517,
+            "delta_vs_k03": 0.0009886483825135572,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "S05c_ecg_and_qol_absent": {
+            "candidate_primary_c_index": 0.6553149210020512,
+            "delta_vs_k03": 0.0005279805784658143,
+            "k03_primary_c_index": 0.6547869404235854
+          },
+          "S05d_longitudinal_absent": {
+            "candidate_primary_c_index": 0.6446955243346646,
+            "delta_vs_k03": 0.0004143648719276971,
+            "k03_primary_c_index": 0.6442811594627369
+          },
+          "S05e_prior_history_absent": {
+            "candidate_primary_c_index": 0.650289755586335,
+            "delta_vs_k03": -0.001429922880230472,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "SCHED_28D_CADENCE": {
+            "candidate_primary_c_index": 0.6552936755327166,
+            "delta_vs_k03": 0.0006109045482194375,
+            "k03_primary_c_index": 0.6546827709844971
+          },
+          "SCHED_56D_CADENCE": {
+            "candidate_primary_c_index": 0.654361728559911,
+            "delta_vs_k03": 2.1418564576269894e-05,
+            "k03_primary_c_index": 0.6543403099953348
+          },
+          "SCHED_COMPLETE_QOL_DROPOUT": {
+            "candidate_primary_c_index": 0.656243878729517,
+            "delta_vs_k03": 0.0009886483825135572,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "SCHED_EARLY_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6525120263032582,
+            "delta_vs_k03": 0.0004233169863978592,
+            "k03_primary_c_index": 0.6520887093168604
+          },
+          "SCHED_LATE_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6536205059839917,
+            "delta_vs_k03": 7.588332537822318e-05,
+            "k03_primary_c_index": 0.6535446226586135
+          },
+          "SCHED_MISSING_LATE_FOLLOWUP": {
+            "candidate_primary_c_index": 0.655825449614811,
+            "delta_vs_k03": 0.001197747581347386,
+            "k03_primary_c_index": 0.6546277020334637
+          },
+          "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+            "candidate_primary_c_index": 0.6551922410343103,
+            "delta_vs_k03": 0.0015919152201623321,
+            "k03_primary_c_index": 0.653600325814148
+          }
+        },
+        "worst_feature_block_dropout_delta_vs_k03": -0.001429922880230472,
+        "worst_feature_block_dropout_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "worst_frozen_delta_vs_k03": -0.001429922880230472,
+        "worst_frozen_scenario": "S05e_prior_history_absent",
+        "worst_robustness_delta_vs_k03": -0.001429922880230472,
+        "worst_robustness_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "worst_schedule_delta_vs_k03": 2.1418564576269894e-05,
+        "worst_schedule_scenario": "SCHED_56D_CADENCE"
+      },
+      "M15_CONDITIONAL_STACK": {
+        "candidate_id": "M15_CONDITIONAL_STACK",
+        "clean_primary_c_index": 0.657086444822873,
+        "conditional": true,
+        "delta_vs_k03_clean": 0.00057398361278993,
+        "description": "Two regularized profiles gated by observed baseline ECOG (0 vs >=1; missing/unsupported arithmetic mean fallback) optimized on all comparable pairs including cross-group pairs.",
+        "family": "conditional_ecog_clean_pairwise_logistic_stack",
+        "mean_feature_block_dropout_delta_vs_k03": 0.0001273021949470543,
+        "mean_frozen_delta_vs_k03": 0.0004092588467325195,
+        "mean_robustness_delta_vs_k03": 0.00032021990406342526,
+        "mean_schedule_delta_vs_k03": 0.0008396092865255841,
+        "robust": false,
+        "role": "learned_stack",
+        "scenarios": {
+          "K01_S_ECOG_BASELINE_ONLY": {
+            "candidate_primary_c_index": 0.6515964822491404,
+            "delta_vs_k03": 0.00012095922168786633,
+            "k03_primary_c_index": 0.6514755230274525
+          },
+          "K01_S_ECOG_DROPOUT": {
+            "candidate_primary_c_index": 0.6485438159956541,
+            "delta_vs_k03": 4.2203012704522536e-06,
+            "k03_primary_c_index": 0.6485395956943837
+          },
+          "K01_S_ECOG_FOLLOWUP_ONLY": {
+            "candidate_primary_c_index": 0.6557158958393637,
+            "delta_vs_k03": -1.0140700339444919e-05,
+            "k03_primary_c_index": 0.6557260365397032
+          },
+          "M12C_S_CM_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.657086444822873,
+            "delta_vs_k03": 0.00057398361278993,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_MH_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.657086444822873,
+            "delta_vs_k03": 0.00057398361278993,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_PRIOR_MODALITIES_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.6501583229583607,
+            "delta_vs_k03": -0.001561355508204687,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "M12C_S_PRIOR_SEQUENCE_DEGRADED": {
+            "candidate_primary_c_index": 0.6558165574825205,
+            "delta_vs_k03": 2.92342267272927e-05,
+            "k03_primary_c_index": 0.6557873232557933
+          },
+          "M12C_S_TOXICITY_ABSENT": {
+            "candidate_primary_c_index": 0.657086444822873,
+            "delta_vs_k03": 0.00057398361278993,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_TOX_DETAIL_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.657086444822873,
+            "delta_vs_k03": 0.00057398361278993,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S01": {
+            "candidate_primary_c_index": 0.657086444822873,
+            "delta_vs_k03": 0.00057398361278993,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S02_50pct": {
+            "candidate_primary_c_index": 0.6500499854793018,
+            "delta_vs_k03": 0.0010765401760778337,
+            "k03_primary_c_index": 0.648973445303224
+          },
+          "S02_75pct": {
+            "candidate_primary_c_index": 0.6499054951900309,
+            "delta_vs_k03": 0.0010185178018270458,
+            "k03_primary_c_index": 0.6488869773882039
+          },
+          "S03_input_ablation": {
+            "candidate_primary_c_index": 0.6579514104146776,
+            "delta_vs_k03": 0.001110733549525289,
+            "k03_primary_c_index": 0.6568406768651524
+          },
+          "S04": {
+            "candidate_primary_c_index": 0.657086444822873,
+            "delta_vs_k03": 0.00057398361278993,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S05a_ecg_absent": {
+            "candidate_primary_c_index": 0.6555046152014724,
+            "delta_vs_k03": -0.00016544656555661508,
+            "k03_primary_c_index": 0.655670061767029
+          },
+          "S05b_qol_absent": {
+            "candidate_primary_c_index": 0.6568135492420961,
+            "delta_vs_k03": 0.0015583188950927251,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "S05c_ecg_and_qol_absent": {
+            "candidate_primary_c_index": 0.6552961935567029,
+            "delta_vs_k03": 0.0005092531331174488,
+            "k03_primary_c_index": 0.6547869404235854
+          },
+          "S05d_longitudinal_absent": {
+            "candidate_primary_c_index": 0.6447919569401819,
+            "delta_vs_k03": 0.0005107974774449797,
+            "k03_primary_c_index": 0.6442811594627369
+          },
+          "S05e_prior_history_absent": {
+            "candidate_primary_c_index": 0.6501583229583607,
+            "delta_vs_k03": -0.001561355508204687,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "SCHED_28D_CADENCE": {
+            "candidate_primary_c_index": 0.6555761514648669,
+            "delta_vs_k03": 0.0008933804803697987,
+            "k03_primary_c_index": 0.6546827709844971
+          },
+          "SCHED_56D_CADENCE": {
+            "candidate_primary_c_index": 0.6544832445712974,
+            "delta_vs_k03": 0.0001429345759625944,
+            "k03_primary_c_index": 0.6543403099953348
+          },
+          "SCHED_COMPLETE_QOL_DROPOUT": {
+            "candidate_primary_c_index": 0.6568135492420961,
+            "delta_vs_k03": 0.0015583188950927251,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "SCHED_EARLY_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6525341048262903,
+            "delta_vs_k03": 0.00044539550942990225,
+            "k03_primary_c_index": 0.6520887093168604
+          },
+          "SCHED_LATE_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6536178898709489,
+            "delta_vs_k03": 7.326721233547051e-05,
+            "k03_primary_c_index": 0.6535446226586135
+          },
+          "SCHED_MISSING_LATE_FOLLOWUP": {
+            "candidate_primary_c_index": 0.6556988179821073,
+            "delta_vs_k03": 0.0010711159486436195,
+            "k03_primary_c_index": 0.6546277020334637
+          },
+          "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+            "candidate_primary_c_index": 0.6552931781979929,
+            "delta_vs_k03": 0.0016928523838449783,
+            "k03_primary_c_index": 0.653600325814148
+          }
+        },
+        "worst_feature_block_dropout_delta_vs_k03": -0.001561355508204687,
+        "worst_feature_block_dropout_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "worst_frozen_delta_vs_k03": -0.001561355508204687,
+        "worst_frozen_scenario": "S05e_prior_history_absent",
+        "worst_robustness_delta_vs_k03": -0.001561355508204687,
+        "worst_robustness_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "worst_schedule_delta_vs_k03": 7.326721233547051e-05,
+        "worst_schedule_scenario": "SCHED_LATE_FOLLOWUP_RETAINED"
+      },
+      "M15_GLOBAL_ROBUST_STACK": {
+        "candidate_id": "M15_GLOBAL_ROBUST_STACK",
+        "clean_primary_c_index": 0.6565723594766777,
+        "conditional": false,
+        "delta_vs_k03_clean": 5.989826659458242e-05,
+        "description": "One globally learned weight vector fitted using 75% clean + 25% mean four-stress inner-validation pairwise loss.",
+        "family": "global_robust_pairwise_logistic_stack",
+        "mean_feature_block_dropout_delta_vs_k03": -0.0003687710969864459,
+        "mean_frozen_delta_vs_k03": 2.4936958677557186e-05,
+        "mean_robustness_delta_vs_k03": -9.939190100581221e-05,
+        "mean_schedule_delta_vs_k03": 0.00016435071461828876,
+        "robust": true,
+        "role": "learned_stack",
+        "scenarios": {
+          "K01_S_ECOG_BASELINE_ONLY": {
+            "candidate_primary_c_index": 0.6513147376827615,
+            "delta_vs_k03": -0.0001607853446909946,
+            "k03_primary_c_index": 0.6514755230274525
+          },
+          "K01_S_ECOG_DROPOUT": {
+            "candidate_primary_c_index": 0.6489471602875786,
+            "delta_vs_k03": 0.000407564593194909,
+            "k03_primary_c_index": 0.6485395956943837
+          },
+          "K01_S_ECOG_FOLLOWUP_ONLY": {
+            "candidate_primary_c_index": 0.6559365607259522,
+            "delta_vs_k03": 0.00021052418624900593,
+            "k03_primary_c_index": 0.6557260365397032
+          },
+          "M12C_S_CM_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.6565723594766777,
+            "delta_vs_k03": 5.989826659458242e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_MH_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.6565723594766777,
+            "delta_vs_k03": 5.989826659458242e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_PRIOR_MODALITIES_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.649970692325437,
+            "delta_vs_k03": -0.0017489861411283947,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "M12C_S_PRIOR_SEQUENCE_DEGRADED": {
+            "candidate_primary_c_index": 0.6550840897486246,
+            "delta_vs_k03": -0.0007032335071686102,
+            "k03_primary_c_index": 0.6557873232557933
+          },
+          "M12C_S_TOXICITY_ABSENT": {
+            "candidate_primary_c_index": 0.6565723594766777,
+            "delta_vs_k03": 5.989826659458242e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_TOX_DETAIL_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.6565723594766777,
+            "delta_vs_k03": 5.989826659458242e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S01": {
+            "candidate_primary_c_index": 0.6565723594766777,
+            "delta_vs_k03": 5.989826659458242e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S02_50pct": {
+            "candidate_primary_c_index": 0.6491475286746315,
+            "delta_vs_k03": 0.00017408337140756291,
+            "k03_primary_c_index": 0.648973445303224
+          },
+          "S02_75pct": {
+            "candidate_primary_c_index": 0.6493948217750776,
+            "delta_vs_k03": 0.0005078443868736793,
+            "k03_primary_c_index": 0.6488869773882039
+          },
+          "S03_input_ablation": {
+            "candidate_primary_c_index": 0.6569870919239136,
+            "delta_vs_k03": 0.00014641505876122896,
+            "k03_primary_c_index": 0.6568406768651524
+          },
+          "S04": {
+            "candidate_primary_c_index": 0.6565723594766777,
+            "delta_vs_k03": 5.989826659458242e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S05a_ecg_absent": {
+            "candidate_primary_c_index": 0.655135980552039,
+            "delta_vs_k03": -0.0005340812149899898,
+            "k03_primary_c_index": 0.655670061767029
+          },
+          "S05b_qol_absent": {
+            "candidate_primary_c_index": 0.6556234603543855,
+            "delta_vs_k03": 0.00036823000738206435,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "S05c_ecg_and_qol_absent": {
+            "candidate_primary_c_index": 0.654687143041217,
+            "delta_vs_k03": -9.979738236842728e-05,
+            "k03_primary_c_index": 0.6547869404235854
+          },
+          "S05d_longitudinal_absent": {
+            "candidate_primary_c_index": 0.6452145318716653,
+            "delta_vs_k03": 0.0009333724089284345,
+            "k03_primary_c_index": 0.6442811594627369
+          },
+          "S05e_prior_history_absent": {
+            "candidate_primary_c_index": 0.649970692325437,
+            "delta_vs_k03": -0.0017489861411283947,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "SCHED_28D_CADENCE": {
+            "candidate_primary_c_index": 0.6549723910864393,
+            "delta_vs_k03": 0.0002896201019422229,
+            "k03_primary_c_index": 0.6546827709844971
+          },
+          "SCHED_56D_CADENCE": {
+            "candidate_primary_c_index": 0.6542816509405454,
+            "delta_vs_k03": -5.865905478941169e-05,
+            "k03_primary_c_index": 0.6543403099953348
+          },
+          "SCHED_COMPLETE_QOL_DROPOUT": {
+            "candidate_primary_c_index": 0.6556234603543855,
+            "delta_vs_k03": 0.00036823000738206435,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "SCHED_EARLY_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6519789359957171,
+            "delta_vs_k03": -0.00010977332114325833,
+            "k03_primary_c_index": 0.6520887093168604
+          },
+          "SCHED_LATE_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6527135831087312,
+            "delta_vs_k03": -0.0008310395498822842,
+            "k03_primary_c_index": 0.6535446226586135
+          },
+          "SCHED_MISSING_LATE_FOLLOWUP": {
+            "candidate_primary_c_index": 0.6553280068703791,
+            "delta_vs_k03": 0.0007003048369154108,
+            "k03_primary_c_index": 0.6546277020334637
+          },
+          "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+            "candidate_primary_c_index": 0.6543920977960512,
+            "delta_vs_k03": 0.0007917719819032776,
+            "k03_primary_c_index": 0.653600325814148
+          }
+        },
+        "worst_feature_block_dropout_delta_vs_k03": -0.0017489861411283947,
+        "worst_feature_block_dropout_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "worst_frozen_delta_vs_k03": -0.0017489861411283947,
+        "worst_frozen_scenario": "S05e_prior_history_absent",
+        "worst_robustness_delta_vs_k03": -0.0017489861411283947,
+        "worst_robustness_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "worst_schedule_delta_vs_k03": -0.0008310395498822842,
+        "worst_schedule_scenario": "SCHED_LATE_FOLLOWUP_RETAINED"
+      },
+      "M15_GLOBAL_STACK": {
+        "candidate_id": "M15_GLOBAL_STACK",
+        "clean_primary_c_index": 0.6564832400896795,
+        "conditional": false,
+        "delta_vs_k03_clean": -2.92211204035997e-05,
+        "description": "One globally learned weight vector fitted on outer-training cross-fitted component scores and clean comparable pairs with pairwise logistic ranking objective, temperature 0.1 and L2 shrinkage 0.1.",
+        "family": "global_clean_pairwise_logistic_stack",
+        "mean_feature_block_dropout_delta_vs_k03": -0.00040375702260703195,
+        "mean_frozen_delta_vs_k03": 3.103384064176215e-05,
+        "mean_robustness_delta_vs_k03": -0.00010626853722627809,
+        "mean_schedule_delta_vs_k03": 0.00026593361614387793,
+        "robust": false,
+        "role": "learned_stack",
+        "scenarios": {
+          "K01_S_ECOG_BASELINE_ONLY": {
+            "candidate_primary_c_index": 0.6510046288341277,
+            "delta_vs_k03": -0.0004708941933248001,
+            "k03_primary_c_index": 0.6514755230274525
+          },
+          "K01_S_ECOG_DROPOUT": {
+            "candidate_primary_c_index": 0.6489953397834171,
+            "delta_vs_k03": 0.00045574408903337194,
+            "k03_primary_c_index": 0.6485395956943837
+          },
+          "K01_S_ECOG_FOLLOWUP_ONLY": {
+            "candidate_primary_c_index": 0.6558596409496801,
+            "delta_vs_k03": 0.00013360440997689516,
+            "k03_primary_c_index": 0.6557260365397032
+          },
+          "M12C_S_CM_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.6564832400896795,
+            "delta_vs_k03": -2.92211204035997e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_MH_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.6564832400896795,
+            "delta_vs_k03": -2.92211204035997e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_PRIOR_MODALITIES_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.6501333556853319,
+            "delta_vs_k03": -0.0015863227812334957,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "M12C_S_PRIOR_SEQUENCE_DEGRADED": {
+            "candidate_primary_c_index": 0.655067988382999,
+            "delta_vs_k03": -0.0007193348727942972,
+            "k03_primary_c_index": 0.6557873232557933
+          },
+          "M12C_S_TOXICITY_ABSENT": {
+            "candidate_primary_c_index": 0.6564832400896795,
+            "delta_vs_k03": -2.92211204035997e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_TOX_DETAIL_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.6564832400896795,
+            "delta_vs_k03": -2.92211204035997e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S01": {
+            "candidate_primary_c_index": 0.6564832400896795,
+            "delta_vs_k03": -2.92211204035997e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S02_50pct": {
+            "candidate_primary_c_index": 0.6492820379798993,
+            "delta_vs_k03": 0.0003085926766752678,
+            "k03_primary_c_index": 0.648973445303224
+          },
+          "S02_75pct": {
+            "candidate_primary_c_index": 0.6494823632325382,
+            "delta_vs_k03": 0.000595385844334273,
+            "k03_primary_c_index": 0.6488869773882039
+          },
+          "S03_input_ablation": {
+            "candidate_primary_c_index": 0.6570376718898814,
+            "delta_vs_k03": 0.00019699502472902974,
+            "k03_primary_c_index": 0.6568406768651524
+          },
+          "S04": {
+            "candidate_primary_c_index": 0.6564832400896795,
+            "delta_vs_k03": -2.92211204035997e-05,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S05a_ecg_absent": {
+            "candidate_primary_c_index": 0.6549732902310886,
+            "delta_vs_k03": -0.0006967715359403881,
+            "k03_primary_c_index": 0.655670061767029
+          },
+          "S05b_qol_absent": {
+            "candidate_primary_c_index": 0.6560741041145393,
+            "delta_vs_k03": 0.0008188737675358659,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "S05c_ecg_and_qol_absent": {
+            "candidate_primary_c_index": 0.6546770000561691,
+            "delta_vs_k03": -0.00010994036741629465,
+            "k03_primary_c_index": 0.6547869404235854
+          },
+          "S05d_longitudinal_absent": {
+            "candidate_primary_c_index": 0.6450977746975173,
+            "delta_vs_k03": 0.0008166152347803823,
+            "k03_primary_c_index": 0.6442811594627369
+          },
+          "S05e_prior_history_absent": {
+            "candidate_primary_c_index": 0.6501333556853319,
+            "delta_vs_k03": -0.0015863227812334957,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "SCHED_28D_CADENCE": {
+            "candidate_primary_c_index": 0.6548774183651892,
+            "delta_vs_k03": 0.0001946473806920812,
+            "k03_primary_c_index": 0.6546827709844971
+          },
+          "SCHED_56D_CADENCE": {
+            "candidate_primary_c_index": 0.6543027427598457,
+            "delta_vs_k03": -3.75672354890888e-05,
+            "k03_primary_c_index": 0.6543403099953348
+          },
+          "SCHED_COMPLETE_QOL_DROPOUT": {
+            "candidate_primary_c_index": 0.6560741041145393,
+            "delta_vs_k03": 0.0008188737675358659,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "SCHED_EARLY_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6521571654276175,
+            "delta_vs_k03": 6.845611075712021e-05,
+            "k03_primary_c_index": 0.6520887093168604
+          },
+          "SCHED_LATE_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6528614557164855,
+            "delta_vs_k03": -0.0006831669421279996,
+            "k03_primary_c_index": 0.6535446226586135
+          },
+          "SCHED_MISSING_LATE_FOLLOWUP": {
+            "candidate_primary_c_index": 0.655242051507666,
+            "delta_vs_k03": 0.0006143494742023581,
+            "k03_primary_c_index": 0.6546277020334637
+          },
+          "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+            "candidate_primary_c_index": 0.6544862685715848,
+            "delta_vs_k03": 0.0008859427574368084,
+            "k03_primary_c_index": 0.653600325814148
+          }
+        },
+        "worst_feature_block_dropout_delta_vs_k03": -0.0015863227812334957,
+        "worst_feature_block_dropout_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "worst_frozen_delta_vs_k03": -0.0015863227812334957,
+        "worst_frozen_scenario": "S05e_prior_history_absent",
+        "worst_robustness_delta_vs_k03": -0.0015863227812334957,
+        "worst_robustness_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "worst_schedule_delta_vs_k03": -0.0006831669421279996,
+        "worst_schedule_scenario": "SCHED_LATE_FOLLOWUP_RETAINED"
+      },
+      "REF_K03": {
+        "candidate_id": "REF_K03",
+        "clean_primary_c_index": 0.6565124612100831,
+        "conditional": false,
+        "delta_vs_k03_clean": 0.0,
+        "description": "Unchanged accepted K03 equal-weight three-component ensemble.",
+        "family": "k03_equal_weight_reference",
+        "mean_feature_block_dropout_delta_vs_k03": 0.0,
+        "mean_frozen_delta_vs_k03": 0.0,
+        "mean_robustness_delta_vs_k03": 0.0,
+        "mean_schedule_delta_vs_k03": 0.0,
+        "robust": false,
+        "role": "reference",
+        "scenarios": {
+          "K01_S_ECOG_BASELINE_ONLY": {
+            "candidate_primary_c_index": 0.6514755230274525,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6514755230274525
+          },
+          "K01_S_ECOG_DROPOUT": {
+            "candidate_primary_c_index": 0.6485395956943837,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6485395956943837
+          },
+          "K01_S_ECOG_FOLLOWUP_ONLY": {
+            "candidate_primary_c_index": 0.6557260365397032,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6557260365397032
+          },
+          "M12C_S_CM_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.6565124612100831,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_MH_DETAIL_ABSENT": {
+            "candidate_primary_c_index": 0.6565124612100831,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_PRIOR_MODALITIES_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.6517196784665654,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "M12C_S_PRIOR_SEQUENCE_DEGRADED": {
+            "candidate_primary_c_index": 0.6557873232557933,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6557873232557933
+          },
+          "M12C_S_TOXICITY_ABSENT": {
+            "candidate_primary_c_index": 0.6565124612100831,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "M12C_S_TOX_DETAIL_UNAVAILABLE": {
+            "candidate_primary_c_index": 0.6565124612100831,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S01": {
+            "candidate_primary_c_index": 0.6565124612100831,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S02_50pct": {
+            "candidate_primary_c_index": 0.648973445303224,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.648973445303224
+          },
+          "S02_75pct": {
+            "candidate_primary_c_index": 0.6488869773882039,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6488869773882039
+          },
+          "S03_input_ablation": {
+            "candidate_primary_c_index": 0.6568406768651524,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6568406768651524
+          },
+          "S04": {
+            "candidate_primary_c_index": 0.6565124612100831,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6565124612100831
+          },
+          "S05a_ecg_absent": {
+            "candidate_primary_c_index": 0.655670061767029,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.655670061767029
+          },
+          "S05b_qol_absent": {
+            "candidate_primary_c_index": 0.6552552303470034,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "S05c_ecg_and_qol_absent": {
+            "candidate_primary_c_index": 0.6547869404235854,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6547869404235854
+          },
+          "S05d_longitudinal_absent": {
+            "candidate_primary_c_index": 0.6442811594627369,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6442811594627369
+          },
+          "S05e_prior_history_absent": {
+            "candidate_primary_c_index": 0.6517196784665654,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6517196784665654
+          },
+          "SCHED_28D_CADENCE": {
+            "candidate_primary_c_index": 0.6546827709844971,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6546827709844971
+          },
+          "SCHED_56D_CADENCE": {
+            "candidate_primary_c_index": 0.6543403099953348,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6543403099953348
+          },
+          "SCHED_COMPLETE_QOL_DROPOUT": {
+            "candidate_primary_c_index": 0.6552552303470034,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6552552303470034
+          },
+          "SCHED_EARLY_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6520887093168604,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6520887093168604
+          },
+          "SCHED_LATE_FOLLOWUP_RETAINED": {
+            "candidate_primary_c_index": 0.6535446226586135,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6535446226586135
+          },
+          "SCHED_MISSING_LATE_FOLLOWUP": {
+            "candidate_primary_c_index": 0.6546277020334637,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.6546277020334637
+          },
+          "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+            "candidate_primary_c_index": 0.653600325814148,
+            "delta_vs_k03": 0.0,
+            "k03_primary_c_index": 0.653600325814148
+          }
+        },
+        "worst_feature_block_dropout_delta_vs_k03": 0.0,
+        "worst_feature_block_dropout_scenario": "M12C_S_CM_DETAIL_ABSENT",
+        "worst_frozen_delta_vs_k03": 0.0,
+        "worst_frozen_scenario": "K01_S_ECOG_BASELINE_ONLY",
+        "worst_robustness_delta_vs_k03": 0.0,
+        "worst_robustness_scenario": "K01_S_ECOG_BASELINE_ONLY",
+        "worst_schedule_delta_vs_k03": 0.0,
+        "worst_schedule_scenario": "SCHED_28D_CADENCE"
+      }
+    },
+    "keys": [
+      "2027:0",
+      "2027:1",
+      "2027:2",
+      "2027:3",
+      "2027:4"
+    ],
+    "reference_k03": {
+      "clean_primary_c_index": 0.6565124612100831,
+      "mean_frozen_primary": 0.6527061729004004,
+      "mean_schedule_primary": 0.6540199530214172,
+      "scenario_primaries": {
+        "K01_S_ECOG_BASELINE_ONLY": 0.6514755230274525,
+        "K01_S_ECOG_DROPOUT": 0.6485395956943837,
+        "K01_S_ECOG_FOLLOWUP_ONLY": 0.6557260365397032,
+        "M12C_S_CM_DETAIL_ABSENT": 0.6565124612100831,
+        "M12C_S_MH_DETAIL_ABSENT": 0.6565124612100831,
+        "M12C_S_PRIOR_MODALITIES_UNAVAILABLE": 0.6517196784665654,
+        "M12C_S_PRIOR_SEQUENCE_DEGRADED": 0.6557873232557933,
+        "M12C_S_TOXICITY_ABSENT": 0.6565124612100831,
+        "M12C_S_TOX_DETAIL_UNAVAILABLE": 0.6565124612100831,
+        "S01": 0.6565124612100831,
+        "S02_50pct": 0.648973445303224,
+        "S02_75pct": 0.6488869773882039,
+        "S03_input_ablation": 0.6568406768651524,
+        "S04": 0.6565124612100831,
+        "S05a_ecg_absent": 0.655670061767029,
+        "S05b_qol_absent": 0.6552552303470034,
+        "S05c_ecg_and_qol_absent": 0.6547869404235854,
+        "S05d_longitudinal_absent": 0.6442811594627369,
+        "S05e_prior_history_absent": 0.6517196784665654,
+        "SCHED_28D_CADENCE": 0.6546827709844971,
+        "SCHED_56D_CADENCE": 0.6543403099953348,
+        "SCHED_COMPLETE_QOL_DROPOUT": 0.6552552303470034,
+        "SCHED_EARLY_FOLLOWUP_RETAINED": 0.6520887093168604,
+        "SCHED_LATE_FOLLOWUP_RETAINED": 0.6535446226586135,
+        "SCHED_MISSING_LATE_FOLLOWUP": 0.6546277020334637,
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": 0.653600325814148
+      },
+      "worst_frozen_primary": 0.6442811594627369,
+      "worst_frozen_scenario": "S05d_longitudinal_absent",
+      "worst_schedule_primary": 0.6520887093168604,
+      "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+    }
+  },
+  "stage_c2": {
+    "status": "NOT_ACTIVATED_NO_STAGE_C1_QUALIFIED_LEARNED_CANDIDATE"
+  },
+  "starting_checkpoint": "6d5304b984184a14af01198cbf8328833782c006",
+  "stress_evaluation_rules": {
+    "clean_fitted_state_reused_for_stress": true,
+    "feature_block_noop_scope": "M12C toxicity/medical-history/concomitant stresses are representation no-ops for accepted K03 compact/transfer features and thus clean-identical for all panel candidates; prior stresses change K03 component C and propagated stacked predictions; reported explicitly for every scenario.",
+    "no_fabricated_observations": true,
+    "no_validation_preprocessing_or_model_refit": true,
+    "outcomes_unchanged": true,
+    "validation_only_stress_evaluation": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "7fc371aca1854967b2d19f9d4d6f4cf38b7995ebb9829e546100dc61950e3b32",
+  "date": "2026-12-27",
+  "documented_limits_and_governance": [
+    "Registry validation performance is not trial performance.",
+    "No official combined score can be estimated from available local registry outcomes alone.",
+    "No production routing path or deployment notebook is implemented or generated.",
+    "STUDYTYPE is routing metadata only and never enters model fitting, preprocessing predictors or stacking objective."
+  ],
+  "milestone": "M15",
+  "official_score_interpretation": {
+    "definition": "official competition score is equal average of registry and trial domain-specific Harrell C-indices",
+    "delta_contribution_statement": "A registry-specialization improvement of delta contributes delta/2 to the official score only if trial-domain performance remains exactly unchanged; local registry development CV cannot measure trial-domain performance or estimate the official combined score.",
+    "no_combined_score_estimated_from_local_outcomes": true,
+    "trial_performance_status": "unavailable locally; registry validation performance is not trial performance"
+  },
+  "prospective_routing_contract": {
+    "automatic_promotion": false,
+    "deployment_notebook_generated": false,
+    "production_routing_implemented": false,
+    "registry_patients": "qualified registry-specialized stacked candidate if and only if one meets final routes; otherwise unchanged K03 remains default",
+    "routing_metadata_only": "STUDYTYPE is routing metadata only; never a predictor, preprocessing input, stacking meta-feature, objective variable or model feature",
+    "trial_patients": "unchanged accepted K03/K04 prediction path"
+  },
+  "qualified_candidates_meeting_final_routes": [],
+  "schema_version": "m15-report-v1",
+  "stage": "Stage D prospective registry-specialization feasibility assessment (no production routing)",
+  "stage_c2_activated": false,
+  "starting_checkpoint": "6d5304b984184a14af01198cbf8328833782c006",
+  "status": "NO_QUALIFIED_REGISTRY_SPECIALIST_NOT_TRIGGERED_PROSPECTIVE_ASSESSMENT_ONLY",
+  "studytype_never_model_input_verification": {
+    "no_studytpe_or_technical_metadata_in_stacking_objective": true,
+    "stacking_meta_features_exactly_three_component_scores": [
+      "component_a_aft_ecog",
+      "component_b_xgbcox_ecog",
+      "component_c_rank_transfer"
+    ],
+    "studtype_absent_from_accepted_base_feature_columns": true,
+    "verified": true
+  },
+  "synthetic_routing_verification": {
+    "both_study_types_present": true,
+    "passed": true,
+    "prediction_outputs_finite_scalar_per_patient": true,
+    "qualified_candidate_routing_check": {
+      "performed": false,
+      "reason": "no candidate met final research routes; mechanism-level synthetic verification only"
+    },
+    "registry_branch_equals_candidate_predictions": true,
+    "registry_branch_max_abs_prediction_diff": 0.0,
+    "registry_rows": 12,
+    "row_order_equivariance_max_abs_diff": 0.0,
+    "schema_version": "m15-routing-identity-check-v1",
+    "studtype_absent_from_model_feature_columns": true,
+    "synthetic_fixture_only": true,
+    "synthetic_fixture_row_count": 24,
+    "trial_branch_exact_prediction_identity_vs_accepted_reference": true,
+    "trial_branch_max_abs_prediction_diff": 0.0,
+    "trial_rows": 12
+  },
+  "trial_branch_prediction_identity_requirement": {
+    "qualified_candidate_routing_check_passed": null,
+    "requirement": "prospective trial branch prediction-identical to accepted reference for identical inputs and fitted states",
+    "synthetic_mechanism_trial_branch_exact_identity": true,
+    "synthetic_mechanism_trial_branch_max_abs_diff": 0.0
+  }
+}

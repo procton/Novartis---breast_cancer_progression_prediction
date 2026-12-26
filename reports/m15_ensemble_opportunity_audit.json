@@ -1,0 +1,1865 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "component_vs_k03_recovered_lost_equivalent_pairs": {
+    "component_a_aft_ecog": {
+      "candidate_concordance_on_disagreement_pairs": 0.4640283751326593,
+      "lost_equivalent_pairs": 9484.5,
+      "net_concordance_change_equivalent_pairs": -1307.0,
+      "pair_ranking_disagreement_count": 17903,
+      "pair_ranking_disagreement_fraction": 0.09754489582425246,
+      "recovered_equivalent_pairs": 8177.5,
+      "reference_concordance_on_disagreement_pairs": 0.537032899514048,
+      "total_comparable_pairs": 183536
+    },
+    "component_b_xgbcox_ecog": {
+      "candidate_concordance_on_disagreement_pairs": 0.45476190476190476,
+      "lost_equivalent_pairs": 9611.0,
+      "net_concordance_change_equivalent_pairs": -1624.5,
+      "pair_ranking_disagreement_count": 17850,
+      "pair_ranking_disagreement_fraction": 0.09725612413913347,
+      "recovered_equivalent_pairs": 7986.5,
+      "reference_concordance_on_disagreement_pairs": 0.5457703081232493,
+      "total_comparable_pairs": 183536
+    },
+    "component_c_rank_transfer": {
+      "candidate_concordance_on_disagreement_pairs": 0.43917148232764414,
+      "lost_equivalent_pairs": 16585.0,
+      "net_concordance_change_equivalent_pairs": -3665.5,
+      "pair_ranking_disagreement_count": 29764,
+      "pair_ranking_disagreement_fraction": 0.16216981954493942,
+      "recovered_equivalent_pairs": 12919.5,
+      "reference_concordance_on_disagreement_pairs": 0.5623236124176858,
+      "total_comparable_pairs": 183536
+    }
+  },
+  "config_sha256": "7fc371aca1854967b2d19f9d4d6f4cf38b7995ebb9829e546100dc61950e3b32",
+  "date": "2026-12-27",
+  "descriptive_oracle_disagreement_analysis": {
+    "definition": "oracle picks the best of the three accepted components per comparable pair using outcomes solely to bound descriptive recoverable concordance; it is never used for prediction, weights, gates or selection",
+    "k03_concordance_equivalent_fraction": 0.6500632028593846,
+    "limitation": "outcome-informed upper-bound diagnostic only; cannot be converted into an inference rule or model.",
+    "oracle_component_max_concordance_equivalent_fraction": 0.7831351887368145,
+    "oracle_minus_k03_equivalent_fraction": 0.13307198587743005,
+    "pairs_where_k03_not_fully_concordant": 64250,
+    "pairs_where_oracle_strictly_better_than_k03": 24637,
+    "pairs_with_all_three_components_same_pair_order": 128203,
+    "pairs_with_any_component_rank_disagreement": 55333,
+    "status": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NEVER_AN_INFERENCE_RULE",
+    "total_comparable_pairs_across_folds": 183536
+  },
+  "individual_component_discrimination": {
+    "component_a_aft_ecog": {
+      "candidate_id": "component_a_aft_ecog",
+      "clean_fold_c_index": {
+        "2027:0": 0.6160373686259245,
+        "2027:1": 0.6452290538902804,
+        "2027:2": 0.6587393498221523,
+        "2027:3": 0.6830431871442919,
+        "2027:4": 0.6097673637356177,
+        "2028:0": 0.6485963962570567,
+        "2028:1": 0.6729842595566977,
+        "2028:2": 0.6225798545870436,
+        "2028:3": 0.6530421481985044,
+        "2028:4": 0.6468620309985602,
+        "2029:0": 0.6711746823602774,
+        "2029:1": 0.6463826366559485,
+        "2029:2": 0.6042126789366054,
+        "2029:3": 0.6286403657297663,
+        "2029:4": 0.6359039190897599
+      },
+      "clean_primary_c_index": 0.6428796863725658,
+      "clean_repeat_means": {
+        "2027": 0.6425632646436534,
+        "2028": 0.6488129379195725,
+        "2029": 0.6372628565544715
+      },
+      "frozen_scenario_deltas_vs_component_clean": {
+        "K01_S_ECOG_BASELINE_ONLY": -0.004664588976639239,
+        "K01_S_ECOG_DROPOUT": -0.004390741819583988,
+        "K01_S_ECOG_FOLLOWUP_ONLY": -0.002085182464250823,
+        "S01": 0.0,
+        "S02_50pct": -0.0025658073412828664,
+        "S02_75pct": -0.003957217929219992,
+        "S03_input_ablation": 0.0,
+        "S04": 0.0,
+        "S05a_ecg_absent": 0.0,
+        "S05b_qol_absent": 0.0,
+        "S05c_ecg_and_qol_absent": 0.0,
+        "S05d_longitudinal_absent": -0.004390741819583988,
+        "S05e_prior_history_absent": 0.0
+      },
+      "frozen_scenario_primaries": {
+        "K01_S_ECOG_BASELINE_ONLY": 0.6382150973959265,
+        "K01_S_ECOG_DROPOUT": 0.6384889445529818,
+        "K01_S_ECOG_FOLLOWUP_ONLY": 0.6407945039083149,
+        "S01": 0.6428796863725658,
+        "S02_50pct": 0.6403138790312829,
+        "S02_75pct": 0.6389224684433458,
+        "S03_input_ablation": 0.6428796863725658,
+        "S04": 0.6428796863725658,
+        "S05a_ecg_absent": 0.6428796863725658,
+        "S05b_qol_absent": 0.6428796863725658,
+        "S05c_ecg_and_qol_absent": 0.6428796863725658,
+        "S05d_longitudinal_absent": 0.6384889445529818,
+        "S05e_prior_history_absent": 0.6428796863725658
+      },
+      "m7_candidate_id": "REF_K02_AFT_ECOG_CLEAN",
+      "mean_frozen_delta": -0.0016964831038892997,
+      "mean_schedule_delta_on_scope": -0.0014306140132206277,
+      "schedule_clean_primary_on_scope": 0.6425632646436534,
+      "schedule_scenario_deltas_vs_component_clean_on_scope": {
+        "SCHED_28D_CADENCE": -0.0018700864545730944,
+        "SCHED_56D_CADENCE": -0.0014770164679174247,
+        "SCHED_COMPLETE_QOL_DROPOUT": 0.0,
+        "SCHED_EARLY_FOLLOWUP_RETAINED": -0.0018955610238466924,
+        "SCHED_LATE_FOLLOWUP_RETAINED": -0.0021102708691428385,
+        "SCHED_MISSING_LATE_FOLLOWUP": -0.0006204911076258535,
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": -0.00204087216943849
+      },
+      "schedule_scenario_primaries_on_scope": {
+        "SCHED_28D_CADENCE": 0.6406931781890803,
+        "SCHED_56D_CADENCE": 0.641086248175736,
+        "SCHED_COMPLETE_QOL_DROPOUT": 0.6425632646436534,
+        "SCHED_EARLY_FOLLOWUP_RETAINED": 0.6406677036198067,
+        "SCHED_LATE_FOLLOWUP_RETAINED": 0.6404529937745106,
+        "SCHED_MISSING_LATE_FOLLOWUP": 0.6419427735360276,
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": 0.6405223924742149
+      },
+      "schedule_scope_fold_count": 5,
+      "worst_frozen_delta": -0.004664588976639239,
+      "worst_frozen_scenario": "K01_S_ECOG_BASELINE_ONLY",
+      "worst_schedule_delta_on_scope": -0.0021102708691428385,
+      "worst_schedule_scenario_on_scope": "SCHED_LATE_FOLLOWUP_RETAINED"
+    },
+    "component_b_xgbcox_ecog": {
+      "candidate_id": "component_b_xgbcox_ecog",
+      "clean_fold_c_index": {
+        "2027:0": 0.629349941611522,
+        "2027:1": 0.6447442837521209,
+        "2027:2": 0.6620481429398627,
+        "2027:3": 0.6684800803481754,
+        "2027:4": 0.624758545393466,
+        "2028:0": 0.6366870311654165,
+        "2028:1": 0.6623433986508191,
+        "2028:2": 0.6142472020259783,
+        "2028:3": 0.6431424201223658,
+        "2028:4": 0.6448716862877953,
+        "2029:0": 0.6645100943175618,
+        "2029:1": 0.6413987138263666,
+        "2029:2": 0.6289979550102249,
+        "2029:3": 0.626693193362682,
+        "2029:4": 0.6248630425621576
+      },
+      "clean_primary_c_index": 0.6411423820917677,
+      "clean_repeat_means": {
+        "2027": 0.6458761988090294,
+        "2028": 0.6402583476504751,
+        "2029": 0.6372925998157986
+      },
+      "frozen_scenario_deltas_vs_component_clean": {
+        "K01_S_ECOG_BASELINE_ONLY": -0.005325383186484234,
+        "K01_S_ECOG_DROPOUT": -0.004298741378673143,
+        "K01_S_ECOG_FOLLOWUP_ONLY": -0.002122906467630581,
+        "S01": 0.0,
+        "S02_50pct": -0.004182184542581235,
+        "S02_75pct": -0.0050741729502561395,
+        "S03_input_ablation": 0.0,
+        "S04": 0.0,
+        "S05a_ecg_absent": 0.0,
+        "S05b_qol_absent": 0.0,
+        "S05c_ecg_and_qol_absent": 0.0,
+        "S05d_longitudinal_absent": -0.004298741378673143,
+        "S05e_prior_history_absent": 0.0
+      },
+      "frozen_scenario_primaries": {
+        "K01_S_ECOG_BASELINE_ONLY": 0.6358169989052834,
+        "K01_S_ECOG_DROPOUT": 0.6368436407130945,
+        "K01_S_ECOG_FOLLOWUP_ONLY": 0.6390194756241371,
+        "S01": 0.6411423820917677,
+        "S02_50pct": 0.6369601975491864,
+        "S02_75pct": 0.6360682091415115,
+        "S03_input_ablation": 0.6411423820917677,
+        "S04": 0.6411423820917677,
+        "S05a_ecg_absent": 0.6411423820917677,
+        "S05b_qol_absent": 0.6411423820917677,
+        "S05c_ecg_and_qol_absent": 0.6411423820917677,
+        "S05d_longitudinal_absent": 0.6368436407130945,
+        "S05e_prior_history_absent": 0.6411423820917677
+      },
+      "m7_candidate_id": "M7_XGBCOX_ECOG_CLEAN",
+      "mean_frozen_delta": -0.0019463176849460367,
+      "mean_schedule_delta_on_scope": -0.002054345518532452,
+      "schedule_clean_primary_on_scope": 0.6458761988090294,
+      "schedule_scenario_deltas_vs_component_clean_on_scope": {
+        "SCHED_28D_CADENCE": -0.0016171229555395072,
+        "SCHED_56D_CADENCE": -0.0015036701415360731,
+        "SCHED_COMPLETE_QOL_DROPOUT": 0.0,
+        "SCHED_EARLY_FOLLOWUP_RETAINED": -0.003372362832747444,
+        "SCHED_LATE_FOLLOWUP_RETAINED": -0.001813799023089424,
+        "SCHED_MISSING_LATE_FOLLOWUP": -0.002774663589686588,
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": -0.0032988000871281287
+      },
+      "schedule_scenario_primaries_on_scope": {
+        "SCHED_28D_CADENCE": 0.6442590758534898,
+        "SCHED_56D_CADENCE": 0.6443725286674933,
+        "SCHED_COMPLETE_QOL_DROPOUT": 0.6458761988090294,
+        "SCHED_EARLY_FOLLOWUP_RETAINED": 0.6425038359762819,
+        "SCHED_LATE_FOLLOWUP_RETAINED": 0.6440623997859399,
+        "SCHED_MISSING_LATE_FOLLOWUP": 0.6431015352193428,
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": 0.6425773987219012
+      },
+      "schedule_scope_fold_count": 5,
+      "worst_frozen_delta": -0.005325383186484234,
+      "worst_frozen_scenario": "K01_S_ECOG_BASELINE_ONLY",
+      "worst_schedule_delta_on_scope": -0.003372362832747444,
+      "worst_schedule_scenario_on_scope": "SCHED_EARLY_FOLLOWUP_RETAINED"
+    },
+    "component_c_rank_transfer": {
+      "candidate_id": "component_c_rank_transfer",
+      "clean_fold_c_index": {
+        "2027:0": 0.6321136629038536,
+        "2027:1": 0.6563787670679486,
+        "2027:2": 0.6556787161882703,
+        "2027:3": 0.6464680281218614,
+        "2027:4": 0.6053162005542958,
+        "2028:0": 0.6258216688577837,
+        "2028:1": 0.647687118535175,
+        "2028:2": 0.6123274242300466,
+        "2028:3": 0.6309058463630184,
+        "2028:4": 0.6368679596849327,
+        "2029:0": 0.6527009119962585,
+        "2029:1": 0.625,
+        "2029:2": 0.6132924335378324,
+        "2029:3": 0.6170843210294615,
+        "2029:4": 0.590897597977244
+      },
+      "clean_primary_c_index": 0.6299027104698656,
+      "clean_repeat_means": {
+        "2027": 0.639191074967246,
+        "2028": 0.6307220035341914,
+        "2029": 0.6197950529081592
+      },
+      "frozen_scenario_deltas_vs_component_clean": {
+        "K01_S_ECOG_BASELINE_ONLY": -0.0036697744019061895,
+        "K01_S_ECOG_DROPOUT": -0.0040534985452026495,
+        "K01_S_ECOG_FOLLOWUP_ONLY": -0.0012993529202672827,
+        "S01": 0.0,
+        "S02_50pct": -0.006085261093667027,
+        "S02_75pct": -0.007359137192706311,
+        "S03_input_ablation": 0.0007818219057424969,
+        "S04": 0.0,
+        "S05a_ecg_absent": -0.0022335639253789896,
+        "S05b_qol_absent": 2.7712585592754024e-05,
+        "S05c_ecg_and_qol_absent": -0.0013895985871591465,
+        "S05d_longitudinal_absent": -0.005353864092773164,
+        "S05e_prior_history_absent": -0.01278484732486107
+      },
+      "frozen_scenario_primaries": {
+        "K01_S_ECOG_BASELINE_ONLY": 0.6262329360679594,
+        "K01_S_ECOG_DROPOUT": 0.6258492119246629,
+        "K01_S_ECOG_FOLLOWUP_ONLY": 0.6286033575495983,
+        "S01": 0.6299027104698656,
+        "S02_50pct": 0.6238174493761985,
+        "S02_75pct": 0.6225435732771593,
+        "S03_input_ablation": 0.6306845323756081,
+        "S04": 0.6299027104698656,
+        "S05a_ecg_absent": 0.6276691465444866,
+        "S05b_qol_absent": 0.6299304230554583,
+        "S05c_ecg_and_qol_absent": 0.6285131118827064,
+        "S05d_longitudinal_absent": 0.6245488463770924,
+        "S05e_prior_history_absent": 0.6171178631450045
+      },
+      "m7_candidate_id": "M7_RANK_TRANSFER_CLEAN",
+      "mean_frozen_delta": -0.003339951045583583,
+      "mean_schedule_delta_on_scope": -0.0021067612635255867,
+      "schedule_clean_primary_on_scope": 0.639191074967246,
+      "schedule_scenario_deltas_vs_component_clean_on_scope": {
+        "SCHED_28D_CADENCE": -0.00198069489593089,
+        "SCHED_56D_CADENCE": -0.003762161120361318,
+        "SCHED_COMPLETE_QOL_DROPOUT": 0.0009233068689661339,
+        "SCHED_EARLY_FOLLOWUP_RETAINED": -0.003853737014148151,
+        "SCHED_LATE_FOLLOWUP_RETAINED": -0.005605145722137217,
+        "SCHED_MISSING_LATE_FOLLOWUP": 0.0012802088832264413,
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": -0.0017491058442941076
+      },
+      "schedule_scenario_primaries_on_scope": {
+        "SCHED_28D_CADENCE": 0.6372103800713151,
+        "SCHED_56D_CADENCE": 0.6354289138468847,
+        "SCHED_COMPLETE_QOL_DROPOUT": 0.6401143818362122,
+        "SCHED_EARLY_FOLLOWUP_RETAINED": 0.6353373379530979,
+        "SCHED_LATE_FOLLOWUP_RETAINED": 0.6335859292451088,
+        "SCHED_MISSING_LATE_FOLLOWUP": 0.6404712838504725,
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": 0.6374419691229519
+      },
+      "schedule_scope_fold_count": 5,
+      "worst_frozen_delta": -0.01278484732486107,
+      "worst_frozen_scenario": "S05e_prior_history_absent",
+      "worst_schedule_delta_on_scope": -0.005605145722137217,
+      "worst_schedule_scenario_on_scope": "SCHED_LATE_FOLLOWUP_RETAINED"
+    }
+  },
+  "limitations": [
+    "Complementarity and subgroup diagnostics are descriptive registry proxies, not causal or clinical claims; inadequate subgroups are descriptive-only.",
+    "Oracle disagreement analysis is an outcome-informed descriptive upper bound and is never converted into an inference rule.",
+    "Component-level schedule sensitivity is computed on evaluated folds (repeat-2027 outer refits) while K03 schedule cache spans 15 folds."
+  ],
+  "milestone": "M15",
+  "missing_modality_and_schedule_sensitivity": {
+    "frozen_robustness_all_15_folds": {
+      "component_a_aft_ecog": {
+        "frozen_scenario_deltas": {
+          "K01_S_ECOG_BASELINE_ONLY": -0.004664588976639239,
+          "K01_S_ECOG_DROPOUT": -0.004390741819583988,
+          "K01_S_ECOG_FOLLOWUP_ONLY": -0.002085182464250823,
+          "S01": 0.0,
+          "S02_50pct": -0.0025658073412828664,
+          "S02_75pct": -0.003957217929219992,
+          "S03_input_ablation": 0.0,
+          "S04": 0.0,
+          "S05a_ecg_absent": 0.0,
+          "S05b_qol_absent": 0.0,
+          "S05c_ecg_and_qol_absent": 0.0,
+          "S05d_longitudinal_absent": -0.004390741819583988,
+          "S05e_prior_history_absent": 0.0
+        },
+        "mean_delta": -0.0016964831038892997,
+        "worst_delta": -0.004664588976639239,
+        "worst_scenario": "K01_S_ECOG_BASELINE_ONLY"
+      },
+      "component_b_xgbcox_ecog": {
+        "frozen_scenario_deltas": {
+          "K01_S_ECOG_BASELINE_ONLY": -0.005325383186484234,
+          "K01_S_ECOG_DROPOUT": -0.004298741378673143,
+          "K01_S_ECOG_FOLLOWUP_ONLY": -0.002122906467630581,
+          "S01": 0.0,
+          "S02_50pct": -0.004182184542581235,
+          "S02_75pct": -0.0050741729502561395,
+          "S03_input_ablation": 0.0,
+          "S04": 0.0,
+          "S05a_ecg_absent": 0.0,
+          "S05b_qol_absent": 0.0,
+          "S05c_ecg_and_qol_absent": 0.0,
+          "S05d_longitudinal_absent": -0.004298741378673143,
+          "S05e_prior_history_absent": 0.0
+        },
+        "mean_delta": -0.0019463176849460367,
+        "worst_delta": -0.005325383186484234,
+        "worst_scenario": "K01_S_ECOG_BASELINE_ONLY"
+      },
+      "component_c_rank_transfer": {
+        "frozen_scenario_deltas": {
+          "K01_S_ECOG_BASELINE_ONLY": -0.0036697744019061895,
+          "K01_S_ECOG_DROPOUT": -0.0040534985452026495,
+          "K01_S_ECOG_FOLLOWUP_ONLY": -0.0012993529202672827,
+          "S01": 0.0,
+          "S02_50pct": -0.006085261093667027,
+          "S02_75pct": -0.007359137192706311,
+          "S03_input_ablation": 0.0007818219057424969,
+          "S04": 0.0,
+          "S05a_ecg_absent": -0.0022335639253789896,
+          "S05b_qol_absent": 2.7712585592754024e-05,
+          "S05c_ecg_and_qol_absent": -0.0013895985871591465,
+          "S05d_longitudinal_absent": -0.005353864092773164,
+          "S05e_prior_history_absent": -0.01278484732486107
+        },
+        "mean_delta": -0.003339951045583583,
+        "worst_delta": -0.01278484732486107,
+        "worst_scenario": "S05e_prior_history_absent"
+      }
+    },
+    "schedule_perturbations_component_scope": {
+      "components": {
+        "component_a_aft_ecog": {
+          "deltas": {
+            "SCHED_28D_CADENCE": -0.0018700864545730944,
+            "SCHED_56D_CADENCE": -0.0014770164679174247,
+            "SCHED_COMPLETE_QOL_DROPOUT": 0.0,
+            "SCHED_EARLY_FOLLOWUP_RETAINED": -0.0018955610238466924,
+            "SCHED_LATE_FOLLOWUP_RETAINED": -0.0021102708691428385,
+            "SCHED_MISSING_LATE_FOLLOWUP": -0.0006204911076258535,
+            "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": -0.00204087216943849
+          },
+          "mean_delta": -0.0014306140132206277,
+          "worst_delta": -0.0021102708691428385,
+          "worst_scenario": "SCHED_LATE_FOLLOWUP_RETAINED"
+        },
+        "component_b_xgbcox_ecog": {
+          "deltas": {
+            "SCHED_28D_CADENCE": -0.0016171229555395072,
+            "SCHED_56D_CADENCE": -0.0015036701415360731,
+            "SCHED_COMPLETE_QOL_DROPOUT": 0.0,
+            "SCHED_EARLY_FOLLOWUP_RETAINED": -0.003372362832747444,
+            "SCHED_LATE_FOLLOWUP_RETAINED": -0.001813799023089424,
+            "SCHED_MISSING_LATE_FOLLOWUP": -0.002774663589686588,
+            "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": -0.0032988000871281287
+          },
+          "mean_delta": -0.002054345518532452,
+          "worst_delta": -0.003372362832747444,
+          "worst_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+        },
+        "component_c_rank_transfer": {
+          "deltas": {
+            "SCHED_28D_CADENCE": -0.00198069489593089,
+            "SCHED_56D_CADENCE": -0.003762161120361318,
+            "SCHED_COMPLETE_QOL_DROPOUT": 0.0009233068689661339,
+            "SCHED_EARLY_FOLLOWUP_RETAINED": -0.003853737014148151,
+            "SCHED_LATE_FOLLOWUP_RETAINED": -0.005605145722137217,
+            "SCHED_MISSING_LATE_FOLLOWUP": 0.0012802088832264413,
+            "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": -0.0017491058442941076
+          },
+          "mean_delta": -0.0021067612635255867,
+          "worst_delta": -0.005605145722137217,
+          "worst_scenario": "SCHED_LATE_FOLLOWUP_RETAINED"
+        }
+      },
+      "note": "component-level schedule sensitivity reported on evaluated repeat-2027 outer-fit folds; accepted K03 schedule cache reference covers all 15 folds.",
+      "scope_fold_keys": [
+        "2027:0",
+        "2027:1",
+        "2027:2",
+        "2027:3",
+        "2027:4"
+      ]
+    }
+  },
+  "novelty_and_material_difference_confirmation": {
+    "material_differences": [
+      "Nested cross-fitted meta-learning uses inner-training-only component models for every outer-training patient meta score; prior fixed-weight M7/K03 ensembles used predetermined equal weights.",
+      "Learned global/conditional weights are fitted by censoring-aware pairwise logistic ranking with exact comparable pairs and shrinkage/bounds; M9.1/9.3 used fixed-weight or grid-free components without learned ensemble weights.",
+      "Robust stacking uses inner-validation-only perturbations with clean-fitted inner models and a fixed 75/25 clean/stress objective; no augmentation, bagging, seed averaging, subsampling or new base models are used.",
+      "Conditional stacking uses only observed baseline ECOG as a deterministic profile gate with arithmetic-mean fallback and all-pair objective; no new gating variables or subgroup-C-index optimization.",
+      "No previously rejected candidate or PHILA transfer branch is reopened; only the three accepted K03 components are reused unchanged."
+    ],
+    "no_external_phila_optimization_reopened": true,
+    "no_new_raw_features": true,
+    "no_new_standalone_models": true,
+    "no_previously_rejected_candidate_reopened": true,
+    "proposed_stacking_materially_different_from_previous_fixed_weight_ensembles_bagging_augmentation_and_complementary_campaigns": true,
+    "reviewed_previous_evidence": [
+      {
+        "path": "reports/m7_ensemble_pilot.json",
+        "sha256": "d8d73c9cd4b439c5d140844c35c4a5d3a831da350a3a90c9fcba83bcb71bc832"
+      },
+      {
+        "path": "reports/M9_1_robust_ensemble_research.md",
+        "sha256": "73bf0215edfe6d3717beb1a3dfe3c513d4185254f771180df66033b429c39fcb"
+      },
+      {
+        "path": "reports/M9_2_variance_reduced_survival_ensemble.md",
+        "sha256": "22774f8b9779af3e24de55ec75997eae98cdd8ac8d1b9843bbacf0aab583c089"
+      },
+      {
+        "path": "reports/M9_3_complementary_survival_models.md",
+        "sha256": "fd32858d1d4f162f990b2029cdb6955c06052de3e61523108dcc3ff30da4a01d"
+      },
+      {
+        "path": "reports/M12B_survival_aware_augmentation.md",
+        "sha256": "7818b307c4be4f66642bec6525720ef2203ef42c0c83b61cf5551bf758f703e5"
+      },
+      {
+        "path": "reports/M13_multihorizon_survival_learning.md",
+        "sha256": "c2d7c8cbf982f2f6ce021ea5c8c803704f87d89973dead62bedb5a4d355da028"
+      },
+      {
+        "path": "reports/M14B_external_supervised_survival_transfer.md",
+        "sha256": "ba194f47b48f451d3cf35b951e80234d5a4fa074dee3f27ff76ee4f3677574d1"
+      }
+    ]
+  },
+  "pairwise_component_complementarity": {
+    "component_a_aft_ecog__vs__component_b_xgbcox_ecog": {
+      "candidate_concordance_on_disagreement_pairs": 0.5082108264909779,
+      "lost_equivalent_pairs": 9795.0,
+      "net_concordance_change_equivalent_pairs": 317.5,
+      "pair_ranking_disagreement_count": 20339,
+      "pair_ranking_disagreement_fraction": 0.1108174962950048,
+      "recovered_equivalent_pairs": 10112.5,
+      "reference_concordance_on_disagreement_pairs": 0.492600422832981,
+      "total_comparable_pairs": 183536
+    },
+    "component_a_aft_ecog__vs__component_c_rank_transfer": {
+      "candidate_concordance_on_disagreement_pairs": 0.5265963292669524,
+      "lost_equivalent_pairs": 21343.0,
+      "net_concordance_change_equivalent_pairs": 2358.5,
+      "pair_ranking_disagreement_count": 45495,
+      "pair_ranking_disagreement_fraction": 0.24788052480167377,
+      "recovered_equivalent_pairs": 23701.5,
+      "reference_concordance_on_disagreement_pairs": 0.47475546763380594,
+      "total_comparable_pairs": 183536
+    },
+    "component_b_xgbcox_ecog__vs__component_c_rank_transfer": {
+      "candidate_concordance_on_disagreement_pairs": 0.5231197279512432,
+      "lost_equivalent_pairs": 21392.0,
+      "net_concordance_change_equivalent_pairs": 2041.0,
+      "pair_ranking_disagreement_count": 45286,
+      "pair_ranking_disagreement_fraction": 0.24674178362828,
+      "recovered_equivalent_pairs": 23433.0,
+      "reference_concordance_on_disagreement_pairs": 0.4780506116680652,
+      "total_comparable_pairs": 183536
+    }
+  },
+  "pairwise_component_prediction_correlations": {
+    "component_a_aft_ecog__vs__component_b_xgbcox_ecog": {
+      "within_fold_pearson_max": 0.9549601890351639,
+      "within_fold_pearson_mean": 0.926528910274484,
+      "within_fold_pearson_min": 0.8755948736023078,
+      "within_fold_spearman_max": 0.9530729936577355,
+      "within_fold_spearman_mean": 0.9255690230645092,
+      "within_fold_spearman_min": 0.8739040816036392
+    },
+    "component_a_aft_ecog__vs__component_c_rank_transfer": {
+      "within_fold_pearson_max": 0.7617077567320929,
+      "within_fold_pearson_mean": 0.6824856621164312,
+      "within_fold_pearson_min": 0.5526265673530272,
+      "within_fold_spearman_max": 0.7648822934475062,
+      "within_fold_spearman_mean": 0.6800596665516184,
+      "within_fold_spearman_min": 0.5301229028579386
+    },
+    "component_b_xgbcox_ecog__vs__component_c_rank_transfer": {
+      "within_fold_pearson_max": 0.7390570071304244,
+      "within_fold_pearson_mean": 0.6888061102472679,
+      "within_fold_pearson_min": 0.5613090339873115,
+      "within_fold_spearman_max": 0.7376737234662267,
+      "within_fold_spearman_mean": 0.6852484619900499,
+      "within_fold_spearman_min": 0.5487080907516777
+    }
+  },
+  "predeclared_clinical_subgroup_complementarity": [
+    {
+      "adequacy_status": "descriptive_only_excluded_from_quantitative_promotion",
+      "censored": 42,
+      "comparable_pairs": 3044,
+      "definition": "AGEGROUP == 1 (<50 years)",
+      "events": 52,
+      "family": "age",
+      "n_patients": 94,
+      "quantitative_complementarity_reported": false,
+      "subgroup": "age_group_1"
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 82,
+      "comparable_pairs": 18879,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.5107794361525705,
+          "lost_equivalent_pairs": 579.5,
+          "net_concordance_change_equivalent_pairs": 25.5,
+          "pair_ranking_disagreement_count": 1206,
+          "pair_ranking_disagreement_fraction": 0.1074674746034575,
+          "recovered_equivalent_pairs": 605.0,
+          "reference_concordance_on_disagreement_pairs": 0.4896351575456053,
+          "total_comparable_pairs": 11222
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.5070422535211268,
+          "lost_equivalent_pairs": 548.0,
+          "net_concordance_change_equivalent_pairs": 17.5,
+          "pair_ranking_disagreement_count": 1136,
+          "pair_ranking_disagreement_fraction": 0.10122972732133309,
+          "recovered_equivalent_pairs": 565.5,
+          "reference_concordance_on_disagreement_pairs": 0.491637323943662,
+          "total_comparable_pairs": 11222
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4353176874642244,
+          "lost_equivalent_pairs": 976.5,
+          "net_concordance_change_equivalent_pairs": -229.0,
+          "pair_ranking_disagreement_count": 1747,
+          "pair_ranking_disagreement_fraction": 0.1556763500267332,
+          "recovered_equivalent_pairs": 747.5,
+          "reference_concordance_on_disagreement_pairs": 0.5663995420721236,
+          "total_comparable_pairs": 11222
+        }
+      },
+      "definition": "AGEGROUP == 2 (50-<60 years)",
+      "events": 141,
+      "family": "age",
+      "n_patients": 223,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "age_group_2",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6848249027237354,
+          "mean_fold_c_index": 0.6095730440487618,
+          "min_fold": 0.533751962323391
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6920731707317073,
+          "mean_fold_c_index": 0.6126415300110025,
+          "min_fold": 0.5259026687598116
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6972972972972973,
+          "mean_fold_c_index": 0.6103892648100231,
+          "min_fold": 0.5290423861852434
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6737804878048781,
+          "mean_fold_c_index": 0.5898219445346229,
+          "min_fold": 0.5244034707158352
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 124,
+      "comparable_pairs": 28295,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.49198289684660607,
+          "lost_equivalent_pairs": 938.0,
+          "net_concordance_change_equivalent_pairs": -33.0,
+          "pair_ranking_disagreement_count": 1871,
+          "pair_ranking_disagreement_fraction": 0.11057919621749408,
+          "recovered_equivalent_pairs": 905.0,
+          "reference_concordance_on_disagreement_pairs": 0.5096205237840727,
+          "total_comparable_pairs": 16920
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.42311799252536036,
+          "lost_equivalent_pairs": 1071.0,
+          "net_concordance_change_equivalent_pairs": -294.5,
+          "pair_ranking_disagreement_count": 1873,
+          "pair_ranking_disagreement_fraction": 0.11069739952718675,
+          "recovered_equivalent_pairs": 776.5,
+          "reference_concordance_on_disagreement_pairs": 0.5803523758675921,
+          "total_comparable_pairs": 16920
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4135783245094986,
+          "lost_equivalent_pairs": 1875.5,
+          "net_concordance_change_equivalent_pairs": -562.5,
+          "pair_ranking_disagreement_count": 3211,
+          "pair_ranking_disagreement_fraction": 0.18977541371158393,
+          "recovered_equivalent_pairs": 1313.0,
+          "reference_concordance_on_disagreement_pairs": 0.5887573964497042,
+          "total_comparable_pairs": 16920
+        }
+      },
+      "definition": "AGEGROUP == 3 (60-<70 years)",
+      "events": 160,
+      "family": "age",
+      "n_patients": 284,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "age_group_3",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7109756097560975,
+          "mean_fold_c_index": 0.6708331626831814,
+          "min_fold": 0.6352313167259787
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7233160621761658,
+          "mean_fold_c_index": 0.670468575027451,
+          "min_fold": 0.6014234875444839
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7262195121951219,
+          "mean_fold_c_index": 0.6529011932212286,
+          "min_fold": 0.6017087062652563
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6960926193921853,
+          "mean_fold_c_index": 0.6360346810529,
+          "min_fold": 0.5807106598984771
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 142,
+      "comparable_pairs": 19813,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4484536082474227,
+          "lost_equivalent_pairs": 634.5,
+          "net_concordance_change_equivalent_pairs": -122.5,
+          "pair_ranking_disagreement_count": 1164,
+          "pair_ranking_disagreement_fraction": 0.09812847749114821,
+          "recovered_equivalent_pairs": 512.0,
+          "reference_concordance_on_disagreement_pairs": 0.5536941580756014,
+          "total_comparable_pairs": 11862
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4854824935952178,
+          "lost_equivalent_pairs": 592.5,
+          "net_concordance_change_equivalent_pairs": -35.0,
+          "pair_ranking_disagreement_count": 1171,
+          "pair_ranking_disagreement_fraction": 0.09871859720114652,
+          "recovered_equivalent_pairs": 557.5,
+          "reference_concordance_on_disagreement_pairs": 0.5153714773697694,
+          "total_comparable_pairs": 11862
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4338469713071201,
+          "lost_equivalent_pairs": 1058.0,
+          "net_concordance_change_equivalent_pairs": -250.0,
+          "pair_ranking_disagreement_count": 1882,
+          "pair_ranking_disagreement_fraction": 0.1586578991738324,
+          "recovered_equivalent_pairs": 808.0,
+          "reference_concordance_on_disagreement_pairs": 0.5666843783209352,
+          "total_comparable_pairs": 11862
+        }
+      },
+      "definition": "AGEGROUP == 4 (70-<80 years)",
+      "events": 123,
+      "family": "age",
+      "n_patients": 265,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "age_group_4",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7577045696068013,
+          "mean_fold_c_index": 0.6341291676295843,
+          "min_fold": 0.5077120822622108
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7545164718384697,
+          "mean_fold_c_index": 0.6242601858526471,
+          "min_fold": 0.5173521850899743
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7425742574257426,
+          "mean_fold_c_index": 0.6297333609608177,
+          "min_fold": 0.5269922879177378
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7369819341126461,
+          "mean_fold_c_index": 0.6106807621679784,
+          "min_fold": 0.5147814910025706
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 69,
+      "comparable_pairs": 2382,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.3521739130434783,
+          "lost_equivalent_pairs": 72.5,
+          "net_concordance_change_equivalent_pairs": -33.5,
+          "pair_ranking_disagreement_count": 115,
+          "pair_ranking_disagreement_fraction": 0.07975034674063801,
+          "recovered_equivalent_pairs": 39.0,
+          "reference_concordance_on_disagreement_pairs": 0.6434782608695652,
+          "total_comparable_pairs": 1442
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.3188405797101449,
+          "lost_equivalent_pairs": 92.0,
+          "net_concordance_change_equivalent_pairs": -49.0,
+          "pair_ranking_disagreement_count": 138,
+          "pair_ranking_disagreement_fraction": 0.0957004160887656,
+          "recovered_equivalent_pairs": 43.0,
+          "reference_concordance_on_disagreement_pairs": 0.6739130434782609,
+          "total_comparable_pairs": 1442
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.6172566371681416,
+          "lost_equivalent_pairs": 85.5,
+          "net_concordance_change_equivalent_pairs": 52.5,
+          "pair_ranking_disagreement_count": 226,
+          "pair_ranking_disagreement_fraction": 0.15672676837725383,
+          "recovered_equivalent_pairs": 138.0,
+          "reference_concordance_on_disagreement_pairs": 0.38495575221238937,
+          "total_comparable_pairs": 1442
+        }
+      },
+      "definition": "AGEGROUP == 5 (>=80 years)",
+      "events": 39,
+      "family": "age",
+      "n_patients": 108,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "age_group_5",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.8857142857142857,
+          "mean_fold_c_index": 0.6865677349688077,
+          "min_fold": 0.46601941747572817
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.8857142857142857,
+          "mean_fold_c_index": 0.673262580080231,
+          "min_fold": 0.46601941747572817
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.8571428571428571,
+          "mean_fold_c_index": 0.6382978681301456,
+          "min_fold": 0.42857142857142855
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.8857142857142857,
+          "mean_fold_c_index": 0.7074593900935645,
+          "min_fold": 0.5339805825242718
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 42,
+      "comparable_pairs": 4076,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4672897196261682,
+          "lost_equivalent_pairs": 169.5,
+          "net_concordance_change_equivalent_pairs": -23.0,
+          "pair_ranking_disagreement_count": 321,
+          "pair_ranking_disagreement_fraction": 0.12917505030181087,
+          "recovered_equivalent_pairs": 146.5,
+          "reference_concordance_on_disagreement_pairs": 0.5389408099688473,
+          "total_comparable_pairs": 2485
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4019933554817276,
+          "lost_equivalent_pairs": 176.5,
+          "net_concordance_change_equivalent_pairs": -58.0,
+          "pair_ranking_disagreement_count": 301,
+          "pair_ranking_disagreement_fraction": 0.12112676056338029,
+          "recovered_equivalent_pairs": 118.5,
+          "reference_concordance_on_disagreement_pairs": 0.5946843853820598,
+          "total_comparable_pairs": 2485
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4208984375,
+          "lost_equivalent_pairs": 296.0,
+          "net_concordance_change_equivalent_pairs": -83.5,
+          "pair_ranking_disagreement_count": 512,
+          "pair_ranking_disagreement_fraction": 0.20603621730382293,
+          "recovered_equivalent_pairs": 212.5,
+          "reference_concordance_on_disagreement_pairs": 0.583984375,
+          "total_comparable_pairs": 2485
+        }
+      },
+      "definition": "MENOSTAT == '1'",
+      "events": 62,
+      "family": "menopausal_status",
+      "n_patients": 104,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "menopausal_pre_peri",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7988165680473372,
+          "mean_fold_c_index": 0.6171983622753875,
+          "min_fold": 0.34814814814814815
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.74,
+          "mean_fold_c_index": 0.6149766447633858,
+          "min_fold": 0.45555555555555555
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.772189349112426,
+          "mean_fold_c_index": 0.5886002703073484,
+          "min_fold": 0.3925925925925926
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7869822485207101,
+          "mean_fold_c_index": 0.5876609794276821,
+          "min_fold": 0.31851851851851853
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 412,
+      "comparable_pairs": 234243,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4580571512741199,
+          "lost_equivalent_pairs": 7271.0,
+          "net_concordance_change_equivalent_pairs": -1151.0,
+          "pair_ranking_disagreement_count": 13578,
+          "pair_ranking_disagreement_fraction": 0.09688951683685483,
+          "recovered_equivalent_pairs": 6120.0,
+          "reference_concordance_on_disagreement_pairs": 0.5428266313153631,
+          "total_comparable_pairs": 140139
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4574556436391091,
+          "lost_equivalent_pairs": 7092.5,
+          "net_concordance_change_equivalent_pairs": -1132.0,
+          "pair_ranking_disagreement_count": 13245,
+          "pair_ranking_disagreement_fraction": 0.09451330464752852,
+          "recovered_equivalent_pairs": 5960.5,
+          "reference_concordance_on_disagreement_pairs": 0.5429218573046433,
+          "total_comparable_pairs": 140139
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.44022006530393165,
+          "lost_equivalent_pairs": 12435.0,
+          "net_concordance_change_equivalent_pairs": -2711.0,
+          "pair_ranking_disagreement_count": 22357,
+          "pair_ranking_disagreement_fraction": 0.15953446221251757,
+          "recovered_equivalent_pairs": 9724.0,
+          "reference_concordance_on_disagreement_pairs": 0.5614796260678983,
+          "total_comparable_pairs": 140139
+        }
+      },
+      "definition": "MENOSTAT == '2'",
+      "events": 448,
+      "family": "menopausal_status",
+      "n_patients": 860,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "menopausal_post",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6880013006720139,
+          "mean_fold_c_index": 0.6535963385821338,
+          "min_fold": 0.6272641608208565
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6855625406460004,
+          "mean_fold_c_index": 0.6454664309680365,
+          "min_fold": 0.6038111192545284
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.681010188597442,
+          "mean_fold_c_index": 0.6454994659230288,
+          "min_fold": 0.6291942344045368
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6688325636344109,
+          "mean_fold_c_index": 0.6340866571461904,
+          "min_fold": 0.5894371233016651
+        }
+      }
+    },
+    {
+      "adequacy_status": "descriptive_only_excluded_from_quantitative_promotion",
+      "censored": 0,
+      "comparable_pairs": 0,
+      "definition": "MENOSTAT blank",
+      "events": 0,
+      "family": "menopausal_status",
+      "n_patients": 0,
+      "quantitative_complementarity_reported": false,
+      "subgroup": "menopausal_missing"
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 175,
+      "comparable_pairs": 37153,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.5414375490966221,
+          "lost_equivalent_pairs": 1151.5,
+          "net_concordance_change_equivalent_pairs": 198.0,
+          "pair_ranking_disagreement_count": 2546,
+          "pair_ranking_disagreement_fraction": 0.11454021954291885,
+          "recovered_equivalent_pairs": 1349.5,
+          "reference_concordance_on_disagreement_pairs": 0.463668499607227,
+          "total_comparable_pairs": 22228
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.5148861646234676,
+          "lost_equivalent_pairs": 1368.5,
+          "net_concordance_change_equivalent_pairs": 83.0,
+          "pair_ranking_disagreement_count": 2855,
+          "pair_ranking_disagreement_fraction": 0.12844160518265252,
+          "recovered_equivalent_pairs": 1451.5,
+          "reference_concordance_on_disagreement_pairs": 0.48581436077057794,
+          "total_comparable_pairs": 22228
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4157730116175156,
+          "lost_equivalent_pairs": 2600.0,
+          "net_concordance_change_equivalent_pairs": -760.5,
+          "pair_ranking_disagreement_count": 4476,
+          "pair_ranking_disagreement_fraction": 0.20136764441245275,
+          "recovered_equivalent_pairs": 1839.5,
+          "reference_concordance_on_disagreement_pairs": 0.5856791778373548,
+          "total_comparable_pairs": 22228
+        }
+      },
+      "definition": "STAGEINIT == 8",
+      "events": 176,
+      "family": "initial_stage",
+      "n_patients": 351,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "initial_stage_IV",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6440922190201729,
+          "mean_fold_c_index": 0.6011326809092413,
+          "min_fold": 0.5451339915373766
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6669767441860465,
+          "mean_fold_c_index": 0.6097879902562138,
+          "min_fold": 0.5535966149506347
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6487031700288185,
+          "mean_fold_c_index": 0.6033550410996303,
+          "min_fold": 0.5512924071082391
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6144214162348878,
+          "mean_fold_c_index": 0.566583920905373,
+          "min_fold": 0.5097125097125097
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 252,
+      "comparable_pairs": 112081,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.45271112496104704,
+          "lost_equivalent_pairs": 3464.5,
+          "net_concordance_change_equivalent_pairs": -608.5,
+          "pair_ranking_disagreement_count": 6418,
+          "pair_ranking_disagreement_fraction": 0.09577532046977362,
+          "recovered_equivalent_pairs": 2856.0,
+          "reference_concordance_on_disagreement_pairs": 0.5475225927080087,
+          "total_comparable_pairs": 67011
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4281422924901186,
+          "lost_equivalent_pairs": 3564.0,
+          "net_concordance_change_equivalent_pairs": -912.0,
+          "pair_ranking_disagreement_count": 6325,
+          "pair_ranking_disagreement_fraction": 0.09438748862127114,
+          "recovered_equivalent_pairs": 2652.0,
+          "reference_concordance_on_disagreement_pairs": 0.5723320158102767,
+          "total_comparable_pairs": 67011
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4417471264367816,
+          "lost_equivalent_pairs": 6029.5,
+          "net_concordance_change_equivalent_pairs": -1285.5,
+          "pair_ranking_disagreement_count": 10875,
+          "pair_ranking_disagreement_fraction": 0.16228678873617763,
+          "recovered_equivalent_pairs": 4744.0,
+          "reference_concordance_on_disagreement_pairs": 0.5599540229885057,
+          "total_comparable_pairs": 67011
+        }
+      },
+      "definition": "STAGEINIT in 0-7",
+      "events": 322,
+      "family": "initial_stage",
+      "n_patients": 574,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "initial_stage_below_IV",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.705870607028754,
+          "mean_fold_c_index": 0.6656382611654882,
+          "min_fold": 0.6089408815542093
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6991813099041534,
+          "mean_fold_c_index": 0.6558377696206737,
+          "min_fold": 0.6043451013160643
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.683805910543131,
+          "mean_fold_c_index": 0.6517281474186585,
+          "min_fold": 0.6025694589513265
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7071466244725738,
+          "mean_fold_c_index": 0.6474039241140922,
+          "min_fold": 0.5734298388979687
+        }
+      }
+    },
+    {
+      "adequacy_status": "descriptive_only_excluded_from_quantitative_promotion",
+      "censored": 0,
+      "comparable_pairs": 0,
+      "definition": "STAGEINIT blank",
+      "events": 0,
+      "family": "initial_stage",
+      "n_patients": 0,
+      "quantitative_complementarity_reported": false,
+      "subgroup": "initial_stage_missing"
+    },
+    {
+      "adequacy_status": "descriptive_only_excluded_from_quantitative_promotion",
+      "censored": 19,
+      "comparable_pairs": 30,
+      "definition": "STAGEBSL in 0-7",
+      "events": 2,
+      "family": "baseline_stage_reference",
+      "n_patients": 21,
+      "quantitative_complementarity_reported": false,
+      "subgroup": "baseline_stage_below_IV_sparse"
+    },
+    {
+      "adequacy_status": "descriptive_only_excluded_from_quantitative_promotion",
+      "censored": 18,
+      "comparable_pairs": 26,
+      "definition": "META == 0",
+      "events": 2,
+      "family": "metastatic_reference",
+      "n_patients": 20,
+      "quantitative_complementarity_reported": false,
+      "subgroup": "metastatic_no_sparse"
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 224,
+      "comparable_pairs": 92782,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.45392194744976816,
+          "lost_equivalent_pairs": 2781.0,
+          "net_concordance_change_equivalent_pairs": -474.5,
+          "pair_ranking_disagreement_count": 5176,
+          "pair_ranking_disagreement_fraction": 0.09313037532836733,
+          "recovered_equivalent_pairs": 2306.5,
+          "reference_concordance_on_disagreement_pairs": 0.5455950540958269,
+          "total_comparable_pairs": 55578
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4378845008930343,
+          "lost_equivalent_pairs": 2791.0,
+          "net_concordance_change_equivalent_pairs": -630.5,
+          "pair_ranking_disagreement_count": 5039,
+          "pair_ranking_disagreement_fraction": 0.09066537119003923,
+          "recovered_equivalent_pairs": 2160.5,
+          "reference_concordance_on_disagreement_pairs": 0.5630085334391745,
+          "total_comparable_pairs": 55578
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4394388686131387,
+          "lost_equivalent_pairs": 4879.5,
+          "net_concordance_change_equivalent_pairs": -1077.5,
+          "pair_ranking_disagreement_count": 8768,
+          "pair_ranking_disagreement_fraction": 0.15776026485299938,
+          "recovered_equivalent_pairs": 3802.0,
+          "reference_concordance_on_disagreement_pairs": 0.5623289233576643,
+          "total_comparable_pairs": 55578
+        }
+      },
+      "definition": "Patient has >=1 row in PriorMED.csv",
+      "events": 295,
+      "family": "prior_treatment_availability",
+      "n_patients": 519,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "prior_systemic_therapy_record_present",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7211806435267292,
+          "mean_fold_c_index": 0.6631964309113619,
+          "min_fold": 0.5934994272623139
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7099062579174056,
+          "mean_fold_c_index": 0.6544089524929039,
+          "min_fold": 0.5989404352806414
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7059792247276413,
+          "mean_fold_c_index": 0.6519827968014166,
+          "min_fold": 0.6063860252004581
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7069926526475805,
+          "mean_fold_c_index": 0.6437257723122205,
+          "min_fold": 0.5495418098510882
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 235,
+      "comparable_pairs": 61418,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.508211217786761,
+          "lost_equivalent_pairs": 1926.0,
+          "net_concordance_change_equivalent_pairs": 48.5,
+          "pair_ranking_disagreement_count": 3958,
+          "pair_ranking_disagreement_fraction": 0.10775639105932319,
+          "recovered_equivalent_pairs": 1974.5,
+          "reference_concordance_on_disagreement_pairs": 0.4959575543203638,
+          "total_comparable_pairs": 36731
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.49503076194983436,
+          "lost_equivalent_pairs": 2109.5,
+          "net_concordance_change_equivalent_pairs": -47.5,
+          "pair_ranking_disagreement_count": 4226,
+          "pair_ranking_disagreement_fraction": 0.11505268029729657,
+          "recovered_equivalent_pairs": 2062.0,
+          "reference_concordance_on_disagreement_pairs": 0.5062707051585423,
+          "total_comparable_pairs": 36731
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4342933035090172,
+          "lost_equivalent_pairs": 4025.0,
+          "net_concordance_change_equivalent_pairs": -952.5,
+          "pair_ranking_disagreement_count": 7153,
+          "pair_ranking_disagreement_fraction": 0.1947401377582968,
+          "recovered_equivalent_pairs": 3072.5,
+          "reference_concordance_on_disagreement_pairs": 0.5674542150146792,
+          "total_comparable_pairs": 36731
+        }
+      },
+      "definition": "Patient has no row in PriorMED.csv",
+      "events": 220,
+      "family": "prior_treatment_availability",
+      "n_patients": 455,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "prior_systemic_therapy_record_absent",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6602541475467703,
+          "mean_fold_c_index": 0.6181837733163498,
+          "min_fold": 0.5788790866632071
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6717647058823529,
+          "mean_fold_c_index": 0.619256642308644,
+          "min_fold": 0.5578619615983393
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6606071302506177,
+          "mean_fold_c_index": 0.6161945746595179,
+          "min_fold": 0.5825242718446602
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.638693675072344,
+          "mean_fold_c_index": 0.5921949234537762,
+          "min_fold": 0.5364117168429617
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 223,
+      "comparable_pairs": 84609,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.44022260602571484,
+          "lost_equivalent_pairs": 2880.0,
+          "net_concordance_change_equivalent_pairs": -618.0,
+          "pair_ranking_disagreement_count": 5211,
+          "pair_ranking_disagreement_fraction": 0.10277498372877344,
+          "recovered_equivalent_pairs": 2262.0,
+          "reference_concordance_on_disagreement_pairs": 0.5588178852427557,
+          "total_comparable_pairs": 50703
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.43174924165824063,
+          "lost_equivalent_pairs": 2772.5,
+          "net_concordance_change_equivalent_pairs": -677.5,
+          "pair_ranking_disagreement_count": 4945,
+          "pair_ranking_disagreement_fraction": 0.09752874583357987,
+          "recovered_equivalent_pairs": 2095.0,
+          "reference_concordance_on_disagreement_pairs": 0.5687563195146613,
+          "total_comparable_pairs": 50703
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.43362885596307993,
+          "lost_equivalent_pairs": 4632.0,
+          "net_concordance_change_equivalent_pairs": -1101.5,
+          "pair_ranking_disagreement_count": 8234,
+          "pair_ranking_disagreement_fraction": 0.1623967023647516,
+          "recovered_equivalent_pairs": 3530.5,
+          "reference_concordance_on_disagreement_pairs": 0.5674034491134321,
+          "total_comparable_pairs": 50703
+        }
+      },
+      "definition": "Patient has >=1 row in PriorRAD.csv",
+      "events": 275,
+      "family": "prior_treatment_availability",
+      "n_patients": 498,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "prior_radiotherapy_record_present",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7502246181491464,
+          "mean_fold_c_index": 0.6710947194296913,
+          "min_fold": 0.6113529805760214
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7367475292003594,
+          "mean_fold_c_index": 0.6578564757014551,
+          "min_fold": 0.6072368421052632
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7289607666966158,
+          "mean_fold_c_index": 0.6578289575433155,
+          "min_fold": 0.6123576691225721
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7153339323150644,
+          "mean_fold_c_index": 0.6499755701894008,
+          "min_fold": 0.5853985264567984
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 236,
+      "comparable_pairs": 68859,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.49876543209876545,
+          "lost_equivalent_pairs": 2007.0,
+          "net_concordance_change_equivalent_pairs": -24.0,
+          "pair_ranking_disagreement_count": 4050,
+          "pair_ranking_disagreement_fraction": 0.09849221789883268,
+          "recovered_equivalent_pairs": 1983.0,
+          "reference_concordance_on_disagreement_pairs": 0.5046913580246913,
+          "total_comparable_pairs": 41120
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4776595744680851,
+          "lost_equivalent_pairs": 2178.0,
+          "net_concordance_change_equivalent_pairs": -188.0,
+          "pair_ranking_disagreement_count": 4230,
+          "pair_ranking_disagreement_fraction": 0.10286964980544747,
+          "recovered_equivalent_pairs": 1990.0,
+          "reference_concordance_on_disagreement_pairs": 0.5221040189125296,
+          "total_comparable_pairs": 41120
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.44024045261669026,
+          "lost_equivalent_pairs": 3933.0,
+          "net_concordance_change_equivalent_pairs": -854.5,
+          "pair_ranking_disagreement_count": 7070,
+          "pair_ranking_disagreement_fraction": 0.17193579766536965,
+          "recovered_equivalent_pairs": 3078.5,
+          "reference_concordance_on_disagreement_pairs": 0.5611032531824611,
+          "total_comparable_pairs": 41120
+        }
+      },
+      "definition": "Patient has no row in PriorRAD.csv",
+      "events": 240,
+      "family": "prior_treatment_availability",
+      "n_patients": 476,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "prior_radiotherapy_record_absent",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6636274026614095,
+          "mean_fold_c_index": 0.6208900794613215,
+          "min_fold": 0.5653292181069959
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6681346335325574,
+          "mean_fold_c_index": 0.6199449347321514,
+          "min_fold": 0.5522976680384087
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6504288164665523,
+          "mean_fold_c_index": 0.6159767494378935,
+          "min_fold": 0.5696159122085048
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6527846229669788,
+          "mean_fold_c_index": 0.6003758339073139,
+          "min_fold": 0.5519630484988453
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 286,
+      "comparable_pairs": 120660,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.46891624867001064,
+          "lost_equivalent_pairs": 3436.5,
+          "net_concordance_change_equivalent_pairs": -407.5,
+          "pair_ranking_disagreement_count": 6579,
+          "pair_ranking_disagreement_fraction": 0.09105630293971101,
+          "recovered_equivalent_pairs": 3029.0,
+          "reference_concordance_on_disagreement_pairs": 0.5308557531539748,
+          "total_comparable_pairs": 72252
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4343817787418655,
+          "lost_equivalent_pairs": 3599.0,
+          "net_concordance_change_equivalent_pairs": -851.0,
+          "pair_ranking_disagreement_count": 6454,
+          "pair_ranking_disagreement_fraction": 0.08932624702430382,
+          "recovered_equivalent_pairs": 2748.0,
+          "reference_concordance_on_disagreement_pairs": 0.5662379919429811,
+          "total_comparable_pairs": 72252
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.41925951677385714,
+          "lost_equivalent_pairs": 6639.0,
+          "net_concordance_change_equivalent_pairs": -1883.0,
+          "pair_ranking_disagreement_count": 11506,
+          "pair_ranking_disagreement_fraction": 0.15924818690140066,
+          "recovered_equivalent_pairs": 4756.0,
+          "reference_concordance_on_disagreement_pairs": 0.5829132626455762,
+          "total_comparable_pairs": 72252
+        }
+      },
+      "definition": "Patient has >=1 row in PriorSUR.csv",
+      "events": 321,
+      "family": "prior_treatment_availability",
+      "n_patients": 607,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "prior_surgery_record_present",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.727994705493051,
+          "mean_fold_c_index": 0.6731056147055248,
+          "min_fold": 0.6198513800424629
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7097948378557247,
+          "mean_fold_c_index": 0.6672718233925744,
+          "min_fold": 0.6073474470734744
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7049415398191043,
+          "mean_fold_c_index": 0.6612554696011016,
+          "min_fold": 0.6192144373673036
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6981340288924559,
+          "mean_fold_c_index": 0.6471404400656926,
+          "min_fold": 0.579723991507431
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 173,
+      "comparable_pairs": 42504,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.46244987240247903,
+          "lost_equivalent_pairs": 1461.0,
+          "net_concordance_change_equivalent_pairs": -221.0,
+          "pair_ranking_disagreement_count": 2743,
+          "pair_ranking_disagreement_fraction": 0.10784352270493415,
+          "recovered_equivalent_pairs": 1240.0,
+          "reference_concordance_on_disagreement_pairs": 0.543018592781626,
+          "total_comparable_pairs": 25435
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.48054344179805436,
+          "lost_equivalent_pairs": 1531.0,
+          "net_concordance_change_equivalent_pairs": -122.5,
+          "pair_ranking_disagreement_count": 2981,
+          "pair_ranking_disagreement_fraction": 0.11720070768625909,
+          "recovered_equivalent_pairs": 1408.5,
+          "reference_concordance_on_disagreement_pairs": 0.5216370345521637,
+          "total_comparable_pairs": 25435
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.4635166213673427,
+          "lost_equivalent_pairs": 2549.0,
+          "net_concordance_change_equivalent_pairs": -357.5,
+          "pair_ranking_disagreement_count": 4783,
+          "pair_ranking_disagreement_fraction": 0.1880479654020051,
+          "recovered_equivalent_pairs": 2191.5,
+          "reference_concordance_on_disagreement_pairs": 0.5382605059586034,
+          "total_comparable_pairs": 25435
+        }
+      },
+      "definition": "Patient has no row in PriorSUR.csv",
+      "events": 194,
+      "family": "prior_treatment_availability",
+      "n_patients": 367,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "prior_surgery_record_absent",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6369535519125683,
+          "mean_fold_c_index": 0.6099252833664793,
+          "min_fold": 0.5699774266365688
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6728142076502732,
+          "mean_fold_c_index": 0.6012231938960413,
+          "min_fold": 0.5576599326599326
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6408839779005525,
+          "mean_fold_c_index": 0.6046078347255208,
+          "min_fold": 0.5618510158013544
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6307550644567219,
+          "mean_fold_c_index": 0.5958461914200254,
+          "min_fold": 0.5529371584699454
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 216,
+      "comparable_pairs": 68599,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.47670934350313265,
+          "lost_equivalent_pairs": 1895.5,
+          "net_concordance_change_equivalent_pairs": -180.0,
+          "pair_ranking_disagreement_count": 3671,
+          "pair_ranking_disagreement_fraction": 0.08965028817036241,
+          "recovered_equivalent_pairs": 1715.5,
+          "reference_concordance_on_disagreement_pairs": 0.5257423045491691,
+          "total_comparable_pairs": 40948
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.42097222222222225,
+          "lost_equivalent_pairs": 2056.0,
+          "net_concordance_change_equivalent_pairs": -568.0,
+          "pair_ranking_disagreement_count": 3600,
+          "pair_ranking_disagreement_fraction": 0.08791638175246655,
+          "recovered_equivalent_pairs": 1488.0,
+          "reference_concordance_on_disagreement_pairs": 0.57875,
+          "total_comparable_pairs": 40948
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.45246963562753034,
+          "lost_equivalent_pairs": 3355.5,
+          "net_concordance_change_equivalent_pairs": -593.0,
+          "pair_ranking_disagreement_count": 6175,
+          "pair_ranking_disagreement_fraction": 0.1508010159226336,
+          "recovered_equivalent_pairs": 2762.5,
+          "reference_concordance_on_disagreement_pairs": 0.548502024291498,
+          "total_comparable_pairs": 40948
+        }
+      },
+      "definition": "Latest distinct valid ECOG day <=0 equals 0 (same-day conflicts excluded)",
+      "events": 236,
+      "family": "baseline_ecog",
+      "n_patients": 452,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "baseline_ecog_0",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7333455344070278,
+          "mean_fold_c_index": 0.6642344575524043,
+          "min_fold": 0.5716267776621575
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7219985358711567,
+          "mean_fold_c_index": 0.6605935095685861,
+          "min_fold": 0.5633021158515436
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7146778916544656,
+          "mean_fold_c_index": 0.6504560425608197,
+          "min_fold": 0.5838901262063846
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7148609077598829,
+          "mean_fold_c_index": 0.6497052404083212,
+          "min_fold": 0.5641692681234824
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 191,
+      "comparable_pairs": 49788,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.45866261398176295,
+          "lost_equivalent_pairs": 1754.5,
+          "net_concordance_change_equivalent_pairs": -274.0,
+          "pair_ranking_disagreement_count": 3290,
+          "pair_ranking_disagreement_fraction": 0.11063658069072199,
+          "recovered_equivalent_pairs": 1480.5,
+          "reference_concordance_on_disagreement_pairs": 0.5419452887537994,
+          "total_comparable_pairs": 29737
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.5054415422885572,
+          "lost_equivalent_pairs": 1564.0,
+          "net_concordance_change_equivalent_pairs": 34.0,
+          "pair_ranking_disagreement_count": 3216,
+          "pair_ranking_disagreement_fraction": 0.10814809832868144,
+          "recovered_equivalent_pairs": 1598.0,
+          "reference_concordance_on_disagreement_pairs": 0.49486940298507465,
+          "total_comparable_pairs": 29737
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.402672147995889,
+          "lost_equivalent_pairs": 2886.5,
+          "net_concordance_change_equivalent_pairs": -956.0,
+          "pair_ranking_disagreement_count": 4865,
+          "pair_ranking_disagreement_fraction": 0.16360090123415275,
+          "recovered_equivalent_pairs": 1930.5,
+          "reference_concordance_on_disagreement_pairs": 0.5991778006166495,
+          "total_comparable_pairs": 29737
+        }
+      },
+      "definition": "Latest distinct valid ECOG day <=0 is >=1 (same-day conflicts excluded)",
+      "events": 212,
+      "family": "baseline_ecog",
+      "n_patients": 403,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "baseline_ecog_ge_1",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6856684981684982,
+          "mean_fold_c_index": 0.6464118833497129,
+          "min_fold": 0.5757575757575758
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6703111858704794,
+          "mean_fold_c_index": 0.638087112409717,
+          "min_fold": 0.593733949666153
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7021531100478469,
+          "mean_fold_c_index": 0.6477485049743062,
+          "min_fold": 0.5983564458140729
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6591117216117216,
+          "mean_fold_c_index": 0.6134705091236269,
+          "min_fold": 0.5287621982537237
+        }
+      }
+    },
+    {
+      "adequacy_status": "eligible_for_quantitative_diagnostic",
+      "censored": 52,
+      "comparable_pairs": 4618,
+      "complementarity_vs_k03": {
+        "component_a_aft_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4189189189189189,
+          "lost_equivalent_pairs": 148.5,
+          "net_concordance_change_equivalent_pairs": -41.5,
+          "pair_ranking_disagreement_count": 259,
+          "pair_ranking_disagreement_fraction": 0.09487179487179487,
+          "recovered_equivalent_pairs": 107.0,
+          "reference_concordance_on_disagreement_pairs": 0.5791505791505791,
+          "total_comparable_pairs": 2730
+        },
+        "component_b_xgbcox_ecog": {
+          "candidate_concordance_on_disagreement_pairs": 0.4627450980392157,
+          "lost_equivalent_pairs": 134.5,
+          "net_concordance_change_equivalent_pairs": -18.0,
+          "pair_ranking_disagreement_count": 255,
+          "pair_ranking_disagreement_fraction": 0.09340659340659341,
+          "recovered_equivalent_pairs": 116.5,
+          "reference_concordance_on_disagreement_pairs": 0.5333333333333333,
+          "total_comparable_pairs": 2730
+        },
+        "component_c_rank_transfer": {
+          "candidate_concordance_on_disagreement_pairs": 0.5082644628099173,
+          "lost_equivalent_pairs": 237.0,
+          "net_concordance_change_equivalent_pairs": 6.0,
+          "pair_ranking_disagreement_count": 484,
+          "pair_ranking_disagreement_fraction": 0.1772893772893773,
+          "recovered_equivalent_pairs": 243.0,
+          "reference_concordance_on_disagreement_pairs": 0.49586776859504134,
+          "total_comparable_pairs": 2730
+        }
+      },
+      "definition": "No unambiguous baseline ECOG observation at day <=0",
+      "events": 67,
+      "family": "baseline_ecog",
+      "n_patients": 119,
+      "quantitative_complementarity_reported": true,
+      "subgroup": "baseline_ecog_missing_or_ambiguous",
+      "within_fold_c_index": {
+        "REF_K03": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7408376963350786,
+          "mean_fold_c_index": 0.610782206707609,
+          "min_fold": 0.4247787610619469
+        },
+        "component_a_aft_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.6993464052287581,
+          "mean_fold_c_index": 0.5938806470210092,
+          "min_fold": 0.4026548672566372
+        },
+        "component_b_xgbcox_ecog": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7146596858638743,
+          "mean_fold_c_index": 0.6025429279277148,
+          "min_fold": 0.40412979351032446
+        },
+        "component_c_rank_transfer": {
+          "folds_with_metric": 15,
+          "max_fold": 0.7356020942408377,
+          "mean_fold_c_index": 0.6138194605906189,
+          "min_fold": 0.4690265486725664
+        }
+      }
+    }
+  ],
+  "reference_k03_exact_reconstruction": {
+    "checks": {
+      "clean_primary": true,
+      "mean_frozen_primary": true,
+      "mean_schedule_primary": true,
+      "repeat_2027_primary": true,
+      "worst_frozen_primary": true,
+      "worst_frozen_scenario": true,
+      "worst_schedule_primary": true,
+      "worst_schedule_scenario": true
+    },
+    "component_definitions_and_normalization_verified": {
+      "component_m7_candidate_ids": {
+        "component_a_aft_ecog": "REF_K02_AFT_ECOG_CLEAN",
+        "component_b_xgbcox_ecog": "M7_XGBCOX_ECOG_CLEAN",
+        "component_c_rank_transfer": "M7_RANK_TRANSFER_CLEAN"
+      },
+      "component_model_contracts": {
+        "component_a_aft_ecog": {
+          "blocks": [
+            "clinical_baseline",
+            "ecog"
+          ],
+          "feature_space": null,
+          "model_kind": "xgboost_aft",
+          "model_params": {
+            "aft_loss_distribution": "normal",
+            "aft_loss_distribution_scale": 1.0,
+            "colsample_bytree": 0.8,
+            "device": "cpu",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 5.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "reg_alpha": 0.0,
+            "reg_lambda": 1.0,
+            "seed": 0,
+            "subsample": 0.8,
+            "tree_method": "hist",
+            "verbosity": 0
+          },
+          "raw_feature_count": 30
+        },
+        "component_b_xgbcox_ecog": {
+          "blocks": [
+            "clinical_baseline",
+            "ecog"
+          ],
+          "feature_space": null,
+          "model_kind": "xgboost_cox",
+          "model_params": {
+            "colsample_bytree": 0.8,
+            "device": "cpu",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 10.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "reg_alpha": 0.0,
+            "reg_lambda": 10.0,
+            "seed": 0,
+            "subsample": 0.8,
+            "tree_method": "hist",
+            "verbosity": 0
+          },
+          "raw_feature_count": 30
+        },
+        "component_c_rank_transfer": {
+          "blocks": null,
+          "feature_space": "F_SHARED_TRANSFER_V2",
+          "model_kind": "pairwise_ranking",
+          "model_params": {
+            "l2": 1.0,
+            "max_iter": 400
+          },
+          "raw_feature_count": 146
+        }
+      },
+      "components": [
+        "component_a_aft_ecog",
+        "component_b_xgbcox_ecog",
+        "component_c_rank_transfer"
+      ],
+      "k03_config_path": "configs/k03_calibration.json",
+      "k03_config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "normalization": {
+        "fit_on_test_or_validation_data": false,
+        "formula": "F(r) = (number of reference scores below r + 0.5 * number of reference scores equal to r) / number of reference scores",
+        "higher_is_higher_risk": true,
+        "method": "training_reference_empirical_cdf_midrank",
+        "reference": "each component clean model predictions on the same authorized training partition (frozen development partition for production fit)"
+      }
+    },
+    "full_15_fold_clean_primary": 0.6499275292421289,
+    "k03_schedule_caches_verified": 15,
+    "m7_component_checkpoints_verified": 45,
+    "mean_frozen_primary": 0.647185483631395,
+    "mean_schedule_primary": 0.6481294850005804,
+    "repeat_2027_primary": 0.6565124612100831,
+    "worst_frozen_primary": 0.6422227588859797,
+    "worst_frozen_scenario": "S05d_longitudinal_absent",
+    "worst_schedule_primary": 0.6458949201631937,
+    "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+  },
+  "schema_version": "m15-report-v1",
+  "stage": "Stage A ensemble opportunity audit of accepted K03 components",
+  "starting_checkpoint": "6d5304b984184a14af01198cbf8328833782c006"
+}

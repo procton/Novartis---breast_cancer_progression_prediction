@@ -1,0 +1,990 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "7fc371aca1854967b2d19f9d4d6f4cf38b7995ebb9829e546100dc61950e3b32",
+  "date": "2026-12-27",
+  "final_stop_condition": "M15_NEGATIVE_SCREENING_RESULT",
+  "limitations": [
+    "Repeated registry development CV is exploratory; repeated folds are dependent and are not independent confirmation.",
+    "The development partition has been reused across M4-M15; accumulated selection uncertainty is substantial and not removed by nested CV within folds.",
+    "No test/trial outcomes or official combined score are available locally; registry C-index is not trial performance.",
+    "Confirmation partition is consumed and not accessed again."
+  ],
+  "milestone": "M15",
+  "primary_metric": "mean over repeats of per-repeat mean of 5 outer-fold official registry Harrell C-indices on frozen M3 development folds",
+  "reference_k03_full_15_fold": {
+    "clean_primary_c_index": 0.6499275292421289,
+    "clean_repeat_means": {
+      "2027": 0.6565124612100831,
+      "2028": 0.6509086630280919,
+      "2029": 0.6423614634882118
+    },
+    "mean_frozen_primary": 0.647185483631395,
+    "mean_schedule_primary": 0.6481294850005804,
+    "worst_frozen_primary": 0.6422227588859797,
+    "worst_frozen_scenario": "S05d_longitudinal_absent",
+    "worst_schedule_primary": 0.6458949201631937,
+    "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+  },
+  "schema_version": "m15-report-v1",
+  "stage": "Registry development cross-validation results (Stage C1; Stage C2 if activated)",
+  "stage_c1": {
+    "candidate_pairwise_complementarity_vs_k03": {
+      "M15_CONDITIONAL_ROBUST_STACK": {
+        "candidate_concordance_on_disagreement_pairs": 0.5073855243722304,
+        "candidate_id": "M15_CONDITIONAL_ROBUST_STACK",
+        "lost_equivalent_pairs": 661.5,
+        "net_concordance_change_equivalent_pairs": 23.5,
+        "pair_ranking_disagreement_count": 1354,
+        "pair_ranking_disagreement_fraction": 0.022136481051564596,
+        "per_fold": [
+          {
+            "candidate_c_index_comparable_pairs": 0.6393927598287271,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.5405405405405406,
+            "candidate_concordant_equivalent_pairs": 8213.0,
+            "concordant_pairs_lost_equivalent": 170.0,
+            "concordant_pairs_recovered_equivalent": 199.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": 29.5,
+            "outer_fold": 0,
+            "pair_ranking_disagreement_count": 370,
+            "pair_ranking_disagreement_fraction": 0.028804982483456597,
+            "reference_c_index_comparable_pairs": 0.6370961463604515,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.4608108108108108,
+            "reference_concordant_equivalent_pairs": 8183.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 370,
+            "strictly_lost_pairs": 170,
+            "strictly_recovered_pairs": 199,
+            "total_comparable_pairs": 12845
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.669063585683122,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.5870307167235495,
+            "candidate_concordant_equivalent_pairs": 8281.0,
+            "concordant_pairs_lost_equivalent": 120.0,
+            "concordant_pairs_recovered_equivalent": 171.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": 51.5,
+            "outer_fold": 1,
+            "pair_ranking_disagreement_count": 293,
+            "pair_ranking_disagreement_fraction": 0.023672941746788398,
+            "reference_c_index_comparable_pairs": 0.664902641997253,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.4112627986348123,
+            "reference_concordant_equivalent_pairs": 8229.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 293,
+            "strictly_lost_pairs": 119,
+            "strictly_recovered_pairs": 171,
+            "total_comparable_pairs": 12377
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6741665977334768,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.459375,
+            "candidate_concordant_equivalent_pairs": 8150.0,
+            "concordant_pairs_lost_equivalent": 172.0,
+            "concordant_pairs_recovered_equivalent": 147.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -25.0,
+            "outer_fold": 2,
+            "pair_ranking_disagreement_count": 320,
+            "pair_ranking_disagreement_fraction": 0.02647034494168252,
+            "reference_c_index_comparable_pairs": 0.6762345934320456,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5375,
+            "reference_concordant_equivalent_pairs": 8175.0,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 320,
+            "strictly_lost_pairs": 171,
+            "strictly_recovered_pairs": 147,
+            "total_comparable_pairs": 12089
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6772681620354871,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.41875,
+            "candidate_concordant_equivalent_pairs": 8092.0,
+            "concordant_pairs_lost_equivalent": 91.5,
+            "concordant_pairs_recovered_equivalent": 66.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -25.5,
+            "outer_fold": 3,
+            "pair_ranking_disagreement_count": 160,
+            "pair_ranking_disagreement_fraction": 0.013391362571141614,
+            "reference_c_index_comparable_pairs": 0.6794024104452628,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.578125,
+            "reference_concordant_equivalent_pairs": 8117.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 160,
+            "strictly_lost_pairs": 90,
+            "strictly_recovered_pairs": 65,
+            "total_comparable_pairs": 11948
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6243386243386243,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.4786729857819905,
+            "candidate_concordant_equivalent_pairs": 7434.0,
+            "concordant_pairs_lost_equivalent": 108.0,
+            "concordant_pairs_recovered_equivalent": 101.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -7.0,
+            "outer_fold": 4,
+            "pair_ranking_disagreement_count": 211,
+            "pair_ranking_disagreement_fraction": 0.017720668514319308,
+            "reference_c_index_comparable_pairs": 0.6249265138154027,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5118483412322274,
+            "reference_concordant_equivalent_pairs": 7441.0,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 211,
+            "strictly_lost_pairs": 106,
+            "strictly_recovered_pairs": 101,
+            "total_comparable_pairs": 11907
+          }
+        ],
+        "recovered_equivalent_pairs": 685.0,
+        "reference": "REF_K03",
+        "reference_concordance_on_disagreement_pairs": 0.49002954209748895,
+        "total_comparable_pairs": 61166,
+        "within_fold_spearman_max": 0.9986050515721002,
+        "within_fold_spearman_mean": 0.9962678501237457,
+        "within_fold_spearman_min": 0.9944508931802515
+      },
+      "M15_CONDITIONAL_STACK": {
+        "candidate_concordance_on_disagreement_pairs": 0.5141545524100994,
+        "candidate_id": "M15_CONDITIONAL_STACK",
+        "lost_equivalent_pairs": 630.5,
+        "net_concordance_change_equivalent_pairs": 38.5,
+        "pair_ranking_disagreement_count": 1307,
+        "pair_ranking_disagreement_fraction": 0.021368080306052382,
+        "per_fold": [
+          {
+            "candidate_c_index_comparable_pairs": 0.6400934215648112,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.5549295774647888,
+            "candidate_concordant_equivalent_pairs": 8222.0,
+            "concordant_pairs_lost_equivalent": 158.0,
+            "concordant_pairs_recovered_equivalent": 196.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": 38.5,
+            "outer_fold": 0,
+            "pair_ranking_disagreement_count": 355,
+            "pair_ranking_disagreement_fraction": 0.027637212923316466,
+            "reference_c_index_comparable_pairs": 0.6370961463604515,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.44647887323943664,
+            "reference_concordant_equivalent_pairs": 8183.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 355,
+            "strictly_lost_pairs": 158,
+            "strictly_recovered_pairs": 196,
+            "total_comparable_pairs": 12845
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6689019956370688,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.5890909090909091,
+            "candidate_concordant_equivalent_pairs": 8279.0,
+            "concordant_pairs_lost_equivalent": 112.0,
+            "concordant_pairs_recovered_equivalent": 161.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": 49.5,
+            "outer_fold": 1,
+            "pair_ranking_disagreement_count": 275,
+            "pair_ranking_disagreement_fraction": 0.02221863133230993,
+            "reference_c_index_comparable_pairs": 0.664902641997253,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.4090909090909091,
+            "reference_concordant_equivalent_pairs": 8229.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 275,
+            "strictly_lost_pairs": 111,
+            "strictly_recovered_pairs": 161,
+            "total_comparable_pairs": 12377
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6746629167011332,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.4684385382059801,
+            "candidate_concordant_equivalent_pairs": 8156.0,
+            "concordant_pairs_lost_equivalent": 159.5,
+            "concordant_pairs_recovered_equivalent": 140.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -19.0,
+            "outer_fold": 2,
+            "pair_ranking_disagreement_count": 301,
+            "pair_ranking_disagreement_fraction": 0.024898668210770122,
+            "reference_c_index_comparable_pairs": 0.6762345934320456,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.53156146179402,
+            "reference_concordant_equivalent_pairs": 8175.0,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 301,
+            "strictly_lost_pairs": 159,
+            "strictly_recovered_pairs": 140,
+            "total_comparable_pairs": 12089
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6775192500836961,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.4258064516129032,
+            "candidate_concordant_equivalent_pairs": 8095.0,
+            "concordant_pairs_lost_equivalent": 87.5,
+            "concordant_pairs_recovered_equivalent": 65.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -22.5,
+            "outer_fold": 3,
+            "pair_ranking_disagreement_count": 155,
+            "pair_ranking_disagreement_fraction": 0.012972882490793439,
+            "reference_c_index_comparable_pairs": 0.6794024104452628,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5709677419354838,
+            "reference_concordant_equivalent_pairs": 8117.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 155,
+            "strictly_lost_pairs": 86,
+            "strictly_recovered_pairs": 64,
+            "total_comparable_pairs": 11948
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.624254640127656,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.4796380090497738,
+            "candidate_concordant_equivalent_pairs": 7433.0,
+            "concordant_pairs_lost_equivalent": 113.5,
+            "concordant_pairs_recovered_equivalent": 105.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -8.0,
+            "outer_fold": 4,
+            "pair_ranking_disagreement_count": 221,
+            "pair_ranking_disagreement_fraction": 0.01856051062400269,
+            "reference_c_index_comparable_pairs": 0.6249265138154027,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5158371040723982,
+            "reference_concordant_equivalent_pairs": 7441.0,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 221,
+            "strictly_lost_pairs": 112,
+            "strictly_recovered_pairs": 105,
+            "total_comparable_pairs": 11907
+          }
+        ],
+        "recovered_equivalent_pairs": 669.0,
+        "reference": "REF_K03",
+        "reference_concordance_on_disagreement_pairs": 0.48469778117827084,
+        "total_comparable_pairs": 61166,
+        "within_fold_spearman_max": 0.9986915205723279,
+        "within_fold_spearman_mean": 0.9964951471294772,
+        "within_fold_spearman_min": 0.9947648651955586
+      },
+      "M15_GLOBAL_ROBUST_STACK": {
+        "candidate_concordance_on_disagreement_pairs": 0.502820874471086,
+        "candidate_id": "M15_GLOBAL_ROBUST_STACK",
+        "lost_equivalent_pairs": 701.5,
+        "net_concordance_change_equivalent_pairs": 7.5,
+        "pair_ranking_disagreement_count": 1418,
+        "pair_ranking_disagreement_fraction": 0.02318281398162378,
+        "per_fold": [
+          {
+            "candidate_c_index_comparable_pairs": 0.6404048267808485,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.5528255528255528,
+            "candidate_concordant_equivalent_pairs": 8226.0,
+            "concordant_pairs_lost_equivalent": 182.0,
+            "concordant_pairs_recovered_equivalent": 224.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": 42.5,
+            "outer_fold": 0,
+            "pair_ranking_disagreement_count": 407,
+            "pair_ranking_disagreement_fraction": 0.03168548073180226,
+            "reference_c_index_comparable_pairs": 0.6370961463604515,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.4484029484029484,
+            "reference_concordant_equivalent_pairs": 8183.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 407,
+            "strictly_lost_pairs": 182,
+            "strictly_recovered_pairs": 224,
+            "total_comparable_pairs": 12845
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6683364304758826,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.5648148148148148,
+            "candidate_concordant_equivalent_pairs": 8272.0,
+            "concordant_pairs_lost_equivalent": 140.0,
+            "concordant_pairs_recovered_equivalent": 182.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": 42.5,
+            "outer_fold": 1,
+            "pair_ranking_disagreement_count": 324,
+            "pair_ranking_disagreement_fraction": 0.026177587460612425,
+            "reference_c_index_comparable_pairs": 0.664902641997253,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.43364197530864196,
+            "reference_concordant_equivalent_pairs": 8229.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 324,
+            "strictly_lost_pairs": 139,
+            "strictly_recovered_pairs": 182,
+            "total_comparable_pairs": 12377
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6724294813466788,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.42900302114803623,
+            "candidate_concordant_equivalent_pairs": 8129.0,
+            "concordant_pairs_lost_equivalent": 188.0,
+            "concordant_pairs_recovered_equivalent": 142.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -46.0,
+            "outer_fold": 2,
+            "pair_ranking_disagreement_count": 331,
+            "pair_ranking_disagreement_fraction": 0.027380263049052857,
+            "reference_c_index_comparable_pairs": 0.6762345934320456,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.56797583081571,
+            "reference_concordant_equivalent_pairs": 8175.0,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 331,
+            "strictly_lost_pairs": 187,
+            "strictly_recovered_pairs": 142,
+            "total_comparable_pairs": 12089
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6771844660194175,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.430939226519337,
+            "candidate_concordant_equivalent_pairs": 8091.0,
+            "concordant_pairs_lost_equivalent": 102.5,
+            "concordant_pairs_recovered_equivalent": 76.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -26.5,
+            "outer_fold": 3,
+            "pair_ranking_disagreement_count": 181,
+            "pair_ranking_disagreement_fraction": 0.015148978908603951,
+            "reference_c_index_comparable_pairs": 0.6794024104452628,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5773480662983426,
+            "reference_concordant_equivalent_pairs": 8117.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 181,
+            "strictly_lost_pairs": 102,
+            "strictly_recovered_pairs": 74,
+            "total_comparable_pairs": 11948
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.624506592760561,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.4857142857142857,
+            "candidate_concordant_equivalent_pairs": 7436.0,
+            "concordant_pairs_lost_equivalent": 89.0,
+            "concordant_pairs_recovered_equivalent": 84.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -5.0,
+            "outer_fold": 4,
+            "pair_ranking_disagreement_count": 175,
+            "pair_ranking_disagreement_fraction": 0.014697236919459141,
+            "reference_c_index_comparable_pairs": 0.6249265138154027,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5142857142857142,
+            "reference_concordant_equivalent_pairs": 7441.0,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 175,
+            "strictly_lost_pairs": 88,
+            "strictly_recovered_pairs": 83,
+            "total_comparable_pairs": 11907
+          }
+        ],
+        "recovered_equivalent_pairs": 709.0,
+        "reference": "REF_K03",
+        "reference_concordance_on_disagreement_pairs": 0.4975317348377997,
+        "total_comparable_pairs": 61166,
+        "within_fold_spearman_max": 0.9982892694500726,
+        "within_fold_spearman_mean": 0.9960534334408806,
+        "within_fold_spearman_min": 0.9938025904169828
+      },
+      "M15_GLOBAL_STACK": {
+        "candidate_concordance_on_disagreement_pairs": 0.5003866976024749,
+        "candidate_id": "M15_GLOBAL_STACK",
+        "lost_equivalent_pairs": 641.5,
+        "net_concordance_change_equivalent_pairs": 2.5,
+        "pair_ranking_disagreement_count": 1293,
+        "pair_ranking_disagreement_fraction": 0.021139194977601937,
+        "per_fold": [
+          {
+            "candidate_c_index_comparable_pairs": 0.640716231996886,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.5604113110539846,
+            "candidate_concordant_equivalent_pairs": 8230.0,
+            "concordant_pairs_lost_equivalent": 171.0,
+            "concordant_pairs_recovered_equivalent": 217.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": 46.5,
+            "outer_fold": 0,
+            "pair_ranking_disagreement_count": 389,
+            "pair_ranking_disagreement_fraction": 0.030284157259634098,
+            "reference_c_index_comparable_pairs": 0.6370961463604515,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.44087403598971725,
+            "reference_concordant_equivalent_pairs": 8183.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 389,
+            "strictly_lost_pairs": 171,
+            "strictly_recovered_pairs": 217,
+            "total_comparable_pairs": 12845
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6684980205219359,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.5718954248366013,
+            "candidate_concordant_equivalent_pairs": 8274.0,
+            "concordant_pairs_lost_equivalent": 130.0,
+            "concordant_pairs_recovered_equivalent": 174.5,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": 44.5,
+            "outer_fold": 1,
+            "pair_ranking_disagreement_count": 306,
+            "pair_ranking_disagreement_fraction": 0.02472327704613396,
+            "reference_c_index_comparable_pairs": 0.664902641997253,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.4264705882352941,
+            "reference_concordant_equivalent_pairs": 8229.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 306,
+            "strictly_lost_pairs": 129,
+            "strictly_recovered_pairs": 174,
+            "total_comparable_pairs": 12377
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6721813218628505,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.41721854304635764,
+            "candidate_concordant_equivalent_pairs": 8126.0,
+            "concordant_pairs_lost_equivalent": 175.0,
+            "concordant_pairs_recovered_equivalent": 126.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -49.0,
+            "outer_fold": 2,
+            "pair_ranking_disagreement_count": 302,
+            "pair_ranking_disagreement_fraction": 0.02498138803871288,
+            "reference_c_index_comparable_pairs": 0.6762345934320456,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5794701986754967,
+            "reference_concordant_equivalent_pairs": 8175.0,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 302,
+            "strictly_lost_pairs": 174,
+            "strictly_recovered_pairs": 126,
+            "total_comparable_pairs": 12089
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.6767659859390693,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.4090909090909091,
+            "candidate_concordant_equivalent_pairs": 8086.0,
+            "concordant_pairs_lost_equivalent": 102.5,
+            "concordant_pairs_recovered_equivalent": 71.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -31.5,
+            "outer_fold": 3,
+            "pair_ranking_disagreement_count": 176,
+            "pair_ranking_disagreement_fraction": 0.014730498828255775,
+            "reference_c_index_comparable_pairs": 0.6794024104452628,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5880681818181818,
+            "reference_concordant_equivalent_pairs": 8117.5,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 176,
+            "strictly_lost_pairs": 101,
+            "strictly_recovered_pairs": 70,
+            "total_comparable_pairs": 11948
+          },
+          {
+            "candidate_c_index_comparable_pairs": 0.624254640127656,
+            "candidate_concordance_on_ranking_disagreement_pairs": 0.4666666666666667,
+            "candidate_concordant_equivalent_pairs": 7433.0,
+            "concordant_pairs_lost_equivalent": 63.0,
+            "concordant_pairs_recovered_equivalent": 55.0,
+            "definition": "pair score = 1 concordant, 0.5 tied, 0 discordant; recovered/lost equivalent pairs use max(score_candidate - score_reference, 0) / max(reverse,0); net = recovered - lost = candidate concordant-equivalent minus reference concordant-equivalent.",
+            "net_concordance_change_equivalent_pairs": -8.0,
+            "outer_fold": 4,
+            "pair_ranking_disagreement_count": 120,
+            "pair_ranking_disagreement_fraction": 0.010078105316200554,
+            "reference_c_index_comparable_pairs": 0.6249265138154027,
+            "reference_concordance_on_ranking_disagreement_pairs": 0.5333333333333333,
+            "reference_concordant_equivalent_pairs": 7441.0,
+            "repeat_seed": 2027,
+            "strict_opposite_order_disagreement_count": 120,
+            "strictly_lost_pairs": 62,
+            "strictly_recovered_pairs": 54,
+            "total_comparable_pairs": 11907
+          }
+        ],
+        "recovered_equivalent_pairs": 644.0,
+        "reference": "REF_K03",
+        "reference_concordance_on_disagreement_pairs": 0.49845320959010053,
+        "total_comparable_pairs": 61166,
+        "within_fold_spearman_max": 0.9991946511303382,
+        "within_fold_spearman_mean": 0.9965906270647462,
+        "within_fold_spearman_min": 0.9941633497065346
+      }
+    },
+    "candidates": {
+      "M15_CONDITIONAL_ROBUST_STACK": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6393927598287271,
+          "2027:1": 0.669063585683122,
+          "2027:2": 0.6741665977334768,
+          "2027:3": 0.6772681620354871,
+          "2027:4": 0.6243386243386243
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.002296613468275588,
+          "2027:1": 0.004160943685868945,
+          "2027:2": -0.0020679956985688586,
+          "2027:3": -0.0021342484097757186,
+          "2027:4": -0.0005878894767783471
+        },
+        "clean_primary_c_index": 0.6568459459238875,
+        "clean_repeat_means": {
+          "2027": 0.6568459459238875
+        },
+        "conditional": true,
+        "delta_vs_k03_clean": 0.00033348471380434397,
+        "description": "Two conditional observed-ECOG profiles fitted using 75% clean + 25% mean four-stress inner-validation pairwise loss.",
+        "family": "conditional_ecog_robust_pairwise_logistic_stack",
+        "nonnegative_fold_count_vs_k03": 2,
+        "robust": true,
+        "role": "learned_stack",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": 0.00033348471380434397,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 2.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.001429922880230472,
+              "passed": true,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": 0.00021195310854959484,
+              "passed": true,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": 2.1418564576269894e-05,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": 0.0007014049440850093,
+              "passed": true,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "nonnegative_folds_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_frozen_robustness_delta_vs_k03",
+              "observed": -0.001429922880230472,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": 0.00033348471380434397,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": 2.1418564576269894e-05,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": 0.0007014049440850093,
+              "passed": true,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_frozen_robustness_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "M15_CONDITIONAL_STACK": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6400934215648112,
+          "2027:1": 0.6689019956370688,
+          "2027:2": 0.6746629167011332,
+          "2027:3": 0.6775192500836961,
+          "2027:4": 0.624254640127656
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.0029972752043596618,
+          "2027:1": 0.003999353639815739,
+          "2027:2": -0.001571676730912408,
+          "2027:3": -0.0018831603615667714,
+          "2027:4": -0.0006718736877466824
+        },
+        "clean_primary_c_index": 0.657086444822873,
+        "clean_repeat_means": {
+          "2027": 0.657086444822873
+        },
+        "conditional": true,
+        "delta_vs_k03_clean": 0.00057398361278993,
+        "description": "Two regularized profiles gated by observed baseline ECOG (0 vs >=1; missing/unsupported arithmetic mean fallback) optimized on all comparable pairs including cross-group pairs.",
+        "family": "conditional_ecog_clean_pairwise_logistic_stack",
+        "nonnegative_fold_count_vs_k03": 2,
+        "robust": false,
+        "role": "learned_stack",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": 0.00057398361278993,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 2.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.001561355508204687,
+              "passed": true,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": 0.00032021990406342526,
+              "passed": true,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": 7.326721233547051e-05,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": 0.0008396092865255841,
+              "passed": true,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "nonnegative_folds_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_frozen_robustness_delta_vs_k03",
+              "observed": -0.001561355508204687,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": 0.00057398361278993,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": 7.326721233547051e-05,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": 0.0008396092865255841,
+              "passed": true,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_frozen_robustness_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "M15_GLOBAL_ROBUST_STACK": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6404048267808485,
+          "2027:1": 0.6683364304758826,
+          "2027:2": 0.6724294813466788,
+          "2027:3": 0.6771844660194175,
+          "2027:4": 0.624506592760561
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.0033086804203970033,
+          "2027:1": 0.003433788478629629,
+          "2027:2": -0.003805112085366824,
+          "2027:3": -0.0022179444258453307,
+          "2027:4": -0.0004199210548416765
+        },
+        "clean_primary_c_index": 0.6565723594766777,
+        "clean_repeat_means": {
+          "2027": 0.6565723594766777
+        },
+        "conditional": false,
+        "delta_vs_k03_clean": 5.989826659458242e-05,
+        "description": "One globally learned weight vector fitted using 75% clean + 25% mean four-stress inner-validation pairwise loss.",
+        "family": "global_robust_pairwise_logistic_stack",
+        "nonnegative_fold_count_vs_k03": 2,
+        "robust": true,
+        "role": "learned_stack",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": 5.989826659458242e-05,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 2.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.0017489861411283947,
+              "passed": true,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -9.939190100581221e-05,
+              "passed": true,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.0008310395498822842,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": 0.00016435071461828876,
+              "passed": true,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "nonnegative_folds_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_frozen_robustness_delta_vs_k03",
+              "observed": -0.0017489861411283947,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": 5.989826659458242e-05,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.0008310395498822842,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": 0.00016435071461828876,
+              "passed": true,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_frozen_robustness_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "M15_GLOBAL_STACK": {
+        "clean_fold_c_index": {
+          "2027:0": 0.640716231996886,
+          "2027:1": 0.6684980205219359,
+          "2027:2": 0.6721813218628505,
+          "2027:3": 0.6767659859390693,
+          "2027:4": 0.624254640127656
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.003620085636434456,
+          "2027:1": 0.003595378524682835,
+          "2027:2": -0.004053271569195105,
+          "2027:3": -0.002636424506193502,
+          "2027:4": -0.0006718736877466824
+        },
+        "clean_primary_c_index": 0.6564832400896795,
+        "clean_repeat_means": {
+          "2027": 0.6564832400896795
+        },
+        "conditional": false,
+        "delta_vs_k03_clean": -2.92211204035997e-05,
+        "description": "One globally learned weight vector fitted on outer-training cross-fitted component scores and clean comparable pairs with pairwise logistic ranking objective, temperature 0.1 and L2 shrinkage 0.1.",
+        "family": "global_clean_pairwise_logistic_stack",
+        "nonnegative_fold_count_vs_k03": 2,
+        "robust": false,
+        "role": "learned_stack",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -2.92211204035997e-05,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 2.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.0015863227812334957,
+              "passed": true,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -0.00010626853722627809,
+              "passed": true,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.0006831669421279996,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": 0.00026593361614387793,
+              "passed": true,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "nonnegative_folds_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_frozen_robustness_delta_vs_k03",
+              "observed": -0.0015863227812334957,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -2.92211204035997e-05,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.0006831669421279996,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": 0.00026593361614387793,
+              "passed": true,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_frozen_robustness_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "REF_K03": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6370961463604515,
+          "2027:1": 0.664902641997253,
+          "2027:2": 0.6762345934320456,
+          "2027:3": 0.6794024104452628,
+          "2027:4": 0.6249265138154027
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.0,
+          "2027:1": 0.0,
+          "2027:2": 0.0,
+          "2027:3": 0.0,
+          "2027:4": 0.0
+        },
+        "clean_primary_c_index": 0.6565124612100831,
+        "clean_repeat_means": {
+          "2027": 0.6565124612100831
+        },
+        "conditional": false,
+        "delta_vs_k03_clean": 0.0,
+        "description": "Unchanged accepted K03 equal-weight three-component ensemble.",
+        "family": "k03_equal_weight_reference",
+        "nonnegative_fold_count_vs_k03": 5,
+        "robust": false,
+        "role": "reference"
+      }
+    },
+    "folds": [
+      {
+        "outer_fold": 0,
+        "repeat_seed": 2027,
+        "split_fingerprint": "e1d85c95b41efbbcc27c84d9d702928de7c47476f53534a6d863da1ba02b3342"
+      },
+      {
+        "outer_fold": 1,
+        "repeat_seed": 2027,
+        "split_fingerprint": "cff7b28abd7cdc07f36e252964f44264fd58408a91b3eb1cf39e2cbe007e8d4f"
+      },
+      {
+        "outer_fold": 2,
+        "repeat_seed": 2027,
+        "split_fingerprint": "d917d4eb569f57cfd919f1fedf3e701b8b7508cc5d685d43d2959101a3d2d5ec"
+      },
+      {
+        "outer_fold": 3,
+        "repeat_seed": 2027,
+        "split_fingerprint": "f22a65b406ff2bb0dcbbaf749430c03dfd01cd0854319a07b5b3970c4edc291c"
+      },
+      {
+        "outer_fold": 4,
+        "repeat_seed": 2027,
+        "split_fingerprint": "35d685484f3995c8afaece24ef7f1d8d97b188e92a0b7d0df55d5ee6ef1bb3b1"
+      }
+    ],
+    "reference_k03": {
+      "clean_fold_scores": {
+        "2027:0": 0.6370961463604515,
+        "2027:1": 0.664902641997253,
+        "2027:2": 0.6762345934320456,
+        "2027:3": 0.6794024104452628,
+        "2027:4": 0.6249265138154027
+      },
+      "clean_primary_c_index": 0.6565124612100831,
+      "clean_repeat_means": {
+        "2027": 0.6565124612100831
+      }
+    }
+  },
+  "stage_c1_passed_learned_candidates": [],
+  "stage_c2": {
+    "note": "No learned candidate passed Stage C1 clean or robustness screening; Stage C2 explicitly not activated.",
+    "status": "NOT_ACTIVATED_NO_STAGE_C1_QUALIFIED_LEARNED_CANDIDATE"
+  },
+  "stage_c2_activated": false,
+  "starting_checkpoint": "6d5304b984184a14af01198cbf8328833782c006"
+}
