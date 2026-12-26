@@ -1,0 +1,419 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "f6ff1fb6e4e6b71fafa0153913d4e31824ad95143947263909c7799010760a50",
+  "date": "2026-12-28",
+  "downstream_usage_contract": {
+    "independent_basis": [
+      "indep_day0_level",
+      "indep_change_through_day99"
+    ],
+    "joint_basis": [
+      "joint_day0_level",
+      "joint_change_through_day99"
+    ],
+    "missingness_flags_not_primary_predictors": true,
+    "observation_counts_not_primary_predictors": true,
+    "observation_day_summaries_not_primary_predictors": true,
+    "patient_identifiers_or_technical_proxies_not_predictors": true,
+    "posterior_uncertainty_diagnostic_only": true,
+    "target_independent_fitting": true,
+    "training_only_population_parameters": true,
+    "visit_frequency_not_primary_predictors": true
+  },
+  "experiment_fingerprint": "aab2b10e5599f870767e5d9a2e32a85d8924fe1c3c24858d29023a0eff8e93d0",
+  "milestone": "M16",
+  "models": {
+    "B1_independent_empirical_bayes": {
+      "downstream_independent_basis": [
+        "indep_day0_level",
+        "indep_change_through_day99"
+      ],
+      "equal_channel_aggregation": "independent channel expected trajectories combined as equal-weight mean over all six channels; channels without observations use fitted population expectation (random effect posterior mean zero), never treated as observed normal values",
+      "fit_method": "deterministic regularized EM/marginal-likelihood per patient using actual observation times, training patients only",
+      "formula": "per-channel y_imj = alpha_m + beta_m*t_ij + b_im0 + b_im1*t_ij + eps_imj; b_im ~ N(0,D_m); eps ~ N(0,sigma_m^2)",
+      "missing_channel_behavior": "population expectation (posterior random-effect mean zero); never treated as observed normal value",
+      "per_channel": true,
+      "posterior": "deterministic Gaussian posterior using the patient's available observations only and actual observation times",
+      "random_effects": "(b_im0, b_im1) ~ N(0, D_m) fitted per channel",
+      "redundant_linear_combination_excluded_from_model_input": "indep_day99_level = indep_day0_level + indep_change_through_day99",
+      "residual_noise": "channel-specific sigma_m^2",
+      "summaries_recorded": [
+        "indep_day0_level",
+        "indep_change_through_day99",
+        "indep_day99_level"
+      ]
+    },
+    "B2_joint_empirical_bayes": {
+      "downstream_independent_basis": [
+        "joint_day0_level",
+        "joint_change_through_day99"
+      ],
+      "fit_method": "deterministic regularized EM/marginal-likelihood per patient using actual observation times, training patients only",
+      "fixed_unit_loadings_after_channel_standardization": true,
+      "formula": "y_imj = alpha_m + beta_m*t_ij + b_i0 + b_i1*t_ij + eps_imj; (b_i0,b_i1) shared across channels ~ N(0,D); channel-specific residual sigma_m^2; fixed unit loadings after channel standardization",
+      "missing_channel_behavior": "all-zero history yields population expectation (b=0); channels without observations contribute no observations and are never fabricated",
+      "posterior": "deterministic Gaussian posterior for (b_i0,b_i1) using the patient's available observations across all six channels only and actual observation times",
+      "redundant_linear_combination_excluded_from_model_input": "joint_day99_level = joint_day0_level + joint_change_through_day99",
+      "residual_noise": "channel-specific sigma_m^2",
+      "shared_latent_dimensions": 2,
+      "summaries_recorded": [
+        "joint_day0_level",
+        "joint_change_through_day99",
+        "joint_day99_level"
+      ]
+    }
+  },
+  "regularization_and_convergence": {
+    "convergence_tolerance": 0.001,
+    "cov_min_eigenvalue": 0.002,
+    "cov_prior_diag": [
+      0.5,
+      0.05
+    ],
+    "cov_shrinkage": 0.3,
+    "fixed_effect_ridge": 1e-06,
+    "loglik_tolerance": 1e-05,
+    "max_em_iterations": 300,
+    "sigma2_floor": 0.05,
+    "sigma2_prior_init": 0.5
+  },
+  "regularization_semantics": {
+    "convergence_delta_tolerance": 0.001,
+    "covariance_prior_diagonal": [
+      0.5,
+      0.05
+    ],
+    "covariance_shrinkage_toward_prior": 0.3,
+    "fixed_effect_ridge": 1e-06,
+    "max_em_iterations": 300,
+    "minimum_covariance_eigenvalue": 0.002,
+    "relative_loglik_tolerance": 1e-05,
+    "residual_variance_floor": 0.05,
+    "residual_variance_initial": 0.5
+  },
+  "schema_version": "m16-latent-model-specification-v1",
+  "spectrum": {
+    "accepted_conflict_handling": "ECOG ordinal same-day conflicts excluded/missing; QoL continuous same-day median; raw missing measurements ignored; Day -28..99 inclusive; actual observation days preserved",
+    "actual_observation_days_preserved": true,
+    "day_time_scale": "t_ij = actual_observation_day / 99",
+    "day_window_inclusive": [
+      -28.0,
+      99.0
+    ],
+    "ecog_ordinal_approximation_explicit": true,
+    "no_moved_fabricated_or_extrapolated_records": true,
+    "orientation_caveat": "Orientation is a fixed modeling convention chosen so higher oriented values represent poorer functional health or greater symptom burden; it is not proof of clinical equivalence or causality.",
+    "orientation_map": {
+      "ECOG": "original_0_to_4_higher_worse",
+      "SCORE1": "reversed_100_minus_score_higher_worse",
+      "SCORE2": "reversed_100_minus_score_higher_worse",
+      "SCORE3": "original_0_to_100_higher_worse",
+      "SCORE4": "original_0_to_100_higher_worse",
+      "SCORE5": "reversed_100_minus_score_higher_worse"
+    },
+    "primary_channels": [
+      "ECOG",
+      "SCORE1",
+      "SCORE2",
+      "SCORE3",
+      "SCORE4",
+      "SCORE5"
+    ],
+    "qol_channels": [
+      "SCORE1",
+      "SCORE2",
+      "SCORE3",
+      "SCORE4",
+      "SCORE5"
+    ]
+  },
+  "stage_c_gate_contract": {
+    "comparators": [
+      "population_trend",
+      "last_available_earlier_measurement"
+    ],
+    "ecog_ordinal_rmse_max_relative_degradation": 0.05,
+    "ecog_standardized_rmse_max_relative_degradation": 0.02,
+    "forecast_folds": [
+      [
+        2027,
+        0
+      ],
+      [
+        2027,
+        1
+      ],
+      [
+        2027,
+        2
+      ],
+      [
+        2027,
+        3
+      ],
+      [
+        2027,
+        4
+      ]
+    ],
+    "holdout_rule": "for each validation patient-channel with >=2 distinct valid observation days in -28..99, withhold the latest distinct-day measurement; forecast strictly earlier observations only; all observations at the held-out day or later across all channels excluded from patient posterior inference",
+    "if_gate_fails": "stop without launching survival-model experiments; stop condition M16_NEGATIVE_MEASUREMENT_RECONSTRUCTION",
+    "joint_improvement_vs_best_fixed_simple_min_relative": 0.02,
+    "min_folds_joint_better_than_best_fixed_simple": 3,
+    "min_qol_channels_with_support": 1,
+    "min_total_eligible_forecasts": 100,
+    "models_compared": [
+      "population_trend",
+      "last_available_earlier_measurement",
+      "independent_eb",
+      "joint_eb"
+    ],
+    "outcomes_used_for_audit_or_gate": false,
+    "posterior_uncertainty_diagnostic_only": true,
+    "primary_aggregate_error_metric": "patient_balanced_standardized_rmse",
+    "require_ecog_forecast_support": true
+  },
+  "stage_c_outcomes_used": false,
+  "stage_d_locked_panel_if_gate_passes": {
+    "candidate_definitions": [
+      {
+        "candidate_id": "REF_K03",
+        "description": "Unchanged accepted K03 equal-weight three-component ensemble.",
+        "family": "k03_equal_weight_reference",
+        "matched_control": null,
+        "role": "reference"
+      },
+      {
+        "candidate_id": "M16_LEGACY_QOL_CONTROL",
+        "description": "K03 components A/B augmented with 25 accepted M5 QoL summary features; component C unchanged; equal one-third weights.",
+        "family": "k03_ab_augmented_legacy_m5_qol_summaries",
+        "matched_control": "REF_K03",
+        "role": "candidate"
+      },
+      {
+        "candidate_id": "M16_INDEPENDENT_EB",
+        "description": "K03 components A/B augmented with the two predeclared independent empirical Bayes basis features; component C unchanged; equal one-third weights.",
+        "family": "k03_ab_augmented_independent_eb_basis",
+        "matched_control": "M16_LEGACY_QOL_CONTROL",
+        "role": "candidate"
+      },
+      {
+        "candidate_id": "M16_JOINT_EB",
+        "description": "K03 components A/B augmented with the two predeclared joint empirical Bayes latent basis features; component C unchanged; equal one-third weights.",
+        "family": "k03_ab_augmented_joint_eb_basis",
+        "matched_control": "M16_INDEPENDENT_EB",
+        "role": "candidate"
+      },
+      {
+        "candidate_id": "M16_JOINT_REPLACE_ECOG",
+        "description": "K03 components A/B preserve baseline clinical covariates and ecog_baseline and replace six longitudinal ECOG summaries with two joint latent basis features; component C unchanged; equal one-third weights.",
+        "family": "k03_ab_joint_latent_replaces_longitudinal_ecog",
+        "matched_control": "M16_JOINT_EB",
+        "role": "candidate"
+      }
+    ],
+    "evaluation": {
+      "bootstrap": {
+        "common_patient_weights": true,
+        "comparators": [
+          "REF_K03",
+          "matched_control"
+        ],
+        "fixed_oof_predictions": true,
+        "frequencies_not_posterior_probabilities": true,
+        "n_resamples": 2000,
+        "seed": 3201
+      },
+      "disclose_accumulated_development_selection_uncertainty": true,
+      "stage_e1_rules": {
+        "clean_route": {
+          "clean_delta_vs_k03_min": 0.001,
+          "matched_control_improvement_min": 0.001,
+          "mean_robustness_delta_vs_k03_min": -0.001,
+          "mean_schedule_delta_vs_k03_min": -0.001,
+          "minimum_nonnegative_folds_vs_k03": 4,
+          "worst_robustness_delta_vs_k03_min": -0.003,
+          "worst_schedule_delta_vs_k03_min": -0.004
+        },
+        "if_no_candidate_passes": "close after Stage E1; do not activate Stage E2",
+        "outer_folds": 5,
+        "repeat_seed": 2027,
+        "robustness_route": {
+          "clean_delta_vs_k03_min": -0.002,
+          "mean_schedule_delta_vs_k03_min": -0.001,
+          "worst_frozen_robustness_delta_vs_k03_min": 0.005,
+          "worst_robustness_delta_vs_matched_control_min": 0.0,
+          "worst_schedule_delta_vs_k03_min": -0.004
+        }
+      },
+      "stage_e2_rules": {
+        "evaluated_rows": [
+          "stage_e1_qualified_candidates",
+          "their_matched_controls",
+          "REF_K03"
+        ],
+        "no_automatic_promotion": true,
+        "qualified_candidates_only": true,
+        "route_a": {
+          "clean_delta_vs_k03_min": 0.003,
+          "clean_delta_vs_matched_control_min": 0.0,
+          "mean_robustness_delta_vs_k03_min": -0.001,
+          "mean_schedule_delta_vs_k03_min": -0.001,
+          "worst_robustness_delta_vs_k03_min": -0.003,
+          "worst_schedule_delta_vs_k03_min": -0.004
+        },
+        "route_b": {
+          "clean_delta_vs_k03_min": -0.002,
+          "clean_delta_vs_matched_control_min": 0.0,
+          "mean_schedule_delta_vs_k03_min": -0.001,
+          "worst_frozen_robustness_delta_vs_k03_min": 0.005,
+          "worst_frozen_robustness_delta_vs_matched_control_min": 0.002,
+          "worst_schedule_delta_vs_k03_min": -0.004
+        }
+      }
+    },
+    "matched_control_map": {
+      "M16_INDEPENDENT_EB": "M16_LEGACY_QOL_CONTROL",
+      "M16_JOINT_EB": "M16_INDEPENDENT_EB",
+      "M16_JOINT_REPLACE_ECOG": "M16_JOINT_EB",
+      "M16_LEGACY_QOL_CONTROL": "REF_K03"
+    },
+    "panel_order": [
+      "REF_K03",
+      "M16_LEGACY_QOL_CONTROL",
+      "M16_INDEPENDENT_EB",
+      "M16_JOINT_EB",
+      "M16_JOINT_REPLACE_ECOG"
+    ],
+    "survival_modeling": {
+      "clean_fitted_longitudinal_model_reused_for_stress": true,
+      "component_a_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 5.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "component_b_params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "component_c_policy": "unchanged accepted K03 component C predictions",
+      "component_order": [
+        "component_a_aft_ecog",
+        "component_b_xgbcox_ecog",
+        "component_c_rank_transfer"
+      ],
+      "equal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "fold_local_preprocessing_and_training_reference_ecdf": true,
+      "independent_eb_basis_features": [
+        "indep_day0_level",
+        "indep_change_through_day99"
+      ],
+      "joint_eb_basis_features": [
+        "joint_day0_level",
+        "joint_change_through_day99"
+      ],
+      "joint_replace_ecog_columns_preserved": [
+        "age_group",
+        "menopausal_status",
+        "ethnicity",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "metastatic_indicator",
+        "locoregional_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "ecog_baseline"
+      ],
+      "joint_replace_ecog_columns_replaced": [
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst",
+        "ecog_improved",
+        "ecog_worsened"
+      ],
+      "legacy_qol_control_features": [
+        "qs1_global_health_baseline",
+        "qs1_global_health_latest",
+        "qs1_global_health_change",
+        "qs1_function_baseline",
+        "qs1_function_latest",
+        "qs1_function_change",
+        "qs1_symptom_burden_baseline",
+        "qs1_symptom_burden_latest",
+        "qs1_symptom_burden_change",
+        "qs1_global_health_worst",
+        "qs1_global_health_best",
+        "qs1_function_worst",
+        "qs1_function_best",
+        "qs1_symptom_burden_worst",
+        "qs1_symptom_burden_best",
+        "qs2_symptoms_baseline",
+        "qs2_symptoms_latest",
+        "qs2_symptoms_change",
+        "qs2_function_baseline",
+        "qs2_function_latest",
+        "qs2_function_change",
+        "qs2_symptoms_worst",
+        "qs2_symptoms_best",
+        "qs2_function_worst",
+        "qs2_function_best"
+      ],
+      "matched_control_direction": "candidate improved relative to both REF_K03 and its predeclared matched representation control",
+      "never_refit_population_or_downstream_models_on_stressed_validation": true,
+      "no_feature_or_covariance_or_loss_search": true,
+      "no_hyperparameter_or_latent_dimension_search": true,
+      "no_observation_counts_visit_frequency_missingness_or_day_summaries_as_primary_predictors": true,
+      "posterior_recomputed_only_from_remaining_permitted_measurements": true,
+      "preserve_baseline_clinical_covariates": true
+    }
+  },
+  "standardization": {
+    "per_channel_mean_std": "oriented_value standardized with training observation mean and population sd (ddof=0), fixed floor 1e-8",
+    "training_only": true,
+    "validation_or_stress_never_refit": true
+  },
+  "starting_checkpoint": "52a93d873d431906fd984bf7f8c963898be373c7",
+  "status": "LOCKED_BEFORE_SURVIVAL_EVALUATION"
+}

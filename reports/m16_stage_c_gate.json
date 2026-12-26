@@ -1,0 +1,113 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": false,
+  "calculated": {
+    "best_fixed_simple_comparator_pooled": "last_available_earlier_measurement",
+    "best_fixed_simple_patient_balanced_standardized_rmse": 0.746138121138834,
+    "ecog_ordinal_rmse_relative_degradation": 0.22305673155215555,
+    "ecog_standardized_rmse_relative_degradation": 0.13009486892189417,
+    "folds_joint_better_than_best_simple": 2,
+    "independent_eb_patient_balanced_standardized_rmse": 0.685343669399432,
+    "joint_patient_balanced_standardized_rmse": 0.7740787870460115,
+    "joint_relative_improvement_vs_best_simple": -0.0374470424651826,
+    "joint_relative_improvement_vs_independent_eb": -0.12947535901854648
+  },
+  "checks": {
+    "all_forecast_predictions_finite": true,
+    "ecog_forecast_support_met": true,
+    "ecog_ordinal_rmse_guardrail_met": false,
+    "ecog_standardized_rmse_guardrail_met": false,
+    "isolation_checks_met": true,
+    "joint_improvement_threshold_met": false,
+    "joint_improves_required_folds_met": false,
+    "minimum_eligible_forecasts_met": true,
+    "numerical_and_convergence_checks_met": true,
+    "qol_forecast_support_met": true
+  },
+  "conditional_stages_not_activated_if_failed": [
+    "Stage D locked survival prediction panel",
+    "Stage E1 repeat-2027 five-fold survival screening",
+    "Stage E2 15-fold survival validation"
+  ],
+  "config_sha256": "f6ff1fb6e4e6b71fafa0153913d4e31824ad95143947263909c7799010760a50",
+  "date": "2026-12-28",
+  "decision": "STAGE_C_GATE_FAILED_STOP_NO_SURVIVAL_EXPERIMENTS",
+  "experiment_fingerprint": "aab2b10e5599f870767e5d9a2e32a85d8924fe1c3c24858d29023a0eff8e93d0",
+  "gate_passed": false,
+  "if_failed_stop_condition": "M16_NEGATIVE_MEASUREMENT_RECONSTRUCTION",
+  "milestone": "M16",
+  "numerical_verification_all_checks_passed": true,
+  "numerical_verification_report_path": "reports/m16_numerical_verification.json",
+  "numerical_verification_report_sha256": "5aaad51a119e262772ed4e9fa90777110860dae6ec696da69d53fba4d71a23d1",
+  "predeclared_thresholds": {
+    "comparators": [
+      "population_trend",
+      "last_available_earlier_measurement"
+    ],
+    "ecog_ordinal_rmse_max_relative_degradation": 0.05,
+    "ecog_standardized_rmse_max_relative_degradation": 0.02,
+    "forecast_folds": [
+      [
+        2027,
+        0
+      ],
+      [
+        2027,
+        1
+      ],
+      [
+        2027,
+        2
+      ],
+      [
+        2027,
+        3
+      ],
+      [
+        2027,
+        4
+      ]
+    ],
+    "holdout_rule": "for each validation patient-channel with >=2 distinct valid observation days in -28..99, withhold the latest distinct-day measurement; forecast strictly earlier observations only; all observations at the held-out day or later across all channels excluded from patient posterior inference",
+    "if_gate_fails": "stop without launching survival-model experiments; stop condition M16_NEGATIVE_MEASUREMENT_RECONSTRUCTION",
+    "joint_improvement_vs_best_fixed_simple_min_relative": 0.02,
+    "min_folds_joint_better_than_best_fixed_simple": 3,
+    "min_qol_channels_with_support": 1,
+    "min_total_eligible_forecasts": 100,
+    "models_compared": [
+      "population_trend",
+      "last_available_earlier_measurement",
+      "independent_eb",
+      "joint_eb"
+    ],
+    "outcomes_used_for_audit_or_gate": false,
+    "posterior_uncertainty_diagnostic_only": true,
+    "primary_aggregate_error_metric": "patient_balanced_standardized_rmse",
+    "require_ecog_forecast_support": true
+  },
+  "schema_version": "m16-stage-c-gate-v1",
+  "stage": "Stage C outcome-independent measurement reconstruction gate",
+  "stage_c_reconstruction_report_path": "reports/m16_measurement_reconstruction.json",
+  "stage_c_reconstruction_report_sha256": "6ec03cb9b1727817b1b5a3a09a333e685a82646c644546aa30b6e123bcf99864",
+  "starting_checkpoint": "52a93d873d431906fd984bf7f8c963898be373c7",
+  "status": "FAIL",
+  "support": {
+    "ecog_forecasts": 784,
+    "qol_channels_with_support": [
+      "SCORE1",
+      "SCORE2",
+      "SCORE3",
+      "SCORE4",
+      "SCORE5"
+    ],
+    "support_by_channel": {
+      "ECOG": 784,
+      "SCORE1": 369,
+      "SCORE2": 381,
+      "SCORE3": 381,
+      "SCORE4": 379,
+      "SCORE5": 376
+    },
+    "total_eligible_forecasts": 2670
+  }
+}

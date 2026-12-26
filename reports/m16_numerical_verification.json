@@ -1,0 +1,325 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "actual_day_semantics": {
+      "day_scale_is_actual_day_over_99": true,
+      "independent_actual_day_changes_summary": true,
+      "joint_actual_day_changes_summary": true,
+      "passed": true
+    },
+    "batch_composition_and_id_invariance": {
+      "independent_id_label_invariant": true,
+      "joint_id_label_invariant": true,
+      "joint_patient_summary_batch_composition_invariant": true,
+      "no_patient_identifier_or_technical_proxy_as_predictor": true,
+      "passed": true,
+      "prediction_method_per_patient_only": true
+    },
+    "covariance_positive_definite": {
+      "all_covariances_positive_definite": true,
+      "all_sigma2_positive_finite": true,
+      "independent_min_eigenvalue_by_channel": {
+        "ECOG": 0.049723774969230555,
+        "SCORE1": 0.05060680404930737,
+        "SCORE2": 0.050295860094498886,
+        "SCORE3": 0.055361306332382586,
+        "SCORE4": 0.0497098538352792,
+        "SCORE5": 0.052272743995446284
+      },
+      "joint_D": [
+        [
+          0.5658612307378735,
+          0.05324371699409621
+        ],
+        [
+          0.05324371699409621,
+          0.06114149984210584
+        ]
+      ],
+      "joint_correlation": [
+        [
+          1.0,
+          0.2862499058004526
+        ],
+        [
+          0.2862499058004526,
+          1.0
+        ]
+      ],
+      "joint_min_eigenvalue": 0.055585884777048296,
+      "passed": true
+    },
+    "determinism_and_row_order": {
+      "independent_fit_repeat_exact": true,
+      "independent_row_order_invariant": true,
+      "independent_summary_row_order_invariant": true,
+      "joint_fit_repeat_exact": true,
+      "joint_row_order_invariant": true,
+      "joint_summary_row_order_invariant": true
+    },
+    "no_observations_after_day99_window": {
+      "passed": true,
+      "reject_day_gt_99_at_fit": true,
+      "reject_day_gt_99_at_predict": true,
+      "reject_day_lt_minus28_at_fit": true
+    },
+    "numerical_convergence": {
+      "bounded_by_predeclared_max_iterations": true,
+      "independent_channel_iterations": {
+        "ECOG": 12,
+        "SCORE1": 15,
+        "SCORE2": 11,
+        "SCORE3": 24,
+        "SCORE4": 11,
+        "SCORE5": 20
+      },
+      "independent_converged": true,
+      "joint_converged": true,
+      "joint_iterations": 16,
+      "passed": true
+    },
+    "sparse_and_empty_histories": {
+      "empty_history_deterministic_independent": true,
+      "empty_history_deterministic_joint": true,
+      "independent_empty_change_equals_equal_channel_population_slope": true,
+      "independent_empty_day0_equals_equal_channel_population_mean": true,
+      "joint_empty_change_equals_population_slope": true,
+      "joint_empty_day0_equals_population_mean": true,
+      "passed": true
+    },
+    "synthetic_random_effect_recovery": {
+      "independent_channel0_posterior_b0_correlation_with_truth": 0.853943475567934,
+      "independent_channel0_posterior_b1_correlation_with_truth": 0.19777152039620666,
+      "joint_b0_recovery_improves_over_zero": true,
+      "joint_b1_recovery_improves_over_zero": true,
+      "joint_posterior_b0_correlation_with_truth": 0.9725436716360469,
+      "joint_posterior_b0_rmse": 0.1824495371506598,
+      "joint_posterior_b1_correlation_with_truth": 0.6387334287657015,
+      "joint_posterior_b1_rmse": 0.22197177830334858,
+      "joint_zero_prior_b0_rmse": 0.6958918179605266,
+      "joint_zero_prior_b1_rmse": 0.28282440441258877,
+      "passed": true
+    },
+    "training_only_target_independent": {
+      "extra_non_training_rows_ignored_independent": true,
+      "extra_non_training_rows_ignored_joint": true,
+      "no_outcomes_passed_to_fit_api": true,
+      "outcome_columns_not_used_and_ignored": true,
+      "passed": true,
+      "population_parameters_are_training_only": true
+    }
+  },
+  "config_sha256": "f6ff1fb6e4e6b71fafa0153913d4e31824ad95143947263909c7799010760a50",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "aab2b10e5599f870767e5d9a2e32a85d8924fe1c3c24858d29023a0eff8e93d0",
+  "fitted_independent_parameters_summary": {
+    "ECOG": {
+      "D": [
+        [
+          0.6107849374365334,
+          0.0021695578756786536
+        ],
+        [
+          0.0021695578756786536,
+          0.04973216439571522
+        ]
+      ],
+      "alpha": -0.007043240611190257,
+      "beta": 0.02208660191064569,
+      "iterations": 12,
+      "sigma2": 0.30562283306681504
+    },
+    "SCORE1": {
+      "D": [
+        [
+          0.595159848641405,
+          0.015262742558293576
+        ],
+        [
+          0.015262742558293576,
+          0.051034588473091544
+        ]
+      ],
+      "alpha": -0.022102491202673765,
+      "beta": 0.07055062567089011,
+      "iterations": 15,
+      "sigma2": 0.3164726667112476
+    },
+    "SCORE2": {
+      "D": [
+        [
+          0.5741403062532575,
+          0.004349805235734684
+        ],
+        [
+          0.004349805235734684,
+          0.050331979224380985
+        ]
+      ],
+      "alpha": -0.01324858843872825,
+      "beta": 0.03994601538781901,
+      "iterations": 11,
+      "sigma2": 0.3586150705494066
+    },
+    "SCORE3": {
+      "D": [
+        [
+          0.5434915995370694,
+          0.03366067093626153
+        ],
+        [
+          0.03366067093626153,
+          0.05768249144146609
+        ]
+      ],
+      "alpha": -0.03706745068001059,
+      "beta": 0.11189015641523654,
+      "iterations": 24,
+      "sigma2": 0.3630202653219722
+    },
+    "SCORE4": {
+      "D": [
+        [
+          0.5726380383757399,
+          -0.0009709699083921552
+        ],
+        [
+          -0.0009709699083921552,
+          0.049711656726366106
+        ]
+      ],
+      "alpha": -0.054244478743871685,
+      "beta": 0.16508708812034195,
+      "iterations": 11,
+      "sigma2": 0.36778332807149966
+    },
+    "SCORE5": {
+      "D": [
+        [
+          0.5774991633425244,
+          0.02868546115304462
+        ],
+        [
+          0.02868546115304462,
+          0.053839412485934136
+        ]
+      ],
+      "alpha": -0.017915207910812084,
+      "beta": 0.05115232995238997,
+      "iterations": 20,
+      "sigma2": 0.3243604840219015
+    }
+  },
+  "fitted_joint_parameters": {
+    "D": [
+      [
+        0.5658612307378735,
+        0.05324371699409621
+      ],
+      [
+        0.05324371699409621,
+        0.06114149984210584
+      ]
+    ],
+    "alpha": {
+      "ECOG": -0.025980415022388702,
+      "SCORE1": -0.004142598210116763,
+      "SCORE2": -0.06466470412548665,
+      "SCORE3": -0.06181099890974031,
+      "SCORE4": 0.010386685088784875,
+      "SCORE5": -0.023232801679604172
+    },
+    "beta": {
+      "ECOG": 0.060627104387847595,
+      "SCORE1": 0.07242357797165315,
+      "SCORE2": 0.0069908700931637585,
+      "SCORE3": 0.05417587220505875,
+      "SCORE4": 0.10489491252436575,
+      "SCORE5": 0.0702203741630878
+    },
+    "iterations": 16,
+    "sigma2": {
+      "ECOG": 0.3511821787321052,
+      "SCORE1": 0.3130704138418517,
+      "SCORE2": 0.33712085293229244,
+      "SCORE3": 0.2756814161667825,
+      "SCORE4": 0.32552366283780065,
+      "SCORE5": 0.30351012191181675
+    }
+  },
+  "fixture": {
+    "D_true": [
+      [
+        0.5,
+        0.08
+      ],
+      [
+        0.08,
+        0.06
+      ]
+    ],
+    "alpha_true_standardized": [
+      0.1,
+      -0.05,
+      0.0,
+      0.08,
+      -0.03,
+      0.02
+    ],
+    "beta_true_standardized": [
+      0.15,
+      0.05,
+      0.08,
+      0.12,
+      0.06,
+      0.1
+    ],
+    "n_patients": 60,
+    "seed": 101,
+    "sigma2_true": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "standardization_true": {
+      "ECOG": {
+        "mean": 2.0,
+        "std": 0.8
+      },
+      "SCORE1": {
+        "mean": 50.0,
+        "std": 10.0
+      },
+      "SCORE2": {
+        "mean": 55.0,
+        "std": 12.0
+      },
+      "SCORE3": {
+        "mean": 40.0,
+        "std": 15.0
+      },
+      "SCORE4": {
+        "mean": 35.0,
+        "std": 12.0
+      },
+      "SCORE5": {
+        "mean": 50.0,
+        "std": 14.0
+      }
+    }
+  },
+  "milestone": "M16",
+  "regularization": {
+    "convergence_tolerance": 0.001,
+    "cov_shrinkage": 0.3,
+    "loglik_tolerance": 1e-05,
+    "max_em_iterations": 300
+  },
+  "schema_version": "m16-numerical-verification-v1",
+  "starting_checkpoint": "52a93d873d431906fd984bf7f8c963898be373c7",
+  "synthetic_only_no_real_patient_outcomes": true,
+  "verification_runtime_seconds": 3.0471785239933524
+}

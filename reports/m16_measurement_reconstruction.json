@@ -1,0 +1,2763 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "best_fixed_simple_comparator_pooled": "last_available_earlier_measurement",
+  "cache_hits_folds": [],
+  "cache_misses_folds": [
+    "2027:0",
+    "2027:1",
+    "2027:2",
+    "2027:3",
+    "2027:4"
+  ],
+  "config_sha256": "f6ff1fb6e4e6b71fafa0153913d4e31824ad95143947263909c7799010760a50",
+  "date": "2026-12-28",
+  "ecog_guardrail_reference": {
+    "best_simple_ordinal_rmse": 0.39285714285714285,
+    "best_simple_standardized_rmse": 0.5930291403448591,
+    "joint_ordinal_rmse": 0.4804865731097754,
+    "joint_relative_degradation_ordinal_rmse": 0.22305673155215555,
+    "joint_relative_degradation_standardized_rmse": 0.13009486892189417,
+    "joint_standardized_rmse": 0.6701791886248871
+  },
+  "experiment_fingerprint": "aab2b10e5599f870767e5d9a2e32a85d8924fe1c3c24858d29023a0eff8e93d0",
+  "fixed_simple_comparators": [
+    "population_trend",
+    "last_available_earlier_measurement"
+  ],
+  "fold_summary_comparison": {
+    "folds_joint_better_than_best_simple": 2,
+    "folds_total": 5,
+    "per_fold_relative_improvement": [
+      {
+        "best_fixed_simple_comparator": "last_available_earlier_measurement",
+        "joint_better_than_best_simple": true,
+        "joint_relative_improvement_vs_best_simple": 0.007823084702009467,
+        "outer_fold": 0,
+        "repeat_seed": 2027
+      },
+      {
+        "best_fixed_simple_comparator": "last_available_earlier_measurement",
+        "joint_better_than_best_simple": false,
+        "joint_relative_improvement_vs_best_simple": -0.035497561163211164,
+        "outer_fold": 1,
+        "repeat_seed": 2027
+      },
+      {
+        "best_fixed_simple_comparator": "last_available_earlier_measurement",
+        "joint_better_than_best_simple": false,
+        "joint_relative_improvement_vs_best_simple": -0.09400187990337239,
+        "outer_fold": 2,
+        "repeat_seed": 2027
+      },
+      {
+        "best_fixed_simple_comparator": "last_available_earlier_measurement",
+        "joint_better_than_best_simple": true,
+        "joint_relative_improvement_vs_best_simple": 0.017107903958877502,
+        "outer_fold": 3,
+        "repeat_seed": 2027
+      },
+      {
+        "best_fixed_simple_comparator": "last_available_earlier_measurement",
+        "joint_better_than_best_simple": false,
+        "joint_relative_improvement_vs_best_simple": -0.07344973683402316,
+        "outer_fold": 4,
+        "repeat_seed": 2027
+      }
+    ]
+  },
+  "folds": [
+    {
+      "best_fixed_simple_comparator": "last_available_earlier_measurement",
+      "best_fixed_simple_rmse": 0.7242490227166283,
+      "fit_converged": true,
+      "isolation_checks": {
+        "all_posterior_days_strictly_before_target_day": true,
+        "heldout_observations_excluded_from_posterior": true,
+        "no_observations_after_day_99": true,
+        "target_observation_not_present_in_earlier_rows": true,
+        "validation_used_only_for_forecast_not_fit": true
+      },
+      "isolation_checks_passed": true,
+      "joint_better_than_best_simple": true,
+      "joint_relative_improvement_vs_best_simple": 0.007823084702009467,
+      "model_fit_diagnostics": {
+        "independent": {
+          "channels": {
+            "ECOG": {
+              "D": [
+                [
+                  0.7305975833117908,
+                  -0.00033210969956572466
+                ],
+                [
+                  -0.00033210969956572466,
+                  0.06406668371349594
+                ]
+              ],
+              "alpha": 0.021883854755995896,
+              "beta": 0.03187155070110407,
+              "converged": true,
+              "iterations": 25,
+              "loglik": -2699.791575372188,
+              "observations": 2944,
+              "observed_patients": 703,
+              "sigma2": 0.170636916855224
+            },
+            "SCORE1": {
+              "D": [
+                [
+                  0.5021901885680932,
+                  -0.0037268336478469767
+                ],
+                [
+                  -0.0037268336478469767,
+                  0.049777330086092864
+                ]
+              ],
+              "alpha": 0.1155713657462119,
+              "beta": -0.2568449353109506,
+              "converged": true,
+              "iterations": 7,
+              "loglik": -1222.2854340979877,
+              "observations": 892,
+              "observed_patients": 596,
+              "sigma2": 0.48032728827876897
+            },
+            "SCORE2": {
+              "D": [
+                [
+                  0.6032935785874535,
+                  -0.0025408009242079564
+                ],
+                [
+                  -0.0025408009242079564,
+                  0.0495905957913714
+                ]
+              ],
+              "alpha": 0.008009699972373463,
+              "beta": 0.009155678107446911,
+              "converged": true,
+              "iterations": 19,
+              "loglik": -1200.9934007856705,
+              "observations": 911,
+              "observed_patients": 605,
+              "sigma2": 0.31432060175775683
+            },
+            "SCORE3": {
+              "D": [
+                [
+                  0.5796492084321477,
+                  0.003164610107796169
+                ],
+                [
+                  0.003164610107796169,
+                  0.05001911079168445
+                ]
+              ],
+              "alpha": -0.05280056737786186,
+              "beta": 0.12677912653942255,
+              "converged": true,
+              "iterations": 17,
+              "loglik": -1211.1827053387726,
+              "observations": 910,
+              "observed_patients": 604,
+              "sigma2": 0.34533072559553424
+            },
+            "SCORE4": {
+              "D": [
+                [
+                  0.5304071294315709,
+                  0.006511403741074516
+                ],
+                [
+                  0.006511403741074516,
+                  0.05052765409331717
+                ]
+              ],
+              "alpha": -0.17367033179049993,
+              "beta": 0.41925975733876264,
+              "converged": true,
+              "iterations": 14,
+              "loglik": -1208.5346547640863,
+              "observations": 906,
+              "observed_patients": 602,
+              "sigma2": 0.3888424633048256
+            },
+            "SCORE5": {
+              "D": [
+                [
+                  0.5262329200577236,
+                  6.609902295378863e-05
+                ],
+                [
+                  6.609902295378863e-05,
+                  0.04987404229767823
+                ]
+              ],
+              "alpha": -0.03827995456397947,
+              "beta": 0.053895882928228014,
+              "converged": true,
+              "iterations": 11,
+              "loglik": -1229.0787882789666,
+              "observations": 903,
+              "observed_patients": 601,
+              "sigma2": 0.4385818326954638
+            }
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "loglik_tolerance": 1e-05,
+          "model": "independent_empirical_bayes_per_channel",
+          "training_patients": 774
+        },
+        "joint": {
+          "D": [
+            [
+              0.5157851780517465,
+              -0.004769304304647113
+            ],
+            [
+              -0.004769304304647113,
+              0.06011138784571525
+            ]
+          ],
+          "alpha": {
+            "ECOG": 0.008556391670688293,
+            "SCORE1": 0.17176287605690582,
+            "SCORE2": 0.04697395088243196,
+            "SCORE3": -0.013942465568295757,
+            "SCORE4": -0.1284641394827239,
+            "SCORE5": 0.029633893790941872
+          },
+          "beta": {
+            "ECOG": 0.03864284285339804,
+            "SCORE1": -0.2470087016656964,
+            "SCORE2": 0.022832451509331754,
+            "SCORE3": 0.16015846929136546,
+            "SCORE4": 0.42168431181230104,
+            "SCORE5": 0.06878615860605293
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "iterations": 15,
+          "loglik": -9274.780505423885,
+          "loglik_tolerance": 1e-05,
+          "model": "joint_shared_latent_empirical_bayes",
+          "n_observations": 7466,
+          "observed_training_patients": 755,
+          "sigma2": {
+            "ECOG": 0.3753325684069018,
+            "SCORE1": 0.6471345450164853,
+            "SCORE2": 0.5188742188770192,
+            "SCORE3": 0.5818173609032209,
+            "SCORE4": 0.7839444034177208,
+            "SCORE5": 1.0350451595384622
+          },
+          "training_patients": 774
+        },
+        "population_trend": {
+          "ECOG": {
+            "alpha": -0.017933556484019994,
+            "beta": 0.04744816709126352,
+            "n_observations": 2944
+          },
+          "SCORE1": {
+            "alpha": 0.10900899963060989,
+            "beta": -0.24553926130289289,
+            "n_observations": 892
+          },
+          "SCORE2": {
+            "alpha": -0.009847199353608452,
+            "beta": 0.022347988487735098,
+            "n_observations": 911
+          },
+          "SCORE3": {
+            "alpha": -0.07016202518083292,
+            "beta": 0.15909632138286536,
+            "n_observations": 910
+          },
+          "SCORE4": {
+            "alpha": -0.1892757281974125,
+            "beta": 0.4297187122519736,
+            "n_observations": 906
+          },
+          "SCORE5": {
+            "alpha": -0.035366144939122934,
+            "beta": 0.08022602093742001,
+            "n_observations": 903
+          }
+        }
+      },
+      "models": {
+        "independent_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.23732858317469102,
+              "n_forecasts": 158,
+              "n_patients": 158,
+              "patient_balanced_rmse": 0.4798657575635581,
+              "rmse": 0.4798657575635581
+            },
+            "SCORE1": {
+              "mae": 0.7015638981753202,
+              "n_forecasts": 76,
+              "n_patients": 76,
+              "patient_balanced_rmse": 0.8853981827657667,
+              "rmse": 0.8853981827657667
+            },
+            "SCORE2": {
+              "mae": 0.5633208792585315,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.6948612222268753,
+              "rmse": 0.6948612222268753
+            },
+            "SCORE3": {
+              "mae": 0.6243624781976,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.8039750866225293,
+              "rmse": 0.8039750866225293
+            },
+            "SCORE4": {
+              "mae": 0.7649807983913764,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.914614827693736,
+              "rmse": 0.914614827693736
+            },
+            "SCORE5": {
+              "mae": 0.6396134159019321,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.7955207787865616,
+              "rmse": 0.7955207787865616
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.15472979061099015,
+            "clipped_continuous_rmse": 0.3128553973397317,
+            "exact_match_fraction": 0.8987341772151899,
+            "n_forecasts": 158,
+            "n_patients": 158,
+            "ordinal_mae": 0.10759493670886076,
+            "ordinal_rmse": 0.3467753805519677,
+            "standardized_rmse": 0.4798657575635581
+          },
+          "forecast_weighted_standardized_mae": 0.5364675405201467,
+          "forecast_weighted_standardized_rmse": 0.7394741895688057,
+          "patient_balanced_standardized_mae": 0.41432940489653924,
+          "patient_balanced_standardized_rmse": 0.6607067126573084
+        },
+        "joint_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.41110032613623904,
+              "n_forecasts": 158,
+              "n_patients": 158,
+              "patient_balanced_rmse": 0.5823876548497344,
+              "rmse": 0.5823876548497344
+            },
+            "SCORE1": {
+              "mae": 0.6638680599674831,
+              "n_forecasts": 76,
+              "n_patients": 76,
+              "patient_balanced_rmse": 0.8101053461582718,
+              "rmse": 0.8101053461582718
+            },
+            "SCORE2": {
+              "mae": 0.7011075522218827,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.8296936209186156,
+              "rmse": 0.8296936209186156
+            },
+            "SCORE3": {
+              "mae": 0.7052203764567624,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.8746978721190352,
+              "rmse": 0.8746978721190352
+            },
+            "SCORE4": {
+              "mae": 0.8821245249358994,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 1.064054491246788,
+              "rmse": 1.064054491246788
+            },
+            "SCORE5": {
+              "mae": 0.7696939221183775,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.9382086841011766,
+              "rmse": 0.9382086841011766
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.2669587602143064,
+            "clipped_continuous_rmse": 0.37962680073666716,
+            "exact_match_fraction": 0.8227848101265823,
+            "n_forecasts": 158,
+            "n_patients": 158,
+            "ordinal_mae": 0.17721518987341772,
+            "ordinal_rmse": 0.42096934552698456,
+            "standardized_rmse": 0.5823876548497344
+          },
+          "forecast_weighted_standardized_mae": 0.6480248577469797,
+          "forecast_weighted_standardized_rmse": 0.8272081977294994,
+          "patient_balanced_standardized_mae": 0.5211540637993539,
+          "patient_balanced_standardized_rmse": 0.7185831612665685
+        },
+        "last_available_earlier_measurement": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.10678535774244116,
+              "n_forecasts": 158,
+              "n_patients": 158,
+              "patient_balanced_rmse": 0.4399661269670435,
+              "rmse": 0.4399661269670435
+            },
+            "SCORE1": {
+              "mae": 0.844899860759861,
+              "n_forecasts": 76,
+              "n_patients": 76,
+              "patient_balanced_rmse": 1.102053983049261,
+              "rmse": 1.102053983049261
+            },
+            "SCORE2": {
+              "mae": 0.5307995579316691,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.7097065158691027,
+              "rmse": 0.7097065158691027
+            },
+            "SCORE3": {
+              "mae": 0.711923074185821,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.9125177343659439,
+              "rmse": 0.9125177343659439
+            },
+            "SCORE4": {
+              "mae": 0.9055529412875265,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 1.127066786634598,
+              "rmse": 1.127066786634598
+            },
+            "SCORE5": {
+              "mae": 0.728937788655174,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.9124173327815353,
+              "rmse": 0.9124173327815353
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.06962025316455697,
+            "clipped_continuous_rmse": 0.28684225806644703,
+            "exact_match_fraction": 0.9367088607594937,
+            "n_forecasts": 158,
+            "n_patients": 158,
+            "ordinal_mae": 0.06962025316455696,
+            "ordinal_rmse": 0.2868422580664471,
+            "standardized_rmse": 0.4399661269670435
+          },
+          "forecast_weighted_standardized_mae": 0.5592260190698988,
+          "forecast_weighted_standardized_rmse": 0.8462649385675356,
+          "patient_balanced_standardized_mae": 0.3781535196881133,
+          "patient_balanced_standardized_rmse": 0.7242490227166283
+        },
+        "population_trend": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.9138943610052932,
+              "n_forecasts": 158,
+              "n_patients": 158,
+              "patient_balanced_rmse": 1.039862493860993,
+              "rmse": 1.039862493860993
+            },
+            "SCORE1": {
+              "mae": 0.7387367897723066,
+              "n_forecasts": 76,
+              "n_patients": 76,
+              "patient_balanced_rmse": 0.9063442271171223,
+              "rmse": 0.9063442271171223
+            },
+            "SCORE2": {
+              "mae": 0.8446675819230608,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.9916197545451871,
+              "rmse": 0.9916197545451871
+            },
+            "SCORE3": {
+              "mae": 0.7861069317573967,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.9392708031746738,
+              "rmse": 0.9392708031746738
+            },
+            "SCORE4": {
+              "mae": 0.8182118073006476,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.9966222129020434,
+              "rmse": 0.9966222129020434
+            },
+            "SCORE5": {
+              "mae": 0.8144384707457757,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.9526188779574106,
+              "rmse": 0.9526188779574106
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.5958266013614892,
+            "clipped_continuous_rmse": 0.6779533412581037,
+            "exact_match_fraction": 0.4050632911392405,
+            "n_forecasts": 158,
+            "n_patients": 158,
+            "ordinal_mae": 0.6075949367088608,
+            "ordinal_rmse": 0.79555728417573,
+            "standardized_rmse": 1.039862493860993
+          },
+          "forecast_weighted_standardized_mae": 0.8335266061385,
+          "forecast_weighted_standardized_rmse": 0.9825456161564278,
+          "patient_balanced_standardized_mae": 0.8910698296696546,
+          "patient_balanced_standardized_rmse": 1.0510634718302236
+        }
+      },
+      "n_eligible_forecasts": 545,
+      "n_eligible_patients": 170,
+      "n_train_patients": 774,
+      "n_validation_patients": 200,
+      "outer_fold": 0,
+      "repeat_seed": 2027,
+      "split_fingerprint": "e1d85c95b41efbbcc27c84d9d702928de7c47476f53534a6d863da1ba02b3342",
+      "support_by_channel": {
+        "ECOG": 158,
+        "SCORE1": 76,
+        "SCORE2": 78,
+        "SCORE3": 78,
+        "SCORE4": 78,
+        "SCORE5": 77
+      }
+    },
+    {
+      "best_fixed_simple_comparator": "last_available_earlier_measurement",
+      "best_fixed_simple_rmse": 0.8686420693640832,
+      "fit_converged": true,
+      "isolation_checks": {
+        "all_posterior_days_strictly_before_target_day": true,
+        "heldout_observations_excluded_from_posterior": true,
+        "no_observations_after_day_99": true,
+        "target_observation_not_present_in_earlier_rows": true,
+        "validation_used_only_for_forecast_not_fit": true
+      },
+      "isolation_checks_passed": true,
+      "joint_better_than_best_simple": false,
+      "joint_relative_improvement_vs_best_simple": -0.035497561163211164,
+      "model_fit_diagnostics": {
+        "independent": {
+          "channels": {
+            "ECOG": {
+              "D": [
+                [
+                  0.7422233766971925,
+                  0.004109994574759216
+                ],
+                [
+                  0.004109994574759216,
+                  0.06241256427460885
+                ]
+              ],
+              "alpha": 0.04933607659097617,
+              "beta": -0.007584263888738671,
+              "converged": true,
+              "iterations": 23,
+              "loglik": -2657.2213415250903,
+              "observations": 2924,
+              "observed_patients": 715,
+              "sigma2": 0.16390747044992524
+            },
+            "SCORE1": {
+              "D": [
+                [
+                  0.5165121264336091,
+                  -0.004514298114559215
+                ],
+                [
+                  -0.004514298114559215,
+                  0.04957857578643748
+                ]
+              ],
+              "alpha": 0.13495715965997526,
+              "beta": -0.2871693534129746,
+              "converged": true,
+              "iterations": 10,
+              "loglik": -1217.509129776028,
+              "observations": 892,
+              "observed_patients": 598,
+              "sigma2": 0.4574434817878207
+            },
+            "SCORE2": {
+              "D": [
+                [
+                  0.6243711774908188,
+                  -0.0008894007633674437
+                ],
+                [
+                  -0.0008894007633674437,
+                  0.04948182511560296
+                ]
+              ],
+              "alpha": 0.027897846869684415,
+              "beta": -0.01044764281219143,
+              "converged": true,
+              "iterations": 21,
+              "loglik": -1189.4170420665168,
+              "observations": 910,
+              "observed_patients": 606,
+              "sigma2": 0.28446593715600227
+            },
+            "SCORE3": {
+              "D": [
+                [
+                  0.6030809507677812,
+                  0.0034926146668926095
+                ],
+                [
+                  0.0034926146668926095,
+                  0.05005804437968203
+                ]
+              ],
+              "alpha": -0.024406935471347105,
+              "beta": 0.09411140135874005,
+              "converged": true,
+              "iterations": 20,
+              "loglik": -1208.4795754379916,
+              "observations": 909,
+              "observed_patients": 605,
+              "sigma2": 0.3241486030364333
+            },
+            "SCORE4": {
+              "D": [
+                [
+                  0.5221791003472037,
+                  0.005344026127544817
+                ],
+                [
+                  0.005344026127544817,
+                  0.05047182162733659
+                ]
+              ],
+              "alpha": -0.1623452400945012,
+              "beta": 0.3989002902215423,
+              "converged": true,
+              "iterations": 12,
+              "loglik": -1222.4520401575396,
+              "observations": 909,
+              "observed_patients": 604,
+              "sigma2": 0.4136227132423462
+            },
+            "SCORE5": {
+              "D": [
+                [
+                  0.51846943190938,
+                  0.0007721802271441903
+                ],
+                [
+                  0.0007721802271441903,
+                  0.04994457693353311
+                ]
+              ],
+              "alpha": 0.0076591652489638425,
+              "beta": -0.03944909260977482,
+              "converged": true,
+              "iterations": 9,
+              "loglik": -1230.9726701128177,
+              "observations": 903,
+              "observed_patients": 601,
+              "sigma2": 0.4494157967285476
+            }
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "loglik_tolerance": 1e-05,
+          "model": "independent_empirical_bayes_per_channel",
+          "training_patients": 778
+        },
+        "joint": {
+          "D": [
+            [
+              0.540220062330979,
+              -0.0025904554917469316
+            ],
+            [
+              -0.0025904554917469316,
+              0.05904924739592739
+            ]
+          ],
+          "alpha": {
+            "ECOG": 0.03556856468487906,
+            "SCORE1": 0.1922934019499526,
+            "SCORE2": 0.06887239899674853,
+            "SCORE3": 0.016937981159040456,
+            "SCORE4": -0.10639579228174245,
+            "SCORE5": 0.08590476768850053
+          },
+          "beta": {
+            "ECOG": -0.0036575883160378823,
+            "SCORE1": -0.25660243720647596,
+            "SCORE2": 0.014392799996992554,
+            "SCORE3": 0.13317976330898004,
+            "SCORE4": 0.42081092152152233,
+            "SCORE5": -0.010939283410670528
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "iterations": 14,
+          "loglik": -9088.791818762638,
+          "loglik_tolerance": 1e-05,
+          "model": "joint_shared_latent_empirical_bayes",
+          "n_observations": 7447,
+          "observed_training_patients": 766,
+          "sigma2": {
+            "ECOG": 0.36864167995432623,
+            "SCORE1": 0.5539178471227958,
+            "SCORE2": 0.4595502565015735,
+            "SCORE3": 0.5302124341328855,
+            "SCORE4": 0.7823220620759689,
+            "SCORE5": 0.9901604802799503
+          },
+          "training_patients": 778
+        },
+        "population_trend": {
+          "ECOG": {
+            "alpha": -0.0035934011334037663,
+            "beta": 0.00950104935463184,
+            "n_observations": 2924
+          },
+          "SCORE1": {
+            "alpha": 0.12793970387000927,
+            "beta": -0.2917746854334175,
+            "n_observations": 892
+          },
+          "SCORE2": {
+            "alpha": 0.011679445472409775,
+            "beta": -0.026920845403847905,
+            "n_observations": 910
+          },
+          "SCORE3": {
+            "alpha": -0.03962946543314694,
+            "beta": 0.09126795198449968,
+            "n_observations": 909
+          },
+          "SCORE4": {
+            "alpha": -0.16857260869799592,
+            "beta": 0.39006499265489053,
+            "n_observations": 909
+          },
+          "SCORE5": {
+            "alpha": 0.014265802765549196,
+            "beta": -0.03287754498148522,
+            "n_observations": 903
+          }
+        }
+      },
+      "models": {
+        "independent_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.24761345015137534,
+              "n_forecasts": 154,
+              "n_patients": 154,
+              "patient_balanced_rmse": 0.6777224151281948,
+              "rmse": 0.6777224151281948
+            },
+            "SCORE1": {
+              "mae": 0.7532416827464602,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.9256553683209205,
+              "rmse": 0.9256553683209205
+            },
+            "SCORE2": {
+              "mae": 0.5638233131997433,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.6986181421979711,
+              "rmse": 0.6986181421979711
+            },
+            "SCORE3": {
+              "mae": 0.667381375628989,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.8367167345286285,
+              "rmse": 0.8367167345286285
+            },
+            "SCORE4": {
+              "mae": 0.7374321589800158,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.8712658090545707,
+              "rmse": 0.8712658090545707
+            },
+            "SCORE5": {
+              "mae": 0.6722795839779547,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.8131947054614841,
+              "rmse": 0.8131947054614841
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.16417947879493802,
+            "clipped_continuous_rmse": 0.44936215223919085,
+            "exact_match_fraction": 0.8831168831168831,
+            "n_forecasts": 154,
+            "n_patients": 154,
+            "ordinal_mae": 0.14285714285714285,
+            "ordinal_rmse": 0.48349377841522817,
+            "standardized_rmse": 0.6777224151281948
+          },
+          "forecast_weighted_standardized_mae": 0.5566474393619011,
+          "forecast_weighted_standardized_rmse": 0.7914258018780017,
+          "patient_balanced_standardized_mae": 0.43390198501702426,
+          "patient_balanced_standardized_rmse": 0.7965613051847579
+        },
+        "joint_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.4577342645917884,
+              "n_forecasts": 154,
+              "n_patients": 154,
+              "patient_balanced_rmse": 0.7620085741684585,
+              "rmse": 0.7620085741684585
+            },
+            "SCORE1": {
+              "mae": 0.8248933679870234,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 1.0034388485079877,
+              "rmse": 1.0034388485079877
+            },
+            "SCORE2": {
+              "mae": 0.6694185764837753,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.8191334971567591,
+              "rmse": 0.8191334971567591
+            },
+            "SCORE3": {
+              "mae": 0.7670691544914959,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.9230190564098475,
+              "rmse": 0.9230190564098475
+            },
+            "SCORE4": {
+              "mae": 0.8577285276749972,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 1.0730752343849137,
+              "rmse": 1.0730752343849137
+            },
+            "SCORE5": {
+              "mae": 0.939533948179863,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 1.136569932785627,
+              "rmse": 1.136569932785627
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.3020697997171829,
+            "clipped_continuous_rmse": 0.5046620974468489,
+            "exact_match_fraction": 0.8311688311688312,
+            "n_forecasts": 154,
+            "n_patients": 154,
+            "ordinal_mae": 0.19480519480519481,
+            "ordinal_rmse": 0.5345224838248488,
+            "standardized_rmse": 0.7620085741684585
+          },
+          "forecast_weighted_standardized_mae": 0.7108809314449985,
+          "forecast_weighted_standardized_rmse": 0.9355873837391612,
+          "patient_balanced_standardized_mae": 0.5876851424925214,
+          "patient_balanced_standardized_rmse": 0.899476744350273
+        },
+        "last_available_earlier_measurement": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.1860750905444734,
+              "n_forecasts": 154,
+              "n_patients": 154,
+              "patient_balanced_rmse": 0.6981551860403399,
+              "rmse": 0.6981551860403399
+            },
+            "SCORE1": {
+              "mae": 0.8844216943691657,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 1.1606113163507308,
+              "rmse": 1.1606113163507308
+            },
+            "SCORE2": {
+              "mae": 0.6094590913968156,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.7955421171353344,
+              "rmse": 0.7955421171353344
+            },
+            "SCORE3": {
+              "mae": 0.6991915723558477,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.9459643730757693,
+              "rmse": 0.9459643730757693
+            },
+            "SCORE4": {
+              "mae": 0.8090975658369285,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 1.0122784458883178,
+              "rmse": 1.0122784458883178
+            },
+            "SCORE5": {
+              "mae": 0.6715598299381431,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.8736202852237321,
+              "rmse": 0.8736202852237321
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.12337662337662338,
+            "clipped_continuous_rmse": 0.4629100498862757,
+            "exact_match_fraction": 0.9025974025974026,
+            "n_forecasts": 154,
+            "n_patients": 154,
+            "ordinal_mae": 0.12337662337662338,
+            "ordinal_rmse": 0.4629100498862757,
+            "standardized_rmse": 0.6981551860403399
+          },
+          "forecast_weighted_standardized_mae": 0.5793830195595925,
+          "forecast_weighted_standardized_rmse": 0.8977168310915794,
+          "patient_balanced_standardized_mae": 0.42291198546828107,
+          "patient_balanced_standardized_rmse": 0.8686420693640832
+        },
+        "population_trend": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.863600346083386,
+              "n_forecasts": 154,
+              "n_patients": 154,
+              "patient_balanced_rmse": 1.0167336872292139,
+              "rmse": 1.0167336872292139
+            },
+            "SCORE1": {
+              "mae": 0.719471256661711,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.9204659446504749,
+              "rmse": 0.9204659446504749
+            },
+            "SCORE2": {
+              "mae": 0.7352805659434992,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.8639636906542875,
+              "rmse": 0.8639636906542875
+            },
+            "SCORE3": {
+              "mae": 0.7905603682482599,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.9754697789774776,
+              "rmse": 0.9754697789774776
+            },
+            "SCORE4": {
+              "mae": 0.8567524959873387,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 1.029721366256316,
+              "rmse": 1.029721366256316
+            },
+            "SCORE5": {
+              "mae": 0.8296419603172621,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.9964858672318658,
+              "rmse": 0.9964858672318658
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.5726080494432741,
+            "clipped_continuous_rmse": 0.6741427282746527,
+            "exact_match_fraction": 0.44155844155844154,
+            "n_forecasts": 154,
+            "n_patients": 154,
+            "ordinal_mae": 0.5844155844155844,
+            "ordinal_rmse": 0.8058229640253803,
+            "standardized_rmse": 1.0167336872292139
+          },
+          "forecast_weighted_standardized_mae": 0.8077524893539375,
+          "forecast_weighted_standardized_rmse": 0.9751735403865293,
+          "patient_balanced_standardized_mae": 0.8485163372350075,
+          "patient_balanced_standardized_rmse": 1.0374102998825334
+        }
+      },
+      "n_eligible_forecasts": 546,
+      "n_eligible_patients": 169,
+      "n_train_patients": 778,
+      "n_validation_patients": 196,
+      "outer_fold": 1,
+      "repeat_seed": 2027,
+      "split_fingerprint": "cff7b28abd7cdc07f36e252964f44264fd58408a91b3eb1cf39e2cbe007e8d4f",
+      "support_by_channel": {
+        "ECOG": 154,
+        "SCORE1": 78,
+        "SCORE2": 80,
+        "SCORE3": 80,
+        "SCORE4": 77,
+        "SCORE5": 77
+      }
+    },
+    {
+      "best_fixed_simple_comparator": "last_available_earlier_measurement",
+      "best_fixed_simple_rmse": 0.7803800260027304,
+      "fit_converged": true,
+      "isolation_checks": {
+        "all_posterior_days_strictly_before_target_day": true,
+        "heldout_observations_excluded_from_posterior": true,
+        "no_observations_after_day_99": true,
+        "target_observation_not_present_in_earlier_rows": true,
+        "validation_used_only_for_forecast_not_fit": true
+      },
+      "isolation_checks_passed": true,
+      "joint_better_than_best_simple": false,
+      "joint_relative_improvement_vs_best_simple": -0.09400187990337239,
+      "model_fit_diagnostics": {
+        "independent": {
+          "channels": {
+            "ECOG": {
+              "D": [
+                [
+                  0.7398832464376706,
+                  -0.004340849640087152
+                ],
+                [
+                  -0.004340849640087152,
+                  0.0650344842450284
+                ]
+              ],
+              "alpha": 0.027581068720050183,
+              "beta": 0.0014491576037891465,
+              "converged": true,
+              "iterations": 27,
+              "loglik": -2606.0425095264486,
+              "observations": 2970,
+              "observed_patients": 712,
+              "sigma2": 0.15225879282378146
+            },
+            "SCORE1": {
+              "D": [
+                [
+                  0.4888017855616269,
+                  -0.004419785931964137
+                ],
+                [
+                  -0.004419785931964137,
+                  0.04971926888110246
+                ]
+              ],
+              "alpha": 0.12955715124013562,
+              "beta": -0.2838796938205179,
+              "converged": true,
+              "iterations": 8,
+              "loglik": -1241.6293727085579,
+              "observations": 901,
+              "observed_patients": 603,
+              "sigma2": 0.5090289154686268
+            },
+            "SCORE2": {
+              "D": [
+                [
+                  0.6030532043377355,
+                  0.0009453541872652155
+                ],
+                [
+                  0.0009453541872652155,
+                  0.04968192976123016
+                ]
+              ],
+              "alpha": 0.008112610985867316,
+              "beta": 0.03478780202790205,
+              "converged": true,
+              "iterations": 19,
+              "loglik": -1208.9000586490877,
+              "observations": 914,
+              "observed_patients": 609,
+              "sigma2": 0.31747112264928745
+            },
+            "SCORE3": {
+              "D": [
+                [
+                  0.553939661964453,
+                  0.001749590054348109
+                ],
+                [
+                  0.001749590054348109,
+                  0.04994542505371134
+                ]
+              ],
+              "alpha": -0.04402000732812706,
+              "beta": 0.12110765957621743,
+              "converged": true,
+              "iterations": 15,
+              "loglik": -1234.994068637907,
+              "observations": 914,
+              "observed_patients": 609,
+              "sigma2": 0.3959917047105468
+            },
+            "SCORE4": {
+              "D": [
+                [
+                  0.4987982749586136,
+                  0.005039468365765451
+                ],
+                [
+                  0.005039468365765451,
+                  0.05057479901060624
+                ]
+              ],
+              "alpha": -0.18522276279522226,
+              "beta": 0.45916965563465195,
+              "converged": true,
+              "iterations": 9,
+              "loglik": -1236.4858377199846,
+              "observations": 912,
+              "observed_patients": 608,
+              "sigma2": 0.45324690729949474
+            },
+            "SCORE5": {
+              "D": [
+                [
+                  0.5300240126138718,
+                  -0.00039311936533315266
+                ],
+                [
+                  -0.00039311936533315266,
+                  0.04982268884744346
+                ]
+              ],
+              "alpha": -0.023598904373863788,
+              "beta": 0.014015661896447585,
+              "converged": true,
+              "iterations": 11,
+              "loglik": -1233.6735949752638,
+              "observations": 907,
+              "observed_patients": 605,
+              "sigma2": 0.43355834832276874
+            }
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "loglik_tolerance": 1e-05,
+          "model": "independent_empirical_bayes_per_channel",
+          "training_patients": 780
+        },
+        "joint": {
+          "D": [
+            [
+              0.5397398583074605,
+              0.001395422183061547
+            ],
+            [
+              0.001395422183061547,
+              0.0595972413491597
+            ]
+          ],
+          "alpha": {
+            "ECOG": 0.021733474671514208,
+            "SCORE1": 0.16054751979247264,
+            "SCORE2": 0.033527632249206824,
+            "SCORE3": -0.011963817496458699,
+            "SCORE4": -0.1541197670789771,
+            "SCORE5": 0.03231660830968205
+          },
+          "beta": {
+            "ECOG": 0.013390041532084939,
+            "SCORE1": -0.21574324375767256,
+            "SCORE2": 0.06965621906880794,
+            "SCORE3": 0.1737724504628311,
+            "SCORE4": 0.4989183313471079,
+            "SCORE5": 0.08322895342601244
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "iterations": 19,
+          "loglik": -9279.765753312471,
+          "loglik_tolerance": 1e-05,
+          "model": "joint_shared_latent_empirical_bayes",
+          "n_observations": 7518,
+          "observed_training_patients": 765,
+          "sigma2": {
+            "ECOG": 0.3035427711396477,
+            "SCORE1": 0.6694709010361298,
+            "SCORE2": 0.5773639052543535,
+            "SCORE3": 0.6713683350867131,
+            "SCORE4": 0.8934965121136242,
+            "SCORE5": 1.0575857381906846
+          },
+          "training_patients": 780
+        },
+        "population_trend": {
+          "ECOG": {
+            "alpha": -0.0019519504043521625,
+            "beta": 0.005149912310033414,
+            "n_observations": 2970
+          },
+          "SCORE1": {
+            "alpha": 0.1301690219761498,
+            "beta": -0.29734299447490503,
+            "n_observations": 901
+          },
+          "SCORE2": {
+            "alpha": -6.0931936330455895e-05,
+            "beta": 0.0001394548561008949,
+            "n_observations": 914
+          },
+          "SCORE3": {
+            "alpha": -0.04555238191834876,
+            "beta": 0.10425568672257458,
+            "n_observations": 914
+          },
+          "SCORE4": {
+            "alpha": -0.1909306976560126,
+            "beta": 0.43808769580599927,
+            "n_observations": 912
+          },
+          "SCORE5": {
+            "alpha": -0.014444736635444957,
+            "beta": 0.03296404393489982,
+            "n_observations": 907
+          }
+        }
+      },
+      "models": {
+        "independent_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.34390238200888784,
+              "n_forecasts": 153,
+              "n_patients": 153,
+              "patient_balanced_rmse": 0.7056302074818978,
+              "rmse": 0.7056302074818978
+            },
+            "SCORE1": {
+              "mae": 0.6637068612416437,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.787548724350914,
+              "rmse": 0.787548724350914
+            },
+            "SCORE2": {
+              "mae": 0.539553138753584,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.6628785368828026,
+              "rmse": 0.6628785368828026
+            },
+            "SCORE3": {
+              "mae": 0.59603264167364,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.7203946754347913,
+              "rmse": 0.7203946754347913
+            },
+            "SCORE4": {
+              "mae": 0.6923718858882095,
+              "n_forecasts": 79,
+              "n_patients": 79,
+              "patient_balanced_rmse": 0.8033071728177841,
+              "rmse": 0.8033071728177841
+            },
+            "SCORE5": {
+              "mae": 0.7148658181906492,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.8863546615331495,
+              "rmse": 0.8863546615331495
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.2291021381695515,
+            "clipped_continuous_rmse": 0.47007929502200735,
+            "exact_match_fraction": 0.8627450980392157,
+            "n_forecasts": 153,
+            "n_patients": 153,
+            "ordinal_mae": 0.16339869281045752,
+            "ordinal_rmse": 0.47828670265295953,
+            "standardized_rmse": 0.7056302074818978
+          },
+          "forecast_weighted_standardized_mae": 0.5572456041811014,
+          "forecast_weighted_standardized_rmse": 0.7561685637644847,
+          "patient_balanced_standardized_mae": 0.4600897266662835,
+          "patient_balanced_standardized_rmse": 0.7459610835357952
+        },
+        "joint_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.5128752144818466,
+              "n_forecasts": 153,
+              "n_patients": 153,
+              "patient_balanced_rmse": 0.7967127622569824,
+              "rmse": 0.7967127622569824
+            },
+            "SCORE1": {
+              "mae": 0.6866477516074377,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.8381696976681703,
+              "rmse": 0.8381696976681703
+            },
+            "SCORE2": {
+              "mae": 0.6814325361938559,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.8394381034660391,
+              "rmse": 0.8394381034660391
+            },
+            "SCORE3": {
+              "mae": 0.7060952933217062,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.8658592009974011,
+              "rmse": 0.8658592009974011
+            },
+            "SCORE4": {
+              "mae": 0.8247599771898341,
+              "n_forecasts": 79,
+              "n_patients": 79,
+              "patient_balanced_rmse": 1.0383868741428952,
+              "rmse": 1.0383868741428952
+            },
+            "SCORE5": {
+              "mae": 0.8665844031641446,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 1.1072131370338156,
+              "rmse": 1.1072131370338156
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.33840520596293666,
+            "clipped_continuous_rmse": 0.5293854161625422,
+            "exact_match_fraction": 0.7777777777777778,
+            "n_forecasts": 153,
+            "n_patients": 153,
+            "ordinal_mae": 0.2549019607843137,
+            "ordinal_rmse": 0.5885620007766131,
+            "standardized_rmse": 0.7967127622569824
+          },
+          "forecast_weighted_standardized_mae": 0.6857253893437165,
+          "forecast_weighted_standardized_rmse": 0.9055987110163194,
+          "patient_balanced_standardized_mae": 0.5946635573219977,
+          "patient_balanced_standardized_rmse": 0.8537372154860297
+        },
+        "last_available_earlier_measurement": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.2452757539655435,
+              "n_forecasts": 153,
+              "n_patients": 153,
+              "patient_balanced_rmse": 0.717950245421978,
+              "rmse": 0.717950245421978
+            },
+            "SCORE1": {
+              "mae": 0.7104730133415179,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.9995468872926977,
+              "rmse": 0.9995468872926977
+            },
+            "SCORE2": {
+              "mae": 0.5421449077826092,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.759699942395038,
+              "rmse": 0.759699942395038
+            },
+            "SCORE3": {
+              "mae": 0.5732762657580539,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.7359867113465556,
+              "rmse": 0.7359867113465556
+            },
+            "SCORE4": {
+              "mae": 0.6196021290881144,
+              "n_forecasts": 79,
+              "n_patients": 79,
+              "patient_balanced_rmse": 0.8145590321650251,
+              "rmse": 0.8145590321650251
+            },
+            "SCORE5": {
+              "mae": 0.7205598080345561,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.9675056810796431,
+              "rmse": 0.9675056810796431
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.16339869281045752,
+            "clipped_continuous_rmse": 0.47828670265295953,
+            "exact_match_fraction": 0.8627450980392157,
+            "n_forecasts": 153,
+            "n_patients": 153,
+            "ordinal_mae": 0.16339869281045752,
+            "ordinal_rmse": 0.47828670265295953,
+            "standardized_rmse": 0.717950245421978
+          },
+          "forecast_weighted_standardized_mae": 0.5233001714958742,
+          "forecast_weighted_standardized_rmse": 0.8225404556169685,
+          "patient_balanced_standardized_mae": 0.38885847853460165,
+          "patient_balanced_standardized_rmse": 0.7803800260027304
+        },
+        "population_trend": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.9028738059194117,
+              "n_forecasts": 153,
+              "n_patients": 153,
+              "patient_balanced_rmse": 1.0558418094132738,
+              "rmse": 1.0558418094132738
+            },
+            "SCORE1": {
+              "mae": 0.7971904464368846,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.9276023217320049,
+              "rmse": 0.9276023217320049
+            },
+            "SCORE2": {
+              "mae": 0.8321261237291179,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 0.9964947869182665,
+              "rmse": 0.9964947869182665
+            },
+            "SCORE3": {
+              "mae": 0.8854199622292956,
+              "n_forecasts": 80,
+              "n_patients": 80,
+              "patient_balanced_rmse": 1.0350542010965968,
+              "rmse": 1.0350542010965968
+            },
+            "SCORE4": {
+              "mae": 0.9299315148056236,
+              "n_forecasts": 79,
+              "n_patients": 79,
+              "patient_balanced_rmse": 1.1055188483772864,
+              "rmse": 1.1055188483772864
+            },
+            "SCORE5": {
+              "mae": 0.8482720537492066,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 1.0396649516491967,
+              "rmse": 1.0396649516491967
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.6014797519723839,
+            "clipped_continuous_rmse": 0.7033845322395516,
+            "exact_match_fraction": 0.39215686274509803,
+            "n_forecasts": 153,
+            "n_patients": 153,
+            "ordinal_mae": 0.6339869281045751,
+            "ordinal_rmse": 0.828416869579514,
+            "standardized_rmse": 1.0558418094132738
+          },
+          "forecast_weighted_standardized_mae": 0.871490775279251,
+          "forecast_weighted_standardized_rmse": 1.0325947605922827,
+          "patient_balanced_standardized_mae": 0.8933833357428321,
+          "patient_balanced_standardized_rmse": 1.0631990091607144
+        }
+      },
+      "n_eligible_forecasts": 545,
+      "n_eligible_patients": 168,
+      "n_train_patients": 780,
+      "n_validation_patients": 194,
+      "outer_fold": 2,
+      "repeat_seed": 2027,
+      "split_fingerprint": "d917d4eb569f57cfd919f1fedf3e701b8b7508cc5d685d43d2959101a3d2d5ec",
+      "support_by_channel": {
+        "ECOG": 153,
+        "SCORE1": 75,
+        "SCORE2": 80,
+        "SCORE3": 80,
+        "SCORE4": 79,
+        "SCORE5": 78
+      }
+    },
+    {
+      "best_fixed_simple_comparator": "last_available_earlier_measurement",
+      "best_fixed_simple_rmse": 0.6941722593800197,
+      "fit_converged": true,
+      "isolation_checks": {
+        "all_posterior_days_strictly_before_target_day": true,
+        "heldout_observations_excluded_from_posterior": true,
+        "no_observations_after_day_99": true,
+        "target_observation_not_present_in_earlier_rows": true,
+        "validation_used_only_for_forecast_not_fit": true
+      },
+      "isolation_checks_passed": true,
+      "joint_better_than_best_simple": true,
+      "joint_relative_improvement_vs_best_simple": 0.017107903958877502,
+      "model_fit_diagnostics": {
+        "independent": {
+          "channels": {
+            "ECOG": {
+              "D": [
+                [
+                  0.7511709066785692,
+                  -0.008565753897423005
+                ],
+                [
+                  -0.008565753897423005,
+                  0.06735978595368709
+                ]
+              ],
+              "alpha": 0.02744915382531196,
+              "beta": 0.015597345674963726,
+              "converged": true,
+              "iterations": 30,
+              "loglik": -2627.6588585556656,
+              "observations": 2942,
+              "observed_patients": 720,
+              "sigma2": 0.1553882220963537
+            },
+            "SCORE1": {
+              "D": [
+                [
+                  0.48282427728268035,
+                  -0.005270396320127741
+                ],
+                [
+                  -0.005270396320127741,
+                  0.04971083483557254
+                ]
+              ],
+              "alpha": 0.14651175864338423,
+              "beta": -0.3215866657947249,
+              "converged": true,
+              "iterations": 9,
+              "loglik": -1246.6728367911012,
+              "observations": 904,
+              "observed_patients": 606,
+              "sigma2": 0.5183641092322658
+            },
+            "SCORE2": {
+              "D": [
+                [
+                  0.6267063686625887,
+                  -0.0027638870430119265
+                ],
+                [
+                  -0.0027638870430119265,
+                  0.049445000368745634
+                ]
+              ],
+              "alpha": 0.03630754345533209,
+              "beta": -0.037713108611241886,
+              "converged": true,
+              "iterations": 21,
+              "loglik": -1208.9656777130185,
+              "observations": 924,
+              "observed_patients": 615,
+              "sigma2": 0.2856458354651883
+            },
+            "SCORE3": {
+              "D": [
+                [
+                  0.5771284340872179,
+                  0.0010296828102807497
+                ],
+                [
+                  0.0010296828102807497,
+                  0.04981713140432869
+                ]
+              ],
+              "alpha": -0.036287520452023936,
+              "beta": 0.1049080837119306,
+              "converged": true,
+              "iterations": 17,
+              "loglik": -1235.4409499378078,
+              "observations": 923,
+              "observed_patients": 614,
+              "sigma2": 0.3591644414658078
+            },
+            "SCORE4": {
+              "D": [
+                [
+                  0.518298700911781,
+                  0.006370830196101396
+                ],
+                [
+                  0.006370830196101396,
+                  0.050651446604981276
+                ]
+              ],
+              "alpha": -0.18778669951756685,
+              "beta": 0.45919011636067353,
+              "converged": true,
+              "iterations": 13,
+              "loglik": -1224.6069705549337,
+              "observations": 918,
+              "observed_patients": 614,
+              "sigma2": 0.3991166448184534
+            },
+            "SCORE5": {
+              "D": [
+                [
+                  0.5367590010910345,
+                  0.0004123801262184314
+                ],
+                [
+                  0.0004123801262184314,
+                  0.04990957597296185
+                ]
+              ],
+              "alpha": -0.013363884218243569,
+              "beta": 0.004899679020350013,
+              "converged": true,
+              "iterations": 12,
+              "loglik": -1241.3941849267067,
+              "observations": 914,
+              "observed_patients": 612,
+              "sigma2": 0.4225182923814905
+            }
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "loglik_tolerance": 1e-05,
+          "model": "independent_empirical_bayes_per_channel",
+          "training_patients": 782
+        },
+        "joint": {
+          "D": [
+            [
+              0.5135924021279628,
+              -0.007833470433193986
+            ],
+            [
+              -0.007833470433193986,
+              0.05993914458504584
+            ]
+          ],
+          "alpha": {
+            "ECOG": 0.021268517545832442,
+            "SCORE1": 0.1633703432111267,
+            "SCORE2": 0.03901979034015288,
+            "SCORE3": -0.03441055784164536,
+            "SCORE4": -0.17767461940694657,
+            "SCORE5": 0.014497366519765046
+          },
+          "beta": {
+            "ECOG": 0.008324860335662371,
+            "SCORE1": -0.2651747321232875,
+            "SCORE2": 0.008729645951315123,
+            "SCORE3": 0.17833108128704395,
+            "SCORE4": 0.5112967820904868,
+            "SCORE5": 0.07213115484932603
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "iterations": 16,
+          "loglik": -9326.035688976535,
+          "loglik_tolerance": 1e-05,
+          "model": "joint_shared_latent_empirical_bayes",
+          "n_observations": 7525,
+          "observed_training_patients": 768,
+          "sigma2": {
+            "ECOG": 0.37309089979403326,
+            "SCORE1": 0.6221813813758637,
+            "SCORE2": 0.4908888434771297,
+            "SCORE3": 0.5854112768459651,
+            "SCORE4": 0.793797841727415,
+            "SCORE5": 1.0634600835062233
+          },
+          "training_patients": 782
+        },
+        "population_trend": {
+          "ECOG": {
+            "alpha": -0.007334493107291438,
+            "beta": 0.019387312418375355,
+            "n_observations": 2942
+          },
+          "SCORE1": {
+            "alpha": 0.14356933689009735,
+            "beta": -0.33172956843818324,
+            "n_observations": 904
+          },
+          "SCORE2": {
+            "alpha": 0.02460262222990329,
+            "beta": -0.05717859428614435,
+            "n_observations": 924
+          },
+          "SCORE3": {
+            "alpha": -0.0481241728194472,
+            "beta": 0.11175203404631845,
+            "n_observations": 923
+          },
+          "SCORE4": {
+            "alpha": -0.1930907034256671,
+            "beta": 0.44893625594749076,
+            "n_observations": 918
+          },
+          "SCORE5": {
+            "alpha": -0.005916549351003209,
+            "beta": 0.013731529818787015,
+            "n_observations": 914
+          }
+        }
+      },
+      "models": {
+        "independent_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.25281490597424233,
+              "n_forecasts": 159,
+              "n_patients": 159,
+              "patient_balanced_rmse": 0.48522064865319403,
+              "rmse": 0.48522064865319403
+            },
+            "SCORE1": {
+              "mae": 0.5785453991260404,
+              "n_forecasts": 74,
+              "n_patients": 74,
+              "patient_balanced_rmse": 0.717556808238663,
+              "rmse": 0.717556808238663
+            },
+            "SCORE2": {
+              "mae": 0.5940701257282975,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.7618795966095617,
+              "rmse": 0.7618795966095617
+            },
+            "SCORE3": {
+              "mae": 0.5804521729210821,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.7500651839913989,
+              "rmse": 0.7500651839913989
+            },
+            "SCORE4": {
+              "mae": 0.6112269844144643,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.7340186196348101,
+              "rmse": 0.7340186196348101
+            },
+            "SCORE5": {
+              "mae": 0.702131368759176,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.8882549932820498,
+              "rmse": 0.8882549932820498
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.1653287626921021,
+            "clipped_continuous_rmse": 0.3173109163217811,
+            "exact_match_fraction": 0.8805031446540881,
+            "n_forecasts": 159,
+            "n_patients": 159,
+            "ordinal_mae": 0.11949685534591195,
+            "ordinal_rmse": 0.34568317191600745,
+            "standardized_rmse": 0.48522064865319403
+          },
+          "forecast_weighted_standardized_mae": 0.5071355430533825,
+          "forecast_weighted_standardized_rmse": 0.70056236701745,
+          "patient_balanced_standardized_mae": 0.3886390033590922,
+          "patient_balanced_standardized_rmse": 0.6134875892134546
+        },
+        "joint_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.43373648726893405,
+              "n_forecasts": 159,
+              "n_patients": 159,
+              "patient_balanced_rmse": 0.5977812351580112,
+              "rmse": 0.5977812351580112
+            },
+            "SCORE1": {
+              "mae": 0.5917194830332277,
+              "n_forecasts": 74,
+              "n_patients": 74,
+              "patient_balanced_rmse": 0.7526595800431222,
+              "rmse": 0.7526595800431222
+            },
+            "SCORE2": {
+              "mae": 0.6685021350543705,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.8407203868766961,
+              "rmse": 0.8407203868766961
+            },
+            "SCORE3": {
+              "mae": 0.6485869245408163,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.7939297682079007,
+              "rmse": 0.7939297682079007
+            },
+            "SCORE4": {
+              "mae": 0.6174140073350438,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.7581867136675696,
+              "rmse": 0.7581867136675696
+            },
+            "SCORE5": {
+              "mae": 0.7789545783649986,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 0.979110643995795,
+              "rmse": 0.979110643995795
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.28099413270633944,
+            "clipped_continuous_rmse": 0.3905883216056203,
+            "exact_match_fraction": 0.8176100628930818,
+            "n_forecasts": 159,
+            "n_patients": 159,
+            "ordinal_mae": 0.18238993710691823,
+            "ordinal_rmse": 0.4270713489651562,
+            "standardized_rmse": 0.5977812351580112
+          },
+          "forecast_weighted_standardized_mae": 0.5941836762009233,
+          "forecast_weighted_standardized_rmse": 0.7684267169432527,
+          "patient_balanced_standardized_mae": 0.5005224971110381,
+          "patient_balanced_standardized_rmse": 0.6822964270356293
+        },
+        "last_available_earlier_measurement": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.1731129836531323,
+              "n_forecasts": 159,
+              "n_patients": 159,
+              "patient_balanced_rmse": 0.5423388258262389,
+              "rmse": 0.5423388258262389
+            },
+            "SCORE1": {
+              "mae": 0.6320848486892435,
+              "n_forecasts": 74,
+              "n_patients": 74,
+              "patient_balanced_rmse": 0.8075956261234173,
+              "rmse": 0.8075956261234173
+            },
+            "SCORE2": {
+              "mae": 0.632601557184418,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.8458465273844088,
+              "rmse": 0.8458465273844088
+            },
+            "SCORE3": {
+              "mae": 0.5955355047651747,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.8322338917956701,
+              "rmse": 0.8322338917956701
+            },
+            "SCORE4": {
+              "mae": 0.6104196165826395,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.8041544530206355,
+              "rmse": 0.8041544530206355
+            },
+            "SCORE5": {
+              "mae": 0.800728057887499,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 1.0169636457750733,
+              "rmse": 1.0169636457750733
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.11320754716981132,
+            "clipped_continuous_rmse": 0.3546634510659543,
+            "exact_match_fraction": 0.8930817610062893,
+            "n_forecasts": 159,
+            "n_patients": 159,
+            "ordinal_mae": 0.11320754716981132,
+            "ordinal_rmse": 0.3546634510659543,
+            "standardized_rmse": 0.5423388258262389
+          },
+          "forecast_weighted_standardized_mae": 0.5124132219346743,
+          "forecast_weighted_standardized_rmse": 0.7840298217329866,
+          "patient_balanced_standardized_mae": 0.3597478473940649,
+          "patient_balanced_standardized_rmse": 0.6941722593800197
+        },
+        "population_trend": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.9243687773487285,
+              "n_forecasts": 159,
+              "n_patients": 159,
+              "patient_balanced_rmse": 1.058611338522684,
+              "rmse": 1.058611338522684
+            },
+            "SCORE1": {
+              "mae": 0.741698892141851,
+              "n_forecasts": 74,
+              "n_patients": 74,
+              "patient_balanced_rmse": 0.8975473338233202,
+              "rmse": 0.8975473338233202
+            },
+            "SCORE2": {
+              "mae": 0.8202214116552711,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.9774578987268226,
+              "rmse": 0.9774578987268226
+            },
+            "SCORE3": {
+              "mae": 0.7771331076151913,
+              "n_forecasts": 75,
+              "n_patients": 75,
+              "patient_balanced_rmse": 0.9350983674330634,
+              "rmse": 0.9350983674330634
+            },
+            "SCORE4": {
+              "mae": 0.6668677889284818,
+              "n_forecasts": 78,
+              "n_patients": 78,
+              "patient_balanced_rmse": 0.7801390268001321,
+              "rmse": 0.7801390268001321
+            },
+            "SCORE5": {
+              "mae": 0.8256970480423544,
+              "n_forecasts": 77,
+              "n_patients": 77,
+              "patient_balanced_rmse": 1.0221654813174155,
+              "rmse": 1.0221654813174155
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.6044926253116056,
+            "clipped_continuous_rmse": 0.6922807897553989,
+            "exact_match_fraction": 0.3333333333333333,
+            "n_forecasts": 159,
+            "n_patients": 159,
+            "ordinal_mae": 0.6855345911949685,
+            "ordinal_rmse": 0.8504530793944909,
+            "standardized_rmse": 1.058611338522684
+          },
+          "forecast_weighted_standardized_mae": 0.8127440572451902,
+          "forecast_weighted_standardized_rmse": 0.9668859946444335,
+          "patient_balanced_standardized_mae": 0.8945803073027213,
+          "patient_balanced_standardized_rmse": 1.0704066172015978
+        }
+      },
+      "n_eligible_forecasts": 538,
+      "n_eligible_patients": 171,
+      "n_train_patients": 782,
+      "n_validation_patients": 192,
+      "outer_fold": 3,
+      "repeat_seed": 2027,
+      "split_fingerprint": "f22a65b406ff2bb0dcbbaf749430c03dfd01cd0854319a07b5b3970c4edc291c",
+      "support_by_channel": {
+        "ECOG": 159,
+        "SCORE1": 74,
+        "SCORE2": 75,
+        "SCORE3": 75,
+        "SCORE4": 78,
+        "SCORE5": 77
+      }
+    },
+    {
+      "best_fixed_simple_comparator": "last_available_earlier_measurement",
+      "best_fixed_simple_rmse": 0.6461603270978921,
+      "fit_converged": true,
+      "isolation_checks": {
+        "all_posterior_days_strictly_before_target_day": true,
+        "heldout_observations_excluded_from_posterior": true,
+        "no_observations_after_day_99": true,
+        "target_observation_not_present_in_earlier_rows": true,
+        "validation_used_only_for_forecast_not_fit": true
+      },
+      "isolation_checks_passed": true,
+      "joint_better_than_best_simple": false,
+      "joint_relative_improvement_vs_best_simple": -0.07344973683402316,
+      "model_fit_diagnostics": {
+        "independent": {
+          "channels": {
+            "ECOG": {
+              "D": [
+                [
+                  0.7327346883612051,
+                  -1.0734619674455797e-05
+                ],
+                [
+                  -1.0734619674455797e-05,
+                  0.06318794843107908
+                ]
+              ],
+              "alpha": 0.025625097264162754,
+              "beta": 0.025575691023150608,
+              "converged": true,
+              "iterations": 24,
+              "loglik": -2661.4466864525275,
+              "observations": 2904,
+              "observed_patients": 714,
+              "sigma2": 0.16755098433662058
+            },
+            "SCORE1": {
+              "D": [
+                [
+                  0.485929603587644,
+                  -0.00559440664853623
+                ],
+                [
+                  -0.00559440664853623,
+                  0.049679133880000455
+                ]
+              ],
+              "alpha": 0.15921378835945293,
+              "beta": -0.3337027579252929,
+              "converged": true,
+              "iterations": 8,
+              "loglik": -1255.513810377633,
+              "observations": 915,
+              "observed_patients": 609,
+              "sigma2": 0.5039922309151967
+            },
+            "SCORE2": {
+              "D": [
+                [
+                  0.6131565230816787,
+                  -0.0035520389222695593
+                ],
+                [
+                  -0.0035520389222695593,
+                  0.049489344149847625
+                ]
+              ],
+              "alpha": 0.04611779805121015,
+              "beta": -0.045457716194296054,
+              "converged": true,
+              "iterations": 20,
+              "loglik": -1227.720757523376,
+              "observations": 933,
+              "observed_patients": 617,
+              "sigma2": 0.30593497493725996
+            },
+            "SCORE3": {
+              "D": [
+                [
+                  0.5684412512880934,
+                  -0.00016895948318406025
+                ],
+                [
+                  -0.00016895948318406025,
+                  0.04980250342333694
+                ]
+              ],
+              "alpha": -0.009262328429146382,
+              "beta": 0.04992338460722937,
+              "converged": true,
+              "iterations": 16,
+              "loglik": -1254.1669850669055,
+              "observations": 932,
+              "observed_patients": 616,
+              "sigma2": 0.3781961781759278
+            },
+            "SCORE4": {
+              "D": [
+                [
+                  0.5304953475766866,
+                  0.0038550899016239065
+                ],
+                [
+                  0.0038550899016239065,
+                  0.05027175697931758
+                ]
+              ],
+              "alpha": -0.1555471041113841,
+              "beta": 0.3923583138135992,
+              "converged": true,
+              "iterations": 13,
+              "loglik": -1252.7831107433788,
+              "observations": 931,
+              "observed_patients": 616,
+              "sigma2": 0.4085172363800396
+            },
+            "SCORE5": {
+              "D": [
+                [
+                  0.5240833969837307,
+                  -0.0006573006767889303
+                ],
+                [
+                  -0.0006573006767889303,
+                  0.04984896871525539
+                ]
+              ],
+              "alpha": -0.00013640600857447682,
+              "beta": -0.027374429610117764,
+              "converged": true,
+              "iterations": 10,
+              "loglik": -1261.4627014605355,
+              "observations": 925,
+              "observed_patients": 613,
+              "sigma2": 0.4460368163941008
+            }
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "loglik_tolerance": 1e-05,
+          "model": "independent_empirical_bayes_per_channel",
+          "training_patients": 782
+        },
+        "joint": {
+          "D": [
+            [
+              0.518201989031986,
+              -0.005330664734658297
+            ],
+            [
+              -0.005330664734658297,
+              0.06138698242946323
+            ]
+          ],
+          "alpha": {
+            "ECOG": 0.012725823462566288,
+            "SCORE1": 0.2052349765917405,
+            "SCORE2": 0.06779249427799212,
+            "SCORE3": 0.019222099433327238,
+            "SCORE4": -0.13039369939170906,
+            "SCORE5": 0.051201115144317876
+          },
+          "beta": {
+            "ECOG": 0.0334032944392932,
+            "SCORE1": -0.302733410798264,
+            "SCORE2": -0.006643010580665448,
+            "SCORE3": 0.10185941875171864,
+            "SCORE4": 0.4422410944642101,
+            "SCORE5": 0.04452111559357113
+          },
+          "converged": true,
+          "convergence_tolerance": 0.001,
+          "em_max_iterations": 300,
+          "iterations": 14,
+          "loglik": -9332.924999187817,
+          "loglik_tolerance": 1e-05,
+          "model": "joint_shared_latent_empirical_bayes",
+          "n_observations": 7540,
+          "observed_training_patients": 762,
+          "sigma2": {
+            "ECOG": 0.38555490489559124,
+            "SCORE1": 0.6079579753430661,
+            "SCORE2": 0.48875428243087515,
+            "SCORE3": 0.5650625557650626,
+            "SCORE4": 0.7687585504184801,
+            "SCORE5": 0.9876214265211327
+          },
+          "training_patients": 782
+        },
+        "population_trend": {
+          "ECOG": {
+            "alpha": -0.010387838918909759,
+            "beta": 0.027653963533445798,
+            "n_observations": 2904
+          },
+          "SCORE1": {
+            "alpha": 0.16991299603537444,
+            "beta": -0.3801232062894075,
+            "n_observations": 915
+          },
+          "SCORE2": {
+            "alpha": 0.03782378459737123,
+            "beta": -0.08513047374218179,
+            "n_observations": 933
+          },
+          "SCORE3": {
+            "alpha": -0.010127964158453205,
+            "beta": 0.022776255745257355,
+            "n_observations": 932
+          },
+          "SCORE4": {
+            "alpha": -0.1663970323908619,
+            "beta": 0.3754657154364664,
+            "n_observations": 931
+          },
+          "SCORE5": {
+            "alpha": 0.006198108104295175,
+            "beta": -0.013929999255162143,
+            "n_observations": 925
+          }
+        }
+      },
+      "models": {
+        "independent_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.2569522404959269,
+              "n_forecasts": 160,
+              "n_patients": 160,
+              "patient_balanced_rmse": 0.5061837533409314,
+              "rmse": 0.5061837533409314
+            },
+            "SCORE1": {
+              "mae": 0.6334497744909904,
+              "n_forecasts": 66,
+              "n_patients": 66,
+              "patient_balanced_rmse": 0.7948943197992691,
+              "rmse": 0.7948943197992691
+            },
+            "SCORE2": {
+              "mae": 0.566196314887678,
+              "n_forecasts": 68,
+              "n_patients": 68,
+              "patient_balanced_rmse": 0.6596618458572092,
+              "rmse": 0.6596618458572092
+            },
+            "SCORE3": {
+              "mae": 0.5475240235152693,
+              "n_forecasts": 68,
+              "n_patients": 68,
+              "patient_balanced_rmse": 0.6859594866965624,
+              "rmse": 0.6859594866965624
+            },
+            "SCORE4": {
+              "mae": 0.8587611513327552,
+              "n_forecasts": 67,
+              "n_patients": 67,
+              "patient_balanced_rmse": 1.0362399824703872,
+              "rmse": 1.0362399824703872
+            },
+            "SCORE5": {
+              "mae": 0.6464444886727113,
+              "n_forecasts": 67,
+              "n_patients": 67,
+              "patient_balanced_rmse": 0.7896907287177851,
+              "rmse": 0.7896907287177851
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.17237372653934444,
+            "clipped_continuous_rmse": 0.33956808358101004,
+            "exact_match_fraction": 0.8625,
+            "n_forecasts": 160,
+            "n_patients": 160,
+            "ordinal_mae": 0.1375,
+            "ordinal_rmse": 0.37080992435478316,
+            "standardized_rmse": 0.5061837533409314
+          },
+          "forecast_weighted_standardized_mae": 0.5231891219506459,
+          "forecast_weighted_standardized_rmse": 0.7212380163064421,
+          "patient_balanced_standardized_mae": 0.3644314078996292,
+          "patient_balanced_standardized_rmse": 0.5904029591010171
+        },
+        "joint_eb": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.42867764124343044,
+              "n_forecasts": 160,
+              "n_patients": 160,
+              "patient_balanced_rmse": 0.5872637567461437,
+              "rmse": 0.5872637567461437
+            },
+            "SCORE1": {
+              "mae": 0.6543076185142208,
+              "n_forecasts": 66,
+              "n_patients": 66,
+              "patient_balanced_rmse": 0.8181096009478592,
+              "rmse": 0.8181096009478592
+            },
+            "SCORE2": {
+              "mae": 0.6035593600217357,
+              "n_forecasts": 68,
+              "n_patients": 68,
+              "patient_balanced_rmse": 0.7158733836501171,
+              "rmse": 0.7158733836501171
+            },
+            "SCORE3": {
+              "mae": 0.7361517910782422,
+              "n_forecasts": 68,
+              "n_patients": 68,
+              "patient_balanced_rmse": 0.9176685017859774,
+              "rmse": 0.9176685017859774
+            },
+            "SCORE4": {
+              "mae": 1.0348034821857384,
+              "n_forecasts": 67,
+              "n_patients": 67,
+              "patient_balanced_rmse": 1.2744368088287452,
+              "rmse": 1.2744368088287452
+            },
+            "SCORE5": {
+              "mae": 0.8117163645259895,
+              "n_forecasts": 67,
+              "n_patients": 67,
+              "patient_balanced_rmse": 1.0272916400650927,
+              "rmse": 1.0272916400650927
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.28581597346395543,
+            "clipped_continuous_rmse": 0.3938293437312863,
+            "exact_match_fraction": 0.85,
+            "n_forecasts": 160,
+            "n_patients": 160,
+            "ordinal_mae": 0.15625,
+            "ordinal_rmse": 0.4107919181288746,
+            "standardized_rmse": 0.5872637567461437
+          },
+          "forecast_weighted_standardized_mae": 0.6584474060995398,
+          "forecast_weighted_standardized_rmse": 0.8648540866159914,
+          "patient_balanced_standardized_mae": 0.4985734855626335,
+          "patient_balanced_standardized_rmse": 0.6936206330758186
+        },
+        "last_available_earlier_measurement": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.1863336757104898,
+              "n_forecasts": 160,
+              "n_patients": 160,
+              "patient_balanced_rmse": 0.5270312226332097,
+              "rmse": 0.5270312226332097
+            },
+            "SCORE1": {
+              "mae": 0.7569652895103142,
+              "n_forecasts": 66,
+              "n_patients": 66,
+              "patient_balanced_rmse": 1.0145148603251675,
+              "rmse": 1.0145148603251675
+            },
+            "SCORE2": {
+              "mae": 0.5661905662333491,
+              "n_forecasts": 68,
+              "n_patients": 68,
+              "patient_balanced_rmse": 0.7048265135598416,
+              "rmse": 0.7048265135598416
+            },
+            "SCORE3": {
+              "mae": 0.5531633076875627,
+              "n_forecasts": 68,
+              "n_patients": 68,
+              "patient_balanced_rmse": 0.6855477741813778,
+              "rmse": 0.6855477741813778
+            },
+            "SCORE4": {
+              "mae": 0.9309336228397352,
+              "n_forecasts": 67,
+              "n_patients": 67,
+              "patient_balanced_rmse": 1.1784661843956452,
+              "rmse": 1.1784661843956452
+            },
+            "SCORE5": {
+              "mae": 0.6767831853139648,
+              "n_forecasts": 67,
+              "n_patients": 67,
+              "patient_balanced_rmse": 0.8507846463446738,
+              "rmse": 0.8507846463446738
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.125,
+            "clipped_continuous_rmse": 0.3535533905932738,
+            "exact_match_fraction": 0.875,
+            "n_forecasts": 160,
+            "n_patients": 160,
+            "ordinal_mae": 0.125,
+            "ordinal_rmse": 0.3535533905932738,
+            "standardized_rmse": 0.5270312226332097
+          },
+          "forecast_weighted_standardized_mae": 0.5314640862787884,
+          "forecast_weighted_standardized_rmse": 0.802788153525986,
+          "patient_balanced_standardized_mae": 0.3302147753897644,
+          "patient_balanced_standardized_rmse": 0.6461603270978921
+        },
+        "population_trend": {
+          "channel_metrics": {
+            "ECOG": {
+              "mae": 0.8503794125220623,
+              "n_forecasts": 160,
+              "n_patients": 160,
+              "patient_balanced_rmse": 0.9396876653215824,
+              "rmse": 0.9396876653215824
+            },
+            "SCORE1": {
+              "mae": 0.813253832653532,
+              "n_forecasts": 66,
+              "n_patients": 66,
+              "patient_balanced_rmse": 0.942517807070962,
+              "rmse": 0.942517807070962
+            },
+            "SCORE2": {
+              "mae": 0.7941818343683242,
+              "n_forecasts": 68,
+              "n_patients": 68,
+              "patient_balanced_rmse": 0.9588869812300939,
+              "rmse": 0.9588869812300939
+            },
+            "SCORE3": {
+              "mae": 0.7674489746215682,
+              "n_forecasts": 68,
+              "n_patients": 68,
+              "patient_balanced_rmse": 0.9476082636782087,
+              "rmse": 0.9476082636782087
+            },
+            "SCORE4": {
+              "mae": 1.002770353751583,
+              "n_forecasts": 67,
+              "n_patients": 67,
+              "patient_balanced_rmse": 1.2174253589487547,
+              "rmse": 1.2174253589487547
+            },
+            "SCORE5": {
+              "mae": 0.7847081466549172,
+              "n_forecasts": 67,
+              "n_patients": 67,
+              "patient_balanced_rmse": 0.9764425491849382,
+              "rmse": 0.9764425491849382
+            }
+          },
+          "ecog_ordinal_metrics": {
+            "clipped_continuous_mae": 0.5704681462432702,
+            "clipped_continuous_rmse": 0.6303796547635283,
+            "exact_match_fraction": 0.41875,
+            "n_forecasts": 160,
+            "n_patients": 160,
+            "ordinal_mae": 0.5875,
+            "ordinal_rmse": 0.7745966692414834,
+            "standardized_rmse": 0.9396876653215824
+          },
+          "forecast_weighted_standardized_mae": 0.8380794626959905,
+          "forecast_weighted_standardized_rmse": 0.9905605529382103,
+          "patient_balanced_standardized_mae": 0.8269321943469468,
+          "patient_balanced_standardized_rmse": 0.9340132580436139
+        }
+      },
+      "n_eligible_forecasts": 496,
+      "n_eligible_patients": 172,
+      "n_train_patients": 782,
+      "n_validation_patients": 192,
+      "outer_fold": 4,
+      "repeat_seed": 2027,
+      "split_fingerprint": "35d685484f3995c8afaece24ef7f1d8d97b188e92a0b7d0df55d5ee6ef1bb3b1",
+      "support_by_channel": {
+        "ECOG": 160,
+        "SCORE1": 66,
+        "SCORE2": 68,
+        "SCORE3": 68,
+        "SCORE4": 67,
+        "SCORE5": 67
+      }
+    }
+  ],
+  "holdout_rule": "for each validation patient-channel with >=2 distinct valid observation days in -28..99, withhold the latest distinct-day measurement; forecast strictly earlier observations only; all observations at the held-out day or later across all channels excluded from patient posterior inference",
+  "joint_vs_best_fixed_simple_relative_improvement": -0.0374470424651826,
+  "joint_vs_independent_eb_relative_improvement": -0.12947535901854648,
+  "milestone": "M16",
+  "models_compared": [
+    "population_trend",
+    "last_available_earlier_measurement",
+    "independent_eb",
+    "joint_eb"
+  ],
+  "outcomes_used": false,
+  "patient_balanced_definition": "for each patient compute mean squared/absolute error over that patient's eligible held-out forecasts, average equally across patients, sqrt for RMSE",
+  "pooled": {
+    "models": {
+      "independent_eb": {
+        "all_predictions_finite": true,
+        "channel_metrics": {
+          "ECOG": {
+            "mae": 0.26729257709378273,
+            "n_forecasts": 784,
+            "n_patients": 784,
+            "patient_balanced_rmse": 0.5777853952782495,
+            "rmse": 0.5777853952782495
+          },
+          "SCORE1": {
+            "mae": 0.6679397473181677,
+            "n_forecasts": 369,
+            "n_patients": 369,
+            "patient_balanced_rmse": 0.8275961190792411,
+            "rmse": 0.8275961190792411
+          },
+          "SCORE2": {
+            "mae": 0.5650019779013545,
+            "n_forecasts": 381,
+            "n_patients": 381,
+            "patient_balanced_rmse": 0.6967941593969788,
+            "rmse": 0.6967941593969788
+          },
+          "SCORE3": {
+            "mae": 0.605089084650243,
+            "n_forecasts": 381,
+            "n_patients": 381,
+            "patient_balanced_rmse": 0.763563231077035,
+            "rmse": 0.763563231077035
+          },
+          "SCORE4": {
+            "mae": 0.72918432565905,
+            "n_forecasts": 379,
+            "n_patients": 379,
+            "patient_balanced_rmse": 0.8726989955831013,
+            "rmse": 0.8726989955831013
+          },
+          "SCORE5": {
+            "mae": 0.675934018471144,
+            "n_forecasts": 376,
+            "n_patients": 376,
+            "patient_balanced_rmse": 0.8370765788491058,
+            "rmse": 0.8370765788491058
+          }
+        },
+        "ecog_ordinal_metrics": {
+          "clipped_continuous_mae": 0.1768503103383133,
+          "clipped_continuous_rmse": 0.38270771173322693,
+          "exact_match_fraction": 0.8775510204081632,
+          "n_forecasts": 784,
+          "n_patients": 784,
+          "ordinal_mae": 0.13392857142857142,
+          "ordinal_rmse": 0.4087686836521285,
+          "standardized_rmse": 0.5777853952782495
+        },
+        "forecast_weighted_standardized_mae": 0.5364583866681717,
+        "forecast_weighted_standardized_rmse": 0.7429289483297715,
+        "patient_balanced_standardized_mae": 0.4119999766039593,
+        "patient_balanced_standardized_rmse": 0.685343669399432
+      },
+      "joint_eb": {
+        "all_predictions_finite": true,
+        "channel_metrics": {
+          "ECOG": {
+            "mae": 0.4483002042947616,
+            "n_forecasts": 784,
+            "n_patients": 784,
+            "patient_balanced_rmse": 0.6701791886248871,
+            "rmse": 0.6701791886248871
+          },
+          "SCORE1": {
+            "mae": 0.6863571306164548,
+            "n_forecasts": 369,
+            "n_patients": 369,
+            "patient_balanced_rmse": 0.8509493230032616,
+            "rmse": 0.8509493230032616
+          },
+          "SCORE2": {
+            "mae": 0.6664938968453363,
+            "n_forecasts": 381,
+            "n_patients": 381,
+            "patient_balanced_rmse": 0.8126372381252716,
+            "rmse": 0.8126372381252716
+          },
+          "SCORE3": {
+            "mae": 0.7127629562272056,
+            "n_forecasts": 381,
+            "n_patients": 381,
+            "patient_balanced_rmse": 0.875969371950845,
+            "rmse": 0.875969371950845
+          },
+          "SCORE4": {
+            "mae": 0.8377228856267802,
+            "n_forecasts": 379,
+            "n_patients": 379,
+            "patient_balanced_rmse": 1.0474464277841853,
+            "rmse": 1.0474464277841853
+          },
+          "SCORE5": {
+            "mae": 0.8339591181306224,
+            "n_forecasts": 376,
+            "n_patients": 376,
+            "patient_balanced_rmse": 1.0409073310917056,
+            "rmse": 1.0409073310917056
+          }
+        },
+        "ecog_ordinal_metrics": {
+          "clipped_continuous_mae": 0.2944934344861948,
+          "clipped_continuous_rmse": 0.44312055823514584,
+          "exact_match_fraction": 0.8201530612244898,
+          "n_forecasts": 784,
+          "n_patients": 784,
+          "ordinal_mae": 0.19260204081632654,
+          "ordinal_rmse": 0.4804865731097754,
+          "standardized_rmse": 0.6701791886248871
+        },
+        "forecast_weighted_standardized_mae": 0.6596612750767291,
+        "forecast_weighted_standardized_rmse": 0.8625560031674789,
+        "patient_balanced_standardized_mae": 0.5401911106823322,
+        "patient_balanced_standardized_rmse": 0.7740787870460115
+      },
+      "last_available_earlier_measurement": {
+        "all_predictions_finite": true,
+        "channel_metrics": {
+          "ECOG": {
+            "mae": 0.1790729506867464,
+            "n_forecasts": 784,
+            "n_patients": 784,
+            "patient_balanced_rmse": 0.5930291403448591,
+            "rmse": 0.5930291403448591
+          },
+          "SCORE1": {
+            "mae": 0.7675250555280297,
+            "n_forecasts": 369,
+            "n_patients": 369,
+            "patient_balanced_rmse": 1.0260782629427834,
+            "rmse": 1.0260782629427834
+          },
+          "SCORE2": {
+            "mae": 0.5760544901462553,
+            "n_forecasts": 381,
+            "n_patients": 381,
+            "patient_balanced_rmse": 0.7659589835775076,
+            "rmse": 0.7659589835775076
+          },
+          "SCORE3": {
+            "mae": 0.6288915869179752,
+            "n_forecasts": 381,
+            "n_patients": 381,
+            "patient_balanced_rmse": 0.8320610649306235,
+            "rmse": 0.8320610649306235
+          },
+          "SCORE4": {
+            "mae": 0.77009892615182,
+            "n_forecasts": 379,
+            "n_patients": 379,
+            "patient_balanced_rmse": 0.9932351036490212,
+            "rmse": 0.9932351036490212
+          },
+          "SCORE5": {
+            "mae": 0.7208577540738136,
+            "n_forecasts": 376,
+            "n_patients": 376,
+            "patient_balanced_rmse": 0.9283005903743418,
+            "rmse": 0.9283005903743418
+          }
+        },
+        "ecog_ordinal_metrics": {
+          "clipped_continuous_mae": 0.11862244897959184,
+          "clipped_continuous_rmse": 0.39285714285714285,
+          "exact_match_fraction": 0.8941326530612245,
+          "n_forecasts": 784,
+          "n_patients": 784,
+          "ordinal_mae": 0.11862244897959184,
+          "ordinal_rmse": 0.39285714285714285,
+          "standardized_rmse": 0.5930291403448591
+        },
+        "forecast_weighted_standardized_mae": 0.5414248699374598,
+        "forecast_weighted_standardized_rmse": 0.8322676286456916,
+        "patient_balanced_standardized_mae": 0.37576502536041934,
+        "patient_balanced_standardized_rmse": 0.746138121138834
+      },
+      "population_trend": {
+        "all_predictions_finite": true,
+        "channel_metrics": {
+          "ECOG": {
+            "mae": 0.8910265258205683,
+            "n_forecasts": 784,
+            "n_patients": 784,
+            "patient_balanced_rmse": 1.0227489516798351,
+            "rmse": 1.0227489516798351
+          },
+          "SCORE1": {
+            "mae": 0.7604675027065182,
+            "n_forecasts": 369,
+            "n_patients": 369,
+            "patient_balanced_rmse": 0.9184862524222502,
+            "rmse": 0.9184862524222502
+          },
+          "SCORE2": {
+            "mae": 0.8052429847112846,
+            "n_forecasts": 381,
+            "n_patients": 381,
+            "patient_balanced_rmse": 0.9585002137325639,
+            "rmse": 0.9585002137325639
+          },
+          "SCORE3": {
+            "mae": 0.8027986363797569,
+            "n_forecasts": 381,
+            "n_patients": 381,
+            "patient_balanced_rmse": 0.9683796564345751,
+            "rmse": 0.9683796564345751
+          },
+          "SCORE4": {
+            "mae": 0.8508083220788851,
+            "n_forecasts": 379,
+            "n_patients": 379,
+            "patient_balanced_rmse": 1.0304661270064361,
+            "rmse": 1.0304661270064361
+          },
+          "SCORE5": {
+            "mae": 0.8215785423123212,
+            "n_forecasts": 376,
+            "n_patients": 376,
+            "patient_balanced_rmse": 0.998640290031013,
+            "rmse": 0.998640290031013
+          }
+        },
+        "ecog_ordinal_metrics": {
+          "clipped_continuous_mae": 0.5889513718171209,
+          "clipped_continuous_rmse": 0.6758277908721644,
+          "exact_match_fraction": 0.3979591836734694,
+          "n_forecasts": 784,
+          "n_patients": 784,
+          "ordinal_mae": 0.6198979591836735,
+          "ordinal_rmse": 0.8112726208286105,
+          "standardized_rmse": 1.0227489516798351
+        },
+        "forecast_weighted_standardized_mae": 0.8326633139906546,
+        "forecast_weighted_standardized_rmse": 0.9898574845132819,
+        "patient_balanced_standardized_mae": 0.8707942381385808,
+        "patient_balanced_standardized_rmse": 1.0321697019872431
+      }
+    },
+    "n_eligible_forecasts": 2670,
+    "n_eligible_patients": 850,
+    "patients_by_channel": {
+      "ECOG": 784,
+      "SCORE1": 369,
+      "SCORE2": 381,
+      "SCORE3": 381,
+      "SCORE4": 379,
+      "SCORE5": 376
+    },
+    "support_by_channel": {
+      "ECOG": 784,
+      "SCORE1": 369,
+      "SCORE2": 381,
+      "SCORE3": 381,
+      "SCORE4": 379,
+      "SCORE5": 376
+    }
+  },
+  "primary_aggregate_metric": "patient_balanced_standardized_rmse",
+  "schema_version": "m16-measurement-reconstruction-v1",
+  "stage": "Stage C outcome-independent measurement reconstruction",
+  "starting_checkpoint": "52a93d873d431906fd984bf7f8c963898be373c7",
+  "status": "COMPLETE"
+}
