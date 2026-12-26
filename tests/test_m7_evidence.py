@@ -78,6 +78,7 @@ def test_m7_evidence_files_exist_and_preserve_frozen_integrity() -> None:
         "k02_xgb_aft_ecog.ipynb",
         "k03_three_family_ensemble.ipynb",
         "k04_1_native_runtime_ensemble.ipynb",
+        "k04_1a_native_runtime_ensemble.ipynb",
         "k04_full_data_three_family_ensemble.ipynb",
     ]
     assert not (REPO_ROOT / "submission.csv").exists()
