@@ -1,0 +1,226 @@
+{
+  "config_sha256": "b6be53caf263ea25b6acfd8c68f279d2d494c282a9a00d9af17d22c56046aecf",
+  "date": "2026-12-26",
+  "expected_provenance": "If authorized, M14B must lock its own config SHA-256, candidate panel, sources/cutoffs, split/seed protocol, feature mapping and provenance, checkpoint checksums and aggregate-only reports; await separate Owner authorization.",
+  "implementation_version": "m14a-feasibility-v1",
+  "matched_registry_controls": {
+    "controls": [
+      "REGISTRY_ONLY_REDUCED_LINEAR_SURVIVAL_CONTROL",
+      "REGISTRY_ONLY_REDUCED_TREE_AFT_OR_COX_CONTROL"
+    ],
+    "frozen_reference": "K03 unchanged reference on full accepted representation reported alongside but not substituted for matched reduced-feature controls.",
+    "no_confirmation_or_full_data_refit": true,
+    "registry_data": "Only frozen 974-patient M3 development partition, 15 outer folds (5 x repeat seeds 2027/2028/2029), 3 inner folds; confirmation 172 already consumed/in K04 training and must not be reopened/rescored.",
+    "requirement": "Every external-transfer candidate must be compared with registry-only controls using exactly the same reduced shared representation, folds, preprocessing, estimator family/budget and evaluation metric."
+  },
+  "milestone": "M14A",
+  "optional_auxiliary_sources": {
+    "E11_TDXd_REAL_WORLD_HER2_MBC": {
+      "allowed_use_if_separately_authorized": "Source-specific auxiliary representation/prognostic baseline feature branch only; no survival target, no censoring assumption, no external upload.",
+      "status": "OPTIONAL_CATEGORY_C_ONLY_NOT_PRIMARY_SURVIVAL_TRAINING_UNTIL_OUTCOME_SEMANTICS_CLARIFIED"
+    },
+    "E12_MARIBOR_EHR_RECURRENCE": {
+      "allowed_use_if_separately_authorized": "Representation/prognostic baseline feature context only; no survival target; non-recurrent patients not treated as confirmed lifetime recurrence-free and no fabricated censoring time.",
+      "status": "OPTIONAL_CATEGORY_C_ONLY_AUXILIARY_REPRESENTATION"
+    }
+  },
+  "predeclared_evaluation_and_routes": {
+    "primary_metric": "Official registry Harrell C-index via frozen M3 protocol; external E10 metrics are secondary external-source diagnostics only, never combined with registry metric, never interpreted as competition trial performance.",
+    "stage_a": "License/asset hash gate, schema/temporal/harmonization/leakage verification, E10 source internal CV/site holdout, synthetic fit/censoring smoke tests, deterministic checksum-verified checkpoints, resource probe <10% budget.",
+    "stage_b": "Five frozen repeat-2027 M3 folds: clean registry Harrell C-index vs matched registry-only reduced control; candidate must meet clean route (>=+0.001 and >=4/5 nonnegative folds) with robustness/schedule guardrails, or robustness route (worst frozen >=+0.005 with clean >=-0.002 and schedule guardrails). No candidate passes => close negative.",
+    "stage_c": "All 15 frozen M3 folds only for Stage B-qualified candidates; paired patient-level stratified bootstrap B=2000 seed=3201 fixed OOF common weights; Route A clean >=+0.003 with robustness guardrails or Route B worst frozen >=+0.005 with clean/schedule guardrails; no automatic promotion.",
+    "stopping": "Close branch on negative results; no extra weight/hyperparameter/feature search; no automatic promotion, deployment, notebook or submission.",
+    "stress_scenarios": "All 13 frozen robustness + 7 accepted schedule stresses plus source-specific sensitivity to E10 cutoff (20250530/20240330) and missingness; no outcome-driven selection."
+  },
+  "primary_external_source": {
+    "dataset_id": "E10_PHILA_PYROTINIB_HER2_MBC",
+    "landmark_origin": "TRTSDT treatment start; landmark Day 99; primary landmark cohort n=531; documented progression events=399 primary 20250530 (375 sensitivity 20240330).",
+    "predeclared_primary_cutoff": "20250530",
+    "predeclared_sensitivity_cutoff": "20240330",
+    "primary_endpoint": "Documented investigator-assessed progression event; death without progression tracked separately and censored for documented-progression endpoint; never recode death as progression.",
+    "secondary_auxiliary_endpoints": [
+      "composite PFS including death (original PFS semantics retained separately)",
+      "overall survival (original semantics retained separately)"
+    ],
+    "source_level_holdout_statement": "E10 is a source-level external dataset separate from the registry; no patient-level linkage or cross-source matching. Registry evaluation uses only frozen M3 development partitions; E10 validation folds never overlap or inform registry folds.",
+    "source_only_internal_validation": "Predeclare 5-fold patient-level stratified internal CV of E10 (seed 4201; strata event status x observed progression time bins) plus deterministic site-grouped holdout (20% of SITEID sites by fixed hashed site key) for external-source model selection and source-level generalization; no registry outcomes used for source model fitting/selection.",
+    "source_specific_features_and_semantics": "Preserve E10 trial treatment arm (pyrotinib vs placebo plus trastuzumab/docetaxel), HER2-positive MBC population, investigator PFS censoring rules, and treatment-specific toxicity separately; do not pool with registry treatment or E11/E12."
+  },
+  "proposal_scope": "Bounded future M14B experimental proposal only; no training, fine-tuning, evaluation, notebook generation, submission, confirmation access or full-data refit authorized in M14A.",
+  "proposal_status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "proposed_experiments": [
+    {
+      "description": "Fit E10-only prognostic model on documented-progression endpoint using M14B_SHARED_REDUCED_CLINICAL_V1 with predeclared source internal CV and site holdout; report E10 c-index separately; transfer its out-of-fold/source-model score as one auxiliary feature into registry-trained survival model with matched registry-only control.",
+      "experiment_id": "M14B_OPTION_1_EXTERNAL_SOURCE_ONLY_PROGNOSTIC",
+      "external_training_validation": "E10 internal folds/site holdout only; no registry outcomes used; score frozen before registry transfer.",
+      "option": 1,
+      "registry_evaluation": "Frozen 974/15-fold M3 protocol only.",
+      "required_controls": [
+        "REGISTRY_ONLY_REDUCED_LINEAR_SURVIVAL_CONTROL",
+        "REGISTRY_ONLY_REDUCED_TREE_AFT_OR_COX_CONTROL"
+      ]
+    },
+    {
+      "description": "Use E10-trained prognostic score (fitted on external training split only) as a single auxiliary feature in registry-trained survival models using the same reduced representation; test whether external prognosis improves registry discrimination and robustness.",
+      "experiment_id": "M14B_OPTION_2_TRANSFER_SCORE_AUX_FEATURE",
+      "external_training_validation": "E10 source training folds only; score frozen; no registry labels in score fitting.",
+      "option": 2,
+      "registry_evaluation": "Frozen 974/15-fold M3 protocol only; compare with matched reduced registry-only controls.",
+      "required_controls": [
+        "REGISTRY_ONLY_REDUCED_LINEAR_SURVIVAL_CONTROL",
+        "REGISTRY_ONLY_REDUCED_TREE_AFT_OR_COX_CONTROL"
+      ]
+    },
+    {
+      "description": "Estimate external source coefficients/prior from E10 shared features (mapped to common scale) and use weak prior-centered regularization penalty centered at external prior, with registry-specific adaptation; compare against matched zero-centered/stronger regularization registry control.",
+      "experiment_id": "M14B_OPTION_3_PRIOR_CENTERED_REGULARIZATION",
+      "external_training_validation": "E10 internal validation only for prior estimation; no registry validation outcomes in prior fitting.",
+      "option": 3,
+      "registry_evaluation": "Frozen 974/15-fold M3 protocol only; sensitivity to prior weight predeclared.",
+      "required_controls": [
+        "REGISTRY_ONLY_REDUCED_LINEAR_SURVIVAL_CONTROL",
+        "REGISTRY_ONLY_REDUCED_TREE_AFT_OR_COX_CONTROL"
+      ]
+    },
+    {
+      "description": "Train shared clinical representation or shared base model with separate outcome heads: registry documented-progression head plus E10 documented-progression head (and optional E10 composite PFS/OS heads as distinct tasks); preserve separate treatment/outcome semantics and do not pool labels.",
+      "experiment_id": "M14B_OPTION_4_SHARED_REPRESENTATION_SEPARATE_OUTCOME_HEADS",
+      "external_training_validation": "Source-specific E10 internal validation for source head; registry folds only train/evaluate registry head; no cross-source patient matching.",
+      "option": 4,
+      "registry_evaluation": "Frozen 974/15-fold M3 protocol only; compare to matched registry-only reduced controls.",
+      "required_controls": [
+        "REGISTRY_ONLY_REDUCED_LINEAR_SURVIVAL_CONTROL",
+        "REGISTRY_ONLY_REDUCED_TREE_AFT_OR_COX_CONTROL"
+      ]
+    },
+    {
+      "description": "Pretrain an auxiliary prognostic representation/model on E10 shared features (and optionally E11/E12 representation-only auxiliary tasks only if separately approved) without competition labels, then perform registry-only survival adaptation on frozen M3 outer-training partitions; compare to same architecture trained from scratch without external pretraining and to matched reduced controls.",
+      "experiment_id": "M14B_OPTION_5_EXTERNAL_AUXILIARY_PRETRAINING_ADAPTATION",
+      "external_training_validation": "External source-level training/validation only; pretraining frozen before registry adaptation; no confirmation.",
+      "option": 5,
+      "registry_evaluation": "Frozen 974/15-fold M3 protocol only; no external performance claim.",
+      "required_controls": [
+        "REGISTRY_ONLY_REDUCED_LINEAR_SURVIVAL_CONTROL",
+        "REGISTRY_ONLY_REDUCED_TREE_AFT_OR_COX_CONTROL",
+        "SAME_ARCHITECTURE_NO_EXTERNAL_PRETRAINING_CONTROL"
+      ]
+    }
+  ],
+  "recommended_stop_condition_reference": "M14A_DIRECT_TRANSFER_FEASIBLE",
+  "required_authorization": "Architect review and separate Owner milestone authorization before any M14B execution.",
+  "resource_plan": {
+    "checkpointing": "checksum-verified resumable per-fold checkpoints under ignored private storage",
+    "cpu_only": true,
+    "hard_memory_ceiling_gib": 10.0,
+    "initial_wall_budget_seconds": 7200,
+    "max_total_compute_threads": 4,
+    "max_workers": 1,
+    "memory_target_gib": 2.0,
+    "no_gpu": true,
+    "no_kaggle_install_dependencies": true,
+    "no_new_dependencies": true
+  },
+  "safety_and_compliance_gates": {
+    "external_performance_never_claimed_as_competition_trial_performance": true,
+    "no_confirmation_partition_reopening": true,
+    "no_external_raw_data_committed_or_uploaded": true,
+    "no_full_data_refit": true,
+    "no_hidden_test_access": true,
+    "no_masked_code_identity_inference": true,
+    "no_model_training_in_m14a": true,
+    "no_patient_identification_or_cross_source_matching": true,
+    "no_public_leaderboard_optimization": true,
+    "source_treatment_and_outcome_semantics_preserved": true
+  },
+  "schema_version": "m14a-external-feasibility-report-v1",
+  "shared_reduced_representation_v1": {
+    "features": [
+      {
+        "classification": "DOCUMENTED_COARSENED_MATCH",
+        "competition_source": "AGEGROUP ordinal 1-5",
+        "e10_landmark_available": "531/531",
+        "external_e10_mapping": "AGE coarsened to <50/50-<60/60-<70/70-<80/>=80",
+        "name": "age_group"
+      },
+      {
+        "classification": "EXACT_SEMANTIC_MATCH",
+        "competition_source": "ECOG at baseline <=Day0",
+        "e10_landmark_available": "531/531",
+        "external_e10_mapping": "BLECOG",
+        "name": "ecog_baseline"
+      },
+      {
+        "classification": "DOCUMENTED_COARSENED_MATCH",
+        "competition_source": "HISTGRAD 1-4 / unknown",
+        "e10_landmark_available": "301/531 known + 230/531 explicit unknown",
+        "external_e10_mapping": "MHTOPGR I/II/III -> 1/2/3, unknown missing",
+        "name": "histologic_grade_ordinal"
+      },
+      {
+        "classification": "DOCUMENTED_COARSENED_MATCH",
+        "competition_source": "HISTGRAD==99 flag",
+        "e10_landmark_available": "531/531",
+        "external_e10_mapping": "MHTOPGR unknown flag",
+        "name": "histologic_grade_unknown"
+      },
+      {
+        "classification": "DOCUMENTED_COARSENED_MATCH",
+        "competition_source": "STAGEBSL==8 (IV) vs <8 coarsening",
+        "e10_landmark_available": "528/531",
+        "external_e10_mapping": "AJCCDX=='IV' vs non-IV; stage I aggregate caveat",
+        "name": "stage_baseline_iv_binary"
+      },
+      {
+        "classification": "DOCUMENTED_COARSENED_MATCH",
+        "competition_source": "sum METALOC1-6 masked slots",
+        "e10_landmark_available": "531/531",
+        "external_e10_mapping": "VISMN count 0-8; count concept only, no site identity mapping",
+        "name": "metastatic_site_count"
+      },
+      {
+        "classification": "EXACT_SEMANTIC_MATCH",
+        "competition_source": "VS WEIGHT baseline",
+        "e10_landmark_available": "531/531",
+        "external_e10_mapping": "BLWTKG kg",
+        "name": "vs_weight_baseline"
+      },
+      {
+        "classification": "EXACT_SEMANTIC_MATCH",
+        "competition_source": "VS HEIGHT baseline cm",
+        "e10_landmark_available": "531/531",
+        "external_e10_mapping": "BLHTM metres * 100",
+        "name": "vs_height_baseline"
+      },
+      {
+        "classification": "EXACT_SEMANTIC_MATCH",
+        "competition_source": "VS BMI baseline",
+        "e10_landmark_available": "531/531",
+        "external_e10_mapping": "BLBMI kg/m^2",
+        "name": "vs_bmi_baseline"
+      },
+      {
+        "classification": "DOCUMENTED_COARSENED_MATCH",
+        "competition_source": "THERAPY4 prior chemotherapy class",
+        "e10_landmark_available": "531/531 (256 yes/275 no)",
+        "external_e10_mapping": "prior adjuvant/neoadjuvant chemotherapy category from ADCM",
+        "name": "therapy_class_chemotherapy"
+      },
+      {
+        "classification": "DOCUMENTED_COARSENED_MATCH",
+        "competition_source": "PriorMED duration/recency coarsening (optional exploratory)",
+        "e10_landmark_available": "238/531",
+        "external_e10_mapping": "TFIM prior-adjuvant-to-recurrence interval months; 238/531 recorded",
+        "name": "prior_treatment_free_interval_months"
+      }
+    ],
+    "name": "M14B_SHARED_REDUCED_CLINICAL_V1",
+    "not_in_shared_representation": [
+      "named external metastatic sites/receptors cannot map to masked competition METALOC/RECSTATUS slots",
+      "post-Day-99/post-outcome variables, response assessments, progression dates, end-of-study/death/treatment stop fields",
+      "source-specific E10 trial arm, toxicity/AE counts, baseline BSA/target lesion sum (source-specific only if separately declared)",
+      "E11/E12 source-specific baseline variables unless auxiliary branch separately authorized and mapped without masked identity inference"
+    ],
+    "preprocessing": "Fold-local training-only imputation/encoding/scaling fitted on each outer-training partition; never fit on validation/test/confirmation; same preprocessing contract for registry controls and transfer candidates.",
+    "purpose": "Matched representation for all registry controls and external transfer candidates; derived strictly from accepted Novartis manifests and documented coarsened mappings; no masked code identity mapping."
+  }
+}

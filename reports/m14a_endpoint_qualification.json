@@ -1,0 +1,244 @@
+{
+  "config_sha256": "b6be53caf263ea25b6acfd8c68f279d2d494c282a9a00d9af17d22c56046aecf",
+  "date": "2026-12-26",
+  "implementation_version": "m14a-feasibility-v1",
+  "limitations": [
+    "Endpoint qualification is based solely on aggregate feasibility inspection; no predictive model was trained or evaluated.",
+    "External endpoints retain their original treatment/population/measurement semantics and are not competition trial performance or official combined score.",
+    "Do not pool E10/E11/E12 with different cancer subtypes, treatments, progression definitions or censoring mechanisms into one undifferentiated training set."
+  ],
+  "milestone": "M14A",
+  "no_training_or_performance_claim": true,
+  "overall_reason": "E10 satisfies Category A direct landmark survival requirements with 531 landmark patients and 399 documented progression events (primary 20250530) plus 4 exact and multiple coarsened shared predictors; E11/E12 remain Category C auxiliary sources with documented outcome/timing limitations.",
+  "overall_stop_condition": "M14A_DIRECT_TRANSFER_FEASIBLE",
+  "qualification_status": "E10_CATEGORY_A_DIRECT_FEASIBLE_E11_E12_CATEGORY_C_AUXILIARY",
+  "schema_version": "m14a-external-feasibility-report-v1",
+  "sources": {
+    "E10_PHILA_PYROTINIB_HER2_MBC": {
+      "category_A_pass": true,
+      "category_B_pass": true,
+      "category_assignment": "Category A for documented investigator-assessed progression; Category B separately for composite PFS including death (original PFS semantics preserved) and OS.",
+      "composite_pfs_including_death_primary": {
+        "censored": 129,
+        "endpoint_semantics": "PFS includes progression or death from any cause; retained only as distinct auxiliary Category B endpoint and never relabeled as documented progression.",
+        "events": 402
+      },
+      "landmark_counts_primary_20250530": {
+        "all_times_positive": false,
+        "early_censored_count": 28,
+        "early_death_without_progression_count": 3,
+        "early_documented_progression_count": 28,
+        "early_excluded_total": 59,
+        "landmark_arm_counts": {
+          "\u5421\u54af\u66ff\u5c3c + \u66f2\u59a5\u73e0\u5355\u6297 + \u591a\u897f\u4ed6\u8d5b": 270,
+          "\u5b89\u6170\u5242 + \u66f2\u59a5\u73e0\u5355\u6297 + \u591a\u897f\u4ed6\u8d5b": 261
+        },
+        "landmark_composite_pfs_censored": 129,
+        "landmark_composite_pfs_including_death_events": 402,
+        "landmark_day": 99,
+        "landmark_death_without_progression_separate": 3,
+        "landmark_documented_progression_censored_total": 132,
+        "landmark_documented_progression_events": 399,
+        "landmark_max_time_days": 2186.0,
+        "landmark_median_time_days": 444.0,
+        "landmark_min_time_days": 101.0,
+        "landmark_n": 531,
+        "landmark_other_censored": 129,
+        "min_all_time_days": -1.0,
+        "randomized_n": 590,
+        "time_formula": "ADT minus origin date in days plus 1 (inclusive day count matching ADTTE AVAL*30.4375)"
+      },
+      "landmark_counts_sensitivity_20240330": {
+        "all_times_positive": false,
+        "early_censored_count": 28,
+        "early_death_without_progression_count": 3,
+        "early_documented_progression_count": 28,
+        "early_excluded_total": 59,
+        "landmark_arm_counts": {
+          "\u5421\u54af\u66ff\u5c3c + \u66f2\u59a5\u73e0\u5355\u6297 + \u591a\u897f\u4ed6\u8d5b": 270,
+          "\u5b89\u6170\u5242 + \u66f2\u59a5\u73e0\u5355\u6297 + \u591a\u897f\u4ed6\u8d5b": 261
+        },
+        "landmark_composite_pfs_censored": 154,
+        "landmark_composite_pfs_including_death_events": 377,
+        "landmark_day": 99,
+        "landmark_death_without_progression_separate": 2,
+        "landmark_documented_progression_censored_total": 156,
+        "landmark_documented_progression_events": 375,
+        "landmark_max_time_days": 1774.0,
+        "landmark_median_time_days": 444.0,
+        "landmark_min_time_days": 101.0,
+        "landmark_n": 531,
+        "landmark_other_censored": 154,
+        "min_all_time_days": -1.0,
+        "randomized_n": 590,
+        "time_formula": "ADT minus origin date in days plus 1 (inclusive day count matching ADTTE AVAL*30.4375)"
+      },
+      "landmark_waterfall_primary_20250530": [
+        {
+          "excluded": 0,
+          "n": 798,
+          "reason": "all screened/registered rows in ADSL",
+          "step": "ADSL total rows"
+        },
+        {
+          "excluded": 208,
+          "n": 590,
+          "reason": "exclude non-randomized screen failures (FASFL!=Y)",
+          "step": "randomized full analysis set"
+        },
+        {
+          "excluded": 59,
+          "n": 531,
+          "reason": "exclude 28 documented PD, 3 death without progression, 28 censored <=Day99",
+          "step": "treatment-start Day-99 landmark (>99 days)"
+        },
+        {
+          "censored_for_documented_progression": 132,
+          "death_without_progression_separate": 3,
+          "n": 399,
+          "other_censored": 129,
+          "step": "documented progression endpoint events"
+        }
+      ],
+      "limitations": [
+        "Population is HER2-positive MBC receiving pyrotinib/trastuzumab/docetaxel in China, not HR+/HER2- ribociclib-based advanced breast cancer; source shift must be preserved.",
+        "Investigator-assessed PFS includes new anticancer therapy and missing-assessment censoring; documented progression count excludes death without progression (3 at landmark 2025; 2 at 2024).",
+        "No shared longitudinal labs/ECG/QoL/repeat ECOG; core shared predictors are mostly baseline clinical variables plus baseline vitals and prior treatment category.",
+        "TRTSDT differs from randomization by up to 6 days; official ADTTE AVAL anchored at randomization; treatment-start-relative times computed from ADT-TRTSDT+1 and verified exactly.",
+        "External performance cannot be interpreted as competition trial or combined-score performance."
+      ],
+      "os_landmark_counts": {
+        "20240330": {
+          "early_excluded_total": 8,
+          "landmark_censored": 440,
+          "landmark_deaths": 142,
+          "landmark_n": 582,
+          "randomized_events": 146
+        },
+        "20250530": {
+          "early_excluded_total": 8,
+          "landmark_censored": 400,
+          "landmark_deaths": 182,
+          "landmark_n": 582,
+          "randomized_events": 186
+        }
+      },
+      "predeclared_primary_cutoff": "20250530",
+      "predeclared_sensitivity_cutoff": "20240330",
+      "primary_category": "A_direct_landmark_survival_candidate",
+      "primary_cutoff_reason": "20250530 has longer follow-up (45.5 months publication) and more observed documented progression events; 20240330 (final PFS primary article cutoff) retained as locked sensitivity.",
+      "primary_endpoint_definition": "Documented progression event: ADTTE PARAMCD=='PFS', RSEVAL=='INVESTIGATOR', CNSR==0, EVNTDESC=='\u75be\u75c5\u8fdb\u5c55(PD)'; time = ADT - TRTSDT + 1 days (treatment-start origin); landmark eligibility = time > 99 days; death without progression EVNTDESC=='\u65e0\u75be\u75c5\u8fdb\u5c55\u7684\u6b7b\u4ea1' kept separate and censored at death date for documented-progression endpoint; never recoded as progression.",
+      "requirements_assessment": {
+        "documented_progression_separable_from_death": true,
+        "observation_and_progression_free_eligibility_past_day99": true,
+        "pre_landmark_predictor_evidence": "Among 531 landmark patients: age 531/531, baseline ECOG 531/531, baseline weight/height/BMI 531/531 each, baseline stage 528/531, initial stage 517/531 (stage I aggregate caveat), histologic grade known 301/531 plus explicit unknown 230/531, metastatic site count 531/531, prior chemotherapy structured yes/no 531/531, prior-treatment-free interval 238/531; 4 exact + 18 coarsened shared feature rows in mapping matrix.",
+        "sufficient_compatible_pre_landmark_predictors": true,
+        "treatment_origin_note": "Per-patient first dose TRTSDT verified for 590/590; randomization STARTDT=RANDDT all 590; TRTSDT occurs 0-6 days after RANDDT. Landmark min treatment-start time = 101 days. 7 randomized subjects with ADT-TRTSDT+1 <=0 (all censored) excluded before landmark.",
+        "valid_progression_censoring_times": true,
+        "verified_treatment_start_origin": true
+      },
+      "secondary_categories": [
+        "B_auxiliary_survival_candidate"
+      ]
+    },
+    "E11_TDXd_REAL_WORLD_HER2_MBC": {
+      "category_B_condition": "Could be reclassified B if publisher documentation confirms blank status=no progression/censored at last follow-up and resolves one PFS/date inconsistency; still small n=118 and HER2+/HER2-low T-DXd population, not direct transfer.",
+      "category_C_pass": true,
+      "category_assignment": "Category C; conditional Category B only if source clarifies that blank progression status means right-censored at last follow-up; currently not adequately documented for survival endpoint.",
+      "complete_recorded_status_landmark": {
+        "censored_or_nonprogressed": 2,
+        "documented_progression_events": 61,
+        "n": 63
+      },
+      "eligibility_waterfall": [
+        {
+          "excluded": 0,
+          "n": 118,
+          "step": "All patients rows"
+        },
+        {
+          "excluded": 48,
+          "n": 70,
+          "reason": "48 blank progression status values; not assumed censored",
+          "step": "recorded progression status"
+        },
+        {
+          "excluded": 7,
+          "n": 63,
+          "reason": "7 documented progressions <=99 days on PFS time; 2 explicit non-progressors >99 days",
+          "step": "complete-status landmark >99 days"
+        },
+        {
+          "censored": 2,
+          "n": 61,
+          "step": "documented progression events in complete-status landmark"
+        }
+      ],
+      "endpoint_definition_observed": "disease progression(0=NO,1=YES) with PFS(months) and Date of disease progression for 68 documented progression rows; Follow-up time (months) all 118; no documented censoring definition for 48 blank status rows.",
+      "illustrative_if_blank_status_assumed_censored": {
+        "censored_or_nonprogressed": 33,
+        "documented_progression_events": 61,
+        "landmark_n": 94,
+        "status": "UNVERIFIED_ASSUMPTION_NOT_USED_FOR_QUALIFICATION"
+      },
+      "limitations": [
+        "Retrospective single/2-centre Chinese HER2-positive/low T-DXd cohort; 118 patients.",
+        "Progression status missing for 48/118; only 2 explicit non-progressors; 1 date/PFS inconsistency; censoring semantics not documented.",
+        "No death endpoint or separate death/progression distinction; no histologic grade, stage, longitudinal ECOG, labs, QoL.",
+        "Acute treatment-specific AEs recorded as mild/severe text, not CTCAE Grade >=3 counts; named metastatic sites/receptors cannot map to masked competition codes."
+      ],
+      "primary_category": "C_auxiliary_representation_or_prognostic_candidate",
+      "requirements_assessment": {
+        "documented_progression_separable_from_death": "not documented; progression status blank 48/118 and no death separation field",
+        "observation_progression_free_past_day99": "partial/conditional",
+        "primary_reason_not_A": "40.7% missing progression status and ill-defined censoring; complete-status landmark only 63 patients (61 events/2 censored) with one date/PFS inconsistency; inadequate for direct survival qualification.",
+        "sufficient_compatible_pre_landmark_predictors": true,
+        "valid_progression_censoring_times": false,
+        "verified_treatment_start_origin": true
+      },
+      "secondary_categories": []
+    },
+    "E12_MARIBOR_EHR_RECURRENCE": {
+      "category_C_pass": true,
+      "category_assignment": "Category C; not suitable for Category A/B survival endpoint because recurrence time and censoring/last-follow-up times are absent; non-recurrent is not confirmed lifetime non-recurrence.",
+      "eligibility_waterfall": [
+        {
+          "excluded": 0,
+          "n": 2064,
+          "step": "public dataset rows"
+        },
+        {
+          "excluded": 0,
+          "n": 115,
+          "step": "recurrent cohort"
+        },
+        {
+          "excluded": 0,
+          "n": 1949,
+          "step": "non-recurrent cohort (no observed recurrence)"
+        },
+        {
+          "excluded": 2064,
+          "n": 0,
+          "reason": "no recurrence time, last follow-up time or treatment start date exists; only surgery calendar year",
+          "step": "patients with verified survival/progression/censoring time"
+        }
+      ],
+      "limitations": [
+        "Early surgical breast cancer cohort (2014-2025 surgery years) not metastatic advanced-treatment cohort; only calendar year retained; no exact dates or event/censoring time.",
+        "Observed recurrence cohort label (115/2064) is not time-to-recurrence; non-recurrent patients lack confirmed lifetime recurrence-free status and cannot be assigned artificial censoring times.",
+        "Named receptor/treatment variables cannot map to masked competition RECSTATUS/PriorMED codes; no ECOG/vitals/labs.",
+        "Source useful only as auxiliary baseline representation/prognostic feature context, not survival transfer without external time-to-event data."
+      ],
+      "primary_category": "C_auxiliary_representation_or_prognostic_candidate",
+      "requirements_assessment": {
+        "documented_progression_separable_from_death": false,
+        "observation_progression_free_past_day99": false,
+        "sufficient_compatible_pre_landmark_predictors": "partial: baseline pathology variables exist but no ECOG/vitals/treatment history; no survival time",
+        "valid_progression_censoring_times": false,
+        "verified_treatment_start_origin": false
+      },
+      "secondary_categories": []
+    }
+  }
+}
