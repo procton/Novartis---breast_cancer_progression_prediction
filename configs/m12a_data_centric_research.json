@@ -1,0 +1,2022 @@
+{
+  "augmentation_feasibility": {
+    "bounded_m12b_candidate_panel": [
+      {
+        "candidate_id": "REF_K03_CLEAN",
+        "description": "Frozen K03 reconstruction with no augmentation; development reference.",
+        "method": "none",
+        "synthetic_ratio": 0
+      },
+      {
+        "candidate_id": "M12B_CONSTRAINED_1X",
+        "description": "Clinically constrained feature perturbation; 1 synthetic copy per outer-training record; locked K03 architecture and locked preprocessing.",
+        "method": "A",
+        "synthetic_ratio": 1
+      },
+      {
+        "candidate_id": "M12B_CONSTRAINED_3X",
+        "description": "Clinically constrained feature perturbation; 3 synthetic copies per outer-training record.",
+        "method": "A",
+        "synthetic_ratio": 3
+      },
+      {
+        "candidate_id": "M12B_COPULA_1X",
+        "description": "Conditional mixed-copula/empirical synthetic cohort with explicit censoring/event generation; 1 synthetic record per outer-training record; locked K03 architecture.",
+        "method": "C",
+        "synthetic_ratio": 1
+      },
+      {
+        "candidate_id": "M12B_COPULA_3X",
+        "description": "Conditional mixed-copula/empirical synthetic cohort; 3 synthetic records per outer-training record.",
+        "method": "C",
+        "synthetic_ratio": 3
+      },
+      {
+        "candidate_id": "M12B_LOCAL_INTERP_1X",
+        "description": "Survival-aware local covariate interpolation within same-event-status comparable training pairs; 1 synthetic record per outer-training record; no invented event times.",
+        "method": "B",
+        "synthetic_ratio": 1
+      },
+      {
+        "candidate_id": "M12B_MASKED_REPRESENTATION",
+        "description": "Self-supervised masked-feature low-rank/linear representation trained training-only without outcomes, fixed predeclared dimension; evaluated with locked K02 AFT/rank heads; no synthetic patient outcomes.",
+        "method": "D",
+        "synthetic_ratio": 0
+      }
+    ],
+    "bounded_ratio_panel": [
+      0,
+      1,
+      3
+    ],
+    "estimated_implementation_cost_and_resources": {
+      "M12B_compute_estimate": "M7 full 17-candidate 15-fold campaign measured ~713 s wall CPU and K03 15-fold verification ~36 s; an 8-candidate Stage B/C panel with 1x/3x copies and component retraining is estimated at roughly 10-30 minutes CPU wall and <2 GiB process-tree RSS, to be measured and checkpointed in M12B. Estimate, not measured.",
+      "M12B_implementation": "~1-2 engineering days for deterministic fold-local perturbation/copula/interpolation + diagnostics + tests; CPU-only; standard installed packages only.",
+      "M12C_implementation": "external licensing/legal review dominates (unknown weeks); if approved, harmonization/extraction/feature-audit code ~3-5 engineering days and CPU training <1 hour for bounded shared-feature experiments; external data must remain private/ignored and comply with license.",
+      "deep_generative": "not estimated because not authorized/recommended; would require new dependency approval and likely higher CPU/memory and validation cost."
+    },
+    "experiments_executed_in_m12a": false,
+    "explicitly_not_evaluated": [
+      "no augmentation experiments",
+      "no model training/refitting",
+      "no hyperparameter/ratio search",
+      "no external download",
+      "no deep generative implementation",
+      "no confirmation/test access"
+    ],
+    "m12b_screening_and_progression": {
+      "no_search_expansion": "If none of the 7 candidates meets route criteria, close M12B augmentation branch and document negative result; do not expand ratio/depth/search autonomously.",
+      "progression_rule": "Use accepted M9 research routes only as exploratory review gates: Route A (clean delta >= +0.003 with CI/robustness guardrails) or Route B (worst frozen-stress delta >= +0.005 with clean degradation <= -0.002 and schedule/domain consistency). Satisfying a route is not promotion; requires Architect review, independent external validation if an eligible cohort is approved, and separate Owner authorization. No leaderboard optimization.",
+      "stage_b_screen_folds": "frozen repeat-2027 five outer folds only; compare candidates to K03 recomputed on identical folds (accepted K03 same-fold repeat-2027 reference 0.656512461210) and to clean K03",
+      "stage_b_screen_pass_rule": "proceed to 15-fold Stage C only if candidate clean mean C-index on the five 2027 folds improves over K03 same-fold clean reference by >= +0.0010 and at least 4/5 folds are non-negative; all diagnostics must pass; worst-case degradation on any predeclared robustness check in screen must not exceed -0.0030. Screening is exploratory and selection-biased.",
+      "stage_c_eval": "all 15 frozen outer folds, all 13 frozen M6/M7 robustness scenarios, all 7 frozen M8C.4 schedule stresses, 16 pseudo-domain diagnostics, paired patient-level bootstrap B=2000 seed=3201 vs K03 on fixed OOF predictions."
+    },
+    "methods": [
+      {
+        "clinical_constraints": [
+          "ECOG stays integer 0-4 (or documented observed range subset); no invented grade/code levels",
+          "QoL scores remain within 0-100 and documented instrument bounds",
+          "weight/height/BMI/BP/HR/ECG values remain positive/finite within predeclared physiologically valid and training-supported ranges",
+          "ordinal/categorical/masked fields unchanged; no masked-code mapping",
+          "no new visit days, no deletion of records, no change to missingness availability pattern",
+          "event/censoring times and PROGRESSDAY unchanged"
+        ],
+        "cpu_compatible": true,
+        "description": "Within each outer-training partition, generate synthetic training copies by perturbing documented continuous/ordinal clinical measurements within clinically valid ranges and training-derived support, then deterministically recompute engineered features (baseline/latest/change/slopes) so derived temporal relationships remain internally consistent. Never perturb masked codes, categorical identities, visit timing or event/censor labels.",
+        "difference_from_m7": "Adds new plausible measurement values (synthetic copies) rather than removing/masking whole observations or modalities; retains same event status and observation schedule as source training patient.",
+        "implementation_complexity": "low",
+        "method_id": "A",
+        "mitigation": "Fold-local training-only noise/support estimation; modest scale grid predeclared (e.g., 5% or training quantile jitter) but fixed before execution; copy weights normalize per-patient contribution where model supports weights; diagnostics by event status and stress evaluation.",
+        "name": "clinically_constrained_feature_perturbation",
+        "required_packages": [
+          "python_stdlib",
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        "risks": [
+          "perturbation magnitude can smooth away clinical signal or inflate duplicate weights",
+          "ordinal/bounded values require rounding/clipping to valid clinical grid",
+          "small training n means noise scale estimated fold-locally",
+          "synthetic copies are not independent patients"
+        ],
+        "temporal_consistency": "Perturb raw observed measurements per actual visit day using baseline-relative smooth variation, then recompute baseline/latest/change/slope via exact M4/M5 feature formulas so no contradictory baseline/latest relationships are created; never shift dates past Day 99 or fabricate follow-up."
+      },
+      {
+        "clinical_constraints": [
+          "interpolate only documented numeric/ordinal variables in compatible clinical space; round ordinals to observed grid and validate bounds",
+          "do not interpolate categorical/masked codes; require same categorical/missingness availability pattern or keep donor/categorical mode with flag",
+          "respect temporal consistency by interpolating baseline/longitudinal summaries only within same availability pattern then recomputing derived features; remain <=Day 99",
+          "never change censored patient into an event or synthesize event times beyond donor support"
+        ],
+        "cpu_compatible": true,
+        "description": "Create synthetic covariate records by convex interpolation between nearest training patients within the same outer-training fold only when event status/semantics are compatible: event-event pairs require both events observed and comparable ordering; censored-censored pairs preserve censored status and use conservative shorter observed follow-up; never cross event/censored boundaries. Outcomes are copied explicitly as donor labels or censored times, never fabricated progression times; synthetic outcomes are marked synthetic and not treated as observed clinical evidence.",
+        "difference_from_m7": "Creates genuinely new covariate combinations (interpolated) between comparable training patients rather than removing observations; explicitly survival-aware and censoring-aware.",
+        "implementation_complexity": "medium",
+        "method_id": "B",
+        "mitigation": "Restrict to same event status and compatible strata, nearest-neighbor distance cap and distinct-donor rule, clinical constraint checks, synthetic flag, weight normalization; exclude censored/event crossing; validation diagnostics on synthetic vs real outcome/time distributions.",
+        "name": "survival_aware_local_interpolation",
+        "required_packages": [
+          "python_stdlib",
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        "risks": [
+          "can create implausible clinical combinations and near-duplicates",
+          "label copying can overweight donor outcome/time patterns",
+          "small n and sparse minority strata limit valid neighbor pairs",
+          "censored interpolation time interpretation is approximate"
+        ]
+      },
+      {
+        "candidate_generators": [
+          "conditional empirical distribution baseline",
+          "Gaussian copula with rank/quantile marginals and ordinal discretization",
+          "explicit censoring model (training-only censoring hazard/KM) coupled to event-time generation",
+          "conditional survival time model stratified by event status/risk stratum"
+        ],
+        "clinical_constraints": [
+          "same support/bounds/missingness rules as A; categorical probabilities/training support only; no unseen/masked code invention",
+          "event/censor status generated explicitly; censored observations stay censored; event time must respect Day-99 residual time >0 and training support",
+          "preserve documented event fraction within predeclared tolerance or stratify synthetic sampling by event status",
+          "never generate outcome before landmark or future feature information"
+        ],
+        "cpu_compatible": true,
+        "description": "Fit conditional empirical/mixed-variable generators strictly inside each outer-training partition: empirical categorical distributions, Gaussian-copula or latent-threshold mixed copula for correlated numeric/ordinal/binary features with clinical bounds and missingness pattern preservation; conditional survival-time generation via discrete-time hazard or conditional Kaplan-Meier event/censor distributions with an explicit censoring model. All generated survival outcomes flagged synthetic; never claim clinical evidence or use synthetic data as independent validation.",
+        "difference_from_m7": "Statistical generative cohort augmentation rather than deterministic observation removal; creates new synthetic patients and can synthesize survival labels with explicit censoring model, clearly labeled synthetic.",
+        "implementation_complexity": "medium_high",
+        "method_id": "C",
+        "mitigation": "Fit fold-locally; low-dimensional/shared-feature generator first; diagnostics (marginal/correlation, event rate, KM curves, discriminator AUC, nearest-neighbor distance, clinical violation count); report all synthetic limitations; never mix synthetic with validation; consider stratified event ratio.",
+        "name": "statistical_synthetic_cohort_generator",
+        "required_packages": [
+          "python_stdlib",
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        "risks": [
+          "copula/generator can distort complex nonlinear dependencies and censoring",
+          "synthetic event times may look clinically plausible but wrong; survival model calibration/ranking can degrade",
+          "risk of overfitting to generator artifacts and privacy/near-duplicate leakage",
+          "n=974 limits stable fit for high-dimensional mixed distributions"
+        ]
+      },
+      {
+        "clinical_constraints": [
+          "masking only within outer-training partition; no validation/confirmation/test inputs in training or fitting",
+          "no outcomes used in representation fitting; downstream outcome model still fitted only on real training records (optional auxiliary loss)",
+          "no masked code identity mapping or embedding interpretation as clinical codes",
+          "fixed predeclared embedding dimension/regularization and fixed downstream adapters; no hyperparameter search on outer validation"
+        ],
+        "cpu_compatible": true,
+        "description": "Train a fold-local masked-feature reconstruction model (e.g., regularized low-rank/SVD or linear autoencoder implemented in NumPy/SciPy) on outer-training inputs only, using random feature/block masking as self-supervised objective, no outcomes. Use learned low-dimensional embeddings/reconstruction-derived representations as auxiliary features or regularization for fixed downstream survival heads; do not treat reconstructed values as observed clinical measurements or write them back into raw patient data.",
+        "difference_from_m7": "M7 dropped observations/modalities from raw views; D learns compact self-supervised masked-feature representations from real training features without using outcomes or inventing clinical values as measurements.",
+        "implementation_complexity": "medium",
+        "method_id": "D",
+        "mitigation": "Fold-local preprocessing and masking; compare with real-data-only heads under identical folds; acquisition-restricted feature spaces only; no acquisition-proxy enrichment; report both fixed-head and auxiliary-objective variants as predeclared.",
+        "name": "self_supervised_representation_learning_augmentation",
+        "required_packages": [
+          "python_stdlib",
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        "risks": [
+          "small n and high missingness may learn acquisition patterns rather than clinical signal",
+          "representation can leak fold structure if preprocessing not fold-local",
+          "adding features changes model dimensions; comparison must isolate augmentation effect"
+        ]
+      },
+      {
+        "assessment": "NOT RECOMMENDED/INFEASIBLE IN CURRENT CPU-ONLY VERIFIED RUNTIME: dependency/licensing approval absent; CPU training cost substantial relative to 974 patients; mode collapse/small-sample and mixed survival-censoring constraints; weak justification before simple A-D tested. Do not install, implement or include in M12B panel unless A-D fail and Architect approves a separate dependency feasibility assessment.",
+        "cpu_compatible": "conditional_high_cost",
+        "decision": "deferred_not_authorized",
+        "description": "CTGAN, TVAE or tabular diffusion could generate mixed-type records but require deep-learning libraries not present in the verified Kaggle native CPU runtime (Python 3.13.18, numpy 2.1.3, pandas 2.3.3, scipy 1.16.3, xgboost 3.4.1) or the local main environment; install would violate ADR-057/ADR-058 without separate dependency feasibility approval.",
+        "implementation_complexity": "high",
+        "method_id": "E",
+        "name": "deep_generative_alternatives_CTGAN_TVAE_diffusion",
+        "required_packages": [
+          "external_deep_learning_packages_not_in_verified_kaggle_native_cpu_runtime"
+        ]
+      }
+    ],
+    "prior_augmentation_evidence": {
+      "distinction": "M12B methods A-D are NOT repeats of M7 thinning/dropout: method A adds clinically constrained perturbations/recomputed derived features without fabricating missingness removal; method C creates synthetic cohorts via fit-on-training statistical models; method B interpolates covariates between compatible training patients; method D is self-supervised representation learning; M7 only removed/filtered existing observations.",
+      "measured_outcomes": "M7 clean reference K02 AFT ECOG 0.642866; M7_AFT_ECOG_MOD (moderate 4-view weighted stack) clean 0.643278 (+0.000412 vs K02, CI [-0.003598,+0.004415], worst stress 0.638074); M7_AFT_ECOG_STRONG clean 0.640784; XGBoost Cox moderate 0.641443/strong 0.642492; transfer AFT models lower (0.622264/0.616241; worst prior-history-absent -0.0317/-0.0207); pairwise rank transfer moderate/strong 0.631273/0.631240; prior-medication ridge strong 0.633628 with worst prior-history-absent -0.0115. Interpretation: observation-removal augmentation did not materially beat fixed K02 clean and often degraded clean/stress; no promotion.",
+      "source": "M7 domain generalization (configs/m7_domain_generalization.json; reports/m7_candidate_comparison.csv; reports/M7_domain_generalization.md)",
+      "what_was_done": "Deterministic patient-record-level observation removal/filtering only: thin75/thin50 longitudinal row thinning, ECOG dropout/baseline-only/follow-up-only/patient-level availability mix, prior-history table absence, combined availability; no new synthetic measurements/records, no analytic copula/generative survival augmentation, no clinically constrained feature perturbation, no local interpolation, no representation-learning augmentation."
+    },
+    "ratio_panel_notes": {
+      "0": "Clean reference (no augmentation); locked K03 development reference.",
+      "1": "One synthetic record per real outer-training record, generated strictly inside each outer-training partition.",
+      "3": "Three synthetic records per real outer-training record, generated strictly inside each outer-training partition.",
+      "higher_ratios": "5x or greater must not be run unless 3x shows consistent predeclared Stage-C benefit and synthetic-quality diagnostics pass; requires separate Architect approval.",
+      "strata": "Stratify synthetic counts by observed event status within outer-training so synthetic data cannot silently change event fraction; if a conditional survival generator produces its own status, report and verify event fraction/time distribution."
+    },
+    "status": "feasibility_design_only_not_executed",
+    "synthetic_quality_and_privacy_diagnostics": [
+      "fold-local generator fit only; explicit assertion no validation/confirmation/test records in fit or synthetic output",
+      "clinical constraint violation count must be exactly 0 for hard rules (bounds, ordinal grid, positivity, no masked-code mapping, no unsupported categories, Day-99 <=99)",
+      "no synthetic record is an exact duplicate of a real record unless allowed perturbation zero (reject duplicates)",
+      "nearest-neighbor distance distribution real-vs-synthetic and synthetic-vs-real reported; no patient identifier emitted in reports",
+      "event fraction, event-time, censoring-time and Kaplan-Meier comparisons reported for synthetic cohorts; explicit label synthetic",
+      "two-sample discriminator AUC (real vs synthetic, fold-local training diagnostic only) reported; predeclare warning threshold AUC >= 0.80 and require review if >=0.90",
+      "missingness/availability pattern preservation diagnostics; no acquisition-proxy enrichment",
+      "synthetic records never enter validation, inference, normalization ECDF fitting on validation, or test",
+      "if sample weights supported, normalize each real patient aggregate weight = 1.0 across real+synthetic copies; otherwise document unweighted row duplication bias and use accepted replica approach for risk-set objectives"
+    ]
+  },
+  "config_version": "1",
+  "date": "2026-12-26",
+  "decision": {
+    "external_acquisition_authorized_in_m12a": false,
+    "m12b_recommended_next": "bounded CPU-only augmentation feasibility panel (methods A-D, ratios 0/1/3, 7 candidates) pending separate Architect/Owner authorization; no Kaggle notebook/GPU/submission",
+    "m12c_blockers": [
+      "license/competition-use clarity for E01/E02/E04/E05",
+      "exact release pinning and endpoint death-vs-progression harmonization",
+      "private approved data-handling/storage outside repository for any external patient-level data",
+      "written independence/overlap assessment including E01/E02 MSK overlap"
+    ],
+    "ranked_external_dataset_shortlist": [
+      "E01_MSK_CHORD_2024",
+      "E02_GENIE_BPC_BRCA_V1",
+      "E03_FIGSHARE_CDK46_CTDNA",
+      "E04_PROJECT_DATA_SPHERE",
+      "E05_CONTROLLED_TRIAL_IPD_PLATFORMS",
+      "E08_OPAL_REGISTRY",
+      "E06_METABRIC",
+      "E07_TCGA_BRCA",
+      "E09_ZENODO_18517072"
+    ],
+    "recommended_disposition": "Complete M12A audit and await Architect review plus separate Owner authorization for M12B bounded in-competition synthetic/augmentation feasibility. External data acquisition is blocked: no candidate has resolved written clearance for competition/prize use, independence and data-handling. Do not acquire, download, attach or redistribute external patient-level data. M12C external transfer requires written license/clearance and approved data access first.",
+    "shortlist_rationale": "E01 highest scientific value but license/derivatives blocked; E02 second but controlled Synapse/no-redistribution and limited shared features plus possible MSK overlap with E01; E03 only open CC0 but n=45, PFS includes death, endpoint content unverified; E04/E05/E08 restricted/no public IPD; E06/E07 clinically incompatible; E09 rejected unverified.",
+    "stop_condition": "PARTIAL_EXTERNAL_DATA_ELIGIBILITY_UNRESOLVED"
+  },
+  "expected_deliverables": [
+    "configs/m12a_data_centric_research.json",
+    "reports/m12a_existing_data_opportunity_audit.json",
+    "reports/m12a_external_dataset_registry.json",
+    "reports/m12a_external_data_eligibility.csv",
+    "reports/m12a_clinical_harmonization_matrix.csv",
+    "reports/m12a_augmentation_feasibility.json",
+    "reports/m12a_validation_protocol.json",
+    "reports/M12A_data_centric_research_audit.md"
+  ],
+  "external_discovery": {
+    "additional_sources_searched": [
+      "E05 controlled trial IPD platforms",
+      "E06 METABRIC",
+      "E07 TCGA-BRCA",
+      "E08 OPAL registry",
+      "E09 Zenodo unverified record"
+    ],
+    "candidate_priority_sources": [
+      "E01_MSK_CHORD_2024",
+      "E02_GENIE_BPC_BRCA_V1",
+      "E03_FIGSHARE_CDK46_CTDNA",
+      "E04_PROJECT_DATA_SPHERE"
+    ],
+    "scope_note": "Public metadata, data dictionaries, data guides, publications, repository/license pages and API metadata only. No external patient-level files downloaded, no agreements accepted, no account created.",
+    "search_date": "2026-12-26",
+    "search_queries_log": [
+      {
+        "date": "2026-12-26",
+        "outcome": "Verified 25,040 tumors/24,950 patients, 5,368 breast cancers, CC BY-NC-ND 4.0, cBioPortal public; mbc-pfs pins commit c3b2da6168 and reports death recoding to PFS event; exact current release differs. mbc-pfs manuscript reports 2,881 metastatic patients/8,791 lines.",
+        "query": "MSK-CHORD 2024 breast cancer cBioPortal msk_chord_2024 treatment timeline progression license",
+        "source": "web search + cBioPortal API + Nature paper + GitHub mbc-pfs README"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Verified BPC BRCA v1.0-public: 1,130 early-onset breast cancer patients, MSK/DFCI/VICC, treatment intervals, PFS-I/PFS-M/OS, no PROs; complete data Synapse terms with no-redistribution; subset cBioPortal. License/prize use unresolved.",
+        "query": "AACR GENIE BPC Breast Cancer clinical cohort controlled access clinical data endpoints",
+        "source": "web search + AACR GENIE pages + analytic data guide + Synapse access terms"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Verified n=45 evaluable (50 enrolled), one open 44,532-byte Excel file, Figshare CC0 license, article CC BY 4.0; PFS defined as progression or death; separate clinicopathological dataset restricted; open file not downloaded.",
+        "query": "figshare 13365521 CDK4/6 breast cancer dataset license participants",
+        "source": "web search + Figshare REST API + npj Breast Cancer full text via PMC"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Verified registration + custom research platform agreement, redistribution restrictions, no research proposal required; no modern CDK4/6 advanced breast cancer trial located in search results.",
+        "query": "Project Data Sphere terms of use data use agreement competition commercial use patient level data",
+        "source": "web search + PDS user agreement PDF + platform pages"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Verified Terms of Use: no participant identification, no redistribution without written permission, citation/acknowledgment requirements, dataset-specific Synapse access; PRISSMM research license notice.",
+        "query": "AACR GENIE BPC data use agreement license Synapse terms redemption public dataset commercial use",
+        "source": "web search + GENIE data guides + Synapse/GenieBPC docs"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Figshare API search returned 0 matches; general web search surfaced publications without public IPD; identified E03 and controlled platforms only. No additional permissively licensed modern CDK4/6 IPD cohort located.",
+        "query": "public individual patient data metastatic breast cancer progression-free survival dataset Figshare Zenodo Dryad CDK4/6 inhibitor",
+        "source": "web search + Figshare article search API"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Found Zenodo 18517072 (64.7 kB, unverified metadata; HTTP 403/timeout on API) and publication abstracts without public IPD; no usable licensed cohort identified.",
+        "query": "\"cdk4/6\" breast cancer public dataset Zenodo patient-level progression-free survival \"license\"",
+        "source": "web search + Zenodo API"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "No open patient-level dataset located; search returned registry/publication descriptions (e.g., OPAL, single-center cohorts) without public patient-level files.",
+        "query": "Zenodo palbociclib ribociclib breast cancer patient level survival dataset open license",
+        "source": "web search"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Search returned historical breast cancer trials and meta-analyses; no modern CDK4/6 inhibitor advanced breast cancer trial dataset identified on PDS from public search results.",
+        "query": "Project Data Sphere breast cancer dataset list palbociclib ribociclib abemaciclib advanced breast cancer trial data",
+        "source": "web search"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Verified 2,509 primary breast cancer patients; endpoints OS/relapse/disease-free; no CDK4/6 treatment landmark; clinically incompatible. cBioPortal license wording inconsistent across secondary catalogs (ODbL vs CC BY).",
+        "query": "METABRIC cBioPortal data license progression-free survival treatment",
+        "source": "web search + cBioPortal/Zenodo metadata"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Dryad hits were preclinical mechanistic datasets (CDK inhibitor cell/xenograft work), not patient-level clinical survival cohorts; no eligible IPD located.",
+        "query": "Dryad breast cancer CDK4/6 inhibitor progression-free survival individual patient dataset license",
+        "source": "web search"
+      },
+      {
+        "date": "2026-12-26",
+        "outcome": "Verified METABRIC clinical attributes include OS/relapse-free survival/treatment modality but no CDK4/6 advanced treatment timeline; not competition-compatible.",
+        "query": "cBioPortal brca_metabric study license data_clinical_patient progression free survival PFS treatment",
+        "source": "web search"
+      }
+    ],
+    "sources": [
+      {
+        "access_requirements": "cBioPortal account/portal terms for download; no separate data-use application found for public study, but license and commercial-use contact requirements apply.",
+        "blockers": [
+          "CC BY-NC-ND 4.0 non-commercial/no-derivatives ambiguity",
+          "exact release mismatch (pin commit/release)",
+          "death-to-progression recoding in reference code must be removed",
+          "cross-source overlap with GENIE BPC MSK possible; competition overlap not verifiable",
+          "no external download or agreement acceptance authorized in M12A"
+        ],
+        "classification": "REQUIRES_LICENSE_CLARIFICATION",
+        "classification_reason": "Scientifically the highest-value candidate (advanced/metastatic breast cancer, CDK4/6 treatment episodes, progression timeline, performance status and treatment histories), but CC BY-NC-ND 4.0 blocks presumed competition commercial/prize use and derivative sharing; exact release and endpoint harmonization also differ.",
+        "competition_use_assessment": "UNRESOLVED: CC BY-NC-ND 4.0 non-commercial and no-derivatives terms conflict with prize-bearing competition use, sponsor internal business-use review and redistribution constraints. Do not acquire or integrate without written clarification/license approval from MSK and Owner/legal review.",
+        "cost": "Free of charge for public cBioPortal access.",
+        "dataset_id": "E01_MSK_CHORD_2024",
+        "day99_landmark_feasibility": "Treatment start dates and progression timeline make a Day-99 landmark derivation conceptually feasible after release-specific extraction and review: treatment-line start origin, progression-free and under observation past Day 99. Exact eligible count after Day-99 and documentation filters is not computed because no data were downloaded in M12A; must be verified under an approved data-use protocol.",
+        "endpoint_definition": "Public clinical file contains OS_STATUS/OS_MONTHS. Timeline files include documented progression assessments (PROGRESSION Y/N), treatment start/stop, performance status, cancer presence, tumor sites, tumor markers and radiation/surgery. The mbc-pfs pipeline reconstructs metastatic lines of therapy and PFS anchored at line start using radiology progression Y/N and treatment changes; its code also converts terminal death without documented progression into a PFS event (line_source=labelled_by_death_event), which is NOT equivalent to the competition's documented-progression endpoint.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "ECG/QTc measurements",
+            "vital signs",
+            "EORTC QLQ-C30/BR23 patient-reported scores",
+            "detailed prior medication/radiotherapy/surgery history and dates",
+            "counts/coded detail slots for SAE/CTC/medical history/concomitant medication",
+            "Novartis registry-specific masked receptor/metastatic-site/prior-treatment identifiers"
+          ],
+          "mapping_policy": "No mapping of masked Novartis receptor, metastatic-site, or prior-treatment identifiers to named external variables. Use only documented shared clinical semantics and an explicit missingness domain indicator; no inferred code identities.",
+          "shared_available_or_documented": [
+            "age at sequencing/current age (de-identified)",
+            "sex",
+            "stage/highest recorded stage",
+            "receptor status (ER/PR/HER2 labels where present)",
+            "histology/diagnosis",
+            "metastatic sites (NLP-derived)",
+            "ECOG/performance status timeline",
+            "systemic treatment class and start/stop dates",
+            "documented progression timeline",
+            "assessment/imaging dates",
+            "tumor markers (e.g., CA15-3/CEA if present)",
+            "somatic genomic features (external-only markers)"
+          ]
+        },
+        "independence_assessment": "MSK-CHORD is an observational clinicogenomic cohort at Memorial Sloan Kettering Cancer Center, distinct in provenance from the competition's Novartis registry cohort; however, no patient-level linkage is permitted or attempted, so overlap with any MSK clinical-trial or registry patient in the hidden competition data cannot be formally excluded. Cross-source overlap with AACR GENIE BPC MSK patients is documented via the MSK-BPC NLP training cohort and must be assumed possible. Independence classification: plausible structural independence, not legally/empirically certified.",
+        "kaggle_attachment_assessment": "Not permitted under current CC BY-NC-ND interpretation; raw/derived patient-level files must not be uploaded to Kaggle or any external service. Offline notebook use would require an Owner-private, legally approved dataset and explicit redistribution/terms determination.",
+        "license_evidence": "cBioPortal study description and Nature 2024 data-availability statement explicitly state CC BY-NC-ND 4.0 and commercial contact datarequests@mskcc.org. Verified 2026-12-26 via cBioPortal API study metadata and public study page.",
+        "license_name": "Creative Commons BY-NC-ND 4.0 (commercial use by contacting datarequests@mskcc.org)",
+        "name": "MSK-CHORD (MSK, Nature 2024; cBioPortal study msk_chord_2024)",
+        "priority_source_id": "E01",
+        "progression_vs_censoring_separable": "Partially: raw progression timeline explicitly codes Y/N assessments and observed non-progression, enabling separate re-derivation; death-only events must be censored/handled separately, never mapped to documented progression. Assessment/radiology missingness and interval timing require explicit disclosure and harmonization.",
+        "provenance_and_version": "MSK-CHORD snapshot dated 9 September 2023; 25,040 tumors from 24,950 patients across five cancer types, including 5,368 breast cancer patients (public cBioPortal study metadata and Nature paper). The mbc-pfs repository pins the cBioPortal datahub commit c3b2da6168ae72c3b9ced75912d9c5d105c3f70a (release dated 2024-11-19) and states that the later/current cBioPortal download differs (no data_timeline_tumor_markers and changed treatment/sample/mutation files) and does not reproduce the cohort. Current cBioPortal study importDate observed as 2026-07-30; exact release must be pinned for any future reproduction.",
+        "public_availability": "Publicly readable/downloadable through cBioPortal without application fee; cBioPortal study marked publicStudy=true.",
+        "publication": "Jee et al., Nature 2024 (PMID 39506116); related metastatic-line progression-risk research at github.com/uzh-dqbm-cmi/mbc-pfs (medRxiv 2026).",
+        "rank": 1,
+        "recommended_use": [
+          "external_validation_only_conditional_on_license_approval",
+          "shared_feature_pretraining_conditional_on_license_approval",
+          "auxiliary_task_learning_conditional_on_license_approval",
+          "direct_survival_supervised_transfer_only_if_endpoint_and_license_approved"
+        ],
+        "redistribution_restrictions": "Attribution required; non-commercial only; no derivatives distribution. Creating derived training datasets, attaching raw or derived patient-level data to a Kaggle dataset, or sharing derived patient-level artifacts requires legal review. Competition prize-bearing/internal business use is not clearly permitted.",
+        "registration_required": false,
+        "source_links": [
+          "https://www.cbioportal.org/study/summary?id=msk_chord_2024",
+          "https://www.nature.com/articles/s41586-024-08167-5",
+          "https://github.com/uzh-dqbm-cmi/mbc-pfs",
+          "https://datacatalog.mskcc.org/dataset/11458"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "Reported as the mbc-pfs analytic cohort from MSK-CHORD; 8,791 metastatic lines of therapy.",
+            "provenance_type": "reported_in_public_manuscript_preprint_not_independently_reproduced_in_M12A",
+            "unit": "metastatic breast cancer patients",
+            "value": 2881
+          },
+          {
+            "note": "Reported in a 2026 JCO abstract using MSK-CHORD; not independently verified from patient-level data.",
+            "provenance_type": "publication_abstract_only",
+            "unit": "HR+/HER2- metastatic breast cancer patients treated with first-line CDK4/6 inhibitor",
+            "value": 1690
+          },
+          {
+            "note": "Not computed; must be derived and audited after licensed release-specific access.",
+            "provenance_type": "unverified_estimated_requires_access",
+            "unit": "Day-99 landmark-eligible documented-progression cohort",
+            "value": null
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "verified_public_metadata_and_publication",
+          "unit": "breast cancer patients in MSK-CHORD",
+          "value": 5368
+        },
+        "verification_status": "Metadata, license, publication counts, and repository release requirements verified from public sources on 2026-12-26; no patient-level files downloaded."
+      },
+      {
+        "access_requirements": "Synapse registration, accept Terms of Use / request access on the BPC public Synapse page; cBioPortal subset access; PRISSMM research-use terms referenced.",
+        "blockers": [
+          "controlled Synapse access and Terms of Use",
+          "no-redistribution and PRISSMM research-only license",
+          "competition prize/commercial use unresolved",
+          "limited shared features (no ECG/ECOG/QoL/vitals documented)",
+          "possible overlap with E01 MSK patients",
+          "endpoint PFS death-vs-progression separation required"
+        ],
+        "classification": "RESTRICTED_ACCESS",
+        "classification_reason": "Clinically relevant real-world early-onset breast cancer cohort with treatment intervals and PRISSMM PFS/OS endpoints, but complete data are controlled via Synapse click-through terms, no-redistribution and PRISSMM research-use restrictions; competition/prize use and Kaggle attachment require written clarification.",
+        "competition_use_assessment": "UNRESOLVED/RESTRICTED: public release exists, but controlled click-through terms, no-redistribution clause and PRISSMM research license require written permission/clarification for prize competition use, sponsor internal business use and any Kaggle/offline notebook attachment.",
+        "cost": "Free to registered users; no fee found for public release access.",
+        "dataset_id": "E02_GENIE_BPC_BRCA_V1",
+        "day99_landmark_feasibility": "Treatment start and stop dates are provided as intervals from diagnosis; imaging/medical-oncology assessment intervals allow landmark construction in principle. Treatment start for the relevant line and observation past Day 99 must be verified per patient; no patient-level data accessed in M12A, so eligible count is unestimated.",
+        "endpoint_definition": "PRISSMM-curated imaging and medical-oncologist assessments yield progression-free survival endpoints PFS-I (imaging) and PFS-M (medical oncologist) from diagnosis through death/last follow-up; OS separately curated; pathology, treatment intervals, tumor markers and sites of involvement included. PFS endpoint definitions may include death; documented progression event type must be separated from death before competition harmonization. No patient-reported outcomes in data guide.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "ECOG performance status not documented in public data guide",
+            "ECG/QTc and vital signs",
+            "EORTC QLQ-C30/BR23 patient-reported outcomes (explicitly absent)",
+            "longitudinal routine labs/weight/ECOG trajectories",
+            "detailed prior medication/radiotherapy/surgery history and masked-code slots",
+            "safety/medical-history/concomitant-medication count slots"
+          ],
+          "mapping_policy": "Only documented shared clinical variables may be harmonized; masked/absent competition slots are never mapped; no use of genomic features unless separately justified as external-only; domain/source indicator retained as metadata.",
+          "shared_available_or_documented": [
+            "breast cancer subtype/receptor status (ER/PR/HER2 summary)",
+            "demographics including age/sex (masked intervals; age >89 masked)",
+            "histology/pathology and grade where curated",
+            "stage/cancer diagnosis",
+            "metastatic disease/sites of involvement from imaging/pathology",
+            "cancer-directed regimen start/stop intervals and drug names (investigational masked)",
+            "progression/response assessments (PRISSMM imaging and medical oncology)",
+            "tumor markers (CA15-3/CEA/CA27.29)",
+            "overall survival status"
+          ]
+        },
+        "independence_assessment": "Multi-institution cohort (MSK, DFCI, VICC) from GENIE BPC; structurally independent of a Novartis registry, but MSK-CHORD used MSK-BPC patients as NLP training data, so overlap between E01 and E02 is possible and they must not be treated as independent cohorts. Overlap with competition interventions/registry cannot be excluded without linkage, which is prohibited. Independence classification: uncertified; do not combine with E01 without verified de-duplication.",
+        "kaggle_attachment_assessment": "Not permitted under current terms without express written permission; private offline use would require Owner-authorized Synapse access and legal confirmation that competition/prize use and private Kaggle data attachment are allowed.",
+        "license_evidence": "Public GENIE data guides and Project GENIE Access page: users must not attempt to identify/contact participants and must not redistribute data without express written permission from the AACR GENIE Coordinating Center; PRISSMM system is licensed for research/informational purposes with separate licensing contact. Verified 2026-12-26.",
+        "license_name": "AACR Project GENIE Terms of Use plus Synapse data-release Terms of Use and PRISSMM research-use notice (not an open-source or CC license)",
+        "name": "AACR Project GENIE BPC Breast Cancer (BrCa) v1.0-public",
+        "priority_source_id": "E02",
+        "progression_vs_censoring_separable": "Partially/requires curation review: PRISSMM data include imaging/assessment presence and stable/responding/progressing evaluations; PFS-I/PFS-M derivation and event/censor rules must be inspected and re-derived to isolate documented progression from death; death must not be silently coded as progression.",
+        "provenance_and_version": "BPC BRCA v1.0-public release: 1,130 early-onset breast cancer patients from MSK, DFCI and VICC; patients aged 18-56 at genomic sequencing performed 2013-2018 with at least two years potential follow-up; nine analytic datasets (patient characteristics, index/non-index cancer, cancer-directed regimens, PRISSMM pathology, imaging, medical-oncology notes, tumor markers, panel test). A subset is accessible via GENIE cBioPortal; complete post-processed data via Synapse. Earlier publication abstract analyzed 1,045 patients from a related cohort/release and reported 818 metastatic; counts differ by release/analysis and must be reconciled from data guide/version.",
+        "public_availability": "Public release available to registered users; complete data require Synapse account and accepting dataset-specific Terms of Use; subset viewable on cBioPortal.",
+        "publication": "AACR Project GENIE Biopharma Collaborative breast cancer cohort v1.0-public (released 2026); GENIE BPC overview (ESMO Real World Data and Digital Oncology 2024/2025); Lavery et al. 2022.",
+        "rank": 2,
+        "recommended_use": [
+          "external_validation_only_conditional_on_access_approval",
+          "shared_feature_pretraining_conditional_on_access_approval",
+          "unsuitable_for_direct_survival_transfer_without_feature_and_endpoint_harmonization"
+        ],
+        "redistribution_restrictions": "No redistribution without express written permission; derived files are not distributed by the mbc-pfs reference repository; PRISSMM research-only license; complete data controlled via Synapse. Kaggle dataset attachment of source or derived patient-level data would require explicit AACR permission and competition-rule review.",
+        "registration_required": true,
+        "source_links": [
+          "https://www.aacr.org/professionals/research/aacr-project-genie/aacr-project-genie-data/",
+          "https://aacrprojectgenie.org/data/bpc-brca-v1-0-public/",
+          "https://www.aacr.org/wp-content/uploads/2025/12/GENIE-BPC-BrCa_v1.0-public-Analytic-Data-Guide.pdf",
+          "https://genie.synapse.org/Access"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "Reported in a 2025 AACR abstract analyzing 1,045 BRCA patients; different release/analyzed subset, not directly verified for v1.0-public.",
+            "provenance_type": "public_abstract_only",
+            "unit": "metastatic breast cancer patients",
+            "value": 818
+          },
+          {
+            "note": "Not computed; requires approved access and per-patient curation.",
+            "provenance_type": "unverified_requires_access",
+            "unit": "Day-99 landmark-eligible documented-progression cohort with shared features",
+            "value": null
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "verified_public_dataset_page",
+          "unit": "early-onset breast cancer patients in BPC BRCA v1.0-public",
+          "value": 1130
+        },
+        "verification_status": "Dataset page, data guide, terms of use and prior publication abstract verified 2026-12-26; no patient-level data downloaded or terms accepted."
+      },
+      {
+        "access_requirements": "None for the open spreadsheet; the 'CDK series' clinicopathological dataset is restricted by author request.",
+        "blockers": [
+          "n=45 too small for meaningful independent validation or training",
+          "open spreadsheet content/columns unverified without downloading",
+          "publication PFS includes death; competition endpoint is documented progression only",
+          "only 5 ribociclib-treated patients and single-center cohort",
+          "restricted clinico-pathological dataset not public"
+        ],
+        "classification": "ELIGIBLE_PENDING_ARCHITECT_APPROVAL",
+        "classification_reason": "Open, free, CC0-licensed independent cohort directly in HR+/HER2- advanced breast cancer treated with CDK4/6i+ET; eligibility for a bounded external validation/feasibility review is not blocked by license, but sample size n=45, combined PFS including death, limited shared features and unverified open-file endpoint columns require Architect/Owner scope approval before any download or use.",
+        "competition_use_assessment": "License permits broad use including commercial/prize-bearing use for the open file; however, clinical content and whether it contains per-patient progression/censoring fields were NOT verified in M12A because downloading external patient-level data is prohibited. Dataset eligibility is pending Architect/Owner verification of the open file under an approved review step.",
+        "cost": "Free.",
+        "dataset_id": "E03_FIGSHARE_CDK46_CTDNA",
+        "day99_landmark_feasibility": "Treatment initiation is identifiable in study design (CDK4/6i + ET start), and median follow-up 20.4 months exceeds 99 days; however, per-patient dates/landmark eligibility cannot be verified without the prohibited download. Likely very small eligible subset among 45 evaluable patients.",
+        "endpoint_definition": "Paper defines PFS as time from treatment initiation until progression OR death (RECIST 1.1 imaging and standard practice), median follow-up 20.4 months; OS not analyzed due short follow-up. This combined PFS endpoint is not the same as competition documented progression with right censoring; per-patient progression/death/censor fields in the open spreadsheet are unverified in M12A.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "ECG/QTc",
+            "vitals/labs longitudinally",
+            "EORTC QLQ-C30/BR23 QoL",
+            "detailed prior medication/radiotherapy/surgery history",
+            "SAE/CTC/medical-history/concomitant-medication counts",
+            "masked competition receptor/metastatic-site/prior-treatment identifiers"
+          ],
+          "mapping_policy": "No masked-code mapping; only documented baseline clinical variables could be shared; ctDNA variables are external-only and cannot be mapped to competition features.",
+          "shared_available_or_documented": [
+            "age",
+            "ECOG performance status (0-2 in Table 1)",
+            "treatment line (first/second/third+)",
+            "endocrine therapy partner (AI/fulvestrant/tamoxifen)",
+            "CDK4/6 inhibitor type (40 palbociclib, 5 ribociclib)",
+            "metastatic disease site/visceral vs non-visceral/bone-only",
+            "number of metastatic locations",
+            "de novo vs recurrent metastasis",
+            "prior hormone sensitivity",
+            "histology",
+            "tumor grade",
+            "Ki67 category",
+            "ctDNA VAF dynamics (external-only, not in competition)"
+          ]
+        },
+        "independence_assessment": "Single-center prospective investigator-initiated Spanish cohort (Hospital Clinic Barcelona/SOLTI/IDIBAPS), independent of the competition sponsor/registry by provenance; no patient linkage performed. Small sample size limits independent validation power.",
+        "kaggle_attachment_assessment": "CC0 would permit attachment, but no attachment or download is authorized in M12A; only a small 45-patient cohort, so attachment/use would require privacy review and explicit approval.",
+        "license_evidence": "Figshare REST API article 13365521 returned license name CC0 with URL https://creativecommons.org/publicdomain/zero/1.0/; article is CC BY 4.0. Verified 2026-12-26.",
+        "license_name": "CC0 1.0 Universal (Figshare item metadata); article CC BY 4.0",
+        "name": "Open CDK4/6 inhibitor + endocrine therapy advanced breast cancer ctDNA/clinical dataset (Martinez-Saez et al. 2021; Figshare 13365521)",
+        "priority_source_id": "E03",
+        "progression_vs_censoring_separable": "Unverified for the open file; publication reports PFS events combining progression or death. Must verify whether progression and death/censoring are separately recorded; death-only events must not be treated as documented progression.",
+        "provenance_and_version": "Figshare record v1 (created 2021-01-12, modified 2023-05-31) contains one file, 'ctDNA and clinical dataset.xlsx' (44,532 bytes; MD5 9c2efba220e4fc4e5d1a1679f13aa256), two tabs (ctDNA and clinical data). Prospective single-center Hospital Clinic Barcelona study recruiting 50 consecutive patients May 2016-June 2019; 5 excluded, 45 evaluable. A separate 'CDK series - ctDNA and clinicopathological dataset' is not public and requires request to corresponding author.",
+        "public_availability": "Open file publicly downloadable from Figshare at no cost; no registration.",
+        "publication": "Martinez-Saez et al., npj Breast Cancer 2021;7:8 (PMID 33536433; DOI 10.1038/s41523-021-00218-8).",
+        "rank": 3,
+        "recommended_use": [
+          "external_validation_only_if_endpoint_harmonization_verified",
+          "unsuitable_for_survival_training_due_to_small_n"
+        ],
+        "redistribution_restrictions": "CC0 permits sharing/derivatives without restriction for the open spreadsheet; restricted dataset remains unavailable. Article attribution requested under CC BY 4.0 for publication text.",
+        "registration_required": false,
+        "source_links": [
+          "https://doi.org/10.6084/m9.figshare.13365521",
+          "https://api.figshare.com/v2/articles/13365521",
+          "https://www.nature.com/articles/s41523-021-00218-8",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7859394/"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "Not computed; likely <=45 and too small for independent training; verify after approved file review.",
+            "provenance_type": "unverified_estimated",
+            "unit": "Day-99 landmark-eligible documented-progression patients",
+            "value": null
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "verified_publication_and_figshare_metadata",
+          "unit": "evaluable patients in the open public study record",
+          "value": 45
+        },
+        "verification_status": "Figshare metadata/license/file listing, article full text and Table 1 verified 2026-12-26; patient-level file intentionally NOT downloaded."
+      },
+      {
+        "access_requirements": "Registration and acceptance of Project Data Sphere Cancer Research Platform Agreement; additional NCI user agreement for certain NCTN/NCORP datasets.",
+        "blockers": [
+          "registration + platform agreement required",
+          "no modern CDK4/6 trial located",
+          "competition/prize/commercial use and Kaggle attachment unresolved",
+          "redistribution prohibited",
+          "potential overlap/independence requires trial-level audit"
+        ],
+        "classification": "RESTRICTED_ACCESS",
+        "classification_reason": "Registration-gated custom platform agreement restricts data use/redistribution, and public search did not identify a modern CDK4/6 advanced breast cancer dataset compatible with the competition landmark/ribociclib population.",
+        "competition_use_assessment": "UNRESOLVED: registration-gated custom research license; research/development wording does not explicitly settle prize-bearing competition use, commercial sponsor business use or Kaggle notebook data access; no relevant modern CDK4/6 dataset located.",
+        "cost": "Free with registration.",
+        "dataset_id": "E04_PROJECT_DATA_SPHERE",
+        "day99_landmark_feasibility": "Potentially feasible for advanced/metastatic trials with treatment start dates and imaging assessments, but no qualifying modern CDK4/6 trial dataset was identified; cannot verify counts.",
+        "endpoint_definition": "Trial-specific; de-identified patient-level data with protocols/CRFs/data dictionaries; breast datasets historically use OS/response/PFS depending on trial; no modern ribociclib/CDK4/6 dataset located.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "trial-specific CRF variables; QoL/ECG/labs availability varies; masked competition slots cannot be mapped"
+          ],
+          "mapping_policy": "No dataset selected; any future candidate requires trial-specific protocol/CRF audit and masked-code non-mapping.",
+          "shared_available_or_documented": [
+            "depends on trial; typical baseline demographics, tumor characteristics, treatment arm, survival/response endpoints",
+            "some trials may include ECOG, labs, adverse events"
+          ]
+        },
+        "independence_assessment": "Trial data from multiple sponsors; dependent on which trial; historical breast trials are likely independent of Novartis CDK4/6 trial but any Novartis/trial overlap cannot be excluded without dataset-level provenance review; no dataset selected.",
+        "kaggle_attachment_assessment": "Not permitted without written confirmation; platform agreement restricts disclosure/transfer.",
+        "license_evidence": "PDS data user agreement PDF: license only for research/development/testing/evaluation designed to contribute to generalizable knowledge; disclosure to third parties requires separate Authorized User application; platform terms and re3data record verified 2026-12-26.",
+        "license_name": "Project Data Sphere data-use/platform agreement (custom; non-exclusive, revocable, limited, non-transferable, non-sublicensable research license)",
+        "name": "Project Data Sphere (PDS) breast cancer patient-level trial data platform",
+        "priority_source_id": "E04",
+        "progression_vs_censoring_separable": "Dataset-specific; would require CRF/data-dictionary review for documented progression versus death/censoring.",
+        "provenance_and_version": "Platform of de-identified phase II/III clinical trial data contributed by industry/academia/NCI; search results show historical breast cancer studies (e.g., metastatic paclitaxel trial, neoadjuvant endocrine trial, endocrine +/- bevacizumab trial) but no modern CDK4/6 inhibitor advanced breast cancer dataset was located in public search results.",
+        "public_availability": "Free to registered users; no research proposal required per platform homepage; full data download requires registration and acceptance of platform agreement.",
+        "publication": "Project Data Sphere initiative (PMID 25876994); platform hosts >205 patient-level datasets and >260k patient lives across cancer types (site metadata, accessed 2026-12-26).",
+        "rank": 4,
+        "recommended_use": [
+          "unsuitable_for_use_in_current_scope",
+          "consider_only_if_a_qualifying_trial_and_written_competition_use_permission_are_identified"
+        ],
+        "redistribution_restrictions": "No public redistribution; sharing data requires third-party Authorized User registration and approval; patent restrictions on research results; offline Kaggle attachment / competition prize use unclear.",
+        "registration_required": true,
+        "source_links": [
+          "https://www.projectdatasphere.org/",
+          "https://data.projectdatasphere.org",
+          "https://data.projectdatasphere.org/documents/resources_data_user_agreement.pdf",
+          "https://data.projectdatasphere.org/documents/resources_data_sharing_agreement.pdf"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "Platform overall >205 datasets/>260k lives is not attributable to a qualifying cohort; no modern CDK4/6 trial located.",
+            "provenance_type": "unverified_estimated",
+            "unit": "advanced breast cancer CDK4/6 cohort",
+            "value": null
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "not_identified_in_public_search",
+          "unit": "qualifying modern CDK4/6 advanced breast cancer patients",
+          "value": null
+        },
+        "verification_status": "Platform homepage, agreement PDFs and search snippets verified 2026-12-26; no login/registration or data download performed."
+      },
+      {
+        "access_requirements": "Research proposal, account, institutional/legal review and data-use agreement; some require fees or sponsor approval.",
+        "blockers": [
+          "not freely publicly downloadable",
+          "application/data-use agreement",
+          "prize/commercial use unresolved",
+          "potential overlap with hidden interventional trial",
+          "Kaggle attachment prohibited/unclear"
+        ],
+        "classification": "RESTRICTED_ACCESS",
+        "classification_reason": "Controlled trial IPD platforms are not freely publicly available without application, have restrictive use/redistribution terms, and pose a potential unacceptable overlap with the competition interventional trial/sponsor; excluded from acquisition in current scope.",
+        "competition_use_assessment": "UNRESOLVED and high risk: not freely/publicly available without application; prize/commercial use likely restricted; cannot satisfy the competition's freely and publicly available external-data requirement as currently documented.",
+        "cost": "Usually free or fee-based depending on platform/sponsor; not established.",
+        "dataset_id": "E05_CONTROLLED_TRIAL_IPD_PLATFORMS",
+        "day99_landmark_feasibility": "Trial-specific; not evaluated because no data access/agreement is authorized.",
+        "endpoint_definition": "Trial-specific PFS/OS/response endpoints; may include documented progression and censoring, but access and overlap unresolved.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "not assessed; controlled data not accessed"
+          ],
+          "mapping_policy": "No mapping attempted; no acquisition authorized.",
+          "shared_available_or_documented": [
+            "trial-specific baseline covariates, ECOG, labs, adverse events, treatment exposure and PFS/OS may exist"
+          ]
+        },
+        "independence_assessment": "HIGH OVERLAP RISK: sponsor-controlled or pivotal CDK4/6 trials (especially Novartis ribociclib trials) may overlap with the competition interventional trial population; acquiring such data could violate independence/competition fairness. Exclude unless independently proven disjoint.",
+        "kaggle_attachment_assessment": "Not permitted under controlled-access terms without explicit written approval.",
+        "license_evidence": "Vivli/Project Data Sphere platform access descriptions and terms; verified in search results 2026-12-26; no agreements reviewed or accepted.",
+        "license_name": "Custom controlled-use agreements (not open licenses)",
+        "name": "Controlled sponsor/consortium CDK4/6 trial IPD platforms (e.g., Vivli, sponsor data-sharing portals)",
+        "priority_source_id": "ADDITIONAL_CONTROLLED_TRIAL_IPD",
+        "progression_vs_censoring_separable": "Trial-specific; would require protocol/SAP review.",
+        "provenance_and_version": "Unknown/vendor-specific; discovery search identified controlled trial-data platforms hosting breast cancer trial data but not freely downloadable patient-level files.",
+        "public_availability": "Controlled access via application, data-use agreement and approval; not freely publicly available.",
+        "publication": "Vivli and sponsor data-sharing portals host controlled-access clinical trial IPD after application/approval; not freely publicly downloadable.",
+        "rank": 5,
+        "recommended_use": [
+          "unsuitable_for_use_due_to_restricted_access_and_overlap_risk"
+        ],
+        "redistribution_restrictions": "Strict no-redistribution/controlled-use terms; derived data and model artifacts may be restricted; Kaggle attachment not expected.",
+        "registration_required": true,
+        "source_links": [
+          "https://vivli.org/",
+          "https://www.projectdatasphere.org/"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "Not estimated; controlled data not accessed and overlap risk undefined.",
+            "provenance_type": "unverified",
+            "unit": "unknown",
+            "value": null
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "not_verified",
+          "unit": "verified independent accessible patients",
+          "value": null
+        },
+        "verification_status": "Platform access model verified from public descriptions 2026-12-26; no trial dataset acquired."
+      },
+      {
+        "access_requirements": "cBioPortal public access; cBioPortal study/data terms.",
+        "blockers": [
+          "wrong disease setting (primary vs advanced/metastatic)",
+          "no CDK4/6 treatment start or Day-99 landmark",
+          "endpoints OS/relapse not documented progression on therapy",
+          "missing competition longitudinal features"
+        ],
+        "classification": "CLINICALLY_INCOMPATIBLE",
+        "classification_reason": "Primary breast cancer cohort with OS/relapse endpoints and no CDK4/6 advanced treatment-start landmark, no documented progression timeline or compatible longitudinal clinical features; unsuitable for direct transfer despite public availability.",
+        "competition_use_assessment": "Not pursued: primary early breast cancer cohort without CDK4/6 inhibitor treatment episodes or Day-99 landmark-compatible documented progression endpoint.",
+        "cost": "Free.",
+        "dataset_id": "E06_METABRIC",
+        "day99_landmark_feasibility": "Not compatible: no identifiable ribociclib treatment start origin; primary diagnosis origin only; no Day-99 landmark.",
+        "endpoint_definition": "Overall survival, relapse-free/disease-free survival and breast-cancer-specific survival after primary breast cancer; no ribociclib/CDK4/6 advanced treatment-start landmark or documented on-treatment progression timeline.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "ECOG longitudinal",
+            "ECG/vitals/labs",
+            "EORTC QoL",
+            "detailed prior medication/radiotherapy/surgery history",
+            "safety/medical-history/concomitant-medication counts",
+            "CDK4/6 treatment-line timeline"
+          ],
+          "mapping_policy": "No mapping because clinically incompatible.",
+          "shared_available_or_documented": [
+            "age",
+            "menopausal status",
+            "histology/grade",
+            "stage/nodes",
+            "receptor status",
+            "tumor size",
+            "treatment modality indicators (not dates)"
+          ]
+        },
+        "independence_assessment": "Different historical cohort (UK/Canada primary breast cancer), but clinical incompatibility dominates.",
+        "kaggle_attachment_assessment": "Not proposed.",
+        "license_evidence": "cBioPortal study and archived Zenodo snapshot note cBioPortal ODbL v1.0 for cBioPortal copy; license characterization inconsistent across secondary catalogs and would require verification if ever considered. Verified 2026-12-26.",
+        "license_name": "cBioPortal study distribution terms; archived snapshot records ODbL v1.0 for cBioPortal copy, other catalogs list CC BY 4.0",
+        "name": "METABRIC breast cancer cohort (cBioPortal brca_metabric)",
+        "priority_source_id": "ADDITIONAL_PUBLIC_LANDMARK_COHORT",
+        "progression_vs_censoring_separable": "Relapse/disease recurrence endpoints exist, not the competition's Day-99 treatment-line progression endpoint.",
+        "provenance_and_version": "2,509 primary breast tumors with clinical annotations and genomic/transcriptomic profiles; cBioPortal study brca_metabric (study import/version updated 2025-2026 depending snapshot).",
+        "public_availability": "Public via cBioPortal.",
+        "publication": "Curtis et al., Nature 2012; Pereira et al., Nature Communications 2016; Rueda et al., Nature 2019.",
+        "rank": 6,
+        "recommended_use": [
+          "unsuitable_for_use"
+        ],
+        "redistribution_restrictions": "cBioPortal terms and study-specific attribution; not relevant because clinically incompatible.",
+        "registration_required": false,
+        "source_links": [
+          "https://www.cbioportal.org/study/summary?id=brca_metabric",
+          "https://www.nature.com/articles/nature10983",
+          "https://www.nature.com/articles/ncomms11479"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "Clinically incompatible; zero expected.",
+            "provenance_type": "inferred_from_cohort_design",
+            "unit": "competition-compatible Day-99 CDK4/6 landmark patients",
+            "value": 0
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "verified_public_metadata",
+          "unit": "primary breast cancer patients",
+          "value": 2509
+        },
+        "verification_status": "Public study metadata and publications verified 2026-12-26; no data downloaded."
+      },
+      {
+        "access_requirements": "cBioPortal/GDC public access; no application needed for open clinical fields.",
+        "blockers": [
+          "wrong disease setting and treatment era",
+          "no CDK4/6 treatment start or Day-99 landmark",
+          "endpoint mismatch",
+          "missing longitudinal clinical features"
+        ],
+        "classification": "CLINICALLY_INCOMPATIBLE",
+        "classification_reason": "Primary treatment-naive/adjuvant breast cancer cohort with OS/DFS endpoints, no CDK4/6 advanced treatment timeline or Day-99 landmark, and missing competition longitudinal modalities; unsuitable.",
+        "competition_use_assessment": "Not pursued: primary untreated breast cancer cohort, not advanced ribociclib-treated Day-99 landmark.",
+        "cost": "Free.",
+        "dataset_id": "E07_TCGA_BRCA",
+        "day99_landmark_feasibility": "Not compatible: no ribociclib/advanced treatment-start origin; no Day-99 landmark.",
+        "endpoint_definition": "Overall survival, disease-free/progression-free interval after primary diagnosis/treatment; no CDK4/6 treatment-line landmark or on-treatment documented progression timeline.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "ECOG longitudinal",
+            "ECG/vitals/labs",
+            "EORTC QoL",
+            "prior treatment timelines",
+            "safety/medical-history/concomitant-medication counts"
+          ],
+          "mapping_policy": "No mapping because clinically incompatible.",
+          "shared_available_or_documented": [
+            "age",
+            "sex",
+            "stage",
+            "histology/grade",
+            "receptor status (ER/PR/HER2)"
+          ]
+        },
+        "independence_assessment": "Different historical US primary tumor cohort; not relevant due clinical incompatibility.",
+        "kaggle_attachment_assessment": "Not proposed.",
+        "license_evidence": "Public TCGA/GDC and cBioPortal data availability; verified 2026-12-26 at high level; not pursued further due clinical incompatibility.",
+        "license_name": "TCGA/GDC open-access data terms (NIH); cBioPortal terms",
+        "name": "TCGA Breast Invasive Carcinoma (PanCancer Atlas; cBioPortal brca_tcga_pan_can_atlas_2018)",
+        "priority_source_id": "ADDITIONAL_PUBLIC_LANDMARK_COHORT",
+        "progression_vs_censoring_separable": "Primary-disease recurrence/survival endpoints only; not competition endpoint.",
+        "provenance_and_version": "The Cancer Genome Atlas primary breast cancer multi-omic cohort; public via cBioPortal/GDC.",
+        "public_availability": "Public with data-use/attribution terms (GDC open access clinical/genomic data; controlled germline data separate).",
+        "publication": "TCGA PanCancer Atlas breast invasive carcinoma publications (2018+).",
+        "rank": 7,
+        "recommended_use": [
+          "unsuitable_for_use"
+        ],
+        "redistribution_restrictions": "TCGA open data generally shareable with attribution; not relevant because clinically incompatible.",
+        "registration_required": false,
+        "source_links": [
+          "https://www.cbioportal.org/study/summary?id=brca_tcga_pan_can_atlas_2018",
+          "https://www.cancer.gov/tcga"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "Clinically incompatible; zero expected.",
+            "provenance_type": "inferred_from_cohort_design",
+            "unit": "competition-compatible Day-99 CDK4/6 landmark patients",
+            "value": 0
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "public_metadata_general",
+          "unit": "breast cancer patients (public study)",
+          "value": null
+        },
+        "verification_status": "Public study metadata verified at high level 2026-12-26; no data downloaded."
+      },
+      {
+        "access_requirements": "Not publicly available; registry application/approval expected.",
+        "blockers": [
+          "no public patient-level dataset located",
+          "no license/public availability",
+          "requires registry approval",
+          "patient-level endpoint/feature compatibility unverified"
+        ],
+        "classification": "RESTRICTED_ACCESS",
+        "classification_reason": "Clinically relevant real-world CDK4/6 cohort but only aggregate publications were found; no public patient-level dataset or permissive data license; would require private registry access agreement.",
+        "competition_use_assessment": "Not publicly available; does not meet freely/publicly available external-resource condition absent a new data-release agreement.",
+        "cost": "Unknown.",
+        "dataset_id": "E08_OPAL_REGISTRY",
+        "day99_landmark_feasibility": "Potentially relevant if accessible, but no public data to verify.",
+        "endpoint_definition": "Publication reports investigator/registry PFS and OS; patient-level endpoint derivation and progression/death separation not accessible.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "not verified"
+          ],
+          "mapping_policy": "No mapping attempted.",
+          "shared_available_or_documented": [
+            "publication-level baseline characteristics and PFS/OS/QoL summaries only; patient-level features not verified"
+          ]
+        },
+        "independence_assessment": "Independent German registry likely, but no patient-level access or linkage; unresolved.",
+        "kaggle_attachment_assessment": "Not applicable/restricted.",
+        "license_evidence": "Search of publication/PMC pages found aggregate analyses only and no public patient-level dataset repository or license; verified 2026-12-26.",
+        "license_name": "Not publicly specified; publication aggregate data only",
+        "name": "OPAL German real-world breast cancer registry (published palbociclib/ribociclib analyses)",
+        "priority_source_id": "ADDITIONAL_SEARCH_RESULT",
+        "progression_vs_censoring_separable": "Unknown without patient-level data.",
+        "provenance_and_version": "German real-world registry cohort (623 first-line patients; 388 palbociclib, 235 ribociclib); publications report aggregate PFS/OS/QoL analyses.",
+        "public_availability": "No publicly downloadable patient-level dataset located; only aggregate publications. Access would require registry sponsor/steering approval.",
+        "publication": "Thill et al., International Journal of Cancer 2025 (OPAL registry head-to-head palbociclib vs ribociclib); first-line HR+/HER2- metastatic breast cancer n=623.",
+        "rank": 8,
+        "recommended_use": [
+          "not_usable_without_public_data_release_and_license",
+          "consider_for_future_prospective_collaboration_only"
+        ],
+        "redistribution_restrictions": "Restricted/unavailable; no redistribution.",
+        "registration_required": true,
+        "source_links": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1002/ijc.35296",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11887017/"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "No public patient-level data located.",
+            "provenance_type": "not_available",
+            "unit": "publicly accessible patient-level Day-99 landmark cohort",
+            "value": null
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "verified_publication_aggregate",
+          "unit": "first-line HR+/HER2- metastatic breast cancer patients reported in publication",
+          "value": 623
+        },
+        "verification_status": "Publication and PMC pages verified 2026-12-26; no patient-level data located or downloaded."
+      },
+      {
+        "access_requirements": "Unknown.",
+        "blockers": [
+          "no verified metadata/publication/cohort",
+          "license unverified",
+          "size too small to plausibly contain rich patient-level survival data"
+        ],
+        "classification": "REJECTED",
+        "classification_reason": "Unverified 64.7 kB Zenodo record with no documented clinical cohort, endpoints, provenance or verified license; cannot be considered an eligible external clinical dataset.",
+        "competition_use_assessment": "REJECTED: insufficient documentation and no verified clinical cohort, endpoints or license.",
+        "cost": "Unknown.",
+        "dataset_id": "E09_ZENODO_18517072",
+        "day99_landmark_feasibility": "Unverified; no documented treatment-start landmark or advanced CDK4/6 cohort.",
+        "endpoint_definition": "Unverified/none documented.",
+        "feature_compatibility": {
+          "competition_available_but_not_shared": [
+            "not assessed"
+          ],
+          "mapping_policy": "No mapping attempted.",
+          "shared_available_or_documented": []
+        },
+        "independence_assessment": "Unverified.",
+        "kaggle_attachment_assessment": "Not proposed.",
+        "license_evidence": "Search snippet marked Record Open but license/description could not be retrieved; not acceptable as verified license evidence.",
+        "license_name": "Unverified",
+        "name": "Zenodo record 18517072 'Breast Cancer Data' (unverified small dataset)",
+        "priority_source_id": "ADDITIONAL_SEARCH_RESULT",
+        "progression_vs_censoring_separable": "Unverified.",
+        "provenance_and_version": "Search result showed a 64.7 kB file dated 2026-02-07; metadata retrieval failed (HTTP 403 / timeout) and no cohort description, endpoints or license could be verified.",
+        "public_availability": "Web page indexed; metadata not verified.",
+        "publication": "No associated peer-reviewed publication identified in search result.",
+        "rank": 9,
+        "recommended_use": [
+          "unsuitable_for_use"
+        ],
+        "redistribution_restrictions": "Unknown.",
+        "registration_required": false,
+        "source_links": [
+          "https://zenodo.org/records/18517072"
+        ],
+        "usable_population_size_estimated": [
+          {
+            "note": "Unverified.",
+            "provenance_type": "not_verified",
+            "unit": "unknown",
+            "value": null
+          }
+        ],
+        "usable_population_size_verified": {
+          "provenance_type": "not_verified",
+          "unit": "verified usable patients",
+          "value": null
+        },
+        "verification_status": "Search snippet seen 2026-12-26; metadata API failed; rejected without further action."
+      }
+    ],
+    "unsuccessful_searches": [
+      "Figshare REST API article search for 'breast cancer CDK4/6 progression survival' returned 0 hits.",
+      "Zenodo API metadata retrieval for record 18517072 returned HTTP 403 and Europe PMC full-text XML timed out; no usable record verified.",
+      "Dryad search returned preclinical CDK/FGFR mechanistic datasets, not patient-level clinical survival cohorts.",
+      "Project Data Sphere public search results did not expose a modern CDK4/6 inhibitor advanced breast cancer patient-level dataset; registration prevents deeper catalogue inspection in M12A.",
+      "No public patient-level dataset located for OPAL registry (aggregate publication only)."
+    ]
+  },
+  "frozen_partition_contract": {
+    "confirmation_censored": 81,
+    "confirmation_consumption_note": "Consumed in single authorized M9.4B evaluation and subsequently incorporated into K04 full-data training (1,146 labeled registry patients); historical confirmation C-index is not independent for K04 and cannot be reopened/rescored.",
+    "confirmation_events": 91,
+    "confirmation_membership_fingerprint": "d91d2c9d56883419ff0a9f81347608498a57df15bb07ec946a118b62ed40dc5e",
+    "confirmation_partition_consumed": true,
+    "confirmation_patients": 172,
+    "development_censored": 459,
+    "development_events": 515,
+    "development_folds": 15,
+    "development_membership_fingerprint": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_patients": 974,
+    "historical_confirmation_receipt_sha256": {
+      "evaluation_markdown": "b93556e1b4ef2a1dcae8675d7c527fe77feecabde1f95a2d2c871d67f7413c8e",
+      "evaluation_report": "00a4d63e132cb9a38615c48eb63902726cf6e33d1935b76c92e1f1638ab7a049"
+    },
+    "inner_folds": 3,
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "private_confirmation_artifacts_sha256": {
+      "artifacts/m9_4/confirmation_execution/confirmation_access_marker.json": "27c31c785ffbc4928997690a3df1186871c01c4fe5cd86de9da60443735b2f04",
+      "artifacts/m9_4/confirmation_execution/evaluation_receipt.json": "05c7f0688fb7578269df9a69a511192b0d39d270d5768b6891bb3b26594d15e7",
+      "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions.npz": "d492752164c82f5aa6188912ebb81d5090b4032cdca58cc86c37944a2d3f7f93",
+      "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions_manifest.json": "cd06a191a7ef0ecc62674f1007453c469c46ad50291b3af879c6a1b935b9bcdf"
+    },
+    "reopen_or_rescore_confirmation_allowed": false,
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  },
+  "harmonization_matrix": [
+    {
+      "baseline_clinical_covariates": "partially_available",
+      "blocker": "CC BY-NC-ND 4.0 commercial/no-derivatives clarification; exact release pin; death event removal; cross-source overlap risk",
+      "classification": "REQUIRES_LICENSE_CLARIFICATION",
+      "dataset_id": "E01_MSK_CHORD_2024",
+      "day99_landmark_feasible": "conditional_yes_requires_release_specific_derivation",
+      "documented_progression_indicator": "yes_raw_timeline_PROGRESSION_Y/N; reference_code_recodes_death_to_event_must_remove",
+      "endpoint_compatibility": "partial_mismatch_if_death_recoded; documented_progression_recomputable",
+      "estimated_day99_eligible_size": null,
+      "event_vs_censoring_distinguishable": "partial_documented_Y/N_and_censored_N_exist_with_assessment_missingness",
+      "features_available_by_day99": "age/sex/stage/receptor/histology/metastatic sites/ECOG/treatment history/tumor markers/radiology; no ECG/QS/vitals/prior-med-detail",
+      "incompatible_or_unavailable_variables": "ECG/QTc, QLQ-C30/BR23, vitals, detailed prior medication/radiotherapy/surgery history, safety/MH/CM coded slots, masked registry identifiers",
+      "missingness_and_endpoint_quality_metadata": "structured_missingness_dates_NLP_derived_progression_intervals_radiology_availability",
+      "recommended_use": "external validation or shared-feature pretraining/auxiliary task only after license and endpoint approval",
+      "shared_feature_compatibility": "moderate_low_for_exact_competition_model; sufficient_for_shared_feature_pretraining_or_auxiliary",
+      "source_domain_indicator": "retain_as_metadata_not_predictor",
+      "treatment_class_available": "yes_named_agents_include_CDK4/6_and_endocrine_classes",
+      "treatment_start_time_origin": "identifiable from treatment timeline START_DATE per regimen/line; mbc-pfs reconstructs metastatic lines",
+      "verified_sample_size": 5368
+    },
+    {
+      "baseline_clinical_covariates": "partially_available",
+      "blocker": "Synapse controlled terms/no redistribution/PRISSMM research license; competition/prize use unresolved; possible MSK overlap with E01",
+      "classification": "RESTRICTED_ACCESS",
+      "dataset_id": "E02_GENIE_BPC_BRCA_V1",
+      "day99_landmark_feasible": "conditional_yes_requires_access_and_curation",
+      "documented_progression_indicator": "PFS-I/PFS-M assessments include progressing/stable/responding; must separate death",
+      "endpoint_compatibility": "partial_PFS_definitions_must_be_harmonized_to_documented_progression_only",
+      "estimated_day99_eligible_size": null,
+      "event_vs_censoring_distinguishable": "partial_requires_PRISSMM_endpoint_audit",
+      "features_available_by_day99": "age/sex, receptor subtype, histology/pathology, stage, metastatic sites, treatment intervals, imaging progression assessments, tumor markers",
+      "incompatible_or_unavailable_variables": "ECOG, vital signs, ECG, QoL PROs (absent), longitudinal labs, detailed prior history/safety slots, masked identifiers",
+      "missingness_and_endpoint_quality_metadata": "curated_PRISSMM_assessment_intervals_date_masking_and_QA",
+      "recommended_use": "external validation or shared-feature pretraining after written access/license approval; not direct transfer with restricted features",
+      "shared_feature_compatibility": "low_moderate_no_ECOG/vitals/ECG/QoL/labs_longitudinal_documented",
+      "source_domain_indicator": "retain_as_metadata_not_predictor",
+      "treatment_class_available": "yes_named_systemic_therapies; investigational agents masked",
+      "treatment_start_time_origin": "regimen start/stop intervals relative to diagnosis; treatment line identifiable subject to curation",
+      "verified_sample_size": 1130
+    },
+    {
+      "baseline_clinical_covariates": "available_in_publication_table_baseline",
+      "blocker": "n=45; restricted clinico-pathological dataset; endpoint includes death; patient-level file not inspected in M12A",
+      "classification": "ELIGIBLE_PENDING_ARCHITECT_APPROVAL",
+      "dataset_id": "E03_FIGSHARE_CDK46_CTDNA",
+      "day99_landmark_feasible": "unverified_likely_small_subset_of_45",
+      "documented_progression_indicator": "publication_PFS_progression_or_death_combined; per-patient open-file columns unverified",
+      "endpoint_compatibility": "partial_or_incompatible_until_event_death_separated",
+      "estimated_day99_eligible_size": null,
+      "event_vs_censoring_distinguishable": "unverified_open_file; PFS_definition_combines_death",
+      "features_available_by_day99": "baseline age/ECOG/line/ET/CDK4/6i/disease sites/de_novo/hormone sensitivity/histology/grade/Ki67/ctDNA; no longitudinal competition modalities",
+      "incompatible_or_unavailable_variables": "ECG/vitals/labs/QoL/longitudinal measures/prior med detail/safety counts; combined PFS endpoint; n=45",
+      "missingness_and_endpoint_quality_metadata": "not_verified_without_download",
+      "recommended_use": "external validation feasibility only if open-file endpoint/content verified; not for training",
+      "shared_feature_compatibility": "baseline_shared_only; ctDNA_external_only",
+      "source_domain_indicator": "retain_as_metadata_not_predictor",
+      "treatment_class_available": "yes_palbociclib_40_ribociclib_5",
+      "treatment_start_time_origin": "CDK4/6i+ET treatment initiation identifiable by study design; per-patient dates unverified",
+      "verified_sample_size": 45
+    },
+    {
+      "baseline_clinical_covariates": "trial_specific_unverified",
+      "blocker": "restricted registration/platform agreement; no qualifying modern CDK4/6 dataset located; competition use/redistribution unresolved",
+      "classification": "RESTRICTED_ACCESS",
+      "dataset_id": "E04_PROJECT_DATA_SPHERE",
+      "day99_landmark_feasible": "not_evaluated_no_qualifying_dataset",
+      "documented_progression_indicator": "trial_specific",
+      "endpoint_compatibility": "unknown_not_assessed",
+      "estimated_day99_eligible_size": null,
+      "event_vs_censoring_distinguishable": "trial_specific",
+      "features_available_by_day99": "unknown_trial_specific",
+      "incompatible_or_unavailable_variables": "not assessed; registration required; no modern CDK4/6 cohort located",
+      "missingness_and_endpoint_quality_metadata": "protocol_CRF_data_dictionary_would_be_required",
+      "recommended_use": "unsuitable_in_current_scope",
+      "shared_feature_compatibility": "unknown",
+      "source_domain_indicator": "retain_as_metadata_not_predictor",
+      "treatment_class_available": "historical_breast_trials_not_modern_CDK4/6",
+      "treatment_start_time_origin": "trial-specific; no qualifying modern CDK4/6 dataset located",
+      "verified_sample_size": null
+    },
+    {
+      "baseline_clinical_covariates": "trial_specific",
+      "blocker": "controlled access/agreement; not freely publicly available; potential sponsor/trial overlap",
+      "classification": "RESTRICTED_ACCESS",
+      "dataset_id": "E05_CONTROLLED_TRIAL_IPD_PLATFORMS",
+      "day99_landmark_feasible": "not_evaluated",
+      "documented_progression_indicator": "trial_specific",
+      "endpoint_compatibility": "unknown_high_overlap_risk",
+      "estimated_day99_eligible_size": null,
+      "event_vs_censoring_distinguishable": "trial_specific",
+      "features_available_by_day99": "trial_specific",
+      "incompatible_or_unavailable_variables": "not assessed; not publicly downloadable; potential overlap with competition interventional trial",
+      "missingness_and_endpoint_quality_metadata": "protocol_SAP_required_not_accessed",
+      "recommended_use": "unsuitable_due_to_restricted_access_and_overlap_risk",
+      "shared_feature_compatibility": "unknown",
+      "source_domain_indicator": "retain_as_metadata_not_predictor",
+      "treatment_class_available": "trial_specific",
+      "treatment_start_time_origin": "trial_specific",
+      "verified_sample_size": null
+    },
+    {
+      "baseline_clinical_covariates": "available_primary_breast",
+      "blocker": "clinically incompatible disease setting/treatment/endpoint",
+      "classification": "CLINICALLY_INCOMPATIBLE",
+      "dataset_id": "E06_METABRIC",
+      "day99_landmark_feasible": "no",
+      "documented_progression_indicator": "relapse/disease-free survival, not on-treatment progression timeline",
+      "endpoint_compatibility": "incompatible",
+      "estimated_day99_eligible_size": 0,
+      "event_vs_censoring_distinguishable": "for_primary_recurrence_only",
+      "features_available_by_day99": "baseline primary tumor characteristics; no advanced CDK4/6 timeline or competition longitudinal modalities",
+      "incompatible_or_unavailable_variables": "no ribociclib/CDK4/6 treatment start, no Day-99 landmark, no longitudinal clinical modalities, wrong outcome",
+      "missingness_and_endpoint_quality_metadata": "historical_cohort_metadata",
+      "recommended_use": "unsuitable_for_use",
+      "shared_feature_compatibility": "baseline_only_not_sufficient_for_competition_landmark",
+      "source_domain_indicator": "retain_as_metadata_not_predictor",
+      "treatment_class_available": "modality_indicators_only_no_treatment_dates",
+      "treatment_start_time_origin": "none_for_advanced_CDK4/6; primary diagnosis origin only",
+      "verified_sample_size": 2509
+    },
+    {
+      "baseline_clinical_covariates": "available_primary_breast",
+      "blocker": "clinically incompatible disease setting/treatment/endpoint",
+      "classification": "CLINICALLY_INCOMPATIBLE",
+      "dataset_id": "E07_TCGA_BRCA",
+      "day99_landmark_feasible": "no",
+      "documented_progression_indicator": "primary OS/DFI/PFI not on-treatment progression",
+      "endpoint_compatibility": "incompatible",
+      "estimated_day99_eligible_size": 0,
+      "event_vs_censoring_distinguishable": "primary_survival_only",
+      "features_available_by_day99": "primary tumor baseline fields; no competition treatment timeline or longitudinal features",
+      "incompatible_or_unavailable_variables": "no advanced CDK4/6 treatment origin, no Day-99 landmark, wrong endpoint, missing longitudinal modalities",
+      "missingness_and_endpoint_quality_metadata": "TCGA_clinical_metadata",
+      "recommended_use": "unsuitable_for_use",
+      "shared_feature_compatibility": "baseline_only_not_sufficient",
+      "source_domain_indicator": "retain_as_metadata_not_predictor",
+      "treatment_class_available": "limited_treatment_metadata_not_CDK4/6_advanced",
+      "treatment_start_time_origin": "none_for_advanced_CDK4/6",
+      "verified_sample_size": null
+    },
+    {
+      "baseline_clinical_covariates": "aggregate_only",
+      "blocker": "no public patient-level dataset/license located; registry approval required",
+      "classification": "RESTRICTED_ACCESS",
+      "dataset_id": "E08_OPAL_REGISTRY",
+      "day99_landmark_feasible": "unknown_no_public_data",
+      "documented_progression_indicator": "publication_PFS_investigator/registry; per-patient unverified",
+      "endpoint_compatibility": "unknown_not_assessed",
+      "estimated_day99_eligible_size": null,
+      "event_vs_censoring_distinguishable": "unknown",
+      "features_available_by_day99": "aggregate publications only; patient-level features not accessible",
+      "incompatible_or_unavailable_variables": "no public patient-level data/license",
+      "missingness_and_endpoint_quality_metadata": "not_available",
+      "recommended_use": "not_usable_without_public_data_release_and_license",
+      "shared_feature_compatibility": "unknown",
+      "source_domain_indicator": "retain_as_metadata_not_predictor",
+      "treatment_class_available": "palbociclib_388_ribociclib_235_reported",
+      "treatment_start_time_origin": "registry_theoretically_identifiable_but_no_data_access",
+      "verified_sample_size": 623
+    },
+    {
+      "baseline_clinical_covariates": "unknown_unverified",
+      "blocker": "unverified provenance/license/cohort",
+      "classification": "REJECTED",
+      "dataset_id": "E09_ZENODO_18517072",
+      "day99_landmark_feasible": "unknown",
+      "documented_progression_indicator": "unknown",
+      "endpoint_compatibility": "unverified",
+      "estimated_day99_eligible_size": null,
+      "event_vs_censoring_distinguishable": "unknown",
+      "features_available_by_day99": "unknown",
+      "incompatible_or_unavailable_variables": "unverified metadata, license, cohort and endpoints",
+      "missingness_and_endpoint_quality_metadata": "not_verified",
+      "recommended_use": "unsuitable_for_use",
+      "shared_feature_compatibility": "unverified",
+      "source_domain_indicator": "not_applicable",
+      "treatment_class_available": "unknown",
+      "treatment_start_time_origin": "unknown",
+      "verified_sample_size": null
+    }
+  ],
+  "integrity_requirements": {
+    "notebooks_research_directory_must_remain_unchanged": true,
+    "preserved_tracked_files_sha256": {
+      ".gitignore": "ec86260c826a35ae4e65b90b85d60f6cf44b5251548fd290b40989e323165e86",
+      "configs/k01_calibration.json": "3c86388f0f9255187c39737cbbe47a77556acb8638ccf935d02916dc6ab5b950",
+      "configs/k02_calibration.json": "abd2974e01620c549d9ef536d6a8b607a7936a4ee72af597749ae7be6ccc650d",
+      "configs/k03_calibration.json": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "configs/k04_1_kaggle_native_runtime.json": "7ed0aa148164a4c4aa551fb8b7824bb9f95160191d43dadd41679c56bfc829fb",
+      "configs/k04_1a_kaggle_native_runtime.json": "552d618fe21d568776cade2e12de92ff4638ec5fa9be5777a0fe67fc7395b6bb",
+      "configs/k04_full_data_refit.json": "02a8397ab1949ee669cd47afba597e72e06ba17e9246514a9f251dcb9a683448",
+      "configs/kaggle_native_runtime_profile_registry.json": "965fd02406cde48d8d0f649c25120c7fdfce83bc36e6099ca1aa2123dde9b049",
+      "configs/m10_interpretability_audit.json": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+      "configs/m3_validation.json": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "configs/m4_baselines.json": "ea9c0c0ecac0da8a2a08c0934b71598ce9fd7e10aabd2a5263dc8e8ad8834941",
+      "configs/m5_feature_engineering.json": "0d0d50ff41a3ff5dccc0795668231939655c1585b8ab74897b02d5804978811f",
+      "configs/m6_advanced_survival_modeling.json": "69b7df8bd98a82866846ae664f9ea5c03ced05565bfd209f985f1f39529bf3bb",
+      "configs/m7_domain_generalization.json": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+      "configs/m8a_foundation_models.json": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b",
+      "configs/m8b_gpu_research.json": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
+      "configs/m8c3_uncertainty_aware_ranking.json": "3d4f29bc1b2fa1489919df2de2bdbb058c31fcc82cec5a39b3454b310932c720",
+      "configs/m8c4_temporal_harmonization.json": "23d77c605440dc88b5087f71097a66b0ead585102f92525b4cd14735a300e717",
+      "configs/m8c_clinical_domain_generalization.json": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a",
+      "configs/m9_2_variance_reduction.json": "844c92ae7aabe599899f6a97e6dedd5979c8eea4eda36593bf4453a5068212dd",
+      "configs/m9_3_complementary_survival.json": "03f58d538fb8d66907ee5dfcfcb8cd0b132faf4eceb8c79649495acf18958ef0",
+      "configs/m9_4_confirmation_protocol.json": "3c1b48e11840bae595b830cf37a49119e38ff6341ad3147e97125d304da4ebd6",
+      "configs/m9_ensemble_research.json": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+      "data/sample_submission.csv": "9b085d6d0f69310aea4b991ed068af35467326d1171739921577c5e262bc9f4a",
+      "data/test.csv": "7fc0c67c79cfb51fb8d8374fc09b0151d2ddd64b18760a6b42856a7dd5bc40c9",
+      "data/test/ECG.csv": "f50fba33b2bce7285dc025b010880cc5270324beaf4d75f88288101f33f2be3b",
+      "data/test/ECOG.csv": "7bf89f3d9583b52ce1f2a0fe885ff04fc5ed0126845e456fd130e73cd68ccf80",
+      "data/test/PriorMED.csv": "b64d1bce996b56815aa7ab0c8fad13148afaf37583746c3efb08224c7e90e3c5",
+      "data/test/PriorRAD.csv": "ce7367c6e8966c2339ab309bc44d2dd2bc763702c7720173b7b9f4967af5a223",
+      "data/test/PriorSUR.csv": "a26689c853a180c5b3690ba0e031c7dbf86dc02bd26745fe72088716b9401ee4",
+      "data/test/QS1.csv": "2fe32e4bc725ffaf2a935f44b547354c42b13c881b75edca4f1632d8e3a73aae",
+      "data/test/QS2.csv": "72ddf5e6c6a8fbdeb86c54308f5489899a0be556dc5b10661359a6d1f707de6a",
+      "data/test/VS.csv": "277ca1169a78fb0a66f811caecb6743ab62c5ac694238e12202314128fffaac5",
+      "data/train.csv": "8fce58d206ac941ffbcfe4f69ad238b66d10d3f4fc79c36039fd457dbf98ef56",
+      "data/train/ECG.csv": "0193c52418ffa381ff161a1ee263689386eb038ccccdf65a2ce09852b1342772",
+      "data/train/ECOG.csv": "a20716377bd8ae813aaa6369cc09aa7032bf793400220699e6952c9a9106642e",
+      "data/train/PriorMED.csv": "425d19dcfef6ef94d63499460e4730479c611e77a4a20db5759b04f06b19022d",
+      "data/train/PriorRAD.csv": "3da4a3c61bcd38ab2fa4cebeef14728ac3642e27e0dcf5573a5abe53892a4746",
+      "data/train/PriorSUR.csv": "18cb2bd4e233d0ffe4e315cb0593536d5c65b86c5723374e50e9d20aea20e50b",
+      "data/train/QS1.csv": "789b95703a738f657231423540a9542b68e79a0b94b74db8663118aceeca083f",
+      "data/train/QS2.csv": "d2b7b70f413250ce87d7ea21839b1219839b3b7a0777ac28747634559c39a274",
+      "data/train/VS.csv": "6ac931bf1a38c4134df9349fee93f1d74fb75200600a3037aa03b05702924613",
+      "kaggle_datasets/m8b-research-inputs/configs/m3_validation.json": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "kaggle_datasets/m8b-research-inputs/configs/m8b_gpu_research.json": "b9972df0c5302fef407f78f2e5040f9affde0117eb64fb385ff1fba4d9d1eeb8",
+      "kaggle_datasets/m8b-research-inputs/reports/m2_feature_audit.csv": "3aed24198826ba24d44c81be6f96b3ff718e44a4afebd04b10d90ef02b25cfe7",
+      "kaggle_datasets/m8b-research-inputs/reports/m3_robustness_protocol.json": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "kaggle_datasets/m8b-research-inputs/reports/m8b_kaggle_input_manifest.json": "9724846da8e6ed27b9869dd6512c6b9286fc79c9977989581a7bd657d42643f0",
+      "kaggle_datasets/m8b-research-inputs/reports/m8b_locked_m3_validation_reference.json": "e3848745ff2eb1cabce6622483ed5165a7cf1d77a3a35c039d1cba0be7216d99",
+      "notebooks/k01_ecog_calibration.ipynb": "7c64c497271d9f5069148ff85de5375b0e73bd85b48f90a8aabf408d9016f82f",
+      "notebooks/k02_xgb_aft_ecog.ipynb": "589375af9602de014bd8bad66b64fe6989c0cf55200630e818924a38f46184ef",
+      "notebooks/k03_three_family_ensemble.ipynb": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+      "notebooks/k04_1_native_runtime_ensemble.ipynb": "71dbc9a9f01673cda3c93533a38af7e126577d04b61ea4b827b292a365bff81d",
+      "notebooks/k04_1a_native_runtime_ensemble.ipynb": "322a1e5f46972e6c127c893bc10eaf7025aa7b5a8a1a56d206bab65f80ca55d7",
+      "notebooks/k04_full_data_three_family_ensemble.ipynb": "b70dbc9a81567f8ecbcf624d2912df6b3e1d9da6ab09d460758d5aa06a5c54f3",
+      "notebooks/research/m8b_gpu_foundation_screening.ipynb": "4fe26b2033d9a6cebba786c798efda7849c7545a976b006242f577b3769a2264",
+      "notebooks/research/m8b_gpu_preflight.ipynb": "cd7efeff1f43d1146afc4542aef5a4b6528e1af6475883e145a61daf267663e3",
+      "notebooks/research/m8b_gpu_stage_c_validation.ipynb": "fd85b6d89a42bc8fbd06700309678719f2c577bc7d4d5ba4b7f884b410c3b258",
+      "notebooks/research/m8b_gpu_stage_d_robustness.ipynb": "2affee58a5bb0f1b660525ac74f05ef3c0d5ff5b9071488b53f61df313b75736",
+      "pyproject.toml": "f508ac1045c27c2b15d7782abb3e581e5e182ee83121763b2de5f37ee247cc4a",
+      "reports/K01_2_readable_notebook.md": "b9b3c6bb018d1dd20ff4cb24dbb3cd74454771df502ee4b490cccfed74829b6f",
+      "reports/K01_calibration_readiness.md": "172be256a617688a41c56dc0ea1c5dd136eacc0117e80d765b9702c9d336b2c8",
+      "reports/K01_offline_dependency_report.md": "ad6008c50ecae3daa50cc17eefde899a72f9b51ab0b61b728e477fcdac12bbbd",
+      "reports/K02_calibration_readiness.md": "4ddf412138a2c93084fa2a4849e7fdb973aa8631436dcce939f43708466a4bf9",
+      "reports/K02_offline_dependency_report.md": "d6a648a3166927351b35a45522e452b60530f972f047815a53b22a6b121cfa7c",
+      "reports/K03_calibration_readiness.md": "c5d975a96d8107fe1381673a29943dd7dc82362d72073909221d63994b1cf062",
+      "reports/K03_offline_dependency_report.md": "92fe11f6ee6ff9dbffa5a6a82bac205e446401aeda75576b16886ed1854eb596",
+      "reports/K04_1_kaggle_native_runtime_compatibility.md": "56c5daadec629b6da1d8a6025d44fa11d9de59549cc302d2262595afd194495a",
+      "reports/K04_1a_kaggle_native_runtime_registry_compatibility.md": "f6f8293595d0224c3976a2e0db9709cdbb69d187052e5349a618cf3083b0f609",
+      "reports/K04_full_data_refit_readiness.md": "4d860d64e968b9e7742d3995b5365b85206578ca42e2659d318f43f9ef9d4a21",
+      "reports/K04_offline_dependency_report.md": "0e8b9c0cc9b6b72ce38ed6f4786f73cc41324644abc57e16b738c05e71493416",
+      "reports/M10_selected_architecture_audit.md": "38505a90c00384290b7af34f0872548ace5b0c883f03f3faeb5c5140be499874",
+      "reports/M11_final_release_audit.md": "d8303a3e6258dcbd1f2f5e9c673bd3838a92be8ddcf91cc17147bfb968cfdb28",
+      "reports/M1_initialization.md": "9508bb343738e09b674c084a6a05b1b285cb36ee2f93923cb2c8b67b1e53cf8e",
+      "reports/M2_data_intelligence.md": "aba5eb17682ded41fb6f01623471a2ae927beeaca8d2cac27548f5986ebbb7f3",
+      "reports/M3_validation_framework.md": "24de074e470024b88a4223f6dd962ff762c9f55fb02a7b15648026d05277a25b",
+      "reports/M4_baseline_campaign.md": "594e7e16d3b8b08090ba6aef3312cdfc4808154a309016e553524772ca7824dd",
+      "reports/M5_feature_engineering.md": "158108a5affa6e923cf6b186df1cc2b232c2fb48af0f65f4339d350c56536be3",
+      "reports/M6_advanced_survival_modeling.md": "f8d73389c11176b739a73ff34b319d91c6979b9cda7ff04661b7f837dbe4dec3",
+      "reports/M7_domain_generalization.md": "16a560694a7177c0d50c5bf9858b10a9accdd8e9616ac085653f220de0eb056e",
+      "reports/M8A_foundation_model_research.md": "26ffe2436032e413071168f3d363e51288c672e5ab810e560a4b6345cc5ae5ca",
+      "reports/M8B_1_gpu_research_readiness.md": "d24ff673646bfda3a2fdda1a793fd44ebfcbbfb4e5a1b33a110bb9d1c49f542b",
+      "reports/M8B_1a_scientific_integrity.md": "882cd988b62aebf3b1041a9bb898b28725c154270522126c31f82d3552b93c08",
+      "reports/M8B_1b_kaggle_native_runtime_alignment.md": "7ff63c94decdd9fe237b0028161db8f4b2d2219597cc3547e363eaf85f4deef5",
+      "reports/M8B_1c_model_asset_resolution.md": "099b99394258c4ceef97b22a94d49796caabe7101ee40b8cc8802f3cc0e566a5",
+      "reports/M8B_1d_2_kaggle_kernel_size_hotfix.md": "008b984ec9e22db271fc54d3d96aad8fd4938578b8f02940834b6e2a5eb86d9b",
+      "reports/M8B_1d_accelerated_gpu_research.md": "642335e596d2d6a5e9174188ad3a46ad453e33d56808b1477b19c41b5a7a93df",
+      "reports/M8C_1_2_clinical_domain_generalization.md": "7d1e593327fba395cd8b740069107618b71b4483b13a93be0fae1aa0a4c42522",
+      "reports/M8C_3_uncertainty_aware_survival_ranking.md": "a52eee257827839d55177af6998219b91f4447cd15780cdb41e81a9dc63a96d7",
+      "reports/M8C_4_temporal_harmonization.md": "639db9e7026a874b4d82a51790c06e2bf520fe7d2c1568e9d86c1d586172ae84",
+      "reports/M9_1_robust_ensemble_research.md": "73bf0215edfe6d3717beb1a3dfe3c513d4185254f771180df66033b429c39fcb",
+      "reports/M9_2_variance_reduced_survival_ensemble.md": "22774f8b9779af3e24de55ec75997eae98cdd8ac8d1b9843bbacf0aab583c089",
+      "reports/M9_3_complementary_survival_models.md": "fd32858d1d4f162f990b2029cdb6955c06052de3e61523108dcc3ff30da4a01d",
+      "reports/M9_4A_independent_confirmation_protocol.md": "a9677601b8a2b3d037d953428b244e3d824a7a1f0aeb271d6281129729e1f201",
+      "reports/M9_4B_confirmation_evaluation.md": "b93556e1b4ef2a1dcae8675d7c527fe77feecabde1f95a2d2c871d67f7413c8e",
+      "reports/k01_fixed_config_cv.json": "469cf17bfade99c13865a3fbfe1393bc115d47a3058a49be64e94aab22f7d74e",
+      "reports/k01_local_notebook_parity.json": "1e8cd1ed49d534625a78cc76fed87e50ee72755bb8d7e5085ef04774a659270d",
+      "reports/k01_notebook_provenance.json": "96b45e688b59d2b6547a9042377840ea53f543de0bae3bac18b4fd1582c6be5a",
+      "reports/k01_robustness_results.json": "93a989546a7a02742f8dea5dcd010088539430da1a4b3c4929c29e38103d279b",
+      "reports/k02_fixed_config_cv.json": "f0f1101f76f09c430a4df0a5bf144d938715d5d4c28405e8a75c2e6e6c113698",
+      "reports/k02_local_notebook_parity.json": "d4cefe68785df02fc611f24a06dad2bbf5f946628ee335eb8a1f3368114da52e",
+      "reports/k02_notebook_provenance.json": "be7822ba67a388be73191352e2e5cb255e760b8e6683e79933409d53a9ccc8a0",
+      "reports/k02_robustness_results.json": "83e9e29c17ed1ae82aabe759deab95bafb22f7341f5bf8c2649c5e92e5b0a802",
+      "reports/k03_fixed_config_cv.json": "d76f329531ffbf1bdd511b07e8664490ec2dfde199dbb5c673713d70ed002e5b",
+      "reports/k03_local_notebook_parity.json": "70e280220170a1202ef9b1f518875600c69a6fe236fc2fa2514231d1dfc3b107",
+      "reports/k03_notebook_provenance.json": "c7ff8a0de8f9f390455f2bafa84048363adcf17e00d49ec55132cf72220631b1",
+      "reports/k03_robustness_results.json": "cfea3b8e8bce864725ecf069c33ed35475dc181686ddd91a9ae080fe37c5e63e",
+      "reports/k04_1_cross_environment_parity.json": "848169e555baf133a545cdc981079e42443b8ee8db81af7b95ee99263f303a21",
+      "reports/k04_1_local_notebook_parity.json": "7518747c3923356f9ce564e116e4fdf51c4eecafd99762e7a75f2e51d7246fec",
+      "reports/k04_1_native_runtime_profile.json": "2ff2e1b14545bd67a9de6c5c6aad1196fcdfcefbb7b46db2fd7f98abc5d4b05a",
+      "reports/k04_1_notebook_provenance.json": "7167273735ad983b970f0a6f75e7751bd2090773ea29297bbd72c8964c140911",
+      "reports/k04_1_runtime_resources.json": "776ea4ab295312d816c76ed17aa42c154e9f2fe7e2c0ad4c0ef5cb1920960af6",
+      "reports/k04_1a_cross_environment_parity.json": "ca8cf08c3221269afdb26bb6494b0bbf13ba008ab8f7238a56e1b9493d855353",
+      "reports/k04_1a_local_notebook_parity.json": "c73933288acf4f509432d375450849d59816c46832107df8ed38b88b256bfcb2",
+      "reports/k04_1a_native_runtime_profile.json": "34f1a4c65f3359d1195c1bf727c7dcb5572a069554a3b4b4e431ae195f1b31ba",
+      "reports/k04_1a_notebook_provenance.json": "20e63852e0e2027081f2cb303b5a71ee9971a6472a64a8f342f0c5c911601dd1",
+      "reports/k04_1a_runtime_resources.json": "4c3ac435c1949a2cf08ebb29d86d986886857f78e0842d87ac99a163f4d364ed",
+      "reports/k04_local_notebook_parity.json": "87a3fa5098322eb39ce616b593605c4206a3fd3d69ff07b73497033f27c654f1",
+      "reports/k04_notebook_provenance.json": "20e8b6bec1f75984fb2e11118db6dca0f68d1668ac6bd2bbb3745af350ed3f01",
+      "reports/k04_runtime_resources.json": "b12fd698c981acf10e22c154424e719ceaa78afdf73376d87753cef8809d1e59",
+      "reports/k04_training_manifest.json": "6a7ce7c21e7a3c79dceb7acc291930cdf02fd13a717cfe7f12706d17ff567b73",
+      "reports/m10_component_importance.json": "8a35a1425da44db445aad8eaa7c698ac8566b612800505c6c6f299c85b7a61db",
+      "reports/m10_feature_interpretation_registry.json": "d4893663260937d56b7668d71311e9e15632d895ef941c651502ba30d955446c",
+      "reports/m10_grouped_permutation_importance.json": "a06518abf6a7d5fed5bdc7c2f4346fa2aced286476cb11d0f771680969109322",
+      "reports/m10_production_readiness.json": "fdefc8ad72bb9cdb3dcf9dd551a9c79483e06eacfd14eb9f9231eaf6639cc68e",
+      "reports/m10_robustness_and_failure_modes.json": "ad02216c9827d260e64c63bf8eff88815b6fd9eb85fc09bece89134488e3f2b6",
+      "reports/m1_inventory.json": "a99804c797e24ee67b421244d623cec56e7c4011e79d1cd75c212f1ca5e8b2ca",
+      "reports/m1_raw_data_manifest.json": "f4c61f9fb0631ff1bfaebdaceb6bfba4e1b16bf683a3bbbb6942c25f01d1edfe",
+      "reports/m2_duplicate_key_audit.json": "7717d1f392a871a6482ec467f43bacf294ff516a1df40c6cb0a609f830b721cb",
+      "reports/m2_feature_audit.csv": "3aed24198826ba24d44c81be6f96b3ff718e44a4afebd04b10d90ef02b25cfe7",
+      "reports/m2_feature_space_manifest.json": "bb8ac051055134a99ee66b8c0b0c7cd14c3faa7cb47be01c915618a3feb5f979",
+      "reports/m2_inventory.json": "d499b9d12a187dee335fea8d4525ea448a6d6fef6130043cc7daa3116f5bd5e5",
+      "reports/m2_longitudinal_audit.json": "52de2b42887e9e62d067b29cd5cf0723e5b3e526ed3c84bd1611c2942427159d",
+      "reports/m2_missingness_audit.json": "5af565e066b9783303d5cb4b91692960885bb53678cf29235da3140c793efc9a",
+      "reports/m2_prior_history_audit.json": "2071f028270728d751956df42aa395241ce2b8144524cd5f875a292b263f4219",
+      "reports/m2_survival_audit.json": "dfb2756c7c9f58343ec270e966a84ddc7a74edf89d091795902b83a10fc51984",
+      "reports/m3_confirmation_partition_summary.json": "1fa600950721cacdd8ffb984a3f4efaa7ad971f8ced84ccc76def36486da6af7",
+      "reports/m3_feature_space_refinement.json": "56543fd9a98e590e599ee45c048cc7f6d6cd0ffd1436cbf7fb2ef9bb3e70d9ff",
+      "reports/m3_fold_balance.csv": "21f75b3bd50f2adad5ced2d230d746723bd0fed932bd7b6c7e9d18b2114bb2cf",
+      "reports/m3_fold_manifest.json": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+      "reports/m3_metric_verification.json": "62c9f234bcd090891e1b89415fef08ff200788718ef4064d0c5ff0783ecca0b5",
+      "reports/m3_robustness_protocol.json": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "reports/m4_champion.json": "436ad86d8f34a9eca61bb0004eb6eb65f3720f4ce95ca166f3a9d1089e38cdbf",
+      "reports/m4_cv_results.json": "e7a9864ef4354cb95e1fe3b4661f2836e34ed0ba519fdb580421d6bb0ec0a3cb",
+      "reports/m4_feature_manifest.json": "c84dca9db51281c72cf604e3a6b22f7d3c297e2d269cb73bada72974938e2204",
+      "reports/m4_model_comparison.csv": "be79a4e87eaa0a2586b882cdd0677fc656ee9942c045c530a323e32384d82330",
+      "reports/m4_paired_comparisons.json": "3c06d0b3083059fbd74b80dd411552b888d28250669844f83df7b442daff3d32",
+      "reports/m4_robustness_results.json": "4cdfda1fb38a12e44d8d6504b548b90d9d2bf32e0d7c7ba30d04af4ad2878f40",
+      "reports/m5_block_ablation_comparison.csv": "862a6fc4345ff8195614b73de17b9f41e3b8878c6808f402f7efd3e85f2de6af",
+      "reports/m5_candidate_comparison.csv": "369f29e1e121641458ffb24e5790f4121b4f1282b92b7ab626743b454f9e0aea",
+      "reports/m5_cv_results.json": "e00ff268051716c0d07e992ea4457f131f1fb48f2060e2582085d2de82df7a68",
+      "reports/m5_feature_space_manifest.json": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+      "reports/m5_missingness_policy_comparison.csv": "1603eefb10fb10285f8dd0b46bf5a5e4aae5b4b8a44e5fecbefc175d12ec4a74",
+      "reports/m5_paired_comparisons.json": "f1c8a5f34982ca646aa1e53be3bbbc6b6a1aaf283bb92c079371e4ef5ec30b13",
+      "reports/m5_preprocessing_manifest.json": "602de1743a76b60c868ffa970e01e1a987a1d18efb4581f3df7c1a39517b412e",
+      "reports/m5_recommended_spaces.json": "758103e31669d7947992fbed3a3ac19f34673b8f5c5b48c075a9e10db0c0c8cf",
+      "reports/m5_robustness_results.json": "f411d58c06d7fd958733934ea094189d6a4f3cc40b60906503ce78940016e5ad",
+      "reports/m6_candidate_comparison.csv": "293bb8a36b774afd9b68b68ccdb9ff930d072e14e77b07c122f6b7c5adde4188",
+      "reports/m6_complementarity.json": "856e9bdbc09409cd714be16d64aa597ae8596f2c01c1ac72046feec9aef0eee7",
+      "reports/m6_cv_results.json": "470b8c02218ee88159848e407264e953229014fcdd9df7f9280e7fa8b89e8c28",
+      "reports/m6_dependency_report.json": "136e18fe4f6b296da506ec7e41e8c90b61eba2006c563c4762a414df7ed3b1ad",
+      "reports/m6_experiment_registry.json": "25b756b26764971c508572aec154086177f12fb3bcb624d96cfb86dcff6cd623",
+      "reports/m6_paired_comparisons.json": "8868e539502a69356026345a1892242ed5d839f73ac5340fbe6771167f69c1ba",
+      "reports/m6_recommended_shortlist.json": "32e7728612b12c3b20e10c8812c7a8a002ff5e1390fcffc0b3e6ae6351b62906",
+      "reports/m6_robustness_results.json": "93820c2e25816644e1f599dda216be58ca0992ec8404f931434110ab722add34",
+      "reports/m7_candidate_comparison.csv": "37c0641519703e1abcb5a54c507db029c6bf7209d386d9913f79cc73e5560b7c",
+      "reports/m7_complementarity.json": "a2e899b3852ddb55e3ee358583a1c36149f7872b7d35c2f6d0dfdb3ba1bc273f",
+      "reports/m7_cv_results.json": "455f3eaf373e1a60241240c8cf42b3ee7653a6c2eec60c2241aaccfbc16a9962",
+      "reports/m7_domain_shift_audit.json": "0968a7f1bddc8d1cb6abacc3d3fda11d5ec6c2f62517ddee7cd80294495d96a9",
+      "reports/m7_ensemble_pilot.json": "d8d73c9cd4b439c5d140844c35c4a5d3a831da350a3a90c9fcba83bcb71bc832",
+      "reports/m7_experiment_registry.json": "7ed10dc1c6c99f3d3a7479788b531bbbdb4945bca34cc4aca493c158262410a4",
+      "reports/m7_feature_audit.csv": "da5a7119e8573ff1c86fc1c7666cd9382081f132e57615a3e5351ff3f40b611a",
+      "reports/m7_paired_comparisons.json": "70f11b181b5afb5eb2e32ada6efeb8cbf67149211eebb420f20d6ade018038fe",
+      "reports/m7_pseudo_domain_results.json": "91ee13d9795840ec33d9a73ca90c3673952cd4466bd8d8b7258b02abc1fc97cc",
+      "reports/m7_recommended_shortlist.json": "fe4bcf032835be1403a5d9b420f8025f10176f47442912647270cd1f855ace6e",
+      "reports/m7_robustness_results.json": "33e5aa6b3ff248a5a80b90003c12f19cbc1eafda48be7f0e987d290b2c48d041",
+      "reports/m8a_complementarity.json": "7f04ee7d004f3738c4c50e768fb1e7b87cde06b862df6f894c9e62dd94bcdd0c",
+      "reports/m8a_cv_results.json": "f6ff975c10242251d0fb624ea4330b95dae4fd6bfa44756a8ca1b7005ef05f07",
+      "reports/m8a_dependency_compatibility.json": "c1fe45d83fd7af7caf5a23b3c71f2e0ece30bef6cc7ce6b2849fcae8f43d0304",
+      "reports/m8a_feasibility_results.json": "a1c922613a0b4d2b4c9d53562c7a3e5dca7a9cf6e3c6e1fda17a5d17d79b9501",
+      "reports/m8a_gpu_execution_plan.md": "9277da956551200be3c3051cc98fdf1679722400c9f99d64ff20543be2bdf663",
+      "reports/m8a_model_provenance_registry.json": "bfc70a973965da6123bce247f77af91ddf66de2356d53626a15b550eb3ef9f83",
+      "reports/m8a_recommended_shortlist.json": "1944112c06f0452e43432a1865f73b2fb765a32ef7c582aceca76d4229fc0246",
+      "reports/m8a_robustness_results.json": "e2f13d78ebd100a7bda0a3252be5e8098c94a08702f2672a3a0d62c0bb1ece1f",
+      "reports/m8b_cpu_adapter_smoke.json": "5b9ddeda9e47b59b88ce0d1d0d470b2fe15fd94f63b42857f1731b7b0d8db8d7",
+      "reports/m8b_gpu_campaign_plan.md": "bf280c5a250df0002931497a6f5e5c6eb49d2125ae18dadfa393d4da40e2cf12",
+      "reports/m8b_gpu_dependency_manifest.json": "b54aa4fa8ae53246c4236c4d9a07965173785815102cb683bb87a2dfe3058435",
+      "reports/m8b_gpu_foundation_screening_notebook_provenance.json": "ef277f77e5901a2b026dffa17b058b0a9d1469337c07f34968a85219c097978a",
+      "reports/m8b_gpu_preflight_notebook_provenance.json": "8f1fd3b2674095552a3468a26fdaa3a60ca5e05de683de8cf5d3346bd14cdacd",
+      "reports/m8b_gpu_stage_c_validation_notebook_provenance.json": "c030be9ca28a9e3cdf08105a94088402814d6943fac58c8ac37519fb4952e8a8",
+      "reports/m8b_gpu_stage_d_robustness_notebook_provenance.json": "81e10e0884fe089c383da6bc7621ffbd6f8248785ebf78e39f2bd5613f432812",
+      "reports/m8b_kaggle_input_manifest.json": "9724846da8e6ed27b9869dd6512c6b9286fc79c9977989581a7bd657d42643f0",
+      "reports/m8b_locked_m3_validation_reference.json": "e3848745ff2eb1cabce6622483ed5165a7cf1d77a3a35c039d1cba0be7216d99",
+      "reports/m8b_model_provenance_registry.json": "023382c556e101ac8d182a0b145395cbe2c180760cc1f60f067e23b20dffbeea",
+      "reports/m8b_research_input_dataset_manifest.json": "9feceb7bd9ece8c8e06f1d97d35cdcd719e7259a8938ffae3afb29bcc4907d5f",
+      "reports/m8c3_candidate_comparison.csv": "410e1a4da655d6b16572fc50a877365b2fb7f519b2789121506058fb2af81ac1",
+      "reports/m8c3_complementarity.json": "3c1e55825e9e046416eb9c724bcfeb255fa5b829766f9ee0d2fe7753ac877fba",
+      "reports/m8c3_cv_results.json": "3b4f55d7e9f64f38f97a7ddbd61fb1a0ae2a1dbf5618d7df59f02242a20eba43",
+      "reports/m8c3_stage_b_screening.json": "6da1270335e8c0b299fec1b8ff44106f3dd8eae52a324975eeab13eec89e50f4",
+      "reports/m8c3_timing_robustness.json": "c22d7467c8aac34d388d210ffcd470514f8965ae44a51ae775613d3d7102147c",
+      "reports/m8c4_candidate_comparison.csv": "d7370a5c968ba7a169b97037e25de832b241c4636c43a897ba1e4ca8dbe67cb2",
+      "reports/m8c4_complementarity.json": "ca7536207660d1b401579347064031863e93a76c48addcc65e5287ab4b6c773a",
+      "reports/m8c4_cv_results.json": "5565047160209e84117fb0ccad56c06edb80cf152f9a6e294a86e07305dc4be9",
+      "reports/m8c4_feature_manifest.json": "10f4bdb53db731b78431278a3d8f78130ed19df50a74c66b19219bba42fd7f82",
+      "reports/m8c4_schedule_robustness.json": "e5c0e19e2ba0b2b63d0fdd766bbfce4991e03d05551341373368cd16367eea06",
+      "reports/m8c4_stage_b_screening.json": "ec857e79ee1ebb176cd2e5f568da9fee395eab164a99d1d297b659c7ad7979c4",
+      "reports/m8c4_temporal_coverage.json": "92a21adcb7b30b787f3dec39866e8305aa21cafa9d865bb14e7c4bf7ba28dd2d",
+      "reports/m8c_candidate_comparison.csv": "c95d93bc8234535da3c7236d6c6de9f81589c7312db06eb02538179feb2467b9",
+      "reports/m8c_clinical_evidence_registry.json": "4cdb5f33aae6e70ea6f23fc59beacaf46701586216d5f1a7f30c54ddd6a1ca7b",
+      "reports/m8c_clinical_feature_audit.json": "928a9938da68a3066c3dd4ffe3ede5e3115be8ea5cd540b8c3ed14292105e824",
+      "reports/m8c_complementarity.json": "4e0efe66661421ae123770278296f263f91cb574df855f4380ac127bab4341f2",
+      "reports/m8c_cv_results.json": "aa43d0c301ff6ac0ad82130b7fe0ff577e9b118d2ab8c8a3aeb3bc4c0238e10a",
+      "reports/m8c_pseudo_domain_protocol.json": "93e0ab567a1496f1c1dcea6d1f1c9ce0c15ec810115a80a2b1318a2993f3d4ee",
+      "reports/m8c_robustness_results.json": "d914a6ef91e731b770283a0556b1afdf78d92cade3822dda70b4bcb7b09bdf15",
+      "reports/m8c_stage_b_screening.json": "71646e578b2e12594deec501f616f4cb57f4d609935039e37be701ed47ae7b46",
+      "reports/m8c_transfer_results.json": "dd5877dfb82195bda214c4ea1c39535d86d0541a4e7deb7a321b2e1629a93498",
+      "reports/m9_2_candidate_comparison.csv": "c73f15f43b678df7cc43fae838670bc82bca479ff0e2f06042d7b298c3ad47e1",
+      "reports/m9_2_complementarity.json": "ebde973c41cf4dfd991bacb301080827597039266b439b5b0d4184b0bb5cc786",
+      "reports/m9_2_component_stability.json": "db211b0a8461d1cc254944793fbfef428f03c5903828459ac60d41a608b48099",
+      "reports/m9_2_cv_results.json": "bb4854af05131b627995b8b9bd00320ad93f1b5c07e540f15b6c708e54c4e8dc",
+      "reports/m9_2_paired_comparisons.json": "3d6a34f73904021db78d40dbbfcc6fbd5616dc651144ce7556f3da524f3b2857",
+      "reports/m9_2_robustness_results.json": "2b1f1cb1f6723aed8e2597477ceeace1e13022f0a3df244ad22492a146531d8d",
+      "reports/m9_2_runtime_resources.json": "c53e253c5ca81e96fba713647d48c3507c9f95976190478208f5d711fd72ec92",
+      "reports/m9_2_schedule_robustness.json": "c87d6a4ce078404f98234150063d240c36a47aca18b16d4049208180552ced51",
+      "reports/m9_3_adapter_verification.json": "5dd161a81aed37589cd28c0c38972912dd6c565c80942278059b8e7175b014d4",
+      "reports/m9_3_candidate_comparison.csv": "e0b983634118529f645584c73ecd25bfc4a06ca87c16b8650d0f0c5a1613c385",
+      "reports/m9_3_complementarity.json": "ea50d5afa89207a6a5ad526264c1f04f9f1fcb928a939078c55ab3c749741cb2",
+      "reports/m9_3_cv_results.json": "a7a6d12f87b57f8ee5b7fc26a987d570fa35781b6379677d3729de5ff5ee74e1",
+      "reports/m9_3_paired_comparisons.json": "46fa136d9713c4acabcf1abffd80ec9f6e96a3a7aacdbca26c1baa10fd7f4576",
+      "reports/m9_3_robustness_results.json": "3eeecd54d8c531d86247cde6c7fcd55bd810467e7e7b8402938eace68790b9d5",
+      "reports/m9_3_runtime_resources.json": "7ec458e769aec4944b49fd2d0952023e3da9f114467b13961ab5b1eb80409ca1",
+      "reports/m9_3_schedule_robustness.json": "16eec9cb0aa70ff64c896b99c1bdee2a3692736ed9011346e74b134853f3e2c2",
+      "reports/m9_4_candidate_lock.json": "ad69286418d5fbddc70dc4bbe097128f62085938ace324d588a09d5d11fcf918",
+      "reports/m9_4_confirmation_evaluation.json": "00a4d63e132cb9a38615c48eb63902726cf6e33d1935b76c92e1f1638ab7a049",
+      "reports/m9_4_confirmation_readiness.json": "78760170f62d7988e7eeaa9d2d0ca83520311856feef5c1f472361619ad88719",
+      "reports/m9_4_reference_split_manifest.json": "97ec08a5c54ac04061424b824120cb0fa1523e12e784efc1b42fe51efa9e9b72",
+      "reports/m9_candidate_comparison.csv": "062a4505b75d9c6bb888f21686a9b874182935785d6d6bd32cc687abc6b86dab",
+      "reports/m9_complementarity.json": "a8fe02526052985e3ed0dbaa6c27473663db83b516c52bfdf258e27700efb7e4",
+      "reports/m9_component_registry.json": "8c57321c8888a21ce2fc62581cb4cd18326222c0ddabc6c71477f22e85fe564e",
+      "reports/m9_ensemble_cv_results.json": "a2fee9dca3d75b0d50dcb01d32dd742f7b076d6ff0f0de77f164a80bec8af125",
+      "reports/m9_paired_comparisons.json": "4ce85b40db1b8c97d73c52d71a0949510f33cda5365788c094fafc52ebe14671",
+      "reports/m9_reference_normalization.json": "bf4c16c3cfbe4e2785d229072563afd392bb7c18fd567f149f016930c5980592",
+      "reports/m9_robustness_results.json": "7efc2a4ba4e2998d1a6798a35b00e48468249310cdf5cd32df0d874001bc558f",
+      "reports/m9_runtime_resources.json": "5091eec47ea4fadc8430e9747121ac7f27b1ccf2f7288175299bd739527fe012",
+      "reports/m9_schedule_robustness.json": "1a0473d3570fabbb641cd1eb72a321d3f55a60f3594555111f842b3afcdab8cf",
+      "scripts/analyze_m8b_private_results.py": "4979bd43dd638c57c678e07b799659ddc1dcf9b1a73d744b1a801f5b013f78e0",
+      "scripts/build_m8b_reports.py": "656947ba66b42496bd87fb3f7e2eac07759e1ea4162c5c9a7c01256e11a30635",
+      "scripts/generate_k01_notebook.py": "f439f69c3f78441dc4dd233b84b3e87032791aba28d2bce70747b3de7c5feeab",
+      "scripts/generate_k02_notebook.py": "211c1bcc0fb3ca599f181bfbfa6a60de4dd6876698fbfa56ef1b1c966d3ee639",
+      "scripts/generate_k03_notebook.py": "a3f5b83a8a2af93ef517a511458861ffac9f04c98c1e227507c082aba53e01c6",
+      "scripts/generate_k04_1_notebook.py": "91df525c706c92bcb23b2fdc4051d749ccec8861b24383263667569608234c00",
+      "scripts/generate_k04_1a_notebook.py": "5aacfcfa236d5d223978f68e9854351da859b1b2b9fbc00d9c62c9648647dff1",
+      "scripts/generate_k04_notebook.py": "6bd1aae14f924106b37a78bd279cdb95054257bb8efb0e59dae1f10fe8c43749",
+      "scripts/run_k01_verification.py": "b63fffcbb45986abe2b7650e76dd508b9b71ff7a4b15c5d6b570113bc38cbc90",
+      "scripts/run_k02_verification.py": "d945bdd4a9dbbc72a4ce3f0fffc88355fa601f040e5b831bfdda156d8538595a",
+      "scripts/run_k03_verification.py": "fd922f036698f63ff5847684c13bcecc0d24e9c2c22ee84b404021c709b25389",
+      "scripts/run_k04_1_compatibility.py": "9a57d1fc9d386a3b96bfb1a76dd98a6bd957255acd37034fc7076ca1442c4ddc",
+      "scripts/run_k04_1a_compatibility.py": "ac1d9470f81f8e5f5504d3046a4ecb1feeafd0ae7696e2c4118d8926e31ff5b2",
+      "scripts/run_m10_audit.py": "3b54b5e76d457962de8a34308d2e07f548a3063800ec180712cb225d5b8c3ea9",
+      "scripts/run_m11_k04_release.py": "62bd4ed20d7dbe772716829628017096c438e42890dd1ad1cb71416785321bc2",
+      "scripts/run_m2_audit.py": "c9c7023c5ce611652bae44e5b7c8d78224dee95cc5fd054c5e550d8ba219f6aa",
+      "scripts/run_m3_freeze.py": "beec55b410970f7c245db580a0494e60a8f3ef581f482d15662034da1a3dd35c",
+      "scripts/run_m4_campaign.py": "2fbf28c4dbc3bacbb6cb60d7beac7a9c717068dfec98afee255869b2bc512e7b",
+      "scripts/run_m5_campaign.py": "dcf1ea0d6e8db35bd3bfeb1b50a7c2b5a3c79457c5cb787621db0d9402a91e2f",
+      "scripts/run_m6_campaign.py": "1a7cc1ac684a4745d9053895c6a3df133f584641605aa3f6db8fb663eac05282",
+      "scripts/run_m7_campaign.py": "7159190f80927b247a6126613abea31ac462e11e01d0ec4180b3736bbd966341",
+      "scripts/run_m8a_campaign.py": "f3b81aa051a32b1ee4a528745020f86f1fed81e7d11cd81bcf1dde45767bdbe8",
+      "scripts/run_m8b_cpu_smoke.py": "b5de82d22fae3748ad05b7a8a61e90dc9c7f1d58e99b9e851d7fcbbca746a844",
+      "scripts/run_m8c3_campaign.py": "c45cef2d5485c5df414ca4616d879c243fae402b8fff0bf97362fe941d66ac9e",
+      "scripts/run_m8c4_campaign.py": "b5feb38bac8aa6252138e69e5d3ade8a627f0ed0776efb389ec7ac8963afb86c",
+      "scripts/run_m8c_campaign.py": "41cbbca1ae324e8c622026b7d96f500edf98d158c4ac3e0d6f29cb2734686449",
+      "scripts/run_m9_1_campaign.py": "f514dd19524758e0ffcaca237c0e776c8e5cfcd0482f44c99fe56060f6361663",
+      "scripts/run_m9_2_campaign.py": "206fa5066b184d38c9ba58581ae7b5d7b186d5ce31f7a43d8803cf7ef9b9c2c6",
+      "scripts/run_m9_3_campaign.py": "45890921ecfa24b6ca1eea3602f40be549163c0c3cfb312eb66a1ee61c279308",
+      "scripts/run_m9_4_execute_confirmation.py": "c1356083534a76b67cbf5891bc32e9872f6c6ccbd0de029c53b05ad6a96c13fa",
+      "scripts/run_m9_4_prepare.py": "a81bd2c131da1a3e150392960aa1fd2816b8409d7bf4a028704b9949a6cd96e5",
+      "scripts/verify_k01_parity.py": "29be7d2e0a941be69a44b31b3a8a64ac3283d447ae05bab5589d91821d93be61",
+      "scripts/verify_k02_parity.py": "6865151476a40f27497983a1b6679fe6f5d417ddc4c56411f0c9d2837b1da8d0",
+      "scripts/verify_k03_parity.py": "dba021166cb91275c4ed0f6c7ee778b6f74341b148a0cc36dc9ce0b3ff31dfa5",
+      "scripts/verify_k04_1_parity.py": "8a6d3746374564de3f0df663f6bb93b467fe913f05048a157d443a6426f53603",
+      "scripts/verify_k04_1a_parity.py": "5be08797395e93831de5945ddcf2827d8faf6157f9cff55ecf8ad9b00b532be0",
+      "scripts/verify_k04_parity.py": "20a40e95d4c4bbbc5c21f9338b45d2cb744f0c2957fb078789e8a8ca081e299e",
+      "src/novartis_pfs/__init__.py": "1851b5d10c244284f9d57aa0798056851b8f9d17f15874e0a8f6307a6f528e3b",
+      "src/novartis_pfs/__main__.py": "7705201bd5f6078e14bc07d68bc7f850a6cee72f88f2bb5e1f1eb12fb1b150a2",
+      "src/novartis_pfs/audit/__init__.py": "ff5a8ef66401d551935bf8c80b5138c0230e6fa3498e2aba0ff5ba65c53f598c",
+      "src/novartis_pfs/audit/common.py": "daddeb369a7692eecdce7522e8bd9c33fdbc83d78c057f49d99fd52bc1bee16f",
+      "src/novartis_pfs/audit/duplicates.py": "40871e730dd668a38400360e70e24ad79bb3e71e8b630b4b289e19e821962ef6",
+      "src/novartis_pfs/audit/feature_audit.py": "3fcb4d4d4021fef5dc1a3f1fdc22c5b92eb2a831920f012cfb31650228d90bbf",
+      "src/novartis_pfs/audit/feature_spaces.py": "c4930636dead932d7d31103766185a0013eeab0df4d63d47029f6d5430c5f7d4",
+      "src/novartis_pfs/audit/longitudinal.py": "2bfdfd70fd32beab99ff5d358ecd041a22ccb60b1a19d9127171f7f8a6bdb596",
+      "src/novartis_pfs/audit/missingness.py": "d54be314a7b1b503ebfb9333345622acb06e57e14a98abfdc87ba2d483641d15",
+      "src/novartis_pfs/audit/runner.py": "f7fd73e1bfb352403a189f242fdbd8882147814559efbb7c283d93becdf678cd",
+      "src/novartis_pfs/audit/survival.py": "b17137ff4ff8cfca5bfd47ca1985578c9e79dcaf8c62745ddbf90e64f96a966b",
+      "src/novartis_pfs/cli.py": "7b8751c69d0afd6ae59881bfb501d07c1170412ebfcdccbbd1fcdd55057614d8",
+      "src/novartis_pfs/config.py": "9203b95e6dc0adebe559f0d7893bc601aa7b42d4222fe46e0fe4e60c991f4589",
+      "src/novartis_pfs/data/__init__.py": "5f4abaf131cd9a8309bedab3dd8897d078f222fd2bacd04e3bd26f02b46855b1",
+      "src/novartis_pfs/data/inventory.py": "5fe98f55008be2d0a0e4025c4e03cdbcadf38b86f2fa0e37a6fc1f0db89595c0",
+      "src/novartis_pfs/data/loader.py": "922f46d7fc25b84aeebe81569f3b5f4d31bc2ba80174b2154a4ee3d0cb9f0744",
+      "src/novartis_pfs/data/schema.py": "30de86e62cffe0b8499549b49b6a8b3af198c8d59a8b2d656c32a3c78606007f",
+      "src/novartis_pfs/deployment/__init__.py": "8e09bebf8747fb23ba2621f6a43c22e22f30ac61e415fd92d5f1f3fd8cb32845",
+      "src/novartis_pfs/deployment/k01_notebook.py": "b398c541158d23e668818aa83709b94776ee56d66cebc84881358cc2c463d920",
+      "src/novartis_pfs/deployment/k01_parity.py": "29ec62023f7401838b9602396519f8ba2967cc65cf46531121d3652879e10cb2",
+      "src/novartis_pfs/deployment/k01_pipeline.py": "db0d105eb21879e56c6acd7a86c0a9dd1d973055865cb38e37edd4de066ac57a",
+      "src/novartis_pfs/deployment/k01_source_export.py": "bd0a85a49d299d076a7c49f0c754665261fedc365abc7bb2638729dc761e5dae",
+      "src/novartis_pfs/deployment/k01_verification.py": "c02497cc47d8027474f020524cfb61ce1d2708fddbd7055a358a7fec878b2bd4",
+      "src/novartis_pfs/deployment/k02_notebook.py": "92b44262d5ba1a40e6c9600691a436302e06bd72de7ae0aa2247cf493ba1fb9a",
+      "src/novartis_pfs/deployment/k02_parity.py": "03817be463a649d3f9bd1140815dde9e10afacc353b2c46ef45e8403da8a7d2c",
+      "src/novartis_pfs/deployment/k02_pipeline.py": "f31ed1c16a5682cbef8692068dcb998a6a2333657c95a123ffcd74a895b5663a",
+      "src/novartis_pfs/deployment/k02_source_export.py": "f47c31e78adf0ee306165722d2c964a42fc8b1e85ef40c44570f137a766ab3d2",
+      "src/novartis_pfs/deployment/k02_verification.py": "3b44a7fe20066d314df2376a5a1e5799b146916fa04cf33e81b81801842b6020",
+      "src/novartis_pfs/deployment/k03_notebook.py": "5e7460d8b72f1b0f2b28853822e6f50c0daed92c37e4c70de79b75d7b301cc7f",
+      "src/novartis_pfs/deployment/k03_parity.py": "97adc7f5f077e0f6f9d178aa266894514b311d63f1f72ccaffc36f20773f41e2",
+      "src/novartis_pfs/deployment/k03_pipeline.py": "686384e3c551f5c60d0cf70e216cafcfed192b2e09723c9b9fc5cf84f1451fbf",
+      "src/novartis_pfs/deployment/k03_source_export.py": "adf744c0c2b28f381ea5713c9fd702d7a01d1415a4bf814e1944b176f8dee2e1",
+      "src/novartis_pfs/deployment/k03_verification.py": "75c11c7510965a7ecf43adef718b1c81150358af542ed80d0bf17415cb23e0e1",
+      "src/novartis_pfs/deployment/k04_1_notebook.py": "282f9177de5e4868550667629d627146dc9c85d4cfda6d734f7904b3f852bc7d",
+      "src/novartis_pfs/deployment/k04_1_parity.py": "8d48602b9346075ba5fc40f079c1a75fccc0b54e02a8a4f0ca07027d28d28756",
+      "src/novartis_pfs/deployment/k04_1_pipeline.py": "85254d3a3c5e3331c60cef640e340363b56a5a5c80af7addf51062bf3c08e50c",
+      "src/novartis_pfs/deployment/k04_1_source_export.py": "63785e71cf759a654482755344550cfde70c9f06740cf17cd3167a13e6674225",
+      "src/novartis_pfs/deployment/k04_1_worker.py": "1b40b3e35b9a3130680fe72bcfaf187048c8c5fc9cf7604e07c7700bc9da613b",
+      "src/novartis_pfs/deployment/k04_1a_notebook.py": "47e277d960015249c39889419a177211da4a38407d3f08a99cb28eb6bb220579",
+      "src/novartis_pfs/deployment/k04_1a_parity.py": "868611b1b1c426090d925395a9363a497afc805be8dd36233ca9a470dc379e11",
+      "src/novartis_pfs/deployment/k04_1a_pipeline.py": "c9ee4df25725b474d317da91611c2c0d10fa1d156249f7f6a49438e7e2958f40",
+      "src/novartis_pfs/deployment/k04_1a_source_export.py": "c05774992f3e2c8f907f1bfa0dfa450ad43ff6317e10c11d328ffd7380c6d05f",
+      "src/novartis_pfs/deployment/k04_1a_worker.py": "0c3bcbae14929c2aff9e35d6d9aaa61a3bf94cdd30d7e5cd619ee13619614b6f",
+      "src/novartis_pfs/deployment/k04_notebook.py": "fa4dd01ed849dde46a7beaac2d9f6aa43119d2e6cd8a5fdaff1da12f3499c34d",
+      "src/novartis_pfs/deployment/k04_parity.py": "9c0267350254fabc94e1084ebe2bc769025b69b5442b3bc18af7b7993cc45c51",
+      "src/novartis_pfs/deployment/k04_pipeline.py": "e1c30679639b598fc9af7a2652e2b307367a58c41dbcb82d1a192e98da8f8590",
+      "src/novartis_pfs/deployment/k04_source_export.py": "6a382127aabc5bc1596146d632c06491bb3b744ec73a5387f2c1cb73d842b0b8",
+      "src/novartis_pfs/features/__init__.py": "b293e466a72cf7b2ff72f3060cb4a3120626a74a0021d3d09f328cf7e758668e",
+      "src/novartis_pfs/features/factory.py": "f45557f16c2a4995cbf76ee021b36a34d48eb2dd9c3c7810563995f3593d6354",
+      "src/novartis_pfs/features/m5_factory.py": "dc5015bd41c02601eb72718e71ae59d38ef5c9acac3f97a93d45cff3e5fd36f1",
+      "src/novartis_pfs/features/m8c4_schedule.py": "f8a9accb21b6dbb0e51705c5ad8b0f7988bcbf5f0d92646472ccd09f695657a3",
+      "src/novartis_pfs/features/m8c4_temporal.py": "18792231ac3024eaee308660149a8034199d57e4a01b53eb6791b70319c513dc",
+      "src/novartis_pfs/m10/__init__.py": "efa39d979f44162c36c002af1111184d8ab9bd66584f3aa3b5a497d109e5798f",
+      "src/novartis_pfs/m10/config.py": "6e9ef4a3c2be2e1a2b3e502b8c41e32df44d70bd23e5845bd146599d3530b3dd",
+      "src/novartis_pfs/m10/runner.py": "ef9160ac362ef033d6e549d84b8a2b7718d57d8b3cb84d9b4006ad256962ef95",
+      "src/novartis_pfs/m10/support.py": "c150c63772af71d26ab371ca1844d760bc6ced6b3d09e8122c9e5db36b9ea4ae",
+      "src/novartis_pfs/m11/__init__.py": "9daa167052057a437bcaf82f057724a07adfff502eb5dadc99a406bc823e611f",
+      "src/novartis_pfs/m11/k04_1_runner.py": "325525e1efc3846c0bcaf41d86fc9026b4f404538ac6344550f57bc7975ada99",
+      "src/novartis_pfs/m11/k04_1a_runner.py": "12dd57daaae48d7ffa102e94444405c6e45f268ae48cc76b60073d01f49e089e",
+      "src/novartis_pfs/m11/runner.py": "c47d3571fa4217ff816b804370f0d00b89205f873c9f4e7c8cff09f2910a7e8c",
+      "src/novartis_pfs/m8a/__init__.py": "250e5be3a6e1647a33f068118a1504f5062f329fc35549878bd2d00e217005b3",
+      "src/novartis_pfs/m8a/config.py": "a16d69f71d4914dc86dc3a79ff8f0c982ee89d59a0493802af56ec59490d83ba",
+      "src/novartis_pfs/m8a/featurization.py": "4fb960c03a6cc2c998bc39542ecf17f7144fef12370f2b38d983b8db2f0db9af",
+      "src/novartis_pfs/m8a/foundation_worker.py": "3ffb724bb80db6437302f8a357589c35911752d9daba762ca83403fe1d230e69",
+      "src/novartis_pfs/m8a/provenance.py": "2c48188121eb03e7d00b224a88b3cce79337369e0ec021d9f28928e85e3888af",
+      "src/novartis_pfs/m8a/pseudo.py": "1985df82c3c184e7fa9f36736e2c05a3854d751da1f4464b95cbb9f5fa793d2a",
+      "src/novartis_pfs/m8a/runner.py": "a709b070b5adb4b450b8950cdd0771c18d56e5ad61ade2bc8823d749828f6258",
+      "src/novartis_pfs/m8b/__init__.py": "7445bf03a9b52cdbf30a23efc7ad1abab78e16899abb7c21447bb4da1f936e0e",
+      "src/novartis_pfs/m8b/adapters.py": "5cbdc65744c0a6b74e15542536a2c63087f26926ff977354458ae74ecea12efa",
+      "src/novartis_pfs/m8b/analysis.py": "0bd7d5ff89f0572d4392ff13e22932a2d5cfddb8d43d5ca4c7a651027d233cbd",
+      "src/novartis_pfs/m8b/config.py": "15a69d81f161f54e45c4fc3f2674194af37f1c1b17cd1a24caab4c34044f6129",
+      "src/novartis_pfs/m8b/cpu_survival.py": "eb50ab6a517b1d768d29f3da8ab42855b7e13ed5039e1689ad9439a8b1646274",
+      "src/novartis_pfs/m8b/local_analysis.py": "4ac7c1b450ad7c2dd845d0fd9827f17296315bb7a161b76874350a45c9a4d367",
+      "src/novartis_pfs/m8b/native_survival.py": "a01e16be2b0f2474472dba0c12a22de0362dab51219a6d6cdf7df51e6069ab00",
+      "src/novartis_pfs/m8b/notebook.py": "21686ec9e2caf40f2556ad1a661877de9c9935d83f49721242d1590b14c5bcb5",
+      "src/novartis_pfs/m8b/preflight.py": "ec871a2eb91bb94022f7ae57cdb71b4a1334af22863e8fac09f6af9d7e2e896d",
+      "src/novartis_pfs/m8b/protocol.py": "eb87960f0e0bc2cf9f584128620770cccbd48ffe62e505bb27fee21e88c5e7f9",
+      "src/novartis_pfs/m8b/provenance.py": "63c83a98e303e3490237ff1158b910f3cd2a88e8b5409231afcdf37535aac021",
+      "src/novartis_pfs/m8b/research_inputs.py": "b644927a765a9679966f6526e7b0955c20c2a7433b3e2bd4b6b07f038920679b",
+      "src/novartis_pfs/m8b/results.py": "c191438be193e83230d6a24ae859a87e2d67148f98bf7fff8715aa1114da3663",
+      "src/novartis_pfs/m8b/runtime.py": "76eda14aca7ad01944bbd0e31618ca3fad6328cba484bf0eab4b3d19a2e185cf",
+      "src/novartis_pfs/m8b/source_export.py": "1d53d80f6f53e677d1c077858466daf1da554d93e202aeb44a7823c08758e3bb",
+      "src/novartis_pfs/m8b/targets.py": "985c1c103b2bfaae451b170c11f8edfe5a67fec619a4f2fc8474a7e032d6572f",
+      "src/novartis_pfs/m9/__init__.py": "c6c84beb60ac3706c500ff85a75fe34415a656c5fd8877d50a58ee2f496e52cc",
+      "src/novartis_pfs/m9/config.py": "92db8020eee7f052f51e03ef2272f838365acf95494fbe6e38e002b3e20b4508",
+      "src/novartis_pfs/m9/runner.py": "4ca3f50694d67f9c52322a9f832cefd2d783024e851be8e07d64704b6069982a",
+      "src/novartis_pfs/m9/support.py": "00a2d1bca2e1b8c7444349adc4dab821c7f8a451de8a903b552babb31c0bc98a",
+      "src/novartis_pfs/m9_2/__init__.py": "535461e28560fe3356eba7f338dac4c2016aa0abde2fb227a9aaa3cc0cc631f1",
+      "src/novartis_pfs/m9_2/config.py": "d0cbc993659511c57fb99b6dab5de560144697527c48ebb178e36c7ca64cdab9",
+      "src/novartis_pfs/m9_2/runner.py": "883369413547ab9ccceb42daca8e51da809b22044d4117ee043c5a0d3f3f0ca1",
+      "src/novartis_pfs/m9_2/support.py": "95c79f213880526f6166040766f3861090c58e7cd140d1ba8ed00fcff1d3f73e",
+      "src/novartis_pfs/m9_3/__init__.py": "d7eba369e686695df2db8ae7a901bcd724003fa7a5598cf5fa53a61fc1819bc5",
+      "src/novartis_pfs/m9_3/adapter_probe.py": "005a82ee7399f1079db1d9f8eb2fabbab6ebe3d77ea933ddb482bcb45767facb",
+      "src/novartis_pfs/m9_3/config.py": "82a3c2e5f8751ad59b5fc1e996068d4b4dff0b1afbee11dedef3d6da1dc18a6b",
+      "src/novartis_pfs/m9_3/cpu_worker.py": "db3820b87288e6d051f42eeb88bd0efc024057f97d9a9bae79ea96c4e3af3b01",
+      "src/novartis_pfs/m9_3/runner.py": "a98663c681d42f8a3a4c94dc1206a742dadf979ded85a5e6470b8ac506aeebad",
+      "src/novartis_pfs/m9_3/support.py": "d9089efad38273194b32eb71a89d464ec331b2a84f7e6fe166635e0582ca1431",
+      "src/novartis_pfs/m9_4/__init__.py": "4a93735869fc1587f8b4a5e49936a5e0db5e8f35e3f6b324611d356ae12f8548",
+      "src/novartis_pfs/m9_4/config.py": "e76dc85c0cd7c53dc9299f16cc223f148b9fe5ebbfab210ff61479e30be7f11a",
+      "src/novartis_pfs/m9_4/evaluation.py": "9e275cab16bbf244413264455e2addac2b172265f95b1a5b97f1807eb4aaea02",
+      "src/novartis_pfs/m9_4/pipeline.py": "de5cd8700a0e09a4d371c98c0a184bda2c3768566a30dbfbb1dd65d41cb5d981",
+      "src/novartis_pfs/m9_4/protocol.py": "9e3fcf75d2e121240cc62a4b33887bfc0aeda6189ffe63fae8ba08cf82c94060",
+      "src/novartis_pfs/m9_4/support.py": "b712a2588939ce42ffec34e23d64ef392403462ff378420b81ecb30c20bc096a",
+      "src/novartis_pfs/modeling/__init__.py": "f7c45c8bf663e0399e0b67c1a59a71404393baa2ad8087ace4f67e1e624b164e",
+      "src/novartis_pfs/modeling/bootstrap.py": "a4ca4966e4699692ce18ee4ceb69465223aa045df77f4c0a673fd46a2e60f42f",
+      "src/novartis_pfs/modeling/contracts.py": "d470872a7133383054c3a7c90c0ef2750b8c4e3868f42f5b554a4fb954d4ad00",
+      "src/novartis_pfs/modeling/cox_numpy.py": "2f3d6d2d469bb248a3270de7658656c90e19cee354e7433cae7041f833a589ad",
+      "src/novartis_pfs/modeling/cox_prior_numpy.py": "f82a6edb410aaf1ab641777ee89c21c313021e7a552e9d9948370fdf1dee5733",
+      "src/novartis_pfs/modeling/m4_runner.py": "8fc753f81fcc7084172f17a2601d8c2e9c7004695ed426f99b54c61dca442afb",
+      "src/novartis_pfs/modeling/m5_runner.py": "557cff3443559f635bf32d792eae6a744afa3bd06332bdf360c7479a2a352a80",
+      "src/novartis_pfs/modeling/m6_models.py": "a8443ec5d4ea1c0a0403f1e618e9913a5b3cf93709583813c721d3c5d8dbe733",
+      "src/novartis_pfs/modeling/m6_runner.py": "169542bd3803dab054f2afc09f39323184f4f50cb12316d8d6292aa619280bb1",
+      "src/novartis_pfs/modeling/m7_analysis.py": "4d5080d55bbc942823ba250404d846f50da070722a44e6a0e36562cd67b505ba",
+      "src/novartis_pfs/modeling/m7_augmentation.py": "b50caacf13c6bf0e878d2e0942e71426b374c9771f2950212403a958c008aad4",
+      "src/novartis_pfs/modeling/m7_domain_audit.py": "1c1669daf4d93bbb1218ffeb0cfbbbce485eebc1a96c8fab5fcf304368410ee6",
+      "src/novartis_pfs/modeling/m7_models.py": "3cd55cac36cae2fb0b3c20f7a3e399f927912672eacbac9c8c013c1c8634bcee",
+      "src/novartis_pfs/modeling/m7_runner.py": "e4788ef815382045ec6f95acf9211cab2a0575115cece2735a199f4a63b49066",
+      "src/novartis_pfs/modeling/m8c3_ranking.py": "b277edb95ef293c01c961cdf8bf7820b7f51c8c8d6983ea1a60aaa67b01f7344",
+      "src/novartis_pfs/modeling/m8c3_runner.py": "fff8d7beef24a6482a3ebe2ceb9acb6e5c2f4d02bde469b080042e5796fec756",
+      "src/novartis_pfs/modeling/m8c3_timing.py": "021d0cc940d5412dbf764fc56ff6a2793cc8b29d4c85072778819e38c59ee7d5",
+      "src/novartis_pfs/modeling/m8c4_runner.py": "764a44ce676926a814ba7713775fe31c619cc19447cffed383301d63d75d0fe2",
+      "src/novartis_pfs/modeling/m8c_clinical.py": "52b25bcb08dba603d2814fb6c95581d8fa5faa1d51a99bfac32537500392eb5b",
+      "src/novartis_pfs/modeling/m8c_runner.py": "cc52217a841e1e6e57e0cd95041438a857dd1146ea2bc137fb07ec69f78280d4",
+      "src/novartis_pfs/modeling/models.py": "837cd383e3f6a5e7968a189d65efe93b6b063c7bdac7d083daff16e5f1e24d1f",
+      "src/novartis_pfs/modeling/perturbations.py": "0a265605e7c0aff900496e69fa9632d0425cd3fb5cd50bc2b8c40a3824a2af76",
+      "src/novartis_pfs/modeling/preprocessing.py": "3334f68c6aff5131067218b4aadfc1d94b795d47a002d767627a3be490171570",
+      "src/novartis_pfs/modeling/preprocessing_m5.py": "e761614c3802e4df0162dff5380b3861a1ac92749126b80b983de02ddda8c0dc",
+      "src/novartis_pfs/modeling/types.py": "2354276356d75662546f4f5f6707ab52c5f51d8fed5d2162688f7a659cdff426",
+      "src/novartis_pfs/validation/__init__.py": "62c882fe9e98b18774d4d70624684d82e313ca1a3a22afcce16ba382714a0851",
+      "src/novartis_pfs/validation/aggregation.py": "bb8ee8fab7f1f23814e2c289edef577093e30ec1f5b5ed1432436a577d52ad19",
+      "src/novartis_pfs/validation/feature_spaces_m3.py": "cc43e78a3238905afe27b1257daf0a37c2fd03fe6124195f82f9e9b87a4ef354",
+      "src/novartis_pfs/validation/isolation.py": "cf445afcddeda2986445c4f58118a574435907a47085b582e3684e08ce52ce59",
+      "src/novartis_pfs/validation/m3_runner.py": "eca15331cc654e8234b3690535cde1795af975d12f3cb44d28787433567d8d65",
+      "src/novartis_pfs/validation/metric.py": "a6470b40aad9b6320717586e367ff383f96ceb5753b1fc715428581d5746097a",
+      "src/novartis_pfs/validation/robustness.py": "08382ac2e97f75624fca429c66c89dfcb25586e9fe96e0d97a3972f775b1a8da",
+      "src/novartis_pfs/validation/splits.py": "4172cc28cbdfe04862e6a608ad3a914298b8bb0c4342f8433c32f653d13abbd7",
+      "src/novartis_pfs/validation/verification.py": "242e0b3217ad811c2e0272498036c564c2012167b657b97111de1a4dc21e0146",
+      "tests/conftest.py": "91143ff5f9080e9d081c8a815d6dc00e44b04df6451b0ed671549fb220512bed",
+      "tests/test_audit.py": "5d7949a7f9b356a8da6169a971f7955b93b4868cbdc1c8a20b1e25eb902755db",
+      "tests/test_cox_numpy.py": "f7becdcdcaf51545435774bfd3eb05f84982fc33e6941a324a2956ec2d148475",
+      "tests/test_inventory.py": "4b12b143550a99a4b83dc0f54ee3dcab161276c12a2d2f1c7dec37deeaa51c52",
+      "tests/test_isolation.py": "48e9a594b45582918918a2c5945c4be371ca11804cd45caa892b79c6411e7b71",
+      "tests/test_k01_notebook_evidence.py": "f838ef8a164d24082cad4b428876b8c8d271dedd94048e1c305895cb3b800070",
+      "tests/test_k01_support.py": "a678fc886074758e95541b7521ddfd7cf0e351bd74f6e23c6548668b8d4c9dd2",
+      "tests/test_k02_notebook_evidence.py": "edeffbd1916df3ae06f93faf621e6b5e13ca9e808491e64eed55ee84ba58ca59",
+      "tests/test_k02_support.py": "96897d7741ac76f5b3620a23c70902f353e70437624cf695521a403ee9991657",
+      "tests/test_k03_notebook_evidence.py": "6e24eb12a03eff04503f96020157828f2e2cfff9ed7f181054896710cb937ae5",
+      "tests/test_k03_support.py": "3eec450ea72d42ba1896ffd4cc11ff760af0df9982ffa62f0360449eba037939",
+      "tests/test_k04_1_evidence.py": "5c8e9372d1f4619adc47b055d59273901c87a1bd76f9ee871a76776a30738bab",
+      "tests/test_k04_1_runtime_support.py": "61a506a1391ef38482ed7ae3207adfaf996c80901e5b3e6fd30fdd8815a87d58",
+      "tests/test_k04_1a_evidence.py": "55b713dd08b5d43f38da407fd77edda41c52fafc1e1dea7e9da5a8529782f17e",
+      "tests/test_k04_1a_runtime_support.py": "f64c41ccbb87aa0cd992521b136bee3fee81cfe73c53e01a1ca5cdd44015d662",
+      "tests/test_k04_pipeline.py": "739aa6a9a301b449a808e398fbc81e7f63410c4eebc97b4df7ef2c92049860c8",
+      "tests/test_m10_config_support.py": "88220801518362c44c0e6ff07607ed11f52772e09b3bc5736105956447a4c4a5",
+      "tests/test_m10_evidence.py": "37c39d9f75e63a9dbcd63bee1b16d0ad89decc7eaa98de25343c04d096b0a377",
+      "tests/test_m11_k04_evidence.py": "fa5e38ed58caaaecbe30619bcd2a1af42738af3c516cca7fee396fe4609de5aa",
+      "tests/test_m3_evidence.py": "ee8637e4a07b603122b0c79111c26470bf2f60c4784e89bb77aa9a9ce2c88662",
+      "tests/test_m4_contracts.py": "4025fd0ff4ce7d55e653c39643129de057fca6545952c5dc09e3723875dbd162",
+      "tests/test_m4_evidence.py": "9c0d185a4115809a32247d0f6d87fbfdf7985581de315c540a377b9eb4bb06f4",
+      "tests/test_m4_features.py": "17d5aa5c3014bb1f6264b108e90c2bee03042c4ede14a67684777b0be136eeb5",
+      "tests/test_m4_models.py": "e91917552c86e3a78af51f79d36271e3471e7d0fcb7adfcc8f698a99f0c31894",
+      "tests/test_m4_support.py": "a6634a8a3ed0e493be7bb4fac3b59d879847f129eb09f20bff61a89b605beb52",
+      "tests/test_m5_evidence.py": "29fb5eb09d99ce76c97355e1b2d5e6200a8babed0a7ce97813d6caad520217fe",
+      "tests/test_m5_features.py": "f5f1c4b4444ccaea180ea0cc4417241ea3ccf5b578548c10e852015c491aaa8a",
+      "tests/test_m5_preprocessing.py": "5cb49d2325382b39f6e4ee6082615c29b969a714a0d49e736183c0aa3984a4ff",
+      "tests/test_m5_runner_support.py": "966375dffe545aacb913e129c7c067619cdb653b4c4adedb56eaac4929a72af1",
+      "tests/test_m6_campaign_support.py": "4302278599965962fdd4f487ddab6088e8d517d299fd1fea5b0127d4d986d268",
+      "tests/test_m6_evidence.py": "bc2f43891498b0c7fa7212257b87b94e4a19152d2f4717d8dbc3e016c8f06707",
+      "tests/test_m6_models.py": "5a8cb0872246a825b66a4e8bd90b04f3adc5c7c7734866afb63d18e5769fbdf7",
+      "tests/test_m7_augmentation.py": "3c0d9a7f586389e28057033c22c67cc146f7a1c50a68c41940dd7ace530254ac",
+      "tests/test_m7_evidence.py": "b617a992b1ed6708c4ab8eebfc45d82f2091a706d9207df036c8f977a0c4a151",
+      "tests/test_m7_models.py": "8d0fb8f39962b7e6d84a82660d51f74f22356324838683b20bed04d69d23a613",
+      "tests/test_m8a_evidence.py": "9509e4553ee949755402ffe4d1954dac0ca79b8944ef6bc1e5e055082a56e2be",
+      "tests/test_m8a_support.py": "1177857f4c8f697b63202d1ed1d0d505dd927d940aa6db0920e0f20c8a85ef68",
+      "tests/test_m8b_adapters_results.py": "af34a338a2e2fa5dce6e79432e21659552756701308a41a6ab765be3bab720b5",
+      "tests/test_m8b_asset_resolution.py": "3c900396efed3598338f648bd46cf41daa71d393032d213703707f39da50a4c1",
+      "tests/test_m8b_config_support.py": "e682e84002c430f35f366c7f69b99b56907e0397733fdd6b4ad0c10f0b55e10a",
+      "tests/test_m8b_protocol_notebooks.py": "e3754ca4a290e649354e9b3667cf132997a07ca85d1ce76dba39fdfb78f7934a",
+      "tests/test_m8c3_evidence.py": "4a7d3c282724a15403dcc311a3c79ad88dc3a742a48a613b7073ba200ccf7852",
+      "tests/test_m8c3_ranking.py": "1a7b6baca824c53e68a45e994c7b80ccc80c0e7ae54342a93c0787255ad5ca5e",
+      "tests/test_m8c4_evidence.py": "01857b905e386c5d8333e283fc8c8d35728800c2e74e3e13110ae22d0d9f1d4c",
+      "tests/test_m8c4_temporal.py": "56605d82e0d415273812f336221bc3011a4de6c428dc94c2f05990e884416a6d",
+      "tests/test_m8c_clinical_domain.py": "8a9031ac596778fa097b897ea17d2e9423f3daec759cadd44f19784e3b852e81",
+      "tests/test_m8c_evidence.py": "bbd32f706f117719cd72d010b2e2d8056911877eaa6bc63e6bbfd5a5f50e9318",
+      "tests/test_m9_1_evidence.py": "d0d2abf981d0c240395545713973bae5d9b7f2ef9dfdff6a1bb9a2b728a60133",
+      "tests/test_m9_1_support.py": "eebae8280b3c6f57bb994ea2efb4d0ca26e1272f31ddacbe2a8b70e8debe1893",
+      "tests/test_m9_2_evidence.py": "9fab24cadaf5e5de07225741527d07398814332ab7bea7d95e6918d4d98ed9b5",
+      "tests/test_m9_2_support.py": "a6cc8bd1808845d815fc22cd6ea87a1284c97f10d90736e69905f321d55f7b93",
+      "tests/test_m9_3_evidence.py": "f40fb811873a151a21d2230c4d2db598ab94c187bca976c3d2ebfc9f229ad597",
+      "tests/test_m9_3_support.py": "df4d24d9304f76cf4e1e5ae086aaf17f411ac4a11d61ac29fafed61cafc505af",
+      "tests/test_m9_4_evidence.py": "1e3022d5ec1ba87aa4382ec7e356698264034f24b178d3b9e983fe3cdcb10c74",
+      "tests/test_m9_4_execution_safety.py": "692f97b22947f998b520983c89e9c6a7ad918fa8d1f23b16d8fb023941274c8a",
+      "tests/test_m9_4_support.py": "05692741419ad45daeccbdea0c41ff6c32874134be8ea9e6544f5652662a0302",
+      "tests/test_metric.py": "0710f8962258b7ac56bab4204895502d2ed9cfaef42afc15d73028947a8d7b87",
+      "tests/test_splits.py": "af3c3c563171601357330dc364be96ad173e3db9649b48c18e5df27b3d9c7d47"
+    },
+    "private_confirmation_artifacts_sha256": {
+      "artifacts/m9_4/confirmation_execution/confirmation_access_marker.json": "27c31c785ffbc4928997690a3df1186871c01c4fe5cd86de9da60443735b2f04",
+      "artifacts/m9_4/confirmation_execution/evaluation_receipt.json": "05c7f0688fb7578269df9a69a511192b0d39d270d5768b6891bb3b26594d15e7",
+      "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions.npz": "d492752164c82f5aa6188912ebb81d5090b4032cdca58cc86c37944a2d3f7f93",
+      "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions_manifest.json": "cd06a191a7ef0ecc62674f1007453c469c46ad50291b3af879c6a1b935b9bcdf"
+    },
+    "raw_csv_files_sha256": {
+      "data/sample_submission.csv": "9b085d6d0f69310aea4b991ed068af35467326d1171739921577c5e262bc9f4a",
+      "data/test.csv": "7fc0c67c79cfb51fb8d8374fc09b0151d2ddd64b18760a6b42856a7dd5bc40c9",
+      "data/test/ECG.csv": "f50fba33b2bce7285dc025b010880cc5270324beaf4d75f88288101f33f2be3b",
+      "data/test/ECOG.csv": "7bf89f3d9583b52ce1f2a0fe885ff04fc5ed0126845e456fd130e73cd68ccf80",
+      "data/test/PriorMED.csv": "b64d1bce996b56815aa7ab0c8fad13148afaf37583746c3efb08224c7e90e3c5",
+      "data/test/PriorRAD.csv": "ce7367c6e8966c2339ab309bc44d2dd2bc763702c7720173b7b9f4967af5a223",
+      "data/test/PriorSUR.csv": "a26689c853a180c5b3690ba0e031c7dbf86dc02bd26745fe72088716b9401ee4",
+      "data/test/QS1.csv": "2fe32e4bc725ffaf2a935f44b547354c42b13c881b75edca4f1632d8e3a73aae",
+      "data/test/QS2.csv": "72ddf5e6c6a8fbdeb86c54308f5489899a0be556dc5b10661359a6d1f707de6a",
+      "data/test/VS.csv": "277ca1169a78fb0a66f811caecb6743ab62c5ac694238e12202314128fffaac5",
+      "data/train.csv": "8fce58d206ac941ffbcfe4f69ad238b66d10d3f4fc79c36039fd457dbf98ef56",
+      "data/train/ECG.csv": "0193c52418ffa381ff161a1ee263689386eb038ccccdf65a2ce09852b1342772",
+      "data/train/ECOG.csv": "a20716377bd8ae813aaa6369cc09aa7032bf793400220699e6952c9a9106642e",
+      "data/train/PriorMED.csv": "425d19dcfef6ef94d63499460e4730479c611e77a4a20db5759b04f06b19022d",
+      "data/train/PriorRAD.csv": "3da4a3c61bcd38ab2fa4cebeef14728ac3642e27e0dcf5573a5abe53892a4746",
+      "data/train/PriorSUR.csv": "18cb2bd4e233d0ffe4e315cb0593536d5c65b86c5723374e50e9d20aea20e50b",
+      "data/train/QS1.csv": "789b95703a738f657231423540a9542b68e79a0b94b74db8663118aceeca083f",
+      "data/train/QS2.csv": "d2b7b70f413250ce87d7ea21839b1219839b3b7a0777ac28747634559c39a274",
+      "data/train/VS.csv": "6ac931bf1a38c4134df9349fee93f1d74fb75200600a3037aa03b05702924613"
+    },
+    "submission_csv_must_be_absent": true
+  },
+  "milestone": "M12A",
+  "owner_reported_leaderboard_context": {
+    "best_observed_public_score": 0.82,
+    "date": "2026-12-26",
+    "interpretation": "Public leaderboard is supplementary external evidence only; never used as tuning oracle or official combined score; gap is not decomposed into trial/registry components and no leaderboard probing or hyperparameter search is authorized.",
+    "nominal_gap_to_best_observed": 0.12,
+    "public_leaderboard_used_for_tuning": false,
+    "scores": {
+      "K01": 0.66,
+      "K02": 0.66,
+      "K03": 0.7,
+      "K04.1a": 0.7
+    },
+    "source": "Owner-reported public leaderboard results after successful K04.1a manual Kaggle execution/submission"
+  },
+  "phase_context": "Separately authorized data-centric research phase M12; Stage A-F audit only, preserving K03/K04.1a as immutable reference deployment solutions; no model training/synthetic campaign/external acquisition/Kaggle notebook/GPU/submission in M12A.",
+  "prohibited_actions": {
+    "accept_external_license_or_data_use_agreement_on_owner_behalf": true,
+    "confirmation_or_hidden_test_access": true,
+    "de_anonymization_or_patient_linkage": true,
+    "external_kaggle_dataset_creation": true,
+    "external_patient_level_download": true,
+    "leaderboard_probing_or_tuning": true,
+    "masked_code_identity_inference": true,
+    "redistribution_of_external_source_material": true,
+    "synthetic_or_model_training_in_m12a": true
+  },
+  "reference_deployment_solutions": {
+    "k03": {
+      "candidate": "ENS_K02_XGBCOX_RANK",
+      "config_path": "configs/k03_calibration.json",
+      "config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "notebook_path": "notebooks/k03_three_family_ensemble.ipynb",
+      "notebook_sha256": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+      "status": "immutable accepted research/reference champion"
+    },
+    "k04_1a": {
+      "candidate": "K04.1a native-runtime K03 ensemble",
+      "config_path": "configs/k04_1a_kaggle_native_runtime.json",
+      "config_sha256": "552d618fe21d568776cade2e12de92ff4638ec5fa9be5777a0fe67fc7395b6bb",
+      "notebook_path": "notebooks/k04_1a_native_runtime_ensemble.ipynb",
+      "notebook_sha256": "322a1e5f46972e6c127c893bc10eaf7025aa7b5a8a1a56d206bab65f80ca55d7",
+      "status": "immutable accepted production reference; Owner executed/submitted manually"
+    }
+  },
+  "runtime_policy": {
+    "additional_runtime_dependencies_allowed_without_architect_approval": false,
+    "cpu_first_audit_environment": "local main .venv Python 3.13.7 with pinned project dependencies; CPU-only; no CUDA/GPU execution",
+    "documented_deep_learning_dependency_gap": "Torch/CTGAN/TVAE/tabular diffusion packages are not part of the verified native Kaggle CPU runtime and are not installed for M12A; any future use requires separate documented feasibility assessment and Architect approval.",
+    "never_modify_native_base_libraries": true,
+    "no_runtime_package_install_commands": true,
+    "policy_ids": [
+      "ADR-057",
+      "ADR-058"
+    ],
+    "policy_name": "Kaggle Native Runtime First Policy with registry-based runtime compatibility",
+    "preferred_packages": [
+      "python_stdlib",
+      "numpy",
+      "pandas",
+      "scipy",
+      "xgboost"
+    ],
+    "profile_registry_path": "configs/kaggle_native_runtime_profile_registry.json",
+    "profile_registry_sha256": "965fd02406cde48d8d0f649c25120c7fdfce83bc36e6099ca1aa2123dde9b049",
+    "verified_native_kaggle_cpu_runtime": {
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "python": "3.13.18",
+      "scipy": "1.16.3",
+      "xgboost": "3.4.1"
+    },
+    "verified_profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1163-xgboost341-cpu-v1"
+  },
+  "schema_version": "m12a-data-centric-research-config-v1",
+  "scope_and_constraints": {
+    "aggregate_only_reports": true,
+    "cpu_only": true,
+    "kaggle_install_dependencies": [],
+    "local_resource_constraints": {
+      "max_total_training_compute_threads": 6,
+      "max_workers": 4,
+      "measure_runtime_and_peak_rss": true,
+      "process_tree_memory_target_gib": 10
+    },
+    "metadata_and_documentation_research_permitted": true,
+    "no_automatic_milestone_advancement": true,
+    "no_confirmation_outcome_access_or_rescoring": true,
+    "no_cuda_or_gpu": true,
+    "no_external_data_acquisition": true,
+    "no_external_patient_data_download": true,
+    "no_gpu_dependent_models": true,
+    "no_kaggle_gpu_sessions": true,
+    "no_kaggle_submission": true,
+    "no_masked_code_identity_inference": true,
+    "no_model_training": true,
+    "no_notebook_generation_or_execution": true,
+    "no_patient_identification_or_linkage": true,
+    "no_synthetic_data_campaign": true,
+    "no_test_access": true,
+    "preserve_all_accepted_evidence_and_raw_data": true
+  },
+  "stage_a_specification": {
+    "frozen_reference_values": {
+      "k03_clean": 0.649927529242,
+      "k03_mean_frozen": 0.647185483631,
+      "k03_mean_schedule": 0.6481294850005713,
+      "k03_worst_frozen": "S05d_longitudinal_absent",
+      "k03_worst_frozen_value": 0.642222758886,
+      "k03_worst_schedule": "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "k03_worst_schedule_value": 0.645894920163,
+      "k04_censored": 540,
+      "k04_events": 606,
+      "k04_training_patients": 1146,
+      "m7_aft_mod_clean": 0.643278084956,
+      "m7_clean_k02": 0.642866029254,
+      "m8c3_best_new": 0.6301774244,
+      "m8c4_best_harmonized": 0.637848233291,
+      "m8c_best_new": 0.630767821179,
+      "m9_2_best_new": 0.65037243403,
+      "m9_3_best_new": 0.651883333417,
+      "m9_4b_challenger_confirmation": 0.6041052631578947,
+      "m9_4b_k03_confirmation": 0.6056842105263158,
+      "m9_best_w10": 0.651638516494
+    },
+    "source_reports": [
+      "reports/m2_inventory.json",
+      "reports/m2_survival_audit.json",
+      "reports/m2_missingness_audit.json",
+      "reports/m2_longitudinal_audit.json",
+      "reports/m2_prior_history_audit.json",
+      "reports/m5_feature_space_manifest.json",
+      "reports/m5_candidate_comparison.csv",
+      "reports/m5_block_ablation_comparison.csv",
+      "reports/m6_candidate_comparison.csv",
+      "reports/m7_candidate_comparison.csv",
+      "configs/m7_domain_generalization.json",
+      "reports/m8a_recommended_shortlist.json",
+      "reports/m8a_cv_results.json",
+      "reports/m8c_candidate_comparison.csv",
+      "reports/m8c3_candidate_comparison.csv",
+      "reports/m8c4_candidate_comparison.csv",
+      "reports/m9_candidate_comparison.csv",
+      "reports/m9_2_candidate_comparison.csv",
+      "reports/m9_3_candidate_comparison.csv",
+      "reports/m9_4_confirmation_evaluation.json",
+      "reports/m10_feature_interpretation_registry.json",
+      "reports/m10_component_importance.json",
+      "reports/m10_grouped_permutation_importance.json",
+      "reports/m10_robustness_and_failure_modes.json",
+      "configs/k04_full_data_refit.json",
+      "reports/k04_training_manifest.json"
+    ]
+  },
+  "starting_checkpoint": "3d6942743ef1307c76d3bbe40fc4460e42c27878",
+  "title": "M12A data-centric survival learning: external data and augmentation feasibility audit",
+  "validation_protocol": {
+    "candidate_panel_predeclared_before_execution": true,
+    "confirmation_outcomes_reopened": false,
+    "executed_in_m12a": false,
+    "existing_evidence_limitations": [
+      "development folds have been used across M4-M10/M9/M10 and prior campaigns; all new M12B/C development results are exploratory and selection-optimistic",
+      "confirmation partition outcomes already consumed and patients included in K04 training; cannot serve as independent confirmation again",
+      "local registry validation cannot estimate clinical-trial concordance or official combined score",
+      "external candidate licensing/independence/endpoint compatibility unresolved for all major cohorts; no external validation cohort is currently approved",
+      "synthetic data are not observed clinical evidence; augmentation hypotheses require fold-local evaluation and external validation before any deployment claim"
+    ],
+    "exploratory_status": true,
+    "frozen_research_population": {
+      "confirmation_censored": 81,
+      "confirmation_events": 91,
+      "confirmation_patients": 172,
+      "confirmation_status": "already consumed in authorized M9.4B evaluation and incorporated into K04 full-data training; NOT available as independent validation and must not be reopened/rescored",
+      "development_censored": 459,
+      "development_events": 515,
+      "development_membership_fingerprint": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+      "development_patients": 974,
+      "inner_folds": 3,
+      "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+      "outer_folds": 15,
+      "repeat_seeds": [
+        2027,
+        2028,
+        2029
+      ]
+    },
+    "m12b_design": {
+      "decision": "no promotion from M12B alone; negative branch closed if no candidate shows credible predeclared benefit; no leaderboard tuning",
+      "panel": "the 7 predeclared candidates in augmentation_feasibility.bounded_m12b_candidate_panel",
+      "stage_b": "repeat-2027 five-fold exploratory screening vs K03 same-fold reference; stop/continue rule predeclared",
+      "stage_c": "15 frozen folds for candidates passing screen; 13 frozen robustness, 7 schedule, pseudo-domains, paired bootstrap"
+    },
+    "m12c_external_transfer_design": {
+      "bounded_m12c_candidate_panel_if_approved": [
+        {
+          "candidate_id": "M12C_EXT_VALIDATION_ONLY",
+          "description": "Freeze K03/K04 model behavior on shared features and evaluate external cohort discrimination/calibration after harmonization; no outcome-driven retraining of deployment architecture; report domain shift.",
+          "use_case": "external validation only"
+        },
+        {
+          "candidate_id": "M12C_SHARED_FEATURE_PRETRAINING",
+          "description": "Train a shared-feature-only representation/survival model on external + competition outer-training partitions with predeclared fixed architecture/weights; evaluate on frozen competition outer validation and external holdout; no external outcomes used for hyperparameter tuning.",
+          "use_case": "shared-feature pretraining or auxiliary-task transfer"
+        },
+        {
+          "candidate_id": "M12C_MULTITASK_AUXILIARY",
+          "description": "Predict documented progression (primary) and source-specific auxiliary endpoint (e.g., OS or PFS-imaging with explicit flags) using shared layers with fixed low complexity; outcome source indicator; no masked feature mapping.",
+          "use_case": "auxiliary-task learning"
+        },
+        {
+          "candidate_id": "M12C_UNSUPERVISED_EMBEDDING",
+          "description": "Fold-local unsupervised embedding from shared features on training partitions only (external + competition); downstream survival head fixed; no external outcomes in representation fit; evaluate domain shift.",
+          "use_case": "unsupervised representation learning"
+        }
+      ],
+      "endpoint_harmonization_rules": [
+        "treatment-start origin must be explicit and consistent (advanced/metastatic line CDK4/6 \u00b1 ET start); no mixing diagnosis/OS origin",
+        "Day-99 landmark requires documented progression-free status and observation/follow-up past Day 99; exclude patients without sufficient follow-up",
+        "event = documented disease progression per source definition; death without documented progression must not be silently recoded as progression; censor at last progression-free assessment/death per predeclared competing-risk policy and report sensitivity",
+        "never convert overall survival, treatment discontinuation, time-to-next-therapy or reconstructed Kaplan-Meier curves into observed progression events",
+        "report source-specific endpoint definition and known differences; interval-censored dates flagged; no fabricated exact times",
+        "external cohorts E01 and E02 may overlap at MSK patients; never treat both as independent validation cohorts without source-level de-duplication"
+      ],
+      "external_validation_requirement": "if any M12C candidate shows development signal, independent external validation must use a truly disjoint approved cohort; never use confirmation or test outcomes to tune; report unavailable trial validation as limitation",
+      "precondition": "written license/competition-use clearance plus Architect/Owner approval and approved data-handling/private storage; NO external cohort acquired in M12A",
+      "prohibited": "no external patient-level acquisition before written approval; no masked-code mapping; no external source sharing/redistribution; no cross-source combination without overlap audit",
+      "prospective_canonical_representation": {
+        "feature_tiers": {
+          "tier1_shared_baseline": "age/age_group, menopausal status if available, receptor/HER2 status summary, histology/grade, initial/baseline stage, metastatic sites/site count if documented, sex",
+          "tier2_shared_clinical": "ECOG performance status within <=Day 99, weight/height/BMI/vitals where shared, documented prior treatment classes/settings if available",
+          "tier3_not_shared_competition_specific": "ECG/QTc, EORTC QLQ-C30/BR23, safety/medical-history/concomitant-medication coded slots, masked competition identifiers\u2014do not map or fabricate; unavailable columns declared missing"
+        },
+        "required_fields": [
+          "source_dataset_id_and_release",
+          "patient_key_pseudonymized_within_source",
+          "treatment_start_time_origin (Day 0)",
+          "day99_eligibility_flag_and_reason",
+          "documented_progression_flag_and_day_relative_to_treatment_start",
+          "censoring_flag_and_last_observation_day",
+          "event_or_censoring_time_days",
+          "treatment_line_and_class/CDK4/6_exposure",
+          "baseline_covariates_tier",
+          "Day-99-bounded_features",
+          "feature_source_and_missingness_semantics",
+          "progression_endpoint_quality_metadata",
+          "source_domain_indicator"
+        ]
+      }
+    },
+    "metric_and_inference_contract": {
+      "local_estimate": "registry development partition within-fold concordance only; never call it combined score or trial performance",
+      "official_metric": "lifelines.utils.concordance_index(PROGRESSDAY, -prediction, PROGRESS) within study stratum; higher prediction means earlier progression risk; official combined score = 0.5*C_trial + 0.5*C_registry",
+      "paired_uncertainty": "paired patient-level stratified bootstrap B=2000 seed=3201 on fixed OOF predictions with common weights; frequencies are not posterior probabilities; repeated folds dependent",
+      "primary_research_summary": "mean over repeats of per-repeat mean outer-fold registry C-index; report all 15 fold scores, per-repeat means, SD/range, pair-weighted sensitivity, no pooled global OOF C-index",
+      "trial_outcomes_unavailable": "explicitly record that clinical-trial C-index cannot be estimated locally; no trial labels exist in training"
+    },
+    "preprocessing_and_fold_isolation": [
+      "every fit/preprocessing/imputation/category support/winsorization/generator normalization uses only outer-training rows",
+      "no synthetic record can cross training/validation/confirmation/test boundaries or carry a validation ID",
+      "no target-dependent or transductive fitting on validation/test; no validation/test normalization",
+      "synthetic generators fitted afresh per outer fold and released; they are not used at inference",
+      "source-level patient isolation preserved across repeated records/treatment episodes; all linked rows move with patient",
+      "no masked code identity inference; no USUBJID/STUDYTYPE/PROGRESS/PROGRESSDAY predictors"
+    ],
+    "proposed_decision_gates": {
+      "deployment": "no automatic promotion; K03/K04.1a remain immutable references; separate Architect review and Owner authorization required for any future milestone/campaign",
+      "m12b_continue": "predeclared screen -> full 15-fold evaluation; no promotion from screening; close branch if no candidate passes accepted research routes",
+      "m12c_precondition": "only after written license/competition-use/independence clearance and Architect/Owner approval"
+    },
+    "protocol_status": "proposed_bounded_design_for_future_authorized_M12B_and_M12C",
+    "references": {
+      "development_reference": {
+        "candidate": "K03 ENS_K02_XGBCOX_RANK",
+        "clean_primary": 0.649927529242,
+        "mean_frozen_primary": 0.647185483631,
+        "mean_schedule_primary": 0.6481294850005713,
+        "role": "immutable reproducible development reference for future M12B comparisons",
+        "same_fold_2027_primary": 0.6565124612100831,
+        "worst_frozen_primary": 0.642222758886,
+        "worst_frozen_scenario": "S05d_longitudinal_absent",
+        "worst_schedule_primary": 0.645894920163,
+        "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+      },
+      "historical_confirmation_context": {
+        "challenger_confirmation_c_index": 0.6041052631578947,
+        "inconclusive": true,
+        "k03_confirmation_c_index": 0.6056842105263158,
+        "note": "aggregate historical context only; not independent for K04 and cannot be reused as a fresh validation set",
+        "recommendation": "RECOMMEND_RETAIN_K03"
+      },
+      "production_reference": {
+        "candidate": "K04.1a native-runtime K03 ensemble",
+        "notebook": "notebooks/k04_1a_native_runtime_ensemble.ipynb",
+        "role": "immutable accepted production reference; not re-evaluated on development folds because training members include development patients (in-sample)",
+        "training_population": "1,146 labeled registry patients (606 events/540 censored), includes 172 former confirmation"
+      }
+    }
+  }
+}

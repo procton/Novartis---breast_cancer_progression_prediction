@@ -1,0 +1,360 @@
+{
+  "allowed_packages_for_recommended_methods": [
+    "python_stdlib",
+    "numpy",
+    "pandas",
+    "scipy",
+    "xgboost"
+  ],
+  "bounded_m12b_candidate_panel": [
+    {
+      "candidate_id": "REF_K03_CLEAN",
+      "description": "Frozen K03 reconstruction with no augmentation; development reference.",
+      "method": "none",
+      "synthetic_ratio": 0
+    },
+    {
+      "candidate_id": "M12B_CONSTRAINED_1X",
+      "description": "Clinically constrained feature perturbation; 1 synthetic copy per outer-training record; locked K03 architecture and locked preprocessing.",
+      "method": "A",
+      "synthetic_ratio": 1
+    },
+    {
+      "candidate_id": "M12B_CONSTRAINED_3X",
+      "description": "Clinically constrained feature perturbation; 3 synthetic copies per outer-training record.",
+      "method": "A",
+      "synthetic_ratio": 3
+    },
+    {
+      "candidate_id": "M12B_COPULA_1X",
+      "description": "Conditional mixed-copula/empirical synthetic cohort with explicit censoring/event generation; 1 synthetic record per outer-training record; locked K03 architecture.",
+      "method": "C",
+      "synthetic_ratio": 1
+    },
+    {
+      "candidate_id": "M12B_COPULA_3X",
+      "description": "Conditional mixed-copula/empirical synthetic cohort; 3 synthetic records per outer-training record.",
+      "method": "C",
+      "synthetic_ratio": 3
+    },
+    {
+      "candidate_id": "M12B_LOCAL_INTERP_1X",
+      "description": "Survival-aware local covariate interpolation within same-event-status comparable training pairs; 1 synthetic record per outer-training record; no invented event times.",
+      "method": "B",
+      "synthetic_ratio": 1
+    },
+    {
+      "candidate_id": "M12B_MASKED_REPRESENTATION",
+      "description": "Self-supervised masked-feature low-rank/linear representation trained training-only without outcomes, fixed predeclared dimension; evaluated with locked K02 AFT/rank heads; no synthetic patient outcomes.",
+      "method": "D",
+      "synthetic_ratio": 0
+    }
+  ],
+  "bounded_ratio_panel": [
+    0,
+    1,
+    3
+  ],
+  "config_sha256": "ed9d5a5992616251aa9d31f0cc1f860598d6ce3014a038bce1d1a030877c02f4",
+  "cpu_only": true,
+  "date": "2026-12-26",
+  "estimated_implementation_cost_and_resources": {
+    "M12B_compute_estimate": "M7 full 17-candidate 15-fold campaign measured ~713 s wall CPU and K03 15-fold verification ~36 s; an 8-candidate Stage B/C panel with 1x/3x copies and component retraining is estimated at roughly 10-30 minutes CPU wall and <2 GiB process-tree RSS, to be measured and checkpointed in M12B. Estimate, not measured.",
+    "M12B_implementation": "~1-2 engineering days for deterministic fold-local perturbation/copula/interpolation + diagnostics + tests; CPU-only; standard installed packages only.",
+    "M12C_implementation": "external licensing/legal review dominates (unknown weeks); if approved, harmonization/extraction/feature-audit code ~3-5 engineering days and CPU training <1 hour for bounded shared-feature experiments; external data must remain private/ignored and comply with license.",
+    "deep_generative": "not estimated because not authorized/recommended; would require new dependency approval and likely higher CPU/memory and validation cost."
+  },
+  "experiments_executed_in_m12a": false,
+  "explicitly_not_evaluated": [
+    "no augmentation experiments",
+    "no model training/refitting",
+    "no hyperparameter/ratio search",
+    "no external download",
+    "no deep generative implementation",
+    "no confirmation/test access"
+  ],
+  "limitations": [
+    "Feasibility design only; no synthetic records generated, no model trained, no performance claim.",
+    "Synthetic outcomes are not observed clinical evidence and cannot substitute for external validation.",
+    "Copula/conditional generators may distort complex censoring and nonlinear dependencies; diagnostics and fold-isolated validation are mandatory.",
+    "Estimated resources are rough CPU projections based on accepted M7/K03 measured runtimes, not M12B measurements."
+  ],
+  "m12b_screening_and_progression": {
+    "no_search_expansion": "If none of the 7 candidates meets route criteria, close M12B augmentation branch and document negative result; do not expand ratio/depth/search autonomously.",
+    "progression_rule": "Use accepted M9 research routes only as exploratory review gates: Route A (clean delta >= +0.003 with CI/robustness guardrails) or Route B (worst frozen-stress delta >= +0.005 with clean degradation <= -0.002 and schedule/domain consistency). Satisfying a route is not promotion; requires Architect review, independent external validation if an eligible cohort is approved, and separate Owner authorization. No leaderboard optimization.",
+    "stage_b_screen_folds": "frozen repeat-2027 five outer folds only; compare candidates to K03 recomputed on identical folds (accepted K03 same-fold repeat-2027 reference 0.656512461210) and to clean K03",
+    "stage_b_screen_pass_rule": "proceed to 15-fold Stage C only if candidate clean mean C-index on the five 2027 folds improves over K03 same-fold clean reference by >= +0.0010 and at least 4/5 folds are non-negative; all diagnostics must pass; worst-case degradation on any predeclared robustness check in screen must not exceed -0.0030. Screening is exploratory and selection-biased.",
+    "stage_c_eval": "all 15 frozen outer folds, all 13 frozen M6/M7 robustness scenarios, all 7 frozen M8C.4 schedule stresses, 16 pseudo-domain diagnostics, paired patient-level bootstrap B=2000 seed=3201 vs K03 on fixed OOF predictions."
+  },
+  "methods": [
+    {
+      "clinical_constraints": [
+        "ECOG stays integer 0-4 (or documented observed range subset); no invented grade/code levels",
+        "QoL scores remain within 0-100 and documented instrument bounds",
+        "weight/height/BMI/BP/HR/ECG values remain positive/finite within predeclared physiologically valid and training-supported ranges",
+        "ordinal/categorical/masked fields unchanged; no masked-code mapping",
+        "no new visit days, no deletion of records, no change to missingness availability pattern",
+        "event/censoring times and PROGRESSDAY unchanged"
+      ],
+      "cpu_compatible": true,
+      "description": "Within each outer-training partition, generate synthetic training copies by perturbing documented continuous/ordinal clinical measurements within clinically valid ranges and training-derived support, then deterministically recompute engineered features (baseline/latest/change/slopes) so derived temporal relationships remain internally consistent. Never perturb masked codes, categorical identities, visit timing or event/censor labels.",
+      "difference_from_m7": "Adds new plausible measurement values (synthetic copies) rather than removing/masking whole observations or modalities; retains same event status and observation schedule as source training patient.",
+      "implementation_complexity": "low",
+      "method_id": "A",
+      "mitigation": "Fold-local training-only noise/support estimation; modest scale grid predeclared (e.g., 5% or training quantile jitter) but fixed before execution; copy weights normalize per-patient contribution where model supports weights; diagnostics by event status and stress evaluation.",
+      "name": "clinically_constrained_feature_perturbation",
+      "required_packages": [
+        "python_stdlib",
+        "numpy",
+        "pandas",
+        "scipy"
+      ],
+      "risks": [
+        "perturbation magnitude can smooth away clinical signal or inflate duplicate weights",
+        "ordinal/bounded values require rounding/clipping to valid clinical grid",
+        "small training n means noise scale estimated fold-locally",
+        "synthetic copies are not independent patients"
+      ],
+      "temporal_consistency": "Perturb raw observed measurements per actual visit day using baseline-relative smooth variation, then recompute baseline/latest/change/slope via exact M4/M5 feature formulas so no contradictory baseline/latest relationships are created; never shift dates past Day 99 or fabricate follow-up."
+    },
+    {
+      "clinical_constraints": [
+        "interpolate only documented numeric/ordinal variables in compatible clinical space; round ordinals to observed grid and validate bounds",
+        "do not interpolate categorical/masked codes; require same categorical/missingness availability pattern or keep donor/categorical mode with flag",
+        "respect temporal consistency by interpolating baseline/longitudinal summaries only within same availability pattern then recomputing derived features; remain <=Day 99",
+        "never change censored patient into an event or synthesize event times beyond donor support"
+      ],
+      "cpu_compatible": true,
+      "description": "Create synthetic covariate records by convex interpolation between nearest training patients within the same outer-training fold only when event status/semantics are compatible: event-event pairs require both events observed and comparable ordering; censored-censored pairs preserve censored status and use conservative shorter observed follow-up; never cross event/censored boundaries. Outcomes are copied explicitly as donor labels or censored times, never fabricated progression times; synthetic outcomes are marked synthetic and not treated as observed clinical evidence.",
+      "difference_from_m7": "Creates genuinely new covariate combinations (interpolated) between comparable training patients rather than removing observations; explicitly survival-aware and censoring-aware.",
+      "implementation_complexity": "medium",
+      "method_id": "B",
+      "mitigation": "Restrict to same event status and compatible strata, nearest-neighbor distance cap and distinct-donor rule, clinical constraint checks, synthetic flag, weight normalization; exclude censored/event crossing; validation diagnostics on synthetic vs real outcome/time distributions.",
+      "name": "survival_aware_local_interpolation",
+      "required_packages": [
+        "python_stdlib",
+        "numpy",
+        "pandas",
+        "scipy"
+      ],
+      "risks": [
+        "can create implausible clinical combinations and near-duplicates",
+        "label copying can overweight donor outcome/time patterns",
+        "small n and sparse minority strata limit valid neighbor pairs",
+        "censored interpolation time interpretation is approximate"
+      ]
+    },
+    {
+      "candidate_generators": [
+        "conditional empirical distribution baseline",
+        "Gaussian copula with rank/quantile marginals and ordinal discretization",
+        "explicit censoring model (training-only censoring hazard/KM) coupled to event-time generation",
+        "conditional survival time model stratified by event status/risk stratum"
+      ],
+      "clinical_constraints": [
+        "same support/bounds/missingness rules as A; categorical probabilities/training support only; no unseen/masked code invention",
+        "event/censor status generated explicitly; censored observations stay censored; event time must respect Day-99 residual time >0 and training support",
+        "preserve documented event fraction within predeclared tolerance or stratify synthetic sampling by event status",
+        "never generate outcome before landmark or future feature information"
+      ],
+      "cpu_compatible": true,
+      "description": "Fit conditional empirical/mixed-variable generators strictly inside each outer-training partition: empirical categorical distributions, Gaussian-copula or latent-threshold mixed copula for correlated numeric/ordinal/binary features with clinical bounds and missingness pattern preservation; conditional survival-time generation via discrete-time hazard or conditional Kaplan-Meier event/censor distributions with an explicit censoring model. All generated survival outcomes flagged synthetic; never claim clinical evidence or use synthetic data as independent validation.",
+      "difference_from_m7": "Statistical generative cohort augmentation rather than deterministic observation removal; creates new synthetic patients and can synthesize survival labels with explicit censoring model, clearly labeled synthetic.",
+      "implementation_complexity": "medium_high",
+      "method_id": "C",
+      "mitigation": "Fit fold-locally; low-dimensional/shared-feature generator first; diagnostics (marginal/correlation, event rate, KM curves, discriminator AUC, nearest-neighbor distance, clinical violation count); report all synthetic limitations; never mix synthetic with validation; consider stratified event ratio.",
+      "name": "statistical_synthetic_cohort_generator",
+      "required_packages": [
+        "python_stdlib",
+        "numpy",
+        "pandas",
+        "scipy"
+      ],
+      "risks": [
+        "copula/generator can distort complex nonlinear dependencies and censoring",
+        "synthetic event times may look clinically plausible but wrong; survival model calibration/ranking can degrade",
+        "risk of overfitting to generator artifacts and privacy/near-duplicate leakage",
+        "n=974 limits stable fit for high-dimensional mixed distributions"
+      ]
+    },
+    {
+      "clinical_constraints": [
+        "masking only within outer-training partition; no validation/confirmation/test inputs in training or fitting",
+        "no outcomes used in representation fitting; downstream outcome model still fitted only on real training records (optional auxiliary loss)",
+        "no masked code identity mapping or embedding interpretation as clinical codes",
+        "fixed predeclared embedding dimension/regularization and fixed downstream adapters; no hyperparameter search on outer validation"
+      ],
+      "cpu_compatible": true,
+      "description": "Train a fold-local masked-feature reconstruction model (e.g., regularized low-rank/SVD or linear autoencoder implemented in NumPy/SciPy) on outer-training inputs only, using random feature/block masking as self-supervised objective, no outcomes. Use learned low-dimensional embeddings/reconstruction-derived representations as auxiliary features or regularization for fixed downstream survival heads; do not treat reconstructed values as observed clinical measurements or write them back into raw patient data.",
+      "difference_from_m7": "M7 dropped observations/modalities from raw views; D learns compact self-supervised masked-feature representations from real training features without using outcomes or inventing clinical values as measurements.",
+      "implementation_complexity": "medium",
+      "method_id": "D",
+      "mitigation": "Fold-local preprocessing and masking; compare with real-data-only heads under identical folds; acquisition-restricted feature spaces only; no acquisition-proxy enrichment; report both fixed-head and auxiliary-objective variants as predeclared.",
+      "name": "self_supervised_representation_learning_augmentation",
+      "required_packages": [
+        "python_stdlib",
+        "numpy",
+        "pandas",
+        "scipy"
+      ],
+      "risks": [
+        "small n and high missingness may learn acquisition patterns rather than clinical signal",
+        "representation can leak fold structure if preprocessing not fold-local",
+        "adding features changes model dimensions; comparison must isolate augmentation effect"
+      ]
+    },
+    {
+      "assessment": "NOT RECOMMENDED/INFEASIBLE IN CURRENT CPU-ONLY VERIFIED RUNTIME: dependency/licensing approval absent; CPU training cost substantial relative to 974 patients; mode collapse/small-sample and mixed survival-censoring constraints; weak justification before simple A-D tested. Do not install, implement or include in M12B panel unless A-D fail and Architect approves a separate dependency feasibility assessment.",
+      "cpu_compatible": "conditional_high_cost",
+      "decision": "deferred_not_authorized",
+      "description": "CTGAN, TVAE or tabular diffusion could generate mixed-type records but require deep-learning libraries not present in the verified Kaggle native CPU runtime (Python 3.13.18, numpy 2.1.3, pandas 2.3.3, scipy 1.16.3, xgboost 3.4.1) or the local main environment; install would violate ADR-057/ADR-058 without separate dependency feasibility approval.",
+      "implementation_complexity": "high",
+      "method_id": "E",
+      "name": "deep_generative_alternatives_CTGAN_TVAE_diffusion",
+      "required_packages": [
+        "external_deep_learning_packages_not_in_verified_kaggle_native_cpu_runtime"
+      ]
+    }
+  ],
+  "milestone": "M12A",
+  "prior_augmentation_evidence": {
+    "distinction": "M12B methods A-D are NOT repeats of M7 thinning/dropout: method A adds clinically constrained perturbations/recomputed derived features without fabricating missingness removal; method C creates synthetic cohorts via fit-on-training statistical models; method B interpolates covariates between compatible training patients; method D is self-supervised representation learning; M7 only removed/filtered existing observations.",
+    "measured_outcomes": "M7 clean reference K02 AFT ECOG 0.642866; M7_AFT_ECOG_MOD (moderate 4-view weighted stack) clean 0.643278 (+0.000412 vs K02, CI [-0.003598,+0.004415], worst stress 0.638074); M7_AFT_ECOG_STRONG clean 0.640784; XGBoost Cox moderate 0.641443/strong 0.642492; transfer AFT models lower (0.622264/0.616241; worst prior-history-absent -0.0317/-0.0207); pairwise rank transfer moderate/strong 0.631273/0.631240; prior-medication ridge strong 0.633628 with worst prior-history-absent -0.0115. Interpretation: observation-removal augmentation did not materially beat fixed K02 clean and often degraded clean/stress; no promotion.",
+    "source": "M7 domain generalization (configs/m7_domain_generalization.json; reports/m7_candidate_comparison.csv; reports/M7_domain_generalization.md)",
+    "what_was_done": "Deterministic patient-record-level observation removal/filtering only: thin75/thin50 longitudinal row thinning, ECOG dropout/baseline-only/follow-up-only/patient-level availability mix, prior-history table absence, combined availability; no new synthetic measurements/records, no analytic copula/generative survival augmentation, no clinically constrained feature perturbation, no local interpolation, no representation-learning augmentation."
+  },
+  "prior_augmentation_measured_outcomes_extracted": {
+    "M7_AFT_ECOG_MOD": {
+      "delta_vs_ref_k02": 0.00041205570199998043,
+      "mean_stressed_delta": -0.0016719759203525086,
+      "plan": "moderate",
+      "primary": 0.643278084956,
+      "training_mode": "weighted_stack",
+      "worst_stress_delta": -0.005204234039106748,
+      "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY"
+    },
+    "M7_AFT_ECOG_STRONG": {
+      "delta_vs_ref_k02": -0.00208211261000002,
+      "mean_stressed_delta": -0.0010776789699902256,
+      "plan": "strong",
+      "primary": 0.640783916644,
+      "training_mode": "weighted_stack",
+      "worst_stress_delta": -0.003452730337648924,
+      "worst_stress_scenario": "K01_S_ECOG_DROPOUT"
+    },
+    "M7_AFT_TRANSFER_MOD": {
+      "delta_vs_ref_k02": -0.02662459751300006,
+      "mean_stressed_delta": -0.0012822383589742646,
+      "plan": "moderate",
+      "primary": 0.616241431741,
+      "training_mode": "weighted_stack",
+      "worst_stress_delta": -0.020724067671313184,
+      "worst_stress_scenario": "S05e_prior_history_absent"
+    },
+    "M7_COX_PRIORMED_MOD": {
+      "delta_vs_ref_k02": -0.01035547566400008,
+      "mean_stressed_delta": -0.0023052753738591614,
+      "plan": "moderate",
+      "primary": 0.63251055359,
+      "training_mode": "replica_average",
+      "worst_stress_delta": -0.010721816268773332,
+      "worst_stress_scenario": "S05e_prior_history_absent"
+    },
+    "M7_COX_PRIORMED_STRONG": {
+      "delta_vs_ref_k02": -0.009238469841000074,
+      "mean_stressed_delta": -0.0025701705797875553,
+      "plan": "strong",
+      "primary": 0.633627559413,
+      "training_mode": "replica_average",
+      "worst_stress_delta": -0.011530829043372881,
+      "worst_stress_scenario": "S05e_prior_history_absent"
+    },
+    "M7_RANK_TRANSFER_MOD": {
+      "delta_vs_ref_k02": -0.0115929643410001,
+      "mean_stressed_delta": -0.003009834721100314,
+      "plan": "moderate",
+      "primary": 0.631273064913,
+      "training_mode": "replica_average",
+      "worst_stress_delta": -0.012433070835057292,
+      "worst_stress_scenario": "S05e_prior_history_absent"
+    },
+    "M7_RANK_TRANSFER_STRONG": {
+      "delta_vs_ref_k02": -0.011625772849000016,
+      "mean_stressed_delta": -0.0024457261340144606,
+      "plan": "strong",
+      "primary": 0.631240256405,
+      "training_mode": "replica_average",
+      "worst_stress_delta": -0.013519756359471669,
+      "worst_stress_scenario": "S05e_prior_history_absent"
+    },
+    "M7_RIDGE_ECOG_MOD": {
+      "delta_vs_ref_k02": -0.01510259339800002,
+      "mean_stressed_delta": -0.0022888102958982504,
+      "plan": "moderate",
+      "primary": 0.627763435856,
+      "training_mode": "replica_average",
+      "worst_stress_delta": -0.007340113000137927,
+      "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY"
+    },
+    "M7_RIDGE_ECOG_STRONG": {
+      "delta_vs_ref_k02": -0.016646184297000044,
+      "mean_stressed_delta": -0.0016089926806915045,
+      "plan": "strong",
+      "primary": 0.626219844957,
+      "training_mode": "replica_average",
+      "worst_stress_delta": -0.005788522387907835,
+      "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY"
+    },
+    "M7_XGBCOX_ECOG_MOD": {
+      "delta_vs_ref_k02": -0.0014231347610000888,
+      "mean_stressed_delta": -0.001929952031447259,
+      "plan": "moderate",
+      "primary": 0.641442894493,
+      "training_mode": "replica_average",
+      "worst_stress_delta": -0.005367224613562871,
+      "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY"
+    },
+    "M7_XGBCOX_ECOG_STRONG": {
+      "delta_vs_ref_k02": -0.00037436203100005283,
+      "mean_stressed_delta": -0.001497280691858889,
+      "plan": "strong",
+      "primary": 0.642491667223,
+      "training_mode": "replica_average",
+      "worst_stress_delta": -0.0048735199948876096,
+      "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY"
+    }
+  },
+  "ratio_panel_notes": {
+    "0": "Clean reference (no augmentation); locked K03 development reference.",
+    "1": "One synthetic record per real outer-training record, generated strictly inside each outer-training partition.",
+    "3": "Three synthetic records per real outer-training record, generated strictly inside each outer-training partition.",
+    "higher_ratios": "5x or greater must not be run unless 3x shows consistent predeclared Stage-C benefit and synthetic-quality diagnostics pass; requires separate Architect approval.",
+    "strata": "Stratify synthetic counts by observed event status within outer-training so synthetic data cannot silently change event fraction; if a conditional survival generator produces its own status, report and verify event fraction/time distribution."
+  },
+  "recommended_methods_summary": {
+    "deferred_or_not_recommended": [
+      "E_CTGAN_TVAE_diffusion: infeasible without dependency approval and unjustified before A-D"
+    ],
+    "recommended_first_wave": [
+      "A_clinically_constrained_feature_perturbation",
+      "C_conditional_empirical_or_mixed_copula_with_explicit_censoring",
+      "B_survival_aware_local_interpolation",
+      "D_self_supervised_masked_representation"
+    ],
+    "why_standard_cpu_tools": "All recommended first-wave methods can be implemented with Python stdlib/NumPy/pandas/SciPy plus existing XGBoost; no new dependency or GPU is needed and Kaggle Install dependencies can remain empty."
+  },
+  "schema_version": "m12a-audit-v1",
+  "stage": "E_survival_aware_synthetic_data_feasibility",
+  "status": "feasibility_design_only_not_executed",
+  "synthetic_quality_and_privacy_diagnostics": [
+    "fold-local generator fit only; explicit assertion no validation/confirmation/test records in fit or synthetic output",
+    "clinical constraint violation count must be exactly 0 for hard rules (bounds, ordinal grid, positivity, no masked-code mapping, no unsupported categories, Day-99 <=99)",
+    "no synthetic record is an exact duplicate of a real record unless allowed perturbation zero (reject duplicates)",
+    "nearest-neighbor distance distribution real-vs-synthetic and synthetic-vs-real reported; no patient identifier emitted in reports",
+    "event fraction, event-time, censoring-time and Kaplan-Meier comparisons reported for synthetic cohorts; explicit label synthetic",
+    "two-sample discriminator AUC (real vs synthetic, fold-local training diagnostic only) reported; predeclare warning threshold AUC >= 0.80 and require review if >=0.90",
+    "missingness/availability pattern preservation diagnostics; no acquisition-proxy enrichment",
+    "synthetic records never enter validation, inference, normalization ECDF fitting on validation, or test",
+    "if sample weights supported, normalize each real patient aggregate weight = 1.0 across real+synthetic copies; otherwise document unweighted row duplication bias and use accepted replica approach for risk-set objectives"
+  ]
+}

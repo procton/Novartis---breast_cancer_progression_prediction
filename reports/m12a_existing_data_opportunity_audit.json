@@ -1,0 +1,1652 @@
+{
+  "available_modalities": {
+    "main_table": {
+      "columns": 295,
+      "content": "patient-level baseline/tumor/treatment/demographic/main-table safety/medical-history/concomitant-medication columns plus PROGRESS/PROGRESSDAY targets; no longitudinal visit rows",
+      "non_target_columns_audited_in_m2": 293,
+      "rows": 1146,
+      "synthetic_test_fixture_excluded": true,
+      "table": "train.csv",
+      "unique_patients": 1146
+    },
+    "provenance": {
+      "no_patient_identifiers_emitted": true,
+      "raw_counts_source": "data/train.csv and data/train/*.csv aggregate counts only",
+      "schema_governance": "docs/DATA_SCHEMA.md; reports/m2_feature_audit.csv; reports/m2_longitudinal_audit.json; reports/m2_missingness_audit.json"
+    },
+    "supplementary_tables": [
+      {
+        "clinical_vs_acquisition_assessment": "genuine clinical measurements; QRSINTERV/PRINTERV structurally absent in trial; assessment schedule acquisition-dependent",
+        "column_names": [
+          "USUBJID",
+          "ECGDAY",
+          "QTCFTIME",
+          "QTINTERV",
+          "QTINTERCAT",
+          "QRSINTERV",
+          "PRINTERV",
+          "RRINTERV",
+          "EGHEARTRAT"
+        ],
+        "columns": 9,
+        "content": "longitudinal ECG intervals/category and heart rate",
+        "day_or_date_columns": [
+          "ECGDAY"
+        ],
+        "duplicate_visit_notes": "M2 documented duplicate candidate keys preserved with conflict-aware deterministic policies; never row-order selected.",
+        "modality": "ECG/QTc",
+        "patient_coverage_fraction_of_1146": 0.811518324607,
+        "rows_train": 2324,
+        "table": "ECG.csv",
+        "unique_patients_train": 930
+      },
+      {
+        "clinical_vs_acquisition_assessment": "genuine clinician-reported functional status; assessment timing/frequency acquisition-dependent",
+        "column_names": [
+          "USUBJID",
+          "ECOGDAY",
+          "ECOG"
+        ],
+        "columns": 3,
+        "content": "longitudinal ECOG grade 0-4",
+        "day_or_date_columns": [
+          "ECOGDAY"
+        ],
+        "duplicate_visit_notes": "M2 documented duplicate candidate keys preserved with conflict-aware deterministic policies; never row-order selected.",
+        "modality": "ECOG performance status",
+        "patient_coverage_fraction_of_1146": 0.908376963351,
+        "rows_train": 4311,
+        "table": "ECOG.csv",
+        "unique_patients_train": 1041
+      },
+      {
+        "clinical_vs_acquisition_assessment": "genuine prior-treatment history values; record presence and masking (end>99 masked) are acquisition-sensitive; masked identities never inferred",
+        "column_names": [
+          "USUBJID",
+          "PTMEDNAM",
+          "PTMEDSTARTDAY",
+          "PTMEDENDDAY",
+          "PTMEDSET",
+          "PTMEDBRESP",
+          "PTMEDREAS"
+        ],
+        "columns": 7,
+        "content": "masked class 1-5, setting, response, reason, start/end days",
+        "day_or_date_columns": [
+          "PTMEDSTARTDAY",
+          "PTMEDENDDAY"
+        ],
+        "duplicate_visit_notes": "M2 documented duplicate candidate keys preserved with conflict-aware deterministic policies; never row-order selected.",
+        "modality": "prior systemic medication history",
+        "patient_coverage_fraction_of_1146": 0.542757417103,
+        "rows_train": 1180,
+        "table": "PriorMED.csv",
+        "unique_patients_train": 622
+      },
+      {
+        "clinical_vs_acquisition_assessment": "genuine prior-treatment history; multi-location/duplicate visits and record presence acquisition-sensitive",
+        "column_names": [
+          "USUBJID",
+          "RADIOSTARTDAY",
+          "RADIOENDDAY",
+          "RADIOSET",
+          "RADIOLOC"
+        ],
+        "columns": 5,
+        "content": "masked location, setting, start/end days",
+        "day_or_date_columns": [
+          "RADIOSTARTDAY",
+          "RADIOENDDAY"
+        ],
+        "duplicate_visit_notes": "M2 documented duplicate candidate keys preserved with conflict-aware deterministic policies; never row-order selected.",
+        "modality": "prior radiotherapy history",
+        "patient_coverage_fraction_of_1146": 0.523560209424,
+        "rows_train": 738,
+        "table": "PriorRAD.csv",
+        "unique_patients_train": 600
+      },
+      {
+        "clinical_vs_acquisition_assessment": "genuine prior-treatment history; record presence acquisition-sensitive",
+        "column_names": [
+          "USUBJID",
+          "SURGERYDAY",
+          "SURGERYRESIDIS"
+        ],
+        "columns": 3,
+        "content": "surgery day and residual-disease code",
+        "day_or_date_columns": [
+          "SURGERYDAY"
+        ],
+        "duplicate_visit_notes": "M2 documented duplicate candidate keys preserved with conflict-aware deterministic policies; never row-order selected.",
+        "modality": "prior surgery history",
+        "patient_coverage_fraction_of_1146": 0.632635253054,
+        "rows_train": 909,
+        "table": "PriorSUR.csv",
+        "unique_patients_train": 725
+      },
+      {
+        "clinical_vs_acquisition_assessment": "genuine patient-reported outcomes; collection burden and schedule acquisition-dependent",
+        "column_names": [
+          "USUBJID",
+          "QSDAY",
+          "SCORE1",
+          "SCORE2",
+          "SCORE3"
+        ],
+        "columns": 5,
+        "content": "global health, function, symptom burden (0-100)",
+        "day_or_date_columns": [
+          "QSDAY"
+        ],
+        "duplicate_visit_notes": "M2 documented duplicate candidate keys preserved with conflict-aware deterministic policies; never row-order selected.",
+        "modality": "EORTC QLQ-C30 patient-reported outcomes",
+        "patient_coverage_fraction_of_1146": 0.775741710297,
+        "rows_train": 1336,
+        "table": "QS1.csv",
+        "unique_patients_train": 889
+      },
+      {
+        "clinical_vs_acquisition_assessment": "genuine patient-reported outcomes; collection schedule acquisition-dependent",
+        "column_names": [
+          "USUBJID",
+          "QSDAY",
+          "SCORE4",
+          "SCORE5"
+        ],
+        "columns": 4,
+        "content": "breast-cancer symptoms and function (0-100)",
+        "day_or_date_columns": [
+          "QSDAY"
+        ],
+        "duplicate_visit_notes": "M2 documented duplicate candidate keys preserved with conflict-aware deterministic policies; never row-order selected.",
+        "modality": "EORTC QLQ-BR23 patient-reported outcomes",
+        "patient_coverage_fraction_of_1146": 0.773996509599,
+        "rows_train": 1335,
+        "table": "QS2.csv",
+        "unique_patients_train": 887
+      },
+      {
+        "clinical_vs_acquisition_assessment": "practice-standard vitals; mostly genuine clinical measurements, observation frequency is acquisition-sensitive",
+        "column_names": [
+          "USUBJID",
+          "VSTESTDAY",
+          "HRTRATE",
+          "DIABP",
+          "SYSBP",
+          "WEIGHT",
+          "HEIGHT"
+        ],
+        "columns": 7,
+        "content": "longitudinal vital signs: heart rate, diastolic/systolic blood pressure, weight, height",
+        "day_or_date_columns": [
+          "VSTESTDAY"
+        ],
+        "duplicate_visit_notes": "M2 documented duplicate candidate keys preserved with conflict-aware deterministic policies; never row-order selected.",
+        "modality": "vital signs",
+        "patient_coverage_fraction_of_1146": 0.977312390925,
+        "rows_train": 4632,
+        "table": "VS.csv",
+        "unique_patients_train": 1120
+      }
+    ]
+  },
+  "baseline_dataset_summary": {
+    "confirmation_censored": 81,
+    "confirmation_events": 91,
+    "confirmation_patients": 172,
+    "development_censored": 459,
+    "development_events": 515,
+    "development_patients": 974,
+    "feature_days_bounded_le_99_inclusive": true,
+    "note": "All subjects are in the Day-99 risk set (PROGRESSDAY > 99); negative feature days are prior history. Confirmation partition consumed/rescored in M9.4B and included in K04 training; cannot be reopened.",
+    "observed_event_time_range_days": [
+      100,
+      2515
+    ],
+    "study_types": {
+      "STUDYTYPE_1_trial": "hidden test only; no training labels locally",
+      "STUDYTYPE_2_registry": "training only"
+    },
+    "test_rows_local_synthetic_schema_placeholders_excluded": true,
+    "training_censored": 540,
+    "training_events": 606,
+    "training_patients": 1146
+  },
+  "config_sha256": "ed9d5a5992616251aa9d31f0cc1f860598d6ce3014a038bce1d1a030877c02f4",
+  "date": "2026-12-26",
+  "deployed_architecture_inventory": {
+    "all_deployed_raw_features_union": [
+      "age_group",
+      "age_group_x_metastatic",
+      "ecg_egheartrat_baseline",
+      "ecg_egheartrat_change",
+      "ecg_egheartrat_latest",
+      "ecg_qtc_category_baseline",
+      "ecg_qtc_category_latest",
+      "ecg_qtcftime_baseline",
+      "ecg_qtcftime_change",
+      "ecg_qtcftime_latest",
+      "ecg_qtinterv_baseline",
+      "ecg_qtinterv_change",
+      "ecg_qtinterv_latest",
+      "ecg_rrinterv_baseline",
+      "ecg_rrinterv_change",
+      "ecg_rrinterv_latest",
+      "ecog_baseline",
+      "ecog_best",
+      "ecog_change",
+      "ecog_improved",
+      "ecog_latest",
+      "ecog_worsened",
+      "ecog_worst",
+      "ethnicity",
+      "histologic_grade_ordinal",
+      "histologic_grade_unknown",
+      "locoregional_indicator",
+      "menopausal_status",
+      "metastatic_indicator",
+      "metastatic_location_slot_1",
+      "metastatic_location_slot_2",
+      "metastatic_location_slot_3",
+      "metastatic_location_slot_4",
+      "metastatic_location_slot_5",
+      "metastatic_location_slot_6",
+      "metastatic_site_count",
+      "priormed_class_1",
+      "priormed_class_2",
+      "priormed_class_3",
+      "priormed_class_4",
+      "priormed_class_5",
+      "priormed_class_6",
+      "priormed_days_since_earliest_known_start",
+      "priormed_days_since_latest_known_end",
+      "priormed_reason_progression_induced",
+      "priormed_recorded_class_count",
+      "priormed_response_favorable",
+      "priormed_response_progression",
+      "priormed_response_stable",
+      "priormed_setting_adjuvant",
+      "priormed_setting_neoadjuvant",
+      "priormed_setting_other",
+      "priormed_valid_duration_max_days",
+      "priormed_valid_duration_median_days",
+      "priorrad_days_since_earliest_known_start",
+      "priorrad_days_since_latest_known_end",
+      "priorrad_distinct_location_count",
+      "priorrad_location_1",
+      "priorrad_location_2",
+      "priorrad_location_3",
+      "priorrad_location_4",
+      "priorrad_location_5",
+      "priorrad_location_6",
+      "priorrad_multiple_recorded_locations",
+      "priorrad_recorded_start_day_count",
+      "priorrad_setting_adjuvant",
+      "priorrad_setting_neoadjuvant",
+      "priorrad_setting_other",
+      "priorrad_valid_duration_max_days",
+      "priorrad_valid_duration_median_days",
+      "priorsurgery_days_since_latest_surgery",
+      "priorsurgery_recorded_day_count",
+      "priorsurgery_residual_no_disease",
+      "priorsurgery_residual_not_applicable_98",
+      "priorsurgery_residual_unknown_99",
+      "priorsurgery_residual_yes_disease",
+      "qs1_function_baseline",
+      "qs1_function_best",
+      "qs1_function_change",
+      "qs1_function_latest",
+      "qs1_function_worst",
+      "qs1_global_health_baseline",
+      "qs1_global_health_best",
+      "qs1_global_health_change",
+      "qs1_global_health_latest",
+      "qs1_global_health_worst",
+      "qs1_symptom_burden_baseline",
+      "qs1_symptom_burden_best",
+      "qs1_symptom_burden_change",
+      "qs1_symptom_burden_latest",
+      "qs1_symptom_burden_worst",
+      "qs2_function_baseline",
+      "qs2_function_best",
+      "qs2_function_change",
+      "qs2_function_latest",
+      "qs2_function_worst",
+      "qs2_symptoms_baseline",
+      "qs2_symptoms_best",
+      "qs2_symptoms_change",
+      "qs2_symptoms_latest",
+      "qs2_symptoms_worst",
+      "receptor_status_slot_1",
+      "receptor_status_slot_2",
+      "receptor_status_slot_3",
+      "stage_baseline",
+      "stage_initial",
+      "stage_initial_baseline_gap",
+      "therapy_class_chemotherapy",
+      "therapy_class_count",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_serd",
+      "time_since_initial_diagnosis_days",
+      "vs_bmi_baseline",
+      "vs_bmi_change",
+      "vs_bmi_latest",
+      "vs_diabp_baseline",
+      "vs_diabp_change",
+      "vs_diabp_latest",
+      "vs_diabp_median",
+      "vs_diabp_rel_change_pct",
+      "vs_diabp_slope_per_day",
+      "vs_height_baseline",
+      "vs_hrtrate_baseline",
+      "vs_hrtrate_change",
+      "vs_hrtrate_latest",
+      "vs_hrtrate_median",
+      "vs_hrtrate_rel_change_pct",
+      "vs_hrtrate_slope_per_day",
+      "vs_pulse_pressure_baseline",
+      "vs_pulse_pressure_change",
+      "vs_pulse_pressure_latest",
+      "vs_sysbp_baseline",
+      "vs_sysbp_change",
+      "vs_sysbp_latest",
+      "vs_sysbp_median",
+      "vs_sysbp_rel_change_pct",
+      "vs_sysbp_slope_per_day",
+      "vs_weight_baseline",
+      "vs_weight_change",
+      "vs_weight_latest",
+      "vs_weight_max",
+      "vs_weight_median",
+      "vs_weight_min",
+      "vs_weight_rel_change_pct",
+      "vs_weight_slope_per_day"
+    ],
+    "blocks_not_in_deployed_architecture": {
+      "acquisition": {
+        "feature_count": 45,
+        "reason": "45 explicit acquisition-frequency/record-presence/availability features; prohibited as transferable predictors and excluded from clinical_value_focused restricted spaces."
+      },
+      "concomitant_med": {
+        "feature_count": 2,
+        "reason": "Only two coarse total/slot-count features, explicit acquisition-sensitive; M5 block ablation weak; repeated prescription/monitoring proxy risk."
+      },
+      "medical_history": {
+        "feature_count": 6,
+        "reason": "Explicit acquisition-sensitive coded count/breadth; M5 block ablation below baseline reference; recency/acquisition confounded."
+      },
+      "safety": {
+        "feature_count": 12,
+        "reason": "Explicit acquisition/monitoring-sensitive coded counts; M5 block ablation near baseline reference, no durable signal; excluded from restricted transfer spaces; schema lacks explicit CTCAE grade to derive grade >=3."
+      }
+    },
+    "components": {
+      "component_a_aft_ecog": {
+        "acquisition_classification_counts": {
+          "clinical_value_or_documented_clinical_derived_no_explicit_acquisition_proxy": 30
+        },
+        "blocks": [
+          "clinical_baseline",
+          "ecog"
+        ],
+        "family": "xgboost_aft",
+        "feature_space": null,
+        "fold_encoded_union_count": 39,
+        "fold_only_encoded_features": [],
+        "m7_candidate_id": "REF_K02_AFT_ECOG_CLEAN",
+        "model_fingerprint": "082de1fdd83ef7eadcfcea20608b9d9f7a5799e3d0caf024fba0959a762749b6",
+        "model_kind": "xgboost_aft",
+        "policy": "clinical_value_focused",
+        "production_dropped_encoded_columns": {
+          "ethnicity__cat_2": "low_encoded_support_below_5",
+          "ethnicity__cat_3": "low_encoded_support_below_5",
+          "histologic_grade_unknown__missing": "linearly_dependent_in_training",
+          "locoregional_indicator__missing": "low_encoded_support_below_5"
+        },
+        "production_dropped_raw_features": {},
+        "production_encoded_feature_count": 39,
+        "raw_feature_columns": [
+          "age_group",
+          "menopausal_status",
+          "ethnicity",
+          "stage_initial",
+          "stage_baseline",
+          "time_since_initial_diagnosis_days",
+          "metastatic_indicator",
+          "locoregional_indicator",
+          "metastatic_location_slot_1",
+          "metastatic_location_slot_2",
+          "metastatic_location_slot_3",
+          "metastatic_location_slot_4",
+          "metastatic_location_slot_5",
+          "metastatic_location_slot_6",
+          "receptor_status_slot_1",
+          "receptor_status_slot_2",
+          "receptor_status_slot_3",
+          "histologic_grade_ordinal",
+          "histologic_grade_unknown",
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy",
+          "ecog_baseline",
+          "ecog_latest",
+          "ecog_change",
+          "ecog_best",
+          "ecog_worst",
+          "ecog_improved",
+          "ecog_worsened"
+        ],
+        "raw_feature_count": 30,
+        "raw_feature_source_tables": {
+          "ECOG.csv": 7,
+          "train.csv": 23
+        }
+      },
+      "component_b_xgbcox_ecog": {
+        "acquisition_classification_counts": {
+          "clinical_value_or_documented_clinical_derived_no_explicit_acquisition_proxy": 30
+        },
+        "blocks": [
+          "clinical_baseline",
+          "ecog"
+        ],
+        "family": "xgboost_cox",
+        "feature_space": null,
+        "fold_encoded_union_count": 39,
+        "fold_only_encoded_features": [],
+        "m7_candidate_id": "M7_XGBCOX_ECOG_CLEAN",
+        "model_fingerprint": "1728a0f470f50f15451f4e6b72333a9de9c214f6109efa8e4e84b48972b329a7",
+        "model_kind": "xgboost_cox",
+        "policy": "clinical_value_focused",
+        "production_dropped_encoded_columns": {
+          "ethnicity__cat_2": "low_encoded_support_below_5",
+          "ethnicity__cat_3": "low_encoded_support_below_5",
+          "histologic_grade_unknown__missing": "linearly_dependent_in_training",
+          "locoregional_indicator__missing": "low_encoded_support_below_5"
+        },
+        "production_dropped_raw_features": {},
+        "production_encoded_feature_count": 39,
+        "raw_feature_columns": [
+          "age_group",
+          "menopausal_status",
+          "ethnicity",
+          "stage_initial",
+          "stage_baseline",
+          "time_since_initial_diagnosis_days",
+          "metastatic_indicator",
+          "locoregional_indicator",
+          "metastatic_location_slot_1",
+          "metastatic_location_slot_2",
+          "metastatic_location_slot_3",
+          "metastatic_location_slot_4",
+          "metastatic_location_slot_5",
+          "metastatic_location_slot_6",
+          "receptor_status_slot_1",
+          "receptor_status_slot_2",
+          "receptor_status_slot_3",
+          "histologic_grade_ordinal",
+          "histologic_grade_unknown",
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy",
+          "ecog_baseline",
+          "ecog_latest",
+          "ecog_change",
+          "ecog_best",
+          "ecog_worst",
+          "ecog_improved",
+          "ecog_worsened"
+        ],
+        "raw_feature_count": 30,
+        "raw_feature_source_tables": {
+          "ECOG.csv": 7,
+          "train.csv": 23
+        }
+      },
+      "component_c_rank_transfer": {
+        "acquisition_classification_counts": {
+          "clinical_value_or_documented_clinical_derived_no_explicit_acquisition_proxy": 106,
+          "prior_history_partial_record_dependent_restricted_transfer_space": 40
+        },
+        "blocks": null,
+        "family": "pairwise_ranking",
+        "feature_space": "F_SHARED_TRANSFER_V2",
+        "fold_encoded_union_count": 152,
+        "fold_only_encoded_features": [
+          "stage_initial_baseline_gap__missing"
+        ],
+        "m7_candidate_id": "M7_RANK_TRANSFER_CLEAN",
+        "model_fingerprint": "da15257c29df2626e76e70b5aca70cd5e0c09beea10745f1f7b051adc1f1a763",
+        "model_kind": "pairwise_ranking",
+        "policy": "clinical_value_focused",
+        "production_dropped_encoded_columns": {
+          "age_group_x_metastatic__missing": "duplicate_encoded_column_in_training",
+          "ecg_qtc_category_baseline__cat_3": "low_encoded_support_below_5",
+          "ecg_qtc_category_latest__cat_3": "low_encoded_support_below_5",
+          "ethnicity__cat_2": "low_encoded_support_below_5",
+          "ethnicity__cat_3": "low_encoded_support_below_5",
+          "histologic_grade_unknown__missing": "linearly_dependent_in_training",
+          "locoregional_indicator__missing": "low_encoded_support_below_5",
+          "metastatic_site_count": "linearly_dependent_in_training",
+          "priorrad_location_6": "linearly_dependent_in_training",
+          "stage_initial_baseline_gap__missing": "linearly_dependent_in_training",
+          "therapy_class_count": "linearly_dependent_in_training",
+          "vs_pulse_pressure_change": "linearly_dependent_in_training"
+        },
+        "production_dropped_raw_features": {
+          "priormed_class_6": "constant_or_single_value_in_training",
+          "priorrad_location_5": "constant_or_single_value_in_training"
+        },
+        "production_encoded_feature_count": 151,
+        "raw_feature_columns": [
+          "age_group",
+          "menopausal_status",
+          "ethnicity",
+          "stage_initial",
+          "stage_baseline",
+          "time_since_initial_diagnosis_days",
+          "metastatic_indicator",
+          "locoregional_indicator",
+          "metastatic_location_slot_1",
+          "metastatic_location_slot_2",
+          "metastatic_location_slot_3",
+          "metastatic_location_slot_4",
+          "metastatic_location_slot_5",
+          "metastatic_location_slot_6",
+          "receptor_status_slot_1",
+          "receptor_status_slot_2",
+          "receptor_status_slot_3",
+          "histologic_grade_ordinal",
+          "histologic_grade_unknown",
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy",
+          "metastatic_site_count",
+          "stage_initial_baseline_gap",
+          "therapy_class_count",
+          "age_group_x_metastatic",
+          "ecog_baseline",
+          "ecog_latest",
+          "ecog_change",
+          "ecog_best",
+          "ecog_worst",
+          "ecog_improved",
+          "ecog_worsened",
+          "vs_hrtrate_baseline",
+          "vs_hrtrate_latest",
+          "vs_hrtrate_change",
+          "vs_diabp_baseline",
+          "vs_diabp_latest",
+          "vs_diabp_change",
+          "vs_sysbp_baseline",
+          "vs_sysbp_latest",
+          "vs_sysbp_change",
+          "vs_weight_baseline",
+          "vs_weight_latest",
+          "vs_weight_change",
+          "vs_height_baseline",
+          "vs_bmi_baseline",
+          "vs_bmi_latest",
+          "vs_bmi_change",
+          "vs_pulse_pressure_baseline",
+          "vs_pulse_pressure_latest",
+          "vs_pulse_pressure_change",
+          "vs_hrtrate_rel_change_pct",
+          "vs_hrtrate_slope_per_day",
+          "vs_hrtrate_median",
+          "vs_diabp_rel_change_pct",
+          "vs_diabp_slope_per_day",
+          "vs_diabp_median",
+          "vs_sysbp_rel_change_pct",
+          "vs_sysbp_slope_per_day",
+          "vs_sysbp_median",
+          "vs_weight_rel_change_pct",
+          "vs_weight_slope_per_day",
+          "vs_weight_median",
+          "vs_weight_min",
+          "vs_weight_max",
+          "qs1_global_health_baseline",
+          "qs1_global_health_latest",
+          "qs1_global_health_change",
+          "qs1_function_baseline",
+          "qs1_function_latest",
+          "qs1_function_change",
+          "qs1_symptom_burden_baseline",
+          "qs1_symptom_burden_latest",
+          "qs1_symptom_burden_change",
+          "qs1_global_health_worst",
+          "qs1_global_health_best",
+          "qs1_function_worst",
+          "qs1_function_best",
+          "qs1_symptom_burden_worst",
+          "qs1_symptom_burden_best",
+          "qs2_symptoms_baseline",
+          "qs2_symptoms_latest",
+          "qs2_symptoms_change",
+          "qs2_function_baseline",
+          "qs2_function_latest",
+          "qs2_function_change",
+          "qs2_symptoms_worst",
+          "qs2_symptoms_best",
+          "qs2_function_worst",
+          "qs2_function_best",
+          "ecg_qtcftime_baseline",
+          "ecg_qtcftime_latest",
+          "ecg_qtcftime_change",
+          "ecg_qtinterv_baseline",
+          "ecg_qtinterv_latest",
+          "ecg_qtinterv_change",
+          "ecg_qtc_category_baseline",
+          "ecg_qtc_category_latest",
+          "ecg_rrinterv_baseline",
+          "ecg_rrinterv_latest",
+          "ecg_rrinterv_change",
+          "ecg_egheartrat_baseline",
+          "ecg_egheartrat_latest",
+          "ecg_egheartrat_change",
+          "priormed_class_1",
+          "priormed_class_2",
+          "priormed_class_3",
+          "priormed_class_4",
+          "priormed_class_5",
+          "priormed_class_6",
+          "priormed_recorded_class_count",
+          "priormed_setting_adjuvant",
+          "priormed_setting_neoadjuvant",
+          "priormed_setting_other",
+          "priormed_response_favorable",
+          "priormed_response_progression",
+          "priormed_response_stable",
+          "priormed_reason_progression_induced",
+          "priormed_valid_duration_max_days",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_latest_known_end",
+          "priormed_days_since_earliest_known_start",
+          "priorrad_recorded_start_day_count",
+          "priorrad_distinct_location_count",
+          "priorrad_multiple_recorded_locations",
+          "priorrad_setting_adjuvant",
+          "priorrad_setting_neoadjuvant",
+          "priorrad_setting_other",
+          "priorrad_location_1",
+          "priorrad_location_2",
+          "priorrad_location_3",
+          "priorrad_location_4",
+          "priorrad_location_5",
+          "priorrad_location_6",
+          "priorrad_valid_duration_max_days",
+          "priorrad_valid_duration_median_days",
+          "priorrad_days_since_latest_known_end",
+          "priorrad_days_since_earliest_known_start",
+          "priorsurgery_recorded_day_count",
+          "priorsurgery_days_since_latest_surgery",
+          "priorsurgery_residual_no_disease",
+          "priorsurgery_residual_yes_disease",
+          "priorsurgery_residual_not_applicable_98",
+          "priorsurgery_residual_unknown_99"
+        ],
+        "raw_feature_count": 146,
+        "raw_feature_source_tables": {
+          "ECG.csv": 14,
+          "ECOG.csv": 7,
+          "PriorMED.csv": 18,
+          "PriorRAD.csv": 16,
+          "PriorSUR.csv": 6,
+          "QS1.csv": 15,
+          "QS2.csv": 10,
+          "VS.csv": 33,
+          "train.csv": 27
+        }
+      }
+    },
+    "deployed_blocks_union": [
+      "clinical_baseline",
+      "clinical_enhancements",
+      "ecog",
+      "vitals",
+      "qs1",
+      "qs2",
+      "ecg",
+      "prior_med",
+      "prior_rad",
+      "prior_sur"
+    ],
+    "interpretation_evidence": {
+      "component_top_features": {
+        "component_a_aft_ecog": {
+          "importance_type": "xgboost native gain magnitude only; no direction inferred",
+          "top_10_by_fold_mean_gain_share": [
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.10387092096323004,
+              "raw_feature": "stage_initial"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.07160342176755743,
+              "raw_feature": "metastatic_location_slot_6"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.0650305129085242,
+              "raw_feature": "menopausal_status"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.05516990218579686,
+              "raw_feature": "age_group"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.05196778807559657,
+              "raw_feature": "receptor_status_slot_1"
+            },
+            {
+              "feature_group": "ecog",
+              "fold_mean_gain_share": 0.051858823494870324,
+              "raw_feature": "ecog_baseline"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.047062243077739284,
+              "raw_feature": "metastatic_location_slot_2"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.04295187124417441,
+              "raw_feature": "time_since_initial_diagnosis_days"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.04147047484037554,
+              "raw_feature": "therapy_class_sai"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.03691339586053229,
+              "raw_feature": "metastatic_indicator"
+            }
+          ]
+        },
+        "component_b_xgbcox_ecog": {
+          "importance_type": "xgboost native gain magnitude only; no direction inferred",
+          "top_10_by_fold_mean_gain_share": [
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.12485106838713035,
+              "raw_feature": "metastatic_location_slot_4"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.07515788831890063,
+              "raw_feature": "histologic_grade_ordinal"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.06458539558372436,
+              "raw_feature": "time_since_initial_diagnosis_days"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.061078149899255,
+              "raw_feature": "receptor_status_slot_2"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.058917160439420406,
+              "raw_feature": "age_group"
+            },
+            {
+              "feature_group": "ecog",
+              "fold_mean_gain_share": 0.058502451516758015,
+              "raw_feature": "ecog_worst"
+            },
+            {
+              "feature_group": "ecog",
+              "fold_mean_gain_share": 0.057930248640630976,
+              "raw_feature": "ecog_change"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.05652642869164849,
+              "raw_feature": "stage_initial"
+            },
+            {
+              "feature_group": "ecog",
+              "fold_mean_gain_share": 0.05292189493641106,
+              "raw_feature": "ecog_latest"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_mean_gain_share": 0.05233615433129377,
+              "raw_feature": "receptor_status_slot_3"
+            }
+          ]
+        },
+        "component_c_rank_transfer": {
+          "importance_type": "signed standardized linear ranking coefficients; signs reflect model score orientation, categorical dummy sums are not single raw effects",
+          "top_10_by_abs_fold_mean_signed_coefficient": [
+            {
+              "feature_group": "clinical_baseline",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": 0.10083103990396584,
+              "fold_mean_sum_abs_coefficient": 0.10083103990396584,
+              "raw_feature": "metastatic_location_slot_4"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": 0.04536747303544582,
+              "fold_mean_sum_abs_coefficient": 0.06616999254317944,
+              "raw_feature": "histologic_grade_ordinal"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": -0.041004910049214444,
+              "fold_mean_sum_abs_coefficient": 0.041004910049214444,
+              "raw_feature": "age_group"
+            },
+            {
+              "feature_group": "ecog",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": 0.03728531160356687,
+              "fold_mean_sum_abs_coefficient": 0.03728531160356687,
+              "raw_feature": "ecog_worst"
+            },
+            {
+              "feature_group": "prior_medication",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": 0.03663208333326383,
+              "fold_mean_sum_abs_coefficient": 0.03663208333326383,
+              "raw_feature": "priormed_setting_neoadjuvant"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": 0.036631513342354975,
+              "fold_mean_sum_abs_coefficient": 0.050948873831615095,
+              "raw_feature": "metastatic_indicator"
+            },
+            {
+              "feature_group": "prior_radiotherapy",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": -0.03581290194178489,
+              "fold_mean_sum_abs_coefficient": 0.03581290194178489,
+              "raw_feature": "priorrad_days_since_earliest_known_start"
+            },
+            {
+              "feature_group": "prior_medication",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": 0.03564215177474006,
+              "fold_mean_sum_abs_coefficient": 0.03564215177474006,
+              "raw_feature": "priormed_reason_progression_induced"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": -0.035302259727236204,
+              "fold_mean_sum_abs_coefficient": 0.035302259727236204,
+              "raw_feature": "receptor_status_slot_2"
+            },
+            {
+              "feature_group": "clinical_baseline",
+              "fold_coefficient_available_count": 15,
+              "fold_mean_signed_coefficient": 0.03345804586626639,
+              "fold_mean_sum_abs_coefficient": 0.03830472578951001,
+              "raw_feature": "stage_baseline"
+            }
+          ]
+        }
+      },
+      "importance_cautions": "Permutation drops are predictive sensitivity only, not causal; XGBoost importance magnitude-only (no direction); categorical dummy coefficients not single raw effects; masked clinical code identities never inferred.",
+      "permutation_importance": {
+        "clinical_baseline": {
+          "accepted_raw_blocks": [
+            "clinical_baseline",
+            "clinical_enhancements"
+          ],
+          "eligible_fold_count": 15,
+          "fold_positive_mean_drop_count": 15,
+          "label": "Clinical baseline",
+          "mean_clean_minus_permuted_c_index": 0.11499056248526449,
+          "mean_permuted_c_index": 0.5349369667568644
+        },
+        "ecg": {
+          "accepted_raw_blocks": [
+            "ecg"
+          ],
+          "eligible_fold_count": 15,
+          "fold_positive_mean_drop_count": 11,
+          "label": "ECG",
+          "mean_clean_minus_permuted_c_index": 0.001939830081843845,
+          "mean_permuted_c_index": 0.6479876991602851
+        },
+        "ecog": {
+          "accepted_raw_blocks": [
+            "ecog"
+          ],
+          "eligible_fold_count": 15,
+          "fold_positive_mean_drop_count": 14,
+          "label": "ECOG",
+          "mean_clean_minus_permuted_c_index": 0.013750450500166244,
+          "mean_permuted_c_index": 0.6361770787419626
+        },
+        "prior_medication": {
+          "accepted_raw_blocks": [
+            "prior_med"
+          ],
+          "eligible_fold_count": 15,
+          "fold_positive_mean_drop_count": 11,
+          "label": "Prior medication",
+          "mean_clean_minus_permuted_c_index": 0.0027298549258180584,
+          "mean_permuted_c_index": 0.6471976743163109
+        },
+        "prior_radiotherapy": {
+          "accepted_raw_blocks": [
+            "prior_rad"
+          ],
+          "eligible_fold_count": 15,
+          "fold_positive_mean_drop_count": 11,
+          "label": "Prior radiotherapy",
+          "mean_clean_minus_permuted_c_index": 0.0013925795685375286,
+          "mean_permuted_c_index": 0.6485349496735914
+        },
+        "prior_surgery": {
+          "accepted_raw_blocks": [
+            "prior_sur"
+          ],
+          "eligible_fold_count": 15,
+          "fold_positive_mean_drop_count": 7,
+          "label": "Prior surgery",
+          "mean_clean_minus_permuted_c_index": -0.00042386460629112297,
+          "mean_permuted_c_index": 0.6503513938484201
+        },
+        "quality_of_life": {
+          "accepted_raw_blocks": [
+            "qs1",
+            "qs2"
+          ],
+          "eligible_fold_count": 15,
+          "fold_positive_mean_drop_count": 10,
+          "label": "Quality of life",
+          "mean_clean_minus_permuted_c_index": 0.0014430802656249261,
+          "mean_permuted_c_index": 0.648484448976504
+        },
+        "vitals": {
+          "accepted_raw_blocks": [
+            "vitals"
+          ],
+          "eligible_fold_count": 15,
+          "fold_positive_mean_drop_count": 10,
+          "label": "Vital signs",
+          "mean_clean_minus_permuted_c_index": 0.0016855365328694923,
+          "mean_permuted_c_index": 0.6482419927092595
+        }
+      }
+    },
+    "model_families_in_deployed_ensemble": [
+      "XGBoost AFT on clinical_baseline+ecog (component A)",
+      "XGBoost native Cox on clinical_baseline+ecog (component B)",
+      "Pairwise ranking linear model on F_SHARED_TRANSFER_V2 (component C)"
+    ],
+    "references": {
+      "k03": "Immutable accepted three-family ensemble ENS_K02_XGBCOX_RANK; development reference (974 patients).",
+      "k04_1a": "Immutable accepted production native-runtime K03 ensemble; trained on all 1,146 labeled registry patients (confirmation patients are training members after K04 refit); no independent confirmation remaining."
+    }
+  },
+  "evidence_provenance": {
+    "accepted_m7_shortlist_note": "M7 accepted evidence documented in reports/M7_domain_generalization.md; robustness and shortlist files preserved unchanged.",
+    "config_path": "configs/m12a_data_centric_research.json",
+    "files": {
+      "configs/k04_full_data_refit.json": "02a8397ab1949ee669cd47afba597e72e06ba17e9246514a9f251dcb9a683448",
+      "configs/m7_domain_generalization.json": "97c0b02f2e11fced0f992d560adb9c31f9ecaf08ab122ff3ecad512c7d33a697",
+      "reports/k04_training_manifest.json": "6a7ce7c21e7a3c79dceb7acc291930cdf02fd13a717cfe7f12706d17ff567b73",
+      "reports/m10_component_importance.json": "8a35a1425da44db445aad8eaa7c698ac8566b612800505c6c6f299c85b7a61db",
+      "reports/m10_feature_interpretation_registry.json": "d4893663260937d56b7668d71311e9e15632d895ef941c651502ba30d955446c",
+      "reports/m10_grouped_permutation_importance.json": "a06518abf6a7d5fed5bdc7c2f4346fa2aced286476cb11d0f771680969109322",
+      "reports/m10_robustness_and_failure_modes.json": "ad02216c9827d260e64c63bf8eff88815b6fd9eb85fc09bece89134488e3f2b6",
+      "reports/m2_inventory.json": "d499b9d12a187dee335fea8d4525ea448a6d6fef6130043cc7daa3116f5bd5e5",
+      "reports/m2_longitudinal_audit.json": "52de2b42887e9e62d067b29cd5cf0723e5b3e526ed3c84bd1611c2942427159d",
+      "reports/m2_missingness_audit.json": "5af565e066b9783303d5cb4b91692960885bb53678cf29235da3140c793efc9a",
+      "reports/m2_prior_history_audit.json": "2071f028270728d751956df42aa395241ce2b8144524cd5f875a292b263f4219",
+      "reports/m2_survival_audit.json": "dfb2756c7c9f58343ec270e966a84ddc7a74edf89d091795902b83a10fc51984",
+      "reports/m5_block_ablation_comparison.csv": "862a6fc4345ff8195614b73de17b9f41e3b8878c6808f402f7efd3e85f2de6af",
+      "reports/m5_candidate_comparison.csv": "369f29e1e121641458ffb24e5790f4121b4f1282b92b7ab626743b454f9e0aea",
+      "reports/m5_feature_space_manifest.json": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4",
+      "reports/m6_candidate_comparison.csv": "293bb8a36b774afd9b68b68ccdb9ff930d072e14e77b07c122f6b7c5adde4188",
+      "reports/m7_candidate_comparison.csv": "37c0641519703e1abcb5a54c507db029c6bf7209d386d9913f79cc73e5560b7c",
+      "reports/m8a_cv_results.json": "f6ff975c10242251d0fb624ea4330b95dae4fd6bfa44756a8ca1b7005ef05f07",
+      "reports/m8a_recommended_shortlist.json": "1944112c06f0452e43432a1865f73b2fb765a32ef7c582aceca76d4229fc0246",
+      "reports/m8c3_candidate_comparison.csv": "410e1a4da655d6b16572fc50a877365b2fb7f519b2789121506058fb2af81ac1",
+      "reports/m8c4_candidate_comparison.csv": "d7370a5c968ba7a169b97037e25de832b241c4636c43a897ba1e4ca8dbe67cb2",
+      "reports/m8c_candidate_comparison.csv": "c95d93bc8234535da3c7236d6c6de9f81589c7312db06eb02538179feb2467b9",
+      "reports/m9_2_candidate_comparison.csv": "c73f15f43b678df7cc43fae838670bc82bca479ff0e2f06042d7b298c3ad47e1",
+      "reports/m9_3_candidate_comparison.csv": "e0b983634118529f645584c73ecd25bfc4a06ca87c16b8650d0f0c5a1613c385",
+      "reports/m9_4_confirmation_evaluation.json": "00a4d63e132cb9a38615c48eb63902726cf6e33d1935b76c92e1f1638ab7a049",
+      "reports/m9_candidate_comparison.csv": "062a4505b75d9c6bb888f21686a9b874182935785d6d6bd32cc687abc6b86dab"
+    },
+    "m7_audit_candidate_count": 17,
+    "m8a_shortlist_blocked_or_deferred_summary_present": true
+  },
+  "feature_inventory_and_exclusions": {
+    "acquisition_proxy_class_counts": {
+      "explicit_acquisition_proxy": 65,
+      "none": 106,
+      "partial_record_dependent": 40
+    },
+    "acquisition_sensitive_feature_count": 65,
+    "block_acquisition_class_counts": {
+      "acquisition": {
+        "explicit_acquisition_proxy": 45
+      },
+      "clinical_baseline": {
+        "none": 23
+      },
+      "clinical_enhancements": {
+        "none": 4
+      },
+      "concomitant_med": {
+        "explicit_acquisition_proxy": 2
+      },
+      "ecg": {
+        "none": 14
+      },
+      "ecog": {
+        "none": 7
+      },
+      "medical_history": {
+        "explicit_acquisition_proxy": 6
+      },
+      "prior_med": {
+        "partial_record_dependent": 18
+      },
+      "prior_rad": {
+        "partial_record_dependent": 16
+      },
+      "prior_sur": {
+        "partial_record_dependent": 6
+      },
+      "qs1": {
+        "none": 15
+      },
+      "qs2": {
+        "none": 10
+      },
+      "safety": {
+        "explicit_acquisition_proxy": 12
+      },
+      "vitals": {
+        "none": 33
+      }
+    },
+    "clinical_value_without_explicit_acquisition_proxy_count": 106,
+    "excluded_or_restricted_feature_groups": [
+      {
+        "count": 60,
+        "examples_policy": "zero-support names listed in M5 manifest; no patient-level values.",
+        "group": "zero-support raw columns",
+        "reason": "No nonzero training support (57 constant-zero columns including THERAPY5 and 56 CMATC slots; 3 zero-or-missing SAEHLG slots); no guessing mappings."
+      },
+      {
+        "count": 2,
+        "group": "QRSINTERV / PRINTERV",
+        "reason": "Structurally absent in trial; excluded from shared spaces."
+      },
+      {
+        "count": 65,
+        "group": "explicit acquisition proxies",
+        "reason": "Documented acquisition-frequency/availability/missingness proxies; excluded from restricted transfer spaces and K03/K04 components (except none)."
+      },
+      {
+        "count": 20,
+        "group": "safety/medical-history/concomitant-medication aggregate blocks",
+        "reason": "Tagged explicit acquisition proxies; not in deployed components; evaluated only in M5 compact linear ablations."
+      },
+      {
+        "count": null,
+        "group": "masked clinical code identity mappings",
+        "reason": "Prohibited: masked receptor, metastatic-site, prior-treatment and ATC/SAE codes are never mapped to named identities; code slots remain opaque categorical/binary indicators."
+      },
+      {
+        "count": null,
+        "group": "grade >=3 adverse events",
+        "reason": "Not derivable: schema lacks explicit CTCAE grade field; SAE/CTC SOC/HLG slots are masked coded details, not grade evidence. No grade-3+ feature was constructed."
+      },
+      {
+        "count": 4,
+        "group": "patient identifiers/technical proxies",
+        "reason": "USUBJID, STUDYTYPE, PROGRESS, PROGRESSDAY and row/order/file metadata forbidden as predictors."
+      },
+      {
+        "count": null,
+        "group": "prior-history record absence treated as confirmed absence",
+        "reason": "Prohibited: PriorMED/PriorRAD/PriorSUR absence may reflect documentation, not confirmed clinical absence; partial_record_dependent features flagged and stress-tested (S05e)."
+      }
+    ],
+    "m5_block_feature_counts": {
+      "acquisition": 45,
+      "clinical_baseline": 23,
+      "clinical_enhancements": 4,
+      "concomitant_med": 2,
+      "ecg": 14,
+      "ecog": 7,
+      "medical_history": 6,
+      "prior_med": 18,
+      "prior_rad": 16,
+      "prior_sur": 6,
+      "qs1": 15,
+      "qs2": 10,
+      "safety": 12,
+      "vitals": 33
+    },
+    "m5_documented_unique_features": 211,
+    "m5_space_counts": {
+      "F_ACQUISITION_EXTENDED_V1": 211,
+      "F_CLINICAL_BASELINE": 23,
+      "F_CLINICAL_V2": 27,
+      "F_LONGITUDINAL_VALUE_V2": 106,
+      "F_PRIOR_HISTORY_V1": 67,
+      "F_SAFETY_HISTORY_V1": 47,
+      "F_SHARED_CORE_V1": 68,
+      "F_SHARED_TRANSFER_V2": 146
+    },
+    "partial_record_dependent_features_count": 40,
+    "zero_support_raw_columns_excluded": [
+      "CMATC_10",
+      "CMATC_11",
+      "CMATC_13",
+      "CMATC_14",
+      "CMATC_15",
+      "CMATC_16",
+      "CMATC_18",
+      "CMATC_19",
+      "CMATC_2",
+      "CMATC_22",
+      "CMATC_24",
+      "CMATC_25",
+      "CMATC_27",
+      "CMATC_28",
+      "CMATC_29",
+      "CMATC_3",
+      "CMATC_30",
+      "CMATC_31",
+      "CMATC_32",
+      "CMATC_33",
+      "CMATC_34",
+      "CMATC_35",
+      "CMATC_38",
+      "CMATC_39",
+      "CMATC_4",
+      "CMATC_41",
+      "CMATC_42",
+      "CMATC_43",
+      "CMATC_44",
+      "CMATC_45",
+      "CMATC_46",
+      "CMATC_47",
+      "CMATC_48",
+      "CMATC_49",
+      "CMATC_5",
+      "CMATC_50",
+      "CMATC_51",
+      "CMATC_52",
+      "CMATC_53",
+      "CMATC_54",
+      "CMATC_55",
+      "CMATC_56",
+      "CMATC_58",
+      "CMATC_6",
+      "CMATC_60",
+      "CMATC_61",
+      "CMATC_63",
+      "CMATC_64",
+      "CMATC_66",
+      "CMATC_67",
+      "CMATC_68",
+      "CMATC_69",
+      "CMATC_7",
+      "CMATC_70",
+      "CMATC_8",
+      "CMATC_9",
+      "SAEHLG_10",
+      "SAEHLG_29",
+      "SAEHLG_37",
+      "THERAPY5"
+    ],
+    "zero_support_raw_columns_excluded_count": 60
+  },
+  "features_evaluated_only_in_restricted_model_families": [
+    {
+      "feature_family": "safety/medical-history/concomitant-medication blocks",
+      "limitation": "Acquisition-confounded, schema lacks grade/time; restricted evaluation means genuine nonlinear signal cannot be ruled out but translational value is low and acquisition risk high.",
+      "models_tested": "M5 compact Ridge Cox block ablations only; not in nonlinear/tree/sequence or deployed models"
+    },
+    {
+      "feature_family": "prior treatment history sequences",
+      "limitation": "Only summary counts/classes/durations; ordering/transitions/exposure timing interactions untested.",
+      "models_tested": "Aggregate summary features tested in M5 Ridge Cox, M6 compact Cox, M7 Cox/AFT/ranking, component C linear pairwise ranking; no ordered sequence model"
+    },
+    {
+      "feature_family": "longitudinal vitals/QoL/ECG trajectories",
+      "limitation": "Only summary/change/slope/window statistics; important trajectory shapes and joint modality interactions remain under-tested; sample size limited.",
+      "models_tested": "M5 Ridge Cox blocks, M6/M7 AFT/Cox/ranking variants, M8C4 fixed-window harmonization with AFT/XGBoost Cox, M8C3 timing-weighted ranking; no irregular-time representation learning or joint trajectory model"
+    },
+    {
+      "feature_family": "categorical/masked code slot patterns (receptor/metastatic sites/therapy classes)",
+      "limitation": "Masked identities cannot be inferred; slot co-occurrence patterns may be explored only as opaque categorical patterns with caution and no identity claims.",
+      "models_tested": "Dummy/indicator features in linear/tree models; component A/B trees and component C regularized linear; no explicit pattern-level clinical representation or interactions beyond age\u00d7metastatic"
+    },
+    {
+      "feature_family": "clinically constrained feature perturbation/interpolation/copula/representation augmentation",
+      "limitation": "M12B opportunity requiring separate authorization; do not confuse prior thinning with synthetic augmentation.",
+      "models_tested": "Not evaluated anywhere in accepted evidence; M7 tested only observation removal/thinning/dropout"
+    },
+    {
+      "feature_family": "external clinical cohorts",
+      "limitation": "External transfer/pretraining untested; licensing/independence/endpoint harmonization unresolved.",
+      "models_tested": "None (no external data acquired or used in M1-M11/M12A)"
+    }
+  ],
+  "hypothesis_evidence_register": [
+    {
+      "evidence": {
+        "m10_grouped_permutation_mean_drop": 0.11499056248526449,
+        "m4_B01_baseline": 0.615587,
+        "m5_B01_primary": 0.61558673943,
+        "positive_folds": "15/15"
+      },
+      "hypothesis": "Static baseline clinical/tumor/treatment features carry the dominant progression-risk signal.",
+      "hypothesis_id": "H01_baseline_clinical_signal",
+      "implication": "K03 components A/B rely on clinical_baseline+ECOG; component C adds longitudinal/prior blocks but baseline group dominates permutation sensitivity.",
+      "status": "strongly_supported_in_registry_development"
+    },
+    {
+      "evidence": {
+        "ecog_stress": "K03 K01_S_ECOG_BASELINE_ONLY delta -0.004217; ECOG_DROPOUT delta -0.004050; ECOG_FOLLOWUP_ONLY -0.001270",
+        "k01_fixed_primary": 0.628566167345,
+        "k02_fixed_primary": 0.642866029254,
+        "m10_ecog_permutation_mean_drop": 0.013750450500166244,
+        "m5_B01_primary": 0.61558673943,
+        "m5_B_ECOG_primary": 0.626551790741,
+        "positive_folds_ecog": "14/15"
+      },
+      "hypothesis": "ECOG performance-status summaries improve registry C-index over baseline clinical features alone.",
+      "hypothesis_id": "H02_ecog_adds_signal",
+      "implication": "ECOG is present in all three K03 components and is the strongest non-baseline modality; external cohorts lacking ECOG have material feature-domain gap.",
+      "status": "supported_in_registry_development"
+    },
+    {
+      "evidence": {
+        "k03_ecg_and_qol_absent": -0.001292430226,
+        "k03_longitudinal_absent": -0.007704770356,
+        "k03_thinning_75pct": -0.00688024223,
+        "m10_permutation_groups": {
+          "ecg": 0.001939830081843845,
+          "quality_of_life": 0.0014430802656249261,
+          "vitals": 0.0016855365328694923
+        },
+        "m4_B02_vs_B01_primary": 0.622172443966,
+        "m5_B_ECG": 0.616773663865,
+        "m5_B_QS1": 0.617129625048,
+        "m5_B_QS2": 0.618694874977,
+        "m5_B_VITALS": 0.613907925644
+      },
+      "hypothesis": "Routine longitudinal values (vitals, ECG, QoL) add reliable incremental signal beyond baseline+ECOG.",
+      "hypothesis_id": "H03_longitudinal_values_add_incremental_signal",
+      "implication": "Longitudinal features contribute to component C and registry stress effects, but individual modality gains are small and observation-process/schedule sensitive; M8C.4 harmonized windows did not outperform legacy representations overall.",
+      "status": "mixed_weak_high_stress_sensitivity"
+    },
+    {
+      "evidence": {
+        "k03_prior_history_absent": -0.003036588561,
+        "m10_prior_medication_permutation_drop": 0.0027298549258180584,
+        "m10_prior_radiotherapy_permutation_drop": 0.0013925795685375286,
+        "m10_prior_surgery_permutation_drop": -0.00042386460629112297,
+        "m5_B_PRIORMED": 0.624399770382,
+        "m5_B_PRIORRAD": 0.622294124233,
+        "m5_B_PRIORSUR": 0.617302006139,
+        "m6_A_ECOG_PRIORMED": 0.631483490463,
+        "m7_M7_COX_PRIORMED_STRONG": 0.633627559413,
+        "m7_prior_history_absence_worst_deltas": {
+          "M7_AFT_TRANSFER_CLEAN": -0.031708633699233935,
+          "M7_COX_PRIORMED_STRONG": -0.011530829043372881
+        }
+      },
+      "hypothesis": "Prior medication/radiotherapy/surgery history adds robust incremental signal.",
+      "hypothesis_id": "H04_prior_medication_radiotherapy_history_adds_signal",
+      "implication": "Prior-history summaries are in component C (40 partial-record-dependent features); individual procedure groups show small positive sensitivity except prior surgery, but record absence and masking materially affect performance. Only aggregate summaries were tested; ordered treatment sequences remain unexplored.",
+      "status": "weak_nominal_signal_but_material_absence_stress"
+    },
+    {
+      "evidence": {
+        "acquisition_proxy_tag": "All safety/medical-history/concomitant-medication block features are tagged explicit_acquisition_proxy in M5 manifest and excluded from restricted transfer spaces.",
+        "m5_B01_reference": 0.61558673943,
+        "m5_B_CONCOMITANT_MED": 0.619279648068,
+        "m5_B_MEDICAL_HISTORY": 0.612146063683,
+        "m5_B_SAFETY": 0.61829875608,
+        "m5_C_SAFETY_HISTORY_V1": 0.61513224254
+      },
+      "hypothesis": "Safety/SAE, medical-history and concomitant-medication coded summaries add transferable clinical signal.",
+      "hypothesis_id": "H05_safety_medical_history_concomitant_med_signal",
+      "implication": "Evaluated only with compact Ridge Cox block ablations in M5; counts/detail-slot breadth may reflect documentation/monitoring intensity rather than biology. Not in deployed K03/K04 components. Grade >=3 AE cannot be derived because the schema lacks explicit grade fields; SAE/CTC code slots are masked details and SAE totals can be positive with pruned/blank details.",
+      "status": "not_supported_so_far_under_restricted_linear_evaluation_but_confounded"
+    },
+    {
+      "evidence": {
+        "m5_A_B02_acquisition_aware": 0.622106922032,
+        "m5_A_B02_clinical_value": 0.616963391451,
+        "m5_B02_m4_compatible": 0.622172443966,
+        "m5_C_ACQUISITION_EXTENDED_V1": 0.62650718453,
+        "m5_C_ACQUISITION_EXTENDED_worst_stress_delta": -0.023572063813992388,
+        "m5_C_SHARED_TRANSFER_V2": 0.627021732188,
+        "m5_S03_diagnostics": "Separate input-ablation and retrained-without-acquisition experiments documented in M5; acquisition-restricted spaces contain zero explicit acquisition-sensitive encoded columns."
+      },
+      "hypothesis": "Record availability/missingness indicators capture transferable signal.",
+      "hypothesis_id": "H06_missingness_and_acquisition_proxies",
+      "implication": "Generic missingness indicators inflate registry CV (~+0.005 between M4-style and value-focused B02) but are acquisition proxies and excluded from transfer spaces/deployed components A/B and restricted component C.",
+      "status": "nominal_signal_but_acquisition_confounded_excluded_from_deployment"
+    },
+    {
+      "evidence": {
+        "m8a_best_TABICL_V2_PSEUDO_RMST730_COMPACT": 0.642490582653,
+        "m8a_best_delta_vs_k03": -0.007436946589,
+        "m8a_other_compact": {
+          "COMP_DISCRETE_TIME_NN_COMPACT": 0.618738,
+          "SURVIVALPFN_V01_COMPACT": 0.607937,
+          "SURVPFN_NR_PCA8_COMPACT": 0.600203
+        },
+        "m9_1_route_assessment": "No candidate met predeclared Route A/B; best clean delta +0.001711 (CI includes zero), modest robustness deltas; negative decision.",
+        "m9_2_best_new": 0.65037243403,
+        "m9_3_best_new": 0.651883333417,
+        "m9_4b_confirmation_challenger": 0.6041052631578947,
+        "m9_4b_confirmation_k03": 0.6056842105263158,
+        "m9_4b_recommendation": "RECOMMEND_RETAIN_K03",
+        "m9_best_component_normalized_TABICL730": 0.642519950438,
+        "m9_best_ensemble_W10": 0.651638516494
+      },
+      "hypothesis": "Pretrained tabular/foundation models add transferable survival signal beyond K03.",
+      "hypothesis_id": "H07_foundation_model_transfer",
+      "implication": "No foundation-model or ensemble candidate demonstrated credible improvement; M8B GPU foundation-model research notebooks remain unexecuted locally (no GPU claims); TabPFN-class blocked models were not used.",
+      "status": "negative_in_available_CPU_evidence"
+    },
+    {
+      "evidence": {
+        "m8c_best_new": {
+          "clean_primary": 0.630767821179,
+          "delta_vs_k03": -0.019159708063000047,
+          "family": "xgboost_cox",
+          "feature_representation": "extended_clinical",
+          "role": "nonlinear_comparator"
+        },
+        "m8c_compact_prior_delta": 0.000323,
+        "m8c_complementarity": "New candidates had low concordance on K03 disagreement pairs and did not beat K03 standalone; no M9 component established.",
+        "m8c_extended_prior_delta": -0.005095,
+        "m8c_soft_directional_delta": 0.001116,
+        "m8c_transfer_vs_size_matched": {
+          "compact_prior": -0.013582,
+          "extended_prior": -0.012752,
+          "soft_directional": -0.011817
+        }
+      },
+      "hypothesis": "Weak clinical priors and pseudo-domain transfer improve generalization.",
+      "hypothesis_id": "H08_clinical_prior_regularization_and_domain_transfer",
+      "implication": "Weak directional priors did not improve K03; source-restricted transfer underperformed size-matched controls.",
+      "status": "neutral_to_negative"
+    },
+    {
+      "evidence": {
+        "m8c3_best_new": {
+          "clean_primary": 0.6301774244,
+          "delta_vs_k03": -0.019750104842000016,
+          "family": "uncertainty_aware_linear_ranking",
+          "pair_weighting": "uniform",
+          "role": "candidate"
+        },
+        "m8c3_matched_weighted_vs_uniform_clean_deltas": "-0.000590 to +0.000161 (all CIs include zero per evidence)",
+        "m8c3_matched_weighted_vs_uniform_timing_stress_mean_deltas": "-0.000562 to +0.000146",
+        "m8c3_pair_weight_diagnostics": "mean ESS fraction ~0.990-1.000; event-censored pair share ~57%; no material timing robustness gain."
+      },
+      "hypothesis": "Weighting comparable pairs by observed/time-gap heuristics improves ranking and timing robustness.",
+      "hypothesis_id": "H09_uncertainty_aware_pair_weighting",
+      "implication": "Hypothetical timing-gap weighting added complexity without consistent gain.",
+      "status": "negligible_or_negative"
+    },
+    {
+      "evidence": {
+        "m8c4_QoL_CI_note": "QoL matched CIs included zero; combined representation mean schedule improvement +0.004936 below +0.005 and worst schedule delta -0.003206 under complete QoL dropout.",
+        "m8c4_best_harmonized_M8C4_C_HARMONIZED_ECOG_XGBCOX": 0.637848233291,
+        "m8c4_best_new_overall_M8C4_B_LEGACY_ECOG_AFT": 0.642866029254,
+        "m8c4_matched_clean_deltas": {
+          "ECOG_AFT": -0.005741,
+          "ECOG_XGBCOX": -0.00329,
+          "QoL_AFT": 0.002496,
+          "QoL_XGBCOX": 0.006231,
+          "secondary_HR_AFT": -0.001121,
+          "secondary_HR_XGBCOX": -0.004197,
+          "weight_AFT": -0.001145,
+          "weight_XGBCOX": -0.004056
+        }
+      },
+      "hypothesis": "Fixed-window temporal harmonization (W28/W56/W84) improves robustness over legacy baseline/latest/change/slope summaries.",
+      "hypothesis_id": "H10_temporal_window_harmonization",
+      "implication": "Windows did not consistently beat legacy features; QoL coverage is sparse (baseline 446, W28 68, W56 13, W84 499 among 974 development patients) and schedule sensitivity remains.",
+      "status": "mixed_negative_overall"
+    },
+    {
+      "evidence": {
+        "M7_AFT_ECOG_MOD": {
+          "augmentation_plan": "moderate",
+          "family": "xgboost_aft",
+          "mean_stressed_delta": -0.0016719759203525086,
+          "model_kind": "xgboost_aft",
+          "primary": 0.643278084956,
+          "training_mode": "weighted_stack",
+          "worst_stress_delta": -0.005204234039106748,
+          "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY"
+        },
+        "M7_AFT_ECOG_STRONG": {
+          "augmentation_plan": "strong",
+          "family": "xgboost_aft",
+          "mean_stressed_delta": -0.0010776789699902256,
+          "model_kind": "xgboost_aft",
+          "primary": 0.640783916644,
+          "training_mode": "weighted_stack",
+          "worst_stress_delta": -0.003452730337648924,
+          "worst_stress_scenario": "K01_S_ECOG_DROPOUT"
+        },
+        "M7_AFT_TRANSFER_MOD": {
+          "augmentation_plan": "moderate",
+          "family": "xgboost_aft",
+          "mean_stressed_delta": -0.0012822383589742646,
+          "model_kind": "xgboost_aft",
+          "primary": 0.616241431741,
+          "training_mode": "weighted_stack",
+          "worst_stress_delta": -0.020724067671313184,
+          "worst_stress_scenario": "S05e_prior_history_absent"
+        },
+        "M7_XGBCOX_ECOG_STRONG": {
+          "augmentation_plan": "strong",
+          "family": "xgboost_cox",
+          "mean_stressed_delta": -0.001497280691858889,
+          "model_kind": "xgboost_cox",
+          "primary": 0.642491667223,
+          "training_mode": "replica_average",
+          "worst_stress_delta": -0.0048735199948876096,
+          "worst_stress_scenario": "K01_S_ECOG_BASELINE_ONLY"
+        }
+      },
+      "hypothesis": "Training-time observation removal/thinning/dropout augmentation improves robustness.",
+      "hypothesis_id": "H11_observation_dropout_thinning_augmentation",
+      "implication": "No meaningful clean improvement and mixed stress effects; M12B should test genuinely new augmentation mechanisms rather than repeat thinning/dropout.",
+      "status": "weak_or_negative"
+    },
+    {
+      "evidence": {
+        "m9_2_best_new": 0.65037243403,
+        "m9_2_delta_vs_m9_1_w10": -0.001266082464,
+        "m9_2_full16_clean": 0.649446029131,
+        "m9_2_route_decision": "No candidate met Route A/B; branch closed.",
+        "m9_2_seed16_clean": 0.649282409904
+      },
+      "hypothesis": "Seed-averaging/bagging or subsample bagging reduces variance and improves C-index.",
+      "hypothesis_id": "H12_variance_reduction_bagging_subsampling",
+      "implication": "More bagging/subsampling seeds did not improve; avoid endless seed search.",
+      "status": "negative"
+    }
+  ],
+  "incomplete_earlier_research_relevance": [
+    {
+      "item": "M8B GPU foundation-model research",
+      "relevance": "No GPU execution allowed in M12; not a prerequisite for data-centric CPU augmentation; future separate authorization only.",
+      "status": "local research infrastructure complete; Kaggle GPU execution not evidenced/performed; blocked/limited models remain blocked"
+    },
+    {
+      "item": "M8C clinical priors/transfer",
+      "relevance": "Weak published priors alone insufficient; richer clinically structured data/sequence representations and better data augmentation remain distinct untested levers.",
+      "status": "negative/neutral overall; priors not transferred"
+    },
+    {
+      "item": "M8C4 temporal harmonization",
+      "relevance": "Schedule sensitivity is real; proposed augmentation must preserve temporal consistency and be evaluated under schedule stresses.",
+      "status": "mixed/negative; QoL harmonization weak positive but CI includes zero and sparse coverage"
+    },
+    {
+      "item": "M9.4 confirmation results",
+      "relevance": "Cannot be reused as fresh validation/confirmation; any new method must use development folds exploratorily and seek genuinely independent external validation.",
+      "status": "locked challenger failed to beat K03 and was inconclusive; confirmation consumed/in K04 training"
+    }
+  ],
+  "limitations": [
+    "Audit relies on accepted aggregate reports plus aggregate raw-training counts; no new statistical model fitting or patient-level inspection.",
+    "Permutation importance is predictive sensitivity, not causal; correlated features and component correlation make attribution non-additive.",
+    "Absence of statistical signal in under-tested blocks does not prove zero biological effect; schema masking, acquisition confounding and sample size limit conclusions.",
+    "External cohort counts from publications may differ by release/definition and are explicitly separated into verified vs reported/estimated.",
+    "No external patient-level data were downloaded; open-file endpoint contents remain unverified where noted."
+  ],
+  "milestone": "M12A",
+  "previous_negative_or_weak_findings_summary": {
+    "negative_or_weak_areas": [
+      "missingness/acquisition indicator signal (confounded; excluded)",
+      "safety/medical-history/concomitant-medication coarse aggregates (weak; acquisition-tagged; not deployed)",
+      "foundation-model standalone/compact transfer (M8A below K03; M9/M9.2/M9.3 no Route A/B; M9.4B confirmation negative)",
+      "clinical priori regularization and pseudo-domain transfer (neutral/worse; M8C)",
+      "uncertainty/timing gap pair weighting (negligible; M8C3)",
+      "temporal window harmonization (mixed; legacy often better; M8C4)",
+      "observation thinning/dropout augmentation (M7 weak/negative)",
+      "seed/bagging/subsample variance reduction (M9.2 negative)",
+      "native CatBoost/RSF/ExtraTrees complement ensembles (M9.3 below Route A/B; branch closed)",
+      "blocked foundation models TabPFN/TabFM/TabDPT (license/provenance; not downloaded/executed)",
+      "M8B GPU research notebooks unexecuted; TabPFN-class blocked; no GPU claims"
+    ],
+    "under_tested_or_incomplete": [
+      "prior treatment sequence ordering/transitions/exposure",
+      "joint longitudinal trajectory interactions and irregular-time representations",
+      "safety/medical-history/CM nonlinear representations (low priority due acquisition confounding and schema limitations)",
+      "clinically constrained feature perturbation/local interpolation/copula synthetic cohorts",
+      "self-supervised masked-feature representation learning",
+      "external independent cohort harmonization/transfer (blocked by licensing/access/endpoint issues)",
+      "deep generative models (deferred, dependency/runtime/justification absent)"
+    ]
+  },
+  "prioritized_opportunity_assessment": {
+    "highest_priority_data_centric_opportunities": [
+      "Bounded survival-aware synthetic/constrained augmentation (M12B methods A-C) with rigorous fold-local generator fit and clinical constraints; distinct from failed M7 observation removal.",
+      "Clinically structured representations of underused within-cohort information: ordered prior-treatment sequences and low-dimensional joint longitudinal trajectories/interactions, with acquisition-restricted controls.",
+      "Self-supervised masked-feature representation learning (CPU/SciPy/NumPy) as auxiliary fold-local representation.",
+      "Conditional on license/access resolution: shared-feature external pretraining/auxiliary tasks using E01/E02, and external validation; currently blocked."
+    ],
+    "lowest_priority_or_not_recommended": [
+      "Further seed/bagging/ranking-weight/temporal-window/prior-regularization sweeps of same data (previously negative/negligible).",
+      "Unconstrained deep generative synthetic models in current CPU/dependency sandbox.",
+      "Safety/medical-history/CM coarse count proxies and missingness indicators as direct predictors.",
+      "Any external controlled/overlap-prone trial IPD or public redistribution of external clinical data."
+    ],
+    "what_not_to_do": [
+      "Do not run arbitrary hyperparameter searches or tune on public leaderboard.",
+      "Do not reopen confirmation outcomes or treat K04 in-sample scores as validation.",
+      "Do not infer masked identities or fabricate grade >=3/timestamps.",
+      "Do not let synthetic data enter validation or pretend synthetic outcomes are clinical evidence."
+    ]
+  },
+  "schema_version": "m12a-audit-v1",
+  "scope": {
+    "confirmation_outcomes_accessed": false,
+    "data_sources": "Accepted M1-M11 aggregate reports/configs plus aggregate counts from raw training files; no patient-level examples or identifiers emitted.",
+    "new_models_trained": false,
+    "raw_competition_data_unchanged": true,
+    "training_data_only": true
+  },
+  "stage": "A_existing_data_and_experiment_opportunity_audit",
+  "underutilized_clinical_information_assessment": [
+    {
+      "available_raw_structure": "SAECOUNT plus 17 SAESOC slots and 38 supported SAEHLG slots; schema has no temporal AE onset day and no explicit CTCAE grade; SAE details can be pruned/blank despite positive SAECOUNT.",
+      "domain": "Serious adverse events (SAE) and adverse events (AE)",
+      "genuine_clinical_vs_acquisition": "Mixed: SAE occurrence could be clinically meaningful toxicity burden, but recorded detail breadth/count and missing coded slots strongly reflect documentation/pruning/monitoring frequency. Without onset day/grade, temporal relation to landmark and severity are unavailable.",
+      "recommended_audit_status": "LOW_PRIORITY_WITHIN_COMPETITION_DATA / external cohorts with graded dated AEs may inform auxiliary tasks; do not re-enter acquisition proxies silently.",
+      "underutilized_opportunity": "Only potentially genuine signal is coarse toxicity occurrence/burden; cannot resolve grade >=3, organ class identities, or timing; better representation likely limited without new schema information; must be treated as acquisition-risk unless external datasets provide dated CTCAE-graded AEs.",
+      "what_was_evaluated": "M5 safety block: 12 aggregate count/breadth/blank-detail indicators under compact Ridge Cox block ablation (B_SAFETY 0.618299 vs B01 0.615587; C_SAFETY_HISTORY_V1 0.615132); explicit acquisition-sensitive tag; never in nonlinear/sequence models or deployed ensemble."
+    },
+    {
+      "available_raw_structure": "No explicit CTCAE grade field in competition schema; CTCHLG/slots and SAEHLG codes are masked high-level group details, not documented grade; CTCCOUNT/SAECOUNT have no grade stratification.",
+      "domain": "Grade >=3 adverse events",
+      "genuine_clinical_vs_acquisition": "Cannot distinguish genuine severity from acquisition/coding; attempting derivation would fabricate semantics.",
+      "recommended_audit_status": "NOT_RECOVERABLE_FROM_COMPETITION_SCHEMA; document as data limitation.",
+      "underutilized_opportunity": "Not recoverable from current schema without violating no-identity-inference governance. Potential external cohorts with CTCAE grades (if approved) could support auxiliary toxicity tasks, not direct feature transfer.",
+      "what_was_evaluated": "Not evaluated; M5 correctly refused to infer grade >=3 or map masked HLG codes."
+    },
+    {
+      "available_raw_structure": "MHCOUNT, 24 MHSOC slots, 72 MHHLG slots; counts/breadth with blank/pruned details; no dates/onset.",
+      "domain": "Medical history (MH)",
+      "genuine_clinical_vs_acquisition": "Mostly acquisition/coding breadth proxy in current representation; comorbidity burden could be clinical but cannot distinguish true comorbidity from documentation intensity or map masked SOC/HLG identities.",
+      "recommended_audit_status": "LOW_PRIORITY_EXPLORATORY_ONLY_ACQUISITION_CONFOUNDED",
+      "underutilized_opportunity": "Nonlinear/ordinal structured representations of masked code occurrence patterns could be tested as sensitivity analyses, but risk of learning acquisition/site/registry coding differences is high; should be treated as exploratory with stress controls, not promoted by registry gain alone.",
+      "what_was_evaluated": "M5 medical-history block 6 aggregate features; B_MEDICAL_HISTORY 0.612146 (below baseline reference 0.615587), weak/negative under compact linear model; explicit acquisition-sensitive; not deployed."
+    },
+    {
+      "available_raw_structure": "CMCOUNT and 70 CMATC slots (some zero-support, one schema-absent); binary ATC-slot indicators partially masked; no dose/duration/start-day.",
+      "domain": "Concomitant medication (CM)",
+      "genuine_clinical_vs_acquisition": "Supportive-care/comedication burden could carry clinical meaning (e.g., toxicity management), but coarse count and code-slot presence largely reflects documentation/pharmacy recording and masked-class breadth; no timing/dose.",
+      "recommended_audit_status": "LOW_PRIORITY_ACQUISITION_CONFOUNDED",
+      "underutilized_opportunity": "Only coarse summary tested; masked ATC-slot pattern could be modeled as regularized multi-label representation, but identities cannot be inferred and acquisition confounding is severe; low translational priority unless combined with temporal/grade context.",
+      "what_was_evaluated": "M5 concomitant-medication block with only 2 compact features (CMCOUNT and supported nonzero ATC slot count); B_CONCOMITANT_MED 0.619280, explicit acquisition-sensitive; not deployed."
+    },
+    {
+      "available_raw_structure": "PriorMED rows with masked class 1-5, setting (adjuvant/neoadjuvant/other), response (CR/PR/stable/progression), reason (progression-induced/other), start/end days; PriorRAD locations/settings/dates; PriorSUR day/residual code. Multiple rows per patient; duplicate keys/conflicts exist; end/response/reason masked if end>99.",
+      "domain": "Prior treatment sequences",
+      "genuine_clinical_vs_acquisition": "Prior treatment class/setting/response/reason/duration is genuine clinical history, but record presence, masking of ongoing/post-landmark fields, conflicting duplicate records and documentation completeness are acquisition-sensitive. Partial_record_dependent tag (40 features) is appropriate.",
+      "recommended_audit_status": "HIGH_PRIORITY_UNDERUTILIZED_GENUINE_CLINICAL_WITH_ACQUISITION_CAUTION",
+      "underutilized_opportunity": "High-value data-centric direction inside competition data: represent each patient's prior treatment history as an ordered sequence (using only days <=99 and no fabricated masked values), with missingness-aware encoder/regularized multi-task summary (class sequence, response/reason trajectory, treatment-free interval, sequence length, class duration/exposure) and stress tests for record absence/masking. Must remain acquisition-restricted, stress-tested, and evaluated under frozen folds; no masked identity inference.",
+      "what_was_evaluated": "M5 prior-history aggregate features (PriorMED 18, PriorRAD 16, PriorSUR 6) used in compact linear block ablations and in component C; M6 A_ECOG_PRIORMED; M7 prior-medication strong Cox and transfer rank/AFT; prior history absent stress S05e (K03 -0.00304; M7 transfer much larger degradation). No ordered-line sequence model, no transition/response-to-next-therapy feature, no duration-weighted cumulative exposure, no interaction with current-line partner or masked class pattern ordering."
+    },
+    {
+      "available_raw_structure": "VS (4,632 rows/1,120 patients), ECOG (4,311/1,041), ECG (2,324/930), QS1 (1,336/889), QS2 (1,335/887), all feature days <=99; baseline <=0, latest <=99, change/slope/min/max summaries currently used; irregular visit timing, missing visits, schedule differences across study type are major sources of shift.",
+      "domain": "Longitudinal clinical measurements",
+      "genuine_clinical_vs_acquisition": "Measurement values (ECOG, weight, BP, ECG intervals, QoL) are genuine clinical/PRO data; their availability, visit frequency and sampling schedule are acquisition/schedule-dependent. M5 distinguishes clinical value summaries from acquisition indicators; M8C4 temporal windows reduce schedule dependence conceptually but lost signal in practice due sparse windows and missingness.",
+      "recommended_audit_status": "HIGH_SCIENTIFIC_VALUE_BUT_PRIOR_ATTEMPTS_WEAK; focus on clinically constrained, low-dimensional representations plus stress robustness",
+      "underutilized_opportunity": "Not-yet-evaluated representations: irregular-time trajectory summaries (e.g., area-under-curve/slope with time-weighting, measurement variability, threshold crossings, joint ECOG-weight-QoL trajectories), clinically meaningful interaction/deterioration composite features, and survival-aware imputation/representation learning within folds. Must avoid acquisition-frequency/count proxies and evaluate under all schedule/robustness stresses; modest sample size (974) limits high-capacity sequence models.",
+      "what_was_evaluated": "M4 B02, M5 block ablations and missingness policies, M6/M7 AFT/Cox/ranking variants, M8C.4 fixed-window harmonization (48 features; ECOG/weight/HR/QoL windows), M8C.3 timing perturbations, M9.1/M9.2/M9.3 foundation/tree components using compact encoded features. Negative or mixed results for window harmonization and timing weighting; performance drops under longitudinal absence/thinning (K03 S05d -0.00770, S02 75% -0.00688, S02 50% -0.00587, ECOG dropout -0.00405)."
+    },
+    {
+      "available_raw_structure": "Rich baseline tumor burden/stage/receptor/grade/therapy classes plus ECOG/longitudinal trajectories and prior treatment history; limited labeled n=974 development; many variables masked/categorical.",
+      "domain": "Clinical combinations/interactions not yet evaluated",
+      "genuine_clinical_vs_acquisition": "Clinical interactions (e.g., ECOG trajectory \u00d7 prior-line burden \u00d7 metastatic-site pattern \u00d7 age/menopausal status) could be genuine but high-dimensional and overfit-prone; masked site/receptor slots prohibit named clinical interpretation; acquisition proxies must not enter.",
+      "recommended_audit_status": "MODERATE_PRIORITY_HYPOTHESIS_DRIVEN_SMALL_PANEL",
+      "underutilized_opportunity": "Low-dimensional predeclared clinical interaction hypotheses (e.g., baseline ECOG \u00d7 weight change; prior-treatment line/response context \u00d7 current-line early ECOG/weight/QoL change; visceral/bone metastatic burden only as masked slots/count without identity mapping) with strict regularization and stress tests; or tree/representation models over acquisition-restricted features only; avoid combinatorial search to prevent overfitting.",
+      "what_was_evaluated": "Single block ablations, a few compact combinations, regularized linear/GBM models, clinical prior regularization, fixed-window harmonization, pairwise ranking; minimal explicit interaction engineering (only age_group_x_metastatic in M5 enhancements; tree models learn interactions implicitly but on compact features in A/B; component C linear has no nonlinear interactions)."
+    }
+  ],
+  "unexplored_interactions_and_representations": [
+    "Ordered prior treatment sequence encoder from masked classes/settings/responses/reasons/durations/intervals (no identity mapping).",
+    "Predeclared low-dimensional clinical interactions among ECOG trajectory, weight/BMI change, QoL change, prior-treatment burden, baseline stage/site count and age/menopausal status; strict regularization and robustness evaluation.",
+    "Irregular-time longitudinal representation (time-weighted area/variability/threshold crossing/joint modality change) without visit-count or observation-presence features.",
+    "Self-supervised masked-feature reconstruction / low-rank representation learning on training folds only (method D in M12B proposal).",
+    "Survival-aware synthetic augmentation: clinically constrained perturbation, local interpolation within same event status, conditional empirical/copula generators with explicit censoring (methods A-C in M12B proposal).",
+    "External shared-feature pretraining/auxiliary-task learning only if an independent licensed cohort is approved (M12C provisional).",
+    "Deep generative tabular methods (CTGAN/TVAE/diffusion) not evaluated; currently infeasible/unjustified under verified CPU runtime and dependency policy."
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "candidate_panel_predeclared_before_execution": true,
+  "config_sha256": "ed9d5a5992616251aa9d31f0cc1f860598d6ce3014a038bce1d1a030877c02f4",
+  "confirmation_outcomes_reopened": false,
+  "date": "2026-12-26",
+  "executed_in_m12a": false,
+  "existing_evidence_limitations": [
+    "development folds have been used across M4-M10/M9/M10 and prior campaigns; all new M12B/C development results are exploratory and selection-optimistic",
+    "confirmation partition outcomes already consumed and patients included in K04 training; cannot serve as independent confirmation again",
+    "local registry validation cannot estimate clinical-trial concordance or official combined score",
+    "external candidate licensing/independence/endpoint compatibility unresolved for all major cohorts; no external validation cohort is currently approved",
+    "synthetic data are not observed clinical evidence; augmentation hypotheses require fold-local evaluation and external validation before any deployment claim"
+  ],
+  "exploratory_status": true,
+  "frozen_research_population": {
+    "confirmation_censored": 81,
+    "confirmation_events": 91,
+    "confirmation_patients": 172,
+    "confirmation_status": "already consumed in authorized M9.4B evaluation and incorporated into K04 full-data training; NOT available as independent validation and must not be reopened/rescored",
+    "development_censored": 459,
+    "development_events": 515,
+    "development_membership_fingerprint": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_patients": 974,
+    "inner_folds": 3,
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "outer_folds": 15,
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  },
+  "historical_confirmation_record": {
+    "evaluation_markdown_sha256": "b93556e1b4ef2a1dcae8675d7c527fe77feecabde1f95a2d2c871d67f7413c8e",
+    "evaluation_report_sha256": "00a4d63e132cb9a38615c48eb63902726cf6e33d1935b76c92e1f1638ab7a049",
+    "note": "Historical aggregate context only; confirmation outcomes must not be reopened/rescored and are not independent for K04.",
+    "recommendation": {
+      "automatic_promotion_authorized": false,
+      "challenger": "CHALLENGER_M9_1_W10",
+      "criteria_checks": {
+        "clean_delta_ge_0.003": false,
+        "mean_frozen_delta_ge_-0.002": true,
+        "mean_schedule_delta_ge_-0.002": true,
+        "worst_frozen_delta_ge_-0.002": true,
+        "worst_schedule_delta_ge_-0.003": true
+      },
+      "criteria_met": false,
+      "date": "2026-12-24",
+      "default_champion": "CTRL_K03",
+      "inconclusive": true,
+      "interpretation": "One or more prospective confirmation criteria not met; recommend retaining K03 as deployment champion. Result explicitly marked inconclusive under predeclared CI uncertainty rule.",
+      "material_contradictory_schedule_pattern": false,
+      "paired_ci_includes_zero": true,
+      "paired_ci_upper_exceeds_0.003": true,
+      "prospective_engineering_criteria_not_statistical_guarantees": true,
+      "recommend_challenger": false,
+      "recommendation": "RECOMMEND_RETAIN_K03",
+      "retain_k03": true,
+      "schema_version": "m9-4-confirmation-recommendation-v1",
+      "thresholds": {
+        "confirmation_clean_c_index_delta_vs_k03_min": 0.003,
+        "mean_frozen_robustness_delta_vs_k03_min": -0.002,
+        "mean_schedule_stress_delta_vs_k03_min": -0.002,
+        "worst_frozen_robustness_delta_vs_k03_min": -0.002,
+        "worst_schedule_stress_delta_vs_k03_min": -0.003
+      },
+      "uncertainty_notes": [
+        "paired bootstrap 95% CI includes zero; no statistical significance claim is permitted",
+        "criteria not met, but paired CI does not exclude the +0.003 clean-delta threshold; result is inconclusive"
+      ]
+    }
+  },
+  "m12b_design": {
+    "decision": "no promotion from M12B alone; negative branch closed if no candidate shows credible predeclared benefit; no leaderboard tuning",
+    "panel": "the 7 predeclared candidates in augmentation_feasibility.bounded_m12b_candidate_panel",
+    "stage_b": "repeat-2027 five-fold exploratory screening vs K03 same-fold reference; stop/continue rule predeclared",
+    "stage_c": "15 frozen folds for candidates passing screen; 13 frozen robustness, 7 schedule, pseudo-domains, paired bootstrap"
+  },
+  "m12c_external_transfer_design": {
+    "bounded_m12c_candidate_panel_if_approved": [
+      {
+        "candidate_id": "M12C_EXT_VALIDATION_ONLY",
+        "description": "Freeze K03/K04 model behavior on shared features and evaluate external cohort discrimination/calibration after harmonization; no outcome-driven retraining of deployment architecture; report domain shift.",
+        "use_case": "external validation only"
+      },
+      {
+        "candidate_id": "M12C_SHARED_FEATURE_PRETRAINING",
+        "description": "Train a shared-feature-only representation/survival model on external + competition outer-training partitions with predeclared fixed architecture/weights; evaluate on frozen competition outer validation and external holdout; no external outcomes used for hyperparameter tuning.",
+        "use_case": "shared-feature pretraining or auxiliary-task transfer"
+      },
+      {
+        "candidate_id": "M12C_MULTITASK_AUXILIARY",
+        "description": "Predict documented progression (primary) and source-specific auxiliary endpoint (e.g., OS or PFS-imaging with explicit flags) using shared layers with fixed low complexity; outcome source indicator; no masked feature mapping.",
+        "use_case": "auxiliary-task learning"
+      },
+      {
+        "candidate_id": "M12C_UNSUPERVISED_EMBEDDING",
+        "description": "Fold-local unsupervised embedding from shared features on training partitions only (external + competition); downstream survival head fixed; no external outcomes in representation fit; evaluate domain shift.",
+        "use_case": "unsupervised representation learning"
+      }
+    ],
+    "endpoint_harmonization_rules": [
+      "treatment-start origin must be explicit and consistent (advanced/metastatic line CDK4/6 \u00b1 ET start); no mixing diagnosis/OS origin",
+      "Day-99 landmark requires documented progression-free status and observation/follow-up past Day 99; exclude patients without sufficient follow-up",
+      "event = documented disease progression per source definition; death without documented progression must not be silently recoded as progression; censor at last progression-free assessment/death per predeclared competing-risk policy and report sensitivity",
+      "never convert overall survival, treatment discontinuation, time-to-next-therapy or reconstructed Kaplan-Meier curves into observed progression events",
+      "report source-specific endpoint definition and known differences; interval-censored dates flagged; no fabricated exact times",
+      "external cohorts E01 and E02 may overlap at MSK patients; never treat both as independent validation cohorts without source-level de-duplication"
+    ],
+    "external_validation_requirement": "if any M12C candidate shows development signal, independent external validation must use a truly disjoint approved cohort; never use confirmation or test outcomes to tune; report unavailable trial validation as limitation",
+    "precondition": "written license/competition-use clearance plus Architect/Owner approval and approved data-handling/private storage; NO external cohort acquired in M12A",
+    "prohibited": "no external patient-level acquisition before written approval; no masked-code mapping; no external source sharing/redistribution; no cross-source combination without overlap audit",
+    "prospective_canonical_representation": {
+      "feature_tiers": {
+        "tier1_shared_baseline": "age/age_group, menopausal status if available, receptor/HER2 status summary, histology/grade, initial/baseline stage, metastatic sites/site count if documented, sex",
+        "tier2_shared_clinical": "ECOG performance status within <=Day 99, weight/height/BMI/vitals where shared, documented prior treatment classes/settings if available",
+        "tier3_not_shared_competition_specific": "ECG/QTc, EORTC QLQ-C30/BR23, safety/medical-history/concomitant-medication coded slots, masked competition identifiers\u2014do not map or fabricate; unavailable columns declared missing"
+      },
+      "required_fields": [
+        "source_dataset_id_and_release",
+        "patient_key_pseudonymized_within_source",
+        "treatment_start_time_origin (Day 0)",
+        "day99_eligibility_flag_and_reason",
+        "documented_progression_flag_and_day_relative_to_treatment_start",
+        "censoring_flag_and_last_observation_day",
+        "event_or_censoring_time_days",
+        "treatment_line_and_class/CDK4/6_exposure",
+        "baseline_covariates_tier",
+        "Day-99-bounded_features",
+        "feature_source_and_missingness_semantics",
+        "progression_endpoint_quality_metadata",
+        "source_domain_indicator"
+      ]
+    }
+  },
+  "metric_and_inference_contract": {
+    "local_estimate": "registry development partition within-fold concordance only; never call it combined score or trial performance",
+    "official_metric": "lifelines.utils.concordance_index(PROGRESSDAY, -prediction, PROGRESS) within study stratum; higher prediction means earlier progression risk; official combined score = 0.5*C_trial + 0.5*C_registry",
+    "paired_uncertainty": "paired patient-level stratified bootstrap B=2000 seed=3201 on fixed OOF predictions with common weights; frequencies are not posterior probabilities; repeated folds dependent",
+    "primary_research_summary": "mean over repeats of per-repeat mean outer-fold registry C-index; report all 15 fold scores, per-repeat means, SD/range, pair-weighted sensitivity, no pooled global OOF C-index",
+    "trial_outcomes_unavailable": "explicitly record that clinical-trial C-index cannot be estimated locally; no trial labels exist in training"
+  },
+  "milestone": "M12A",
+  "preprocessing_and_fold_isolation": [
+    "every fit/preprocessing/imputation/category support/winsorization/generator normalization uses only outer-training rows",
+    "no synthetic record can cross training/validation/confirmation/test boundaries or carry a validation ID",
+    "no target-dependent or transductive fitting on validation/test; no validation/test normalization",
+    "synthetic generators fitted afresh per outer fold and released; they are not used at inference",
+    "source-level patient isolation preserved across repeated records/treatment episodes; all linked rows move with patient",
+    "no masked code identity inference; no USUBJID/STUDYTYPE/PROGRESS/PROGRESSDAY predictors"
+  ],
+  "proposed_decision_gates": {
+    "deployment": "no automatic promotion; K03/K04.1a remain immutable references; separate Architect review and Owner authorization required for any future milestone/campaign",
+    "m12b_continue": "predeclared screen -> full 15-fold evaluation; no promotion from screening; close branch if no candidate passes accepted research routes",
+    "m12c_precondition": "only after written license/competition-use/independence clearance and Architect/Owner approval"
+  },
+  "proposed_m12b_m12c_scope_after_review": {
+    "M12B": "CPU-only bounded augmentation feasibility panel on frozen 974-patient development partition / 15 frozen folds; methods A-D ratios 0/1/3; no GPU, no Kaggle notebook, no submission; exploratory.",
+    "M12C": "Blocked until written external license/competition-use/independence/data-handling approval; then bounded shared-feature external validation/pretraining/auxiliary/representation panel only.",
+    "no_automatic_promotion": true
+  },
+  "protocol_status": "proposed_bounded_design_for_future_authorized_M12B_and_M12C",
+  "references": {
+    "development_reference": {
+      "candidate": "K03 ENS_K02_XGBCOX_RANK",
+      "clean_primary": 0.649927529242,
+      "mean_frozen_primary": 0.647185483631,
+      "mean_schedule_primary": 0.6481294850005713,
+      "role": "immutable reproducible development reference for future M12B comparisons",
+      "same_fold_2027_primary": 0.6565124612100831,
+      "worst_frozen_primary": 0.642222758886,
+      "worst_frozen_scenario": "S05d_longitudinal_absent",
+      "worst_schedule_primary": 0.645894920163,
+      "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+    },
+    "historical_confirmation_context": {
+      "challenger_confirmation_c_index": 0.6041052631578947,
+      "inconclusive": true,
+      "k03_confirmation_c_index": 0.6056842105263158,
+      "note": "aggregate historical context only; not independent for K04 and cannot be reused as a fresh validation set",
+      "recommendation": "RECOMMEND_RETAIN_K03"
+    },
+    "production_reference": {
+      "candidate": "K04.1a native-runtime K03 ensemble",
+      "notebook": "notebooks/k04_1a_native_runtime_ensemble.ipynb",
+      "role": "immutable accepted production reference; not re-evaluated on development folds because training members include development patients (in-sample)",
+      "training_population": "1,146 labeled registry patients (606 events/540 censored), includes 172 former confirmation"
+    }
+  },
+  "schema_version": "m12a-audit-v1",
+  "stage": "F_validation_and_research_design"
+}
