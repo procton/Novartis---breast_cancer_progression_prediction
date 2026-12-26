@@ -1,0 +1,371 @@
+{
+  "config_sha256": "363a3fbdd5679a6b7f6b17a6c193b53714d2acb0da8d7e1b7a7cb42a42f39432",
+  "date": "2026-12-26",
+  "generator_config": {
+    "duplication_control": "deterministic identical copies of real outer-training records, no covariate/outcome modification",
+    "method_a_ecog_noise_sd": 0.5,
+    "method_a_noise_fraction_of_training_std": 0.25,
+    "method_a_perturb_raw_columns": {
+      "ECG": [
+        "QTCFTIME",
+        "QTINTERV",
+        "RRINTERV",
+        "EGHEARTRAT"
+      ],
+      "ECOG": [
+        "ECOG"
+      ],
+      "QS1": [
+        "SCORE1",
+        "SCORE2",
+        "SCORE3"
+      ],
+      "QS2": [
+        "SCORE4",
+        "SCORE5"
+      ],
+      "VS": [
+        "HRTRATE",
+        "DIABP",
+        "SYSBP",
+        "WEIGHT"
+      ],
+      "train_main": [
+        "STAGEINITDAY"
+      ]
+    },
+    "method_a_preserves": [
+      "visit days",
+      "missingness/blank pattern",
+      "categorical/masked codes",
+      "QTINTERCAT recorded categorical category",
+      "event indicator",
+      "observed follow-up time",
+      "Day-99 boundary"
+    ],
+    "method_a_recompute": "authoritative M5 feature factory rebuild from perturbed raw source tables",
+    "method_a_seed_rule": "sha256-derived per candidate/fold/copy/table/column; deterministic",
+    "method_a_version": "m12b-method-a-v1",
+    "method_b_alpha": 0.5,
+    "method_b_generator": "same-event-status nearest standardized continuous-feature donor; categorical/binary/ordinal and primary missingness pattern preserved; only continuous features interpolated",
+    "method_b_label_policy": "both events -> event=1,time=min(t_i,t_j); both censored -> event=0,time=min(t_i,t_j); never relabel censored as event; no interpolated event times; censor/censor donor compatibility is not metric pair comparability",
+    "method_b_version": "m12b-method-b-v1",
+    "method_c_assumptions": [
+      "empirical marginals from outer-training only",
+      "joint Gaussian copula latent scores for covariates + rank-normal follow-up time + binary event indicator",
+      "missingness pattern sampled from outer-training rows conditional on sampled event status",
+      "deterministic repair of derived-feature coherence and support/bounds projection",
+      "synthetic outcome/time are assumptions; latent event/censoring mechanisms not identifiable from censored data alone"
+    ],
+    "method_c_covariance_shrinkage_lambda": 0.5,
+    "method_c_generator_name": "conditional_mixed_gaussian_copula_empirical_marginals",
+    "method_c_version": "m12b-method-c-v1",
+    "method_d_downstream": "locked K03 heads unchanged (component A/B params and component C l2=1.0 max_iter=400), latent features appended; matched non-embedded head is REF_K03_CLEAN",
+    "method_d_fit": "fold-local real outer-training numeric covariates only; median imputation + standardization + deterministic-sign truncated SVD; no outcomes; no validation/test rows",
+    "method_d_rank": 4,
+    "method_d_version": "m12b-masked-lowrank-v1",
+    "seed_derivation": "deterministic sha256 of config fingerprint/candidate/fold key/copy index; never uses validation outcomes"
+  },
+  "limitations": [
+    "Generator configuration and routes were locked before measuring M12B predictive performance.",
+    "No external patient-level data, toxicity features or prior-treatment-sequence encoder were used in M12B.",
+    "All synthetic records are training-only synthetic assumptions, not clinical evidence."
+  ],
+  "locked_candidate_panel": [
+    {
+      "candidate_id": "REF_K03_CLEAN",
+      "description": "Accepted K03 ensemble reconstructed from verified M7 checkpoints and k03_schedule caches; no augmentation.",
+      "matched_control": null,
+      "method": "none",
+      "role": "reference",
+      "synthetic_to_real_ratio": 0
+    },
+    {
+      "candidate_id": "M12B_CONSTRAINED_1X",
+      "description": "Clinically constrained raw-source perturbation, 1 synthetic copy per real outer-training patient, M5 features rebuilt coherently.",
+      "matched_control": "M12B_DUPLICATION_CONTROL_1X",
+      "method": "A",
+      "role": "candidate",
+      "synthetic_to_real_ratio": 1
+    },
+    {
+      "candidate_id": "M12B_CONSTRAINED_3X",
+      "description": "Clinically constrained raw-source perturbation, 3 synthetic copies per real outer-training patient.",
+      "matched_control": "M12B_DUPLICATION_CONTROL_3X",
+      "method": "A",
+      "role": "candidate",
+      "synthetic_to_real_ratio": 3
+    },
+    {
+      "candidate_id": "M12B_COPULA_1X",
+      "description": "Conditional empirical/mixed Gaussian copula with explicit event/censoring joint latent model and sampled missingness patterns, 1:1.",
+      "matched_control": "M12B_DUPLICATION_CONTROL_1X",
+      "method": "C",
+      "role": "candidate",
+      "synthetic_to_real_ratio": 1
+    },
+    {
+      "candidate_id": "M12B_COPULA_3X",
+      "description": "Conditional empirical/mixed Gaussian copula with explicit event/censoring joint latent model and sampled missingness patterns, 3:1.",
+      "matched_control": "M12B_DUPLICATION_CONTROL_3X",
+      "method": "C",
+      "role": "candidate",
+      "synthetic_to_real_ratio": 3
+    },
+    {
+      "candidate_id": "M12B_LOCAL_INTERP_1X",
+      "description": "Survival-aware local interpolation between same-event-status nearest donors, continuous features only, donor label policy locked, 1:1.",
+      "matched_control": "M12B_DUPLICATION_CONTROL_1X",
+      "method": "B",
+      "role": "candidate",
+      "synthetic_to_real_ratio": 1
+    },
+    {
+      "candidate_id": "M12B_MASKED_REPRESENTATION",
+      "description": "Self-supervised fold-local low-rank masked-feature reconstruction representation (rank 4) appended to locked heads; no outcomes in representation fit.",
+      "matched_control": "REF_K03_CLEAN",
+      "method": "D",
+      "role": "candidate",
+      "synthetic_to_real_ratio": 0
+    },
+    {
+      "candidate_id": "M12B_DUPLICATION_CONTROL_1X",
+      "description": "Deterministic 1:1 identical copies of real outer-training records; matched total rows/weights/preprocessing; diagnostic only, not deployment candidate.",
+      "matched_control": null,
+      "method": "DUP",
+      "role": "diagnostic_control",
+      "synthetic_to_real_ratio": 1
+    },
+    {
+      "candidate_id": "M12B_DUPLICATION_CONTROL_3X",
+      "description": "Deterministic 3:1 identical copies of real outer-training records; matched total rows/weights/preprocessing; diagnostic only.",
+      "matched_control": null,
+      "method": "DUP",
+      "role": "diagnostic_control",
+      "synthetic_to_real_ratio": 3
+    }
+  ],
+  "milestone": "M12B",
+  "quality_hard_gates": {
+    "all_generated_event_indicators_binary": true,
+    "all_synthetic_times_gt_day99": true,
+    "diagnostics_privacy_note": "near-duplicate/discriminator diagnostics are heuristic sanity checks, not formal privacy guarantees",
+    "diagnostics_required": [
+      "clinical constraint violations",
+      "temporal violations",
+      "categorical/ordinal support violations",
+      "event and censoring fractions",
+      "follow-up distributions",
+      "Kaplan-Meier diagnostics",
+      "missingness-pattern fidelity",
+      "marginal feature distributions",
+      "correlation/dependency preservation",
+      "synthetic-to-real nearest-neighbor distances",
+      "exact/near duplicate rates",
+      "donor concentration/effective sample-size",
+      "real-vs-synthetic grouped-CV discriminator AUC"
+    ],
+    "discriminator_review_auc": 0.9,
+    "discriminator_warning_auc": 0.8,
+    "duplication_controls_allowed_to_duplicate_by_design": true,
+    "near_duplicate_threshold_standardized_euclidean": 0.001,
+    "zero_categorical_binary_ordinal_support_violations": true,
+    "zero_clinical_constraint_violations": true,
+    "zero_derived_coherence_violations": true,
+    "zero_exact_duplicates_for_synthetic_methods_excluding_controls": true,
+    "zero_fold_isolation_violations": true,
+    "zero_temporal_violations": true
+  },
+  "schema_version": "m12b-report-v1",
+  "semantic_corrections_reference": {
+    "ctc_definition": "CTCCOUNT, CTCSOC_[1-17] and CTCHLG_[1-25] are observation-window CTCAE Grade >= 3 adverse-event total and masked MedDRA SOC/HLG category counts; exact grades/onset/category identities unavailable.",
+    "erratum_path": "reports/M12A_1_semantic_corrections.md",
+    "no_toxicity_or_treatment_sequence_experiment_in_m12b": true,
+    "radioloc_categories": {
+      "1": "Lymph nodes",
+      "2": "Breast",
+      "3": "Brain",
+      "4": "Thorax",
+      "5": "Abdomen",
+      "6": "Other"
+    },
+    "version": "m12a1-semantic-erratum-v1"
+  },
+  "stage": "locked_generator_registry_and_stage_a_verification",
+  "stage_a_verification": {
+    "all_checks_passed": true,
+    "checks": {
+      "generator_determinism": {
+        "M12B_CONSTRAINED_1X": {
+          "event_equal": true,
+          "frame_exact_equal": true,
+          "provenance_equal": true,
+          "time_equal": true
+        },
+        "M12B_COPULA_1X": {
+          "event_equal": true,
+          "frame_exact_equal": true,
+          "provenance_equal": true,
+          "time_equal": true
+        },
+        "M12B_DUPLICATION_CONTROL_1X": {
+          "event_equal": true,
+          "frame_exact_equal": true,
+          "provenance_equal": true,
+          "time_equal": true
+        },
+        "M12B_LOCAL_INTERP_1X": {
+          "event_equal": true,
+          "frame_exact_equal": true,
+          "provenance_equal": true,
+          "time_equal": true
+        }
+      },
+      "k03_reference": {
+        "all_reference_checks_passed": true,
+        "checks": {
+          "clean_primary": true,
+          "mean_frozen_primary": true,
+          "mean_schedule_primary": true,
+          "repeat_2027_primary": true,
+          "worst_frozen_primary": true,
+          "worst_frozen_scenario": true,
+          "worst_schedule_primary": true,
+          "worst_schedule_scenario": true
+        },
+        "frozen_scenario_primaries": {
+          "K01_S_ECOG_BASELINE_ONLY": 0.6457104415057936,
+          "K01_S_ECOG_DROPOUT": 0.6458771290281715,
+          "K01_S_ECOG_FOLLOWUP_ONLY": 0.648657229377832,
+          "S01": 0.6499275292421289,
+          "S02_50pct": 0.6440594252209116,
+          "S02_75pct": 0.6430472870117822,
+          "S03_input_ablation": 0.6503112490963225,
+          "S04": 0.6499275292421289,
+          "S05a_ecg_absent": 0.6487817609377104,
+          "S05b_qol_absent": 0.6493629079617275,
+          "S05c_ecg_and_qol_absent": 0.6486350990162733,
+          "S05d_longitudinal_absent": 0.6422227588859797,
+          "S05e_prior_history_absent": 0.6468909406813732
+        },
+        "k03_schedule_caches_verified": 15,
+        "m7_component_checkpoints_verified": 45,
+        "numerical_parity_tolerance": 1e-09,
+        "reconstructed_clean_primary": 0.6499275292421289,
+        "reconstructed_mean_frozen_primary": 0.647185483631395,
+        "reconstructed_mean_schedule_primary": 0.6481294850005804,
+        "reconstructed_repeat_means": {
+          "2027": 0.6565124612100831,
+          "2028": 0.6509086630280919,
+          "2029": 0.6423614634882118
+        },
+        "reconstructed_worst_frozen_primary": 0.6422227588859797,
+        "reconstructed_worst_frozen_scenario": "S05d_longitudinal_absent",
+        "reconstructed_worst_schedule_primary": 0.6458949201631937,
+        "reconstructed_worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "schedule_scenario_primaries": {
+          "SCHED_28D_CADENCE": 0.6487657649025536,
+          "SCHED_56D_CADENCE": 0.6479701674580768,
+          "SCHED_COMPLETE_QOL_DROPOUT": 0.6493629079617275,
+          "SCHED_EARLY_FOLLOWUP_RETAINED": 0.6458949201631937,
+          "SCHED_LATE_FOLLOWUP_RETAINED": 0.6481592858616044,
+          "SCHED_MISSING_LATE_FOLLOWUP": 0.6486425514984403,
+          "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": 0.6481107971584669
+        },
+        "status": "PASS"
+      },
+      "matched_duplication_controls": {
+        "controls_present": [
+          "M12B_DUPLICATION_CONTROL_1X",
+          "M12B_DUPLICATION_CONTROL_3X"
+        ],
+        "ratio_1_matches_1x_candidates_total_rows": true,
+        "ratio_3_matches_3x_candidates_total_rows": true,
+        "same_preprocessing_fit_real_only": true,
+        "uniform_row_weight_1_over_1_plus_ratio": true
+      },
+      "method_d_determinism": {
+        "components_exact_equal": true,
+        "fit_diagnostics": {
+          "categorical_columns_preserved_unmodified_in_original_matrix": true,
+          "n_numeric_columns": 25,
+          "n_train_rows": 774,
+          "outcomes_used_in_fit": false,
+          "rank_effective": 4,
+          "rank_requested": 4,
+          "reconstructed_values_not_inserted_as_observed_clinical_measurements": true,
+          "top_singular_values": [
+            52.10388381385522,
+            42.68523545417138,
+            41.578351195622986,
+            38.94530000986795
+          ],
+          "training_reconstruction_rmse_standardized": 1.2392178166052334,
+          "training_variance_explained_fraction": 0.402188098980411,
+          "version": "m12b-masked-lowrank-v1"
+        },
+        "outcomes_used_in_fit": false,
+        "validation_encoded_exact_equal": true
+      },
+      "quality_preflight": {
+        "all_hard_gates_passed": true,
+        "candidate_space_summary_count": 14,
+        "folds_checked": 5
+      },
+      "row_order_invariance_method_a": true,
+      "sample_weight_and_ecdf": {
+        "ecdf_reference_real_only": true,
+        "weighted_aft_wrapper": "explicit sample_weight total=n_real",
+        "weighted_cox_wrapper": "explicit sample_weight total=n_real",
+        "weighted_ranking": "pair weight product normalized by total eligible pair weight; shared provenance excluded"
+      }
+    },
+    "first_outer_fold": {
+      "fold_key": [
+        2027,
+        0
+      ],
+      "hard_ceiling_exceeded": false,
+      "peak_rss_kib_after_first_fold": 691288,
+      "per_candidate_fold_runtime_seconds": {
+        "M12B_CONSTRAINED_1X": 3.636996460991213,
+        "M12B_CONSTRAINED_3X": 9.616423133003991,
+        "M12B_COPULA_1X": 4.229467550001573,
+        "M12B_COPULA_3X": 12.378893580986187,
+        "M12B_DUPLICATION_CONTROL_1X": 1.339122879988281,
+        "M12B_DUPLICATION_CONTROL_3X": 2.9480136609927285,
+        "M12B_LOCAL_INTERP_1X": 10.08341450401349,
+        "M12B_MASKED_REPRESENTATION": 2.9391259959957097,
+        "REF_K03_CLEAN": 0.027987117995508015
+      },
+      "target_2gib_exceeded": false,
+      "wall_seconds_all_nine_candidates": 48.72848591499496
+    },
+    "status": "PASS"
+  },
+  "statistical_assumptions": {
+    "duplication_controls": "Deterministic identical copies of real outer-training records with matched total rows and uniform 1/(1+ratio) row weights; diagnostic references only.",
+    "method_a": "Conservative raw-source perturbation with training-derived standard deviations and physiological/training bounds; M5 feature factory recomputes dependent features coherently; categorical/masked codes, visit days and missingness preserved.",
+    "method_b": "Same-event-status nearest-neighbor interpolation of continuous covariates only; fixed alpha=0.5; primary missingness pattern and categorical/binary/ordinal values preserved; donor label policy uses minimum donor observed time without fabricating progression times; censor-censor similarity is not metric pair comparability.",
+    "method_c": "Conditional mixed-variable Gaussian copula with empirical marginals, covariance shrinkage 0.5, joint latent covariates + rank-normal follow-up time + binary event indicator; missingness patterns sampled from outer-training rows conditional on sampled event status; derived-feature coherence repair; synthetic survival labels are assumptions and latent censoring mechanisms are not identifiable from observed censored data alone.",
+    "method_d": "Fold-local median-imputed, standardized, deterministic-sign rank-4 SVD representation fit on real outer-training numeric covariates only without outcomes; latent scores appended to original locked head features; reconstructed values never treated as observed measurements."
+  },
+  "weighting_policy": {
+    "all_candidates_matched_total_record_count_weight_preprocessing_budget": true,
+    "augmented_row_weight_formula": "1/(1+ratio)",
+    "clean_row_weight": 1.0,
+    "component_a_consumption": "weighted XGBoost survival:aft sample_weight; real-only training-reference ECDF",
+    "component_b_consumption": "weighted XGBoost survival:cox sample_weight; real-only training-reference ECDF",
+    "component_c_consumption": "weighted pairwise linear ranking; pair weight=product of row weights normalized by total eligible pair weight; shared-provenance pairs excluded; exact official comparable-pair censor/tie conventions; real-only training-reference ECDF",
+    "component_c_pair_materialization": "int32 pair indices + float64 pair weights only; no pair x feature matrix; bounded chunk processing; max_pair_memory_bytes=134217728",
+    "duplication_controls_policy": "same total rows, uniform 1/(1+ratio) row weights, same preprocessing and budget as matched synthetic candidates; diagnostic only",
+    "ecdf_reference_uses_real_outer_training_rows_only": true,
+    "ensemble_weights": "equal one-third per component fixed unless method D requires separate matched head diagnostic (D uses same equal weights on its embedded components)",
+    "method_d_consumption": "unweighted real-only rows with locked heads and appended latent representation; no synthetic rows",
+    "preprocessing_fit_scope": "real outer-training rows only, fixed policy clinical_value_focused, identical for reference/augmented/control; synthetic/duplicated rows only transformed",
+    "ranking_excludes_shared_provenance_pairs": true,
+    "ranking_pair_weight": "product_of_row_weights_normalized_by_total_eligible_pair_weight",
+    "total_row_weight_equals_real_train_count": true,
+    "training_reference_ecdf": "fit exclusively on predictions for real outer-training patients (not synthetic/duplicate copies)"
+  }
+}
