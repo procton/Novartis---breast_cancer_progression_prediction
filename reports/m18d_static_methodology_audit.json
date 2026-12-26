@@ -1,0 +1,1827 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "competition_integrity_findings": [
+    {
+      "finding_id": "F01",
+      "summary": "Local notebook size 171,873 bytes and SHA-256 6c4853ff... matches previously recorded M16.2 audit/AGENTS hash exactly; no discrepancy.",
+      "topic": "File identity and recorded hash",
+      "verdict": "PASS"
+    },
+    {
+      "finding_id": "F02",
+      "summary": "Notebook remains in other/, untracked and excluded from commit via local .git/info/exclude; repository .gitignore left byte-unchanged to preserve protected hashes; never modified or executed by executor.",
+      "topic": "Third-party notebook immutability and commit exclusion",
+      "verdict": "PASS_POLICY"
+    },
+    {
+      "finding_id": "F03",
+      "summary": "No code reads hidden outcomes/labels or PROGRESS fields from test; code uses train PROGRESSDAY/PROGRESS only. Executor did not access confirmation partition or hidden test data. Saved outputs are only 6-row placeholder aggregate logs.",
+      "topic": "Hidden-test labels and confirmation partition access",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "finding_id": "F04",
+      "summary": "No external patient cohort or labels referenced; only competition data and model/wheel attachments.",
+      "topic": "External patient-level data",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "finding_id": "F05",
+      "summary": "Raw schema check confirms all supplied feature day columns <=99 in train and test placeholder; code relies on data contract in several builders (trajectory/by_day/domain/recency) without explicit upper filter; _inputs path filters visits <=99; no post-Day99 features exist in supplied data. PriorMED masking rules remain respected by values; no fabricated times observed.",
+      "topic": "Temporal boundary Day-99",
+      "verdict": "PASS_WITH_RELIANCE_NOTE"
+    },
+    {
+      "finding_id": "F06",
+      "summary": "Notebook explicitly maps masked METALOC4/METALOC2/METALOC1,3,5 to liver/bone/visceral, RECSTATUS2/RECSTATUS3 to PR/ER negatives, and PriorMED PTMEDNAM classes 1-4 vs 5-6 to endocrine-like vs chemo-like. Project policy forbids inferred mappings of masked identifiers; cannot be copied or used.",
+      "topic": "Masked clinical identifier inference",
+      "verdict": "FAIL_PROJECT_INTEGRITY"
+    },
+    {
+      "finding_id": "F07",
+      "summary": "domain_pair_table within-group rank(pct=True) feature computation on prediction cohorts and inference-time correlation/weight adaptation violate strict train-only preprocessing; fitted preprocessing all uses full 1,146 training rows instead of frozen development folds.",
+      "topic": "Training-only preprocessing and test-cohort transductive features",
+      "verdict": "FAIL_PROJECT_GOVERNANCE"
+    },
+    {
+      "finding_id": "F08",
+      "summary": "Embedded public scores, board order constraints, two sent weight vectors, offline solved WEIGHTS, registry pull/step probes and live GP/SLSQP trial weight solver explicitly optimize predictions using public leaderboard feedback. Prohibited for project selection/tuning and cannot be used as oracle.",
+      "topic": "Leaderboard-score-driven ensemble optimization",
+      "verdict": "FAIL_PROJECT_GOVERNANCE"
+    },
+    {
+      "finding_id": "F09",
+      "summary": "TabPFN v2 wheels/checkpoints under Prior Labs License are used with runtime pip install; project status is BLOCKED_PENDING_APPROVAL (no approved checkpoint/license clearance). SurvivalPFN Apache-2.0 checkpoint hash matches M8A verified asset but was already evaluated with negative standalone evidence in M8A/M8B; no model asset adopted or executed here.",
+      "topic": "Pre-trained model licensing and blocked assets",
+      "verdict": "BLOCKED_PENDING_APPROVAL"
+    },
+    {
+      "finding_id": "F10",
+      "summary": "Notebook performs runtime pip install of offline wheels and requires non-native model/package attachments; incompatible with policy requiring Kaggle Install dependencies empty and no runtime package replacement/install.",
+      "topic": "Kaggle Native Runtime First Policy and dependencies",
+      "verdict": "FAIL_POLICY"
+    },
+    {
+      "finding_id": "F11",
+      "summary": "Broad try/except fallback and backup-Cox export can produce valid submission from reduced/unreviewed route despite advanced fit failure; status/warnings require manual inspection.",
+      "topic": "Fail-closed behavior",
+      "verdict": "FAIL_ENGINEERING_PRINCIPLE"
+    },
+    {
+      "finding_id": "F12",
+      "summary": "valid/export check shape/finiteness/nonconstant predictions, exact ID/header alignment and unique IDs, UTF-8 atomic file replacement; no patient IDs in saved outputs; not executed in this audit.",
+      "topic": "Submission contract static validation",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "finding_id": "F13",
+      "summary": "Notebook embeds Apache 2.0 text and credits multiple public Apache-2.0 notebooks plus SurvivalPFN; TabPFN v2 Prior Labs License noted. No third-party code copied; adoption not authorized.",
+      "topic": "Attribution and license provenance",
+      "verdict": "REFERENCE_ONLY_REVIEWED"
+    }
+  ],
+  "config_sha256": "20ce56efe64963d6f7375def39c8a80629794833f4e48fc1845263b44da78fc0",
+  "date": "2026-12-26",
+  "decision": {
+    "adoption_decision": "NOT_ADOPTED — static audit documents prohibited leaderboard-dependent weight optimization/live transductive solver, inferred masked clinical identifier mappings, test-cohort feature normalization, blocked Third-party model assets/licensing, runtime pip installation conflicting with native runtime policy, fail-open fallbacks, and absence of frozen development validation.",
+    "adoption_verdict": "REFERENCE_ONLY_REJECTED_FOR_DIRECT_ADOPTION",
+    "audit_status": "COMPLETE_LOCAL_STATIC_AUDIT_ONLY",
+    "discrepancy_reported": false,
+    "hash_verified_before_audit": true,
+    "local_source_availability_update": true,
+    "notebook_committed": false,
+    "notebook_executed": false,
+    "notebook_modified": false,
+    "permitted_followup": "Architect review of the hypothesis register only; any selected hypothesis must be independently specified and reimplemented from scratch under a separately authorized milestone with CPU-only frozen 974-patient development evaluation, train-only preprocessing, no leaderboard-derived parameters, no masked code mapping, approved licenses/empty Kaggle install dependencies and fail-closed validation. No notebook code, weights, leaderboard data or outputs are imported into project source.",
+    "reference_deployment_solutions_unchanged": [
+      "K03",
+      "K04.1a"
+    ],
+    "stop_condition": "M18D_STATIC_AUDIT_COMPLETE_REFERENCE_ONLY"
+  },
+  "ensemble_weights_and_public_leaderboard_audit": {
+    "additional_public_score_constraints_at_0_72_count": 7,
+    "does_not_call_leaderboard_api_or_read_hidden_labels_static": true,
+    "embedded_board_order_constraints_count": 5,
+    "embedded_historical_public_score_observations_count": 15,
+    "embedded_sent_weight_vectors_count": 2,
+    "fixed_public_recipe_weights_embedded": true,
+    "leaderboard_probing_or_overfitting_risk": "HIGH — explicit repeated public-score-driven weighting and hidden-trial-cohort overlap conditioning; prohibited for project adoption and cannot be used as an oracle or tuning signal.",
+    "public_blend_shares_embedded": true,
+    "public_leaderboard_usage_summary": [
+      "WEIGHTS dictionary comments: solved offline from own public scores, negative ones capped.",
+      "L26_SCORES contains tuples mapping old ranking names to observed public leaderboard scores (0.55 to 0.72).",
+      "L26_ORDER encodes pairwise ordering read from the public board; L26_SENT stores two previously submitted mix weight vectors at 0.72; L26_PRIOR stores fixed latent-score prior/hyperparameters.",
+      "l26_levels runs 4,000 Gibbs draws (800 burn-in, seed 0) to infer latent ranking levels using public score intervals, order constraints and reference correlation matrices R/T.",
+      "l26_apply uses live hidden-trial rank correlations, shrink .85/.15 to stored L26_T, minimizes a negative expected-score ratio with SLSQP (cap=2.0, neg=4.0), minimum trial rows 100, minimum correlation with 0.72 blend .90, and fallback to L26_SENT[0] if refused/too few rows/error.",
+      "REGISTRY_PULL=0.08 adds M rank pull with clip ±0.25 and max shift guard; V1LP probe adds +0.14 line2 +0.04 failed step tuned via board feedback per comment.",
+      "Notebook Limits explicitly states solving after every score is a way to overfit faster and keep one submission that never saw the board."
+    ],
+    "saved_placeholder_step_h_observation": "Recorded run output shows step_H L 3 0 0.000 0.000 0.000 0.0000 too few patients because the 6-row placeholder had 3 trial rows (<100). On real hidden test trial rows >=100, the live solver would activate; its behaviour is unverified locally and must not be executed or reproduced.",
+    "score_driven_weight_optimization_present": true,
+    "weights_solved_offline_from_public_scores": true
+  },
+  "environment_runtime_audit": {
+    "declared_kaggle_environment": {
+      "accelerator": "none (CPU)",
+      "data_source_count": 4,
+      "data_sources_metadata": [
+        {
+          "sourceId": 176269,
+          "sourceType": "competition"
+        },
+        {
+          "sourceId": 24441768,
+          "sourceType": "datasetVersion"
+        },
+        {
+          "sourceId": 24499703,
+          "sourceType": "datasetVersion"
+        },
+        {
+          "sourceId": 617924,
+          "sourceType": "modelInstanceVersion"
+        }
+      ],
+      "internet_enabled": false,
+      "is_gpu_enabled": false,
+      "language_info_version": "3.13.18"
+    },
+    "executor_audit_environment": {
+      "audit_module_stdlib_only": true,
+      "cpu_only": true,
+      "gpu_used": false,
+      "new_dependencies_installed": false,
+      "notebook_execution": false,
+      "python_version": "3.13.7"
+    },
+    "expected_import_modules_missing": [],
+    "external_model_or_weight_attachments_required": [
+      "SurvivalPFN v0.1 weights (survivalpfn_v0.1.pt; runtime SHA-256 check matches M8A verified hash a7b84480...)",
+      "TabPFN v2 classifier and regressor checkpoints from prior-labsai/tabpfn-v2-models",
+      "TabPFN offline wheel dataset"
+    ],
+    "imported_modules": [
+      "catboost",
+      "concurrent",
+      "gc",
+      "glob",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "re",
+      "scipy",
+      "sklearn",
+      "subprocess",
+      "survivalpfn",
+      "sys",
+      "tabpfn",
+      "time",
+      "torch",
+      "traceback",
+      "types",
+      "warnings",
+      "xgboost"
+    ],
+    "license_attribution_audit": {
+      "attributed_upstream_public_notebooks": [
+        "prvsiyan notebook (adaptation source)",
+        "caoyupeng Novartis BC V13 Peak 072 and Novartis BC v1 probit ensemble",
+        "kalidenaiarys Clinical Cox domain ranks",
+        "Roman M Day 99 ranking",
+        "AlekseiProvorov Day 100 risk set",
+        "Malyshev Danil Compact clinical Cox",
+        "goodpjw2008 Two-study survival blend"
+      ],
+      "audit_use_is_reference_only": true,
+      "catboost_license": "not documented in notebook; not separately audited here",
+      "embedded_apache_license_2_0_text_present": true,
+      "license_determination_not_legal_advice": true,
+      "no_third_party_code_or_weights_adopted": true,
+      "survivalpfn_license_claim": "Apache 2.0 per notebook attribution; M8A independently verified Apache-2.0 code and checkpoint hash a7b84480...",
+      "tabpfn_v2_license_claim": "Prior Labs License per notebook attribution; project M8A/M8B status BLOCKED_PENDING_APPROVAL (no approved v2 checkpoint/licence clearance; no local execution or download authorised)"
+    },
+    "native_kaggle_runtime_first_policy_compatible": false,
+    "native_runtime_policy_issues": [
+      "Runs pip install at notebook runtime for offline TabPFN wheels (policy requires Kaggle Install dependencies empty and no runtime package installation).",
+      "Depends on third-party model checkpoints (TabPFN v2 classifier/regressor, SurvivalPFN) attached as Kaggle datasets/models, not native libraries.",
+      "Uses non-native packages relative to the observed K04.1a native CPU runtime profile (e.g., tabpfn, survivalpfn, catboost; local environment not reproduced in this audit)."
+    ],
+    "network_calls_detected_in_code": false,
+    "network_literal_hits_in_code": [
+      "http://",
+      "https://"
+    ],
+    "runtime_installation_mechanism": "subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', '--no-index', '--no-deps', *wheels]) for TabPFN offline wheel files discovered recursively under /kaggle/input",
+    "runtime_package_installation_present": true,
+    "survivalpfn_usage_present": true,
+    "tabpfn_v2_usage_present": true,
+    "third_party_imported_modules": [
+      "catboost",
+      "numpy",
+      "pandas",
+      "scipy",
+      "sklearn",
+      "survivalpfn",
+      "tabpfn",
+      "torch",
+      "xgboost"
+    ],
+    "unexpected_import_modules": []
+  },
+  "evidence_citations": {
+    "catboost_survival_aft": [
+      {
+        "cell_id": "72bb49c0",
+        "cell_index": 15,
+        "excerpt": "class CatAFT:",
+        "line": 125
+      },
+      {
+        "cell_id": "72bb49c0",
+        "cell_index": 15,
+        "excerpt": "loss_function=f\"SurvivalAft:dist=Normal;scale={(.6, .75, .55, .85)[k % 4]}\",",
+        "line": 139
+      }
+    ],
+    "competition_data_root_and_full_training_read": [
+      {
+        "cell_id": "be801e14",
+        "cell_index": 3,
+        "excerpt": "os.environ.get(\"NBC_DATA\", \"\"),",
+        "line": 21
+      },
+      {
+        "cell_id": "be801e14",
+        "cell_index": 3,
+        "excerpt": "(train, tabs), (test, test_tabs) = load_split(ROOT, \"train\"), load_split(ROOT, \"test\")",
+        "line": 46
+      },
+      {
+        "cell_id": "be801e14",
+        "cell_index": 3,
+        "excerpt": "T, E = train.PROGRESSDAY.values.astype(float), train.PROGRESS.values.astype(int)",
+        "line": 47
+      }
+    ],
+    "day99_elapsed_time_and_martingale_target": [
+      {
+        "cell_id": "83f9573d",
+        "cell_index": 10,
+        "excerpt": "t = T - 99.0",
+        "line": 134
+      },
+      {
+        "cell_id": "83f9573d",
+        "cell_index": 10,
+        "excerpt": "def martingale_target(T, E):",
+        "line": 74
+      }
+    ],
+    "embedded_apache_license": [
+      {
+        "cell_id": "1904edd9",
+        "cell_index": 41,
+        "excerpt": "<details><summary>Apache License 2.0</summary>",
+        "line": 1
+      }
+    ],
+    "fallback_try_except_and_model_status": [
+      {
+        "cell_id": "baee6b79",
+        "cell_index": 37,
+        "excerpt": "except Exception as exc:",
+        "line": 4
+      },
+      {
+        "cell_id": "baee6b79",
+        "cell_index": 37,
+        "excerpt": "issue(\"seven-model fit\", exc)",
+        "line": 5
+      },
+      {
+        "cell_id": "5f048622",
+        "cell_index": 39,
+        "excerpt": "issue(\"secondary models\", exc)",
+        "line": 6
+      },
+      {
+        "cell_id": "5f048622",
+        "cell_index": 39,
+        "excerpt": "status[key] = \"trial mix (see step_H)\"",
+        "line": 21
+      },
+      {
+        "cell_id": "5f048622",
+        "cell_index": 39,
+        "excerpt": "export(pred)",
+        "line": 30
+      }
+    ],
+    "interval_hazard_and_bagged_hazard": [
+      {
+        "cell_id": "b0522401",
+        "cell_index": 26,
+        "excerpt": "class IntervalHazard(Ranker):",
+        "line": 216
+      },
+      {
+        "cell_id": "b0522401",
+        "cell_index": 26,
+        "excerpt": "class BaggedHazard(Ranker):",
+        "line": 246
+      }
+    ],
+    "kernel_models": [
+      {
+        "cell_id": "72bb49c0",
+        "cell_index": 15,
+        "excerpt": "def kern(A, B, kind, g):",
+        "line": 40
+      },
+      {
+        "cell_id": "72bb49c0",
+        "cell_index": 15,
+        "excerpt": "if kind == \"poly2\":",
+        "line": 42
+      },
+      {
+        "cell_id": "72bb49c0",
+        "cell_index": 15,
+        "excerpt": "if kind == \"poly3\":",
+        "line": 45
+      },
+      {
+        "cell_id": "72bb49c0",
+        "cell_index": 15,
+        "excerpt": "if kind == \"add\":  # one smooth curve per column, plus the linear part",
+        "line": 52
+      }
+    ],
+    "live_trial_weight_solver": [
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "def l26_levels(RT, n=4000, burn=800, seed=0):",
+        "line": 97
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "def l26_weights(RT, starts, cap=2.0, neg=4.0):",
+        "line": 164
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "def l26_apply(pred, rows, votes, offline, min_rows=100, min_corr=0.90):",
+        "line": 191
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "RT = np.corrcoef(X.T)",
+        "line": 204
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "RT = .85 * RT + .15 * np.asarray(L26_T, dtype=float)",
+        "line": 207
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "if n >= min_rows:",
+        "line": 197
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "out[np.asarray(rows)] = l26_rank(s) / n",
+        "line": 217
+      }
+    ],
+    "masked_metalloc_inference": [
+      {
+        "cell_id": "6c93659e",
+        "cell_index": 14,
+        "excerpt": "liver, prneg, recurrent = (",
+        "line": 46
+      },
+      {
+        "cell_id": "6c93659e",
+        "cell_index": 14,
+        "excerpt": "flag(g(\"p_metaloc4\") == 1),",
+        "line": 47
+      },
+      {
+        "cell_id": "6c93659e",
+        "cell_index": 14,
+        "excerpt": "# liver products",
+        "line": 70
+      },
+      {
+        "cell_id": "6c93659e",
+        "cell_index": 14,
+        "excerpt": "Z[\"p_bone_only\"] = flag((g(\"p_metaloc2\") == 1) & (g(\"p_nmeta\") == 1))",
+        "line": 85
+      },
+      {
+        "cell_id": "9237c1c2",
+        "cell_index": 20,
+        "excerpt": "b.METALOC4,",
+        "line": 46
+      },
+      {
+        "cell_id": "9237c1c2",
+        "cell_index": 20,
+        "excerpt": "yes((liver == 1) | (b.METALOC3 == 1)),",
+        "line": 69
+      }
+    ],
+    "masked_receptor_inference": [
+      {
+        "cell_id": "6c93659e",
+        "cell_index": 14,
+        "excerpt": "flag(g(\"p_rec2\") == 0, g(\"p_rec2\")),",
+        "line": 48
+      },
+      {
+        "cell_id": "9237c1c2",
+        "cell_index": 20,
+        "excerpt": "b.RECSTATUS2,",
+        "line": 48
+      },
+      {
+        "cell_id": "9237c1c2",
+        "cell_index": 20,
+        "excerpt": "back, young, prneg, high = stage < 8, age <= 2, pr == 0, grade >= 3",
+        "line": 51
+      }
+    ],
+    "notebook_attribution_and_limits": [
+      {
+        "cell_id": "a6f9b0fe",
+        "cell_index": 40,
+        "excerpt": "Adapted from the supplied prvsiyan notebook. This edition removes the exploratory plots, reuses visit predictions, changes inference scheduling and adds a registry adjustment and r",
+        "line": 3
+      },
+      {
+        "cell_id": "a6f9b0fe",
+        "cell_index": 40,
+        "excerpt": "* Built with PriorLabs-TabPFN: TabPFN v2 (Hollmann et al., Nature 2025), Prior Labs License, weights from `prior-labsai/tabpfn-v2-models`, wheels from [tabpfn-offline-wheels](https",
+        "line": 16
+      },
+      {
+        "cell_id": "a6f9b0fe",
+        "cell_index": 40,
+        "excerpt": "* Solving again after every score is a way to overfit faster. Keep one submission that never saw the board.",
+        "line": 26
+      }
+    ],
+    "notebook_description_and_reported_public_score": [
+      {
+        "cell_id": "e7735e3d",
+        "cell_index": 0,
+        "excerpt": "The trial optimizer combines 85% of the observed correlation matrix with 15% of the reference matrix. This limits the effect of sampling noise when similar models receive opposing ",
+        "line": 3
+      },
+      {
+        "cell_id": "e7735e3d",
+        "cell_index": 0,
+        "excerpt": "Use CPU with Internet off. Attach the [competition data](https://www.kaggle.com/competitions/novartis-breastcancer/data), [SurvivalPFN](https://www.kaggle.com/datasets/leoprovorov/",
+        "line": 5
+      }
+    ],
+    "prior_and_landmark_windows": [
+      {
+        "cell_id": "e2bc1db7",
+        "cell_index": 25,
+        "excerpt": "med = med[med.PTMEDSTARTDAY <= 0]",
+        "line": 311
+      },
+      {
+        "cell_id": "e2bc1db7",
+        "cell_index": 25,
+        "excerpt": "d[d[day].between(*w)].groupby(ID).value.median() for w in ((-45, 14), (56, 99))",
+        "line": 354
+      }
+    ],
+    "prior_medication_class_clinical_inference": [
+      {
+        "cell_id": "0362c271",
+        "cell_index": 7,
+        "excerpt": "\"\"\"Second-generation features: what oncologists derive from the same tables. Classes 1 to 4 are long regimens (median three to four",
+        "line": 145
+      }
+    ],
+    "probit_ensemble_and_internal_bagging": [
+      {
+        "cell_id": "1bcb3ab6",
+        "cell_index": 21,
+        "excerpt": "class ProbitEnsemble:",
+        "line": 256
+      },
+      {
+        "cell_id": "1bcb3ab6",
+        "cell_index": 21,
+        "excerpt": "\"kernel\": (0.26, lambda s: PolyPairs()),",
+        "line": 264
+      },
+      {
+        "cell_id": "1bcb3ab6",
+        "cell_index": 21,
+        "excerpt": "folds = make_folds(T, E, 5, self.repeats, 2026)",
+        "line": 287
+      },
+      {
+        "cell_id": "1bcb3ab6",
+        "cell_index": 21,
+        "excerpt": "self.oof[name] = [cindex(T, E, s) for s in seen]",
+        "line": 299
+      }
+    ],
+    "public_leaderboard_score_and_order_constraints": [
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "L26_SCORES = [",
+        "line": 42
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "L26_ORDER = [",
+        "line": 59
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "L26_SENT = [",
+        "line": 66
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "L26_HR = [\"BR\", \"F\", \"V1\", \"M\", \"Y\", \"K\", \"P\", \"S\", \"M75F\", \"M75Y\"]",
+        "line": 15
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "L26_HT = [\"BT\", \"C\", \"F\", \"V1\", \"Y\", \"M\", \"K\", \"W\", \"P\", \"V1LP\", \"A\"]",
+        "line": 16
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "excerpt": "L26_PRIOR = dict(",
+        "line": 88
+      }
+    ],
+    "registry_adjustment_and_study_type_routing": [
+      {
+        "cell_id": "36d9228c",
+        "cell_index": 35,
+        "excerpt": "def registry_adjust(score, m):",
+        "line": 25
+      },
+      {
+        "cell_id": "36d9228c",
+        "cell_index": 35,
+        "excerpt": "groups = test.groupby(\"STUDYTYPE\").indices",
+        "line": 36
+      }
+    ],
+    "registry_pull_constant": [
+      {
+        "cell_id": "e43ce2a6",
+        "cell_index": 1,
+        "excerpt": "REGISTRY_PULL = 0.08",
+        "line": 28
+      }
+    ],
+    "runtime_offline_wheel_installation": [
+      {
+        "cell_id": "e43ce2a6",
+        "cell_index": 1,
+        "excerpt": "[sys.executable, \"-m\", \"pip\", \"install\", \"--quiet\", \"--no-index\", \"--no-deps\", *wheels],",
+        "line": 22
+      },
+      {
+        "cell_id": "e43ce2a6",
+        "cell_index": 1,
+        "excerpt": "str(p) for p in Path(\"/kaggle/input\").rglob(\"*.whl\") if \"tabpfn-offline-wheels\" in str(p).lower()",
+        "line": 17
+      }
+    ],
+    "secondary_random_probes_and_old_rankings": [
+      {
+        "cell_id": "2dc57856",
+        "cell_index": 30,
+        "excerpt": "class SequentialPFN:",
+        "line": 12
+      },
+      {
+        "cell_id": "2dc57856",
+        "cell_index": 30,
+        "excerpt": "class OldRankings:",
+        "line": 51
+      },
+      {
+        "cell_id": "2dc57856",
+        "cell_index": 30,
+        "excerpt": ")  # a probe of 12-18: V1 with a step up after a failed or a second line",
+        "line": 95
+      }
+    ],
+    "seven_model_public_blend": [
+      {
+        "cell_id": "04822762",
+        "cell_index": 28,
+        "excerpt": "SHARES = pd.DataFrame(",
+        "line": 2
+      },
+      {
+        "cell_id": "04822762",
+        "cell_index": 28,
+        "excerpt": "class PublicBlend:",
+        "line": 79
+      }
+    ],
+    "submission_validation_and_export": [
+      {
+        "cell_id": "36d9228c",
+        "cell_index": 35,
+        "excerpt": "def valid(p, n):",
+        "line": 1
+      },
+      {
+        "cell_id": "36d9228c",
+        "cell_index": 35,
+        "excerpt": "def export(values):",
+        "line": 10
+      },
+      {
+        "cell_id": "36d9228c",
+        "cell_index": 35,
+        "excerpt": "sample = pd.read_csv(Path(ROOT) / \"sample_submission.csv\", dtype={ID: str})",
+        "line": 11
+      },
+      {
+        "cell_id": "36d9228c",
+        "cell_index": 35,
+        "excerpt": "tmp.replace(\"submission.csv\")",
+        "line": 21
+      }
+    ],
+    "survivalpfn_asset_and_checkpoint_hash": [
+      {
+        "cell_id": "b0522401",
+        "cell_index": 26,
+        "excerpt": "SHA = \"a7b844809ad2dc5a675384704f7b6d85dfb88e96b82031c4542ce90a4fd439bb\"",
+        "line": 189
+      },
+      {
+        "cell_id": "b0522401",
+        "cell_index": 26,
+        "excerpt": "weights = next(folder.rglob(\"survivalpfn_v0.1.pt\"))",
+        "line": 195
+      },
+      {
+        "cell_id": "b0522401",
+        "cell_index": 26,
+        "excerpt": "self.m = SurvivalEstimator(device=\"cpu\", model_path=str(weights)).fit(",
+        "line": 203
+      }
+    ],
+    "tabpfn_v2_weights_and_models": [
+      {
+        "cell_id": "beb1ef0a",
+        "cell_index": 16,
+        "excerpt": "def find_tabpfn_ckpt(kind=\"regressor\"):",
+        "line": 1
+      },
+      {
+        "cell_id": "beb1ef0a",
+        "cell_index": 16,
+        "excerpt": "f\"/kaggle/input/**/tabpfn-v2-{kind}.ckpt\",",
+        "line": 4
+      },
+      {
+        "cell_id": "beb1ef0a",
+        "cell_index": 16,
+        "excerpt": "s.m = TabPFNRegressor.create_default_for_version(",
+        "line": 77
+      },
+      {
+        "cell_id": "beb1ef0a",
+        "cell_index": 16,
+        "excerpt": "from tabpfn import TabPFNClassifier",
+        "line": 109
+      }
+    ],
+    "test_cohort_percentile_feature_normalization": [
+      {
+        "cell_id": "e2bc1db7",
+        "cell_index": 25,
+        "excerpt": "b[[\"CTCCOUNT\", \"SAECOUNT\", \"MHCOUNT\"]].rank(pct=True),",
+        "line": 212
+      }
+    ],
+    "trajectory_without_upper_day_filter": [
+      {
+        "cell_id": "0362c271",
+        "cell_index": 7,
+        "excerpt": "distance = d[day].abs() + 1000 * (d[day] > 0)  # a reading before day 0 always beats one after it",
+        "line": 54
+      }
+    ],
+    "weights_solved_from_public_scores": [
+      {
+        "cell_id": "189da519",
+        "cell_index": 32,
+        "excerpt": "# Weights solved offline from our own public scores, negative ones capped (sections 3 and 5). The rankings themselves are computed afresh below",
+        "line": 1
+      },
+      {
+        "cell_id": "189da519",
+        "cell_index": 32,
+        "excerpt": "WEIGHTS = {",
+        "line": 2
+      }
+    ]
+  },
+  "feature_engineering_audit": {
+    "feature_interpretability_and_clinical_semantics_note": "Several composite names imply clinical interpretation (liver, PR-negative, endocrine/chemo, visceral) beyond documented schema; other features are generic ratios or documented indices. No causal claims are made.",
+    "feature_sources": [
+      "Patient-level baseline/staging/demographics/therapy fields from train.csv/test.csv",
+      "Longitudinal visit tables VS, ECOG, ECG, QS1, QS2 summarised as trajectory statistics (first, last, min, max, mean, slope per 30 days, nearest baseline up to day 14, late >= day 56, late-minus-baseline, visit counts and distinct days)",
+      "PriorMED/PriorRAD/PriorSUR history counts, timing recency/fading, response/reason/setting indicators, and masked slot counts",
+      "Fixed derived clinical composites and ratios (pulse pressure, shock index, BSA, QTc,rata summaries, QoL principal composites, weight change)",
+      "Additional public-recipe tables: 155-column probit-like table, clinical trio views, domain-pair table, recency table, landmark-window table"
+    ],
+    "masked_variable_handling": {
+      "documented_fields_handled_compactly": [
+        "PriorMED PTMEDSET/PTMEDBRESP/PTMEDREAS/PTMEDNAM slots treated numerically/one-hot/count; docs define SET/BRESP/REAS semantics and mask end/BRESP/REAS when end>99; notebook includes blank-end ongoing/AER calculations.",
+        "PriorRAD uses RADIOSET/RADIOLOC numeric category counts; RADIOLOC labels are documented by competition (1 Lymph nodes, 2 Breast, 3 Brain, 4 Thorax, 5 Abdomen unobserved, 6 Other) though notebook does not name them in features.",
+        "PriorSUR SURGERYRESIDIS numeric 0/1/98/99 handled as counts; docs document these categories.",
+        "AEACNRIB 1/2 handled as opaque one-hot; SAE/CTC/MH/CM sparse slots treated as opaque counts."
+      ],
+      "inferred_mappings_observed_in_code": [
+        {
+          "evidence": "domain_features defines liver=flag(g('p_metaloc4')==1) and product engineering; probit_table sets liver=b.METALOC4",
+          "name": "METALOC4 treated as liver metastasis",
+          "status": "REJECTED — masked site identity must not be inferred"
+        },
+        {
+          "evidence": "p_bone_only uses p_metaloc2==1; p_visceral_n sums p_metaloc1/3/4/5",
+          "name": "METALOC2 treated as bone-only and METALOC1/3/4/5 as visceral count",
+          "status": "REJECTED — masked site identity must not be inferred"
+        },
+        {
+          "evidence": "domain_features prneg uses p_rec2==0; probit_table sets pr=b.RECSTATUS2 and p_er_or_pr_neg uses RECSTATUS3==0",
+          "name": "RECSTATUS2 / RECSTATUS3 treated as PR/ER receptor negatives",
+          "status": "REJECTED — masked receptor identity must not be inferred"
+        },
+        {
+          "evidence": "composites docstring states classes 1-4 long regimens (endocrine-like), 5-6 short (chemo-like); creates m_et_* and m_ch_* features",
+          "name": "PriorMED PTMEDNAM classes 1-4 treated as endocrine and 5-6 as chemotherapy",
+          "status": "REJECTED — masked treatment class identity must not be inferred"
+        }
+      ],
+      "inferred_masked_identities_detected": true,
+      "project_policy_verdict": "FAIL — notebook relies on inferred clinical identities for multiple masked variable categories, directly prohibited by project competition integrity and data governance; these cannot be copied into project code/features."
+    },
+    "saved_run_feature_counts": {
+      "domain_table_shape": [
+        1146,
+        94
+      ],
+      "menus": {
+        "CORE": 225,
+        "NOSCHED": 352,
+        "PP": 75,
+        "PPR": 79,
+        "PPRS": 99,
+        "TRIAL": 93
+      },
+      "usable_columns": 363,
+      "v1_table_shape": [
+        1146,
+        348
+      ],
+      "wide_feature_table_columns": 506,
+      "wide_table_shape": [
+        1146,
+        387
+      ]
+    },
+    "temporal_rules_observed": [
+      "trajectory uses all supplied nonmissing rows; distance heuristic prefers readings before day 0 over post-day-0 values; late is last row with day >=56; relies on data contract max day <=99.",
+      "by_day drops day < -365 or optionally clips old readings to -365; base is nearest reading <=14; recent is last reading >14.",
+      "landmark_table explicitly uses median windows (-45,14) and (56,99) and PriorMED rows with PTMEDSTARTDAY <=0.",
+      "Probit/domain/recency feature builders rely on supplied day columns being <=99.",
+      "Missingness: mixture of median fill, optional missingness indicators (Scaler flags >5% missing columns; Scaler used by many linear models), Filled median-fill wrapper without missingness signal (pair models), ProbitScale median fill + clipping, and rank-Gaussian empirical quantiles for >10-level columns."
+    ],
+    "training_only_preprocessing_violations": [
+      "domain_pair_table computes within-current-cohort percentile ranks for CTCCOUNT/SAECOUNT/MHCOUNT (b[['CTCCOUNT','SAECOUNT','MHCOUNT']].rank(pct=True)). When called on test rows, these feature values depend on the test cohort distribution rather than a fixed training reference, violating strict train-only feature transformation.",
+      "Inference-time rank normalization inside each study group and the live l26 solver recompute correlations/weights on the hidden test cohort rows; ranks are monotone within study for the final prediction but the correlation/weight step is transductive inference-time adaptation.",
+      "No outer fold/holdout preprocessing or feature selection; all medians, quantile bounds, rank-Gaussian reference arrays, usable-column selection, and model fits use the full 1,146 training rows."
+    ]
+  },
+  "input_data_access_and_boundary_audit": {
+    "competition_data_access_static": true,
+    "confirmation_partition_accessed_or_rescored_by_executor": false,
+    "data_contract_note": "The supplied competition data contract states all feature day values are <=99 inclusive; the aggregate raw-schema check confirms no >99 day values in the provided train split or six-row test placeholder. The Python code does not enforce <=99 inside every public blend feature builder (e.g., trajectory uses abs day without upper clipping), relying on that data contract; the secondary _inputs path explicitly filters visit days <=99.",
+    "external_assets_scope": "Only model weights/wheels listed above; no external patient cohort or labels.",
+    "frozen_974_development_partition_respected": false,
+    "hidden_test_data_accessed_by_executor": false,
+    "hidden_test_outcomes_labels_or_progress_fields_read_static": false,
+    "no_external_patient_data_detected": true,
+    "raw_aggregate_day_boundary_check": {
+      "all_feature_day_values_le_99": true,
+      "data_root": "data",
+      "day_columns_checked": 10,
+      "scope": "aggregate_only_train_and_supplied_test_placeholder",
+      "splits": {
+        "test": {
+          "columns": 293,
+          "patient_rows": 6,
+          "study_type_row_counts": {
+            "1": 3,
+            "2": 3
+          },
+          "tables": {
+            "ECG.ECGDAY": {
+              "maximum": 84.0,
+              "minimum": -10.0,
+              "nonmissing_day_values": 6,
+              "present": true,
+              "rows": 6,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            },
+            "ECOG.ECOGDAY": {
+              "maximum": 91.0,
+              "minimum": -3.0,
+              "nonmissing_day_values": 7,
+              "present": true,
+              "rows": 7,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            },
+            "PriorMED.PTMEDENDDAY": {
+              "maximum": 42.0,
+              "minimum": -420.0,
+              "nonmissing_day_values": 3,
+              "present": true,
+              "rows": 4,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 1
+            },
+            "PriorMED.PTMEDSTARTDAY": {
+              "maximum": -180.0,
+              "minimum": -900.0,
+              "nonmissing_day_values": 4,
+              "present": true,
+              "rows": 4,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 2
+            },
+            "PriorRAD.RADIOENDDAY": {
+              "maximum": 12.0,
+              "minimum": -500.0,
+              "nonmissing_day_values": 3,
+              "present": true,
+              "rows": 3,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 1
+            },
+            "PriorRAD.RADIOSTARTDAY": {
+              "maximum": -45.0,
+              "minimum": -540.5,
+              "nonmissing_day_values": 3,
+              "present": true,
+              "rows": 3,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 1
+            },
+            "PriorSUR.SURGERYDAY": {
+              "maximum": -90.0,
+              "minimum": -1500.0,
+              "nonmissing_day_values": 4,
+              "present": true,
+              "rows": 4,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 2
+            },
+            "QS1.QSDAY": {
+              "maximum": 91.0,
+              "minimum": 0.0,
+              "nonmissing_day_values": 6,
+              "present": true,
+              "rows": 6,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            },
+            "QS2.QSDAY": {
+              "maximum": 91.0,
+              "minimum": 0.0,
+              "nonmissing_day_values": 6,
+              "present": true,
+              "rows": 6,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            },
+            "VS.VSTESTDAY": {
+              "maximum": 98.0,
+              "minimum": -7.0,
+              "nonmissing_day_values": 8,
+              "present": true,
+              "rows": 8,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            }
+          }
+        },
+        "train": {
+          "columns": 295,
+          "patient_rows": 1146,
+          "study_type_row_counts": {
+            "2": 1146
+          },
+          "tables": {
+            "ECG.ECGDAY": {
+              "maximum": 99.0,
+              "minimum": -236.0,
+              "nonmissing_day_values": 2324,
+              "present": true,
+              "rows": 2324,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            },
+            "ECOG.ECOGDAY": {
+              "maximum": 99.0,
+              "minimum": 0.0,
+              "nonmissing_day_values": 4311,
+              "present": true,
+              "rows": 4311,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            },
+            "PriorMED.PTMEDENDDAY": {
+              "maximum": 78.0,
+              "minimum": -13078.0,
+              "nonmissing_day_values": 1126,
+              "present": true,
+              "rows": 1180,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 885
+            },
+            "PriorMED.PTMEDSTARTDAY": {
+              "maximum": -20.0,
+              "minimum": -13078.0,
+              "nonmissing_day_values": 1155,
+              "present": true,
+              "rows": 1180,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 1108
+            },
+            "PriorRAD.RADIOENDDAY": {
+              "maximum": 41.0,
+              "minimum": -14534.5,
+              "nonmissing_day_values": 694,
+              "present": true,
+              "rows": 738,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 591
+            },
+            "PriorRAD.RADIOSTARTDAY": {
+              "maximum": 8.0,
+              "minimum": -14534.5,
+              "nonmissing_day_values": 713,
+              "present": true,
+              "rows": 738,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 610
+            },
+            "PriorSUR.SURGERYDAY": {
+              "maximum": -5.0,
+              "minimum": -16574.0,
+              "nonmissing_day_values": 903,
+              "present": true,
+              "rows": 909,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 744
+            },
+            "QS1.QSDAY": {
+              "maximum": 99.0,
+              "minimum": -21.0,
+              "nonmissing_day_values": 1336,
+              "present": true,
+              "rows": 1336,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            },
+            "QS2.QSDAY": {
+              "maximum": 99.0,
+              "minimum": -35.0,
+              "nonmissing_day_values": 1335,
+              "present": true,
+              "rows": 1335,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            },
+            "VS.VSTESTDAY": {
+              "maximum": 99.0,
+              "minimum": -75.0,
+              "nonmissing_day_values": 4632,
+              "present": true,
+              "rows": 4632,
+              "values_gt_99": 0,
+              "values_lt_minus_365": 0
+            }
+          }
+        }
+      },
+      "test_placeholder_not_representative_of_target_population": true
+    },
+    "reads_train_and_test_patient_tables_and_eight_supplementary_tables": true,
+    "student_test_routing_metadata_usage": "STUDYTYPE used only to partition test rows into trial/registry branches at prediction time; per-study blend weights are public-leaderboard-derived and therefore not adopted.",
+    "temporal_landmark_usage": "T=PROGRESSDAY is used directly for Cox-style objectives and as T-99 elapsed landmark time for XGBAFT/SurvivalPFN and interval-hazard boundaries; no feature retiming or fabricated measurements observed.",
+    "test_outcome_fields_required": false,
+    "test_six_row_placeholder_used_for_population_estimation": false,
+    "train_outcome_usage": "PROGRESSDAY and PROGRESS used only as training targets for model fitting and internal bagging folds; never as test predictors.",
+    "uses_full_training_population_saved_run": 1146
+  },
+  "limitations": [
+    "Static inspection only; the third-party notebook was not executed, imported, or tested at runtime by the Executor.",
+    "No model checkpoints, wheels or attachments were downloaded, inspected, unpickled or executed; license analysis is based on notebook text and prior project records, not legal advice.",
+    "Saved outputs in the notebook JSON are prior third-party execution artifacts (including a 6-row placeholder test run) and are not validation evidence or target population estimates.",
+    "No hidden test or confirmation partition data was accessed; no model performance was recomputed or verified; the notebook's public leaderboard claims (e.g., 0.72/0.73 references and embedded historical scores) are contextual only and never used as an oracle.",
+    "Static code inspection cannot prove absence of all runtime behaviors, library version differences, or untracked files; findings cover the pinned 171,873-byte notebook hash only.",
+    "Raw schema day check is aggregate-only over supplied tracked competition CSVs; test placeholder rows are synthetic fixtures and not representative.",
+    "This audit does not constitute M18 model research, model selection, candidate execution, or authorization for any future milestone."
+  ],
+  "method_hypothesis_register": [
+    {
+      "hypothesis": "Polynomial/RBF/additive kernel survival rankers with rank-Gaussian features and pairwise loss",
+      "notebook_basis": [
+        "KR",
+        "PolyPairs",
+        "ProbitEnsemble kernel members"
+      ],
+      "prior_project_evidence": "M16.2 tested polynomial-kernel Cox/ranking and matched linear controls with rank-Gaussian preprocessing: negative screening, no promotion. Other kernel families and pairwise/gap/spline/sparse rankers were not systematically implemented in M16.2.",
+      "status": "NOT_AUTHORIZED_NOT_EVALUATED; may only be independently reimplemented under a future milestone with frozen development protocol, no reuse of notebook code/weights/leaderboard data."
+    },
+    {
+      "hypothesis": "Ensemble of heterogeneous rankers via normal-score/rank averaging with internal bagging",
+      "notebook_basis": [
+        "ProbitEnsemble",
+        "PublicBlend",
+        "OldRankings"
+      ],
+      "prior_project_evidence": "M15 nested concordance stacking negative; M16.2 matched controls negative; generic bagging/rank blending tested in M9.1/M9.2/M9.3/M15 without passing routes.",
+      "status": "NOT_AUTHORIZED_NOT_EVALUATED; any new ensemble must avoid leaderboard-derived weights and tune only within training folds under locked routes."
+    },
+    {
+      "hypothesis": "Interval-horizon discrete hazard classification with weighted known-status training and bagging",
+      "notebook_basis": [
+        "IntervalHazard",
+        "BaggedHazard",
+        "ByDay"
+      ],
+      "prior_project_evidence": "M13 IPCW multi-horizon XGBoost and PWE XGBoost were negative screens; tree/catboost horizon membership not separately promoted. M16.2 martingale XGBoost negative.",
+      "status": "NOT_AUTHORIZED_NOT_EVALUATED; overlaps prior negative branches and requires clean independent specification and no masked-code semantic maps."
+    },
+    {
+      "hypothesis": "Conditional KM log-time imputation target and martingale-residual tree regression",
+      "notebook_basis": [
+        "tgt_logt",
+        "tgt_rank",
+        "tgt_rmst",
+        "tgt_mart",
+        "ETMart"
+      ],
+      "prior_project_evidence": "Accepted M8A/M8B pseudo-RMST framework uses KM jackknife RMST; M16.2 tested martingale-residual XGBoost (negative). Conditional KM log-time target not systematically tested.",
+      "status": "NOT_AUTHORIZED_NOT_EVALUATED."
+    },
+    {
+      "hypothesis": "Multi-view visit-table omission rank averaging (clean plus omitted VS/ECG/QS1/QS2)",
+      "notebook_basis": [
+        "_five_views",
+        "_Y",
+        "M"
+      ],
+      "prior_project_evidence": "M16.2 evaluated fixed five-view K03 inference exactly; negative screening with 60/60 unused-modality invariance checks.",
+      "status": "ALREADY_EVALUATED_NEGATIVE_M16_2; no adoption."
+    },
+    {
+      "hypothesis": "Foundation-model tabular survival/prediction recipes (SurvivalPFN/TabPFN v2)",
+      "notebook_basis": [
+        "SurvivalPFN",
+        "PFN",
+        "PFNC",
+        "SequentialPFN"
+      ],
+      "prior_project_evidence": "SurvivalPFN Apache-2.0 evaluated M8A negative standalone; TabPFN v2 is BLOCKED_PENDING_APPROVAL with no approved checkpoint/license; TabICLv2 BSD-3-Clause evaluated M8A/M8B-negative; TabPFN v2 not acquired/executed.",
+      "status": "BLOCKED_OR_ALREADY_EVALUATED; no execution/download authorized."
+    },
+    {
+      "hypothesis": "Study-specific routing/blending per STUDYTYPE",
+      "notebook_basis": [
+        "SHARES",
+        "groups=test.groupby('STUDYTYPE')",
+        "Trial registry branches"
+      ],
+      "prior_project_evidence": "STUDYTYPE is accepted routing-only metadata; official score averages per-study C-indices. M15/M15 prospective registry specialization was not triggered/prospective only; no production routing authorized. Public-leaderboard-derived weight tuning rejected.",
+      "status": "NOT_AUTHORIZED_NOT_EVALUATED; routing concept allowed only with predeclared validation; leaderboard-driven weights rejected."
+    }
+  ],
+  "milestone": "M18D",
+  "notebook_metadata": {
+    "cells_total": 42,
+    "cells_with_saved_outputs": 6,
+    "code_cells": 25,
+    "code_lines": 3035,
+    "executed_code_cells": 25,
+    "markdown_cells": 17,
+    "nbformat": 4,
+    "nbformat_minor": 5,
+    "saved_execution_metadata": {
+      "code_source_sha256_combined_utf8": "cd41abae2c92a70ee96a6543c9c6620dc8284e2565ff03c7fee6ea20f25bbb4c",
+      "kaggle_metadata": {
+        "accelerator": "none",
+        "dataSources": [
+          {
+            "sourceId": 176269,
+            "sourceType": "competition"
+          },
+          {
+            "sourceId": 24441768,
+            "sourceType": "datasetVersion"
+          },
+          {
+            "sourceId": 24499703,
+            "sourceType": "datasetVersion"
+          },
+          {
+            "sourceId": 617924,
+            "sourceType": "modelInstanceVersion"
+          }
+        ],
+        "isGpuEnabled": false,
+        "isInternetEnabled": false,
+        "language": "python",
+        "sourceType": "notebook"
+      },
+      "kernelspec": {
+        "display_name": "Python 3",
+        "language": "python",
+        "name": "python3"
+      },
+      "language_info": {
+        "codemirror_mode": {
+          "name": "ipython",
+          "version": 3
+        },
+        "file_extension": ".py",
+        "mimetype": "text/x-python",
+        "name": "python",
+        "nbconvert_exporter": "python",
+        "pygments_lexer": "ipython3",
+        "version": "3.13.18"
+      },
+      "papermill": {
+        "duration_seconds": 2605.482491,
+        "end_time": "2026-12-26T07:08:38.867933+00:00",
+        "environment_variables": {},
+        "exception": null,
+        "start_time": "2026-12-26T06:25:13.385442+00:00"
+      },
+      "saved_state_observation": "The notebook JSON contains execution counts and stored outputs from a prior third-party execution (papermill metadata), not from the Executor. It was not executed for this audit.",
+      "stored_outputs_are_not_validation_evidence": true
+    },
+    "saved_output_items": 6
+  },
+  "saved_execution_evidence": {
+    "contains_16_hex_identifier_like_token": false,
+    "contains_usubjid_token": false,
+    "note": "Saved outputs show 1,146 training rows and a 6-row placeholder test set (3 trial / 3 registry); they are not real hidden-test results and are not representative of any target population.",
+    "saved_output_cells": [
+      {
+        "cell_id": "be801e14",
+        "cell_index": 3,
+        "output_text": "1,146 training patients, 606 progressed; test patients by study type {1: 3, 2: 3}\n",
+        "output_text_length": 82
+      },
+      {
+        "cell_id": "04a473c6",
+        "cell_index": 8,
+        "output_text": "506 columns in 0.9 s, 363 usable; menus: {'CORE': 225, 'NOSCHED': 352, 'PP': 75, 'PPR': 79, 'PPRS': 99, 'TRIAL': 93}\n",
+        "output_text_length": 117
+      },
+      {
+        "cell_id": "6c93659e",
+        "cell_index": 14,
+        "output_text": "{'DOM': (1146, 94), 'V1': (1146, 348), 'WIDE': (1146, 387)}\n",
+        "output_text_length": 60
+      },
+      {
+        "cell_id": "36d9228c",
+        "cell_index": 35,
+        "output_text": "Verified submission.csv for 6 patients\n",
+        "output_text_length": 39
+      },
+      {
+        "cell_id": "baee6b79",
+        "cell_index": 37,
+        "output_text": "Starting panel\nStarting trio\nStarting cox\nStarting cox_opponents\nStarting pairs_balanced\nStarting by_year\nStarting pfn\nStarting probit\nStarting hazard\nStarting pair_cox\nStarting pair_trees\nStarting wide_days\nStarting few_days\nStarting more_days\nStarting few_pairs\nVerified submission.csv for 6 patients\nVerified submission.csv for 6 patients\n",
+        "output_text_length": 342
+      },
+      {
+        "cell_id": "5f048622",
+        "cell_index": 39,
+        "output_text": "block K: 6 members, 8 s\nblock W: 5 members, 9 s\nTabPFN member 1 complete\nTabPFN member 2 complete\nTabPFN member 3 complete\nTabPFN member 4 complete\nTabPFN member 5 complete\nTabPFN member 6 complete\nTabPFN member 7 complete\nTabPFN member 8 complete\nTabPFN member 9 complete\nstep_H L 3 0 0.000 0.000 0.000 0.0000 too few patients\nVerified submission.csv for 6 patients\nRegistry mean absolute shift in places 0.0\nVerified submission.csv for 6 patients\nFinal routes {'trial': 'trial mix (see step_H)', 'registry': 'registry mix'}\nVerified submission.csv for 6 patients\n",
+        "output_text_length": 565
+      }
+    ],
+    "saved_outputs_aggregate_only_for_placeholder_fixture": true
+  },
+  "schema_version": "m18d-public-notebook-static-methodology-audit-v1",
+  "source_integrity": {
+    "commit_exclusion_mechanism": "Third-party notebook left untracked and excluded from commit; repository .gitignore intentionally left byte-unchanged to preserve protected evidence hashes; local .git/info/exclude (untracked repository metadata) lists other/.",
+    "excluded_from_commit": true,
+    "expected_size_matches": true,
+    "filename": "day-99-a-second-opinion-beyond-0-73.ipynb",
+    "gitignore_entry_present": false,
+    "hash_discrepancy_reported": false,
+    "local_file_unmodified_by_executor": true,
+    "local_git_info_exclude_entry_present": true,
+    "local_path": "other/day-99-a-second-opinion-beyond-0-73.ipynb",
+    "matches_previously_recorded_hash": true,
+    "notebook_executed_by_executor": false,
+    "notebook_git_tracked": false,
+    "notebook_imported_or_copied_into_project_source": false,
+    "previously_recorded_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "previously_recorded_sources": [
+      "reports/m16_2_public_notebook_methodology_audit.json",
+      "AGENTS.md"
+    ],
+    "sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "size_bytes": 171873
+  },
+  "starting_checkpoint": "761da55e521b89e37c743328aa2056afaa84116e",
+  "static_inventory": {
+    "cell_summary": [
+      {
+        "cell_id": "e7735e3d",
+        "cell_index": 0,
+        "cell_type": "markdown",
+        "characters": 945,
+        "execution_count": null,
+        "first_markdown_line": "# Day 99 | Trial Consensus",
+        "lines": 7,
+        "output_count": 0
+      },
+      {
+        "cell_id": "e43ce2a6",
+        "cell_index": 1,
+        "cell_type": "code",
+        "characters": 844,
+        "execution_count": 1,
+        "lines": 28,
+        "output_count": 0
+      },
+      {
+        "cell_id": "bc79e526",
+        "cell_index": 2,
+        "cell_type": "markdown",
+        "characters": 16,
+        "execution_count": null,
+        "first_markdown_line": "## Input tables",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "be801e14",
+        "cell_index": 3,
+        "cell_type": "code",
+        "characters": 2005,
+        "execution_count": 2,
+        "lines": 50,
+        "output_count": 1
+      },
+      {
+        "cell_id": "dd6cd4a7",
+        "cell_index": 4,
+        "cell_type": "markdown",
+        "characters": 29,
+        "execution_count": null,
+        "first_markdown_line": "## Comparable survival pairs",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "2ce3a204",
+        "cell_index": 5,
+        "cell_type": "code",
+        "characters": 1349,
+        "execution_count": 3,
+        "lines": 36,
+        "output_count": 0
+      },
+      {
+        "cell_id": "b6ba9bc0",
+        "cell_index": 6,
+        "cell_type": "markdown",
+        "characters": 43,
+        "execution_count": null,
+        "first_markdown_line": "## Patient histories and changes by day 99",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "0362c271",
+        "cell_index": 7,
+        "cell_type": "code",
+        "characters": 10299,
+        "execution_count": 4,
+        "lines": 247,
+        "output_count": 0
+      },
+      {
+        "cell_id": "04a473c6",
+        "cell_index": 8,
+        "cell_type": "code",
+        "characters": 663,
+        "execution_count": 5,
+        "lines": 17,
+        "output_count": 1
+      },
+      {
+        "cell_id": "224a83ec",
+        "cell_index": 9,
+        "cell_type": "markdown",
+        "characters": 19,
+        "execution_count": null,
+        "first_markdown_line": "## Clinical models",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "83f9573d",
+        "cell_index": 10,
+        "cell_type": "code",
+        "characters": 5126,
+        "execution_count": 6,
+        "lines": 155,
+        "output_count": 0
+      },
+      {
+        "cell_id": "99fad3dd",
+        "cell_index": 11,
+        "cell_type": "code",
+        "characters": 848,
+        "execution_count": 7,
+        "lines": 26,
+        "output_count": 0
+      },
+      {
+        "cell_id": "036285f7",
+        "cell_index": 12,
+        "cell_type": "code",
+        "characters": 2123,
+        "execution_count": 8,
+        "lines": 49,
+        "output_count": 0
+      },
+      {
+        "cell_id": "25a61055",
+        "cell_index": 13,
+        "cell_type": "markdown",
+        "characters": 28,
+        "execution_count": null,
+        "first_markdown_line": "## Kernel models and TabPFN",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "6c93659e",
+        "cell_index": 14,
+        "cell_type": "code",
+        "characters": 5143,
+        "execution_count": 9,
+        "lines": 129,
+        "output_count": 1
+      },
+      {
+        "cell_id": "72bb49c0",
+        "cell_index": 15,
+        "cell_type": "code",
+        "characters": 5466,
+        "execution_count": 10,
+        "lines": 157,
+        "output_count": 0
+      },
+      {
+        "cell_id": "beb1ef0a",
+        "cell_index": 16,
+        "cell_type": "code",
+        "characters": 3968,
+        "execution_count": 11,
+        "lines": 128,
+        "output_count": 0
+      },
+      {
+        "cell_id": "a967b58a",
+        "cell_index": 17,
+        "cell_type": "code",
+        "characters": 3279,
+        "execution_count": 12,
+        "lines": 82,
+        "output_count": 0
+      },
+      {
+        "cell_id": "7cb1d740",
+        "cell_index": 18,
+        "cell_type": "markdown",
+        "characters": 40,
+        "execution_count": null,
+        "first_markdown_line": "## Fold assignments and pairwise models",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "6cd22dbe",
+        "cell_index": 19,
+        "cell_type": "code",
+        "characters": 679,
+        "execution_count": 13,
+        "lines": 12,
+        "output_count": 0
+      },
+      {
+        "cell_id": "9237c1c2",
+        "cell_index": 20,
+        "cell_type": "code",
+        "characters": 10769,
+        "execution_count": 14,
+        "lines": 217,
+        "output_count": 0
+      },
+      {
+        "cell_id": "1bcb3ab6",
+        "cell_index": 21,
+        "cell_type": "code",
+        "characters": 10806,
+        "execution_count": 15,
+        "lines": 310,
+        "output_count": 0
+      },
+      {
+        "cell_id": "e4d58060",
+        "cell_index": 22,
+        "cell_type": "markdown",
+        "characters": 42,
+        "execution_count": null,
+        "first_markdown_line": "## Ranking M and the omitted visit tables",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "aab30cd8",
+        "cell_index": 23,
+        "cell_type": "code",
+        "characters": 4126,
+        "execution_count": 16,
+        "lines": 112,
+        "output_count": 0
+      },
+      {
+        "cell_id": "11767b40",
+        "cell_index": 24,
+        "cell_type": "markdown",
+        "characters": 47,
+        "execution_count": null,
+        "first_markdown_line": "## Study-specific features and survival models",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "e2bc1db7",
+        "cell_index": 25,
+        "cell_type": "code",
+        "characters": 15474,
+        "execution_count": 17,
+        "lines": 384,
+        "output_count": 0
+      },
+      {
+        "cell_id": "b0522401",
+        "cell_index": 26,
+        "cell_type": "code",
+        "characters": 10193,
+        "execution_count": 18,
+        "lines": 266,
+        "output_count": 0
+      },
+      {
+        "cell_id": "dc4657b2",
+        "cell_index": 27,
+        "cell_type": "markdown",
+        "characters": 25,
+        "execution_count": null,
+        "first_markdown_line": "## The seven-model blend",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "04822762",
+        "cell_index": 28,
+        "cell_type": "code",
+        "characters": 7634,
+        "execution_count": 19,
+        "lines": 173,
+        "output_count": 0
+      },
+      {
+        "cell_id": "fba2e8ea",
+        "cell_index": 29,
+        "cell_type": "markdown",
+        "characters": 55,
+        "execution_count": null,
+        "first_markdown_line": "## Secondary rankings with sequential TabPFN inference",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "2dc57856",
+        "cell_index": 30,
+        "cell_type": "code",
+        "characters": 4642,
+        "execution_count": 20,
+        "lines": 99,
+        "output_count": 0
+      },
+      {
+        "cell_id": "b02e9c27",
+        "cell_index": 31,
+        "cell_type": "markdown",
+        "characters": 46,
+        "execution_count": null,
+        "first_markdown_line": "## Original coefficients and trial adjustment",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "189da519",
+        "cell_index": 32,
+        "cell_type": "code",
+        "characters": 568,
+        "execution_count": 21,
+        "lines": 24,
+        "output_count": 0
+      },
+      {
+        "cell_id": "b02c993c",
+        "cell_index": 33,
+        "cell_type": "code",
+        "characters": 11585,
+        "execution_count": 22,
+        "lines": 229,
+        "output_count": 0
+      },
+      {
+        "cell_id": "be7e9658",
+        "cell_index": 34,
+        "cell_type": "markdown",
+        "characters": 448,
+        "execution_count": null,
+        "first_markdown_line": "## Registry refinement and backup ranking",
+        "lines": 3,
+        "output_count": 0
+      },
+      {
+        "cell_id": "36d9228c",
+        "cell_index": 35,
+        "cell_type": "code",
+        "characters": 1866,
+        "execution_count": 23,
+        "lines": 48,
+        "output_count": 1
+      },
+      {
+        "cell_id": "6d8267d0",
+        "cell_index": 36,
+        "cell_type": "markdown",
+        "characters": 29,
+        "execution_count": null,
+        "first_markdown_line": "## Fit the seven-model blend",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "baee6b79",
+        "cell_index": 37,
+        "cell_type": "code",
+        "characters": 731,
+        "execution_count": 24,
+        "lines": 20,
+        "output_count": 1
+      },
+      {
+        "cell_id": "fbda3388",
+        "cell_index": 38,
+        "cell_type": "markdown",
+        "characters": 36,
+        "execution_count": null,
+        "first_markdown_line": "## Enhance each study independently",
+        "lines": 1,
+        "output_count": 0
+      },
+      {
+        "cell_id": "5f048622",
+        "cell_index": 39,
+        "cell_type": "code",
+        "characters": 1450,
+        "execution_count": 25,
+        "lines": 37,
+        "output_count": 1
+      },
+      {
+        "cell_id": "a6f9b0fe",
+        "cell_index": 40,
+        "cell_type": "markdown",
+        "characters": 3064,
+        "execution_count": null,
+        "first_markdown_line": "## Attribution",
+        "lines": 27,
+        "output_count": 0
+      },
+      {
+        "cell_id": "1904edd9",
+        "cell_index": 41,
+        "cell_type": "markdown",
+        "characters": 10246,
+        "execution_count": null,
+        "first_markdown_line": "<details><summary>Apache License 2.0</summary>",
+        "lines": 183,
+        "output_count": 0
+      }
+    ],
+    "cells_total": 42,
+    "cells_with_saved_outputs": 6,
+    "code_cells": 25,
+    "code_lines": 3035,
+    "executed_code_cells": 25,
+    "markdown_cells": 17,
+    "markdown_headings": [
+      {
+        "cell_id": "e7735e3d",
+        "cell_index": 0,
+        "heading": "# Day 99 | Trial Consensus"
+      },
+      {
+        "cell_id": "bc79e526",
+        "cell_index": 2,
+        "heading": "## Input tables"
+      },
+      {
+        "cell_id": "dd6cd4a7",
+        "cell_index": 4,
+        "heading": "## Comparable survival pairs"
+      },
+      {
+        "cell_id": "b6ba9bc0",
+        "cell_index": 6,
+        "heading": "## Patient histories and changes by day 99"
+      },
+      {
+        "cell_id": "224a83ec",
+        "cell_index": 9,
+        "heading": "## Clinical models"
+      },
+      {
+        "cell_id": "25a61055",
+        "cell_index": 13,
+        "heading": "## Kernel models and TabPFN"
+      },
+      {
+        "cell_id": "7cb1d740",
+        "cell_index": 18,
+        "heading": "## Fold assignments and pairwise models"
+      },
+      {
+        "cell_id": "e4d58060",
+        "cell_index": 22,
+        "heading": "## Ranking M and the omitted visit tables"
+      },
+      {
+        "cell_id": "11767b40",
+        "cell_index": 24,
+        "heading": "## Study-specific features and survival models"
+      },
+      {
+        "cell_id": "dc4657b2",
+        "cell_index": 27,
+        "heading": "## The seven-model blend"
+      },
+      {
+        "cell_id": "fba2e8ea",
+        "cell_index": 29,
+        "heading": "## Secondary rankings with sequential TabPFN inference"
+      },
+      {
+        "cell_id": "b02e9c27",
+        "cell_index": 31,
+        "heading": "## Original coefficients and trial adjustment"
+      },
+      {
+        "cell_id": "be7e9658",
+        "cell_index": 34,
+        "heading": "## Registry refinement and backup ranking"
+      },
+      {
+        "cell_id": "6d8267d0",
+        "cell_index": 36,
+        "heading": "## Fit the seven-model blend"
+      },
+      {
+        "cell_id": "fbda3388",
+        "cell_index": 38,
+        "heading": "## Enhance each study independently"
+      },
+      {
+        "cell_id": "a6f9b0fe",
+        "cell_index": 40,
+        "heading": "## Attribution"
+      },
+      {
+        "cell_id": "1904edd9",
+        "cell_index": 41,
+        "heading": "<details><summary>Apache License 2.0</summary>"
+      }
+    ],
+    "saved_output_items": 6
+  },
+  "static_only_no_execution": true,
+  "status": "STATIC_AUDIT_COMPLETE_REFERENCE_ONLY_NOT_ADOPTED",
+  "submission_contract_and_runtime_failure_audit": {
+    "does_not_print_patient_ids_in_saved_outputs": true,
+    "dynamic_cohort_size_support_static": true,
+    "expected_columns": [
+      "USUBJID",
+      "prediction"
+    ],
+    "failure_handling_and_fallback": {
+      "broad_try_except_handlers_present": true,
+      "fail_closed": false,
+      "fallback_routes_observed": [
+        "Cells 37/39 wrap seven-model fit, secondary ranking fit, and per-study enhancement in broad try/except and call issue() then continue.",
+        "Always writes a first backup Cox prediction before advanced fit; if advanced models fail, backup Cox or seven-model blend remains exported.",
+        "l26_apply catches all exceptions and falls back to fixed weights or prior sent weights; status printed as route names."
+      ],
+      "risk": "A run can produce a valid submission.csv from a reduced/unreviewed model route despite advanced-model failure; markdown asks human to inspect warnings and Final routes."
+    },
+    "id_handling": "Reads sample_submission.csv and competition tables with dtype USUBJID=str; aligns predictions by exact sample ID mapping; checks uniqueness and set equality between sample and test IDs; writes UTF-8 CSV atomically via temp file + replace.",
+    "output_contract_verdict_static": "PASS_STATIC — exact header/ID/finiteness contract validation appears implemented; not executed by executor.",
+    "prediction_checks": "Requires finite numeric shape (n,), rejects constant predictions when n>1; final scores are rank01 or rank-based blends in (0,1].",
+    "submission_file_name": "submission.csv"
+  },
+  "validation_and_transduction_audit": {
+    "confirmation_partition_separated": false,
+    "frozen_development_partition_used": false,
+    "internal_cross_validation_present": true,
+    "internal_cv_role": [
+      "ProbitEnsemble fits 5-fold x 5-repeat (seed 2026) bag models plus a full-data model; stores OOF C-index values but does not use them to select weights or models.",
+      "BaggedHazard fits 5-fold x 5-repeat RepeatedStratifiedKFold (random_state 2026) bag models plus a full-data model; combines both.",
+      "make_folds stratifies on event and time quartile for internal bags only; not an outer evaluation protocol."
+    ],
+    "local_validation_metric_reported_for_audit_decision": false,
+    "local_validation_metrics_used_for_model_or_weight_selection": false,
+    "nested_cross_validation_for_model_selection": false,
+    "non_determinism_or_instability_risks": [
+      "Notebook uses randomness in bagging/model seeds but fixes many seeds; library/thread nondeterminism not audited.",
+      "Inference-time rank correlations and test-cohort composition affect trial weights and some features; predictions can change with batch composition/cohort size.",
+      "Broad exception handlers can silently substitute backup/fixed routes."
+    ],
+    "public_leaderboard_used_for_weights_or_derivation": true,
+    "test_cohort_transductive_transformations": [
+      "domain_pair_table percentile ranks of three count features within the current prediction group",
+      "rank01 rank normalization applied within each study group (monotone, metric-invariant for final score but batch-size dependent for blending)",
+      "l26_apply computes rank correlation matrix of candidate rankings on hidden trial rows, shrinks toward stored reference matrix, solves weights via Gaussian-process posterior conditioned on public scores and order constraints",
+      "SequentialPFN predicts all test rows in one batch then subsets ranks by study rows"
+    ],
+    "test_ids_used_only_for_alignment_and_table_subsetting": true,
+    "test_labels_used": false,
+    "test_studytype_as_predictor_column": false,
+    "validation_verdict": "FAIL for project research adoption: no frozen 974-patient development evaluation, no confirmation isolation, no nested selection, full 1,146 training refit in saved run, and test-cohort/leaderboard-driven adaptation."
+  }
+}
