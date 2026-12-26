@@ -1,0 +1,2811 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_fold_checks_passed": true,
+  "config_sha256": "cacde515eed9012fef18b4c4e7d9804b5f2a8b84f4d17b2b3000ab09c66853ab",
+  "date": "2026-12-27",
+  "fold_count": 15,
+  "inner_fold_score_distribution_alignment": {
+    "note": "Inner-fold mean ranges describe cross-fitted training-reference ECDF score alignment across inner folds; pairs never compare different inner models.",
+    "per_component_inner_fold_mean_overall_max": {
+      "component_a_aft_ecog": 0.5463776171947379,
+      "component_b_xgbcox_ecog": 0.5445099129145822,
+      "component_c_rank_transfer": 0.5314104891840017
+    },
+    "per_component_inner_fold_mean_overall_min": {
+      "component_a_aft_ecog": 0.45484471369658047,
+      "component_b_xgbcox_ecog": 0.44775008211379147,
+      "component_c_rank_transfer": 0.4531075508193132
+    },
+    "per_component_inner_fold_mean_range_across_folds": {
+      "component_a_aft_ecog": {
+        "max": 0.0915329034981574,
+        "mean": 0.0393455659775135,
+        "min": 0.011638361418325527
+      },
+      "component_b_xgbcox_ecog": {
+        "max": 0.0967598308007907,
+        "mean": 0.04058095649716991,
+        "min": 0.015283133063317633
+      },
+      "component_c_rank_transfer": {
+        "max": 0.06601788923997909,
+        "mean": 0.032368643622397775,
+        "min": 0.009089971624451132
+      }
+    }
+  },
+  "inner_model_fit_count_total": 135,
+  "limitations": [
+    "Repeated development folds are dependent and not independent confirmation; cross-fitting addresses in-sample offset exposure only."
+  ],
+  "m15_evidence_verification": {
+    "all_available_parity_exact": true,
+    "component_matrix_max_abs_diff_vs_stored_m15": 0.0,
+    "m15_reference_artifact_root": "artifacts/m15/m15-fc43c2cc4171c30a",
+    "repeat_2027_folds_verified": 5,
+    "reuse_decision": "Authoritative M15 cross-fitting code path reused; stored M15 repeat-2027 nested inner cross-fit checkpoints verified by checksum, config/split identity, component order and exact component-score parity (max abs diff declared). New deterministic computation was performed for all 15 folds to keep uniform provenance; M15 evidence independently confirms exact parity.",
+    "tolerance": 1e-09
+  },
+  "milestone": "M19",
+  "nested_crossfit_design": {
+    "components_refit_per_inner_fold": 3,
+    "confirmation_ids_excluded": true,
+    "equal_inner_fold_mean_loss_weighting": true,
+    "exactly_one_crossfitted_vector_per_outer_training_patient": true,
+    "inner_folds_per_outer_fold": 3,
+    "inner_preprocessing_and_ecdf_references_training_only": true,
+    "outer_folds": 15,
+    "outer_validation_outcome_or_covariate_used_in_training": false,
+    "pairs_restricted_within_inner_validation_folds": true,
+    "total_inner_component_model_fits": 135
+  },
+  "per_fold": [
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": true,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.006127782173029006,
+        "component_b_xgbcox_ecog": 0.02593692496613359,
+        "component_c_rank_transfer": 0.017495318556559947
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.011638361418325527,
+        "component_b_xgbcox_ecog": 0.04778458832296789,
+        "component_c_rank_transfer": 0.03231815247856523
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9871299871299871,
+        "mean": 0.5066125785336982,
+        "min": 0.002599090318388564,
+        "sd_ddof0": 0.2559236284448287,
+        "unique_count": 736
+      },
+      "inner_fold_assignment_counts": {
+        "0": 261,
+        "1": 257,
+        "2": 256
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "fa35cc985ace9415417e28a093fb7676c6f59c3ba62c922c334fe27258ef7bf4",
+            "component_b_xgbcox_ecog": "ab4e4ee580b55d2f310e764836373f1df655cf9274bd3876f82150a8438b094c",
+            "component_c_rank_transfer": "da3a1bd29fb894aee5c33b2504297e1e1c17d40c3bc27a42906d7ba7618a8098"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 145
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 513,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 513,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 85131,
+              "n_rows": 513,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 513,
+          "n_validation": 261,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 513,
+            "component_b_xgbcox_ecog": 513,
+            "component_c_rank_transfer": 513
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "13f5bcdbe3f03a1229d1417db6a367ca5a10f00edc8b7bb255748ff85fb23b8d",
+            "component_b_xgbcox_ecog": "547a442a8c7767a323f5ce060c7b32db67498445afb813a1069f8e78051f69af",
+            "component_c_rank_transfer": "c7e9d8d4a25294ac39133a379f30b52254b7339b389b4e5e34a3b404a8a32f2d"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 146
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 86036,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "9fca07c2481ea5f68fd72f8193f2335a1d97c14a12ae02408a9c24bab410e370",
+            "component_b_xgbcox_ecog": "4877523a424d23575a3acf13f4711475d1a8ec1a846d84061eccbf21af5b6a7c",
+            "component_c_rank_transfer": "058a310b41bd043acfea5d084d592ec6c831bd6905ff73c7c9db7c26179fd0b7"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 38,
+            "transfer_c": 147
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 518,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 518,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 87240,
+              "n_rows": 518,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 518,
+          "n_validation": 256,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 518,
+            "component_b_xgbcox_ecog": 518,
+            "component_c_rank_transfer": 518
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "all_checks_passed": true,
+        "available": true,
+        "checkpoint_sha256": "1a4222bf1aa168177578f4c230e36e1febd51a0a633a27771a38b44b53622dfd",
+        "component_matrix_max_abs_diff": 0.0,
+        "parity_tolerance": 1e-09,
+        "path": "artifacts/m15/m15-fc43c2cc4171c30a/inner_crossfit_2027_0.json",
+        "verified_exact": true
+      },
+      "outer_fold": 0,
+      "outer_train_ids_sha256": "e13acd8f06acd7b3f17ea8a1aea4bfccb6b11d6fd13054593a43a1979bc6fef0",
+      "outer_train_n": 774,
+      "repeat_seed": 2027,
+      "runtime_seconds": 2.0189123510499485,
+      "split_fingerprint": "e1d85c95b41efbbcc27c84d9d702928de7c47476f53534a6d863da1ba02b3342"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": true,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.018771613694675615,
+        "component_b_xgbcox_ecog": 0.033909691051223434,
+        "component_c_rank_transfer": 0.01084511574389957
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.02887499204559052,
+        "component_b_xgbcox_ecog": 0.052596959181987424,
+        "component_c_rank_transfer": 0.017814495034620903
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9903846153846154,
+        "mean": 0.5021325169625538,
+        "min": 0.004854368932038835,
+        "sd_ddof0": 0.257120632237727,
+        "unique_count": 741
+      },
+      "inner_fold_assignment_counts": {
+        "0": 263,
+        "1": 258,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "25304e74a91b37a9a7adff2e089affe95a9663b1b7e173b4fc5100a804005293",
+            "component_b_xgbcox_ecog": "f65d9c0b247dcad566393a7edd1efc8dd9c918b8479c9aad8418c08d36074647",
+            "component_c_rank_transfer": "8d11daf437ec6cc687d44a6f1bd84db5e8764d95fe4fe79c5b639b1fe88474db"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 148
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 515,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 515,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 85694,
+              "n_rows": 515,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 515,
+          "n_validation": 263,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 515,
+            "component_b_xgbcox_ecog": 515,
+            "component_c_rank_transfer": 515
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "96f76fb2a2060943b3f09160e596af830e9d1c36fb8d6ede080f47469c8e9b8f",
+            "component_b_xgbcox_ecog": "50738432c086923469ef648ed376910d463f53392cc433809c1b955e1457535a",
+            "component_c_rank_transfer": "2d7173ac6dfd13ac5f68d1acaa4c8acdb7e8c4cbc5ca3b8ef324a3e7809bdc02"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 147
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 520,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 520,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 87538,
+              "n_rows": 520,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 520,
+          "n_validation": 258,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 520,
+            "component_b_xgbcox_ecog": 520,
+            "component_c_rank_transfer": 520
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "4f528248f279b7f6521d3f1252a04487ad9c5738dac2f536931b46783fdbf8d9",
+            "component_b_xgbcox_ecog": "9577430680bda94b6e0536e845b98dd4069c70af5166189f7e036ce7f4e8eb99",
+            "component_c_rank_transfer": "1f182e3697572af0999abdf0567723ae416c41c00007ca45e9ddf917ab194f56"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 148
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 87782,
+              "n_rows": 521,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 521,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 521,
+            "component_b_xgbcox_ecog": 521,
+            "component_c_rank_transfer": 521
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "all_checks_passed": true,
+        "available": true,
+        "checkpoint_sha256": "5b5cb2ea91c3c22c37df49f6ab79b9ad33c5ba729cad790c5f104afdf4cb43a4",
+        "component_matrix_max_abs_diff": 0.0,
+        "parity_tolerance": 1e-09,
+        "path": "artifacts/m15/m15-fc43c2cc4171c30a/inner_crossfit_2027_1.json",
+        "verified_exact": true
+      },
+      "outer_fold": 1,
+      "outer_train_ids_sha256": "3c0b6bb0ff3642842d4ba13ef8a0f4bd8419b7fd88d14bccec57fd7a67bb6cfa",
+      "outer_train_n": 778,
+      "repeat_seed": 2027,
+      "runtime_seconds": 1.9385201680124737,
+      "split_fingerprint": "cff7b28abd7cdc07f36e252964f44264fd58408a91b3eb1cf39e2cbe007e8d4f"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": true,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.012286568968446598,
+        "component_b_xgbcox_ecog": 0.016261969223416994,
+        "component_c_rank_transfer": 0.010124629168383914
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.024536579578733342,
+        "component_b_xgbcox_ecog": 0.027485389116643832,
+        "component_c_rank_transfer": 0.018161185898207755
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9903100775193798,
+        "mean": 0.5046861138006172,
+        "min": 0.001937984496124031,
+        "sd_ddof0": 0.2575709241017025,
+        "unique_count": 741
+      },
+      "inner_fold_assignment_counts": {
+        "0": 264,
+        "1": 259,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "c8e91078af37a623184501230e4316328e794b8f1acc6aedacefedbb38f4df6e",
+            "component_b_xgbcox_ecog": "4c5b33a5f0b157bde856deccf702e37c647c3f739c76c495562ccffbeb6b8888",
+            "component_c_rank_transfer": "f7e858814bce9ccffae212675b9c13bba42512c167816b19005340e43f00472a"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 38,
+            "transfer_c": 147
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 516,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 516,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 17,
+              "n_pairs": 86565,
+              "n_rows": 516,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 516,
+          "n_validation": 264,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 516,
+            "component_b_xgbcox_ecog": 516,
+            "component_c_rank_transfer": 516
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "c24fe24ccc2e5ea9bcbd1661d89c25e926444210a254a1d2850dbda72b8ed971",
+            "component_b_xgbcox_ecog": "0384b930f1803f8cf4078c0187ff065d826ba6ffcb8bdd5bf7b8bd6686e2d681",
+            "component_c_rank_transfer": "e7cb00bf7cb49daf165671b9745f3f92fb20e5731c589c404ed4ea6288a0775a"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 147
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 87861,
+              "n_rows": 521,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 521,
+          "n_validation": 259,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 521,
+            "component_b_xgbcox_ecog": 521,
+            "component_c_rank_transfer": 521
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "a820f59c4fea51eba994553ef62b708ad901d8aa970dbef8364488677f2202ad",
+            "component_b_xgbcox_ecog": "09e1c0ee7d9aa6c0de7bd8e47b79fbafcb4f567d30f346276da49fccb774117a",
+            "component_c_rank_transfer": "48b1248b3f610221e81633ce00d62360fb40a776e98ccd3da38f131bd0a5c630"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 146
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 523,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 523,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 88079,
+              "n_rows": 523,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 523,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 523,
+            "component_b_xgbcox_ecog": 523,
+            "component_c_rank_transfer": 523
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "all_checks_passed": true,
+        "available": true,
+        "checkpoint_sha256": "8c757c455de8cd9c7ced78324be443cef3f1f656117ed65aec7b4a4f54ce5326",
+        "component_matrix_max_abs_diff": 0.0,
+        "parity_tolerance": 1e-09,
+        "path": "artifacts/m15/m15-fc43c2cc4171c30a/inner_crossfit_2027_2.json",
+        "verified_exact": true
+      },
+      "outer_fold": 2,
+      "outer_train_ids_sha256": "acc92166d45ee63f14af487cafecdca041e4069faee5e4f506afd95c5925d2a5",
+      "outer_train_n": 780,
+      "repeat_seed": 2027,
+      "runtime_seconds": 2.143967209965922,
+      "split_fingerprint": "d917d4eb569f57cfd919f1fedf3e701b8b7508cc5d685d43d2959101a3d2d5ec"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": true,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.022929931299224493,
+        "component_b_xgbcox_ecog": 0.009581477273701233,
+        "component_c_rank_transfer": 0.017704800947657973
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.039008849321318984,
+        "component_b_xgbcox_ecog": 0.015522795764078168,
+        "component_c_rank_transfer": 0.028767848744938596
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9904761904761905,
+        "mean": 0.5085064140005662,
+        "min": 0.0015964240102171135,
+        "sd_ddof0": 0.24579339068127337,
+        "unique_count": 752
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "afbecfcab84fec230fa8428599fd538d9ae0e7d2dfec79a4db1ae5a6e220ba1b",
+            "component_b_xgbcox_ecog": "31c66f3980bce8d121e96f4f42b910f6b531e4fd5696dfa5e562ab9a8a43b1fe",
+            "component_c_rank_transfer": "7d037e2909321e06436b93f626c5e174994cd67c8365ee308e22e85af4cf0460"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 147
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 86378,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 265,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "6c5b6bdbb12ae403468381b139f5e2bc62415db9620308fb25fda1ccd4447b4a",
+            "component_b_xgbcox_ecog": "ba087f86675baa5c7896e0247460a3f4d7048cd89dd5cfa667588a769fe422bb",
+            "component_c_rank_transfer": "a9a98533d70127737ec69a6e6be4de063aea8628a4ba52f4fa74492264bff82b"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 34,
+            "transfer_c": 146
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 87791,
+              "n_rows": 522,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 522,
+          "n_validation": 260,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 522,
+            "component_b_xgbcox_ecog": 522,
+            "component_c_rank_transfer": 522
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "df3c561529973ed4b4b2129facce5c5c21866e75056bcc5c0981e989045cc765",
+            "component_b_xgbcox_ecog": "1a71c206e4f7fcb07db1ac02612c61e776424354f375d0142d2ef5e6720ee137",
+            "component_c_rank_transfer": "da7ac14241f8bd009dcdd41d78ba74ea1734fd9416de474d2c17df30c1e34773"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 148
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 89072,
+              "n_rows": 525,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 525,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 525,
+            "component_b_xgbcox_ecog": 525,
+            "component_c_rank_transfer": 525
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "all_checks_passed": true,
+        "available": true,
+        "checkpoint_sha256": "92e0441186c1292fa56372ff08c5d12a19ab1e0f382c5407cf1aa427ba6d2004",
+        "component_matrix_max_abs_diff": 0.0,
+        "parity_tolerance": 1e-09,
+        "path": "artifacts/m15/m15-fc43c2cc4171c30a/inner_crossfit_2027_3.json",
+        "verified_exact": true
+      },
+      "outer_fold": 3,
+      "outer_train_ids_sha256": "ab63ac2c075ffcd8bfe5d961940499370ed962175fe1c609dbb9fdce1b6da022",
+      "outer_train_n": 782,
+      "repeat_seed": 2027,
+      "runtime_seconds": 2.0924663089681417,
+      "split_fingerprint": "f22a65b406ff2bb0dcbbaf749430c03dfd01cd0854319a07b5b3970c4edc291c"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": true,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.03088287602424128,
+        "component_b_xgbcox_ecog": 0.03854795939767014,
+        "component_c_rank_transfer": 0.03233214222502878
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.06084113707658084,
+        "component_b_xgbcox_ecog": 0.06324314113928708,
+        "component_c_rank_transfer": 0.056254484144595496
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9853128991060025,
+        "mean": 0.49944504912362037,
+        "min": 0.0012698412698412698,
+        "sd_ddof0": 0.25326499272480657,
+        "unique_count": 740
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "fa786c3daddc1bb9295db162ce2654aa11c597a4884c953a39d4559b6e9aaa44",
+            "component_b_xgbcox_ecog": "cbcfefb37bfb3881068b15e604518080b477ad5629646670704f9e39fc801a0c",
+            "component_c_rank_transfer": "3524ef67f1a753adeaae7d004b0b5322d9b9b26ffcea065752769adafa124002"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 148
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 86400,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 265,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "f8faa905abe63ff1b59676477a9dd38b1acb78c501d20a9bd62607deb65aa021",
+            "component_b_xgbcox_ecog": "5550f1617e517704d1a32f02f6780927f73a123417c3215edf743d21af92e143",
+            "component_c_rank_transfer": "5640718c1b3948f7b511201afad0c6f8de990c73af4b1c3a3acff524c5781209"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 38,
+            "transfer_c": 148
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 87991,
+              "n_rows": 522,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 522,
+          "n_validation": 260,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 522,
+            "component_b_xgbcox_ecog": 522,
+            "component_c_rank_transfer": 522
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "85a348603d1d9ca411dfdce4d718f8bf5529e3c64e5aee3a333e0e054ecff578",
+            "component_b_xgbcox_ecog": "06e4894d6b2bf522519fb5bcefbfbff85aabcb7baf2b3053f86a35083b5a2a91",
+            "component_c_rank_transfer": "7669444739c81694f3f83af4a82dfba77fa0d663f6d3ce4e6cb817903f3f3da8"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 147
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 89086,
+              "n_rows": 525,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 525,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 525,
+            "component_b_xgbcox_ecog": 525,
+            "component_c_rank_transfer": 525
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "all_checks_passed": true,
+        "available": true,
+        "checkpoint_sha256": "3ef3a7185cf15b680a409a5af671d65899e784b1079e58bef75b6dcd3eaa65dd",
+        "component_matrix_max_abs_diff": 0.0,
+        "parity_tolerance": 1e-09,
+        "path": "artifacts/m15/m15-fc43c2cc4171c30a/inner_crossfit_2027_4.json",
+        "verified_exact": true
+      },
+      "outer_fold": 4,
+      "outer_train_ids_sha256": "80a651da437b106ca2a6b38dfc8eea64915377eb04f3747bdd0323f8cb7e0053",
+      "outer_train_n": 782,
+      "repeat_seed": 2027,
+      "runtime_seconds": 2.10746161499992,
+      "split_fingerprint": "35d685484f3995c8afaece24ef7f1d8d97b188e92a0b7d0df55d5ee6ef1bb3b1"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.02511325536768716,
+        "component_b_xgbcox_ecog": 0.02757804038608458,
+        "component_c_rank_transfer": 0.018205363837718203
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.04869306305772825,
+        "component_b_xgbcox_ecog": 0.04190601058551058,
+        "component_c_rank_transfer": 0.03205498509631677
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9858429858429859,
+        "mean": 0.5094020523157373,
+        "min": 0.0025789813023855577,
+        "sd_ddof0": 0.2552236164656773,
+        "unique_count": 733
+      },
+      "inner_fold_assignment_counts": {
+        "0": 261,
+        "1": 257,
+        "2": 256
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "0fc534f8b5de7e040ca47e824e3ffcb2cec63946921798c7d46fcc1d75d8c24e",
+            "component_b_xgbcox_ecog": "4fb05aa01d66ab0b0d2ccce6051c369115e603fbddfe81860683e712087ef4a0",
+            "component_c_rank_transfer": "c0b221f17a6203bc581fcd84f27188540e2b79bf518260b7bd0a8de3d155d8dd"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 147
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 513,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 513,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 85185,
+              "n_rows": 513,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 513,
+          "n_validation": 261,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 513,
+            "component_b_xgbcox_ecog": 513,
+            "component_c_rank_transfer": 513
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "13669de2ebafe0e5ea968fffbc00b5b7e9fbf04017e0c22603c68b3a3cca00ca",
+            "component_b_xgbcox_ecog": "ec79805354dabd70818f208936b61fa7fec3b595ac42f4bff55e227083fe5a5f",
+            "component_c_rank_transfer": "91937dae58a809c55524731e9fbccd75703af33d232f4f5e73540ffd34f21ca0"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 147
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 86254,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "10c4b4267b55271b267d61c47e4fcef61ec673115b76cdb4c12a648c427fc4ef",
+            "component_b_xgbcox_ecog": "7ebec09b1844a17d46891e810cbd0e22c1814fc231484cc846a044fc1a05d856",
+            "component_c_rank_transfer": "de7ff8c8f275c9eefb3a36a3fc09f6e3e8eb7a78402a502c017f953df8c2eacf"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 145
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 518,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 518,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 86670,
+              "n_rows": 518,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 518,
+          "n_validation": 256,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 518,
+            "component_b_xgbcox_ecog": 518,
+            "component_c_rank_transfer": 518
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 0,
+      "outer_train_ids_sha256": "d0a441e3084fae327cc025343383464ba0552b387471c5072c5fc83223c68bf2",
+      "outer_train_n": 774,
+      "repeat_seed": 2028,
+      "runtime_seconds": 2.0663463509990834,
+      "split_fingerprint": "fb590502a9c70ae1d143d533440cf3781e783a2a1c6019d92e856021e2db6b54"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.03451585979177274,
+        "component_b_xgbcox_ecog": 0.03347162011197191,
+        "component_c_rank_transfer": 0.005338449564876668
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.05480442149074061,
+        "component_b_xgbcox_ecog": 0.0548101637872801,
+        "component_c_rank_transfer": 0.009089971624451132
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9993602047344851,
+        "mean": 0.5012495857144141,
+        "min": 0.0038387715930902114,
+        "sd_ddof0": 0.26194205445346275,
+        "unique_count": 724
+      },
+      "inner_fold_assignment_counts": {
+        "0": 263,
+        "1": 258,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "4ce1f84aa9e819f77b325eaeef9b610b840fe05b229f47c5dd008c7c893a25b1",
+            "component_b_xgbcox_ecog": "e41c3367332a0fddcaab78c27164ff9a3bea25609173abf84303fd4cbe2f7bbf",
+            "component_c_rank_transfer": "b4c9fe39f99f359327880f0c10bd7ecebc709b56a033c76a1c36c65c1eed824a"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 147
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 515,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 515,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 85790,
+              "n_rows": 515,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 515,
+          "n_validation": 263,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 515,
+            "component_b_xgbcox_ecog": 515,
+            "component_c_rank_transfer": 515
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "679add15a906c73c05f9997e8aa0214a84fef5dc32cfb5fc38c66beabaeacfb0",
+            "component_b_xgbcox_ecog": "b1f142358b8c088b0561847f537ec49b221e075ea1da31ab01d4a40ee12647eb",
+            "component_c_rank_transfer": "ddf8e76febb19b5dc49f290d9cda1b3875640ad94fd26e94f94d7fb8b899104f"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 147
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 520,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 520,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 87675,
+              "n_rows": 520,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 520,
+          "n_validation": 258,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 520,
+            "component_b_xgbcox_ecog": 520,
+            "component_c_rank_transfer": 520
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "4739bebc9ab6d1b7b74a313b3c053e6c618e84f70bdb3a6bb98ed52fed0e0117",
+            "component_b_xgbcox_ecog": "33b3b3e98d28ce8e075eb12ece44318a601903e5d556ec00dd0f98f88550c08d",
+            "component_c_rank_transfer": "096a3eb0ca0566436a520cbad477a55b391bcfb667bb4133b3240242464f7b45"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 146
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 87135,
+              "n_rows": 521,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 521,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 521,
+            "component_b_xgbcox_ecog": 521,
+            "component_c_rank_transfer": 521
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 1,
+      "outer_train_ids_sha256": "73f44453a2a2e85d9067e623545e9a1e78b9e7cf9100be20517691bfb536cc4b",
+      "outer_train_n": 778,
+      "repeat_seed": 2028,
+      "runtime_seconds": 2.0632433550199494,
+      "split_fingerprint": "b7d4eebbb0028388da1274431a27006881d478e87ae6f9b87aa726e242bbbfa3"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.009253183307999069,
+        "component_b_xgbcox_ecog": 0.009080809455614958,
+        "component_c_rank_transfer": 0.006283333780665812
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.016855321997829742,
+        "component_b_xgbcox_ecog": 0.015283133063317633,
+        "component_c_rank_transfer": 0.011041613437218878
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9878438899552142,
+        "mean": 0.4975073767844849,
+        "min": 0.001599488163787588,
+        "sd_ddof0": 0.26150339275370643,
+        "unique_count": 747
+      },
+      "inner_fold_assignment_counts": {
+        "0": 264,
+        "1": 259,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "b071a0dbe9344660796edf210d287686b7023dce4025b9a7a5e52a8bd21096c3",
+            "component_b_xgbcox_ecog": "c6398f84e194457b58228f5e7da79da5dcc8c91eab1c00992af4bd9fcd44caf6",
+            "component_c_rank_transfer": "7c9a6fb23aabcf8b089f5c0ef5b27b3929d95ec563549479968a8887f7f36e40"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 148
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 516,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 516,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 86064,
+              "n_rows": 516,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 516,
+          "n_validation": 264,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 516,
+            "component_b_xgbcox_ecog": 516,
+            "component_c_rank_transfer": 516
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "2f0c73d98894bb2899e5acd380b9f76d558dfad10216871547627f79cdc54df2",
+            "component_b_xgbcox_ecog": "8fe397837f6fe64bd52cae3c6bb8da50b3af4a1a66f0ede319607a2998710eef",
+            "component_c_rank_transfer": "885eca3fc0018a34fb1d0ce8323d118026b2c97817910b6372f9313573d9e5f2"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 35,
+            "transfer_c": 146
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 87360,
+              "n_rows": 521,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 521,
+          "n_validation": 259,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 521,
+            "component_b_xgbcox_ecog": 521,
+            "component_c_rank_transfer": 521
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "8c58abcafce7299a69feaa566248d4d9ed8082ea8e88eaf31469f9775fd15964",
+            "component_b_xgbcox_ecog": "eb2dbd5aadd0cd38cb6a2fc75fc5054ac46f38a3a73d178dd0e44ec06bb2de3f",
+            "component_c_rank_transfer": "c7c917bfa365564ec957230fc04d907c65a297cdac6909b011ce600f6d616315"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 148
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 523,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 523,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 88320,
+              "n_rows": 523,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 523,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 523,
+            "component_b_xgbcox_ecog": 523,
+            "component_c_rank_transfer": 523
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 2,
+      "outer_train_ids_sha256": "e20e32e420513e0f846130fa928a82a1a682b1e82459e6435d3521d7d81a5b1f",
+      "outer_train_n": 780,
+      "repeat_seed": 2028,
+      "runtime_seconds": 2.056147153954953,
+      "split_fingerprint": "62bc9b12531464647a2e0f3ce73b8c7eff0d61ce1d126ca6a792fcce5f600ee3"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.024525236474190526,
+        "component_b_xgbcox_ecog": 0.025750479545304406,
+        "component_c_rank_transfer": 0.018492488336456447
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.04502958343592994,
+        "component_b_xgbcox_ecog": 0.03896750416549277,
+        "component_c_rank_transfer": 0.028554772101194448
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9877498388136686,
+        "mean": 0.49799499409056336,
+        "min": 0.0006447453255963894,
+        "sd_ddof0": 0.26244244876094813,
+        "unique_count": 741
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "5bc989e3465392141adb6683a9cd93e09533ad3cdeddddb6a0707616d7090200",
+            "component_b_xgbcox_ecog": "6ecac0a52e0093194edc0ecdcf92394dba813e6ddb1cf4a217bcd15154334712",
+            "component_c_rank_transfer": "ac64e147d9a50b1c7fba127f0dc46070ad11daa12dd3a69c6ca41b098d4638e9"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 146
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 86962,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 265,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "f0ee3c0837f1a1fa777f8b015b1effa9ccef75314a2784e815862efbd241a943",
+            "component_b_xgbcox_ecog": "245a26b7c8139fec9b8e8e4361adbb587d9b71853ac011eba59a18f10f4f410a",
+            "component_c_rank_transfer": "0c37b8c70aa9281420e01a37fad3437e4683d4e8b6d6e82c169015e460046399"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 148
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 88030,
+              "n_rows": 522,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 522,
+          "n_validation": 260,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 522,
+            "component_b_xgbcox_ecog": 522,
+            "component_c_rank_transfer": 522
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "2a5dc7a669618a59808fd301a9c7880f8a3c6841076c7e7ee45ee1b25054998c",
+            "component_b_xgbcox_ecog": "dbff795f292822ad2f370c18d725e34a69dd16721adce97a01b6a21aa4a9da1e",
+            "component_c_rank_transfer": "70e4b3fe2711d040c5f8cfc371055783c16612c4504ac11cb4db01a7959c5582"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 38,
+            "transfer_c": 149
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 89238,
+              "n_rows": 525,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 525,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 525,
+            "component_b_xgbcox_ecog": 525,
+            "component_c_rank_transfer": 525
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 3,
+      "outer_train_ids_sha256": "e45a060c377c5fd229d7a9a30223803c351840ff449490da5537e4ab450b41ff",
+      "outer_train_n": 782,
+      "repeat_seed": 2028,
+      "runtime_seconds": 2.2258010850055143,
+      "split_fingerprint": "c855b2b150bca848ec1b9adc86c5cf4d12347942d6f3fec32d0dae26df46ae9b"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.010747271044991291,
+        "component_b_xgbcox_ecog": 0.015250657927734945,
+        "component_c_rank_transfer": 0.016413737810320517
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.020531809033043913,
+        "component_b_xgbcox_ecog": 0.02322540781965915,
+        "component_c_rank_transfer": 0.027521707462
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9846743295019157,
+        "mean": 0.4994661595267957,
+        "min": 0.0025542784163473816,
+        "sd_ddof0": 0.26009791271557053,
+        "unique_count": 735
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "6c8cd41e6517d12aa754823f44244a2dd83a4a247fe8a0b2e5996d471e82d071",
+            "component_b_xgbcox_ecog": "237b7957f1070bf5dfea44569cc0a5f3e5a7456550c2a7753921090f4271bc3e",
+            "component_c_rank_transfer": "2a23adf8648f9c143d5f56eb31f14afaf73827e1e26b13329fa3e01c06391bbc"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 148
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 86591,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 265,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "103d0496f9b93ca3a17f766ee773f48aa80a42aab293ee65952b5af8669ef578",
+            "component_b_xgbcox_ecog": "03a2b9ea0a8e7ca46eb965f3cf8a392749b1cc5e6caaf1b6525d0b9fd03ba49a",
+            "component_c_rank_transfer": "c6ebfc411c02e358b9aa1c1707034ed2668ac2139dfaa3f8a3a3ab9727ad282d"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 35,
+            "transfer_c": 145
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 88428,
+              "n_rows": 522,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 522,
+          "n_validation": 260,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 522,
+            "component_b_xgbcox_ecog": 522,
+            "component_c_rank_transfer": 522
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "05e20fdd2d3a4e8e3dceeeb4bfd7f3ae3ab41869c283b51688b5e67a4a48e32c",
+            "component_b_xgbcox_ecog": "8efbd1979dd4b0d6db4dce155d2ed2447ac49745106e2c44e7a8fe6600cf2987",
+            "component_c_rank_transfer": "0955d4aa9b31b261fde8b4863b30c5e09bd4b8fbf4223a3df29ad80a6c517a47"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 147
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 88976,
+              "n_rows": 525,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 525,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 525,
+            "component_b_xgbcox_ecog": 525,
+            "component_c_rank_transfer": 525
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 4,
+      "outer_train_ids_sha256": "76cf4aa7ecfdfe6f6205908a27b23b051716791de52d5be6f551a8ef6e06254c",
+      "outer_train_n": 782,
+      "repeat_seed": 2028,
+      "runtime_seconds": 2.076502861978952,
+      "split_fingerprint": "18acbe8d30dcfb2428e2d0617222b3def51aaa9326404625502456388f72a8f4"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.01912682567948598,
+        "component_b_xgbcox_ecog": 0.009403596491757704,
+        "component_c_rank_transfer": 0.009840892010138158
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.029800210581516162,
+        "component_b_xgbcox_ecog": 0.018680791516875517,
+        "component_c_rank_transfer": 0.016179380980702873
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9902534113060429,
+        "mean": 0.5031204576338854,
+        "min": 0.0035737491877842753,
+        "sd_ddof0": 0.25493744276159497,
+        "unique_count": 734
+      },
+      "inner_fold_assignment_counts": {
+        "0": 261,
+        "1": 257,
+        "2": 256
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "747f2293f3d67a552cd039ea5b0f99eddb8ba76c959a8cc4549045e4f2fc830f",
+            "component_b_xgbcox_ecog": "a6259c1f2e7ec3f76e25891391803c0689845ee2ee48e480e0595993f3d6d25a",
+            "component_c_rank_transfer": "a1248d05a7fb5bd4b4c976fb9d1b5e60e3fef1d0ae8fb73955714f7512957949"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 35,
+            "transfer_c": 145
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 513,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 513,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 85563,
+              "n_rows": 513,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 513,
+          "n_validation": 261,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 513,
+            "component_b_xgbcox_ecog": 513,
+            "component_c_rank_transfer": 513
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "5a7c4d3eef45d5a1212306c8188f4bfe0cce7a81292e50cb712699e9e02b994b",
+            "component_b_xgbcox_ecog": "904e4c4ece70982c1dc30d0e158ea3286a10c03a8d868d7f54c597cc651e6e5f",
+            "component_c_rank_transfer": "13af7d8b85569dfac06f67553f9df2d92a7813abe105fdb08811eff10ed4e61d"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 146
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 14,
+              "n_pairs": 86354,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "1c31d1c00181189405ed22c7e1d3dcb54b76ca7429a5fb7b56faf1dd5acc943f",
+            "component_b_xgbcox_ecog": "911a9e5555581cc59bafafd97676568b648f865885939b2269fd569ba82f775e",
+            "component_c_rank_transfer": "9b8bf529221fc7677bbdf87e70482cb37252647a78dbd0078e9dfa1e20546bcf"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 148
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 518,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 518,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 86638,
+              "n_rows": 518,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 518,
+          "n_validation": 256,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 518,
+            "component_b_xgbcox_ecog": 518,
+            "component_c_rank_transfer": 518
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 0,
+      "outer_train_ids_sha256": "00a2d700c944f581736eee51be409d3ddbc364f5d24d372b069e2dc6a564e6b6",
+      "outer_train_n": 774,
+      "repeat_seed": 2029,
+      "runtime_seconds": 2.102625213970896,
+      "split_fingerprint": "4814c9c6e890bc68c64426a74840bee1dfe358edcdbe23ee62f172a5142f5f4c"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.02548336944739088,
+        "component_b_xgbcox_ecog": 0.029468535901631454,
+        "component_c_rank_transfer": 0.02425875832255131
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.041438387262074106,
+        "component_b_xgbcox_ecog": 0.0453274816881134,
+        "component_c_rank_transfer": 0.041031443059276196
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.985897435897436,
+        "mean": 0.5064591196557371,
+        "min": 0.0019193857965451057,
+        "sd_ddof0": 0.25639543226664985,
+        "unique_count": 725
+      },
+      "inner_fold_assignment_counts": {
+        "0": 263,
+        "1": 258,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "3ddab622a16a7158e70631347610f596802add807b45840e2d18a8d6913673db",
+            "component_b_xgbcox_ecog": "94fc2cbdcc3fe5d1ea19ebcad9d49dc42a1f39665868dd64c03b0df486ee67d5",
+            "component_c_rank_transfer": "7fe2e3104393b317218611aef6a0c8a87d83a4aac5050bcc11117720137b1b41"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 146
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 515,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 515,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 85451,
+              "n_rows": 515,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 515,
+          "n_validation": 263,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 515,
+            "component_b_xgbcox_ecog": 515,
+            "component_c_rank_transfer": 515
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "1f96a96956899e0cbf69e152d862b0fc504d62e306e69772b50ce81c456f8a8f",
+            "component_b_xgbcox_ecog": "2751d50dad734f7deb7e61b0f5872b5dad4523a2136a2bc33ab1406500b40ed6",
+            "component_c_rank_transfer": "d64601d09daee2c70298fa7d16ea2303855f58917aac43e9c5089c6382992299"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 145
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 520,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 520,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 87836,
+              "n_rows": 520,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 520,
+          "n_validation": 258,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 520,
+            "component_b_xgbcox_ecog": 520,
+            "component_c_rank_transfer": 520
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "d19f8b416a239ee6e8a5ca753882e16d420894c2d3b1983fda58dc24acdb8510",
+            "component_b_xgbcox_ecog": "03f1cb198c63d3d16aac9ef1000b2890b3e80fc0a4abc3f8ea4e3ea22cff7045",
+            "component_c_rank_transfer": "3f5ffab6f04c32598549964910df4360c32f68459e03dfc7335cbf6b548dffbf"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 145
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 87390,
+              "n_rows": 521,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 521,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 521,
+            "component_b_xgbcox_ecog": 521,
+            "component_c_rank_transfer": 521
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 1,
+      "outer_train_ids_sha256": "765b879e0dc63469d0821d7c3cfc2d5fc09015892991a1e57799de91d9a79dfe",
+      "outer_train_n": 778,
+      "repeat_seed": 2029,
+      "runtime_seconds": 2.051209908036981,
+      "split_fingerprint": "2c30b785c62da55012bf8a05d3586dd1e0a92c6b90a21af8475fcd9c3a111b85"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.02284766955744988,
+        "component_b_xgbcox_ecog": 0.020227361468912963,
+        "component_c_rank_transfer": 0.03471324514278851
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.03917059149759833,
+        "component_b_xgbcox_ecog": 0.03571128031699461,
+        "component_c_rank_transfer": 0.058248638115173834
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9864341085271318,
+        "mean": 0.4990942272730911,
+        "min": 0.0012795905310300703,
+        "sd_ddof0": 0.2581426667255952,
+        "unique_count": 733
+      },
+      "inner_fold_assignment_counts": {
+        "0": 264,
+        "1": 259,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "2076aa3229e7a281aa6524e59d2928d877fa323a90e3a0d32d763490b1eb075d",
+            "component_b_xgbcox_ecog": "470ca4cfcebd51112476d4b91a9146067573f0f9f80149f1eb58d40a31cd371c",
+            "component_c_rank_transfer": "e7dc77c9126e7ba85f484e2048a793f1d650a2ca27136606b0f262eb0dee23ba"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 149
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 516,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 516,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 86165,
+              "n_rows": 516,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 516,
+          "n_validation": 264,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 516,
+            "component_b_xgbcox_ecog": 516,
+            "component_c_rank_transfer": 516
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "433fb776a523cc68e98c566a3e4a2519cb7ee82c96b626a6b4b99e35803b88a7",
+            "component_b_xgbcox_ecog": "bf5e65ad9f85a4dd3f4ab183562c0b55ab203be1639b9ecb10e6e11bffb3ad99",
+            "component_c_rank_transfer": "5e739561cda1c108137a3bb0eb4d9088235d8f682f8323c85cb0e4596aba5da3"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 149
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 521,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 87732,
+              "n_rows": 521,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 521,
+          "n_validation": 259,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 521,
+            "component_b_xgbcox_ecog": 521,
+            "component_c_rank_transfer": 521
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "2c869a22f5928d4ee0ee6eae65453cdd2d3b984bc50a7c39f392d584a650b707",
+            "component_b_xgbcox_ecog": "605dcc6218a73369259ba7fc5453d379cf13b1cc82c1e8e182be8ead4139eee1",
+            "component_c_rank_transfer": "af194beb00acc08372731003fc4b5fc6fb073ed48392926e7fec67efaabe4cc8"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 38,
+            "transfer_c": 147
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 523,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 523,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 87812,
+              "n_rows": 523,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 523,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 523,
+            "component_b_xgbcox_ecog": 523,
+            "component_c_rank_transfer": 523
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 2,
+      "outer_train_ids_sha256": "fce33723cda44adcc3dfd08e694b396f5c63c6aeb5bb88d7cad1ba17dce263f7",
+      "outer_train_n": 780,
+      "repeat_seed": 2029,
+      "runtime_seconds": 2.035552952962462,
+      "split_fingerprint": "1be0b6b64d56e4cc201d1a92bba4594382b06797b90d7f1ec267edaffbe03980"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.02489184136641176,
+        "component_b_xgbcox_ecog": 0.020737173229598393,
+        "component_c_rank_transfer": 0.022332541514243687
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.0374272783675349,
+        "component_b_xgbcox_ecog": 0.031409870188549904,
+        "component_c_rank_transfer": 0.04247308691872542
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9866666666666667,
+        "mean": 0.5050078243886941,
+        "min": 0.0025542784163473816,
+        "sd_ddof0": 0.25974193033698434,
+        "unique_count": 744
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "739a8f10dd13c6ae12ac9891a63df92da58cf29d07315a0f939bd71a73cfc26d",
+            "component_b_xgbcox_ecog": "08f7e1b07a72d61cdcc437f629fe4339896d160ff6a810a9d203d3653b29a53d",
+            "component_c_rank_transfer": "7b5126a7af83709f7318d812f83a857dad7bfd040398bef5153f2924d9a1e25d"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 35,
+            "transfer_c": 146
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 14,
+              "n_pairs": 86709,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 265,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "0b1c8c22af2bd29b5c265fcfeed0fa0999466bf44c3cb18c39f30896c7903f03",
+            "component_b_xgbcox_ecog": "f987dcdcad1e933e4372229fc4dc89fd17dd43ad97856077479601f5f87e263a",
+            "component_c_rank_transfer": "36b9afc162c412a950d657c9174c1b380bb456f54d020b8adc18d979b04567f0"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 146
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 88127,
+              "n_rows": 522,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 522,
+          "n_validation": 260,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 522,
+            "component_b_xgbcox_ecog": 522,
+            "component_c_rank_transfer": 522
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "75265401c8172e306f02e1c9ff4b3852aac3054537ae412268792499eb1f3380",
+            "component_b_xgbcox_ecog": "272ec90791f7982584d5fdb6e7a82a7d4a005d1682d4b2595ce306c44a4ca932",
+            "component_c_rank_transfer": "ecad9616279aabd135c21794c1465ef5774bfb22d7302f959fcd7121c60022b7"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 148
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 89154,
+              "n_rows": 525,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 525,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 525,
+            "component_b_xgbcox_ecog": 525,
+            "component_c_rank_transfer": 525
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 3,
+      "outer_train_ids_sha256": "53f5cd0b429140da43ffa3f716e238b249b1f2d7f36836c510f05a0a27ae29d3",
+      "outer_train_n": 782,
+      "repeat_seed": 2029,
+      "runtime_seconds": 2.032220149994828,
+      "split_fingerprint": "3ee7e81cd592e15b12334913ef025b9613d80b995271de599f3db9f9c375487d"
+    },
+    {
+      "checks": {
+        "all_checks_passed": true,
+        "confirmation_ids_excluded": true,
+        "exactly_three_inner_folds": true,
+        "inner_folds_subset_outer_training_only": true,
+        "inner_train_validation_disjoint": true,
+        "m15_repeat_2027_parity_verified": false,
+        "no_insample_base_predictions_as_offsets": true,
+        "normalization_references_inner_training_only": true,
+        "normalized_scores_unit_interval_finite": true,
+        "outer_training_patient_exactly_one_crossfit_vector": true,
+        "outer_validation_ids_excluded_from_inner_fit_and_validation": true
+      },
+      "component_inner_fold_mean_max_abs_deviation_from_overall": {
+        "component_a_aft_ecog": 0.05082658853556049,
+        "component_b_xgbcox_ecog": 0.05024980836895393,
+        "component_c_rank_transfer": 0.041187266944721135
+      },
+      "component_inner_fold_mean_ranges": {
+        "component_a_aft_ecog": 0.0915329034981574,
+        "component_b_xgbcox_ecog": 0.0967598308007907,
+        "component_c_rank_transfer": 0.06601788923997909
+      },
+      "distribution_alignment_k03_component_risk": {
+        "max": 0.9974457215836526,
+        "mean": 0.49470198365628,
+        "min": 0.003192848020434227,
+        "sd_ddof0": 0.2621498320127125,
+        "unique_count": 753
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_fold_summaries": [
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "4c6072428d9bb3bda13ad5743a7a215cbf89aec68381313c53fcd035e47ccc5f",
+            "component_b_xgbcox_ecog": "fd84de3554106b686009f2899c1f66b9561e739d651c0e32988c1579be0f8e16",
+            "component_c_rank_transfer": "b101fa6b97b4e4a345c4bf62f08ae5a44580bfc24eb1bdc6811f677f28203a09"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 37,
+            "transfer_c": 145
+          },
+          "inner_fold": 0,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 517,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 86649,
+              "n_rows": 517,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 517,
+          "n_validation": 265,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 517,
+            "component_b_xgbcox_ecog": 517,
+            "component_c_rank_transfer": 517
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "e319ad02872d5041baa6cd030a17df7433468c313e5780ced44e9f485dbcaad7",
+            "component_b_xgbcox_ecog": "13c4d8c48e49e80ed1e3382e3c6f55b7597a9faa9dbddf8190c62b4f39570546",
+            "component_c_rank_transfer": "3e8f0cb67b596c078ea3e894c2825d79ee6637e613d09fab2ca6ec417994a147"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 36,
+            "transfer_c": 149
+          },
+          "inner_fold": 1,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 522,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 16,
+              "n_pairs": 87779,
+              "n_rows": 522,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 522,
+          "n_validation": 260,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 522,
+            "component_b_xgbcox_ecog": 522,
+            "component_c_rank_transfer": 522
+          }
+        },
+        {
+          "component_model_fingerprints": {
+            "component_a_aft_ecog": "04724dc5390099916c44ab552807848a8c97d66230971882cbff09eb711809ca",
+            "component_b_xgbcox_ecog": "ac2f9ddfb394caba9e7ef7ba02240970b475d51898cb510b367b946d08e013b1",
+            "component_c_rank_transfer": "2b2d8b8dacf0f2ce1843e82f7ade083da5219e5d7046ba7d9857669714d19e25"
+          },
+          "encoded_feature_counts": {
+            "compact_a_b": 38,
+            "transfer_c": 148
+          },
+          "inner_fold": 2,
+          "inner_ids_subset_outer_training_only": true,
+          "inner_train_validation_disjoint": true,
+          "model_diagnostics": {
+            "component_a_aft_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:aft"
+            },
+            "component_b_xgbcox_ecog": {
+              "convergence_status": "completed_fixed_rounds",
+              "n_rows": 525,
+              "num_boost_round": 100,
+              "objective": "survival:cox"
+            },
+            "component_c_rank_transfer": {
+              "convergence_status": "converged",
+              "iterations": 15,
+              "n_pairs": 89247,
+              "n_rows": 525,
+              "objective": "mean softplus(r_j-r_i) over exact comparable pairs + 0.5*l2*||w||^2"
+            }
+          },
+          "n_train": 525,
+          "n_validation": 257,
+          "normalization_reference_training_only": true,
+          "outer_validation_ids_excluded_from_fit": true,
+          "training_reference_sizes": {
+            "component_a_aft_ecog": 525,
+            "component_b_xgbcox_ecog": 525,
+            "component_c_rank_transfer": 525
+          }
+        }
+      ],
+      "inner_model_fit_count": 9,
+      "m15_nested_crossfit_parity": {
+        "available": false
+      },
+      "outer_fold": 4,
+      "outer_train_ids_sha256": "e2298f7b048330d17edf6011a4f9a0803dd4f067b20c1fe24ce2e4ef06072873",
+      "outer_train_n": 782,
+      "repeat_seed": 2029,
+      "runtime_seconds": 1.997986700036563,
+      "split_fingerprint": "3801041af3f4b4befe325da8a0311a65b386742f986ddd9bebcb36229bb932be"
+    }
+  ],
+  "schema_version": "m19b-crossfit-integrity-v1",
+  "starting_checkpoint": "330d859c6c9ce67f754fb3294616a0e6ba61f402"
+}

@@ -1,0 +1,102 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "broader_independent_verification": {
+    "all_changed_tracked_files_are_authorized_M19_documentation_or_protected_unchanged": true,
+    "all_extra_files_verified_against_starting_git_blob": true,
+    "authorized_documentation_change_count": 5,
+    "authorized_documentation_files_changed_vs_starting_checkpoint": [
+      "AGENTS.md",
+      "docs/DECISIONS.md",
+      "docs/EXPERIMENTS.md",
+      "docs/ROADMAP.md",
+      "docs/STATUS.md"
+    ],
+    "authorized_documentation_files_excluded_from_protected_manifest_and_updated_by_M19": [
+      "AGENTS.md",
+      "docs/DECISIONS.md",
+      "docs/EXPERIMENTS.md",
+      "docs/ROADMAP.md",
+      "docs/STATUS.md"
+    ],
+    "files_added_after_m17a_manifest_in_starting_checkpoint_count": 64,
+    "files_added_after_m17a_manifest_sample": [
+      "AGENTS.md",
+      "configs/m17a_targeted_cdk46_external_qualification.json",
+      "configs/m18_strategic_reset.json",
+      "configs/m18d_public_notebook_static_audit.json",
+      "docs/DECISIONS.md",
+      "docs/EXPERIMENTS.md",
+      "docs/ROADMAP.md",
+      "docs/STATUS.md",
+      "reports/M17A_1_protocol_reconciliation.md",
+      "reports/M17A_targeted_cdk46_external_qualification.md",
+      "reports/M18D_public_notebook_static_methodology_audit.md",
+      "reports/M18_strategic_reset_and_domain_shift.md",
+      "reports/m17a_endpoint_and_landmark_assessment.json",
+      "reports/m17a_external_dataset_registry.json",
+      "reports/m17a_license_and_independence_assessment.json",
+      "reports/m17a_pretrained_model_assessment.json",
+      "reports/m17a_public_asset_manifest.json",
+      "reports/m17a_qualification_decision.json",
+      "reports/m17a_shared_feature_matrix.csv",
+      "reports/m18_adaptation_paired_comparisons.json"
+    ],
+    "git_available": true,
+    "git_blob_mismatches": 0,
+    "m19_config_protected_tracked_files_count": 760,
+    "m19_protected_all_verified": true,
+    "m19_protected_mismatches": 0,
+    "private_m9_4b_artifacts_expected": 4,
+    "private_m9_4b_artifacts_hash_verified": 4,
+    "private_m9_4b_artifacts_present": 4,
+    "private_m9_4b_hash_only_no_patient_content_parsed": true,
+    "raw_csv_files_verified": 19,
+    "raw_csv_mismatches": 0,
+    "submission_csv_present_at_repo_root": false,
+    "tracked_files_at_starting_checkpoint": 765,
+    "tracked_files_hashed_against_starting_git_blob": 760
+  },
+  "conclusion": "No unauthorized historical evidence modification detected. Both M17A (701) and M10/M18 (326) manifests verify exactly; the count difference reflects the documented narrower M18 manifest selection. All starting-checkpoint tracked files (except the five documentation files explicitly updated by authorized M19 documentation work) match their starting Git blobs, as do all 19 raw competition CSVs and 4 private hash-only M9.4B artifacts.",
+  "date": "2026-12-27",
+  "discrepancy_audit": {
+    "difference_m17a_minus_m18": 375,
+    "explanation": "The 701 vs 326 discrepancy is a manifest-scope difference, not a tampering or integrity discrepancy. M17A regenerated a broader preserved-tracked-file manifest (701 files, including M10-M16.2 artifacts); M18 intentionally referenced the older M10 manifest via 'use_m10_preserved_tracked_files_and_raw_csv_and_private_m9_4b_hashes' and its verify_protected_evidence hashed only that 326-file subset. The 375 files introduced/added between M10 and M16.2 (and later M17A/M18 files) were therefore not re-hashed by M18's automated check, but independent verification here confirms all 701 M17A files and all 326 M10 files match their recorded SHA-256 exactly with zero mismatches.",
+    "m18_config_integrity_reference": {
+      "m10_integrity_config_path": "configs/m10_interpretability_audit.json",
+      "m10_integrity_config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+      "private_m9_4b_hash_only_no_patient_level_content_parsing": true,
+      "raw_competition_csv_files_must_remain_unchanged": true,
+      "runtime_profile_registry_preserved": true,
+      "source_availability_hash": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+      "use_m10_preserved_tracked_files_and_raw_csv_and_private_m9_4b_hashes": true
+    },
+    "m18_config_uses_m10_manifest_flag": true,
+    "reported_by_m17a_protected_tracked_files": 701,
+    "reported_by_m18_protected_tracked_files": 326,
+    "resolution_status": "EXPLAINED_AND_INDEPENDENTLY_VERIFIED_NO_MODIFICATION"
+  },
+  "m10_manifest": {
+    "all_verified": true,
+    "config_path": "configs/m10_interpretability_audit.json",
+    "config_sha256": "0110f064bad317eab5e249127e4d18891e1fbe36ae224448e3f8844dbf3d1852",
+    "covered_by_m17a_count": 326,
+    "mismatches": 0,
+    "missing_from_m17a_count": 0,
+    "preserved_tracked_files_count": 326,
+    "raw_csv_files_count": 19,
+    "subset_of_m17a_manifest": true
+  },
+  "m17a_manifest": {
+    "all_verified": true,
+    "config_path": "configs/m17a_targeted_cdk46_external_qualification.json",
+    "config_sha256": "9f35a193854e7349a8b8b99884094d51a4f2a7b0b3cca6ce7b08bce77a398466",
+    "mismatches": 0,
+    "preserved_tracked_files_count": 701,
+    "raw_csv_files_count": 19
+  },
+  "milestone": "M19",
+  "schema_version": "m19-protected-evidence-audit-v1",
+  "stage": "Stage 0 broader protected-evidence verification and M17A/M18 discrepancy audit",
+  "starting_checkpoint": "330d859c6c9ce67f754fb3294616a0e6ba61f402"
+}

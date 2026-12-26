@@ -1,0 +1,190 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "assessments": {
+    "asymmetric_combination_A_original_plus_B_tox_plus_C_not_already_evaluated": {
+      "already_evaluated": false,
+      "evidence": "M12C only replaced both A and B simultaneously (M12C_TOXICITY_COMPACT/CODED) and never evaluated A_ORIGINAL + B_TOX + C_ORIGINAL or A_TOX + B_ORIGINAL + C_ORIGINAL; targeted candidate-name/mechanism token search found no prior occurrence. M7/K03 use original compact A/B; M12C complete clinical candidates expand A and B together; later M13/M14B/M15/M16/M18 milestones do not modify component A/B feature representations asymmetrically.",
+      "exact_name_hits": {
+        "M19_A01_BOTH_TOX_CONTROL": 0,
+        "M19_A02_COX_TOX_ONLY": 0,
+        "M19_A03_AFT_TOX_ONLY": 0
+      }
+    },
+    "offset_based_cross_fitted_pairwise_residual_correction_not_already_evaluated": {
+      "already_evaluated": false,
+      "evidence": "No historical config or report contains the fixed K03 offset + within-inner-fold cross-fitted pairwise residual objective or the locked linear/XGBoost correction panel. Targeted experiment name/mechanism tokens had no hits: none. (The 'self_target_exposure' governance phrase appears in 26 historical text scans but denotes general leakage governance, not this residual architecture.)",
+      "explicit_distinctions": {
+        "M15_learned_ensemble_weighting": "M15 learns weights on the three existing K03 component scores and keeps the equal-weight component families/feature spaces; it never introduces additional clinical covariates as a correction in K03 risk-score units and never optimizes a pairwise logistic objective around a fixed K03 offset.",
+        "M16_2_martingale_pseudo_target_regression": "M16.2 fits a standalone survival model to hand-constructed martingale targets then compares/ensembles it; M19B directly optimizes ranking of comparable pairs conditional on the fixed cross-fitted K03 risk margin and outputs a bounded additive correction.",
+        "M18_environment_balanced_ranking": "M18C replaces component C inside the K03 equal-weight average by changing its objective over features; M19B keeps K03 unchanged and learns only a cross-fitted residual correction from separate increment features with the fixed K03 offset coefficient equal to one, plus cap/fallback semantics.",
+        "standard_retraining_on_additional_features": "M12C expanded A/B input feature sets and refit the same XGBoost objectives; M19B does not refit or alter K03 components, receives cross-fitted K03 scores as an offset, uses within-inner-fold pairs only, and applies a separately normalized capped correction model (linear or XGBoost custom pairwise objective)."
+      }
+    }
+  },
+  "date": "2026-12-27",
+  "historical_comparisons": {
+    "M15_learned_ensemble_weighting": {
+      "descriptor": "configs/m15_concordance_stacking.json; reports/M15_cross_fitted_concordance_stacking.md",
+      "difference_from_M19B": "M15 learns weights on the three existing K03 component scores and keeps the equal-weight component families/feature spaces; it never introduces additional clinical covariates as a correction in K03 risk-score units and never optimizes a pairwise logistic objective around a fixed K03 offset.",
+      "method": "learned global/conditional stacking weights over cross-fitted K03 component scores"
+    },
+    "M16_2_martingale_pseudo_target_regression": {
+      "descriptor": "configs/m16_2_kernel_multiview_survival.json; reports/M16_2_kernel_multiview_survival.md",
+      "difference_from_M19B": "M16.2 fits a standalone survival model to hand-constructed martingale targets then compares/ensembles it; M19B directly optimizes ranking of comparable pairs conditional on the fixed cross-fitted K03 risk margin and outputs a bounded additive correction.",
+      "method": "XGBoost squared-error regression on Nelson-Aalen martingale pseudo-targets from compact features"
+    },
+    "M18_environment_balanced_ranking": {
+      "descriptor": "configs/m18_strategic_reset.json; reports/M18_strategic_reset_and_domain_shift.md",
+      "difference_from_M19B": "M18C replaces component C inside the K03 equal-weight average by changing its objective over features; M19B keeps K03 unchanged and learns only a cross-fitted residual correction from separate increment features with the fixed K03 offset coefficient equal to one, plus cap/fallback semantics.",
+      "method": "re-fits component C linear ranking objective with environment-balanced/worst-environment pair losses"
+    },
+    "standard_retraining_on_additional_features": {
+      "descriptor": "configs/m12c_clinical_information_recovery.json; reports/M12C_clinical_information_recovery.md",
+      "difference_from_M19B": "M12C expanded A/B input feature sets and refit the same XGBoost objectives; M19B does not refit or alter K03 components, receives cross-fitted K03 scores as an offset, uses within-inner-fold pairs only, and applies a separately normalized capped correction model (linear or XGBoost custom pairwise objective).",
+      "method": "accepted K03/M12C A/B models refit with appended M12C blocks (T/P/H/I)"
+    }
+  },
+  "limitations": [
+    "Novelty audit is based on text/configuration search and explicit architectural review of committed historical evidence; absence of hits is not proof of statistical novelty but confirms the locked M19 candidates were not previously evaluated in this repository."
+  ],
+  "milestone": "M19",
+  "phrase_search_hits": {
+    "cross-fitted residual": [],
+    "fixed k03 offset": [],
+    "k03 risk offset": [],
+    "residual learning": []
+  },
+  "schema_version": "m19-novelty-audit-v1",
+  "search_scope": {
+    "excluded_local_other_directory": true,
+    "files_text_scanned": 754,
+    "git_available": true,
+    "outcome_used_for_novelty_assessment": false,
+    "scan_suffixes": [
+      ".json",
+      ".md",
+      ".csv",
+      ".py",
+      ".toml",
+      ".txt"
+    ],
+    "tracked_files_at_starting_checkpoint": 765
+  },
+  "starting_checkpoint": "330d859c6c9ce67f754fb3294616a0e6ba61f402",
+  "token_search_hits": {
+    "M19_A01_BOTH_TOX_CONTROL": [],
+    "M19_A02_COX_TOX_ONLY": [],
+    "M19_A03_AFT_TOX_ONLY": [],
+    "asymmetric_feature_specialization": [],
+    "k03_offset_residual": [],
+    "offset_based_residual_correction": [],
+    "pairwise_residual_correction": [],
+    "self_target_exposure": [
+      {
+        "path": "AGENTS.md",
+        "preview_sha256": "fa959844f775c12c3e50b228d4e8aef76fead5ad76a76b39df35f1041eb07deb"
+      },
+      {
+        "path": "README.md",
+        "preview_sha256": "f2ce00cc9f920b4b8cf04790ded305b9d830cd0446cda82ad750fc0002b077e6"
+      },
+      {
+        "path": "configs/m14b_external_survival_transfer.json",
+        "preview_sha256": "a318938560e179062db8e538c9048437fd5770e2314b56526ba9b4e0ffced760"
+      },
+      {
+        "path": "configs/m9_4_confirmation_protocol.json",
+        "preview_sha256": "da367fb93bbaff5697d82f8cabbfe6601706d9364f7ede68c8ac59eade8091ca"
+      },
+      {
+        "path": "configs/m9_ensemble_research.json",
+        "preview_sha256": "62baef893e9d48d9d0225c5179cc2638a5468de0478d53db2b6ca0f3347ab95e"
+      },
+      {
+        "path": "docs/ARCHITECTURE.md",
+        "preview_sha256": "e7564a8e605989d9b5b726db1ca35c70ea525c5379f9f33497a978478f597fea"
+      },
+      {
+        "path": "docs/EXPERIMENTS.md",
+        "preview_sha256": "e4f52d6d0565dd8b73d816adbeb9e984d778ca1fd8706d3cc831cb9eaa9eb25c"
+      },
+      {
+        "path": "docs/STATUS.md",
+        "preview_sha256": "40bb9d3d1043904e32937703e9b0c71866e2caad9041c35a8fcda5ac0b16461f"
+      },
+      {
+        "path": "reports/M9_1_robust_ensemble_research.md",
+        "preview_sha256": "4318973e64edad9aebf7b16083cef8e4989ec885219d81c7f4c7516eb4c3d7d4"
+      },
+      {
+        "path": "reports/M9_4A_independent_confirmation_protocol.md",
+        "preview_sha256": "4f731780030486a08e7398b560329c29b2ed80220ab96307fc17cb0903be850a"
+      },
+      {
+        "path": "reports/m14b_shared_feature_manifest.json",
+        "preview_sha256": "ff875da730f42dc3a6ae6fd014be84a4b5b9d94c428daeead32f17eae722880a"
+      },
+      {
+        "path": "reports/m9_4_confirmation_readiness.json",
+        "preview_sha256": "69ce44ff0a56930e9287f3187d9ac39b8d59116837bc9227a0d8df73f7d457e6"
+      },
+      {
+        "path": "reports/m9_4_reference_split_manifest.json",
+        "preview_sha256": "69ce44ff0a56930e9287f3187d9ac39b8d59116837bc9227a0d8df73f7d457e6"
+      },
+      {
+        "path": "reports/m9_ensemble_cv_results.json",
+        "preview_sha256": "94636de7a350fe07338fbadb641906192f631811980a8f26b25787e3cebb07d7"
+      },
+      {
+        "path": "reports/m9_reference_normalization.json",
+        "preview_sha256": "94636de7a350fe07338fbadb641906192f631811980a8f26b25787e3cebb07d7"
+      },
+      {
+        "path": "src/novartis_pfs/m14b/config.py",
+        "preview_sha256": "8dc1483e0e3bb6f2bb78d3dd7f720c84f449e9b823c28e3fcf4ce5e76ddbc86c"
+      },
+      {
+        "path": "src/novartis_pfs/m14b/runner.py",
+        "preview_sha256": "2a0b15507ec5d71cf59ced56e427a123d4d9dccebefbae59be576b13068ad660"
+      },
+      {
+        "path": "src/novartis_pfs/m9/config.py",
+        "preview_sha256": "06c85b6b32a624680cc3bb502d6f2cd103929aad27965bdba080ebbb9d59df40"
+      },
+      {
+        "path": "src/novartis_pfs/m9/runner.py",
+        "preview_sha256": "2edc8c5233433b3514ef5756a9ccf4f32b7d3fa3660b89eb4afbbe013ecd3c2a"
+      },
+      {
+        "path": "src/novartis_pfs/m9_4/config.py",
+        "preview_sha256": "891e515967511f7a39bbef5d9a547e3c5a1081a40cb7eebf17d0742825a2a733"
+      },
+      {
+        "path": "src/novartis_pfs/m9_4/pipeline.py",
+        "preview_sha256": "93c1a2189b6eaf54509605e2e7b2418a8620a53bf4f1cef0bdea6b4c9f9fd36f"
+      },
+      {
+        "path": "src/novartis_pfs/m9_4/protocol.py",
+        "preview_sha256": "5e24d0df3559dca61b3485bba6ed3eb61ec505aaa8b26f0801de864ffd941a5e"
+      },
+      {
+        "path": "tests/test_m9_1_evidence.py",
+        "preview_sha256": "d15cbbc70c6c3b35aa83e613603150284f61772a6410834af724cd6b2bbfb746"
+      },
+      {
+        "path": "tests/test_m9_1_support.py",
+        "preview_sha256": "0441f0823a0ef0314fd2c6a7e431401511faa2fce5314ba5441c084818a0015d"
+      },
+      {
+        "path": "tests/test_m9_4_evidence.py",
+        "preview_sha256": "a4944c9f72eb5c3310381ba31b12665d5eb7404a33a07f6c303c9a677c19ff0a"
+      },
+      {
+        "path": "tests/test_m9_4_support.py",
+        "preview_sha256": "096ea1802110672840100aa60995d25d33fd0a4e35628cec310981bd83774cb7"
+      }
+    ]
+  }
+}

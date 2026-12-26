@@ -1,0 +1,357 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "checks": {
+    "01_official_comparable_pair_semantics": {
+      "censored_earlier_excluded": true,
+      "event_event_tie_excluded": true,
+      "expected_pairs_sorted": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "matches_independent_oracle": true,
+      "n_pairs": 13,
+      "no_self_pairs": true,
+      "passed": true
+    },
+    "02_event_event_event_censor_ties_and_noncomparable_censoring": {
+      "censored_before_event_not_pair": true,
+      "censored_censored_pairs": 0,
+      "event_censor_same_time_count": 2,
+      "event_censor_same_time_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "event_event_same_time_pairs": 0,
+      "later_censored_included": true,
+      "noncomparable_censored_as_earlier": 0,
+      "passed": true
+    },
+    "03_linear_objective_finite_difference_gradients": {
+      "gradient_max_abs_error": 3.651665636539292e-10,
+      "gradient_relative_error": 1.8247501600186322e-10,
+      "objective": 2.0095680054195144,
+      "passed": true,
+      "tolerance": 1e-06
+    },
+    "04_nonlinear_objective_gradients_and_diagonal_hessians": {
+      "brute_force_diagonal_hessian_max_abs_diff": 8.881784197001252e-16,
+      "brute_force_gradient_max_abs_diff": 2.7755575615628914e-17,
+      "brute_force_loss_max_abs_diff": 1.1102230246251565e-16,
+      "finite_difference_diagonal_hessian_max_abs_error": 1.2609158162035783e-10,
+      "hessian_finite_all": true,
+      "hessian_min": 0.009300831277285912,
+      "hessian_positive_all": true,
+      "passed": true
+    },
+    "05_constant_offset_invariance": {
+      "fitted_beta_max_abs_diff_on_r_shift": 5.551115123125783e-17,
+      "gradient_max_abs_diff_on_g_shift": 4.440892098500626e-16,
+      "gradient_max_abs_diff_on_r_shift": 8.881784197001252e-16,
+      "hessian_max_abs_diff_on_r_shift": 2.6645352591003757e-15,
+      "linear_gradient_max_abs_diff_on_r_shift": 4.440892098500626e-16,
+      "linear_objective_diff_on_r_shift": 4.440892098500626e-16,
+      "loss_diff_on_g_shift": 0.0,
+      "loss_diff_on_r_shift": 8.881784197001252e-16,
+      "passed": true
+    },
+    "06_zero_correction_exact_k03_reproduction": {
+      "passed": true,
+      "zero_beta_correction_max_abs": 0.0,
+      "zero_beta_final_exact_k03": true,
+      "zero_tree_final_exact_k03": true,
+      "zero_tree_raw_margin_max_abs": 0.0
+    },
+    "07_correct_correction_sign_hand_constructed_pairs": {
+      "beta_positive": true,
+      "fitted_beta": 0.2240235903502089,
+      "loss_at_fit": 0.011264385157179604,
+      "loss_at_zero": 0.6931471805599453,
+      "loss_improved": true,
+      "mean_pair_correction_margin": 0.4480471807004178,
+      "passed": true
+    },
+    "08_numerical_stability_extreme_margins": {
+      "direct_expit_stable": [
+        1.0,
+        0.0
+      ],
+      "direct_loss_stable": [
+        1000000.0,
+        0.0
+      ],
+      "direct_no_nan": true,
+      "extreme_finite": true,
+      "extreme_gradient_max_abs": 1.0,
+      "extreme_hessian_nonnegative": true,
+      "extreme_loss": 400000.2772588723,
+      "moderate_exc_ok": true,
+      "moderate_margin_loss_finite": true,
+      "passed": true
+    },
+    "09_analytic_gradients_vs_independent_brute_force_pairs": {
+      "linear_gradient": 8.881784197001252e-16,
+      "linear_objective": 0.0,
+      "loss_beta": 0.0,
+      "loss_g": 0.0,
+      "max_abs_diff": 8.881784197001252e-16,
+      "passed": true,
+      "patient_gradient": 1.1102230246251565e-16,
+      "patient_hessian": 8.881784197001252e-16,
+      "tolerance": 1e-12
+    },
+    "10_equal_inner_fold_objective_weighting": {
+      "gradient_max_abs_diff": 1.1102230246251565e-16,
+      "group_weight_sums": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "loss_diff": 0.0,
+      "loss_equal_inner_mean": 1.946555214792659,
+      "manual_equal_inner_mean": 1.946555214792659,
+      "pair_counts_by_group": [
+        3,
+        7,
+        10
+      ],
+      "passed": true,
+      "pooled_differs": true,
+      "pooled_pair_equal_loss": 1.8028578539003635
+    },
+    "11_xgboost_raw_margin_and_offset_behavior": {
+      "base_margin_used": false,
+      "double_offset_differs": true,
+      "initial_prediction_max_abs": 0.0,
+      "loss_if_offset_double_added": 3.651903558236415,
+      "loss_initial_plus_r": 1.9136685185339184,
+      "num_trees_trained": 8,
+      "passed": true,
+      "raw_margin_matches_dmatrix": 0.0,
+      "raw_margin_matches_predict_fn": 0.0,
+      "scale_gradient_hessian_exact": true,
+      "training_loss_matches_loss_only": 0.0,
+      "zero_tree_raw_max_abs": 0.0
+    },
+    "12_training_only_preprocessing": {
+      "constant_dropped": true,
+      "dropped_columns": {
+        "constant": "constant_after_training_imputation",
+        "low_support": "insufficient_training_support:2"
+      },
+      "kept_columns": [
+        "good",
+        "noise"
+      ],
+      "low_support_dropped": true,
+      "median_imputation_error": 0.0,
+      "passed": true,
+      "row_order_fit_max_stat_diff": 4.440892098500626e-16,
+      "state_unchanged_after_validation_transform": true,
+      "training_standardized_mean_max_abs": 2.7755575615628914e-17,
+      "training_standardized_std_max_dev": 3.3306690738754696e-16,
+      "validation_mutation_row_local": true
+    },
+    "13_exact_one_to_one_nested_crossfit_coverage": {
+      "duplicate_assignment_rejected": true,
+      "exactly_one_assignment_per_patient": true,
+      "fitter_call_count": 3,
+      "inner_fold_count": 3,
+      "matrix_finite_unit_interval": true,
+      "matrix_shape": [
+        12,
+        3
+      ],
+      "missing_assignment_rejected": true,
+      "outer_train_count": 12,
+      "passed": true
+    },
+    "14_no_self_target_exposure_in_base_risk_offsets": {
+      "crossfit_matrix_finite": true,
+      "each_patient_scored_by_exactly_one_inner_fold": true,
+      "fit_call_count": 3,
+      "no_self_target_exposure": true,
+      "passed": true,
+      "validation_patients_absent_from_corresponding_fit": true
+    },
+    "15_outer_validation_outcome_mutation_invariance": {
+      "linear_beta_refit_diff": 0.0,
+      "linear_prediction_change": 0.0,
+      "passed": true,
+      "validation_outcomes_not_inputs": true,
+      "xgb_prediction_change": 0.0,
+      "xgb_raw_refit_diff": 0.0
+    },
+    "16_outer_validation_covariate_mutation_invariance": {
+      "fitted_state_unchanged_after_validation_mutation": true,
+      "mutated_rows_affect_only_themselves": true,
+      "passed": true,
+      "refit_training_stats_identical": true,
+      "unchanged_validation_rows_predictions_exact_same": true
+    },
+    "17_row_order_invariance": {
+      "linear_beta_max_abs_diff": 5.551115123125783e-17,
+      "linear_prediction_max_abs_diff": 1.1102230246251565e-16,
+      "linear_tolerance": 1e-08,
+      "passed": true,
+      "preprocessor_stat_max_abs_diff": 1.1102230246251565e-16,
+      "xgb_prediction_max_abs_diff": 0.0,
+      "xgb_tolerance": 1e-07
+    },
+    "18_batch_and_unrelated_query_invariance": {
+      "linear_reverse": 1.3877787807814457e-17,
+      "linear_single": 2.7755575615628914e-17,
+      "linear_unrelated_extra": 0.0,
+      "max_abs_diff": 2.7755575615628914e-17,
+      "passed": true,
+      "preprocess_reverse": 0.0,
+      "preprocess_single": 0.0,
+      "preprocess_unrelated_extra": 0.0,
+      "tolerance": 1e-07,
+      "xgb_reverse": 0.0,
+      "xgb_single": 0.0,
+      "xgb_unrelated_extra": 0.0
+    },
+    "19_correction_cap_enforcement": {
+      "cap": 0.05,
+      "capped_values": [
+        0.05,
+        -0.05,
+        0.01,
+        -0.04
+      ],
+      "centered_values": [
+        99.99,
+        -100.01,
+        0.01,
+        -0.04
+      ],
+      "exact_boundary_saturation": true,
+      "final_risk_max_after_cap": 1.04,
+      "final_risk_min_after_cap": -0.04,
+      "final_risk_not_clipped_to_unit_interval": true,
+      "passed": true,
+      "saturated_high_count": 3,
+      "saturated_low_count": 5,
+      "within_cap_bounds": true
+    },
+    "20_structural_absence_exact_k03_fallback": {
+      "available_correction_nonzero": true,
+      "available_flag_false": true,
+      "passed": true,
+      "prior_availability": {
+        "absent_false": true,
+        "all_empty_false": true,
+        "one_row_true": true
+      },
+      "toxicity_availability": {
+        "blank_all_false": true,
+        "columns_absent_false": true,
+        "mixed_one_patient_blank_true": true,
+        "positive_true": true,
+        "zero_counts_true": true
+      },
+      "unavailable_correction_all_zero": true,
+      "unavailable_final_exact_k03": true,
+      "unavailable_flag": true
+    },
+    "21_negative_control_permutation_coherence_determinism": {
+      "complete_row_block_coherence": true,
+      "deterministic_same_seed": true,
+      "different_seed_changes_permutation": true,
+      "fixed_point_rows": 0,
+      "moved_rows_total_not_fixed_points": 12,
+      "original_frame_unmodified": true,
+      "outcomes_offsets_external_unchanged": true,
+      "passed": true,
+      "seed": 19041,
+      "within_group_only": true
+    },
+    "22_checkpoint_tamper_detection_and_resumability": {
+      "checksum_tamper_rejected": true,
+      "different_fingerprint_fresh_store": true,
+      "identity_mismatch_rejected": true,
+      "manifest_config_mismatch_rejected": true,
+      "passed": true,
+      "payload_tamper_rejected": true,
+      "resume_cached_checkpoint_ok": true,
+      "roundtrip_ok": true
+    }
+  },
+  "checks_failed": 0,
+  "checks_passed": 22,
+  "checks_total": 22,
+  "constants": {
+    "correction_cap": 0.05,
+    "hessian_probability_floor": 1e-12,
+    "linear_lambda": 1.0,
+    "negative_control_permutation_seed": 19041,
+    "pair_chunk_size": 65536,
+    "tau": 0.1,
+    "xgboost_base_score": 0.0,
+    "xgboost_num_boost_round": 40
+  },
+  "date": "2026-12-27",
+  "failed_checks": [],
+  "milestone": "M19",
+  "no_real_outcomes_used": true,
+  "schema_version": "m19b-objective-verification-v1",
+  "stage": "M19B Stage B0 synthetic numerical and isolation verification",
+  "synthetic_only": true
+}

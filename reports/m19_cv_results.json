@@ -1,0 +1,1444 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "candidate_order": [
+    "REF_K03",
+    "M19_A01_BOTH_TOX_CONTROL",
+    "M19_A02_COX_TOX_ONLY",
+    "M19_A03_AFT_TOX_ONLY",
+    "M19_B01_LINEAR_TOX",
+    "M19_B02_LINEAR_PRIOR",
+    "M19_B03_XGB_TOX",
+    "M19_B04_PERMUTED_TOX_CONTROL"
+  ],
+  "candidate_rows": {
+    "M19_A01_BOTH_TOX_CONTROL": {
+      "comparable_pairs_total": 183536,
+      "description": "Both A and B replaced by toxicity-coded representation; exact M12C_TOXICITY_CODED reproduction control.",
+      "fold_count": 15,
+      "fold_max": 0.6813218628505253,
+      "fold_min": 0.6230368690686151,
+      "fold_range": 0.05828499378191021,
+      "fold_scores": {
+        "2027:0": 0.6427014402491241,
+        "2027:1": 0.665185424577846,
+        "2027:2": 0.6813218628505253,
+        "2027:3": 0.680490458654168,
+        "2027:4": 0.6230368690686151,
+        "2028:0": 0.6501430670481788,
+        "2028:1": 0.6749919691615804,
+        "2028:2": 0.628298341638755,
+        "2028:3": 0.6479435757987764,
+        "2028:4": 0.6582959261455069,
+        "2029:0": 0.6797100319588433,
+        "2029:1": 0.6461414790996785,
+        "2029:2": 0.6252760736196319,
+        "2029:3": 0.6246613613274636,
+        "2029:4": 0.6277707543194269
+      },
+      "fold_sd_ddof1": 0.02192991049429785,
+      "pair_count_weighted_sensitivity": 0.6505726397001134,
+      "primary_c_index": 0.6503979090345414,
+      "primary_improvement_candidate": false,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6585472110800558,
+        "2028": 0.6519345759585595,
+        "2029": 0.6407119400650088
+      },
+      "role": "factorial_control_and_m12c_reproduction"
+    },
+    "M19_A02_COX_TOX_ONLY": {
+      "comparable_pairs_total": 183536,
+      "description": "Primary M19A hypothesis: Cox component B toxicity-coded only; AFT A and ranking C unchanged.",
+      "fold_count": 15,
+      "fold_max": 0.6820095097045755,
+      "fold_min": 0.6238036809815951,
+      "fold_range": 0.05820582872298041,
+      "fold_scores": {
+        "2027:0": 0.6399766446087972,
+        "2027:1": 0.6619132261452695,
+        "2027:2": 0.675945074034246,
+        "2027:3": 0.6791931704050888,
+        "2027:4": 0.6242966322331401,
+        "2028:0": 0.6490217307246152,
+        "2028:1": 0.6719402505621587,
+        "2028:2": 0.6291152683604281,
+        "2028:3": 0.6544017675050986,
+        "2028:4": 0.6503768950622512,
+        "2029:0": 0.6820095097045755,
+        "2029:1": 0.64983922829582,
+        "2029:2": 0.6238036809815951,
+        "2029:3": 0.6300795800880461,
+        "2029:4": 0.6275179098187947
+      },
+      "fold_sd_ddof1": 0.020666730681668834,
+      "pair_count_weighted_sensitivity": 0.6501231366053526,
+      "primary_c_index": 0.6499620379019949,
+      "primary_improvement_candidate": true,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6562649494853083,
+        "2028": 0.6509711824429103,
+        "2029": 0.6426499817777662
+      },
+      "role": "primary_candidate"
+    },
+    "M19_A03_AFT_TOX_ONLY": {
+      "comparable_pairs_total": 183536,
+      "description": "Reverse-asymmetry diagnostic: AFT A toxicity-coded only; Cox B and ranking C unchanged.",
+      "fold_count": 15,
+      "fold_max": 0.6803725933432068,
+      "fold_min": 0.624417939710808,
+      "fold_range": 0.05595465363239882,
+      "fold_scores": {
+        "2027:0": 0.641300116776956,
+        "2027:1": 0.6686596105679891,
+        "2027:2": 0.6780957895607577,
+        "2027:3": 0.6798627385336458,
+        "2027:4": 0.6244226085495926,
+        "2028:0": 0.6484030624081665,
+        "2028:1": 0.6745101188564087,
+        "2028:2": 0.624417939710808,
+        "2028:3": 0.6491757307953773,
+        "2028:4": 0.6580418395866858,
+        "2029:0": 0.6803725933432068,
+        "2029:1": 0.6465032154340836,
+        "2029:2": 0.6259713701431493,
+        "2029:3": 0.6265662038604809,
+        "2029:4": 0.6247787610619469
+      },
+      "fold_sd_ddof1": 0.022005826747611038,
+      "pair_count_weighted_sensitivity": 0.6502402798361084,
+      "primary_c_index": 0.6500721132792836,
+      "primary_improvement_candidate": false,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6584681727977882,
+        "2028": 0.6509097382714892,
+        "2029": 0.6408384287685734
+      },
+      "role": "factorial_control"
+    },
+    "M19_B01_LINEAR_TOX": {
+      "comparable_pairs_total": 183536,
+      "description": "Fixed K03 offset + L2-regularized linear pairwise residual correction on Z_TOX.",
+      "fold_count": 15,
+      "fold_max": 0.6778392704029932,
+      "fold_min": 0.6208179959100204,
+      "fold_range": 0.057021274492972784,
+      "fold_scores": {
+        "2027:0": 0.6389645776566758,
+        "2027:1": 0.6621556112143492,
+        "2027:2": 0.6728017205724212,
+        "2027:3": 0.6771844660194175,
+        "2027:4": 0.6247165532879818,
+        "2028:0": 0.6448457195885856,
+        "2028:1": 0.6714985544490845,
+        "2028:2": 0.6250306347520628,
+        "2028:3": 0.6514276002719238,
+        "2028:4": 0.658804099263149,
+        "2029:0": 0.6778392704029932,
+        "2029:1": 0.6490755627009647,
+        "2029:2": 0.6208179959100204,
+        "2029:3": 0.6275821198780901,
+        "2029:4": 0.6239359460598398
+      },
+      "fold_sd_ddof1": 0.020929458589957355,
+      "pair_count_weighted_sensitivity": 0.648578480516084,
+      "primary_c_index": 0.6484453621351706,
+      "primary_improvement_candidate": true,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6551645857501691,
+        "2028": 0.650321321664961,
+        "2029": 0.6398501789903815
+      },
+      "role": "primary_candidate"
+    },
+    "M19_B02_LINEAR_PRIOR": {
+      "comparable_pairs_total": 183536,
+      "description": "Fixed K03 offset + L2-regularized linear pairwise residual correction on audited Z_PRIOR.",
+      "fold_count": 15,
+      "fold_max": 0.6730833612320054,
+      "fold_min": 0.6234355828220859,
+      "fold_range": 0.04964777840991952,
+      "fold_scores": {
+        "2027:0": 0.6345659789801479,
+        "2027:1": 0.6624787913064555,
+        "2027:2": 0.6695342873686823,
+        "2027:3": 0.6730833612320054,
+        "2027:4": 0.6258083480305703,
+        "2028:0": 0.643685716495244,
+        "2028:1": 0.6661178927079987,
+        "2028:2": 0.6277673392696675,
+        "2028:3": 0.653382053025153,
+        "2028:4": 0.6532141949690862,
+        "2029:0": 0.6712526307584379,
+        "2029:1": 0.6402733118971061,
+        "2029:2": 0.6234355828220859,
+        "2029:3": 0.6335082966474771,
+        "2029:4": 0.6336283185840708
+      },
+      "fold_sd_ddof1": 0.0177354835473116,
+      "pair_count_weighted_sensitivity": 0.6475078458721995,
+      "primary_c_index": 0.6474490736062792,
+      "primary_improvement_candidate": true,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6530941533835722,
+        "2028": 0.6488334392934298,
+        "2029": 0.6404196281418356
+      },
+      "role": "primary_candidate"
+    },
+    "M19_B03_XGB_TOX": {
+      "comparable_pairs_total": 183536,
+      "description": "Fixed K03 offset + native XGBoost custom pairwise residual correction on Z_TOX.",
+      "fold_count": 15,
+      "fold_max": 0.6785654502845665,
+      "fold_min": 0.6233537832310838,
+      "fold_range": 0.05521166705348268,
+      "fold_scores": {
+        "2027:0": 0.6370961463604515,
+        "2027:1": 0.6641350892785004,
+        "2027:2": 0.6767309123997022,
+        "2027:3": 0.6785654502845665,
+        "2027:4": 0.6237927269673301,
+        "2028:0": 0.6465470574588199,
+        "2028:1": 0.6724221008673306,
+        "2028:2": 0.6286251123274242,
+        "2028:3": 0.6552090414683889,
+        "2028:4": 0.6500804607436267,
+        "2029:0": 0.6778782446020735,
+        "2029:1": 0.6498794212218649,
+        "2029:2": 0.6233537832310838,
+        "2029:3": 0.6305028784287166,
+        "2029:4": 0.62574799831437
+      },
+      "fold_sd_ddof1": 0.020757019889270874,
+      "pair_count_weighted_sensitivity": 0.6495047293174091,
+      "primary_c_index": 0.6493710949302832,
+      "primary_improvement_candidate": true,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6560640650581101,
+        "2028": 0.650576754573118,
+        "2029": 0.6414724651596218
+      },
+      "role": "primary_candidate"
+    },
+    "M19_B04_PERMUTED_TOX_CONTROL": {
+      "comparable_pairs_total": 183536,
+      "description": "Negative control: identical to B03 except complete Z_TOX feature blocks permuted within inner-fold groups (seed 19041).",
+      "fold_count": 15,
+      "fold_max": 0.6794372125652818,
+      "fold_min": 0.6237927269673301,
+      "fold_range": 0.055644485597951654,
+      "fold_scores": {
+        "2027:0": 0.6359283768003114,
+        "2027:1": 0.6635291266058011,
+        "2027:2": 0.6765241128298453,
+        "2027:3": 0.6764312018747908,
+        "2027:4": 0.6237927269673301,
+        "2028:0": 0.6460057226819271,
+        "2028:1": 0.6705348538387408,
+        "2028:2": 0.6290335756882608,
+        "2028:3": 0.6518099932019035,
+        "2028:4": 0.6554162784788685,
+        "2029:0": 0.6794372125652818,
+        "2029:1": 0.6506028938906753,
+        "2029:2": 0.6239263803680981,
+        "2029:3": 0.6302488994243143,
+        "2029:4": 0.6259587020648968
+      },
+      "fold_sd_ddof1": 0.02050587966464137,
+      "pair_count_weighted_sensitivity": 0.6494093801760963,
+      "primary_c_index": 0.649278670485403,
+      "primary_improvement_candidate": false,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6552411090156157,
+        "2028": 0.6505600847779401,
+        "2029": 0.6420348176626532
+      },
+      "role": "negative_control"
+    },
+    "REF_K03": {
+      "comparable_pairs_total": 183536,
+      "description": "Unchanged accepted K03 equal-weight three-component ensemble.",
+      "fold_count": 15,
+      "fold_max": 0.6798269545560839,
+      "fold_min": 0.6232310838445808,
+      "fold_range": 0.05659587071150307,
+      "fold_scores": {
+        "2027:0": 0.6370961463604515,
+        "2027:1": 0.664902641997253,
+        "2027:2": 0.6762345934320456,
+        "2027:3": 0.6794024104452628,
+        "2027:4": 0.6249265138154027,
+        "2028:0": 0.6460830562214832,
+        "2028:1": 0.6737873433986509,
+        "2028:2": 0.6284617269830897,
+        "2028:3": 0.652192386131883,
+        "2028:4": 0.6540188024053527,
+        "2029:0": 0.6798269545560839,
+        "2029:1": 0.6515675241157556,
+        "2029:2": 0.6232310838445808,
+        "2029:3": 0.6313494751100576,
+        "2029:4": 0.6258322798145807
+      },
+      "fold_sd_ddof1": 0.02100440332676807,
+      "pair_count_weighted_sensitivity": 0.6500632028593846,
+      "primary_c_index": 0.6499275292421289,
+      "primary_improvement_candidate": false,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6565124612100831,
+        "2028": 0.6509086630280919,
+        "2029": 0.6423614634882118
+      },
+      "role": "reference"
+    }
+  },
+  "component_standalone_clean_primaries": {
+    "A_ORIGINAL": {
+      "comparable_pairs_total": 183536,
+      "fold_count": 15,
+      "fold_max": 0.6830431871442919,
+      "fold_min": 0.6042126789366054,
+      "fold_range": 0.07883050820768656,
+      "fold_scores": {
+        "2027:0": 0.6160373686259245,
+        "2027:1": 0.6452290538902804,
+        "2027:2": 0.6587393498221523,
+        "2027:3": 0.6830431871442919,
+        "2027:4": 0.6097673637356177,
+        "2028:0": 0.6485963962570567,
+        "2028:1": 0.6729842595566977,
+        "2028:2": 0.6225798545870436,
+        "2028:3": 0.6530421481985044,
+        "2028:4": 0.6468620309985602,
+        "2029:0": 0.6711746823602774,
+        "2029:1": 0.6463826366559485,
+        "2029:2": 0.6042126789366054,
+        "2029:3": 0.6286403657297663,
+        "2029:4": 0.6359039190897599
+      },
+      "fold_sd_ddof1": 0.023477511506419486,
+      "pair_count_weighted_sensitivity": 0.6429419841339029,
+      "primary_c_index": 0.6428796863725658,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6425632646436534,
+        "2028": 0.6488129379195725,
+        "2029": 0.6372628565544715
+      }
+    },
+    "A_TOX": {
+      "comparable_pairs_total": 183536,
+      "fold_count": 15,
+      "fold_max": 0.6869768998995648,
+      "fold_min": 0.6062576687116564,
+      "fold_range": 0.08071923118790836,
+      "fold_scores": {
+        "2027:0": 0.6238614246788634,
+        "2027:1": 0.6475721095580512,
+        "2027:2": 0.6646124576060882,
+        "2027:3": 0.6869768998995648,
+        "2027:4": 0.6127488032249937,
+        "2028:0": 0.6468950583868224,
+        "2028:1": 0.6757548988114359,
+        "2028:2": 0.621231925496283,
+        "2028:3": 0.636386811692726,
+        "2028:4": 0.6538917591259422,
+        "2029:0": 0.6713695533556785,
+        "2029:1": 0.6314308681672026,
+        "2029:2": 0.6062576687116564,
+        "2029:3": 0.6117084321029461,
+        "2029:4": 0.6346396965865992
+      },
+      "fold_sd_ddof1": 0.02498516561553644,
+      "pair_count_weighted_sensitivity": 0.6418114157440502,
+      "primary_c_index": 0.6416892244936568,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6471543389935123,
+        "2028": 0.6468320907026419,
+        "2029": 0.6310812437848166
+      }
+    },
+    "B_ORIGINAL": {
+      "comparable_pairs_total": 183536,
+      "fold_count": 15,
+      "fold_max": 0.6684800803481754,
+      "fold_min": 0.6142472020259783,
+      "fold_range": 0.05423287832219714,
+      "fold_scores": {
+        "2027:0": 0.629349941611522,
+        "2027:1": 0.6447442837521209,
+        "2027:2": 0.6620481429398627,
+        "2027:3": 0.6684800803481754,
+        "2027:4": 0.624758545393466,
+        "2028:0": 0.6366870311654165,
+        "2028:1": 0.6623433986508191,
+        "2028:2": 0.6142472020259783,
+        "2028:3": 0.6431424201223658,
+        "2028:4": 0.6448716862877953,
+        "2029:0": 0.6645100943175618,
+        "2029:1": 0.6413987138263666,
+        "2029:2": 0.6289979550102249,
+        "2029:3": 0.626693193362682,
+        "2029:4": 0.6248630425621576
+      },
+      "fold_sd_ddof1": 0.01686682416442981,
+      "pair_count_weighted_sensitivity": 0.6412120782843693,
+      "primary_c_index": 0.6411423820917677,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6458761988090294,
+        "2028": 0.6402583476504751,
+        "2029": 0.6372925998157986
+      }
+    },
+    "B_TOX": {
+      "comparable_pairs_total": 183536,
+      "fold_count": 15,
+      "fold_max": 0.6756956894535817,
+      "fold_min": 0.6204966914467772,
+      "fold_range": 0.0551989980068045,
+      "fold_scores": {
+        "2027:0": 0.6333982094200078,
+        "2027:1": 0.6435323584067222,
+        "2027:2": 0.6692447679708826,
+        "2027:3": 0.6729159691998661,
+        "2027:4": 0.6245905769715293,
+        "2028:0": 0.6407083752223339,
+        "2028:1": 0.6633472534532605,
+        "2028:2": 0.6204966914467772,
+        "2028:3": 0.6475611828687967,
+        "2028:4": 0.6401710849496062,
+        "2029:0": 0.6756956894535817,
+        "2029:1": 0.640152733118971,
+        "2029:2": 0.6260940695296523,
+        "2029:3": 0.6237724348120556,
+        "2029:4": 0.629582806573957
+      },
+      "fold_sd_ddof1": 0.0186693711434022,
+      "pair_count_weighted_sensitivity": 0.6435358730712231,
+      "primary_c_index": 0.6434176135598667,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.6487363763938017,
+        "2028": 0.6424569175881548,
+        "2029": 0.6390595466976435
+      }
+    },
+    "C_ORIGINAL": {
+      "comparable_pairs_total": 183536,
+      "fold_count": 15,
+      "fold_max": 0.6563787670679486,
+      "fold_min": 0.590897597977244,
+      "fold_range": 0.06548116909070467,
+      "fold_scores": {
+        "2027:0": 0.6321136629038536,
+        "2027:1": 0.6563787670679486,
+        "2027:2": 0.6556787161882703,
+        "2027:3": 0.6464680281218614,
+        "2027:4": 0.6053162005542958,
+        "2028:0": 0.6258216688577837,
+        "2028:1": 0.647687118535175,
+        "2028:2": 0.6123274242300466,
+        "2028:3": 0.6309058463630184,
+        "2028:4": 0.6368679596849327,
+        "2029:0": 0.6527009119962585,
+        "2029:1": 0.625,
+        "2029:2": 0.6132924335378324,
+        "2029:3": 0.6170843210294615,
+        "2029:4": 0.590897597977244
+      },
+      "fold_sd_ddof1": 0.019722967176934728,
+      "pair_count_weighted_sensitivity": 0.6300916441461075,
+      "primary_c_index": 0.6299027104698656,
+      "repeat_count": 3,
+      "repeat_means": {
+        "2027": 0.639191074967246,
+        "2028": 0.6307220035341914,
+        "2029": 0.6197950529081592
+      }
+    }
+  },
+  "config_sha256": "cacde515eed9012fef18b4c4e7d9804b5f2a8b84f4d17b2b3000ab09c66853ab",
+  "date": "2026-12-27",
+  "deltas_vs_k03": {
+    "M19_A01_BOTH_TOX_CONTROL": {
+      "fold_delta_mean": 0.0004703797924124379,
+      "fold_delta_sd_ddof1": 0.003734484045952217,
+      "fold_deltas": {
+        "2027:0": 0.005605293888672591,
+        "2027:1": 0.00028278258059299954,
+        "2027:2": 0.005087269418479701,
+        "2027:3": 0.001088048208905179,
+        "2027:4": -0.0018896447467875443,
+        "2028:0": 0.004060010826695604,
+        "2028:1": 0.0012046257629295676,
+        "2028:2": -0.00016338534433468777,
+        "2028:3": -0.004248810333106645,
+        "2028:4": 0.0042771237401542095,
+        "2029:0": -0.0001169225972406096,
+        "2029:1": -0.00542604501607713,
+        "2029:2": 0.002044989775051076,
+        "2029:3": -0.00668811378259393,
+        "2029:4": 0.0019384745048461882
+      },
+      "fold_losses": 6,
+      "fold_ties": 0,
+      "fold_wins": 9,
+      "nonnegative_folds": 9,
+      "observed_primary_delta": 0.00047037979241248973,
+      "positive_repeat_deltas": 2,
+      "repeat_delta_means": {
+        "2027": 0.002034749869972585,
+        "2028": 0.0010259129304676096,
+        "2029": -0.0016495234232028811
+      }
+    },
+    "M19_A02_COX_TOX_ONLY": {
+      "fold_delta_mean": 3.4508659866072654e-05,
+      "fold_delta_sd_ddof1": 0.002085533544327332,
+      "fold_deltas": {
+        "2027:0": 0.0028804982483456865,
+        "2027:1": -0.0029894158519835345,
+        "2027:2": -0.0002895193977996424,
+        "2027:3": -0.0002092400401740857,
+        "2027:4": -0.0006298815822625148,
+        "2028:0": 0.0029386745031320105,
+        "2028:1": -0.0018470928364922035,
+        "2028:2": 0.000653541377338418,
+        "2028:3": 0.00220938137321558,
+        "2028:4": -0.003641907343101547,
+        "2029:0": 0.0021825551484916383,
+        "2029:1": -0.0017282958199356102,
+        "2029:2": 0.0005725971370142968,
+        "2029:3": -0.001269895022011469,
+        "2029:4": 0.001685630004214067
+      },
+      "fold_losses": 8,
+      "fold_ties": 0,
+      "fold_wins": 7,
+      "nonnegative_folds": 7,
+      "observed_primary_delta": 3.450865986598384e-05,
+      "positive_repeat_deltas": 2,
+      "repeat_delta_means": {
+        "2027": -0.0002475117247748182,
+        "2028": 6.251941481845158e-05,
+        "2029": 0.0002885182895545846
+      }
+    },
+    "M19_A03_AFT_TOX_ONLY": {
+      "fold_delta_mean": 0.000144584037154738,
+      "fold_delta_sd_ddof1": 0.003166682246599779,
+      "fold_deltas": {
+        "2027:0": 0.004203970416504443,
+        "2027:1": 0.003756968570736041,
+        "2027:2": 0.0018611961287120504,
+        "2027:3": 0.00046032808838292194,
+        "2027:4": -0.0005039052658100118,
+        "2028:0": 0.0023200061866832655,
+        "2028:1": 0.000722775457757785,
+        "2028:2": -0.004043787272281718,
+        "2028:3": -0.003016655336505747,
+        "2028:4": 0.004023037181333122,
+        "2029:0": 0.0005456387871228818,
+        "2029:1": -0.0050643086816719585,
+        "2029:2": 0.002740286298568484,
+        "2029:3": -0.0047832712495766705,
+        "2029:4": -0.0010535187526338197
+      },
+      "fold_losses": 6,
+      "fold_ties": 0,
+      "fold_wins": 9,
+      "nonnegative_folds": 9,
+      "observed_primary_delta": 0.00014458403715467139,
+      "positive_repeat_deltas": 2,
+      "repeat_delta_means": {
+        "2027": 0.001955711587705089,
+        "2028": 1.0752433973415521e-06,
+        "2029": -0.0015230347196382166
+      }
+    },
+    "M19_B01_LINEAR_TOX": {
+      "fold_delta_mean": -0.0014821671069582913,
+      "fold_delta_sd_ddof1": 0.002246133427693679,
+      "fold_deltas": {
+        "2027:0": 0.001868431296224271,
+        "2027:1": -0.0027470307829038365,
+        "2027:2": -0.0034328728596244584,
+        "2027:3": -0.0022179444258453307,
+        "2027:4": -0.00020996052742083826,
+        "2028:0": -0.001237336632897601,
+        "2028:1": -0.0022887889495664115,
+        "2028:2": -0.0034310922310268888,
+        "2028:3": -0.000764785859959205,
+        "2028:4": 0.004785296857796273,
+        "2029:0": -0.0019876841530906963,
+        "2029:1": -0.002491961414790911,
+        "2029:2": -0.0024130879345604095,
+        "2029:3": -0.003767355231967473,
+        "2029:4": -0.0018963337547408532
+      },
+      "fold_losses": 13,
+      "fold_ties": 0,
+      "fold_wins": 2,
+      "nonnegative_folds": 2,
+      "observed_primary_delta": -0.0014821671069583653,
+      "positive_repeat_deltas": 0,
+      "repeat_delta_means": {
+        "2027": -0.0013478754599140386,
+        "2028": -0.0005873413631307667,
+        "2029": -0.0025112844978300687
+      }
+    },
+    "M19_B02_LINEAR_PRIOR": {
+      "fold_delta_mean": -0.002478455635849682,
+      "fold_delta_sd_ddof1": 0.004923770153402981,
+      "fold_deltas": {
+        "2027:0": -0.0025301673803036495,
+        "2027:1": -0.0024238506907975355,
+        "2027:2": -0.006700306063363359,
+        "2027:3": -0.006319049213257433,
+        "2027:4": 0.0008818342151676317,
+        "2028:0": -0.0023973397262392337,
+        "2028:1": -0.007669450690652169,
+        "2028:2": -0.0006943877134221177,
+        "2028:3": 0.0011896668932699361,
+        "2028:4": -0.0008046074362665356,
+        "2029:0": -0.008574323797646,
+        "2029:1": -0.011294212218649458,
+        "2029:2": 0.00020449897750507429,
+        "2029:3": 0.0021588215374195308,
+        "2029:4": 0.007796038769490088
+      },
+      "fold_losses": 10,
+      "fold_ties": 0,
+      "fold_wins": 5,
+      "nonnegative_folds": 5,
+      "observed_primary_delta": -0.0024784556358496967,
+      "positive_repeat_deltas": 0,
+      "repeat_delta_means": {
+        "2027": -0.003418307826510869,
+        "2028": -0.002075223734662024,
+        "2029": -0.0019418353463761528
+      }
+    },
+    "M19_B03_XGB_TOX": {
+      "fold_delta_mean": -0.0005564343118455921,
+      "fold_delta_sd_ddof1": 0.0015184538033113377,
+      "fold_deltas": {
+        "2027:0": 0.0,
+        "2027:1": -0.0007675527187526177,
+        "2027:2": 0.0004963189676565616,
+        "2027:3": -0.0008369601606963428,
+        "2027:4": -0.0011337868480725266,
+        "2028:0": 0.0004640012373366975,
+        "2028:1": -0.0013652425313203098,
+        "2028:2": 0.00016338534433457674,
+        "2028:3": 0.003016655336505858,
+        "2028:4": -0.003938341661726019,
+        "2029:0": -0.0019487099540104191,
+        "2029:1": -0.0016881028938906528,
+        "2029:2": 0.00012269938650300016,
+        "2029:3": -0.0008465966813410164,
+        "2029:4": -8.428150021067005e-05
+      },
+      "fold_losses": 9,
+      "fold_ties": 1,
+      "fold_wins": 5,
+      "nonnegative_folds": 6,
+      "observed_primary_delta": -0.0005564343118457105,
+      "positive_repeat_deltas": 0,
+      "repeat_delta_means": {
+        "2027": -0.0004483961519729851,
+        "2028": -0.00033190845497383937,
+        "2029": -0.0008889983285899517
+      }
+    },
+    "M19_B04_PERMUTED_TOX_CONTROL": {
+      "fold_delta_mean": -0.0006488587567258675,
+      "fold_delta_sd_ddof1": 0.0012799631665193914,
+      "fold_deltas": {
+        "2027:0": -0.0011677695601400861,
+        "2027:1": -0.0013735153914519183,
+        "2027:2": 0.0002895193977996424,
+        "2027:3": -0.0029712085704720614,
+        "2027:4": -0.0011337868480725266,
+        "2028:0": -7.733353955607924e-05,
+        "2028:1": -0.003252489559910088,
+        "2028:2": 0.0005718487051711296,
+        "2028:3": -0.000382392929979547,
+        "2028:4": 0.0013974760735158132,
+        "2029:0": -0.00038974199080210603,
+        "2029:1": -0.0009646302250803096,
+        "2029:2": 0.000695296523517297,
+        "2029:3": -0.001100575685743288,
+        "2029:4": 0.0001264222503161161
+      },
+      "fold_losses": 10,
+      "fold_ties": 0,
+      "fold_wins": 5,
+      "nonnegative_folds": 5,
+      "observed_primary_delta": -0.0006488587567259341,
+      "positive_repeat_deltas": 0,
+      "repeat_delta_means": {
+        "2027": -0.00127135219446739,
+        "2028": -0.00034857825015175423,
+        "2029": -0.0003266458255584581
+      }
+    },
+    "REF_K03": null
+  },
+  "factorial_effects": {
+    "A_only_effect_C_A03_minus_REF": {
+      "candidate": "M19_A03_AFT_TOX_ONLY",
+      "comparator": "REF_K03",
+      "fold_contrasts": {
+        "2027:0": 0.004203970416504443,
+        "2027:1": 0.003756968570736041,
+        "2027:2": 0.0018611961287120504,
+        "2027:3": 0.00046032808838292194,
+        "2027:4": -0.0005039052658100118,
+        "2028:0": 0.0023200061866832655,
+        "2028:1": 0.000722775457757785,
+        "2028:2": -0.004043787272281718,
+        "2028:3": -0.003016655336505747,
+        "2028:4": 0.004023037181333122,
+        "2029:0": 0.0005456387871228818,
+        "2029:1": -0.0050643086816719585,
+        "2029:2": 0.002740286298568484,
+        "2029:3": -0.0047832712495766705,
+        "2029:4": -0.0010535187526338197
+      },
+      "fold_negative_count": 6,
+      "fold_positive_count": 9,
+      "primary_contrast": 0.00014458403715467139,
+      "repeat_contrast_means": {
+        "2027": 0.001955711587705089,
+        "2028": 1.0752433973415521e-06,
+        "2029": -0.0015230347196382166
+      }
+    },
+    "B_only_effect_C_A02_minus_REF": {
+      "candidate": "M19_A02_COX_TOX_ONLY",
+      "comparator": "REF_K03",
+      "fold_contrasts": {
+        "2027:0": 0.0028804982483456865,
+        "2027:1": -0.0029894158519835345,
+        "2027:2": -0.0002895193977996424,
+        "2027:3": -0.0002092400401740857,
+        "2027:4": -0.0006298815822625148,
+        "2028:0": 0.0029386745031320105,
+        "2028:1": -0.0018470928364922035,
+        "2028:2": 0.000653541377338418,
+        "2028:3": 0.00220938137321558,
+        "2028:4": -0.003641907343101547,
+        "2029:0": 0.0021825551484916383,
+        "2029:1": -0.0017282958199356102,
+        "2029:2": 0.0005725971370142968,
+        "2029:3": -0.001269895022011469,
+        "2029:4": 0.001685630004214067
+      },
+      "fold_negative_count": 8,
+      "fold_positive_count": 7,
+      "primary_contrast": 3.450865986598384e-05,
+      "repeat_contrast_means": {
+        "2027": -0.0002475117247748182,
+        "2028": 6.251941481845158e-05,
+        "2029": 0.0002885182895545846
+      }
+    },
+    "both_effect_C_A01_minus_REF": {
+      "candidate": "M19_A01_BOTH_TOX_CONTROL",
+      "comparator": "REF_K03",
+      "fold_contrasts": {
+        "2027:0": 0.005605293888672591,
+        "2027:1": 0.00028278258059299954,
+        "2027:2": 0.005087269418479701,
+        "2027:3": 0.001088048208905179,
+        "2027:4": -0.0018896447467875443,
+        "2028:0": 0.004060010826695604,
+        "2028:1": 0.0012046257629295676,
+        "2028:2": -0.00016338534433468777,
+        "2028:3": -0.004248810333106645,
+        "2028:4": 0.0042771237401542095,
+        "2029:0": -0.0001169225972406096,
+        "2029:1": -0.00542604501607713,
+        "2029:2": 0.002044989775051076,
+        "2029:3": -0.00668811378259393,
+        "2029:4": 0.0019384745048461882
+      },
+      "fold_negative_count": 6,
+      "fold_positive_count": 9,
+      "primary_contrast": 0.00047037979241248973,
+      "repeat_contrast_means": {
+        "2027": 0.002034749869972585,
+        "2028": 0.0010259129304676096,
+        "2029": -0.0016495234232028811
+      }
+    }
+  },
+  "factorial_interaction_contrast": {
+    "definition": "C(A01)-C(A02)-C(A03)+C(REF_K03); non-causal exploratory interaction contrast",
+    "fold_contrasts": {
+      "2027:0": -0.0014791747761775387,
+      "2027:1": -0.0004847701381595071,
+      "2027:2": 0.0035155926875672927,
+      "2027:3": 0.0008369601606963428,
+      "2027:4": -0.0007558578987150177,
+      "2028:0": -0.0011986698631196724,
+      "2028:1": 0.002328943141663986,
+      "2028:2": 0.0032268605506086123,
+      "2028:3": -0.003441536369816478,
+      "2028:4": 0.003895993901922634,
+      "2029:0": -0.0028451165328551298,
+      "2029:1": 0.0013665594855304386,
+      "2029:2": -0.0012678936605317048,
+      "2029:3": -0.0006349475110057901,
+      "2029:4": 0.0013063632532659408
+    },
+    "fold_negative_count": 8,
+    "fold_positive_count": 7,
+    "primary_contrast": 0.0002912870953918345,
+    "repeat_contrast_means": {
+      "2027": 0.0003265500070423144,
+      "2028": 0.0009623182722518165,
+      "2029": -0.00041500699311924905
+    }
+  },
+  "limitations": [
+    "Repeated registry development CV is exploratory and not independent confirmation; trial performance is unavailable locally.",
+    "Candidate selection has occurred cumulatively across M4-M19 on the same development partition; uncertainty is not fully captured by fixed-OOF bootstrap."
+  ],
+  "milestone": "M19",
+  "numerical_diagnostics": {
+    "m19a_reproduction_parity": {
+      "A01_M12C_exact_all_folds_all_scenarios": true,
+      "REF_K03_exact_all_folds_all_scenarios": true,
+      "original_AB_vs_M7_exact_all_folds": true
+    },
+    "m19b_convergence_and_numerical": {
+      "component_c_converged_all_inner_folds": true,
+      "linear_optimizers_all_converged_folds": true,
+      "xgboost_early_stopping_used_any_fold": false,
+      "xgboost_initial_correction_zero_all_folds": true
+    }
+  },
+  "primary_metric": "mean over three repeats of per-repeat mean of 5 outer-fold registry Harrell C-indices on frozen M3 development folds; no pooled raw-risk C-index",
+  "qualification_decision": {
+    "aggregate_only_no_patient_identifiers": true,
+    "candidate_qualification": {
+      "M19_A01_BOTH_TOX_CONTROL": {
+        "candidate_id": "M19_A01_BOTH_TOX_CONTROL",
+        "passes_either_route": false,
+        "role_status": "FACTORIAL_CONTROL_NOT_ROUTE_ELIGIBLE",
+        "route_a_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "nonnegative_folds_min": false,
+            "positive_repeat_deltas_min": true,
+            "primary_improvement_candidate": false,
+            "worst_paired_frozen_delta_min": true,
+            "worst_paired_schedule_delta_min": true
+          },
+          "failed_checks": [
+            "primary_improvement_candidate",
+            "clean_delta_min",
+            "nonnegative_folds_min"
+          ],
+          "passed": false,
+          "thresholds": {
+            "b03_clean_delta_vs_b04_min": 0.001,
+            "clean_delta_vs_k03_min": 0.002,
+            "mean_frozen_delta_min": -0.001,
+            "mean_schedule_delta_min": -0.001,
+            "minimum_nonnegative_folds": 10,
+            "minimum_positive_repeat_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_paired_frozen_delta_min": -0.003,
+            "worst_paired_schedule_delta_min": -0.004
+          }
+        },
+        "route_b_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": true,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "leave_one_domain_out_macro_positive_all": true,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "positive_domain_fraction_min": true,
+            "positive_repeat_macro_deltas_min": true,
+            "primary_improvement_candidate": false,
+            "worst_domain_paired_delta_min": false
+          },
+          "failed_checks": [
+            "primary_improvement_candidate",
+            "macro_domain_delta_min",
+            "worst_domain_paired_delta_min"
+          ],
+          "note": "worst_domain_paired_delta_min uses minimum paired same-domain delta vs K03; separate worst-domain score difference reported additionally in domain results.",
+          "passed": false,
+          "thresholds": {
+            "b03_macro_delta_must_exceed_b04": true,
+            "clean_delta_vs_k03_min": -0.002,
+            "leave_one_domain_out_macro_delta_positive": true,
+            "macro_domain_delta_min": 0.003,
+            "mean_frozen_delta_min": -0.002,
+            "mean_schedule_delta_min": -0.002,
+            "minimum_positive_domain_fraction": 0.6,
+            "minimum_positive_repeat_macro_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_domain_delta_min": 0.005
+          }
+        }
+      },
+      "M19_A02_COX_TOX_ONLY": {
+        "candidate_id": "M19_A02_COX_TOX_ONLY",
+        "passes_either_route": false,
+        "role_status": "PRIMARY_ELIGIBLE_IMPROVEMENT_CANDIDATE",
+        "route_a_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "nonnegative_folds_min": false,
+            "positive_repeat_deltas_min": true,
+            "primary_improvement_candidate": true,
+            "worst_paired_frozen_delta_min": true,
+            "worst_paired_schedule_delta_min": true
+          },
+          "failed_checks": [
+            "clean_delta_min",
+            "nonnegative_folds_min"
+          ],
+          "passed": false,
+          "thresholds": {
+            "b03_clean_delta_vs_b04_min": 0.001,
+            "clean_delta_vs_k03_min": 0.002,
+            "mean_frozen_delta_min": -0.001,
+            "mean_schedule_delta_min": -0.001,
+            "minimum_nonnegative_folds": 10,
+            "minimum_positive_repeat_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_paired_frozen_delta_min": -0.003,
+            "worst_paired_schedule_delta_min": -0.004
+          }
+        },
+        "route_b_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": true,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "leave_one_domain_out_macro_positive_all": true,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "positive_domain_fraction_min": true,
+            "positive_repeat_macro_deltas_min": true,
+            "primary_improvement_candidate": true,
+            "worst_domain_paired_delta_min": false
+          },
+          "failed_checks": [
+            "macro_domain_delta_min",
+            "worst_domain_paired_delta_min"
+          ],
+          "note": "worst_domain_paired_delta_min uses minimum paired same-domain delta vs K03; separate worst-domain score difference reported additionally in domain results.",
+          "passed": false,
+          "thresholds": {
+            "b03_macro_delta_must_exceed_b04": true,
+            "clean_delta_vs_k03_min": -0.002,
+            "leave_one_domain_out_macro_delta_positive": true,
+            "macro_domain_delta_min": 0.003,
+            "mean_frozen_delta_min": -0.002,
+            "mean_schedule_delta_min": -0.002,
+            "minimum_positive_domain_fraction": 0.6,
+            "minimum_positive_repeat_macro_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_domain_delta_min": 0.005
+          }
+        }
+      },
+      "M19_A03_AFT_TOX_ONLY": {
+        "candidate_id": "M19_A03_AFT_TOX_ONLY",
+        "passes_either_route": false,
+        "role_status": "FACTORIAL_CONTROL_NOT_ROUTE_ELIGIBLE",
+        "route_a_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "nonnegative_folds_min": false,
+            "positive_repeat_deltas_min": true,
+            "primary_improvement_candidate": false,
+            "worst_paired_frozen_delta_min": true,
+            "worst_paired_schedule_delta_min": true
+          },
+          "failed_checks": [
+            "primary_improvement_candidate",
+            "clean_delta_min",
+            "nonnegative_folds_min"
+          ],
+          "passed": false,
+          "thresholds": {
+            "b03_clean_delta_vs_b04_min": 0.001,
+            "clean_delta_vs_k03_min": 0.002,
+            "mean_frozen_delta_min": -0.001,
+            "mean_schedule_delta_min": -0.001,
+            "minimum_nonnegative_folds": 10,
+            "minimum_positive_repeat_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_paired_frozen_delta_min": -0.003,
+            "worst_paired_schedule_delta_min": -0.004
+          }
+        },
+        "route_b_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": true,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "leave_one_domain_out_macro_positive_all": true,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "positive_domain_fraction_min": true,
+            "positive_repeat_macro_deltas_min": true,
+            "primary_improvement_candidate": false,
+            "worst_domain_paired_delta_min": false
+          },
+          "failed_checks": [
+            "primary_improvement_candidate",
+            "macro_domain_delta_min",
+            "worst_domain_paired_delta_min"
+          ],
+          "note": "worst_domain_paired_delta_min uses minimum paired same-domain delta vs K03; separate worst-domain score difference reported additionally in domain results.",
+          "passed": false,
+          "thresholds": {
+            "b03_macro_delta_must_exceed_b04": true,
+            "clean_delta_vs_k03_min": -0.002,
+            "leave_one_domain_out_macro_delta_positive": true,
+            "macro_domain_delta_min": 0.003,
+            "mean_frozen_delta_min": -0.002,
+            "mean_schedule_delta_min": -0.002,
+            "minimum_positive_domain_fraction": 0.6,
+            "minimum_positive_repeat_macro_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_domain_delta_min": 0.005
+          }
+        }
+      },
+      "M19_B01_LINEAR_TOX": {
+        "candidate_id": "M19_B01_LINEAR_TOX",
+        "passes_either_route": false,
+        "role_status": "PRIMARY_ELIGIBLE_IMPROVEMENT_CANDIDATE",
+        "route_a_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "mean_frozen_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "nonnegative_folds_min": false,
+            "positive_repeat_deltas_min": false,
+            "primary_improvement_candidate": true,
+            "worst_paired_frozen_delta_min": true,
+            "worst_paired_schedule_delta_min": true
+          },
+          "failed_checks": [
+            "clean_delta_min",
+            "nonnegative_folds_min",
+            "positive_repeat_deltas_min",
+            "mean_frozen_delta_min",
+            "mean_schedule_delta_min"
+          ],
+          "passed": false,
+          "thresholds": {
+            "b03_clean_delta_vs_b04_min": 0.001,
+            "clean_delta_vs_k03_min": 0.002,
+            "mean_frozen_delta_min": -0.001,
+            "mean_schedule_delta_min": -0.001,
+            "minimum_nonnegative_folds": 10,
+            "minimum_positive_repeat_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_paired_frozen_delta_min": -0.003,
+            "worst_paired_schedule_delta_min": -0.004
+          }
+        },
+        "route_b_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": true,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "leave_one_domain_out_macro_positive_all": false,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "positive_domain_fraction_min": false,
+            "positive_repeat_macro_deltas_min": true,
+            "primary_improvement_candidate": true,
+            "worst_domain_paired_delta_min": false
+          },
+          "failed_checks": [
+            "macro_domain_delta_min",
+            "worst_domain_paired_delta_min",
+            "positive_domain_fraction_min",
+            "leave_one_domain_out_macro_positive_all"
+          ],
+          "note": "worst_domain_paired_delta_min uses minimum paired same-domain delta vs K03; separate worst-domain score difference reported additionally in domain results.",
+          "passed": false,
+          "thresholds": {
+            "b03_macro_delta_must_exceed_b04": true,
+            "clean_delta_vs_k03_min": -0.002,
+            "leave_one_domain_out_macro_delta_positive": true,
+            "macro_domain_delta_min": 0.003,
+            "mean_frozen_delta_min": -0.002,
+            "mean_schedule_delta_min": -0.002,
+            "minimum_positive_domain_fraction": 0.6,
+            "minimum_positive_repeat_macro_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_domain_delta_min": 0.005
+          }
+        }
+      },
+      "M19_B02_LINEAR_PRIOR": {
+        "candidate_id": "M19_B02_LINEAR_PRIOR",
+        "passes_either_route": false,
+        "role_status": "PRIMARY_ELIGIBLE_IMPROVEMENT_CANDIDATE",
+        "route_a_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "mean_frozen_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "nonnegative_folds_min": false,
+            "positive_repeat_deltas_min": false,
+            "primary_improvement_candidate": true,
+            "worst_paired_frozen_delta_min": true,
+            "worst_paired_schedule_delta_min": true
+          },
+          "failed_checks": [
+            "clean_delta_min",
+            "nonnegative_folds_min",
+            "positive_repeat_deltas_min",
+            "mean_frozen_delta_min",
+            "mean_schedule_delta_min"
+          ],
+          "passed": false,
+          "thresholds": {
+            "b03_clean_delta_vs_b04_min": 0.001,
+            "clean_delta_vs_k03_min": 0.002,
+            "mean_frozen_delta_min": -0.001,
+            "mean_schedule_delta_min": -0.001,
+            "minimum_nonnegative_folds": 10,
+            "minimum_positive_repeat_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_paired_frozen_delta_min": -0.003,
+            "worst_paired_schedule_delta_min": -0.004
+          }
+        },
+        "route_b_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": false,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "leave_one_domain_out_macro_positive_all": false,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": false,
+            "mean_schedule_delta_min": false,
+            "positive_domain_fraction_min": false,
+            "positive_repeat_macro_deltas_min": false,
+            "primary_improvement_candidate": true,
+            "worst_domain_paired_delta_min": false
+          },
+          "failed_checks": [
+            "macro_domain_delta_min",
+            "worst_domain_paired_delta_min",
+            "clean_delta_min",
+            "mean_frozen_delta_min",
+            "mean_schedule_delta_min",
+            "positive_domain_fraction_min",
+            "leave_one_domain_out_macro_positive_all",
+            "positive_repeat_macro_deltas_min"
+          ],
+          "note": "worst_domain_paired_delta_min uses minimum paired same-domain delta vs K03; separate worst-domain score difference reported additionally in domain results.",
+          "passed": false,
+          "thresholds": {
+            "b03_macro_delta_must_exceed_b04": true,
+            "clean_delta_vs_k03_min": -0.002,
+            "leave_one_domain_out_macro_delta_positive": true,
+            "macro_domain_delta_min": 0.003,
+            "mean_frozen_delta_min": -0.002,
+            "mean_schedule_delta_min": -0.002,
+            "minimum_positive_domain_fraction": 0.6,
+            "minimum_positive_repeat_macro_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_domain_delta_min": 0.005
+          }
+        }
+      },
+      "M19_B03_XGB_TOX": {
+        "candidate_id": "M19_B03_XGB_TOX",
+        "passes_either_route": false,
+        "role_status": "PRIMARY_ELIGIBLE_IMPROVEMENT_CANDIDATE",
+        "route_a_general_discrimination": {
+          "checks": {
+            "b03_clean_delta_vs_b04_min": false,
+            "clean_delta_min": false,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "nonnegative_folds_min": false,
+            "positive_repeat_deltas_min": false,
+            "primary_improvement_candidate": true,
+            "worst_paired_frozen_delta_min": true,
+            "worst_paired_schedule_delta_min": true
+          },
+          "failed_checks": [
+            "clean_delta_min",
+            "nonnegative_folds_min",
+            "positive_repeat_deltas_min",
+            "b03_clean_delta_vs_b04_min"
+          ],
+          "passed": false,
+          "thresholds": {
+            "b03_clean_delta_vs_b04_min": 0.001,
+            "clean_delta_vs_k03_min": 0.002,
+            "mean_frozen_delta_min": -0.001,
+            "mean_schedule_delta_min": -0.001,
+            "minimum_nonnegative_folds": 10,
+            "minimum_positive_repeat_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_paired_frozen_delta_min": -0.003,
+            "worst_paired_schedule_delta_min": -0.004
+          }
+        },
+        "route_b_population_shift_robustness": {
+          "checks": {
+            "b03_macro_delta_exceeds_b04": false,
+            "clean_delta_min": true,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "leave_one_domain_out_macro_positive_all": false,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "positive_domain_fraction_min": false,
+            "positive_repeat_macro_deltas_min": false,
+            "primary_improvement_candidate": true,
+            "worst_domain_paired_delta_min": false
+          },
+          "failed_checks": [
+            "macro_domain_delta_min",
+            "worst_domain_paired_delta_min",
+            "positive_domain_fraction_min",
+            "leave_one_domain_out_macro_positive_all",
+            "positive_repeat_macro_deltas_min",
+            "b03_macro_delta_exceeds_b04"
+          ],
+          "note": "worst_domain_paired_delta_min uses minimum paired same-domain delta vs K03; separate worst-domain score difference reported additionally in domain results.",
+          "passed": false,
+          "thresholds": {
+            "b03_macro_delta_must_exceed_b04": true,
+            "clean_delta_vs_k03_min": -0.002,
+            "leave_one_domain_out_macro_delta_positive": true,
+            "macro_domain_delta_min": 0.003,
+            "mean_frozen_delta_min": -0.002,
+            "mean_schedule_delta_min": -0.002,
+            "minimum_positive_domain_fraction": 0.6,
+            "minimum_positive_repeat_macro_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_domain_delta_min": 0.005
+          }
+        }
+      },
+      "M19_B04_PERMUTED_TOX_CONTROL": {
+        "candidate_id": "M19_B04_PERMUTED_TOX_CONTROL",
+        "passes_either_route": false,
+        "role_status": "NEGATIVE_CONTROL_NOT_PROMOTABLE",
+        "route_a_general_discrimination": {
+          "checks": {
+            "clean_delta_min": false,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "nonnegative_folds_min": false,
+            "positive_repeat_deltas_min": false,
+            "primary_improvement_candidate": false,
+            "worst_paired_frozen_delta_min": true,
+            "worst_paired_schedule_delta_min": true
+          },
+          "failed_checks": [
+            "primary_improvement_candidate",
+            "clean_delta_min",
+            "nonnegative_folds_min",
+            "positive_repeat_deltas_min"
+          ],
+          "passed": false,
+          "thresholds": {
+            "b03_clean_delta_vs_b04_min": 0.001,
+            "clean_delta_vs_k03_min": 0.002,
+            "mean_frozen_delta_min": -0.001,
+            "mean_schedule_delta_min": -0.001,
+            "minimum_nonnegative_folds": 10,
+            "minimum_positive_repeat_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_paired_frozen_delta_min": -0.003,
+            "worst_paired_schedule_delta_min": -0.004
+          }
+        },
+        "route_b_population_shift_robustness": {
+          "checks": {
+            "clean_delta_min": true,
+            "feature_integrity_and_no_unresolved_acquisition_failure": true,
+            "leave_one_domain_out_macro_positive_all": false,
+            "macro_domain_delta_min": false,
+            "mean_frozen_delta_min": true,
+            "mean_schedule_delta_min": true,
+            "positive_domain_fraction_min": false,
+            "positive_repeat_macro_deltas_min": false,
+            "primary_improvement_candidate": false,
+            "worst_domain_paired_delta_min": false
+          },
+          "failed_checks": [
+            "primary_improvement_candidate",
+            "macro_domain_delta_min",
+            "worst_domain_paired_delta_min",
+            "positive_domain_fraction_min",
+            "leave_one_domain_out_macro_positive_all",
+            "positive_repeat_macro_deltas_min"
+          ],
+          "note": "worst_domain_paired_delta_min uses minimum paired same-domain delta vs K03; separate worst-domain score difference reported additionally in domain results.",
+          "passed": false,
+          "thresholds": {
+            "b03_macro_delta_must_exceed_b04": true,
+            "clean_delta_vs_k03_min": -0.002,
+            "leave_one_domain_out_macro_delta_positive": true,
+            "macro_domain_delta_min": 0.003,
+            "mean_frozen_delta_min": -0.002,
+            "mean_schedule_delta_min": -0.002,
+            "minimum_positive_domain_fraction": 0.6,
+            "minimum_positive_repeat_macro_deltas": 2,
+            "require_no_unresolved_feature_integrity_or_acquisition_failure": true,
+            "worst_domain_delta_min": 0.005
+          }
+        }
+      }
+    },
+    "date": "2026-12-27",
+    "decision_disclosure": "Exploratory research on repeatedly used frozen development folds; paired bootstrap excludes refitting, prior selection and hidden-population uncertainty; bootstrap frequencies are descriptive, never posterior probabilities. No automatic promotion, full-data refit, confirmation re-access, notebook or submission.",
+    "feature_acquisition_sensitivity": {
+      "all_candidate_feature_integrity_passed": true,
+      "all_unresolved_acquisition_failures_false": true,
+      "assessment": "Explicit acquisition/documentation controls verified; Z_TOX excludes four explicit columns; Z_PRIOR excludes 14 acquisition/documentation-intensity proxies; M19A toxicity-coded retains four explicit columns on A/B (A02 via B_TOX) documented and stress-tested. Maximum absolute toxicity-absence scenario delta across M19A rows 0.001024. Residual diagnostic subgroup concentration reported descriptively in m19b_residual_diagnostics.json."
+    },
+    "feature_integrity_assessments": {
+      "M19_A01_BOTH_TOX_CONTROL": {
+        "acquisition_sensitive_controls": [
+          "M12C explicit columns identified and stress-tested"
+        ],
+        "explicit_acquisition_documentation_sensitive_features_present": true,
+        "feature_integrity_passed": true,
+        "notes": "M19A toxicity-coded representation uses exact accepted M12C features including four explicitly identified acquisition/documentation-sensitive columns; all feature definitions verified, temporal <=Day99, no masked identity mapping, toxicity stresses evaluated; not an unresolved integrity failure.",
+        "unresolved_feature_integrity_or_acquisition_failure": false
+      },
+      "M19_A02_COX_TOX_ONLY": {
+        "acquisition_sensitive_controls": [
+          "M12C explicit columns identified and stress-tested"
+        ],
+        "explicit_acquisition_documentation_sensitive_features_present": true,
+        "feature_integrity_passed": true,
+        "notes": "M19A toxicity-coded representation uses exact accepted M12C features including four explicitly identified acquisition/documentation-sensitive columns; all feature definitions verified, temporal <=Day99, no masked identity mapping, toxicity stresses evaluated; not an unresolved integrity failure.",
+        "unresolved_feature_integrity_or_acquisition_failure": false
+      },
+      "M19_A03_AFT_TOX_ONLY": {
+        "acquisition_sensitive_controls": [
+          "M12C explicit columns identified and stress-tested"
+        ],
+        "explicit_acquisition_documentation_sensitive_features_present": true,
+        "feature_integrity_passed": true,
+        "notes": "M19A toxicity-coded representation uses exact accepted M12C features including four explicitly identified acquisition/documentation-sensitive columns; all feature definitions verified, temporal <=Day99, no masked identity mapping, toxicity stresses evaluated; not an unresolved integrity failure.",
+        "unresolved_feature_integrity_or_acquisition_failure": false
+      },
+      "M19_B01_LINEAR_TOX": {
+        "acquisition_sensitive_controls": [
+          "Z_TOX excludes explicit acquisition/documentation-sensitive columns"
+        ],
+        "explicit_acquisition_documentation_sensitive_features_present": false,
+        "feature_integrity_passed": true,
+        "notes": "Z_TOX excludes all four explicitly acquisition/documentation-sensitive M12C columns; no missingness indicators added; structural toxicity absence returns exact K03 fallback.",
+        "unresolved_feature_integrity_or_acquisition_failure": false
+      },
+      "M19_B02_LINEAR_PRIOR": {
+        "acquisition_sensitive_controls": [
+          "Z_PRIOR acquisition proxy screen applied"
+        ],
+        "explicit_acquisition_documentation_sensitive_features_present": false,
+        "feature_integrity_passed": true,
+        "notes": "Z_PRIOR excludes acquisition/documentation-intensity proxies, exact duplicates, constants and unsupported semantics; audit frozen before scoring.",
+        "unresolved_feature_integrity_or_acquisition_failure": false
+      },
+      "M19_B03_XGB_TOX": {
+        "acquisition_sensitive_controls": [
+          "Z_TOX excludes explicit acquisition/documentation-sensitive columns"
+        ],
+        "explicit_acquisition_documentation_sensitive_features_present": false,
+        "feature_integrity_passed": true,
+        "notes": "Z_TOX excludes all four explicitly acquisition/documentation-sensitive M12C columns; no missingness indicators added; structural toxicity absence returns exact K03 fallback.",
+        "unresolved_feature_integrity_or_acquisition_failure": false
+      },
+      "M19_B04_PERMUTED_TOX_CONTROL": {
+        "acquisition_sensitive_controls": [
+          "Z_TOX excludes explicit acquisition/documentation-sensitive columns"
+        ],
+        "explicit_acquisition_documentation_sensitive_features_present": false,
+        "feature_integrity_passed": true,
+        "notes": "Z_TOX excludes all four explicitly acquisition/documentation-sensitive M12C columns; no missingness indicators added; structural toxicity absence returns exact K03 fallback.",
+        "unresolved_feature_integrity_or_acquisition_failure": false
+      },
+      "REF_K03": {
+        "acquisition_sensitive_controls": [
+          "M12C explicit columns identified and stress-tested"
+        ],
+        "explicit_acquisition_documentation_sensitive_features_present": false,
+        "feature_integrity_passed": true,
+        "notes": "Accepted reference K03 uses shared clinical-value compact A/B and restricted transfer C; no explicit acquisition-sensitive columns.",
+        "unresolved_feature_integrity_or_acquisition_failure": false
+      }
+    },
+    "future_kaggle_native_feasibility": "Feasible in principle with existing accepted CPU stack (numpy/pandas/scipy/xgboost 3.5.0, no new dependencies, empty Kaggle Install dependencies) if a candidate is later approved by Architect/Owner: M19A just swaps locked feature representation for one accepted component; M19B adds a small deterministic feature preprocessor plus linear/XGBoost correction on top of fixed K03 and preserves exact K03 fallback under structural absence. No notebook or deployment was generated or authorized in M19.",
+    "m19a_qualification_status": "NO_PREDECLARED_ROUTE_PASSED",
+    "m19b_qualification_status": "NO_PREDECLARED_ROUTE_PASSED",
+    "milestone": "M19",
+    "negative_control_assessment": {
+      "assessment": "Diagnostic negative control only; B03\u2212B04 clean difference +0.000092424; B04 net equivalent pairs -120.0 vs B03 -102.5. B04 never promotable; B03 Route A includes clean delta vs B04 >= +0.001 requirement.",
+      "b03_route_a_b04_check_passed": false,
+      "candidate_id": "M19_B04_PERMUTED_TOX_CONTROL",
+      "promotable": false
+    },
+    "passing_primary_candidates": [],
+    "population_shift_proxy_assessment": {
+      "all_domains_eligible": true,
+      "assessment": "Ten predeclared M18 clinical environments evaluated with identical patient/fold/domain masks; equal-domain macro, worst-domain paired delta, leave-one-domain-out and repeat stability reported in m19_domain_results.json. Registry proxies only, not independent trial populations.",
+      "macro_deltas": {
+        "M19_A01_BOTH_TOX_CONTROL": 0.0013856729877198548,
+        "M19_A02_COX_TOX_ONLY": 0.00048351822448156057,
+        "M19_A03_AFT_TOX_ONLY": 0.001074201012844389,
+        "M19_B01_LINEAR_TOX": -0.0002454501796481656,
+        "M19_B02_LINEAR_PRIOR": -0.003703725376396072,
+        "M19_B03_XGB_TOX": -0.0009722672669785215,
+        "M19_B04_PERMUTED_TOX_CONTROL": -0.00047044498723392003,
+        "REF_K03": 0.0
+      }
+    },
+    "principal_status": "M19_NEGATIVE_RESEARCH_RESULT",
+    "schema_version": "m19-qualification-decision-v1"
+  },
+  "schema_version": "m19-cv-results-v1",
+  "starting_checkpoint": "330d859c6c9ce67f754fb3294616a0e6ba61f402"
+}
