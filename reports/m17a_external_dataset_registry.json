@@ -1,0 +1,564 @@
+{
+  "actual_public_data_availability": {
+    "availability_assessment": "Only the 138-patient validation subset (30.1% of the 459-patient reported cohort) is publicly present in the pinned repository; the 321-patient training cohort and full 459-patient dataset are not publicly available, and publication data availability points to code/app rather than patient-level datasets.",
+    "availability_gate": "FAIL",
+    "public_fraction_of_reported_cohort": 0.3006535947712418,
+    "public_full_459_cohort_present": false,
+    "public_inference_template_rows": 5,
+    "public_patient_level_file_committed": false,
+    "public_training_dataset_present": false,
+    "public_training_rows": 0,
+    "public_validation_columns": 17,
+    "public_validation_rows": 138,
+    "public_validation_workbook": "Datasets/validation_dataset.xlsx",
+    "raw_files_written_to_disk": false,
+    "repository_tree_blobs_verified": 14,
+    "template_note": "Inference_dataset.xlsx and Inference_with_predictions.xlsx are 5-row repository schema/template files, not an independent validation cohort."
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "authorized_inspection_scope": "E13 only; prior blocked M12A/M14A sources not revisited; no external acquisition/integration/training/inference.",
+  "config_sha256": "9f35a193854e7349a8b8b99884094d51a4f2a7b0b3cca6ce7b08bce77a398466",
+  "date": "2026-12-26",
+  "implementation_version": "m17a-qualification-v1",
+  "license_and_independence_summary": {
+    "dataset_specific_license_found": false,
+    "independence_classification": "PLAUSIBLE_ACADEMIC_INDEPENDENCE_NOT_CERTIFIED_OVERLAP_UNRESOLVED_NOVARTIS_CONFLICTS_DISCLOSED",
+    "independence_gate": "UNRESOLVED",
+    "license_gate": "FAIL",
+    "model_specific_license_found": false,
+    "no_additional_agreement_accepted": true,
+    "no_provider_contact": true,
+    "publication_license": "CC BY-NC-ND 4.0",
+    "repository_license": "MIT"
+  },
+  "milestone": "M17A",
+  "outcome_and_endpoint_summary": {
+    "approximate_landmark_from_pfs_months": {
+      "censored_pd0_among_gt_threshold": 57,
+      "censored_pd0_among_le_threshold": 3,
+      "descriptive_only_not_a_verified_day99_risk_set": true,
+      "events_pd1_among_gt_threshold": 67,
+      "events_pd1_among_le_threshold": 11,
+      "limitations": [
+        "PFS is supplied only in months; exact day-level dates and treatment-start/calendar dates are absent.",
+        "PD combines progression or death and cannot be separated into documented progression versus death without prohibited recoding.",
+        "No separate event/censor/date fields exist; the approximate count is not an official Day-99 landmark risk set and is never used for model evaluation."
+      ],
+      "months_per_30_4375_days": 3.252566735112936,
+      "n_pfs_gt_threshold": 124,
+      "n_pfs_le_threshold": 14,
+      "threshold_days": 99.0
+    },
+    "death_to_progression_recoding_prohibited": true,
+    "endpoint_gate": "FAIL",
+    "landmark_gate": "FAIL",
+    "outcome_summary": {
+      "censored_pd_0": 60,
+      "combined_event_note": "PD is a combined progression-free-survival event indicator; the public workbook has no separate death, progression, cause, event-date or censor-date fields.",
+      "event_fraction": 0.5652173913043478,
+      "events_pd_1": 78,
+      "n_patients": 138,
+      "pfs_months": {
+        "max": 92.6,
+        "mean": 22.136956521739126,
+        "median": 14.35,
+        "min": 0.9,
+        "quantiles": {
+          "0.05": 2.27,
+          "0.25": 6.25,
+          "0.5": 14.35,
+          "0.75": 34.15,
+          "0.95": 61.43500000000002
+        },
+        "sd_pop": 20.047874136773373,
+        "unit": "months_per_repository_readme"
+      }
+    }
+  },
+  "pretrained_model_summary": {
+    "model_files_hash_only": [
+      {
+        "artifact_format": "python_joblib_pickle_serialized_object_untrusted",
+        "category": "pretrained_model",
+        "git_blob_sha1": "c6dc8dd5e7d651cadb8f5ceac492200715522bbc",
+        "license_status": "NO_MODEL_SPECIFIC_LICENSE_FOUND_SCOPE_AMBIGUOUS",
+        "path": "Models/coxnet_model.joblib",
+        "sha256": "5d73ba9d727de0b95ddac6fa87453f10e14fc0f6f0645ade2b8f5998603df85a",
+        "size_bytes": 14989,
+        "static_hash_only": true,
+        "unpickled_or_deserialized": false
+      },
+      {
+        "artifact_format": "python_joblib_pickle_serialized_object_untrusted",
+        "category": "pretrained_model",
+        "git_blob_sha1": "3062cf469ac264734805356767d5cf1a33412aa9",
+        "license_status": "NO_MODEL_SPECIFIC_LICENSE_FOUND_SCOPE_AMBIGUOUS",
+        "path": "Models/gbm_model.joblib",
+        "sha256": "a438af4f866980e96e119a8fe47c503e1371037b5c1d267eff69acb6c356e830",
+        "size_bytes": 33503,
+        "static_hash_only": true,
+        "unpickled_or_deserialized": false
+      },
+      {
+        "artifact_format": "python_joblib_pickle_serialized_object_untrusted",
+        "category": "model_background",
+        "git_blob_sha1": "46889e7bfe86b685842316ece36a518df6fa8efa",
+        "license_status": "NO_MODEL_SPECIFIC_LICENSE_FOUND_SCOPE_AMBIGUOUS",
+        "path": "App/shap_background_gbm.pkl",
+        "sha256": "75b488bf787375b1cd2d690016773fa81cca3dc99de0b64b68d2313586d27ed3",
+        "size_bytes": 24225,
+        "static_hash_only": true,
+        "unpickled_or_deserialized": false
+      }
+    ],
+    "model_gate": "FAIL",
+    "reuse_permitted": false,
+    "unpickled_or_deserialized": false
+  },
+  "public_workbook_schema": {
+    "absent_fields_audit": {
+      "calendar_date_columns_present": false,
+      "ecog_column_present": false,
+      "longitudinal_lab_vital_ecg_qol_columns_present": false,
+      "outcome_columns": [
+        "PD",
+        "PFS"
+      ],
+      "patient_id_column_present": false,
+      "predictor_columns": [
+        "Age",
+        "Menopausal",
+        "Hormone_Resistance_Primary",
+        "Hormone_Resistance_Secondary",
+        "ER",
+        "PgR",
+        "HER2",
+        "Ki67",
+        "Histotype",
+        "M_Brain",
+        "M_Liver",
+        "M_Bone",
+        "M_Peritoneal",
+        "Bone_Only",
+        "Sinc"
+      ],
+      "separate_death_field_present": false,
+      "separate_progression_field_present": false,
+      "treatment_start_date_column_present": false
+    },
+    "aggregate_only_no_patient_identifiers": true,
+    "baseline_only_clinicopathological_schema": true,
+    "binary_value_counts": {
+      "Bone_Only": {
+        "0": 117,
+        "1": 21
+      },
+      "HER2": {
+        "0": 47,
+        "1": 91
+      },
+      "Histotype": {
+        "0": 108,
+        "1": 27
+      },
+      "Hormone_Resistance_Primary": {
+        "0": 127,
+        "1": 11
+      },
+      "Hormone_Resistance_Secondary": {
+        "0": 105,
+        "1": 33
+      },
+      "M_Bone": {
+        "0": 51,
+        "1": 87
+      },
+      "M_Brain": {
+        "0": 131,
+        "1": 7
+      },
+      "M_Liver": {
+        "0": 92,
+        "1": 46
+      },
+      "M_Peritoneal": {
+        "0": 128,
+        "1": 10
+      },
+      "Menopausal": {
+        "0": 41,
+        "1": 96
+      },
+      "PD": {
+        "0": 60,
+        "1": 78
+      },
+      "Sinc": {
+        "0": 69,
+        "1": 67
+      }
+    },
+    "column_count": 17,
+    "column_summaries": [
+      {
+        "header": "Age",
+        "kind": "numeric",
+        "max": 87.4,
+        "mean": 61.33985507246378,
+        "median": 61.849999999999994,
+        "min": 28.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 12.780218749432414,
+        "unique_nonmissing": 121
+      },
+      {
+        "header": "Menopausal",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.7007299270072993,
+        "median": 1.0,
+        "min": 0.0,
+        "missing": 1,
+        "nonmissing": 137,
+        "sd_pop": 0.4579383106965875,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "Hormone_Resistance_Primary",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.07971014492753623,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.270843936101895,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "Hormone_Resistance_Secondary",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.2391304347826087,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.42655254065975184,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "ER",
+        "kind": "numeric",
+        "max": 100.0,
+        "mean": 84.45038167938931,
+        "median": 90.0,
+        "min": 10.0,
+        "missing": 7,
+        "nonmissing": 131,
+        "sd_pop": 16.29977461580609,
+        "unique_nonmissing": 16
+      },
+      {
+        "header": "PgR",
+        "kind": "numeric",
+        "max": 100.0,
+        "mean": 42.86923076923077,
+        "median": 40.0,
+        "min": 0.0,
+        "missing": 8,
+        "nonmissing": 130,
+        "sd_pop": 35.85491886897238,
+        "unique_nonmissing": 26
+      },
+      {
+        "header": "HER2",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.6594202898550725,
+        "median": 1.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.47390417932586826,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "Ki67",
+        "kind": "numeric",
+        "max": 80.0,
+        "mean": 26.426356589147286,
+        "median": 25.0,
+        "min": 2.0,
+        "missing": 9,
+        "nonmissing": 129,
+        "sd_pop": 16.380066915367408,
+        "unique_nonmissing": 25
+      },
+      {
+        "header": "Histotype",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.2,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 3,
+        "nonmissing": 135,
+        "sd_pop": 0.4,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "M_Brain",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.050724637681159424,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.21943483956125684,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "M_Liver",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.3333333333333333,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.47140452079103173,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "M_Bone",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.6304347826086957,
+        "median": 1.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.48268702850379386,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "M_Peritoneal",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.07246376811594203,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.2592542582608452,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "Bone_Only",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.15217391304347827,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.35918938351865887,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "Sinc",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.49264705882352944,
+        "median": 0.0,
+        "min": 0.0,
+        "missing": 2,
+        "nonmissing": 136,
+        "sd_pop": 0.4999459313326346,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "PD",
+        "kind": "numeric",
+        "max": 1.0,
+        "mean": 0.5652173913043478,
+        "median": 1.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 0.4957284456952773,
+        "unique_nonmissing": 2
+      },
+      {
+        "header": "PFS",
+        "kind": "numeric",
+        "max": 92.6,
+        "mean": 22.136956521739126,
+        "median": 14.35,
+        "min": 0.9,
+        "missing": 0,
+        "nonmissing": 138,
+        "sd_pop": 20.047874136773373,
+        "unique_nonmissing": 122
+      }
+    ],
+    "headers": [
+      "Age",
+      "Menopausal",
+      "Hormone_Resistance_Primary",
+      "Hormone_Resistance_Secondary",
+      "ER",
+      "PgR",
+      "HER2",
+      "Ki67",
+      "Histotype",
+      "M_Brain",
+      "M_Liver",
+      "M_Bone",
+      "M_Peritoneal",
+      "Bone_Only",
+      "Sinc",
+      "PD",
+      "PFS"
+    ],
+    "missing_counts": {
+      "Age": 0,
+      "Bone_Only": 0,
+      "ER": 7,
+      "HER2": 0,
+      "Histotype": 3,
+      "Hormone_Resistance_Primary": 0,
+      "Hormone_Resistance_Secondary": 0,
+      "Ki67": 9,
+      "M_Bone": 0,
+      "M_Brain": 0,
+      "M_Liver": 0,
+      "M_Peritoneal": 0,
+      "Menopausal": 1,
+      "PD": 0,
+      "PFS": 0,
+      "PgR": 8,
+      "Sinc": 2
+    },
+    "no_ecog_no_longitudinal_no_dates_no_separate_death_field": true,
+    "outcome_columns": [
+      "PD",
+      "PFS"
+    ],
+    "predictor_columns": [
+      "Age",
+      "Menopausal",
+      "Hormone_Resistance_Primary",
+      "Hormone_Resistance_Secondary",
+      "ER",
+      "PgR",
+      "HER2",
+      "Ki67",
+      "Histotype",
+      "M_Brain",
+      "M_Liver",
+      "M_Bone",
+      "M_Peritoneal",
+      "Bone_Only",
+      "Sinc"
+    ],
+    "predictor_count": 15,
+    "row_count": 138,
+    "sheet_count": 1
+  },
+  "qualification_limitations": [
+    "Static qualification only; no outcome model was trained, refit, evaluated or used for inference.",
+    "Publication/repository reported validation metrics are contextual only and not independent evidence.",
+    "Public validation workbook has only 15 baseline clinicopathological predictors, no ECOG/longitudinal modalities and combined PFS including death.",
+    "Masked competition code identities were never inferred; named external receptor/site/treatment fields were not mapped to masked slots.",
+    "Only the pinned public repository commit was inspected; no provider contact, agreement acceptance, public forum disclosure or uploads occurred."
+  ],
+  "registry_status": "E13_TARGETED_PUBLIC_ASSET_STATIC_QUALIFICATION_COMPLETE",
+  "reported_study": {
+    "conflict_statement": "Funding: None declared. Competing interests: multiple authors declared consulting fees/advisory roles and/or travel/accommodation from Novartis, Roche, Eli-Lilly, Amgen, Daiichi Sankyo, Pfizer and others, including Novartis relationships; all other authors declared no financial or non-financial competing interests.",
+    "data_availability_statement": "The code to perform external independent validation and to reproduce the validation results of this work is available at https://github.com/LucaMastrantoni/cdk46i-metastatic-bc-ml . The graphical interface for model predictions on single patients is available at the Streamlit app. No patient-level full-cohort dataset statement is provided; the repository contains only the 138-row validation workbook and 5-row inference templates (the 321-patient training dataset and full 459-patient cohort are not public).",
+    "design": "Retrospective cohort study at two Italian institutions (Fondazione Policlinico Universitario A. Gemelli IRCCS and Ospedale Isola Tiberina-Gemelli Isola, Rome), April 2017-December 2024; 459 HR+/HER2-negative metastatic breast cancer patients receiving first-line CDK4/6 inhibitor plus aromatase inhibitor or fulvestrant; 321 training / 138 validation split stratified by institution; 253 PFS events.",
+    "endpoint_statement": "Primary endpoint PFS was defined as the time from treatment initiation to disease progression, death from any cause or last follow-up determined by the attending physician based on imaging or clinical evaluation; patients alive without disease recurrence were censored at the last follow-up visit.",
+    "institutions": "Fondazione Policlinico Universitario A. Gemelli IRCCS and Ospedale Isola Tiberina-Gemelli Isola, Rome, Italy",
+    "reported_median_followup_months": 43.7,
+    "reported_median_pfs_months": 29.3,
+    "reported_metric_source": "Publication abstract/results and static saved notebook output; not independently recomputed; not competition score.",
+    "reported_total_cohort_size": 459,
+    "reported_total_events": 253,
+    "reported_training_events": 175,
+    "reported_training_size": 321,
+    "reported_validation_c_index": 0.74,
+    "reported_validation_c_index_95ci": [
+      0.67,
+      0.8
+    ],
+    "reported_validation_events": 78,
+    "reported_validation_median_pfs_months": 23.0,
+    "reported_validation_size": 138
+  },
+  "schema_version": "m17a-external-dataset-registry-v1",
+  "shared_feature_mapping_summary": {
+    "base_feature_space_rows": 146,
+    "base_transfer_informative_coverage_count": 2,
+    "base_transfer_informative_coverage_fraction": 0.0136986301369863,
+    "by_classification": {
+      "AMBIGUOUS_SEMANTICS": 1,
+      "DOCUMENTED_COARSENED_MATCH": 4,
+      "EXACT_SEMANTIC_MATCH": 0,
+      "SOURCE_SPECIFIC_ONLY": 0,
+      "TEMPORALLY_INCOMPATIBLE": 0,
+      "UNSUPPORTED": 157
+    },
+    "compact_feature_count": 30,
+    "compact_informative_coverage_count": 2,
+    "compact_informative_coverage_fraction": 0.06666666666666667,
+    "constant_or_redundant_matched_features": [
+      "metastatic_indicator",
+      "age_group_x_metastatic"
+    ],
+    "informative_shared_feature_count": 2,
+    "informative_shared_features": [
+      "age_group",
+      "menopausal_status"
+    ],
+    "m12c_selected_rows": 16,
+    "masked_slots_all_unsupported": true,
+    "matched_compact_features": [
+      "age_group",
+      "menopausal_status",
+      "metastatic_indicator"
+    ],
+    "matched_features_all": [
+      "age_group",
+      "menopausal_status",
+      "metastatic_indicator",
+      "age_group_x_metastatic"
+    ],
+    "total_matched_including_constant_or_redundant": 4,
+    "total_rows": 162
+  },
+  "source": {
+    "citation": "Pannunzio S, Mastrantoni L, Maliziola N, et al. The Breast. 2026;86:104715. doi:10.1016/j.breast.2026.104715. PMID:41637793; PMCID:PMC12890713.",
+    "dataset_id": "E13_PANNUNZIO_CDK46_MBC",
+    "doi": "10.1016/j.breast.2026.104715",
+    "pmcid": "PMC12890713",
+    "pmid": "41637793",
+    "publication_date": "2026-01-30 online; 2026-04 issue",
+    "publication_license": "CC BY-NC-ND 4.0",
+    "publication_sources": [
+      "https://doi.org/10.1016/j.breast.2026.104715",
+      "https://pubmed.ncbi.nlm.nih.gov/41637793/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12890713/",
+      "https://github.com/LucaMastrantoni/cdk46i-metastatic-bc-ml"
+    ],
+    "repository_license": "MIT",
+    "repository_pinned_commit": "5be448c1f4f6d4d2220cae2367487dc6b7705a25",
+    "repository_url": "https://github.com/LucaMastrantoni/cdk46i-metastatic-bc-ml",
+    "short_id": "E13",
+    "title": "Predicting progression-free survival in hormone-receptor positive (HR+/HER2-) metastatic breast cancer (MBC) treated with CDK4/6 inhibitors: A machine learning approach"
+  },
+  "starting_checkpoint": "40d29ff05230d0acde62aa72571475976b098729"
+}

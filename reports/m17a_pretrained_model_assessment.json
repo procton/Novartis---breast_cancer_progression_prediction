@@ -1,0 +1,166 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "artifact_safety_and_licensing": {
+    "artifact_safety_gate": "FAIL",
+    "license_gate": "FAIL",
+    "model_derivative_rights_unclear": true,
+    "model_specific_license_found": false,
+    "serialized_object_format": "joblib/pickle",
+    "training_data_license_unclear": true,
+    "unpickled_or_deserialized": false,
+    "unpickling_arbitrary_code_execution_risk": true
+  },
+  "config_sha256": "9f35a193854e7349a8b8b99884094d51a4f2a7b0b3cca6ce7b08bce77a398466",
+  "date": "2026-12-26",
+  "environment_and_compatibility": {
+    "declared_packages": [
+      "streamlit==1.52.0",
+      "numpy==1.26.4",
+      "pandas==2.2.3",
+      "scipy==1.11.4",
+      "scikit-learn==1.6.1",
+      "joblib==1.4.2",
+      "shap==0.46.0",
+      "optuna==4.3.0",
+      "matplotlib==3.8.4",
+      "seaborn==0.13.2",
+      "openpyxl==3.1.5",
+      "lifelines==0.30.0",
+      "tableone==0.9.5",
+      "scikit-survival==0.24.1"
+    ],
+    "declared_python": "3.10.13",
+    "native_runtime_compatible_without_new_dependencies": false,
+    "new_dependencies_allowed": false,
+    "required_unavailable_or_version_mismatched_packages": [
+      "scikit-survival==0.24.1",
+      "scikit-learn==1.6.1",
+      "joblib==1.4.2",
+      "shap==0.46.0",
+      "optuna==4.3.0",
+      "lifelines==0.30.0",
+      "tableone==0.9.5"
+    ],
+    "runtime_gate": "FAIL"
+  },
+  "implementation_version": "m17a-qualification-v1",
+  "input_schema": {
+    "competition_compact_raw_feature_count": 30,
+    "competition_transfer_raw_feature_count": 146,
+    "expected_predictor_count": 15,
+    "feature_schema_gate": "FAIL",
+    "incompatible_fields": [
+      "Continuous age, ER/PgR percentages, Ki67, named HER2-low status, named metastatic sites and hormone-resistance categories do not match accepted accepted competition representation.",
+      "Masked competition site/receptor/treatment slots cannot be populated from named E13 fields; no identity inference allowed.",
+      "The model requires 15 baseline clinicopathological predictors, including variables absent from public competition feature space and not recorded in competition data; competition K03/K04 use 30/146 raw features including longitudinal modalities."
+    ],
+    "legitimate_informative_shared_features": [
+      "age_group",
+      "menopausal_status"
+    ],
+    "model_expected_predictors": [
+      "Age",
+      "Menopausal",
+      "Hormone_Resistance_Primary",
+      "Hormone_Resistance_Secondary",
+      "ER",
+      "PgR",
+      "HER2",
+      "Ki67",
+      "Histotype",
+      "M_Brain",
+      "M_Liver",
+      "M_Bone",
+      "M_Peritoneal",
+      "Bone_Only",
+      "Sinc"
+    ],
+    "outcome_columns_excluded_from_model_inputs": [
+      "PD",
+      "PFS"
+    ]
+  },
+  "milestone": "M17A",
+  "model_inventory": [
+    {
+      "artifact_format": "python_joblib_pickle_serialized_object_untrusted",
+      "category": "pretrained_model",
+      "git_blob_sha1": "c6dc8dd5e7d651cadb8f5ceac492200715522bbc",
+      "license_status": "NO_MODEL_SPECIFIC_LICENSE_FOUND_SCOPE_AMBIGUOUS",
+      "path": "Models/coxnet_model.joblib",
+      "sha256": "5d73ba9d727de0b95ddac6fa87453f10e14fc0f6f0645ade2b8f5998603df85a",
+      "size_bytes": 14989,
+      "static_hash_only": true,
+      "unpickled_or_deserialized": false
+    },
+    {
+      "artifact_format": "python_joblib_pickle_serialized_object_untrusted",
+      "category": "pretrained_model",
+      "git_blob_sha1": "3062cf469ac264734805356767d5cf1a33412aa9",
+      "license_status": "NO_MODEL_SPECIFIC_LICENSE_FOUND_SCOPE_AMBIGUOUS",
+      "path": "Models/gbm_model.joblib",
+      "sha256": "a438af4f866980e96e119a8fe47c503e1371037b5c1d267eff69acb6c356e830",
+      "size_bytes": 33503,
+      "static_hash_only": true,
+      "unpickled_or_deserialized": false
+    },
+    {
+      "artifact_format": "python_joblib_pickle_serialized_object_untrusted",
+      "category": "model_background",
+      "git_blob_sha1": "46889e7bfe86b685842316ece36a518df6fa8efa",
+      "license_status": "NO_MODEL_SPECIFIC_LICENSE_FOUND_SCOPE_AMBIGUOUS",
+      "path": "App/shap_background_gbm.pkl",
+      "sha256": "75b488bf787375b1cd2d690016773fa81cca3dc99de0b64b68d2313586d27ed3",
+      "size_bytes": 24225,
+      "static_hash_only": true,
+      "unpickled_or_deserialized": false
+    }
+  ],
+  "overall_pretrained_model_gate": {
+    "permitted_action": "Static hashing/metadata inspection only; no unpickling, loading, inference, fine-tuning, deployment, redistribution or inclusion in any notebook/submission.",
+    "reasons": [
+      "Serialized joblib/pickle artifacts cannot be safely unpickled and were not loaded.",
+      "No model-specific license or training-data license permitting competition/prize/commercial use.",
+      "Declared runtime dependencies are not available under no-new-dependencies CPU-only governance.",
+      "Input schema and 15 named clinicopathological predictors are incompatible with accepted competition feature spaces and masked-variable policy.",
+      "No training dataset is public for audit, retraining or validation."
+    ],
+    "result": "FAIL",
+    "reuse_permitted": false
+  },
+  "schema_version": "m17a-pretrained-model-assessment-v1",
+  "starting_checkpoint": "40d29ff05230d0acde62aa72571475976b098729",
+  "static_repository_facts": {
+    "app_requirements_txt": [
+      "streamlit==1.52.0",
+      "numpy==1.26.4",
+      "pandas==2.2.3",
+      "scipy==1.11.4",
+      "scikit-learn==1.6.1",
+      "joblib==1.4.2",
+      "shap==0.46.0",
+      "optuna==4.3.0",
+      "matplotlib==3.8.4",
+      "seaborn==0.13.2",
+      "openpyxl==3.1.5",
+      "lifelines==0.30.0",
+      "tableone==0.9.5",
+      "scikit-survival==0.24.1"
+    ],
+    "env_python_requirement": "3.10.13",
+    "model_loader_seen_in_static_code": "joblib.load",
+    "model_training_dataset_public": false,
+    "repository_commit": "5be448c1f4f6d4d2220cae2367487dc6b7705a25",
+    "static_notebook_calls": [
+      "predict_survival_function",
+      "predict"
+    ],
+    "static_notebook_model_paths": [
+      "Models/coxnet_model.joblib",
+      "Models/gbm_model.joblib"
+    ],
+    "static_readme_model_description": "CoxNet regression and Gradient Boosting Machine survival models using scikit-survival; risk scores and survival functions exposed via Streamlit app."
+  },
+  "status": "PRETRAINED_MODEL_REUSE_NOT_FEASIBLE_OR_BLOCKED",
+  "target_dataset_id": "E13_PANNUNZIO_CDK46_MBC"
+}

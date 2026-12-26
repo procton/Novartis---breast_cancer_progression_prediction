@@ -1,0 +1,222 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_gates_passed": false,
+  "auxiliary_evidence_available_but_license_gate_blocks_use": true,
+  "auxiliary_or_restricted_use_feasible": false,
+  "config_sha256": "9f35a193854e7349a8b8b99884094d51a4f2a7b0b3cca6ce7b08bce77a398466",
+  "cpu_only": true,
+  "date": "2026-12-26",
+  "decision_rationale": [
+    "E13 is not feasible for full competition research use: only 138/459 patients are public, the 321-patient training cohort is absent, dataset/model licenses are absent or ambiguous/restrictive, independence is unresolved, endpoint PFS combines death and cannot be separated, exact Day-99 timing is absent, and only two informative accepted shared features exist.",
+    "E13 is not eligible even for auxiliary/restricted research use because the required license gate fails (publication CC BY-NC-ND 4.0; no dataset- or model-specific license; repo MIT scope over data/models unresolved).",
+    "Therefore the selected M17A status is M17A_NOT_FEASIBLE_OR_BLOCKED."
+  ],
+  "evidence_file_sha256": {
+    "reports/m17a_endpoint_and_landmark_assessment.json": "11aacaf624d806b8017a78d2d54161ad99ba97f4ebfb37167c9a1129aa631121",
+    "reports/m17a_external_dataset_registry.json": "409166a024a0b55dd80b77b1b413385067528beec8af5acb7a97c46247dc4eb8",
+    "reports/m17a_license_and_independence_assessment.json": "7a40add8ed355852c677086454b15f6960e0e64c19641bfc65c3377eec187a42",
+    "reports/m17a_pretrained_model_assessment.json": "9bdebedd3079dca1a711956aa74019403d4c7a34cdca611f49c6f6670665bf94",
+    "reports/m17a_public_asset_manifest.json": "07b998157f84c514b5fe17bf72b54b8646e2b1df6109005e55096cad6242f4cd",
+    "reports/m17a_shared_feature_matrix.csv": "855c5dee5f372b65aab12e49624e17a2030c179e53855e9cfde65a2c85a92c76"
+  },
+  "full_use_feasible": false,
+  "gate_result_counts": {
+    "FAIL": 6,
+    "PASS": 0,
+    "UNRESOLVED": 1
+  },
+  "gate_results": {
+    "G1_actual_public_data_availability": {
+      "details": {
+        "full_459_cohort_public": false,
+        "public_fraction_of_reported_cohort": 0.3006535947712418,
+        "public_training_rows": 0,
+        "public_validation_events": 78,
+        "public_validation_rows": 138,
+        "reported_total_cohort": 459,
+        "requirement_short": "Public availability of the reported or otherwise sufficiently powered complete cohort with usable predictors/outcomes.",
+        "template_rows_not_a_cohort": 5,
+        "training_dataset_public": false
+      },
+      "evidence_summary": "Only 138/459 (30.1%) patients (validation subset) are public; 0/321 training patients and no full cohort are publicly released; two inference files are five-row templates, not cohorts.",
+      "passed": false,
+      "requirement": "Public availability of the reported or otherwise sufficiently powered complete cohort with usable predictors and outcomes.",
+      "result": "FAIL"
+    },
+    "G2_dataset_and_model_licensing": {
+      "details": {
+        "dataset_specific_license_found": false,
+        "license_report_status": "LICENSE_AND_INDEPENDENCE_GATES_FAILED_OR_UNRESOLVED",
+        "model_specific_license_found": false,
+        "publication_license": "CC BY-NC-ND 4.0",
+        "repository_license": "MIT",
+        "requirement_short": "Unambiguous dataset-specific and model-specific license permitting competition/prize/commercial-sponsor research use and derived artifacts."
+      },
+      "evidence_summary": "Publication is CC BY-NC-ND 4.0 (non-commercial, no derivatives); repo MIT text does not explicitly cover datasets or model artifacts; no dataset-specific or model-specific license permits competition/prize/sponsor use.",
+      "passed": false,
+      "requirement": "Unambiguous dataset-specific and model-specific license permitting competition/prize/commercial-sponsor research use and derived artifacts.",
+      "result": "FAIL"
+    },
+    "G3_cohort_independence": {
+      "details": {
+        "country": "Italy",
+        "empirical_overlap_check_performed": false,
+        "independence_classification": "PLAUSIBLE_ACADEMIC_INDEPENDENCE_NOT_CERTIFIED_OVERLAP_UNRESOLVED_NOVARTIS_CONFLICTS_DISCLOSED",
+        "institutions": 2,
+        "novartis_conflicts_disclosed": true,
+        "patient_linkage_performed": false,
+        "requirement_short": "Verified or certifiably plausible cohort independence without unresolved overlap with competition populations."
+      },
+      "evidence_summary": "Two-institution Italian academic retrospective cohort is plausibly independent by provenance, but multiple authors disclose Novartis relationships and overlap with the competition hidden trial/registry cannot be empirically excluded without prohibited patient linkage.",
+      "passed": false,
+      "requirement": "Verified or certifiably plausible cohort independence without unresolved overlap with competition populations.",
+      "result": "UNRESOLVED"
+    },
+    "G4_documented_progression_endpoint_compatibility": {
+      "details": {
+        "combined_pfs_includes_death": true,
+        "death_to_progression_recoding_prohibited": true,
+        "public_censored_pd_0": 60,
+        "public_columns": [
+          "PD",
+          "PFS"
+        ],
+        "public_events_pd_1": 78,
+        "recoding_performed": false,
+        "requirement_short": "Documented-progression endpoint separable from death and compatible with competition PROGRESS endpoint.",
+        "separate_death_progression_fields": false
+      },
+      "evidence_summary": "Public workbook exposes only combined PD and PFS; publication defines PFS from treatment initiation to progression, death or last follow-up; death cannot be separated and recoding death to progression is prohibited.",
+      "passed": false,
+      "requirement": "Documented-progression endpoint separable from death and compatible with the competition PROGRESS endpoint.",
+      "result": "FAIL"
+    },
+    "G5_day99_landmark_verifiability": {
+      "details": {
+        "approximate_is_descriptive_only": true,
+        "approximate_pfs_gt_99_days_count": 124,
+        "baseline_only_features": true,
+        "calendar_date_present": false,
+        "event_or_censor_date_present": false,
+        "public_workbook_origin": "PFS months from treatment initiation per publication/README only; exact dates absent",
+        "requirement_short": "Verifiable exact Day-99 landmark risk set with treatment-start anchor, event/censor timing and predictors available by Day 99.",
+        "separate_death_progression_date_present": false,
+        "treatment_start_date_present": false
+      },
+      "evidence_summary": "Exact treatment-start/event/censor dates are absent; only PFS months and PD are present; approximately 124/138 have PFS > 99 days, but this cannot verify an exact Day-99 risk set or separate death/progression; baseline-only predictors lack competition longitudinal schedule.",
+      "passed": false,
+      "requirement": "Verifiable exact Day-99 landmark risk set with treatment-start anchor, event/censor timing and predictors available by Day 99.",
+      "result": "FAIL"
+    },
+    "G6_legitimate_shared_feature_availability": {
+      "details": {
+        "base_transfer_features_covered": 2,
+        "base_transfer_features_total": 146,
+        "compact_features_covered": 2,
+        "compact_features_total": 30,
+        "constant_or_redundant_matches": [
+          "metastatic_indicator",
+          "age_group_x_metastatic"
+        ],
+        "informative_shared_feature_count": 2,
+        "informative_shared_features": [
+          "age_group",
+          "menopausal_status"
+        ],
+        "m12c_features_covered": 0,
+        "m12c_features_total": 16,
+        "masked_slots_all_unsupported": true,
+        "minimum_informative_features": 10,
+        "requirement_short": "At least 10 informative accepted shared features supporting the intended competition-transfer/validation analysis without masked-code mapping or fabricated variables."
+      },
+      "evidence_summary": "Only 2 informative accepted shared features (age_group, menopausal_status) out of 30 compact / 146 transfer accepted features; masked site/receptor/treatment slots cannot be mapped; no ECOG, vitals, ECG, QoL or longitudinal predictors exist.",
+      "passed": false,
+      "requirement": "At least 10 informative accepted shared features supporting the intended competition-transfer/validation analysis without masked-code mapping or fabricated variables.",
+      "result": "FAIL"
+    },
+    "G7_pretrained_model_artifact_safety_and_compatibility": {
+      "details": {
+        "expected_predictors": 15,
+        "input_schema_compatible": false,
+        "model_files": [
+          "Models/coxnet_model.joblib",
+          "Models/gbm_model.joblib",
+          "App/shap_background_gbm.pkl"
+        ],
+        "model_specific_license_found": false,
+        "requirement_short": "Safe, license-clear, dependency-compatible pretrained model artifacts with input schema compatible with accepted competition features (or explicitly not required for data-only use).",
+        "runtime_dependencies_unavailable": true,
+        "serialized_joblib_pickle": true,
+        "unpickled": false
+      },
+      "evidence_summary": "Three serialized joblib/pickle artifacts (two models, one SHAP background) are hash-only inspected; unpickling is unsafe; no model-specific license; declared runtime requires unavailable/non-native dependencies; model expects 15 named clinicopathological features incompatible with accepted competition space.",
+      "passed": false,
+      "requirement": "Safe, license-clear, dependency-compatible pretrained model artifacts with input schema compatible with accepted competition features (or explicitly not required for data-only use).",
+      "result": "FAIL"
+    }
+  },
+  "gpu_or_cuda_used": false,
+  "implementation_version": "m17a-qualification-v1",
+  "milestone": "M17A",
+  "not_feasible_or_blocked": true,
+  "predeclared_feasibility_statuses": [
+    "M17A_FEASIBLE_FOR_FULL_RESEARCH_USE",
+    "M17A_FEASIBLE_FOR_AUXILIARY_OR_RESTRICTED_USE_ONLY",
+    "M17A_NOT_FEASIBLE_OR_BLOCKED"
+  ],
+  "protected_evidence_verification": {
+    "m16_2_config_and_markdown_verified": true,
+    "m16_2_deliverables_verified": 14,
+    "no_raw_external_patient_files_tracked": true,
+    "private_reference_artifacts_verified": 4,
+    "protected_tracked_files_verified": 701,
+    "raw_csv_files_verified": 19,
+    "submission_csv_absent": true
+  },
+  "raw_external_patient_files_committed": false,
+  "raw_external_patient_files_saved_to_disk": false,
+  "recommended_action": {
+    "do_not_acquire_integrate_train_validate_or_deploy_e13": true,
+    "do_not_unpickle_or_load_pretrained_models": true,
+    "do_not_use_public_validation_data_for_competition_training_validation_or_submission": true,
+    "no_further_search_or_panel_expansion_authorized": true,
+    "possible_future_reconsideration_only_if": [
+      "Owner/Architect obtains explicit dataset-specific and model-specific license clarification permitting competition/prize/commercial-sponsor use and derived artifacts.",
+      "A legally cleared, fully documented public release includes separate documented-progression, death and censoring fields plus exact treatment-start/event dates and adequate accepted shared features.",
+      "Explicitly authorized new milestone scope; no work is authorized now."
+    ],
+    "retain_k03_and_k04_1a_immutable": true,
+    "stop_for_architect_review_and_owner_authorization": true
+  },
+  "runtime_resources": {
+    "cpu_only": true,
+    "gpu_or_cuda_used": false,
+    "hard_memory_ceiling_satisfied": true,
+    "library_versions": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "python": "3.13.7",
+      "scipy": "1.18.1",
+      "xgboost": null,
+      "xgboost-cpu": "3.5.0"
+    },
+    "memory_target_satisfied": true,
+    "peak_rss_gib": 0.0565032958984375,
+    "peak_rss_kib": 59248.0,
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "wall_budget_satisfied": true,
+    "wall_budget_seconds": 3600.0,
+    "wall_seconds": 1.2438944870082196
+  },
+  "schema_version": "m17a-qualification-decision-v1",
+  "selected_feasibility_status": "M17A_NOT_FEASIBLE_OR_BLOCKED",
+  "serialized_models_unpickled": false,
+  "starting_checkpoint": "40d29ff05230d0acde62aa72571475976b098729",
+  "status_precedence": [
+    "M17A_NOT_FEASIBLE_OR_BLOCKED",
+    "M17A_FEASIBLE_FOR_AUXILIARY_OR_RESTRICTED_USE_ONLY",
+    "M17A_FEASIBLE_FOR_FULL_RESEARCH_USE"
+  ],
+  "target_dataset_id": "E13_PANNUNZIO_CDK46_MBC",
+  "third_party_code_executed": false
+}

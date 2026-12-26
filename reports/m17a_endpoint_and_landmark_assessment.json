@@ -1,0 +1,116 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "competition_endpoint_contract": {
+    "competition_endpoint": "Documented disease progression (PROGRESS=1) conditional on being in the Day-99 landmark risk set; right-censored non-progressed patients are not permanent non-events.",
+    "death_to_progression_recoding": "PROHIBITED",
+    "requires_separate_progression_death_censor_fields": true,
+    "requires_treatment_start_anchor_and_exact_timing": true
+  },
+  "config_sha256": "9f35a193854e7349a8b8b99884094d51a4f2a7b0b3cca6ce7b08bce77a398466",
+  "date": "2026-12-26",
+  "day99_landmark_assessment": {
+    "approximate_pfs_gt_99_days_descriptive_only": {
+      "censored_pd0_among_gt_threshold": 57,
+      "censored_pd0_among_le_threshold": 3,
+      "descriptive_only_not_a_verified_day99_risk_set": true,
+      "events_pd1_among_gt_threshold": 67,
+      "events_pd1_among_le_threshold": 11,
+      "limitations": [
+        "PFS is supplied only in months; exact day-level dates and treatment-start/calendar dates are absent.",
+        "PD combines progression or death and cannot be separated into documented progression versus death without prohibited recoding.",
+        "No separate event/censor/date fields exist; the approximate count is not an official Day-99 landmark risk set and is never used for model evaluation."
+      ],
+      "months_per_30_4375_days": 3.252566735112936,
+      "n_pfs_gt_threshold": 124,
+      "n_pfs_le_threshold": 14,
+      "threshold_days": 99.0
+    },
+    "gate_result": "FAIL",
+    "published_full_cohort_not_public": true,
+    "reasons": [
+      "No treatment-start date, calendar date, event date, censor date or separated death/progression date exists in the public workbook.",
+      "PFS is reported only in months; exact Day-99 eligibility cannot be verified per patient.",
+      "Approximate PFS > 99 days is descriptive only and cannot repair combined-endpoint or date limitations.",
+      "Features are baseline clinicopathological variables only; no longitudinal Day-99 feature schedule exists in public data."
+    ],
+    "verified": false
+  },
+  "documented_progression_endpoint_compatibility": {
+    "combined_endpoint_may_be_used_as_competition_proxy": false,
+    "compatible": false,
+    "gate_result": "FAIL",
+    "reasons": [
+      "Public PD is a combined PFS event indicator; death and disease progression cannot be separated.",
+      "Publication defines PFS including death from any cause; competition endpoint is documented progression only.",
+      "Death-to-progression recoding is prohibited; no separate cause/death/censor fields exist in the public workbook.",
+      "No event or censor dates are present; only PFS months from treatment initiation."
+    ],
+    "recoding_attempted": false
+  },
+  "implementation_version": "m17a-qualification-v1",
+  "milestone": "M17A",
+  "public_workbook_endpoint": {
+    "PD_definition_from_README": "Progression-free survival event; binary 1 if event observed and 0 if patient censored.",
+    "PFS_summary": {
+      "max": 92.6,
+      "mean": 22.136956521739126,
+      "median": 14.35,
+      "min": 0.9,
+      "quantiles": {
+        "0.05": 2.27,
+        "0.25": 6.25,
+        "0.5": 14.35,
+        "0.75": 34.15,
+        "0.95": 61.43500000000002
+      },
+      "sd_pop": 20.047874136773373,
+      "unit": "months_per_repository_readme"
+    },
+    "PFS_unit_from_README": "Progression-free survival time in months.",
+    "censored_count": 60,
+    "columns": [
+      "PD",
+      "PFS"
+    ],
+    "combined_event_note": "PD is a combined progression-free-survival event indicator; the public workbook has no separate death, progression, cause, event-date or censor-date fields.",
+    "event_count": 78,
+    "event_or_censor_date_present": false,
+    "separate_death_field_present": false,
+    "separate_progression_field_present": false,
+    "treatment_start_or_calendar_date_present": false
+  },
+  "publication_endpoint": {
+    "includes_death": true,
+    "primary_endpoint": "Progression-free survival (PFS) from treatment initiation to disease progression, death from any cause, or last follow-up determined by imaging/clinical evaluation; alive without recurrence censored at last follow-up.",
+    "publication_reported_total_events": 253,
+    "publication_reported_validation_events": 78,
+    "separate_death_and_progression_available_in_public_workbook": false,
+    "statement": "Primary endpoint PFS was defined as the time from treatment initiation to disease progression, death from any cause or last follow-up determined by the attending physician based on imaging or clinical evaluation; patients alive without disease recurrence were censored at the last follow-up visit."
+  },
+  "repository_reported_validation_metrics": {
+    "reported_95_ci": [
+      0.67,
+      0.8
+    ],
+    "reported_c_index": 0.74,
+    "reported_validation_events": 78,
+    "reported_validation_rows": 138,
+    "source": "Publication abstract/full text and static saved notebook aggregate output; not independently recomputed in M17A",
+    "used_for_selection_or_tuning": false,
+    "validated_for_competition_endpoint": false
+  },
+  "sample_size_and_scope": {
+    "public_fraction_of_reported_cohort": 0.3006535947712418,
+    "public_training_rows": 0,
+    "public_validation_events": 78,
+    "public_validation_rows": 138,
+    "public_validation_too_small_and_incomplete_note": "Only the 138-patient validation workbook is public; the 321-patient training dataset and full 459-patient cohort are not released. Public validation contains 78 combined events and lacks accepted competition features, exact timing and separate endpoints.",
+    "reported_total_cohort": 459,
+    "reported_training_cohort": 321,
+    "reported_validation_cohort": 138
+  },
+  "schema_version": "m17a-endpoint-and-landmark-assessment-v1",
+  "starting_checkpoint": "40d29ff05230d0acde62aa72571475976b098729",
+  "status": "ENDPOINT_AND_LANDMARK_GATES_FAILED",
+  "target_dataset_id": "E13_PANNUNZIO_CDK46_MBC"
+}
