@@ -1,0 +1,254 @@
+{
+  "checks": {
+    "all_checks_passed": true,
+    "explicit_horizon_support_failures": {
+      "fail_closed_raises": true,
+      "failure_reasons_example": [
+        "positive_count_below_minimum",
+        "negative_count_below_minimum"
+      ],
+      "small_count_support_failed": true,
+      "weight_support_failed": true
+    },
+    "horizon_edge_cases": {
+      "event_censoring_tie_convention": "event_at_H_positive_censor_at_H_excluded_G_left_event_weight_G_at_H_negative_weight",
+      "ipcw_weight_correctness_verified": true,
+      "observed_event_after_H_negative": true,
+      "observed_event_before_H_positive": true,
+      "observed_event_on_H_positive": true,
+      "right_censoring_after_H_negative": true,
+      "right_censoring_before_H_excluded": true,
+      "right_censoring_on_H_excluded": true,
+      "support_failure_paths_verified": true
+    },
+    "ipcw_weight_correctness": {
+      "expected": "event_at_H_positive_weight_1_without_censor_before;_later_censored_negative_weight_1",
+      "supports_tie_rule": true,
+      "tie_labels": [
+        1,
+        0
+      ],
+      "tie_weights": [
+        1.0,
+        1.0
+      ]
+    },
+    "local_cpu_compatibility": {
+      "cuda_build": false,
+      "device": "cpu",
+      "no_gpu_used": true,
+      "objective_fits_completed_on_cpu": true,
+      "tree_method": "hist",
+      "xgboost_version": "3.5.0"
+    },
+    "monotone_survival_projection": {
+      "checks": {
+        "bounded_0_1": true,
+        "finite": true,
+        "progression_nondecreasing": true,
+        "survival_nonincreasing": true
+      },
+      "projected_progression": [
+        [
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.5,
+          0.5
+        ],
+        [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "projected_survival": [
+        [
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.5,
+          0.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_nonmonotone_example": [
+        [
+          0.4,
+          0.2,
+          0.3,
+          0.1,
+          0.5,
+          0.45
+        ],
+        [
+          0.0,
+          1.0,
+          0.5,
+          0.2,
+          0.2,
+          0.2
+        ]
+      ],
+      "verified": true
+    },
+    "person_period_exposure_accounting": {
+      "censored_at_200_exposure_sum": 200.0,
+      "censored_at_200_no_post_censor_records": true,
+      "event_at_100_exposure_and_events": [
+        [
+          90.0,
+          10.0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "event_at_boundary_90_interval": [
+        [
+          90.0
+        ],
+        [
+          1
+        ]
+      ],
+      "no_zero_exposure": true,
+      "terminal_cap_exposure_sum_gt_1095": 1095.0,
+      "terminal_cap_no_event": true,
+      "total_exposure_sum": 1485.0
+    },
+    "prediction_row_order_and_batch_invariance": {
+      "all_exact_or_tiny_tolerance": true,
+      "binary_batch_max_abs_diff": 0.0,
+      "binary_row_order_max_abs_diff": 0.0,
+      "pseudo_batch_max_abs_diff": 0.0,
+      "pseudo_row_order_max_abs_diff": 0.0,
+      "pwe_batch_max_abs_diff": 0.0,
+      "pwe_row_order_max_abs_diff": 0.0
+    },
+    "pwe_objective_and_hazards": {
+      "absolute_equivalence_error": 0.0,
+      "hazard_max": 0.0015710069565102458,
+      "hazard_min": 0.0004012500576209277,
+      "hazards_finite_nonnegative": true,
+      "likelihood_equivalence_verified": true,
+      "piecewise_exponential_nll": 319.960617094911,
+      "rmst_finite_positive_bounded": true,
+      "survival_finite_bounded_nonincreasing": true,
+      "synthetic_records": 301,
+      "weighted_poisson_loss_from_labels": 319.960617094911
+    },
+    "risk_direction_and_ecdf": {
+      "deterministic_ecdf_equal": true,
+      "ecdf_range_0_1": true,
+      "higher_hazard_has_larger_risk": true,
+      "higher_hazard_has_smaller_rmst": true
+    },
+    "rmst_integration_accuracy": {
+      "constant_survival_expected_1095": 1095.0,
+      "constant_survival_rmst": 1095.0,
+      "exact_pwe_constant_hazard_abs_error": 0.0,
+      "exact_pwe_constant_hazard_rmst": 444.0416256913355,
+      "exponential_exact_rmst": 444.0416256913355,
+      "linear_survival_error": 0.0,
+      "linear_survival_exact_rmst": 547.5,
+      "linear_survival_expected_547.5": 547.5,
+      "risk_negative_rmst_correct": true,
+      "trapezoid_exponential_abs_error": 5.653362677054076,
+      "trapezoid_exponential_rmst": 449.6949883683896
+    },
+    "zero_exposure_rejection": {
+      "duplicate_boundary_rejected": true,
+      "zero_time_rejected": true
+    }
+  },
+  "config_sha256": "fb65e981828d7e875e9f918e3722961a8a641d357e3cb97570822461194097d8",
+  "date": "2026-12-26",
+  "first_complete_outer_fold_probe": {
+    "fold_key": [
+      2027,
+      0
+    ],
+    "hard_ceiling_exceeded": false,
+    "peak_rss_kib_after_fold": 336516,
+    "per_candidate_runtime_seconds": {
+      "M13_IPCW_XGB_COMPACT": 1.2515006999892648,
+      "M13_IPCW_XGB_TRANSFER": 3.336943272006465,
+      "M13_PSEUDO_RMST730_XGB_COMPACT": 0.06324401899473742,
+      "M13_PWE_XGB_COMPACT": 0.07452641098643653,
+      "M13_PWE_XGB_TRANSFER": 0.21616109999013133
+    },
+    "target_2gib_exceeded": false,
+    "wall_seconds_complete_fold": 4.942385678004939
+  },
+  "horizontal_support_report": "reports/m13_horizon_support.json",
+  "k03_reference": {
+    "all_reference_checks_passed": true,
+    "checks": {
+      "clean_primary": true,
+      "mean_frozen_primary": true,
+      "mean_schedule_primary": true,
+      "repeat_2027_primary": true,
+      "worst_frozen_primary": true,
+      "worst_frozen_scenario": true,
+      "worst_schedule_primary": true,
+      "worst_schedule_scenario": true
+    },
+    "frozen_scenario_primaries": {
+      "K01_S_ECOG_BASELINE_ONLY": 0.6457104415057936,
+      "K01_S_ECOG_DROPOUT": 0.6458771290281715,
+      "K01_S_ECOG_FOLLOWUP_ONLY": 0.648657229377832,
+      "S01": 0.6499275292421289,
+      "S02_50pct": 0.6440594252209116,
+      "S02_75pct": 0.6430472870117822,
+      "S03_input_ablation": 0.6503112490963225,
+      "S04": 0.6499275292421289,
+      "S05a_ecg_absent": 0.6487817609377104,
+      "S05b_qol_absent": 0.6493629079617275,
+      "S05c_ecg_and_qol_absent": 0.6486350990162733,
+      "S05d_longitudinal_absent": 0.6422227588859797,
+      "S05e_prior_history_absent": 0.6468909406813732
+    },
+    "k03_schedule_caches_verified": 15,
+    "m7_component_checkpoints_verified": 45,
+    "numerical_parity_tolerance": 1e-09,
+    "reconstructed_clean_primary": 0.6499275292421289,
+    "reconstructed_mean_frozen_primary": 0.647185483631395,
+    "reconstructed_mean_schedule_primary": 0.6481294850005804,
+    "reconstructed_repeat_means": {
+      "2027": 0.6565124612100831,
+      "2028": 0.6509086630280919,
+      "2029": 0.6423614634882118
+    },
+    "reconstructed_worst_frozen_primary": 0.6422227588859797,
+    "reconstructed_worst_frozen_scenario": "S05d_longitudinal_absent",
+    "reconstructed_worst_schedule_primary": 0.6458949201631937,
+    "reconstructed_worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED",
+    "schedule_scenario_primaries": {
+      "SCHED_28D_CADENCE": 0.6487657649025536,
+      "SCHED_56D_CADENCE": 0.6479701674580768,
+      "SCHED_COMPLETE_QOL_DROPOUT": 0.6493629079617275,
+      "SCHED_EARLY_FOLLOWUP_RETAINED": 0.6458949201631937,
+      "SCHED_LATE_FOLLOWUP_RETAINED": 0.6481592858616044,
+      "SCHED_MISSING_LATE_FOLLOWUP": 0.6486425514984403,
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": 0.6481107971584669
+    },
+    "status": "PASS"
+  },
+  "milestone": "M13",
+  "schema_version": "m13-report-v1",
+  "stage": "Stage A synthetic objective, support, invariance and mathematical verification"
+}

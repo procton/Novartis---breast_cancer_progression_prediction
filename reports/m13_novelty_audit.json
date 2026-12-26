@@ -1,0 +1,445 @@
+{
+  "config_sha256": "fb65e981828d7e875e9f918e3722961a8a641d357e3cb97570822461194097d8",
+  "date": "2026-12-26",
+  "evaluation_rules_locked": {
+    "bootstrap": {
+      "fixed_oof_common_weights": true,
+      "n_resamples": 2000,
+      "seed": 3201
+    },
+    "primary_metric": "mean over repeats of per-repeat mean outer-fold official registry Harrell C-index via lifelines-compatible fold_registry_concordance; no pooled global OOF C-index",
+    "stage_b_folds": [
+      [
+        2027,
+        0
+      ],
+      [
+        2027,
+        1
+      ],
+      [
+        2027,
+        2
+      ],
+      [
+        2027,
+        3
+      ],
+      [
+        2027,
+        4
+      ]
+    ],
+    "stage_b_routes": {
+      "applies_to_panel_rows": "all 10 non-reference panel rows (standalone candidates and fixed complementary ensembles) assessed independently",
+      "clean_route": {
+        "all_hard_diagnostics_pass": true,
+        "clean_delta_min": 0.001,
+        "material_robustness_breach_definition": "worst robustness delta over 19 robustness stresses (13 frozen + 6 feature-block) < -0.003 OR mean robustness delta < -0.001 OR worst schedule delta < -0.004 OR mean schedule delta < -0.001.",
+        "mean_robustness_delta_min": -0.001,
+        "mean_schedule_delta_min": -0.001,
+        "minimum_nonnegative_folds": 4,
+        "worst_robustness_delta_min": -0.003,
+        "worst_schedule_delta_min": -0.004
+      },
+      "if_no_candidate_passes": "close after Stage B; do not activate Stage C",
+      "outer_folds": 5,
+      "reference": "REF_K03_CLEAN on identical folds/scenarios",
+      "repeat_seed": 2027,
+      "robustness_route": {
+        "all_hard_diagnostics_pass": true,
+        "clean_delta_min": -0.002,
+        "mean_robustness_delta_min": -0.002,
+        "mean_schedule_delta_min": -0.003,
+        "worst_robustness_delta_min": 0.005,
+        "worst_schedule_delta_min": -0.005
+      }
+    },
+    "stage_c_routes": {
+      "activation_precondition": "at least one non-reference panel row passes Stage B clean or robustness route with all hard diagnostics",
+      "bootstrap": {
+        "common_weights_across_candidates": true,
+        "frequencies_not_posterior_probabilities": true,
+        "method": "paired patient-level stratified bootstrap on fixed OOF predictions",
+        "n_resamples": 2000,
+        "seed": 3201
+      },
+      "folds": "all 15 frozen outer folds",
+      "if_none_meets_routes": "record M13_NO_CANDIDATE_MEETS_RESEARCH_ROUTE and retain K03",
+      "no_automatic_promotion": true,
+      "qualified_panel_rows_only": true,
+      "robustness_scenarios": "all 19 robustness stresses (13 frozen + 6 feature-block)",
+      "route_a_clean_delta_min": 0.003,
+      "route_a_mean_robustness_delta_min": -0.002,
+      "route_a_worst_robustness_delta_min": -0.002,
+      "route_b_clean_delta_min": -0.002,
+      "route_b_mean_schedule_delta_min": -0.002,
+      "route_b_worst_robustness_delta_min": 0.005,
+      "route_b_worst_schedule_delta_min": -0.003,
+      "schedule_scenarios": "all 7 frozen schedule stresses"
+    },
+    "stress_scenarios": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ]
+  },
+  "frozen_methods": {
+    "ensemble_normalization": "new component raw risk normalized by its own real outer-training-only ECDF reference; K03 reference already normalized; no validation-rank normalization and no second normalization of ensemble weighted average",
+    "ensemble_weights": {
+      "k03_reference": 0.6666666666666666,
+      "new_component": 0.3333333333333333
+    },
+    "feature_representations": [
+      "COMPACT",
+      "TRANSFER"
+    ],
+    "horizons_days": [
+      90.0,
+      180.0,
+      365.0,
+      540.0,
+      730.0,
+      1095.0
+    ],
+    "interval_boundaries_days": [
+      0.0,
+      90.0,
+      180.0,
+      365.0,
+      540.0,
+      730.0,
+      1095.0
+    ],
+    "ipcw_model_params": {
+      "colsample_bytree": 0.8,
+      "device": "cpu",
+      "eta": 0.05,
+      "eval_metric": "logloss",
+      "max_depth": 2,
+      "min_child_weight": 5.0,
+      "nthread": 2,
+      "num_boost_round": 100,
+      "objective": "binary:logistic",
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "seed": 0,
+      "subsample": 0.8,
+      "tree_method": "hist",
+      "verbosity": 0
+    },
+    "no_hyperparameter_horizon_weight_seed_or_feature_search": true,
+    "no_new_raw_features": true,
+    "preprocessing": {
+      "constant_tolerance": 1e-12,
+      "fit_on": "real outer-training patient-level rows only; fresh fold-local preprocessing; no validation/stress outcome use",
+      "min_encoded_support": 5,
+      "min_raw_support": 5,
+      "policy": "clinical_value_focused",
+      "scale": true,
+      "stress_transform": "clean-fitted preprocessor transforms stressed validation features; no stressed refit",
+      "version": "m5-preprocessing-v1",
+      "winsorize_quantiles": null
+    },
+    "pseudo_model_params": {
+      "colsample_bytree": 0.8,
+      "device": "cpu",
+      "eta": 0.05,
+      "max_depth": 2,
+      "min_child_weight": 5.0,
+      "nthread": 2,
+      "num_boost_round": 100,
+      "objective": "reg:squarederror",
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "seed": 0,
+      "subsample": 0.8,
+      "tree_method": "hist",
+      "verbosity": 0
+    },
+    "pwe_model_params": {
+      "colsample_bytree": 0.8,
+      "device": "cpu",
+      "eta": 0.05,
+      "max_delta_step": 0.7,
+      "max_depth": 2,
+      "min_child_weight": 5.0,
+      "nthread": 2,
+      "num_boost_round": 100,
+      "objective": "count:poisson",
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "seed": 0,
+      "subsample": 0.8,
+      "tree_method": "hist",
+      "verbosity": 0
+    }
+  },
+  "limitations": [
+    "All models are exploratory on the previously used 974-patient development partition; frozen repeated folds are dependent and not independent confirmation.",
+    "No clinical-trial outcomes or official combined score are available locally; registry C-index is not a trial-performance estimate.",
+    "IPCW relies on marginal non-informative censoring; piecewise-exponential models assume piecewise-constant hazard and correct covariate specification; pseudo-RMST relies on marginal KM non-informative censoring.",
+    "No external data, GPU, confirmation partition, full-data refit, notebook or submission is used."
+  ],
+  "milestone": "M13",
+  "predeclared_panel": [
+    {
+      "candidate_id": "REF_K03_CLEAN",
+      "description": "Accepted K03 three-component equal-weight ECDF ensemble reconstructed from verified M7 component checkpoints and K03 schedule caches; no new fitting for reference.",
+      "family": "k03_reference",
+      "new_component_candidate": null,
+      "representation": null,
+      "role": "reference"
+    },
+    {
+      "candidate_id": "M13_IPCW_XGB_COMPACT",
+      "description": "Censoring-aware multi-horizon IPCW XGBoost binary cumulative progression probability with deterministic cumulative-max monotone projection and trapezoidal negative RMST through Day 1095 on accepted COMPACT clinical_baseline+ECOG encoded features.",
+      "family": "A_ipcw_multi_horizon_xgb",
+      "new_component_candidate": null,
+      "primary_risk_conversion": "negative_trapezoidal_rmst_through_1095",
+      "representation": "COMPACT",
+      "role": "standalone_candidate"
+    },
+    {
+      "candidate_id": "M13_IPCW_XGB_TRANSFER",
+      "description": "Same IPCW multi-horizon XGBoost estimator on accepted F_SHARED_TRANSFER_V2 encoded features.",
+      "family": "A_ipcw_multi_horizon_xgb",
+      "new_component_candidate": null,
+      "primary_risk_conversion": "negative_trapezoidal_rmst_through_1095",
+      "representation": "TRANSFER",
+      "role": "standalone_candidate"
+    },
+    {
+      "candidate_id": "M13_PWE_XGB_COMPACT",
+      "description": "Nonlinear piecewise-exponential person-period XGBoost count:poisson exposure-weighted hazard model on accepted COMPACT features with interval-time covariates and exact piecewise-exponential survival/RMST reconstruction.",
+      "family": "B_piecewise_exponential_xgb",
+      "new_component_candidate": null,
+      "primary_risk_conversion": "negative_rmst_through_1095_exact_piecewise_exponential",
+      "representation": "COMPACT",
+      "role": "standalone_candidate"
+    },
+    {
+      "candidate_id": "M13_PWE_XGB_TRANSFER",
+      "description": "Same nonlinear piecewise-exponential XGBoost model on accepted F_SHARED_TRANSFER_V2 features.",
+      "family": "B_piecewise_exponential_xgb",
+      "new_component_candidate": null,
+      "primary_risk_conversion": "negative_rmst_through_1095_exact_piecewise_exponential",
+      "representation": "TRANSFER",
+      "role": "standalone_candidate"
+    },
+    {
+      "candidate_id": "M13_PSEUDO_RMST730_XGB_COMPACT",
+      "description": "Native XGBoost squared-error regression on accepted M8A/M9 training-only Kaplan-Meier jackknife RMST730 pseudo-observations using accepted COMPACT features; risk = negative predicted pseudo-RMST; no clipping.",
+      "family": "C_pseudo_rmst_xgb",
+      "new_component_candidate": null,
+      "primary_risk_conversion": "negative_predicted_pseudo_rmst_730",
+      "representation": "COMPACT",
+      "role": "standalone_candidate"
+    },
+    {
+      "candidate_id": "M13_ENS_K03_IPCW_XGB_COMPACT",
+      "description": "Fixed complementary ensemble (2/3)*R_K03_norm + (1/3)*R_M13_IPCW_XGB_COMPACT_ecdf_norm with new component normalized by its own real outer-training-only ECDF reference; no validation-rank normalization and no weight search.",
+      "ensemble_weights": {
+        "k03_reference": 0.6666666666666666,
+        "new_component": 0.3333333333333333
+      },
+      "family": "complementary_k03_weighted_ensemble",
+      "new_component_candidate": "M13_IPCW_XGB_COMPACT",
+      "representation": null,
+      "role": "complementary_ensemble"
+    },
+    {
+      "candidate_id": "M13_ENS_K03_IPCW_XGB_TRANSFER",
+      "description": "Fixed complementary ensemble (2/3)*R_K03_norm + (1/3)*R_M13_IPCW_XGB_TRANSFER_ecdf_norm with new component normalized by its own real outer-training-only ECDF reference; no validation-rank normalization and no weight search.",
+      "ensemble_weights": {
+        "k03_reference": 0.6666666666666666,
+        "new_component": 0.3333333333333333
+      },
+      "family": "complementary_k03_weighted_ensemble",
+      "new_component_candidate": "M13_IPCW_XGB_TRANSFER",
+      "representation": null,
+      "role": "complementary_ensemble"
+    },
+    {
+      "candidate_id": "M13_ENS_K03_PWE_XGB_COMPACT",
+      "description": "Fixed complementary ensemble (2/3)*R_K03_norm + (1/3)*R_M13_PWE_XGB_COMPACT_ecdf_norm with new component normalized by its own real outer-training-only ECDF reference; no validation-rank normalization and no weight search.",
+      "ensemble_weights": {
+        "k03_reference": 0.6666666666666666,
+        "new_component": 0.3333333333333333
+      },
+      "family": "complementary_k03_weighted_ensemble",
+      "new_component_candidate": "M13_PWE_XGB_COMPACT",
+      "representation": null,
+      "role": "complementary_ensemble"
+    },
+    {
+      "candidate_id": "M13_ENS_K03_PWE_XGB_TRANSFER",
+      "description": "Fixed complementary ensemble (2/3)*R_K03_norm + (1/3)*R_M13_PWE_XGB_TRANSFER_ecdf_norm with new component normalized by its own real outer-training-only ECDF reference; no validation-rank normalization and no weight search.",
+      "ensemble_weights": {
+        "k03_reference": 0.6666666666666666,
+        "new_component": 0.3333333333333333
+      },
+      "family": "complementary_k03_weighted_ensemble",
+      "new_component_candidate": "M13_PWE_XGB_TRANSFER",
+      "representation": null,
+      "role": "complementary_ensemble"
+    },
+    {
+      "candidate_id": "M13_ENS_K03_PSEUDO_RMST730_XGB_COMPACT",
+      "description": "Fixed complementary ensemble (2/3)*R_K03_norm + (1/3)*R_M13_PSEUDO_RMST730_XGB_COMPACT_ecdf_norm with new component normalized by its own real outer-training-only ECDF reference; no validation-rank normalization and no weight search.",
+      "ensemble_weights": {
+        "k03_reference": 0.6666666666666666,
+        "new_component": 0.3333333333333333
+      },
+      "family": "complementary_k03_weighted_ensemble",
+      "new_component_candidate": "M13_PSEUDO_RMST730_XGB_COMPACT",
+      "representation": null,
+      "role": "complementary_ensemble"
+    }
+  ],
+  "prior_methods_reviewed": {
+    "M12B_synthetic_augmentation": "M12B tested synthetic augmentation/representation; M13 uses real training rows only and adds no synthetic records.",
+    "M12C_feature_recovery": "M12C expanded raw clinical features (toxicity/prior/history/interactions); M13 explicitly adds no new raw features and reuses only accepted COMPACT clinical_baseline+ECOG and TRANSFER F_SHARED_TRANSFER_V2 representations.",
+    "M6_linear_piecewise_exponential": "Accepted M6 evaluated linear/spline piecewise-exponential RMST/PH-style survival models (lifelines/parametric linear hazard structure), not nonlinear tree-based Poisson hazards.",
+    "M8A_M9_tabicl_pseudo_rmst": "Accepted M8A/M9 TabICLv2 used foundation-model in-context regression on training-only KM jackknife RMST pseudo-observations (horizons 365/730/1095); M13 tests a native CPU tree XGBoost regressor on the same accepted target representation at fixed 730 days without foundation-model dependencies.",
+    "M8A_discrete_time_neural": "Accepted M8A neural discrete-time comparator used a neural network with logistic discrete hazards; it was not XGBoost count:poisson exposure-weighted piecewise-exponential hazard learning.",
+    "M9_foundation_ensembles": "M9 evaluated fixed weighted TabICL/K03 ensembles and M9.3 CatBoost/RSF/ExtraTrees components; M13 uses different objectives (IPCW multi-horizon binary, nonlinear PWE count:poisson, pseudo-RMST tree) and fixed complementary uncertainty evaluation."
+  },
+  "proposed_novel_components": {
+    "family_A_ipcw_multi_horizon_xgb": {
+      "horizons": [
+        90.0,
+        180.0,
+        365.0,
+        540.0,
+        730.0,
+        1095.0
+      ],
+      "inputs": "Accepted COMPACT or TRANSFER fold-local M5 encoded representations.",
+      "novelty": "First M13 censoring-aware multi-horizon nonlinear XGBoost binary progression probability estimator with marginal training-only KM censoring weights, explicit horizon/tie conventions, deterministic monotone projection and trapezoidal RMST through Day 1095; distinct from K03 scalar AFT/Cox/ranking objectives and M8A neural discrete-time hazards.",
+      "objective": "binary:logistic per horizon with IPCW weights; censored at or before H excluded and never labeled negative",
+      "risk": "negative trapezoidal RMST through 1095 using projected survival and S(0)=1"
+    },
+    "family_B_piecewise_exponential_xgb": {
+      "inputs": "Accepted COMPACT or TRANSFER fold-local M5 encoded representations plus interval index/midpoint days.",
+      "intervals": [
+        0.0,
+        90.0,
+        180.0,
+        365.0,
+        540.0,
+        730.0,
+        1095.0
+      ],
+      "novelty": "First accepted-campaign nonlinear person-period XGBoost count:poisson piecewise-exponential hazard model with actual-exposure weights, nonlinear covariate x interval-time interactions and exact piecewise-exponential survival/RMST integration; distinct from M6 linear piecewise-exponential models and M8A neural discrete-time logistic hazards.",
+      "objective": "count:poisson with label=event/exposure and weight=exposure yielding exact exposure*hazard-event*log(hazard) likelihood",
+      "risk": "negative exact piecewise-exponential RMST through 1095"
+    },
+    "family_C_pseudo_rmst_xgb": {
+      "inputs": "Accepted COMPACT fold-local M5 encoded representation.",
+      "novelty": "Native CPU XGBoost regression on the accepted M8A/M9 training-only Kaplan-Meier jackknife RMST pseudo-observation target at horizon 730 on accepted COMPACT features; preserves the alternative censoring-aware target while removing foundation-model dependencies.",
+      "risk": "negative predicted pseudo-RMST",
+      "target": "unclipped training-only KM jackknife pseudo-RMST730 using accepted support policy"
+    }
+  },
+  "references": {
+    "k03_exact_reference_reproduced": true,
+    "k03_expected": {
+      "clean_primary": 0.649927529242,
+      "mean_frozen_primary": 0.647185483631,
+      "mean_schedule_primary": 0.6481294850005804,
+      "repeat_2027_primary": 0.65651246121,
+      "worst_frozen_primary": 0.642222758886,
+      "worst_frozen_scenario": "S05d_longitudinal_absent",
+      "worst_schedule_primary": 0.645894920163,
+      "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+    },
+    "k03_reconstructed_clean_primary": 0.6499275292421289,
+    "k03_reconstructed_mean_frozen_primary": 0.647185483631395,
+    "k03_reconstructed_repeat_2027_primary": 0.6565124612100831,
+    "k03_reconstructed_worst_frozen_primary": 0.6422227588859797
+  },
+  "reviewed_previous_work": [
+    {
+      "path": "reports/M6_advanced_survival_modeling.md",
+      "sha256": "f8d73389c11176b739a73ff34b319d91c6979b9cda7ff04661b7f837dbe4dec3"
+    },
+    {
+      "path": "reports/m6_cv_results.json",
+      "sha256": "470b8c02218ee88159848e407264e953229014fcdd9df7f9280e7fa8b89e8c28"
+    },
+    {
+      "path": "reports/M8A_foundation_model_research.md",
+      "sha256": "26ffe2436032e413071168f3d363e51288c672e5ab810e560a4b6345cc5ae5ca"
+    },
+    {
+      "path": "reports/m8a_cv_results.json",
+      "sha256": "f6ff975c10242251d0fb624ea4330b95dae4fd6bfa44756a8ca1b7005ef05f07"
+    },
+    {
+      "path": "reports/M9_1_robust_ensemble_research.md",
+      "sha256": "73bf0215edfe6d3717beb1a3dfe3c513d4185254f771180df66033b429c39fcb"
+    },
+    {
+      "path": "reports/M9_2_variance_reduced_survival_ensemble.md",
+      "sha256": "22774f8b9779af3e24de55ec75997eae98cdd8ac8d1b9843bbacf0aab583c089"
+    },
+    {
+      "path": "reports/M9_3_complementary_survival_models.md",
+      "sha256": "fd32858d1d4f162f990b2029cdb6955c06052de3e61523108dcc3ff30da4a01d"
+    },
+    {
+      "path": "reports/M9_4B_confirmation_evaluation.md",
+      "sha256": "b93556e1b4ef2a1dcae8675d7c527fe77feecabde1f95a2d2c871d67f7413c8e"
+    },
+    {
+      "path": "reports/M12B_survival_aware_augmentation.md",
+      "sha256": "7818b307c4be4f66642bec6525720ef2203ef42c0c83b61cf5551bf758f703e5"
+    },
+    {
+      "path": "reports/M12C_clinical_information_recovery.md",
+      "sha256": "658645e08bc22c9a18a89b0d8e88e6b2686056fd722ba54f0b49a27a4abcaedb"
+    },
+    {
+      "path": "configs/k03_calibration.json",
+      "sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4"
+    },
+    {
+      "path": "configs/m8a_foundation_models.json",
+      "sha256": "e50a33654eaffb5632b1069a7d0ba1372e781f38f0ed5f46fb850b21e3d5b57b"
+    },
+    {
+      "path": "configs/m9_ensemble_research.json",
+      "sha256": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4"
+    },
+    {
+      "path": "configs/m12c_clinical_information_recovery.json",
+      "sha256": "81cc9e82f2facb592606adefafcca5fbb04ecff446f8e8f1fde541bc3830cb40"
+    }
+  ],
+  "schema_version": "m13-report-v1",
+  "stage": "Stage A scientific specification and novelty audit before new model fitting"
+}

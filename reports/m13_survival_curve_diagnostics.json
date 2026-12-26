@@ -1,0 +1,2312 @@
+{
+  "config_sha256": "fb65e981828d7e875e9f918e3722961a8a641d357e3cb97570822461194097d8",
+  "date": "2026-12-26",
+  "milestone": "M13",
+  "primary_metric_reminder": "Official registry Harrell C-index remains the only primary discrimination metric; all horizon/curve diagnostics are descriptive and never replace it or drive selection.",
+  "schema_version": "m13-report-v1",
+  "stage": "M13 survival-curve, horizon, censoring and risk-separation diagnostics",
+  "stage_b_repeat_2027": {
+    "horizon_discrimination": {
+      "date": "2026-12-26",
+      "limitations": [
+        "Horizon-specific IPCW AUC uses validation censoring distribution only for descriptive weighting and assumes non-informative censoring; it is not used for eligibility or tuning.",
+        "Validation fold sizes are small, so early/late horizon AUC estimates are noisy and incomplete for horizons where IPCW stability fails."
+      ],
+      "milestone": "M13",
+      "models": {
+        "M13_IPCW_XGB_COMPACT": {
+          "censoring_handling": "validation-only marginal IPCW binary weights from validation censoring KM; censored<=H excluded; descriptive only and never used for model selection; official primary metric remains Harrell C-index",
+          "fold_details": [
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 158.0496483750959,
+                  "ipcw_weighted_auc": 0.6065416757692506,
+                  "negative_count": 68,
+                  "positive_count": 92
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 186.9692676503455,
+                  "ipcw_weighted_auc": 0.6636552789062858,
+                  "negative_count": 165,
+                  "positive_count": 22
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 180.8957285343053,
+                  "ipcw_weighted_auc": 0.726863342713119,
+                  "negative_count": 135,
+                  "positive_count": 46
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 173.6492222528329,
+                  "ipcw_weighted_auc": 0.7211135905968555,
+                  "negative_count": 116,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 168.30812999912527,
+                  "ipcw_weighted_auc": 0.6485745688594278,
+                  "negative_count": 95,
+                  "positive_count": 74
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 192.99480210179934,
+                  "ipcw_weighted_auc": 0.6442374470087842,
+                  "negative_count": 184,
+                  "positive_count": 9
+                }
+              },
+              "outer_fold": 0,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 153.94440107492855,
+                  "ipcw_weighted_auc": 0.6294123392607095,
+                  "negative_count": 65,
+                  "positive_count": 91
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 180.95227231325154,
+                  "ipcw_weighted_auc": 0.7146866281083608,
+                  "negative_count": 155,
+                  "positive_count": 26
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 175.86816686771337,
+                  "ipcw_weighted_auc": 0.7116318160853402,
+                  "negative_count": 134,
+                  "positive_count": 42
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 167.53983866725335,
+                  "ipcw_weighted_auc": 0.6234601712877019,
+                  "negative_count": 110,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 167.53983866725335,
+                  "ipcw_weighted_auc": 0.6398357390120898,
+                  "negative_count": 95,
+                  "positive_count": 73
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 185.98694258268264,
+                  "ipcw_weighted_auc": 0.7712477527996182,
+                  "negative_count": 171,
+                  "positive_count": 15
+                }
+              },
+              "outer_fold": 1,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 154.34273037976538,
+                  "ipcw_weighted_auc": 0.643044813916571,
+                  "negative_count": 66,
+                  "positive_count": 90
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 179.97555347457967,
+                  "ipcw_weighted_auc": 0.7670606257131707,
+                  "negative_count": 159,
+                  "positive_count": 21
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 175.93610568478397,
+                  "ipcw_weighted_auc": 0.7519514320230896,
+                  "negative_count": 133,
+                  "positive_count": 43
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 170.8065963196245,
+                  "ipcw_weighted_auc": 0.7188334094957354,
+                  "negative_count": 113,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 158.94805016513666,
+                  "ipcw_weighted_auc": 0.6782626840849297,
+                  "negative_count": 86,
+                  "positive_count": 74
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 184.99356199183032,
+                  "ipcw_weighted_auc": 0.750835315203157,
+                  "negative_count": 176,
+                  "positive_count": 9
+                }
+              },
+              "outer_fold": 2,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 154.51149253059384,
+                  "ipcw_weighted_auc": 0.720701031686613,
+                  "negative_count": 70,
+                  "positive_count": 86
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 180.96526961301416,
+                  "ipcw_weighted_auc": 0.7446649943338287,
+                  "negative_count": 159,
+                  "positive_count": 22
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 172.82722903308678,
+                  "ipcw_weighted_auc": 0.7221881172972356,
+                  "negative_count": 133,
+                  "positive_count": 40
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 166.5912163909262,
+                  "ipcw_weighted_auc": 0.6833570961626263,
+                  "negative_count": 113,
+                  "positive_count": 54
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 162.33093710917163,
+                  "ipcw_weighted_auc": 0.7350210036803133,
+                  "negative_count": 90,
+                  "positive_count": 73
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 186.99605797063646,
+                  "ipcw_weighted_auc": 0.7410815346445914,
+                  "negative_count": 174,
+                  "positive_count": 13
+                }
+              },
+              "outer_fold": 3,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 153.32785356626684,
+                  "ipcw_weighted_auc": 0.681406028036776,
+                  "negative_count": 67,
+                  "positive_count": 88
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 177.93975204172878,
+                  "ipcw_weighted_auc": 0.6460556865647888,
+                  "negative_count": 149,
+                  "positive_count": 29
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 173.87350532449193,
+                  "ipcw_weighted_auc": 0.64976218800491,
+                  "negative_count": 132,
+                  "positive_count": 42
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 167.6584198401719,
+                  "ipcw_weighted_auc": 0.6796079886607362,
+                  "negative_count": 110,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 157.90056993117122,
+                  "ipcw_weighted_auc": 0.6869877193841413,
+                  "negative_count": 90,
+                  "positive_count": 69
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 180.968775503914,
+                  "ipcw_weighted_auc": 0.622228930107534,
+                  "negative_count": 162,
+                  "positive_count": 19
+                }
+              },
+              "outer_fold": 4,
+              "repeat_seed": 2027
+            }
+          ],
+          "horizons": {
+            "H1095": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.720701031686613,
+              "mean_ipcw_weighted_auc": 0.656221177733984,
+              "min_ipcw_weighted_auc": 0.6065416757692506
+            },
+            "H180": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7670606257131707,
+              "mean_ipcw_weighted_auc": 0.707224642725287,
+              "min_ipcw_weighted_auc": 0.6460556865647888
+            },
+            "H365": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7519514320230896,
+              "mean_ipcw_weighted_auc": 0.7124793792247388,
+              "min_ipcw_weighted_auc": 0.64976218800491
+            },
+            "H540": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7211135905968555,
+              "mean_ipcw_weighted_auc": 0.685274451240731,
+              "min_ipcw_weighted_auc": 0.6234601712877019
+            },
+            "H730": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7350210036803133,
+              "mean_ipcw_weighted_auc": 0.6777363430041803,
+              "min_ipcw_weighted_auc": 0.6398357390120898
+            },
+            "H90": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7712477527996182,
+              "mean_ipcw_weighted_auc": 0.7059261959527369,
+              "min_ipcw_weighted_auc": 0.622228930107534
+            }
+          },
+          "status": "descriptive_horizon_discrimination_from_stored_survival_curves"
+        },
+        "M13_IPCW_XGB_TRANSFER": {
+          "censoring_handling": "validation-only marginal IPCW binary weights from validation censoring KM; censored<=H excluded; descriptive only and never used for model selection; official primary metric remains Harrell C-index",
+          "fold_details": [
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 158.0496483750959,
+                  "ipcw_weighted_auc": 0.6719743312753017,
+                  "negative_count": 68,
+                  "positive_count": 92
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 186.9692676503455,
+                  "ipcw_weighted_auc": 0.6261427669477222,
+                  "negative_count": 165,
+                  "positive_count": 22
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 180.8957285343053,
+                  "ipcw_weighted_auc": 0.7484304370311141,
+                  "negative_count": 135,
+                  "positive_count": 46
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 173.6492222528329,
+                  "ipcw_weighted_auc": 0.6858338452775691,
+                  "negative_count": 116,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 168.30812999912527,
+                  "ipcw_weighted_auc": 0.6953562202959553,
+                  "negative_count": 95,
+                  "positive_count": 74
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 192.99480210179934,
+                  "ipcw_weighted_auc": 0.753244794585315,
+                  "negative_count": 184,
+                  "positive_count": 9
+                }
+              },
+              "outer_fold": 0,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 153.94440107492855,
+                  "ipcw_weighted_auc": 0.6590346568808152,
+                  "negative_count": 65,
+                  "positive_count": 91
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 180.95227231325154,
+                  "ipcw_weighted_auc": 0.6787469407484796,
+                  "negative_count": 155,
+                  "positive_count": 26
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 175.86816686771337,
+                  "ipcw_weighted_auc": 0.7076074668311643,
+                  "negative_count": 134,
+                  "positive_count": 42
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 167.53983866725335,
+                  "ipcw_weighted_auc": 0.6708035650894634,
+                  "negative_count": 110,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 167.53983866725335,
+                  "ipcw_weighted_auc": 0.6634725777523146,
+                  "negative_count": 95,
+                  "positive_count": 73
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 185.98694258268264,
+                  "ipcw_weighted_auc": 0.6813948396715958,
+                  "negative_count": 171,
+                  "positive_count": 15
+                }
+              },
+              "outer_fold": 1,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 154.34273037976538,
+                  "ipcw_weighted_auc": 0.6849794270493633,
+                  "negative_count": 66,
+                  "positive_count": 90
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 179.97555347457967,
+                  "ipcw_weighted_auc": 0.687371300572063,
+                  "negative_count": 159,
+                  "positive_count": 21
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 175.93610568478397,
+                  "ipcw_weighted_auc": 0.7074517042568476,
+                  "negative_count": 133,
+                  "positive_count": 43
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 170.8065963196245,
+                  "ipcw_weighted_auc": 0.7055676586989386,
+                  "negative_count": 113,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 158.94805016513666,
+                  "ipcw_weighted_auc": 0.6559796512955358,
+                  "negative_count": 86,
+                  "positive_count": 74
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 184.99356199183032,
+                  "ipcw_weighted_auc": 0.6858890403580644,
+                  "negative_count": 176,
+                  "positive_count": 9
+                }
+              },
+              "outer_fold": 2,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 154.51149253059384,
+                  "ipcw_weighted_auc": 0.6528649758017744,
+                  "negative_count": 70,
+                  "positive_count": 86
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 180.96526961301416,
+                  "ipcw_weighted_auc": 0.6387921455309725,
+                  "negative_count": 159,
+                  "positive_count": 22
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 172.82722903308678,
+                  "ipcw_weighted_auc": 0.6649946940060085,
+                  "negative_count": 133,
+                  "positive_count": 40
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 166.5912163909262,
+                  "ipcw_weighted_auc": 0.6457161499179567,
+                  "negative_count": 113,
+                  "positive_count": 54
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 162.33093710917163,
+                  "ipcw_weighted_auc": 0.6981224846652234,
+                  "negative_count": 90,
+                  "positive_count": 73
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 186.99605797063646,
+                  "ipcw_weighted_auc": 0.7271181820369914,
+                  "negative_count": 174,
+                  "positive_count": 13
+                }
+              },
+              "outer_fold": 3,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 153.32785356626684,
+                  "ipcw_weighted_auc": 0.688723969042416,
+                  "negative_count": 67,
+                  "positive_count": 88
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 177.93975204172878,
+                  "ipcw_weighted_auc": 0.6268366719422442,
+                  "negative_count": 149,
+                  "positive_count": 29
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 173.87350532449193,
+                  "ipcw_weighted_auc": 0.653070062380148,
+                  "negative_count": 132,
+                  "positive_count": 42
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 167.6584198401719,
+                  "ipcw_weighted_auc": 0.6855766901592236,
+                  "negative_count": 110,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 157.90056993117122,
+                  "ipcw_weighted_auc": 0.6929515002434903,
+                  "negative_count": 90,
+                  "positive_count": 69
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 180.968775503914,
+                  "ipcw_weighted_auc": 0.6505560942248263,
+                  "negative_count": 162,
+                  "positive_count": 19
+                }
+              },
+              "outer_fold": 4,
+              "repeat_seed": 2027
+            }
+          ],
+          "horizons": {
+            "H1095": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.688723969042416,
+              "mean_ipcw_weighted_auc": 0.6715154720099341,
+              "min_ipcw_weighted_auc": 0.6528649758017744
+            },
+            "H180": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.687371300572063,
+              "mean_ipcw_weighted_auc": 0.6515779651482964,
+              "min_ipcw_weighted_auc": 0.6261427669477222
+            },
+            "H365": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7484304370311141,
+              "mean_ipcw_weighted_auc": 0.6963108729010564,
+              "min_ipcw_weighted_auc": 0.653070062380148
+            },
+            "H540": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7055676586989386,
+              "mean_ipcw_weighted_auc": 0.6786995818286303,
+              "min_ipcw_weighted_auc": 0.6457161499179567
+            },
+            "H730": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.6981224846652234,
+              "mean_ipcw_weighted_auc": 0.6811764868505039,
+              "min_ipcw_weighted_auc": 0.6559796512955358
+            },
+            "H90": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.753244794585315,
+              "mean_ipcw_weighted_auc": 0.6996405901753585,
+              "min_ipcw_weighted_auc": 0.6505560942248263
+            }
+          },
+          "status": "descriptive_horizon_discrimination_from_stored_survival_curves"
+        },
+        "M13_PSEUDO_RMST730_XGB_COMPACT": {
+          "reason": "No predicted survival curves stored for this model family (pseudo-RMST scalar risk).",
+          "status": "not_applicable_scalar_risk_only"
+        },
+        "M13_PWE_XGB_COMPACT": {
+          "censoring_handling": "validation-only marginal IPCW binary weights from validation censoring KM; censored<=H excluded; descriptive only and never used for model selection; official primary metric remains Harrell C-index",
+          "fold_details": [
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 158.0496483750959,
+                  "ipcw_weighted_auc": 0.6485262724132724,
+                  "negative_count": 68,
+                  "positive_count": 92
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 186.9692676503455,
+                  "ipcw_weighted_auc": 0.6705544951012734,
+                  "negative_count": 165,
+                  "positive_count": 22
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 180.8957285343053,
+                  "ipcw_weighted_auc": 0.7222986694349977,
+                  "negative_count": 135,
+                  "positive_count": 46
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 173.6492222528329,
+                  "ipcw_weighted_auc": 0.716098715854439,
+                  "negative_count": 116,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 168.30812999912527,
+                  "ipcw_weighted_auc": 0.6786749084035079,
+                  "negative_count": 95,
+                  "positive_count": 74
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 192.99480210179934,
+                  "ipcw_weighted_auc": 0.670736253052443,
+                  "negative_count": 184,
+                  "positive_count": 9
+                }
+              },
+              "outer_fold": 0,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 153.94440107492855,
+                  "ipcw_weighted_auc": 0.6255868260203276,
+                  "negative_count": 65,
+                  "positive_count": 91
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 180.95227231325154,
+                  "ipcw_weighted_auc": 0.733585575260394,
+                  "negative_count": 155,
+                  "positive_count": 26
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 175.86816686771337,
+                  "ipcw_weighted_auc": 0.7239579302437924,
+                  "negative_count": 134,
+                  "positive_count": 42
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 167.53983866725335,
+                  "ipcw_weighted_auc": 0.6143225223865068,
+                  "negative_count": 110,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 167.53983866725335,
+                  "ipcw_weighted_auc": 0.6465190685574975,
+                  "negative_count": 95,
+                  "positive_count": 73
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 185.98694258268264,
+                  "ipcw_weighted_auc": 0.7823864477440068,
+                  "negative_count": 171,
+                  "positive_count": 15
+                }
+              },
+              "outer_fold": 1,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 154.34273037976538,
+                  "ipcw_weighted_auc": 0.6805088212051776,
+                  "negative_count": 66,
+                  "positive_count": 90
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 179.97555347457967,
+                  "ipcw_weighted_auc": 0.8166824346124564,
+                  "negative_count": 159,
+                  "positive_count": 21
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 175.93610568478397,
+                  "ipcw_weighted_auc": 0.7304747469015529,
+                  "negative_count": 133,
+                  "positive_count": 43
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 170.8065963196245,
+                  "ipcw_weighted_auc": 0.730437969903691,
+                  "negative_count": 113,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 158.94805016513666,
+                  "ipcw_weighted_auc": 0.6840927120553366,
+                  "negative_count": 86,
+                  "positive_count": 74
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 184.99356199183032,
+                  "ipcw_weighted_auc": 0.8623010437570151,
+                  "negative_count": 176,
+                  "positive_count": 9
+                }
+              },
+              "outer_fold": 2,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 154.51149253059384,
+                  "ipcw_weighted_auc": 0.7227405207752648,
+                  "negative_count": 70,
+                  "positive_count": 86
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 180.96526961301416,
+                  "ipcw_weighted_auc": 0.7544233936179232,
+                  "negative_count": 159,
+                  "positive_count": 22
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 172.82722903308678,
+                  "ipcw_weighted_auc": 0.7396802239194747,
+                  "negative_count": 133,
+                  "positive_count": 40
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 166.5912163909262,
+                  "ipcw_weighted_auc": 0.7214979847183813,
+                  "negative_count": 113,
+                  "positive_count": 54
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 162.33093710917163,
+                  "ipcw_weighted_auc": 0.7478736094318637,
+                  "negative_count": 90,
+                  "positive_count": 73
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 186.99605797063646,
+                  "ipcw_weighted_auc": 0.7122152247703778,
+                  "negative_count": 174,
+                  "positive_count": 13
+                }
+              },
+              "outer_fold": 3,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 153.32785356626684,
+                  "ipcw_weighted_auc": 0.6778038119954378,
+                  "negative_count": 67,
+                  "positive_count": 88
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 177.93975204172878,
+                  "ipcw_weighted_auc": 0.6819155159645891,
+                  "negative_count": 149,
+                  "positive_count": 29
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 173.87350532449193,
+                  "ipcw_weighted_auc": 0.6614474241742159,
+                  "negative_count": 132,
+                  "positive_count": 42
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 167.6584198401719,
+                  "ipcw_weighted_auc": 0.6705616091105296,
+                  "negative_count": 110,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 157.90056993117122,
+                  "ipcw_weighted_auc": 0.6866453063592222,
+                  "negative_count": 90,
+                  "positive_count": 69
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 180.968775503914,
+                  "ipcw_weighted_auc": 0.6339285976324798,
+                  "negative_count": 162,
+                  "positive_count": 19
+                }
+              },
+              "outer_fold": 4,
+              "repeat_seed": 2027
+            }
+          ],
+          "horizons": {
+            "H1095": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7227405207752648,
+              "mean_ipcw_weighted_auc": 0.6710332504818961,
+              "min_ipcw_weighted_auc": 0.6255868260203276
+            },
+            "H180": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.8166824346124564,
+              "mean_ipcw_weighted_auc": 0.7314322829113273,
+              "min_ipcw_weighted_auc": 0.6705544951012734
+            },
+            "H365": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7396802239194747,
+              "mean_ipcw_weighted_auc": 0.7155717989348067,
+              "min_ipcw_weighted_auc": 0.6614474241742159
+            },
+            "H540": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.730437969903691,
+              "mean_ipcw_weighted_auc": 0.6905837603947096,
+              "min_ipcw_weighted_auc": 0.6143225223865068
+            },
+            "H730": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7478736094318637,
+              "mean_ipcw_weighted_auc": 0.6887611209614855,
+              "min_ipcw_weighted_auc": 0.6465190685574975
+            },
+            "H90": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.8623010437570151,
+              "mean_ipcw_weighted_auc": 0.7323135133912645,
+              "min_ipcw_weighted_auc": 0.6339285976324798
+            }
+          },
+          "status": "descriptive_horizon_discrimination_from_stored_survival_curves"
+        },
+        "M13_PWE_XGB_TRANSFER": {
+          "censoring_handling": "validation-only marginal IPCW binary weights from validation censoring KM; censored<=H excluded; descriptive only and never used for model selection; official primary metric remains Harrell C-index",
+          "fold_details": [
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 158.0496483750959,
+                  "ipcw_weighted_auc": 0.6709686669443412,
+                  "negative_count": 68,
+                  "positive_count": 92
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 186.9692676503455,
+                  "ipcw_weighted_auc": 0.6564253743302251,
+                  "negative_count": 165,
+                  "positive_count": 22
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 180.8957285343053,
+                  "ipcw_weighted_auc": 0.708999175182303,
+                  "negative_count": 135,
+                  "positive_count": 46
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 173.6492222528329,
+                  "ipcw_weighted_auc": 0.7107646040564267,
+                  "negative_count": 116,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 168.30812999912527,
+                  "ipcw_weighted_auc": 0.7050433084330738,
+                  "negative_count": 95,
+                  "positive_count": 74
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 192.99480210179934,
+                  "ipcw_weighted_auc": 0.684897961175167,
+                  "negative_count": 184,
+                  "positive_count": 9
+                }
+              },
+              "outer_fold": 0,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 153.94440107492855,
+                  "ipcw_weighted_auc": 0.6694493480848843,
+                  "negative_count": 65,
+                  "positive_count": 91
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 180.95227231325154,
+                  "ipcw_weighted_auc": 0.6943751469511912,
+                  "negative_count": 155,
+                  "positive_count": 26
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 175.86816686771337,
+                  "ipcw_weighted_auc": 0.7366135628745596,
+                  "negative_count": 134,
+                  "positive_count": 42
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 167.53983866725335,
+                  "ipcw_weighted_auc": 0.6417725683983952,
+                  "negative_count": 110,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 167.53983866725335,
+                  "ipcw_weighted_auc": 0.6683122488668674,
+                  "negative_count": 95,
+                  "positive_count": 73
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 185.98694258268264,
+                  "ipcw_weighted_auc": 0.7637293142574171,
+                  "negative_count": 171,
+                  "positive_count": 15
+                }
+              },
+              "outer_fold": 1,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 154.34273037976538,
+                  "ipcw_weighted_auc": 0.6594360652931286,
+                  "negative_count": 66,
+                  "positive_count": 90
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 179.97555347457967,
+                  "ipcw_weighted_auc": 0.7133589021719811,
+                  "negative_count": 159,
+                  "positive_count": 21
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 175.93610568478397,
+                  "ipcw_weighted_auc": 0.735245346657231,
+                  "negative_count": 133,
+                  "positive_count": 43
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 170.8065963196245,
+                  "ipcw_weighted_auc": 0.7468786976940283,
+                  "negative_count": 113,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 158.94805016513666,
+                  "ipcw_weighted_auc": 0.6855032802342836,
+                  "negative_count": 86,
+                  "positive_count": 74
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 184.99356199183032,
+                  "ipcw_weighted_auc": 0.7181886866787138,
+                  "negative_count": 176,
+                  "positive_count": 9
+                }
+              },
+              "outer_fold": 2,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 154.51149253059384,
+                  "ipcw_weighted_auc": 0.6270048372028485,
+                  "negative_count": 70,
+                  "positive_count": 86
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 180.96526961301416,
+                  "ipcw_weighted_auc": 0.6504113749319996,
+                  "negative_count": 159,
+                  "positive_count": 22
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 172.82722903308678,
+                  "ipcw_weighted_auc": 0.6582473333999381,
+                  "negative_count": 133,
+                  "positive_count": 40
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 166.5912163909262,
+                  "ipcw_weighted_auc": 0.6360084722233612,
+                  "negative_count": 113,
+                  "positive_count": 54
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 162.33093710917163,
+                  "ipcw_weighted_auc": 0.6661857649410249,
+                  "negative_count": 90,
+                  "positive_count": 73
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 186.99605797063646,
+                  "ipcw_weighted_auc": 0.6059192361993908,
+                  "negative_count": 174,
+                  "positive_count": 13
+                }
+              },
+              "outer_fold": 3,
+              "repeat_seed": 2027
+            },
+            {
+              "horizons": {
+                "H1095": {
+                  "available": true,
+                  "effective_sample_size": 153.32785356626684,
+                  "ipcw_weighted_auc": 0.6528905437233439,
+                  "negative_count": 67,
+                  "positive_count": 88
+                },
+                "H180": {
+                  "available": true,
+                  "effective_sample_size": 177.93975204172878,
+                  "ipcw_weighted_auc": 0.6208179316287684,
+                  "negative_count": 149,
+                  "positive_count": 29
+                },
+                "H365": {
+                  "available": true,
+                  "effective_sample_size": 173.87350532449193,
+                  "ipcw_weighted_auc": 0.607967016540413,
+                  "negative_count": 132,
+                  "positive_count": 42
+                },
+                "H540": {
+                  "available": true,
+                  "effective_sample_size": 167.6584198401719,
+                  "ipcw_weighted_auc": 0.6590359783034256,
+                  "negative_count": 110,
+                  "positive_count": 58
+                },
+                "H730": {
+                  "available": true,
+                  "effective_sample_size": 157.90056993117122,
+                  "ipcw_weighted_auc": 0.6837784737293913,
+                  "negative_count": 90,
+                  "positive_count": 69
+                },
+                "H90": {
+                  "available": true,
+                  "effective_sample_size": 180.968775503914,
+                  "ipcw_weighted_auc": 0.5934548790659538,
+                  "negative_count": 162,
+                  "positive_count": 19
+                }
+              },
+              "outer_fold": 4,
+              "repeat_seed": 2027
+            }
+          ],
+          "horizons": {
+            "H1095": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.6709686669443412,
+              "mean_ipcw_weighted_auc": 0.6559498922497093,
+              "min_ipcw_weighted_auc": 0.6270048372028485
+            },
+            "H180": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7133589021719811,
+              "mean_ipcw_weighted_auc": 0.6670777460028331,
+              "min_ipcw_weighted_auc": 0.6208179316287684
+            },
+            "H365": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7366135628745596,
+              "mean_ipcw_weighted_auc": 0.6894144869308889,
+              "min_ipcw_weighted_auc": 0.607967016540413
+            },
+            "H540": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7468786976940283,
+              "mean_ipcw_weighted_auc": 0.6788920641351275,
+              "min_ipcw_weighted_auc": 0.6360084722233612
+            },
+            "H730": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7050433084330738,
+              "mean_ipcw_weighted_auc": 0.6817646152409281,
+              "min_ipcw_weighted_auc": 0.6661857649410249
+            },
+            "H90": {
+              "fold_count_available": 5,
+              "fold_count_unavailable": 0,
+              "max_ipcw_weighted_auc": 0.7637293142574171,
+              "mean_ipcw_weighted_auc": 0.6732380154753285,
+              "min_ipcw_weighted_auc": 0.5934548790659538
+            }
+          },
+          "status": "descriptive_horizon_discrimination_from_stored_survival_curves"
+        }
+      },
+      "schema_version": "m13-report-v1",
+      "status": "evaluated_descriptively"
+    },
+    "risk_separation_between_comparable_pairs": {
+      "M13_ENS_K03_IPCW_XGB_COMPACT": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6326196963799143,
+            "mean_absolute_risk_difference": 0.30702970117772727,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11635256805926175,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6597721580350651,
+            "mean_absolute_risk_difference": 0.3208602295257138,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14482535570753144,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6733393994540491,
+            "mean_absolute_risk_difference": 0.2917107544496079,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14436566028922718,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6796953465015065,
+            "mean_absolute_risk_difference": 0.3332857533730755,
+            "mean_signed_risk_difference_earlier_minus_later": 0.17329516994786445,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.6280339296212312,
+            "mean_absolute_risk_difference": 0.3067189838898522,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11775659748004888,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6544648987999869,
+        "pooled_mean_absolute_risk_difference": 0.311868946890216,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.13904697263646187,
+        "total_comparable_pairs": 61166
+      },
+      "M13_ENS_K03_IPCW_XGB_TRANSFER": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6421954067730634,
+            "mean_absolute_risk_difference": 0.2983871503103491,
+            "mean_signed_risk_difference_earlier_minus_later": 0.12199241223595403,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6637311141633675,
+            "mean_absolute_risk_difference": 0.3040005167558285,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14237924657637147,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6748283563570188,
+            "mean_absolute_risk_difference": 0.2919496285738324,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14697582436435938,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6724137931034483,
+            "mean_absolute_risk_difference": 0.3178366437379064,
+            "mean_signed_risk_difference_earlier_minus_later": 0.15507291328636078,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.6315612664819014,
+            "mean_absolute_risk_difference": 0.2924613872506717,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11411966229803187,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6568354968446523,
+        "pooled_mean_absolute_risk_difference": 0.3008963535105555,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.13598478235809802,
+        "total_comparable_pairs": 61166
+      },
+      "M13_ENS_K03_PSEUDO_RMST730_XGB_COMPACT": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6376021798365122,
+            "mean_absolute_risk_difference": 0.30253370455195433,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11919880100498144,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6596105679890119,
+            "mean_absolute_risk_difference": 0.3206528071701117,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14711101713872216,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6786334684423856,
+            "mean_absolute_risk_difference": 0.28985238634920163,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14613098625837478,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6782725142283227,
+            "mean_absolute_risk_difference": 0.3316826381212592,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1729267433673226,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.624758545393466,
+            "mean_absolute_risk_difference": 0.30440272966107773,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11398917532063221,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6556093254422392,
+        "pooled_mean_absolute_risk_difference": 0.3097514663413838,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.13965073719399637,
+        "total_comparable_pairs": 61166
+      },
+      "M13_ENS_K03_PWE_XGB_COMPACT": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6383806928766057,
+            "mean_absolute_risk_difference": 0.31066792529627585,
+            "mean_signed_risk_difference_earlier_minus_later": 0.120612965583711,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6580754625515068,
+            "mean_absolute_risk_difference": 0.3195541356309121,
+            "mean_signed_risk_difference_earlier_minus_later": 0.144011347581366,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6751592356687898,
+            "mean_absolute_risk_difference": 0.2884586220573481,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14472992801018278,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6805323066622029,
+            "mean_absolute_risk_difference": 0.3336748244952338,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1752479699613357,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.6282858822541362,
+            "mean_absolute_risk_difference": 0.3050151533148597,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11613309962859122,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6559036065788183,
+        "pooled_mean_absolute_risk_difference": 0.31147025394459066,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.13991435853297762,
+        "total_comparable_pairs": 61166
+      },
+      "M13_ENS_K03_PWE_XGB_TRANSFER": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6419618528610355,
+            "mean_absolute_risk_difference": 0.29945958946233536,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11978209905041748,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6625999838409954,
+            "mean_absolute_risk_difference": 0.3015556076649991,
+            "mean_signed_risk_difference_earlier_minus_later": 0.13950361531765634,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6780544296467863,
+            "mean_absolute_risk_difference": 0.283728774174634,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14418707030171998,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.663542015400067,
+            "mean_absolute_risk_difference": 0.31755761539561456,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14945980393583902,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.6226589401192576,
+            "mean_absolute_risk_difference": 0.28878793122783797,
+            "mean_signed_risk_difference_earlier_minus_later": 0.10655381613491105,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6537291959585391,
+        "pooled_mean_absolute_risk_difference": 0.298232443180643,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.13181827858794964,
+        "total_comparable_pairs": 61166
+      },
+      "M13_IPCW_XGB_COMPACT": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6161152199299338,
+            "mean_absolute_risk_difference": 0.3304001798425472,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11046632327603116,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6403005574856588,
+            "mean_absolute_risk_difference": 0.3410308074122891,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1383858815993593,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6657291752833154,
+            "mean_absolute_risk_difference": 0.2995071807173718,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14102129293212096,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6732507532641446,
+            "mean_absolute_risk_difference": 0.3570756740419054,
+            "mean_signed_risk_difference_earlier_minus_later": 0.17973751559400197,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.629713613840598,
+            "mean_absolute_risk_difference": 0.332533711283762,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1289937875311155,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6446228296766178,
+        "pooled_mean_absolute_risk_difference": 0.332071575300333,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.13929276483246295,
+        "total_comparable_pairs": 61166
+      },
+      "M13_IPCW_XGB_TRANSFER": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6393149085247178,
+            "mean_absolute_risk_difference": 0.31545569667361695,
+            "mean_signed_risk_difference_earlier_minus_later": 0.127385855806108,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6422396380382969,
+            "mean_absolute_risk_difference": 0.31136792204962643,
+            "mean_signed_risk_difference_earlier_minus_later": 0.13104755420587944,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6548928778228141,
+            "mean_absolute_risk_difference": 0.3325112255048561,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14885178515751765,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6293103448275862,
+            "mean_absolute_risk_difference": 0.33264671205231194,
+            "mean_signed_risk_difference_earlier_minus_later": 0.12507074560949108,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.6274460401444528,
+            "mean_absolute_risk_difference": 0.3098393409967315,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11808298198506456,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6387208579930026,
+        "pooled_mean_absolute_risk_difference": 0.32026415572308387,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.13010619399737144,
+        "total_comparable_pairs": 61166
+      },
+      "M13_PSEUDO_RMST730_XGB_COMPACT": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.62366679641884,
+            "mean_absolute_risk_difference": 0.32708184344645913,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11900502211319018,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6453098489133069,
+            "mean_absolute_risk_difference": 0.3460965930462694,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14524286589293142,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6679626106377698,
+            "mean_absolute_risk_difference": 0.30175503901618556,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1463172708395638,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6752594576498159,
+            "mean_absolute_risk_difference": 0.35434517178874875,
+            "mean_signed_risk_difference_earlier_minus_later": 0.17863223585237648,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.6200554295792391,
+            "mean_absolute_risk_difference": 0.32814489188053103,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11769152105286561,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6461759801196744,
+        "pooled_mean_absolute_risk_difference": 0.331456328973998,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.14110405850506638,
+        "total_comparable_pairs": 61166
+      },
+      "M13_PWE_XGB_COMPACT": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6245231607629428,
+            "mean_absolute_risk_difference": 0.3378260274813091,
+            "mean_signed_risk_difference_earlier_minus_later": 0.12324751584937886,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6375535267027551,
+            "mean_absolute_risk_difference": 0.34149397682449806,
+            "mean_signed_risk_difference_earlier_minus_later": 0.13594385722086308,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6685416494333691,
+            "mean_absolute_risk_difference": 0.2943933455079952,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14211409609498782,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6804486106461333,
+            "mean_absolute_risk_difference": 0.3555101732400504,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1855959156344158,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.6274460401444528,
+            "mean_absolute_risk_difference": 0.3291393852226881,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1241232939767426,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6473531046659909,
+        "pooled_mean_absolute_risk_difference": 0.3317474681639972,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.14189492252201022,
+        "total_comparable_pairs": 61166
+      },
+      "M13_PWE_XGB_TRANSFER": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6309848189957182,
+            "mean_absolute_risk_difference": 0.3201064571319942,
+            "mean_signed_risk_difference_earlier_minus_later": 0.12075491624949834,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6376343217257817,
+            "mean_absolute_risk_difference": 0.3092376543023973,
+            "mean_signed_risk_difference_earlier_minus_later": 0.12242066042973397,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6539829597154438,
+            "mean_absolute_risk_difference": 0.3034331910128088,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1404855229695994,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6093906930030131,
+            "mean_absolute_risk_difference": 0.33397359358584555,
+            "mean_signed_risk_difference_earlier_minus_later": 0.10823141755792579,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.6029226505416981,
+            "mean_absolute_risk_difference": 0.29825435273411566,
+            "mean_signed_risk_difference_earlier_minus_later": 0.09538544349570209,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6271948468103195,
+        "pooled_mean_absolute_risk_difference": 0.31306668426060036,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.11760668268692627,
+        "total_comparable_pairs": 61166
+      },
+      "REF_K03_CLEAN": {
+        "definition": "normalized risk difference risk_earlier_event - risk_later_comparable_patient over official comparable pairs; positive signed difference is outcome-correct direction; absolute difference measures separation magnitude independent of direction",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "fraction_positive_outcome_correct": 0.6370572207084468,
+            "mean_absolute_risk_difference": 0.30419008995144853,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11929569045087705,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "fraction_positive_outcome_correct": 0.6647814494627131,
+            "mean_absolute_risk_difference": 0.3158147464971342,
+            "mean_signed_risk_difference_earlier_minus_later": 0.14804509276161748,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "fraction_positive_outcome_correct": 0.6761518736041029,
+            "mean_absolute_risk_difference": 0.29327652177970653,
+            "mean_signed_risk_difference_earlier_minus_later": 0.1460378439677803,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "fraction_positive_outcome_correct": 0.6791931704050888,
+            "mean_absolute_risk_difference": 0.32823631373918977,
+            "mean_signed_risk_difference_earlier_minus_later": 0.17007399712479565,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "fraction_positive_outcome_correct": 0.624758545393466,
+            "mean_absolute_risk_difference": 0.3002922407109203,
+            "mean_signed_risk_difference_earlier_minus_later": 0.11213800245451555,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "pooled_fraction_positive_outcome_correct": 0.6562305856194618,
+        "pooled_mean_absolute_risk_difference": 0.30832370730989483,
+        "pooled_mean_signed_risk_difference_earlier_minus_later": 0.13892407653846137,
+        "total_comparable_pairs": 61166
+      }
+    },
+    "survival_curve_crossing_frequency": {
+      "M13_IPCW_XGB_COMPACT": {
+        "crossing_frequency_definition": "fraction of official comparable validation pairs whose predicted survival curve difference changes sign across fixed horizon grid",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "crossing_fraction": 0.42055274425846634,
+            "crossing_pairs": 5402,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "crossing_fraction": 0.4216692251757292,
+            "crossing_pairs": 5219,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "crossing_fraction": 0.44354371742906773,
+            "crossing_pairs": 5362,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "crossing_fraction": 0.3542015400066957,
+            "crossing_pairs": 4232,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "crossing_fraction": 0.44200890232636264,
+            "crossing_pairs": 5263,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "fold_max_crossing_fraction": 0.44354371742906773,
+        "fold_mean_crossing_fraction": 0.41639522583926425,
+        "fold_min_crossing_fraction": 0.3542015400066957,
+        "pooled_crossing_fraction": 0.416538599875748,
+        "status": "evaluated_descriptively",
+        "total_comparable_pairs": 61166,
+        "total_crossing_pairs": 25478
+      },
+      "M13_IPCW_XGB_TRANSFER": {
+        "crossing_frequency_definition": "fraction of official comparable validation pairs whose predicted survival curve difference changes sign across fixed horizon grid",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "crossing_fraction": 0.49521214480342546,
+            "crossing_pairs": 6361,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "crossing_fraction": 0.5530419326169508,
+            "crossing_pairs": 6845,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "crossing_fraction": 0.5355281661014145,
+            "crossing_pairs": 6474,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "crossing_fraction": 0.47196183461667224,
+            "crossing_pairs": 5639,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "crossing_fraction": 0.5521122029058537,
+            "crossing_pairs": 6574,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "fold_max_crossing_fraction": 0.5530419326169508,
+        "fold_mean_crossing_fraction": 0.5215712562088634,
+        "fold_min_crossing_fraction": 0.47196183461667224,
+        "pooled_crossing_fraction": 0.5214171271621489,
+        "status": "evaluated_descriptively",
+        "total_comparable_pairs": 61166,
+        "total_crossing_pairs": 31893
+      },
+      "M13_PSEUDO_RMST730_XGB_COMPACT": {
+        "status": "not_applicable_no_curve_model"
+      },
+      "M13_PWE_XGB_COMPACT": {
+        "crossing_frequency_definition": "fraction of official comparable validation pairs whose predicted survival curve difference changes sign across fixed horizon grid",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "crossing_fraction": 0.040949785908913974,
+            "crossing_pairs": 526,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "crossing_fraction": 0.03538822008564273,
+            "crossing_pairs": 438,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "crossing_fraction": 0.035404086359500375,
+            "crossing_pairs": 428,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "crossing_fraction": 0.04050887177770338,
+            "crossing_pairs": 484,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "crossing_fraction": 0.04971865289325607,
+            "crossing_pairs": 592,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "fold_max_crossing_fraction": 0.04971865289325607,
+        "fold_mean_crossing_fraction": 0.04039392340500331,
+        "fold_min_crossing_fraction": 0.03538822008564273,
+        "pooled_crossing_fraction": 0.040349213615407255,
+        "status": "evaluated_descriptively",
+        "total_comparable_pairs": 61166,
+        "total_crossing_pairs": 2468
+      },
+      "M13_PWE_XGB_TRANSFER": {
+        "crossing_frequency_definition": "fraction of official comparable validation pairs whose predicted survival curve difference changes sign across fixed horizon grid",
+        "fold_details": [
+          {
+            "comparable_pairs": 12845,
+            "crossing_fraction": 0.00685091475282211,
+            "crossing_pairs": 88,
+            "outer_fold": 0,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12377,
+            "crossing_fraction": 0.01551264442110366,
+            "crossing_pairs": 192,
+            "outer_fold": 1,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 12089,
+            "crossing_fraction": 0.007196625031019936,
+            "crossing_pairs": 87,
+            "outer_fold": 2,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11948,
+            "crossing_fraction": 0.0008369601606963508,
+            "crossing_pairs": 10,
+            "outer_fold": 3,
+            "repeat_seed": 2027
+          },
+          {
+            "comparable_pairs": 11907,
+            "crossing_fraction": 0.014697236919459141,
+            "crossing_pairs": 175,
+            "outer_fold": 4,
+            "repeat_seed": 2027
+          }
+        ],
+        "fold_max_crossing_fraction": 0.01551264442110366,
+        "fold_mean_crossing_fraction": 0.009018876257020239,
+        "fold_min_crossing_fraction": 0.0008369601606963508,
+        "pooled_crossing_fraction": 0.009024621521760454,
+        "status": "evaluated_descriptively",
+        "total_comparable_pairs": 61166,
+        "total_crossing_pairs": 552
+      }
+    },
+    "training_support_from_checkpoints": {
+      "M13_IPCW_XGB_COMPACT": {
+        "family": "A_ipcw_multi_horizon_xgb",
+        "fold_count": 5,
+        "horizon_support_summary": [
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9999341821705658,
+            "effective_sample_size_total_min": 738.9536685173808,
+            "horizon_days": 90.0,
+            "max_ipcw_weight_max": 1.0516113409783456,
+            "min_censoring_survival_used_min": 0.950921658062065,
+            "negative_count_min": 683,
+            "positive_count_min": 46
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9997674065432693,
+            "effective_sample_size_total_min": 719.8356189464752,
+            "horizon_days": 180.0,
+            "max_ipcw_weight_max": 1.0821343050447918,
+            "min_censoring_survival_used_min": 0.924099712335252,
+            "negative_count_min": 622,
+            "positive_count_min": 91
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9992420091429834,
+            "effective_sample_size_total_min": 698.5174064086834,
+            "horizon_days": 365.0,
+            "max_ipcw_weight_max": 1.1216806940685873,
+            "min_censoring_survival_used_min": 0.8915193114118563,
+            "negative_count_min": 532,
+            "positive_count_min": 167
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9976979948831515,
+            "effective_sample_size_total_min": 672.6329161479484,
+            "horizon_days": 540.0,
+            "max_ipcw_weight_max": 1.1859636241835287,
+            "min_censoring_survival_used_min": 0.843196182082267,
+            "negative_count_min": 446,
+            "positive_count_min": 228
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9947419923048944,
+            "effective_sample_size_total_min": 646.8996453158782,
+            "horizon_days": 730.0,
+            "max_ipcw_weight_max": 1.2619432309103207,
+            "min_censoring_survival_used_min": 0.7924286731017495,
+            "negative_count_min": 361,
+            "positive_count_min": 289
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9884307090552894,
+            "effective_sample_size_total_min": 616.2446679433884,
+            "horizon_days": 1095.0,
+            "max_ipcw_weight_max": 1.3780445229964964,
+            "min_censoring_survival_used_min": 0.7256659587641948,
+            "negative_count_min": 266,
+            "positive_count_min": 355
+          }
+        ]
+      },
+      "M13_IPCW_XGB_TRANSFER": {
+        "family": "A_ipcw_multi_horizon_xgb",
+        "fold_count": 5,
+        "horizon_support_summary": [
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9999341821705658,
+            "effective_sample_size_total_min": 738.9536685173808,
+            "horizon_days": 90.0,
+            "max_ipcw_weight_max": 1.0516113409783456,
+            "min_censoring_survival_used_min": 0.950921658062065,
+            "negative_count_min": 683,
+            "positive_count_min": 46
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9997674065432693,
+            "effective_sample_size_total_min": 719.8356189464752,
+            "horizon_days": 180.0,
+            "max_ipcw_weight_max": 1.0821343050447918,
+            "min_censoring_survival_used_min": 0.924099712335252,
+            "negative_count_min": 622,
+            "positive_count_min": 91
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9992420091429834,
+            "effective_sample_size_total_min": 698.5174064086834,
+            "horizon_days": 365.0,
+            "max_ipcw_weight_max": 1.1216806940685873,
+            "min_censoring_survival_used_min": 0.8915193114118563,
+            "negative_count_min": 532,
+            "positive_count_min": 167
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9976979948831515,
+            "effective_sample_size_total_min": 672.6329161479484,
+            "horizon_days": 540.0,
+            "max_ipcw_weight_max": 1.1859636241835287,
+            "min_censoring_survival_used_min": 0.843196182082267,
+            "negative_count_min": 446,
+            "positive_count_min": 228
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9947419923048944,
+            "effective_sample_size_total_min": 646.8996453158782,
+            "horizon_days": 730.0,
+            "max_ipcw_weight_max": 1.2619432309103207,
+            "min_censoring_survival_used_min": 0.7924286731017495,
+            "negative_count_min": 361,
+            "positive_count_min": 289
+          },
+          {
+            "all_folds_supported": true,
+            "effective_sample_size_fraction_min": 0.9884307090552894,
+            "effective_sample_size_total_min": 616.2446679433884,
+            "horizon_days": 1095.0,
+            "max_ipcw_weight_max": 1.3780445229964964,
+            "min_censoring_survival_used_min": 0.7256659587641948,
+            "negative_count_min": 266,
+            "positive_count_min": 355
+          }
+        ]
+      },
+      "M13_PSEUDO_RMST730_XGB_COMPACT": {
+        "all_folds_supported": true,
+        "count_above_horizon_total": 1945,
+        "count_below_zero_total": 0,
+        "family": "C_pseudo_rmst_xgb",
+        "fold_count": 5,
+        "horizon_days": 730.0,
+        "min_at_risk_at_horizon": 361,
+        "min_observed_events_at_or_before_horizon": 289,
+        "pseudo_max_max": 745.2580504415091,
+        "pseudo_min_min": 0.9999999995925464,
+        "pseudo_values_never_clipped": true
+      },
+      "M13_PWE_XGB_COMPACT": {
+        "family": "B_piecewise_exponential_xgb",
+        "fold_count": 5,
+        "hazards_finite_nonnegative_all_folds": true,
+        "intervals": [
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 774,
+            "interval_index": 1,
+            "progression_events_max": 56,
+            "progression_events_min": 46
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 683,
+            "interval_index": 2,
+            "progression_events_max": 46,
+            "progression_events_min": 42
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 622,
+            "interval_index": 3,
+            "progression_events_max": 80,
+            "progression_events_min": 69
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 532,
+            "interval_index": 4,
+            "progression_events_max": 61,
+            "progression_events_min": 57
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 446,
+            "interval_index": 5,
+            "progression_events_max": 66,
+            "progression_events_min": 58
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 361,
+            "interval_index": 6,
+            "progression_events_max": 71,
+            "progression_events_min": 65
+          }
+        ],
+        "poisson_likelihood_equivalence_verified_all_folds": true,
+        "survival_finite_bounded_nonincreasing_all_folds": true
+      },
+      "M13_PWE_XGB_TRANSFER": {
+        "family": "B_piecewise_exponential_xgb",
+        "fold_count": 5,
+        "hazards_finite_nonnegative_all_folds": true,
+        "intervals": [
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 774,
+            "interval_index": 1,
+            "progression_events_max": 56,
+            "progression_events_min": 46
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 683,
+            "interval_index": 2,
+            "progression_events_max": 46,
+            "progression_events_min": 42
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 622,
+            "interval_index": 3,
+            "progression_events_max": 80,
+            "progression_events_min": 69
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 532,
+            "interval_index": 4,
+            "progression_events_max": 61,
+            "progression_events_min": 57
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 446,
+            "interval_index": 5,
+            "progression_events_max": 66,
+            "progression_events_min": 58
+          },
+          {
+            "all_folds_supported": true,
+            "at_risk_min": 361,
+            "interval_index": 6,
+            "progression_events_max": 71,
+            "progression_events_min": 65
+          }
+        ],
+        "poisson_likelihood_equivalence_verified_all_folds": true,
+        "survival_finite_bounded_nonincreasing_all_folds": true
+      }
+    }
+  },
+  "stage_c_activated": false,
+  "training_censoring_weight_and_horizon_support": {
+    "all_horizons_and_targets_supported": true,
+    "censoring_weight_interpretation": "IPCW weights are fitted only on outer-training outcomes per fold; min censoring survival, max weight and effective sample size are reported fail-closed; no clipping or validation outcome use.",
+    "ipcw_horizon_summary": [
+      {
+        "all_folds_supported": true,
+        "at_risk_ge_horizon_min": 684,
+        "effective_sample_size_fraction_min": 0.9999329640405433,
+        "effective_sample_size_total_min": 736.9508923412598,
+        "horizon_days": 90.0,
+        "max_ipcw_weight_max": 1.0521273933109296,
+        "min_censoring_survival_used_min": 0.9504552455887585,
+        "negative_count_max": 705,
+        "negative_count_min": 683,
+        "positive_count_max": 56,
+        "positive_count_min": 46
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_ge_horizon_min": 622,
+        "effective_sample_size_fraction_min": 0.9997254707225592,
+        "effective_sample_size_total_min": 719.8023389202426,
+        "horizon_days": 180.0,
+        "max_ipcw_weight_max": 1.086414659127781,
+        "min_censoring_survival_used_min": 0.9204588612628274,
+        "negative_count_max": 638,
+        "negative_count_min": 621,
+        "positive_count_max": 101,
+        "positive_count_min": 91
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_ge_horizon_min": 526,
+        "effective_sample_size_fraction_min": 0.9992310855976156,
+        "effective_sample_size_total_min": 698.5038608091152,
+        "horizon_days": 365.0,
+        "max_ipcw_weight_max": 1.1231660014061262,
+        "min_censoring_survival_used_min": 0.8903403403842969,
+        "negative_count_max": 537,
+        "negative_count_min": 526,
+        "positive_count_max": 175,
+        "positive_count_min": 166
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_ge_horizon_min": 441,
+        "effective_sample_size_fraction_min": 0.9976979948831515,
+        "effective_sample_size_total_min": 672.6329161479484,
+        "horizon_days": 540.0,
+        "max_ipcw_weight_max": 1.1859636241835287,
+        "min_censoring_survival_used_min": 0.843196182082267,
+        "negative_count_max": 453,
+        "negative_count_min": 441,
+        "positive_count_max": 233,
+        "positive_count_min": 223
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_ge_horizon_min": 361,
+        "effective_sample_size_fraction_min": 0.9947419923048944,
+        "effective_sample_size_total_min": 646.8996453158782,
+        "horizon_days": 730.0,
+        "max_ipcw_weight_max": 1.2619432309103207,
+        "min_censoring_survival_used_min": 0.7924286731017495,
+        "negative_count_max": 370,
+        "negative_count_min": 361,
+        "positive_count_max": 294,
+        "positive_count_min": 288
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_ge_horizon_min": 265,
+        "effective_sample_size_fraction_min": 0.9882961745060689,
+        "effective_sample_size_total_min": 615.0022084252206,
+        "horizon_days": 1095.0,
+        "max_ipcw_weight_max": 1.379748506936901,
+        "min_censoring_survival_used_min": 0.7247697641797355,
+        "negative_count_max": 273,
+        "negative_count_min": 265,
+        "positive_count_max": 361,
+        "positive_count_min": 355
+      }
+    ],
+    "pseudo_rmst730_all_folds_supported": true,
+    "pwe_interval_summary": [
+      {
+        "all_folds_supported": true,
+        "at_risk_min": 774,
+        "interval_end_day": 90.0,
+        "interval_index": 1,
+        "interval_start_day": 0.0,
+        "progression_events_max": 56,
+        "progression_events_min": 46
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_min": 683,
+        "interval_end_day": 180.0,
+        "interval_index": 2,
+        "interval_start_day": 90.0,
+        "progression_events_max": 49,
+        "progression_events_min": 38
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_min": 621,
+        "interval_end_day": 365.0,
+        "interval_index": 3,
+        "interval_start_day": 180.0,
+        "progression_events_max": 80,
+        "progression_events_min": 69
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_min": 526,
+        "interval_end_day": 540.0,
+        "interval_index": 4,
+        "interval_start_day": 365.0,
+        "progression_events_max": 64,
+        "progression_events_min": 55
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_min": 441,
+        "interval_end_day": 730.0,
+        "interval_index": 5,
+        "interval_start_day": 540.0,
+        "progression_events_max": 66,
+        "progression_events_min": 55
+      },
+      {
+        "all_folds_supported": true,
+        "at_risk_min": 361,
+        "interval_end_day": 1095.0,
+        "interval_index": 6,
+        "interval_start_day": 730.0,
+        "progression_events_max": 71,
+        "progression_events_min": 63
+      }
+    ],
+    "source_report": "reports/m13_horizon_support.json"
+  }
+}
