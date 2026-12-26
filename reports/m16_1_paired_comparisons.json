@@ -1,0 +1,97 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "cc2e35f688b7d2b20031f8f7db6ce105d549d6d1e75c1c8d3443d7b098ac2fa7",
+  "date": "2026-12-28",
+  "disclose_accumulated_development_selection_uncertainty": true,
+  "experiment_fingerprint": "623797db2259648e59d933eac73cb91cf073817446396b0edf1ed3789cd424ba",
+  "milestone": "M16.1",
+  "schema_version": "m16-1-paired-comparisons-v1",
+  "stage_b": {
+    "bootstrap_protocol": {
+      "bootstrap_replicates": 2000,
+      "common_weights_across_models_and_repeats": true,
+      "fixed_oof_predictions_resampling_not_refitting_or_selection": true,
+      "frequencies_not_posterior_probabilities": true,
+      "method": "paired patient-level stratified bootstrap on fixed OOF predictions",
+      "paired_candidate_champion_resamples": true,
+      "resampling_unit": "USUBJID; all linked records, outcomes, fold memberships and predictions move with patient",
+      "seed": 3201,
+      "skipped_degenerate_replicates": 0,
+      "stratification": "event status x five frozen observed-time strata within development partition",
+      "valid_replicates": 2000
+    },
+    "comparisons": [
+      {
+        "bootstrap_delta_ci_95_high": 0.006261443625566309,
+        "bootstrap_delta_ci_95_low": -0.009445484438964735,
+        "bootstrap_delta_mean": -0.0015645182891297605,
+        "bootstrap_delta_sd": 0.004023153234587641,
+        "bootstrap_probability_delta_gt_zero": 0.3475,
+        "candidate": "M16_1_INDEPENDENT_EB",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0016444956914016817
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.021144782806844103,
+        "bootstrap_delta_ci_95_low": 0.005871126403500107,
+        "bootstrap_delta_mean": 0.013542690330118986,
+        "bootstrap_delta_sd": 0.003965472328606777,
+        "bootstrap_probability_delta_gt_zero": 1.0,
+        "candidate": "M16_1_INDEPENDENT_EB",
+        "champion": "M16_1_LEGACY_QOL_CONTROL",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.01351786186720616
+      },
+      {
+        "bootstrap_delta_ci_95_high": -0.005690399140314824,
+        "bootstrap_delta_ci_95_low": -0.02456589203558498,
+        "bootstrap_delta_mean": -0.015107208619248745,
+        "bootstrap_delta_sd": 0.004794504752933278,
+        "bootstrap_probability_delta_gt_zero": 0.0,
+        "candidate": "M16_1_LEGACY_QOL_CONTROL",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.015162357558607842
+      }
+    ],
+    "limitations": [
+      "Fixed-OOF-prediction resampling does not include model refitting, hyperparameter-selection or preprocessing-estimation uncertainty.",
+      "Repeated folds overlap and bootstrap resamples cannot make repeated-fold scores independent.",
+      "Intervals do not address trial transportability, measurement shift, model misspecification or residual confounding.",
+      "Confirmation partition is excluded from development resampling.",
+      "Bootstrap intervals are descriptive uncertainty summaries, not causal or clinical evidence."
+    ],
+    "models": {
+      "M16_1_INDEPENDENT_EB": {
+        "bootstrap_primary_ci_95_high": 0.6798898515850874,
+        "bootstrap_primary_ci_95_low": 0.6303305346222188,
+        "bootstrap_primary_mean": 0.6551816247579977,
+        "bootstrap_primary_sd": 0.012597386170358039,
+        "observed_primary_mean_outer_fold_c_index": 0.6548679655186814
+      },
+      "M16_1_LEGACY_QOL_CONTROL": {
+        "bootstrap_primary_ci_95_high": 0.6667101700337557,
+        "bootstrap_primary_ci_95_low": 0.6161091259077909,
+        "bootstrap_primary_mean": 0.6416389344278787,
+        "bootstrap_primary_sd": 0.012896745256298475,
+        "observed_primary_mean_outer_fold_c_index": 0.6413501036514753
+      },
+      "REF_K03": {
+        "bootstrap_primary_ci_95_high": 0.6806000112032091,
+        "bootstrap_primary_ci_95_low": 0.6319831657174705,
+        "bootstrap_primary_mean": 0.6567461430471273,
+        "bootstrap_primary_sd": 0.012547562313144698,
+        "observed_primary_mean_outer_fold_c_index": 0.6565124612100831
+      }
+    },
+    "stage": "stage_b"
+  },
+  "stage_c": {
+    "activated": false,
+    "comparisons": [],
+    "reason": "Stage B independent candidate screening failed",
+    "status": "NOT_ACTIVATED"
+  },
+  "starting_checkpoint": "ba7423e9ba8f3afbbeda2bc040775c139d54dd67"
+}
