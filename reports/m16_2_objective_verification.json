@@ -1,0 +1,246 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "kernel_symmetry_psd_centering_determinism": {
+      "details": {
+        "linear": {
+          "centered_row_col_mean_max_abs": 1.304512053934559e-16,
+          "deterministic_repeat_max_abs_diff": 0.0,
+          "out_of_sample_centering_reconstruction_max_abs_diff": 6.661338147750939e-16,
+          "query_batch_composition_invariance_max_abs_diff": 0.0,
+          "query_row_order_invariance_max_abs_diff": 0.0,
+          "rank_retained": 4,
+          "raw_min_eigenvalue": -1.1992358952915073e-15,
+          "single_patient_finite": true,
+          "single_patient_shape": [
+            1,
+            4
+          ],
+          "spectral_reconstruction_max_abs_diff": 1.0547118733938987e-15,
+          "symmetry_max_abs_diff": 0.0
+        },
+        "polynomial": {
+          "centered_row_col_mean_max_abs": 1.1102230246251565e-16,
+          "deterministic_repeat_max_abs_diff": 0.0,
+          "out_of_sample_centering_reconstruction_max_abs_diff": 1.6653345369377348e-15,
+          "query_batch_composition_invariance_max_abs_diff": 0.0,
+          "query_row_order_invariance_max_abs_diff": 0.0,
+          "rank_retained": 14,
+          "raw_min_eigenvalue": -6.33294977773367e-16,
+          "single_patient_finite": true,
+          "single_patient_shape": [
+            1,
+            14
+          ],
+          "spectral_reconstruction_max_abs_diff": 1.7763568394002505e-15,
+          "symmetry_max_abs_diff": 0.0
+        }
+      },
+      "passed": true
+    },
+    "linear_kernel_equivalence_explicit_feature_space": {
+      "cox_prediction_max_abs_diff": 3.1212163197485987e-06,
+      "explicit_representation": "X_centered / sqrt(p) with identical objective/penalty/optimizer",
+      "pairwise_ranking_prediction_max_abs_diff": 2.220446049250313e-16,
+      "passed": true,
+      "tolerance": 0.0002
+    },
+    "multiview_identity_fingerprint_no_retraining": {
+      "fingerprint_after": "c903ee36a9df840a61c4a487d48a3c95cf38249d1dc67fea61caf9e4647c4231",
+      "fingerprint_before": "c903ee36a9df840a61c4a487d48a3c95cf38249d1dc67fea61caf9e4647c4231",
+      "fingerprint_unchanged": true,
+      "fit_calls_during_view_inference": 0,
+      "fixed_weight_aggregate_identity_when_all_views_identical": true,
+      "omission_empties_only_requested_table": true,
+      "omitted_modality_empty_when_absent_identity": true,
+      "passed": true,
+      "view_weights_sum": 1.0
+    },
+    "nelson_aalen_martingale_targets": {
+      "computed_H": [
+        0.3333333333333333,
+        0.3333333333333333,
+        1.3333333333333333
+      ],
+      "computed_target": [
+        0.6666666666666667,
+        -0.3333333333333333,
+        -0.33333333333333326
+      ],
+      "hand_expected_H": [
+        0.3333333333333333,
+        0.3333333333333333,
+        1.3333333333333333
+      ],
+      "passed": true,
+      "target_meta": {
+        "formula": "target_i = event_i - H(time_i)",
+        "max_cumulative_hazard": 1.3333333333333333,
+        "n_events": 2,
+        "n_subjects": 3,
+        "n_unique_event_times": 2,
+        "target_max": 0.6666666666666667,
+        "target_mean": 5.551115123125783e-17,
+        "target_min": -0.3333333333333333,
+        "target_std": 0.4714045207910317,
+        "time_origin": "elapsed from Day-99 landmark = PROGRESSDAY - 99",
+        "training_partition_only": true
+      },
+      "ties_computed_H": [
+        0.5,
+        0.5,
+        1.0,
+        1.0
+      ],
+      "ties_expected_H": [
+        0.5,
+        0.5,
+        1.0,
+        1.0
+      ]
+    },
+    "objectives_pair_semantics_and_weight_parity": {
+      "cox_constant_weight_vs_uniform_parity_max_abs_diff": 0.0,
+      "cox_opponent_weighted_gradient_finite_diff_max_abs_error": 2.1552480633513227e-10,
+      "cox_uniform_gradient_finite_diff_max_abs_error": 1.7130880047844244e-10,
+      "degree_weight_sum_one_and_positive_endpoints": true,
+      "exact_comparable_pair_set_matches_manual": true,
+      "opponent_event_counts": [
+        6.0,
+        0.0,
+        6.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "opponent_event_weights_sum": 1.0,
+      "pair_weight_diagnostics_sample": {
+        "degree_distribution": {
+          "max": 9.0,
+          "mean": 5.0,
+          "median": 5.0,
+          "min": 1.0,
+          "q25": 3.5,
+          "q75": 6.5,
+          "zero_degree_patients": 0
+        },
+        "effective_sample_size": 23.826058136525397,
+        "ess_fraction_of_uniform_pairs": 0.9530423254610159,
+        "n_comparable_pairs": 25,
+        "n_patients": 10,
+        "pair_type_contributions": {
+          "event_censor_pairs": 17,
+          "event_censor_weight_fraction": 0.7329387039758357,
+          "event_censor_weight_sum": 0.7329387039758357,
+          "event_event_pairs": 8,
+          "event_event_weight_fraction": 0.2670612960241642,
+          "event_event_weight_sum": 0.2670612960241642
+        },
+        "pair_weight_max": 0.07259612994663966,
+        "pair_weight_mean": 0.039999999999999994,
+        "pair_weight_median": 0.036812956860736074,
+        "pair_weight_min": 0.027438757997791035,
+        "pair_weight_quantiles": {
+          "q01": 0.027438757997791035,
+          "q10": 0.032465976292818895,
+          "q25": 0.036812956860736074,
+          "q50": 0.036812956860736074,
+          "q75": 0.0435576779679838,
+          "q90": 0.04752532294876096,
+          "q99": 0.06657913626714873
+        },
+        "pair_weight_sum": 0.9999999999999999,
+        "pair_weighting": "degree_balanced_1_over_sqrt_product_normalized_sum_one",
+        "patient_influence_concentration": {
+          "max_patient_incident_pair_weight": 0.1705821707235661,
+          "patient_weight_gini_nonzero": 0.2005220093395721,
+          "patient_weight_share_top1": 0.17058217072356613,
+          "patient_weight_share_top10pct": 0.17058217072356613,
+          "patient_weight_share_top5": 0.6335306480120821,
+          "patient_weight_sum": 1.0,
+          "zero_patient_weight_count": 0
+        },
+        "uniform_pair_effective_sample_size": 25.0,
+        "weighted_vs_uniform_degree_influence_note": "Weights are normalized to sum one; event/event and event/censor contributions are reported without clinical interpretation."
+      },
+      "pairwise_constant_weight_vs_uniform_parity_max_abs_diff": 0.0,
+      "pairwise_uniform_gradient_finite_diff_max_abs_error": 1.9997281608397088e-10,
+      "passed": true,
+      "tied_event_censor_semantics_verified": true
+    },
+    "risk_direction_synthetic_fixtures": {
+      "cox_objective_correct_vs_reversed": [
+        0.4396660101932781,
+        17.93966601019329
+      ],
+      "fitted_kernel_cox_corr_with_earlier_risk": 0.9999995688347779,
+      "fitted_kernel_ranking_corr_with_earlier_risk": 0.9999996014785735,
+      "fitted_martingale_xgb_corr_with_training_martingale_target": 0.8758828250042265,
+      "higher_score_represents_greater_risk": true,
+      "pairwise_objective_correct_vs_reversed": [
+        0.542918608548951,
+        0.8855112011415437
+      ],
+      "passed": true
+    },
+    "training_only_preprocessing_and_normalization": {
+      "continuous_columns_selected": [
+        "continuous_a",
+        "continuous_b"
+      ],
+      "ecdf_training_only_invariance_max_abs_diff": 0.0,
+      "non_continuous_columns_preserved_exact": true,
+      "passed": true,
+      "post_scale_training_means": [
+        0.0,
+        3.4231876592608995e-17
+      ],
+      "post_scale_training_stds": [
+        0.9999999999999999,
+        0.9999999999999999
+      ],
+      "row_order_invariance_max_abs_diff": 0.0,
+      "selection_rule_gt10_distinct_training_values": true,
+      "single_patient_finite_and_exact": true,
+      "unseen_extreme_and_nan_imputed_values_finite": true,
+      "validation_cohort_distribution_invariance_exact": true,
+      "validation_targets_never_used_for_oracle_or_normalization": true
+    },
+    "validation_stress_no_retraining": {
+      "no_retraining_model_fit_calls": 0,
+      "passed": true,
+      "stress_uses_clean_fitted_state": true,
+      "validation_outcome_columns_absent_from_preprocessing_scan": true
+    }
+  },
+  "config_sha256": "7a199bfed0e6256fbe4dc1ed2a59b422567230017b96be79e76263540a8a03df",
+  "date": "2026-12-28",
+  "locked_threshold_verification": {
+    "stage_c1_clean_delta_ge_0.001": true,
+    "stage_c1_mean_robustness_ge_-0.001": true,
+    "stage_c1_mean_schedule_ge_-0.001": true,
+    "stage_c1_nonnegative_folds_ge_4": true,
+    "stage_c1_robustness_clean_ge_-0.002": true,
+    "stage_c1_robustness_worst_frozen_ge_0.005": true,
+    "stage_c1_worst_robustness_ge_-0.003": true,
+    "stage_c1_worst_schedule_ge_-0.004": true,
+    "stage_c2_route_a_clean_ge_0.003": true,
+    "stage_c2_route_a_mean_robustness_ge_-0.001": true,
+    "stage_c2_route_a_mean_schedule_ge_-0.001": true,
+    "stage_c2_route_a_worst_robustness_ge_-0.003": true,
+    "stage_c2_route_a_worst_schedule_ge_-0.004": true,
+    "stage_c2_route_b_clean_ge_-0.002": true,
+    "stage_c2_route_b_mean_schedule_ge_-0.001": true,
+    "stage_c2_route_b_worst_frozen_ge_0.005": true,
+    "stage_c2_route_b_worst_schedule_ge_-0.004": true
+  },
+  "milestone": "M16.2",
+  "schema_version": "m16-2-objective-verification-v1",
+  "starting_checkpoint": "a1af8ebd5e17903ec195cf71aa3292eaba823b9d",
+  "synthetic_only_no_real_patient_outcomes": true,
+  "verification_runtime_seconds": 0.031706503010354936
+}

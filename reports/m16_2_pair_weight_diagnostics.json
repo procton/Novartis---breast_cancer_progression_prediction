@@ -1,0 +1,422 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "7a199bfed0e6256fbe4dc1ed2a59b422567230017b96be79e76263540a8a03df",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "1d7c4ad621fee15da00de76ada8fff5f567e4aaaddf5d90e1de9e6319b1e82b0",
+  "milestone": "M16.2",
+  "schema_version": "m16-2-pair-weight-diagnostics-v1",
+  "stage_c1": {
+    "aggregate_only_no_patient_identifiers": true,
+    "balanced_vs_uniform_control_performance": {
+      "balanced_clean_primary_c_index": 0.6385096291121489,
+      "balanced_delta_vs_k03_clean": -0.018002832097934185,
+      "delta_balanced_minus_uniform_control_clean": -0.000681445855097107,
+      "uniform_control_clean_primary_c_index": 0.639191074967246,
+      "uniform_control_delta_vs_k03_clean": -0.017321386242837078
+    },
+    "degree_definition": "number of official comparable training pairs involving patient i as earlier event or later survivor",
+    "pair_weight_formula": "weight_ij = 1/sqrt(degree_i*degree_j), normalized to sum one; no additional exponents or scheme search",
+    "per_fold_diagnostics": [
+      {
+        "balanced_rank_model": {
+          "convergence_diagnostics": {
+            "fit_seconds": 0.11802550201537088,
+            "function_evaluations": 17,
+            "inference_seconds_all_27_labels": 0.0015187000099103898,
+            "iterations": 15,
+            "l2": 1.0,
+            "objective_gradient_norm_inf": 1.2682626314430845e-07,
+            "objective_value": 0.6263031951613782,
+            "optimizer_success": true
+          },
+          "degree_distribution": {
+            "max": 773.0,
+            "mean": 501.05426356589146,
+            "median": 578.5,
+            "min": 6.0,
+            "q25": 387.0,
+            "q75": 688.0,
+            "zero_degree_patients": 0
+          },
+          "effective_sample_size": 178584.10054389125,
+          "ess_fraction_of_uniform_pairs": 0.9209733509906309,
+          "n_comparable_pairs": 193908,
+          "pair_type_contributions": {
+            "event_censor_pairs": 110543,
+            "event_censor_weight_fraction": 0.6518961013557976,
+            "event_censor_weight_sum": 0.6518961013557976,
+            "event_event_pairs": 83365,
+            "event_event_weight_fraction": 0.34810389864420244,
+            "event_event_weight_sum": 0.34810389864420244
+          },
+          "pair_weight_distribution": {
+            "max": 4.1361786437799695e-05,
+            "mean": 5.157084803102501e-06,
+            "median": 5.194690616833958e-06,
+            "min": 3.641699188337822e-06,
+            "quantiles": {
+              "q01": 3.77268990749371e-06,
+              "q10": 3.983098384176972e-06,
+              "q25": 4.188147662735409e-06,
+              "q50": 5.194690616833958e-06,
+              "q75": 5.536857802593261e-06,
+              "q90": 6.095031008575231e-06,
+              "q99": 1.1147180656358849e-05
+            },
+            "sum": 0.9999999999999998
+          },
+          "patient_influence_concentration": {
+            "max_patient_incident_pair_weight": 0.002145472787671712,
+            "patient_weight_gini_nonzero": 0.18944284337065387,
+            "patient_weight_share_top1": 0.002145472787671712,
+            "patient_weight_share_top10pct": 0.14985629973242723,
+            "patient_weight_share_top5": 0.010726058090330816,
+            "patient_weight_sum": 1.0,
+            "zero_patient_weight_count": 0
+          },
+          "uniform_pair_ess": 193908.0
+        },
+        "fold": "2027:0",
+        "uniform_linear_ranking_control": {
+          "convergence_diagnostics": {
+            "iterations": 15,
+            "l2": 1.0,
+            "n_features": 150,
+            "n_pairs": 193908,
+            "objective_value": 0.631427260710918,
+            "optimizer_success": true,
+            "pair_weighting": "uniform_unweighted_official_metric_pairs"
+          },
+          "effective_sample_size": 193908.0,
+          "n_comparable_pairs": 193908,
+          "pair_weighting": "uniform 1/n_comparable_pairs",
+          "weight_per_pair": 5.157084803102502e-06
+        }
+      },
+      {
+        "balanced_rank_model": {
+          "convergence_diagnostics": {
+            "fit_seconds": 0.12703856601729058,
+            "function_evaluations": 18,
+            "inference_seconds_all_27_labels": 0.0016300219867844135,
+            "iterations": 15,
+            "l2": 1.0,
+            "objective_gradient_norm_inf": 6.458518044764189e-08,
+            "objective_value": 0.6280358550202528,
+            "optimizer_success": true
+          },
+          "degree_distribution": {
+            "max": 777.0,
+            "mean": 503.4884318766067,
+            "median": 581.0,
+            "min": 1.0,
+            "q25": 389.0,
+            "q75": 695.0,
+            "zero_degree_patients": 0
+          },
+          "effective_sample_size": 180449.57513656252,
+          "ess_fraction_of_uniform_pairs": 0.921333294886384,
+          "n_comparable_pairs": 195857,
+          "pair_type_contributions": {
+            "event_censor_pairs": 111667,
+            "event_censor_weight_fraction": 0.6519577780295202,
+            "event_censor_weight_sum": 0.6519577780295202,
+            "event_event_pairs": 84190,
+            "event_event_weight_fraction": 0.34804222197047985,
+            "event_event_weight_sum": 0.34804222197047985
+          },
+          "pair_weight_distribution": {
+            "max": 0.00010046101922438649,
+            "mean": 5.105765941477711e-06,
+            "median": 5.146582695449659e-06,
+            "min": 3.6086663399427145e-06,
+            "quantiles": {
+              "q01": 3.73326593721916e-06,
+              "q10": 3.936735750077839e-06,
+              "q25": 4.145134261736407e-06,
+              "q50": 5.146582695449659e-06,
+              "q75": 5.4882131048645465e-06,
+              "q90": 6.088420701226008e-06,
+              "q99": 1.1301366966301019e-05
+            },
+            "sum": 1.0
+          },
+          "patient_influence_concentration": {
+            "max_patient_incident_pair_weight": 0.0021595372836255423,
+            "patient_weight_gini_nonzero": 0.18955819193183898,
+            "patient_weight_share_top1": 0.0021595372836255423,
+            "patient_weight_share_top10pct": 0.14909121201569395,
+            "patient_weight_share_top5": 0.010600408163607421,
+            "patient_weight_sum": 1.0,
+            "zero_patient_weight_count": 0
+          },
+          "uniform_pair_ess": 195857.0
+        },
+        "fold": "2027:1",
+        "uniform_linear_ranking_control": {
+          "convergence_diagnostics": {
+            "iterations": 16,
+            "l2": 1.0,
+            "n_features": 150,
+            "n_pairs": 195857,
+            "objective_value": 0.632379899884468,
+            "optimizer_success": true,
+            "pair_weighting": "uniform_unweighted_official_metric_pairs"
+          },
+          "effective_sample_size": 195857.0,
+          "n_comparable_pairs": 195857,
+          "pair_weighting": "uniform 1/n_comparable_pairs",
+          "weight_per_pair": 5.105765941477711e-06
+        }
+      },
+      {
+        "balanced_rank_model": {
+          "convergence_diagnostics": {
+            "fit_seconds": 0.13158883599680848,
+            "function_evaluations": 18,
+            "inference_seconds_all_27_labels": 0.0016724279848858714,
+            "iterations": 15,
+            "l2": 1.0,
+            "objective_gradient_norm_inf": 4.287241187745077e-08,
+            "objective_value": 0.6286742166923768,
+            "optimizer_success": true
+          },
+          "degree_distribution": {
+            "max": 778.0,
+            "mean": 505.0282051282051,
+            "median": 582.0,
+            "min": 2.0,
+            "q25": 390.0,
+            "q75": 693.0,
+            "zero_degree_patients": 0
+          },
+          "effective_sample_size": 181729.12665409344,
+          "ess_fraction_of_uniform_pairs": 0.9226655360913757,
+          "n_comparable_pairs": 196961,
+          "pair_type_contributions": {
+            "event_censor_pairs": 112366,
+            "event_censor_weight_fraction": 0.652453602671669,
+            "event_censor_weight_sum": 0.652453602671669,
+            "event_event_pairs": 84595,
+            "event_event_weight_fraction": 0.34754639732833104,
+            "event_event_weight_sum": 0.34754639732833104
+          },
+          "pair_weight_distribution": {
+            "max": 7.075525509197776e-05,
+            "mean": 5.0771472525017645e-06,
+            "median": 5.112896772482378e-06,
+            "min": 3.5897416128718297e-06,
+            "quantiles": {
+              "q01": 3.7022609603204516e-06,
+              "q10": 3.914540601877551e-06,
+              "q25": 4.117431763032443e-06,
+              "q50": 5.112896772482378e-06,
+              "q75": 5.454725122565932e-06,
+              "q90": 5.980569419743593e-06,
+              "q99": 1.1082822520618081e-05
+            },
+            "sum": 1.0
+          },
+          "patient_influence_concentration": {
+            "max_patient_incident_pair_weight": 0.002125279346122716,
+            "patient_weight_gini_nonzero": 0.1892911536521975,
+            "patient_weight_share_top1": 0.002125279346122716,
+            "patient_weight_share_top10pct": 0.14905204618707082,
+            "patient_weight_share_top5": 0.010524290182216988,
+            "patient_weight_sum": 1.0,
+            "zero_patient_weight_count": 0
+          },
+          "uniform_pair_ess": 196961.0
+        },
+        "fold": "2027:2",
+        "uniform_linear_ranking_control": {
+          "convergence_diagnostics": {
+            "iterations": 14,
+            "l2": 1.0,
+            "n_features": 151,
+            "n_pairs": 196961,
+            "objective_value": 0.6322888555072268,
+            "optimizer_success": true,
+            "pair_weighting": "uniform_unweighted_official_metric_pairs"
+          },
+          "effective_sample_size": 196961.0,
+          "n_comparable_pairs": 196961,
+          "pair_weighting": "uniform 1/n_comparable_pairs",
+          "weight_per_pair": 5.0771472525017645e-06
+        }
+      },
+      {
+        "balanced_rank_model": {
+          "convergence_diagnostics": {
+            "fit_seconds": 0.13234871500753798,
+            "function_evaluations": 18,
+            "inference_seconds_all_27_labels": 0.0018011089996434748,
+            "iterations": 15,
+            "l2": 1.0,
+            "objective_gradient_norm_inf": 4.784713767379267e-08,
+            "objective_value": 0.6297618572169196,
+            "optimizer_success": true
+          },
+          "degree_distribution": {
+            "max": 780.0,
+            "mean": 505.20460358056266,
+            "median": 588.5,
+            "min": 2.0,
+            "q25": 391.0,
+            "q75": 697.0,
+            "zero_degree_patients": 0
+          },
+          "effective_sample_size": 181544.79458442488,
+          "ess_fraction_of_uniform_pairs": 0.919051279947477,
+          "n_comparable_pairs": 197535,
+          "pair_type_contributions": {
+            "event_censor_pairs": 112120,
+            "event_censor_weight_fraction": 0.6491951217392229,
+            "event_censor_weight_sum": 0.6491951217392229,
+            "event_event_pairs": 85415,
+            "event_event_weight_fraction": 0.3508048782607771,
+            "event_event_weight_sum": 0.3508048782607771
+          },
+          "pair_weight_distribution": {
+            "max": 7.063611550020514e-05,
+            "mean": 5.062394006125496e-06,
+            "median": 5.106476107899735e-06,
+            "min": 3.576798745246326e-06,
+            "quantiles": {
+              "q01": 3.7120292727367714e-06,
+              "q10": 3.909788530484135e-06,
+              "q25": 4.108943466842579e-06,
+              "q50": 5.106476107899735e-06,
+              "q75": 5.437570706473724e-06,
+              "q90": 5.991760702853932e-06,
+              "q99": 1.1502707752643238e-05
+            },
+            "sum": 0.9999999999999999
+          },
+          "patient_influence_concentration": {
+            "max_patient_incident_pair_weight": 0.002167555520229477,
+            "patient_weight_gini_nonzero": 0.19028201121130417,
+            "patient_weight_share_top1": 0.0021675555202294774,
+            "patient_weight_share_top10pct": 0.1501396780023854,
+            "patient_weight_share_top5": 0.010736343503352778,
+            "patient_weight_sum": 1.0,
+            "zero_patient_weight_count": 0
+          },
+          "uniform_pair_ess": 197535.0
+        },
+        "fold": "2027:3",
+        "uniform_linear_ranking_control": {
+          "convergence_diagnostics": {
+            "iterations": 15,
+            "l2": 1.0,
+            "n_features": 148,
+            "n_pairs": 197535,
+            "objective_value": 0.6338027702471263,
+            "optimizer_success": true,
+            "pair_weighting": "uniform_unweighted_official_metric_pairs"
+          },
+          "effective_sample_size": 197535.0,
+          "n_comparable_pairs": 197535,
+          "pair_weighting": "uniform 1/n_comparable_pairs",
+          "weight_per_pair": 5.062394006125497e-06
+        }
+      },
+      {
+        "balanced_rank_model": {
+          "convergence_diagnostics": {
+            "fit_seconds": 0.1497657369764056,
+            "function_evaluations": 18,
+            "inference_seconds_all_27_labels": 0.0016207150183618069,
+            "iterations": 15,
+            "l2": 1.0,
+            "objective_gradient_norm_inf": 3.434652785165408e-08,
+            "objective_value": 0.6205927958497829,
+            "optimizer_success": true
+          },
+          "degree_distribution": {
+            "max": 780.0,
+            "mean": 505.67519181585675,
+            "median": 584.0,
+            "min": 2.0,
+            "q25": 391.0,
+            "q75": 694.0,
+            "zero_degree_patients": 0
+          },
+          "effective_sample_size": 181765.89194861008,
+          "ess_fraction_of_uniform_pairs": 0.9193142386346789,
+          "n_comparable_pairs": 197719,
+          "pair_type_contributions": {
+            "event_censor_pairs": 112309,
+            "event_censor_weight_fraction": 0.649645487096634,
+            "event_censor_weight_sum": 0.649645487096634,
+            "event_event_pairs": 85410,
+            "event_event_weight_fraction": 0.350354512903366,
+            "event_event_weight_sum": 0.350354512903366
+          },
+          "pair_weight_distribution": {
+            "max": 7.061151581433864e-05,
+            "mean": 5.057682873168486e-06,
+            "median": 5.0967555515564315e-06,
+            "min": 3.577847319167983e-06,
+            "quantiles": {
+              "q01": 3.7063876984681588e-06,
+              "q10": 3.907426355588834e-06,
+              "q25": 4.105322465961775e-06,
+              "q50": 5.0967555515564315e-06,
+              "q75": 5.430851741619124e-06,
+              "q90": 5.948185117910611e-06,
+              "q99": 1.1146099572840383e-05
+            },
+            "sum": 0.9999999999999999
+          },
+          "patient_influence_concentration": {
+            "max_patient_incident_pair_weight": 0.0021695700029745113,
+            "patient_weight_gini_nonzero": 0.1899311835097579,
+            "patient_weight_share_top1": 0.0021695700029745117,
+            "patient_weight_share_top10pct": 0.15005354157418377,
+            "patient_weight_share_top5": 0.010746034159085581,
+            "patient_weight_sum": 1.0,
+            "zero_patient_weight_count": 0
+          },
+          "uniform_pair_ess": 197719.0
+        },
+        "fold": "2027:4",
+        "uniform_linear_ranking_control": {
+          "convergence_diagnostics": {
+            "iterations": 15,
+            "l2": 1.0,
+            "n_features": 149,
+            "n_pairs": 197719,
+            "objective_value": 0.6263405778227109,
+            "optimizer_success": true,
+            "pair_weighting": "uniform_unweighted_official_metric_pairs"
+          },
+          "effective_sample_size": 197719.0,
+          "n_comparable_pairs": 197719,
+          "pair_weighting": "uniform 1/n_comparable_pairs",
+          "weight_per_pair": 5.057682873168487e-06
+        }
+      }
+    ],
+    "schema_version": "m16-2-pair-weight-diagnostics-v1",
+    "summary": {
+      "all_balanced_rank_converged": true,
+      "evaluated_folds": 5,
+      "max_effective_sample_size": 181765.89194861008,
+      "mean_effective_sample_size": 180814.69777351647,
+      "mean_ess_fraction_of_uniform_pairs": 0.9206675401101094,
+      "mean_event_censor_weight_fraction": 0.6510296181785687,
+      "mean_event_event_weight_fraction": 0.3489703818214313,
+      "mean_patient_weight_gini_nonzero": 0.1897010767351505,
+      "mean_top1_patient_weight_share": 0.002153482988124792,
+      "mean_top5_patient_weight_share": 0.010666626819718717,
+      "min_effective_sample_size": 178584.10054389125,
+      "min_ess_fraction_of_uniform_pairs": 0.919051279947477
+    }
+  },
+  "stage_c2": {
+    "status": "NOT_ACTIVATED"
+  },
+  "starting_checkpoint": "a1af8ebd5e17903ec195cf71aa3292eaba823b9d",
+  "status": "COMPLETE"
+}

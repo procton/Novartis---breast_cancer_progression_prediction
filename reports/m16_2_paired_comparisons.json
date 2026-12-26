@@ -1,0 +1,400 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "7a199bfed0e6256fbe4dc1ed2a59b422567230017b96be79e76263540a8a03df",
+  "date": "2026-12-28",
+  "disclose_accumulated_development_selection_uncertainty": true,
+  "experiment_fingerprint": "1d7c4ad621fee15da00de76ada8fff5f567e4aaaddf5d90e1de9e6319b1e82b0",
+  "milestone": "M16.2",
+  "repeated_development_cv_is_exploratory_not_independent_confirmation": true,
+  "schema_version": "m16-2-paired-comparisons-v1",
+  "stage_c1": {
+    "bootstrap_protocol": {
+      "bootstrap_replicates": 2000,
+      "common_weights_across_models_and_repeats": true,
+      "fixed_oof_predictions_resampling_not_refitting_or_selection": true,
+      "frequencies_not_posterior_probabilities": true,
+      "method": "paired patient-level stratified bootstrap on fixed OOF predictions",
+      "paired_candidate_champion_resamples": true,
+      "resampling_unit": "USUBJID; all linked records, outcomes, fold memberships and predictions move with patient",
+      "seed": 3201,
+      "skipped_degenerate_replicates": 0,
+      "stratification": "event status x five frozen observed-time strata within development partition",
+      "valid_replicates": 2000
+    },
+    "comparisons": [
+      {
+        "bootstrap_delta_ci_95_high": -0.006716866731473298,
+        "bootstrap_delta_ci_95_low": -0.03777623128430091,
+        "bootstrap_delta_mean": -0.02194352276906266,
+        "bootstrap_delta_sd": 0.008201756461985512,
+        "bootstrap_probability_delta_gt_zero": 0.0025,
+        "candidate": "M16_2_KERNEL_COX",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.022096722793832346
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0012510541203736194,
+        "bootstrap_delta_ci_95_low": -0.004650519286331267,
+        "bootstrap_delta_mean": -0.0016425673903746937,
+        "bootstrap_delta_sd": 0.0014572124183359677,
+        "bootstrap_probability_delta_gt_zero": 0.1205,
+        "candidate": "M16_2_KERNEL_COX",
+        "champion": "CTRL_LINEAR_COX_GAUSSIAN",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0016497792889507146
+      },
+      {
+        "bootstrap_delta_ci_95_high": -0.002212603658482849,
+        "bootstrap_delta_ci_95_low": -0.03459663180684509,
+        "bootstrap_delta_mean": -0.018577474310371378,
+        "bootstrap_delta_sd": 0.008163889130410822,
+        "bootstrap_probability_delta_gt_zero": 0.011,
+        "candidate": "M16_2_KERNEL_RANK",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.018866092858061845
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0020586448229997054,
+        "bootstrap_delta_ci_95_low": -0.0024219289236530107,
+        "bootstrap_delta_mean": -0.00020762706284938588,
+        "bootstrap_delta_sd": 0.0011751731989536728,
+        "bootstrap_probability_delta_gt_zero": 0.436,
+        "candidate": "M16_2_KERNEL_RANK",
+        "champion": "CTRL_LINEAR_RANK_GAUSSIAN",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0001843107723813464
+      },
+      {
+        "bootstrap_delta_ci_95_high": -0.0031527453608969315,
+        "bootstrap_delta_ci_95_low": -0.032437841210805056,
+        "bootstrap_delta_mean": -0.01780703567697066,
+        "bootstrap_delta_sd": 0.0074514632733144156,
+        "bootstrap_probability_delta_gt_zero": 0.0075,
+        "candidate": "M16_2_BALANCED_RANK",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.018002832097934185
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.001898954050370552,
+        "bootstrap_delta_ci_95_low": -0.0031677857376067376,
+        "bootstrap_delta_mean": -0.0006912261052254281,
+        "bootstrap_delta_sd": 0.0013048018282739696,
+        "bootstrap_probability_delta_gt_zero": 0.2885,
+        "candidate": "M16_2_BALANCED_RANK",
+        "champion": "CTRL_LINEAR_RANK_STANDARD",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.000681445855097107
+      },
+      {
+        "bootstrap_delta_ci_95_high": -0.0014478515268543208,
+        "bootstrap_delta_ci_95_low": -0.03119180238824342,
+        "bootstrap_delta_mean": -0.01617451551856002,
+        "bootstrap_delta_sd": 0.007670162539106059,
+        "bootstrap_probability_delta_gt_zero": 0.0155,
+        "candidate": "M16_2_OPPONENT_COX",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.016343335487106314
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.009659942877868623,
+        "bootstrap_delta_ci_95_low": -0.001678384084324025,
+        "bootstrap_delta_mean": 0.003925849556720144,
+        "bootstrap_delta_sd": 0.002930203124555784,
+        "bootstrap_probability_delta_gt_zero": 0.914,
+        "candidate": "M16_2_OPPONENT_COX",
+        "champion": "CTRL_LINEAR_COX_STANDARD",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.003931543292151063
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0008849912817213165,
+        "bootstrap_delta_ci_95_low": -0.001899759309414406,
+        "bootstrap_delta_mean": -0.000544610611892114,
+        "bootstrap_delta_sd": 0.0007172620316160299,
+        "bootstrap_probability_delta_gt_zero": 0.225,
+        "candidate": "M16_2_MULTIVIEW_K03",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0004904299295424019
+      },
+      {
+        "bootstrap_delta_ci_95_high": -0.0009423150402217657,
+        "bootstrap_delta_ci_95_low": -0.020362319136013888,
+        "bootstrap_delta_mean": -0.010434737948720166,
+        "bootstrap_delta_sd": 0.005096452948238911,
+        "bootstrap_probability_delta_gt_zero": 0.016,
+        "candidate": "M16_2_MARTINGALE_XGB",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.01028657828989843
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.005126846884551436,
+        "bootstrap_delta_ci_95_low": -0.006907737021522467,
+        "bootstrap_delta_mean": -0.0008706469948908707,
+        "bootstrap_delta_sd": 0.003142017072468573,
+        "bootstrap_probability_delta_gt_zero": 0.3945,
+        "candidate": "M16_2_ENS_K03_KERNEL_COX",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0009345616124402101
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.03208404361818627,
+        "bootstrap_delta_ci_95_low": 0.009937666918184698,
+        "bootstrap_delta_mean": 0.02107287577417179,
+        "bootstrap_delta_sd": 0.005683142558024715,
+        "bootstrap_probability_delta_gt_zero": 1.0,
+        "candidate": "M16_2_ENS_K03_KERNEL_COX",
+        "champion": "M16_2_KERNEL_COX",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.021162161181392136
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.004972979503827496,
+        "bootstrap_delta_ci_95_low": -0.007145208207282652,
+        "bootstrap_delta_mean": -0.0010915089341232427,
+        "bootstrap_delta_sd": 0.0031307273064653564,
+        "bootstrap_probability_delta_gt_zero": 0.3715,
+        "candidate": "M16_2_ENS_K03_KERNEL_RANK",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0012213096780786525
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.028715781066617225,
+        "bootstrap_delta_ci_95_low": 0.006257885053772819,
+        "bootstrap_delta_mean": 0.01748596537624814,
+        "bootstrap_delta_sd": 0.005620857866950775,
+        "bootstrap_probability_delta_gt_zero": 0.999,
+        "candidate": "M16_2_ENS_K03_KERNEL_RANK",
+        "champion": "M16_2_KERNEL_RANK",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.017644783179983192
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.0040487551642596695,
+        "bootstrap_delta_ci_95_low": -0.0074362520721968865,
+        "bootstrap_delta_mean": -0.001708010133501382,
+        "bootstrap_delta_sd": 0.0029546531831672134,
+        "bootstrap_probability_delta_gt_zero": 0.2875,
+        "candidate": "M16_2_ENS_K03_BALANCED_RANK",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.001797825763028782
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.02610638554618764,
+        "bootstrap_delta_ci_95_low": 0.006059010811529761,
+        "bootstrap_delta_mean": 0.01609902554346928,
+        "bootstrap_delta_sd": 0.005035734123589221,
+        "bootstrap_probability_delta_gt_zero": 0.9995,
+        "candidate": "M16_2_ENS_K03_BALANCED_RANK",
+        "champion": "M16_2_BALANCED_RANK",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.016205006334905403
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.005020643117143679,
+        "bootstrap_delta_ci_95_low": -0.006959258458898773,
+        "bootstrap_delta_mean": -0.0009493325172371383,
+        "bootstrap_delta_sd": 0.0030698211836147106,
+        "bootstrap_probability_delta_gt_zero": 0.38,
+        "candidate": "M16_2_ENS_K03_OPPONENT_COX",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0010384942685096599
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.025229919050217906,
+        "bootstrap_delta_ci_95_low": 0.0053845915512129305,
+        "bootstrap_delta_mean": 0.015225183001322883,
+        "bootstrap_delta_sd": 0.005131574280667969,
+        "bootstrap_probability_delta_gt_zero": 0.9985,
+        "candidate": "M16_2_ENS_K03_OPPONENT_COX",
+        "champion": "M16_2_OPPONENT_COX",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.015304841218596654
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.002917003224715601,
+        "bootstrap_delta_ci_95_low": -0.00500247306273611,
+        "bootstrap_delta_mean": -0.0009226149518556663,
+        "bootstrap_delta_sd": 0.0020463334191048134,
+        "bootstrap_probability_delta_gt_zero": 0.33,
+        "candidate": "M16_2_ENS_K03_MARTINGALE_XGB",
+        "champion": "REF_K03",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0008502903719305177
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.016402611628798913,
+        "bootstrap_delta_ci_95_low": 0.002705157502982852,
+        "bootstrap_delta_mean": 0.0095121229968645,
+        "bootstrap_delta_sd": 0.0035296011150947534,
+        "bootstrap_probability_delta_gt_zero": 0.998,
+        "candidate": "M16_2_ENS_K03_MARTINGALE_XGB",
+        "champion": "M16_2_MARTINGALE_XGB",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": 0.009436287917967912
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.006017786606223436,
+        "bootstrap_delta_ci_95_low": -0.006707875561283172,
+        "bootstrap_delta_mean": -0.0002005903034078022,
+        "bootstrap_delta_sd": 0.0032535300537025187,
+        "bootstrap_probability_delta_gt_zero": 0.477,
+        "candidate": "CTRL_LINEAR_COX_GAUSSIAN",
+        "champion": "CTRL_LINEAR_COX_STANDARD",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.00017206472562425468
+      },
+      {
+        "bootstrap_delta_ci_95_high": 0.005808433239431722,
+        "bootstrap_delta_ci_95_low": -0.008217467151280713,
+        "bootstrap_delta_mean": -0.0012540376757767626,
+        "bootstrap_delta_sd": 0.0035970744166413733,
+        "bootstrap_probability_delta_gt_zero": 0.364,
+        "candidate": "CTRL_LINEAR_RANK_GAUSSIAN",
+        "champion": "CTRL_LINEAR_RANK_STANDARD",
+        "direction": "candidate_minus_champion",
+        "observed_primary_delta": -0.0013603958428434204
+      }
+    ],
+    "limitations": [
+      "Fixed-OOF-prediction resampling does not include model refitting, hyperparameter-selection or preprocessing-estimation uncertainty.",
+      "Repeated folds overlap and bootstrap resamples cannot make repeated-fold scores independent.",
+      "Intervals do not address trial transportability, measurement shift, model misspecification or residual confounding.",
+      "Confirmation partition is excluded from development resampling.",
+      "Bootstrap intervals are descriptive uncertainty summaries, not causal or clinical evidence."
+    ],
+    "models": {
+      "CTRL_LINEAR_COX_GAUSSIAN": {
+        "bootstrap_primary_ci_95_high": 0.661682298004281,
+        "bootstrap_primary_ci_95_low": 0.6112772438174635,
+        "bootstrap_primary_mean": 0.6364451876684395,
+        "bootstrap_primary_sd": 0.01269788626014336,
+        "observed_primary_mean_outer_fold_c_index": 0.6360655177052015
+      },
+      "CTRL_LINEAR_COX_STANDARD": {
+        "bootstrap_primary_ci_95_high": 0.6613795404380048,
+        "bootstrap_primary_ci_95_low": 0.6110827738817292,
+        "bootstrap_primary_mean": 0.6366457779718473,
+        "bootstrap_primary_sd": 0.012728529921572822,
+        "observed_primary_mean_outer_fold_c_index": 0.6362375824308257
+      },
+      "CTRL_LINEAR_RANK_GAUSSIAN": {
+        "bootstrap_primary_ci_95_high": 0.6628292452169604,
+        "bootstrap_primary_ci_95_low": 0.6133990779168715,
+        "bootstrap_primary_mean": 0.6383762957996054,
+        "bootstrap_primary_sd": 0.012684041660472111,
+        "observed_primary_mean_outer_fold_c_index": 0.6378306791244026
+      },
+      "CTRL_LINEAR_RANK_STANDARD": {
+        "bootstrap_primary_ci_95_high": 0.6642605215150864,
+        "bootstrap_primary_ci_95_low": 0.614716802785901,
+        "bootstrap_primary_mean": 0.6396303334753822,
+        "bootstrap_primary_sd": 0.012699408886060142,
+        "observed_primary_mean_outer_fold_c_index": 0.639191074967246
+      },
+      "M16_2_BALANCED_RANK": {
+        "bootstrap_primary_ci_95_high": 0.6633801455846113,
+        "bootstrap_primary_ci_95_low": 0.6137197968641256,
+        "bootstrap_primary_mean": 0.6389391073701568,
+        "bootstrap_primary_sd": 0.012680336783223563,
+        "observed_primary_mean_outer_fold_c_index": 0.6385096291121489
+      },
+      "M16_2_ENS_K03_BALANCED_RANK": {
+        "bootstrap_primary_ci_95_high": 0.6791063915446812,
+        "bootstrap_primary_ci_95_low": 0.6299606369742968,
+        "bootstrap_primary_mean": 0.655038132913626,
+        "bootstrap_primary_sd": 0.012478769628845403,
+        "observed_primary_mean_outer_fold_c_index": 0.6547146354470543
+      },
+      "M16_2_ENS_K03_KERNEL_COX": {
+        "bootstrap_primary_ci_95_high": 0.6799966554565727,
+        "bootstrap_primary_ci_95_low": 0.6303403556924293,
+        "bootstrap_primary_mean": 0.6558754960522366,
+        "bootstrap_primary_sd": 0.012455942853302399,
+        "observed_primary_mean_outer_fold_c_index": 0.6555778995976429
+      },
+      "M16_2_ENS_K03_KERNEL_RANK": {
+        "bootstrap_primary_ci_95_high": 0.6797607985989366,
+        "bootstrap_primary_ci_95_low": 0.6305715667876584,
+        "bootstrap_primary_mean": 0.6556546341130043,
+        "bootstrap_primary_sd": 0.012439391723731074,
+        "observed_primary_mean_outer_fold_c_index": 0.6552911515320045
+      },
+      "M16_2_ENS_K03_MARTINGALE_XGB": {
+        "bootstrap_primary_ci_95_high": 0.6799945155335979,
+        "bootstrap_primary_ci_95_low": 0.6303488534438563,
+        "bootstrap_primary_mean": 0.6558235280952718,
+        "bootstrap_primary_sd": 0.01249337970031484,
+        "observed_primary_mean_outer_fold_c_index": 0.6556621708381526
+      },
+      "M16_2_ENS_K03_OPPONENT_COX": {
+        "bootstrap_primary_ci_95_high": 0.6800199980260968,
+        "bootstrap_primary_ci_95_low": 0.6302231800820146,
+        "bootstrap_primary_mean": 0.6557968105298904,
+        "bootstrap_primary_sd": 0.012444254436520589,
+        "observed_primary_mean_outer_fold_c_index": 0.6554739669415734
+      },
+      "M16_2_KERNEL_COX": {
+        "bootstrap_primary_ci_95_high": 0.6595669660432906,
+        "bootstrap_primary_ci_95_low": 0.6098762630397686,
+        "bootstrap_primary_mean": 0.6348026202780649,
+        "bootstrap_primary_sd": 0.012645237851130338,
+        "observed_primary_mean_outer_fold_c_index": 0.6344157384162508
+      },
+      "M16_2_KERNEL_RANK": {
+        "bootstrap_primary_ci_95_high": 0.6626528884820825,
+        "bootstrap_primary_ci_95_low": 0.6135513536677436,
+        "bootstrap_primary_mean": 0.6381686687367562,
+        "bootstrap_primary_sd": 0.012630638248639938,
+        "observed_primary_mean_outer_fold_c_index": 0.6376463683520213
+      },
+      "M16_2_MARTINGALE_XGB": {
+        "bootstrap_primary_ci_95_high": 0.6701447003719464,
+        "bootstrap_primary_ci_95_low": 0.6205594293164495,
+        "bootstrap_primary_mean": 0.6463114050984072,
+        "bootstrap_primary_sd": 0.012585517808380518,
+        "observed_primary_mean_outer_fold_c_index": 0.6462258829201847
+      },
+      "M16_2_MULTIVIEW_K03": {
+        "bootstrap_primary_ci_95_high": 0.680004175415143,
+        "bootstrap_primary_ci_95_low": 0.6315873969906575,
+        "bootstrap_primary_mean": 0.6562015324352353,
+        "bootstrap_primary_sd": 0.012532718184944364,
+        "observed_primary_mean_outer_fold_c_index": 0.6560220312805407
+      },
+      "M16_2_OPPONENT_COX": {
+        "bootstrap_primary_ci_95_high": 0.6647693379972858,
+        "bootstrap_primary_ci_95_low": 0.615707395215743,
+        "bootstrap_primary_mean": 0.6405716275285674,
+        "bootstrap_primary_sd": 0.012648196588141317,
+        "observed_primary_mean_outer_fold_c_index": 0.6401691257229768
+      },
+      "REF_K03": {
+        "bootstrap_primary_ci_95_high": 0.6806000112032091,
+        "bootstrap_primary_ci_95_low": 0.6319831657174705,
+        "bootstrap_primary_mean": 0.6567461430471273,
+        "bootstrap_primary_sd": 0.012547562313144698,
+        "observed_primary_mean_outer_fold_c_index": 0.6565124612100831
+      }
+    },
+    "stage": "stage_c1"
+  },
+  "stage_c2": {
+    "activated": false,
+    "comparisons": [],
+    "models": {},
+    "reason": "Stage C2 not activated",
+    "status": "NOT_ACTIVATED"
+  },
+  "starting_checkpoint": "a1af8ebd5e17903ec195cf71aa3292eaba823b9d",
+  "status": "COMPLETE"
+}

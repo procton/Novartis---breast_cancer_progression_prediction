@@ -1,0 +1,297 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "7a199bfed0e6256fbe4dc1ed2a59b422567230017b96be79e76263540a8a03df",
+  "date": "2026-12-28",
+  "locked_panel": [
+    {
+      "candidate_id": "REF_K03",
+      "family": "k03_equal_weight_reference",
+      "matched_control": null,
+      "role": "reference"
+    },
+    {
+      "candidate_id": "CTRL_LINEAR_COX_STANDARD",
+      "family": "linear_kernel_cox_standard_preprocessing",
+      "matched_control": null,
+      "role": "matched_methodological_control"
+    },
+    {
+      "candidate_id": "CTRL_LINEAR_COX_GAUSSIAN",
+      "family": "linear_kernel_cox_rank_gaussian_preprocessing",
+      "matched_control": null,
+      "role": "matched_methodological_control"
+    },
+    {
+      "candidate_id": "CTRL_LINEAR_RANK_STANDARD",
+      "family": "accepted_k03_component_c_linear_ranking_standard_preprocessing",
+      "matched_control": null,
+      "role": "matched_methodological_control"
+    },
+    {
+      "candidate_id": "CTRL_LINEAR_RANK_GAUSSIAN",
+      "family": "linear_kernel_ranking_rank_gaussian_preprocessing",
+      "matched_control": null,
+      "role": "matched_methodological_control"
+    },
+    {
+      "candidate_id": "M16_2_KERNEL_COX",
+      "family": "polynomial_kernel_cox_rank_gaussian",
+      "matched_control": "CTRL_LINEAR_COX_GAUSSIAN",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_KERNEL_RANK",
+      "family": "polynomial_kernel_pairwise_ranking_rank_gaussian",
+      "matched_control": "CTRL_LINEAR_RANK_GAUSSIAN",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_BALANCED_RANK",
+      "family": "degree_balanced_linear_pairwise_ranking_standard",
+      "matched_control": "CTRL_LINEAR_RANK_STANDARD",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_OPPONENT_COX",
+      "family": "opponent_event_weighted_linear_cox_standard",
+      "matched_control": "CTRL_LINEAR_COX_STANDARD",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_MULTIVIEW_K03",
+      "family": "fixed_five_view_k03_inference",
+      "matched_control": "REF_K03",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_MARTINGALE_XGB",
+      "family": "nelson_aalen_martingale_xgb_regression",
+      "matched_control": null,
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_ENS_K03_KERNEL_COX",
+      "family": "fixed_complementary_k03_new_ensemble",
+      "matched_control": "M16_2_KERNEL_COX",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_ENS_K03_KERNEL_RANK",
+      "family": "fixed_complementary_k03_new_ensemble",
+      "matched_control": "M16_2_KERNEL_RANK",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_ENS_K03_BALANCED_RANK",
+      "family": "fixed_complementary_k03_new_ensemble",
+      "matched_control": "M16_2_BALANCED_RANK",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_ENS_K03_OPPONENT_COX",
+      "family": "fixed_complementary_k03_new_ensemble",
+      "matched_control": "M16_2_OPPONENT_COX",
+      "role": "candidate"
+    },
+    {
+      "candidate_id": "M16_2_ENS_K03_MARTINGALE_XGB",
+      "family": "fixed_complementary_k03_new_ensemble",
+      "matched_control": "M16_2_MARTINGALE_XGB",
+      "role": "candidate"
+    }
+  ],
+  "masked_competition_variable_policy": {
+    "no_clinical_or_causal_claims_from_masked_codes": true,
+    "no_mapping_of_masked_METALOC_RECSTATUS_PriorMED_MedDRA_ATC_codes": true,
+    "unsupported_masked_code_interpretation_rejected": true
+  },
+  "milestone": "M16.2",
+  "public_notebook_provenance": {
+    "available_locally_for_execution_or_audit": false,
+    "execution_status": "NOT_EXECUTED",
+    "filename": "day-99-a-second-opinion-beyond-0-73.ipynb",
+    "leaderboard_score_never_drives_candidate_selection_or_weights": true,
+    "reported_public_leaderboard_score": "contextual_only_not_used_for_candidate_selection_tuning_weights_or_claims",
+    "reported_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "source_method_specifications": "Self-contained method specifications in the Owner/Architect M16.2 prompt were used; third-party notebook code was not executed or copied."
+  },
+  "reference_reconstruction": {
+    "all_reference_checks_passed": true,
+    "checks": {
+      "clean_primary": true,
+      "mean_frozen_primary": true,
+      "mean_schedule_primary": true,
+      "repeat_2027_primary": true,
+      "worst_frozen_primary": true,
+      "worst_frozen_scenario": true,
+      "worst_schedule_primary": true,
+      "worst_schedule_scenario": true
+    },
+    "frozen_scenario_primaries": {
+      "K01_S_ECOG_BASELINE_ONLY": 0.6457104415057936,
+      "K01_S_ECOG_DROPOUT": 0.6458771290281715,
+      "K01_S_ECOG_FOLLOWUP_ONLY": 0.648657229377832,
+      "S01": 0.6499275292421289,
+      "S02_50pct": 0.6440594252209116,
+      "S02_75pct": 0.6430472870117822,
+      "S03_input_ablation": 0.6503112490963225,
+      "S04": 0.6499275292421289,
+      "S05a_ecg_absent": 0.6487817609377104,
+      "S05b_qol_absent": 0.6493629079617275,
+      "S05c_ecg_and_qol_absent": 0.6486350990162733,
+      "S05d_longitudinal_absent": 0.6422227588859797,
+      "S05e_prior_history_absent": 0.6468909406813732
+    },
+    "k03_schedule_caches_verified": 15,
+    "m7_component_checkpoints_verified": 45,
+    "numerical_parity_tolerance": 1e-09,
+    "reconstructed_clean_primary": 0.6499275292421289,
+    "reconstructed_mean_frozen_primary": 0.647185483631395,
+    "reconstructed_mean_schedule_primary": 0.6481294850005804,
+    "reconstructed_repeat_means": {
+      "2027": 0.6565124612100831,
+      "2028": 0.6509086630280919,
+      "2029": 0.6423614634882118
+    },
+    "reconstructed_worst_frozen_primary": 0.6422227588859797,
+    "reconstructed_worst_frozen_scenario": "S05d_longitudinal_absent",
+    "reconstructed_worst_schedule_primary": 0.6458949201631937,
+    "reconstructed_worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED",
+    "schedule_scenario_primaries": {
+      "SCHED_28D_CADENCE": 0.6487657649025536,
+      "SCHED_56D_CADENCE": 0.6479701674580768,
+      "SCHED_COMPLETE_QOL_DROPOUT": 0.6493629079617275,
+      "SCHED_EARLY_FOLLOWUP_RETAINED": 0.6458949201631937,
+      "SCHED_LATE_FOLLOWUP_RETAINED": 0.6481592858616044,
+      "SCHED_MISSING_LATE_FOLLOWUP": 0.6486425514984403,
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": 0.6481107971584669
+    },
+    "status": "PASS"
+  },
+  "rejected_leaderboard_or_unsafe_mechanisms": {
+    "confirmation_partition_access_or_rescoring": false,
+    "leaderboard_derived_weight_or_threshold_optimization": false,
+    "masked_code_identity_inference_or_unsupported_clinical_interpretation": false,
+    "notebook_execution_or_copying": false,
+    "public_leaderboard_probing": false,
+    "public_leaderboard_score_or_rank_used_as_label_or_oracle": false,
+    "test_or_hidden_pseudo_labeling": false,
+    "validation_or_test_inference_time_fitting": false
+  },
+  "relevance_and_novelty_audit": [
+    {
+      "genuine_differences": [
+        "Explicit PSD kernel feature space with training-only double centering, deterministic eigendecomposition/eigenvalue threshold and RKHS-consistent L2 penalty.",
+        "Matched linear-kernel controls with identical centering, preprocessing, loss normalization, L2=0.015 and L-BFGS-B budget isolate nonlinearity from rank-Gaussian preprocessing.",
+        "Breslow partial likelihood objective is explicitly documented and kept distinct from accepted Efron K03 solver; no Breslow/Efron conflation."
+      ],
+      "hypothesis": "Nonlinear kernel Cox and pairwise survival ranking",
+      "implemented_candidates": [
+        "M16_2_KERNEL_COX",
+        "M16_2_KERNEL_RANK",
+        "CTRL_LINEAR_COX_STANDARD",
+        "CTRL_LINEAR_COX_GAUSSIAN",
+        "CTRL_LINEAR_RANK_GAUSSIAN"
+      ],
+      "previously_tested_methods_and_evidence": [
+        "M6/M7/K03 used regularized linear Cox/pairwise ranking and tree-based AFT/Cox on tabular features; no PSD kernel spectral survival model with training-only kernel centering was tested.",
+        "M13 tested nonlinear multi-horizon IPCW/PWE XGBoost and pseudo-RMST XGBoost; M8A/M9/M14B/M16.1 tested foundation/auxiliary/empirical Bayes/transfer-linear branches; no polynomial-kernel spectral Cox or pairwise ranking was tested."
+      ],
+      "rejected_mechanisms": [
+        "No RBF/additive kernel sweep; no kernel/gamma/degree hyperparameter search; no alternate feature-space search."
+      ],
+      "source_technique": "Positive-semidefinite polynomial kernel L(x,z)+0.3*L(x,z)^2 on standardized feature vectors with spectral RKHS representation and regularized survival objectives."
+    },
+    {
+      "genuine_differences": [
+        "Only accepted encoded features whose kind is numeric and have >10 distinct values in the current outer-training partition are transformed; binary/ordinal/categorical semantics are preserved unchanged.",
+        "Distribution references are sorted training-reference values only; no validation-cohort ranks; probabilities are bounded at 1e-6 and 1-1e-6; unseen values use deterministic searchsorted midrank clipping; subsequent scaling uses training-only mean/std.",
+        "Matched standard-preprocessed linear and Gaussian-preprocessed linear controls separate preprocessing benefit from nonlinear kernel effects."
+      ],
+      "hypothesis": "Training-only rank-Gaussian feature transformation",
+      "implemented_candidates": [
+        "CTRL_LINEAR_COX_STANDARD",
+        "CTRL_LINEAR_COX_GAUSSIAN",
+        "CTRL_LINEAR_RANK_STANDARD",
+        "CTRL_LINEAR_RANK_GAUSSIAN",
+        "M16_2_KERNEL_COX",
+        "M16_2_KERNEL_RANK"
+      ],
+      "previously_tested_methods_and_evidence": [
+        "Accepted M5/M6/M7/M15/M16.1 stage used fold-local clinical_value_focused imputation/encoding/scaling but never rank-Gaussianized continuous encoded features.",
+        "M12B investigated augmentation/synthetic distributions and masked representation, not deterministic rank-Gaussian preprocessing with matched linear controls."
+      ],
+      "rejected_mechanisms": [
+        "No validation/test rank reference; no rank transform of binary/ordinal/categorical columns; no adaptive quantile search."
+      ],
+      "source_technique": "Empirical midrank/inverse standard-normal transform on supported continuous encoded features with training-only references and subsequent training-only scaling."
+    },
+    {
+      "genuine_differences": [
+        "Balanced rank extends accepted K03 linear transfer-ranking component while preserving feature space, standard preprocessing, loss, L2=1.0 and optimizer; no weighting exponent search.",
+        "Opponent-weighted Cox uses Breslow event weight normalization sum one to preserve uniform objective parity under constant weights; applies weights to event contributions, not risk-set membership; matched to standard-preprocessed linear Cox control."
+      ],
+      "hypothesis": "Comparable-pair degree balancing and opponent-weighted Cox",
+      "implemented_candidates": [
+        "M16_2_BALANCED_RANK",
+        "M16_2_OPPONENT_COX"
+      ],
+      "previously_tested_methods_and_evidence": [
+        "Accepted K03/M15/M16.1 pairwise ranking used uniform official comparable pairs; M13 timing-weight study perturbed patient-keyed times and M8C3 weighted pairs by horizon gap, not comparable-pair degree balancing.",
+        "Prior Cox models used uniform event contributions; no opponent-degree event weighting was tested."
+      ],
+      "rejected_mechanisms": [
+        "No additional weighting exponents or balancing schemes; no event-weight-derived clinical claim; no early-event overemphasis interpretation beyond statistical objective."
+      ],
+      "source_technique": "Pair weights 1/sqrt(degree_i*degree_j) normalized sum one for pairwise ranking; event weights proportional to number of comparable later-surviving opponents applied only to Breslow event contributions."
+    },
+    {
+      "genuine_differences": [
+        "Same clean-fitted K03 component models, preprocessors, training-reference ECDF distributions and equal one-third aggregation reused across all views; no refit or validation renormalization.",
+        "View features are rebuilt from authoritative M5 factory after deterministic table emptying only; ECOG omission excluded from primary panel; stress transformation applied before five views; coincident views reused.",
+        "Unused-modality identity, state-fingerprint invariance, prediction shifts and view complementarity are explicitly audited."
+      ],
+      "hypothesis": "Multi-view deterministic modality omission inference",
+      "implemented_candidates": [
+        "M16_2_MULTIVIEW_K03"
+      ],
+      "previously_tested_methods_and_evidence": [
+        "M7/M9 stresses omitted modalities as robustness perturbations but did not aggregate fixed five-view predictions from unchanged fitted K03 states.",
+        "M8C4 schedule stresses and M12B augmentation required rebuilding/perturbing features; M16.2 multiview is an inference-time hypothesis, not training augmentation."
+      ],
+      "rejected_mechanisms": [
+        "No ECOG omission view; no learned view weights; no validation-cohort rerank/renormalization; no modality imputation or record movement; no retraining during view inference."
+      ],
+      "source_technique": "Five deterministic inference views of clean-fitted K03 models with fixed weights: clean 0.50, omit VS 0.20, omit ECG 0.10, omit QS1 0.10, omit QS2 0.10."
+    },
+    {
+      "genuine_differences": [
+        "Martingale residual target uses event indicator minus training-only marginal cumulative hazard at individual landmark-relative time; no validation residual targets computed; fixed strongly regularized shallow XGBoost budget and seed locked before evaluation.",
+        "Explicitly documented as an experimental prognostic surrogate, not a calibrated survival probability."
+      ],
+      "hypothesis": "Nelson-Aalen martingale-residual regression",
+      "implemented_candidates": [
+        "M16_2_MARTINGALE_XGB"
+      ],
+      "previously_tested_methods_and_evidence": [
+        "M13 used jackknife KM pseudo-RMST730 XGBoost regression; M6/M7/K02/K03 used AFT/Cox tree objectives; no Nelson-Aalen martingale residual target regression was tested.",
+        "M16/M16.1 tested empirical Bayes longitudinal inversion; independent/joint branches closed after negative survival screening."
+      ],
+      "rejected_mechanisms": [
+        "No validation residual fitting/calibration/selection; no early stopping; no target/hyperparameter/seed sweep; no calibrated-probability claim."
+      ],
+      "source_technique": "Training-only marginal Nelson-Aalen cumulative hazard H(t) summed over event times u<=t of d(u)/Y(u); target_i=event_i-H(time_i) on elapsed Day-99-landmark time; regularized XGBoost squared-error regression on compact clinical/ECOG features."
+    }
+  ],
+  "schema_version": "m16-2-public-notebook-methodology-audit-v1",
+  "starting_checkpoint": "a1af8ebd5e17903ec195cf71aa3292eaba823b9d",
+  "status": "COMPLETE_LOCKED_BEFORE_SURVIVAL_EVALUATION",
+  "temporal_and_validation_corrections_required": [
+    "All survival landmarks use PROGRESSDAY >99 and elapsed time from Day-99 landmark = PROGRESSDAY - 99; no feature is retimed, moved or fabricated.",
+    "All preprocessing (support filtering, imputation, categorical encoding, scaling, rank-Gaussian references) is fitted only on current outer-training rows; validation/stress features use clean-fitted state.",
+    "All model normalization ECDF references are fitted only on real outer-training predictions; no validation rank/ECDF normalization.",
+    "Validation-stress inference reuses clean-fitted model/preprocessing states; no retraining; S03 input ablation applied to clean encoded validation matrix.",
+    "Matched methodological controls and matched-control comparisons are diagnostic only and never independent promotion candidates; stage routes compare promotion candidates to K03 only.",
+    "Paired patient-level stratified bootstrap B=2000 seed=3201 fixed OOF common weights; accumulated development selection uncertainty disclosed; results exploratory only."
+  ]
+}
