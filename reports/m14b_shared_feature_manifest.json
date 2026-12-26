@@ -1,0 +1,323 @@
+{
+  "accepted_source_manifests": {
+    "m12c_feature_manifest": {
+      "path": "reports/m12c_feature_manifest.json",
+      "sha256": "6aed214528c5f3deaa5a0d51d37bc07049fe455e96be4d91fde7d604c2c5a9a7"
+    },
+    "m5_feature_space_manifest": {
+      "path": "reports/m5_feature_space_manifest.json",
+      "sha256": "92d585ede0f44e662472a0f166cabaa1e673a9b208958940698a2a9c63740fb4"
+    }
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "d495b7557f5c293c5981e3ad6f39b8c672b3ba2ff0efbb650e3563e313d1ec7f",
+  "corrected_m14a_proposed_mapping_assessment": [
+    {
+      "classification": "verified",
+      "concept": "age_group",
+      "correction_required": false,
+      "decision": "Admitted as age_group_common using documented boundaries; E10 observed ages 20-75 (groups 1-4 only); registry AGEGROUP 5 (>=80) deterministically collapsed to 4 to avoid extrapolation beyond external support.",
+      "proposed_m14a_mapping": "AGE -> AGEGROUP bins <50/50-<60/60-<70/70-<80/>=80"
+    },
+    {
+      "classification": "conditional",
+      "concept": "ecog_baseline",
+      "correction_required": true,
+      "decision": "Admitted only as predeclared common-support binary ecog_impaired_common (0 vs >=1); E10 observes only 0/1; registry grades 2-4 collapse to impaired=1; target missing imputed fold-local training median.",
+      "proposed_m14a_mapping": "BLECOG ordinal 0-4 -> ecog_baseline"
+    },
+    {
+      "classification": "verified",
+      "concept": "histologic_grade_ordinal",
+      "correction_required": true,
+      "decision": "Admitted as grade_ordinal_common with documented unknown/unavailable flag grade_unknown_common; registry grade 4 (4/974 development patients) deterministically collapsed to 3 because external support is 1-3.",
+      "proposed_m14a_mapping": "MHTOPGR I/II/III -> 1/2/3; unknown missing"
+    },
+    {
+      "classification": "verified",
+      "concept": "histologic_grade_unknown",
+      "correction_required": false,
+      "decision": "Admitted as explicit grade_unknown_common=1 when grade is documented unknown or unavailable/blank; never treated as ordinal grade.",
+      "proposed_m14a_mapping": "MHTOPGR unknown flag"
+    },
+    {
+      "classification": "verified",
+      "concept": "bmi_baseline",
+      "correction_required": true,
+      "decision": "Admitted as bmi_common in kg/m^2; E10 label verified and strongly consistent with weight/height^2 (median abs diff 0.0027 kg/m^2; rare rounding discrepancies retained); clipped to fixed E10 landmark observed bounds [15.06, 43.26] before fold-local median imputation.",
+      "proposed_m14a_mapping": "BLBMI kg/m^2 -> vs_bmi_baseline"
+    },
+    {
+      "classification": "verified",
+      "concept": "vs_weight_baseline / vs_height_baseline",
+      "correction_required": false,
+      "decision": "Semantically exact but excluded from the primary strict four-concept common representation to keep one minimal predeclared representation; conditional reserve only, not used in any M14B model.",
+      "proposed_m14a_mapping": "BLWTKG kg / BLHTM m*100 cm"
+    },
+    {
+      "classification": "rejected",
+      "concept": "therapy_class_chemotherapy (THERAPY4)",
+      "correction_required": true,
+      "decision": "REJECTED: E10 THERAPY4 represents baseline combination chemotherapy, not previous adjuvant/neoadjuvant chemotherapy. Equivalence must not be used.",
+      "proposed_m14a_mapping": "E10 prior adjuvant/neoadjuvant chemotherapy category -> registry THERAPY4 prior chemotherapy class"
+    },
+    {
+      "classification": "rejected",
+      "concept": "prior_treatment_free_interval / prior recency (TFIM)",
+      "correction_required": true,
+      "decision": "REJECTED: TFIM/prior-adjuvant-to-recurrence timing lacks identical temporal semantics to accepted PriorMED interval/recency features; no mapping admitted.",
+      "proposed_m14a_mapping": "TFIM months -> prior-medication treatment-free interval/recency"
+    },
+    {
+      "classification": "rejected",
+      "concept": "metastatic_indicator / recurrent equals metastatic",
+      "correction_required": true,
+      "decision": "REJECTED: recurrent disease must not be equated with confirmed distant metastatic disease; the source trial eligibility indicator is constant and not admitted.",
+      "proposed_m14a_mapping": "E10 recurrent-or-metastatic trial eligibility -> registry metastatic_indicator"
+    },
+    {
+      "classification": "rejected",
+      "concept": "stage_baseline / stage_initial",
+      "correction_required": true,
+      "decision": "REJECTED: baseline-stage timing relative to Day-0/treatment start is undocumented (no independent staging date); stage harmonization not permitted and extended representation not admitted.",
+      "proposed_m14a_mapping": "AJCCDX/IDAJCCDX IV-binary or coarsened stage -> stage_baseline/stage_initial"
+    },
+    {
+      "classification": "rejected",
+      "concept": "metastatic_site_count",
+      "correction_required": true,
+      "decision": "REJECTED: anatomical site coverage/taxonomy differs (VISMN 0-8 named sites vs six masked registry METALOC slots); counts are not interchangeable and no site identity mapping is inferred.",
+      "proposed_m14a_mapping": "VISMN count 0-8 -> sum of six masked METALOC slots"
+    }
+  ],
+  "date": "2026-12-26",
+  "masked_code_policy": "No named external site/receptor/medication/MedDRA/ATC identity is mapped to masked competition METALOC/RECSTATUS/PriorMED/toxicity slots; no identity inference is performed.",
+  "milestone": "M14B",
+  "schema_version": "m14b-report-v1",
+  "stage": "M14A.1 mandatory semantic/temporal corrections and strict shared feature manifest",
+  "starting_checkpoint": "50fa687934c8d3f3f1b021e69ff56a07c123691b",
+  "strict_common_representation": {
+    "extended_representation": {
+      "admitted": false,
+      "metastatic_site_count_evidence": "VISMN uses named sites and range 0-8; registry METALOC slots are six masked categories; anatomical coverage differs.",
+      "reason": "No predeclared stage or metastatic-burden feature established semantic and temporal compatibility before model evaluation; therefore no extended sensitivity representation was fitted.",
+      "stage_timing_evidence": "AJCCDX/IDAJCCDX baseline staging dates are not recorded; timing relative to Day-0/treatment start cannot be verified."
+    },
+    "feature_order": [
+      "age_group_common",
+      "ecog_impaired_common",
+      "grade_ordinal_common",
+      "grade_unknown_common",
+      "bmi_common"
+    ],
+    "features": [
+      {
+        "classification": "verified",
+        "concept": "age group",
+        "e10_source": "adsl20240330.sas7bdat AGE coarsened with documented boundaries",
+        "evidence": {
+          "e10_age_group_counts": {
+            "1": 200,
+            "2": 233,
+            "3": 83,
+            "4": 15
+          },
+          "e10_age_summary": {
+            "max": 75.0,
+            "mean": 51.38606403013183,
+            "median": 52.0,
+            "min": 20.0,
+            "missing": 0,
+            "nonmissing": 531,
+            "q25": 46.0,
+            "q75": 57.0
+          },
+          "mapping": "registry AGEGROUP 1-4 kept; AGEGROUP 5 (>=80) deterministically collapsed to 4; E10 AGE <50/50-<60/60-<70/70-<80 mapped to 1-4 (no >=80 in E10)",
+          "registry_common_counts": {
+            "1": 94,
+            "2": 223,
+            "3": 284,
+            "4": 373
+          },
+          "registry_raw_age_group_counts": {
+            "1": 94,
+            "2": 223,
+            "3": 284,
+            "4": 265,
+            "5": 108
+          },
+          "registry_raw_missing": 0,
+          "registry_unsupported_category_5_count": 108,
+          "unsupported_handling": "deterministic_collapse_to_highest_common_support_band_no_extrapolation"
+        },
+        "mapping": "registry 1-4 preserved; registry 5 (>=80) collapsed to 4; E10 AGE <50/50-<60/60-<70/70-<80 -> 1/2/3/4 (no >=80 observed)",
+        "missing_handling": "fold-local training median if missing",
+        "name": "age_group_common",
+        "pre_landmark_available": true,
+        "registry_source": "train.csv AGEGROUP ordinal 1-5 (M5 raw feature age_group)",
+        "temporal_scope": "baseline / Day-0",
+        "units_semantics": "ordinal age band 1-4 common support",
+        "unsupported_handling": "deterministic collapse to highest common-support band; no extrapolation"
+      },
+      {
+        "classification": "conditional",
+        "concept": "baseline ECOG performance status",
+        "e10_source": "BLECOG baseline ECOG",
+        "evidence": {
+          "e10_raw_ecog_counts": {
+            "0": 286,
+            "1": 245
+          },
+          "e10_raw_missing": 0,
+          "mapping": "binary ECOG 0 vs >=1; registry BLECOG grades 2-4 collapse to impaired=1; missing imputed with fold-local training median",
+          "registry_common_impaired_counts_before_imputation": {
+            "0": 452,
+            "1": 403
+          },
+          "registry_grades_beyond_external_support_2_3_4_count": 70,
+          "registry_raw_ecog_counts": {
+            "0": 452,
+            "1": 333,
+            "2": 58,
+            "3": 12
+          },
+          "registry_raw_missing": 119,
+          "unsupported_handling": "unsupported_higher_ecog_grades_collapsed_to_impaired_binary; target_missing_imputed_fold_local_training_median"
+        },
+        "mapping": "binary: 0 -> 0; >=1 -> 1; registry grades 2-4 collapsed to 1; missing -> fold-local training median",
+        "missing_handling": "fold-local training median imputation only (no missingness indicator predictor)",
+        "name": "ecog_impaired_common",
+        "pre_landmark_available": true,
+        "registry_source": "train/ECOG.csv baseline ECOG trajectory (M5 raw feature ecog_baseline)",
+        "temporal_scope": "baseline <= Day 0",
+        "units_semantics": "binary impaired (ECOG >=1) vs fully active (0)",
+        "unsupported_handling": "unsupported higher grades collapsed to impaired binary per predeclared common-support representation"
+      },
+      {
+        "classification": "verified",
+        "concept": "histological grade ordinal common support",
+        "e10_source": "MHTOPGR I/II/III",
+        "evidence": {
+          "e10_known_grade_count": 301,
+          "e10_raw_grade_counts": {
+            "\u2160": 1,
+            "\u2161": 183,
+            "\u2162": 117,
+            "\u4e0d\u8be6": 230
+          },
+          "e10_unknown_grade_count": 230,
+          "mapping": "registry HISTGRAD ordinal 1-3 kept; grade 4 deterministically collapsed to 3; HISTGRAD 99/blank missing; E10 MHTOPGR I/II/III -> 1/2/3, unknown ('\u4e0d\u8be6') missing",
+          "registry_common_ordinal_counts_before_imputation": {
+            "1": 66,
+            "2": 583,
+            "3": 240
+          },
+          "registry_documented_unknown_flag_99_count": 11,
+          "registry_grade_4_count": 4,
+          "registry_raw_grade_counts": {
+            "1": 66,
+            "2": 583,
+            "3": 236,
+            "4": 4
+          },
+          "registry_raw_missing": 85,
+          "unsupported_handling": "external_support_only_1_2_3; registry_grade_4_collapsed_to_3; ordinal_missing_imputed_fold_local_training_median"
+        },
+        "mapping": "E10 I/II/III -> 1/2/3; registry 1-3 preserved; registry grade 4 collapsed to 3; unknown/blank -> missing then fold-local median imputation",
+        "missing_handling": "ordinal missing imputed fold-local training median; documented unknown/unavailable flag retained separately",
+        "name": "grade_ordinal_common",
+        "pre_landmark_available": true,
+        "registry_source": "train.csv HISTGRAD (M5 raw feature histologic_grade_ordinal)",
+        "temporal_scope": "baseline",
+        "units_semantics": "ordinal grade 1-3, internal grade 4 collapsed to 3",
+        "unsupported_handling": "grade 4 outside external support collapsed to 3; no extrapolation"
+      },
+      {
+        "classification": "verified",
+        "concept": "documented unknown/unavailable histological grade",
+        "e10_source": "MHTOPGR unknown ('\u4e0d\u8be6')/missing",
+        "evidence": {
+          "e10_common_counts": {
+            "0": 301,
+            "1": 230
+          },
+          "mapping": "explicit documented unknown/unavailable grade indicator: 1 whenever ordinal grade is unavailable (HISTGRAD 99/blank in registry; MHTOPGR unknown/missing in E10), 0 for documented known grade",
+          "registry_common_counts": {
+            "0": 889,
+            "1": 85
+          },
+          "registry_composition": {
+            "blank_grade": 74,
+            "documented_unknown_code_99": 11
+          },
+          "unsupported_handling": "explicit_unknown_unavailable_indicator_never_treated_as_ordinal_grade"
+        },
+        "mapping": "1 if grade unavailable/unknown; 0 if documented grade 1-3 (registry grade 4 counted as documented known)",
+        "missing_handling": "constructed complete 0/1; not an acquisition/missingness proxy",
+        "name": "grade_unknown_common",
+        "pre_landmark_available": true,
+        "registry_source": "train.csv HISTGRAD 99/blank (M5 histologic_grade_unknown / ordinal missing)",
+        "temporal_scope": "baseline",
+        "units_semantics": "binary explicit unknown/unavailable indicator",
+        "unsupported_handling": "never equated with ordinal grade"
+      },
+      {
+        "classification": "verified",
+        "concept": "baseline body mass index",
+        "e10_source": "BLBMI labelled kg/m^2",
+        "evidence": {
+          "e10_summary": {
+            "max": 43.26,
+            "mean": 24.411487758945388,
+            "median": 24.02,
+            "min": 15.06,
+            "missing": 0,
+            "nonmissing": 531,
+            "q25": 22.03,
+            "q75": 26.56
+          },
+          "e10_within_bounds_count": 531,
+          "mapping": "registry VS baseline BMI (weight/height paired baseline derivation) vs E10 recorded BLBMI labelled kg/m^2; both in kg/m^2 units",
+          "predeclared_clip_bounds": [
+            15.06,
+            43.26
+          ],
+          "registry_above_upper_bound_count": 9,
+          "registry_below_lower_bound_count": 0,
+          "registry_common_nonmissing_after_clip": 894,
+          "registry_summary": {
+            "max": 53.14625850340137,
+            "mean": 27.377202058022075,
+            "median": 26.36792058609969,
+            "min": 16.141528925619834,
+            "missing": 80,
+            "nonmissing": 894,
+            "q25": 23.10910371174368,
+            "q75": 30.696708504103373
+          },
+          "unsupported_handling": "clip_to_fixed_E10_landmark_observed_bounds_before_imputation; missing_imputed_fold_local_training_median"
+        },
+        "mapping": "identical kg/m^2 units; fixed predeclared clipping to E10 landmark observed bounds [15.06, 43.26]; target values outside bounds clipped; missing imputed fold-local training median",
+        "missing_handling": "fold-local training median imputation after fixed clipping (no missingness indicator predictor)",
+        "name": "bmi_common",
+        "pre_landmark_available": true,
+        "registry_source": "train/VS.csv baseline paired weight/height derivation (M5 raw feature vs_bmi_baseline)",
+        "temporal_scope": "baseline <= Day 0",
+        "units_semantics": "kg/m^2",
+        "unsupported_handling": "clip to fixed external support bounds; no unbounded extrapolation"
+      }
+    ],
+    "name": "M14B_STRICT_COMMON_V1",
+    "preprocessing": {
+      "acquisition_proxy_predictors": false,
+      "bmi_clipping": "fixed predeclared external landmark bounds [15.06, 43.26] applied before imputation fit",
+      "fit_partition": "fold-local outer-training only (external source CV inner/outer training only; final E10 models fit on eligible E10 training cohort)",
+      "imputation": "fold-local training median for missing numeric values",
+      "missingness_indicator_predictors": false,
+      "scaling": "none at shared-preprocessor level; accepted Cox solvers standardize internally on training folds; XGBoost invariant to monotone per-feature scaling",
+      "self_target_exposure_prohibited": true,
+      "treatment_specific_predictors": false,
+      "validation_or_confirmation_used_for_preprocessing": false
+    }
+  }
+}

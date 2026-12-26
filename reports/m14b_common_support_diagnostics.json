@@ -1,0 +1,186 @@
+{
+  "combined_registry_development_support_summary": {
+    "flags": {
+      "age_group_5_unsupported": 108,
+      "age_missing": 0,
+      "bmi_above_external_upper_bound": 9,
+      "bmi_below_external_lower_bound": 0,
+      "bmi_missing": 80,
+      "ecog_grade_2_3_4_unsupported": 70,
+      "ecog_missing": 119,
+      "grade_4_unsupported": 4,
+      "grade_missing_or_unknown": 85
+    },
+    "fully_supported_complete_common_representation": 608,
+    "n_patients": 974,
+    "note": "Counts are aggregate feasibility diagnostics on the frozen 974-patient development partition; no patient identifiers or external raw records are emitted.",
+    "patients_with_any_common_feature_missing_value": 235,
+    "patients_with_any_unsupported_or_extrapolated_category": 175,
+    "patients_with_any_unsupported_or_missing": 366
+  },
+  "config_sha256": "d495b7557f5c293c5981e3ad6f39b8c672b3ba2ff0efbb650e3563e313d1ec7f",
+  "date": "2026-12-26",
+  "deterministic_handling_predeclared_before_fitting": true,
+  "deterministic_unsupported_handling_predeclared": {
+    "age_group_5": "collapse_to_4",
+    "bmi_outside_external_bounds": "clip_to_fixed_E10_landmark_min_max",
+    "ecog_grades_2_3_4": "collapse_to_impaired_binary_1",
+    "grade_4": "collapse_to_3",
+    "grade_unknown_or_blank": "ordinal_missing_plus_grade_unknown_common_1",
+    "missing_numeric": "fold_local_training_median_only_no_missingness_indicator_predictor",
+    "no_extrapolation_beyond_external_support": true,
+    "no_masked_code_identity_inference": true
+  },
+  "e10_landmark_patients": 531,
+  "e10_source_partition": "E10 eligible Day-99 treatment-start landmark cohort (primary 20250530)",
+  "extended_representation_decision": {
+    "admitted": false,
+    "metastatic_site_count": "rejected: different anatomical site taxonomy and range (E10 VISMN 0-8 vs six masked registry METALOC slots), not semantically interchangeable",
+    "prior_treatment_free_interval": "rejected: TFIM/prior recency lacks identical temporal semantics to accepted prior-medication interval features",
+    "recurrent_equals_metastatic": "rejected: trial eligibility recurrent-or-metastatic disease is not confirmed distant metastatic disease",
+    "stage_baseline": "rejected: AJCCDX/IDAJCCDX baseline staging timing relative to Day-0/treatment start not documented by an independent staging date",
+    "therapy_class_chemotherapy": "rejected: E10 THERAPY4 means baseline combination chemotherapy, not prior adjuvant/neoadjuvant chemotherapy"
+  },
+  "limitations": [
+    "Support differences are descriptive; registry patients with unsupported categories remain in analysis under predeclared deterministic collapse/clip handling.",
+    "No external target performance or trial transportability is claimed from feature support overlap alone.",
+    "Rare recorded-vs-derived BMI rounding discrepancies in E10 are retained as recorded BMI."
+  ],
+  "milestone": "M14B",
+  "registry_development_patients": 974,
+  "registry_source_partition": "frozen 974-patient M3 development partition only",
+  "schema_version": "m14b-report-v1",
+  "starting_checkpoint": "50fa687934c8d3f3f1b021e69ff56a07c123691b",
+  "support_by_feature": {
+    "age_group_common": {
+      "e10_age_group_counts": {
+        "1": 200,
+        "2": 233,
+        "3": 83,
+        "4": 15
+      },
+      "e10_age_summary": {
+        "max": 75.0,
+        "mean": 51.38606403013183,
+        "median": 52.0,
+        "min": 20.0,
+        "missing": 0,
+        "nonmissing": 531,
+        "q25": 46.0,
+        "q75": 57.0
+      },
+      "mapping": "registry AGEGROUP 1-4 kept; AGEGROUP 5 (>=80) deterministically collapsed to 4; E10 AGE <50/50-<60/60-<70/70-<80 mapped to 1-4 (no >=80 in E10)",
+      "registry_common_counts": {
+        "1": 94,
+        "2": 223,
+        "3": 284,
+        "4": 373
+      },
+      "registry_raw_age_group_counts": {
+        "1": 94,
+        "2": 223,
+        "3": 284,
+        "4": 265,
+        "5": 108
+      },
+      "registry_raw_missing": 0,
+      "registry_unsupported_category_5_count": 108,
+      "unsupported_handling": "deterministic_collapse_to_highest_common_support_band_no_extrapolation"
+    },
+    "bmi_common": {
+      "e10_summary": {
+        "max": 43.26,
+        "mean": 24.411487758945388,
+        "median": 24.02,
+        "min": 15.06,
+        "missing": 0,
+        "nonmissing": 531,
+        "q25": 22.03,
+        "q75": 26.56
+      },
+      "e10_within_bounds_count": 531,
+      "mapping": "registry VS baseline BMI (weight/height paired baseline derivation) vs E10 recorded BLBMI labelled kg/m^2; both in kg/m^2 units",
+      "predeclared_clip_bounds": [
+        15.06,
+        43.26
+      ],
+      "registry_above_upper_bound_count": 9,
+      "registry_below_lower_bound_count": 0,
+      "registry_common_nonmissing_after_clip": 894,
+      "registry_summary": {
+        "max": 53.14625850340137,
+        "mean": 27.377202058022075,
+        "median": 26.36792058609969,
+        "min": 16.141528925619834,
+        "missing": 80,
+        "nonmissing": 894,
+        "q25": 23.10910371174368,
+        "q75": 30.696708504103373
+      },
+      "unsupported_handling": "clip_to_fixed_E10_landmark_observed_bounds_before_imputation; missing_imputed_fold_local_training_median"
+    },
+    "ecog_impaired_common": {
+      "e10_raw_ecog_counts": {
+        "0": 286,
+        "1": 245
+      },
+      "e10_raw_missing": 0,
+      "mapping": "binary ECOG 0 vs >=1; registry BLECOG grades 2-4 collapse to impaired=1; missing imputed with fold-local training median",
+      "registry_common_impaired_counts_before_imputation": {
+        "0": 452,
+        "1": 403
+      },
+      "registry_grades_beyond_external_support_2_3_4_count": 70,
+      "registry_raw_ecog_counts": {
+        "0": 452,
+        "1": 333,
+        "2": 58,
+        "3": 12
+      },
+      "registry_raw_missing": 119,
+      "unsupported_handling": "unsupported_higher_ecog_grades_collapsed_to_impaired_binary; target_missing_imputed_fold_local_training_median"
+    },
+    "grade_ordinal_common": {
+      "e10_known_grade_count": 301,
+      "e10_raw_grade_counts": {
+        "\u2160": 1,
+        "\u2161": 183,
+        "\u2162": 117,
+        "\u4e0d\u8be6": 230
+      },
+      "e10_unknown_grade_count": 230,
+      "mapping": "registry HISTGRAD ordinal 1-3 kept; grade 4 deterministically collapsed to 3; HISTGRAD 99/blank missing; E10 MHTOPGR I/II/III -> 1/2/3, unknown ('\u4e0d\u8be6') missing",
+      "registry_common_ordinal_counts_before_imputation": {
+        "1": 66,
+        "2": 583,
+        "3": 240
+      },
+      "registry_documented_unknown_flag_99_count": 11,
+      "registry_grade_4_count": 4,
+      "registry_raw_grade_counts": {
+        "1": 66,
+        "2": 583,
+        "3": 236,
+        "4": 4
+      },
+      "registry_raw_missing": 85,
+      "unsupported_handling": "external_support_only_1_2_3; registry_grade_4_collapsed_to_3; ordinal_missing_imputed_fold_local_training_median"
+    },
+    "grade_unknown_common": {
+      "e10_common_counts": {
+        "0": 301,
+        "1": 230
+      },
+      "mapping": "explicit documented unknown/unavailable grade indicator: 1 whenever ordinal grade is unavailable (HISTGRAD 99/blank in registry; MHTOPGR unknown/missing in E10), 0 for documented known grade",
+      "registry_common_counts": {
+        "0": 889,
+        "1": 85
+      },
+      "registry_composition": {
+        "blank_grade": 74,
+        "documented_unknown_code_99": 11
+      },
+      "unsupported_handling": "explicit_unknown_unavailable_indicator_never_treated_as_ordinal_grade"
+    }
+  }
+}

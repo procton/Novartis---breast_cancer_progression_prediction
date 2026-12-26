@@ -1,0 +1,956 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "asset_verification": {
+    "asset_manifest_path": "reports/m14a_asset_manifest.json",
+    "asset_manifest_sha256": "060048b0e90f010f66e01f0c593740074e7674fdde44d1ec1b742ad55070d211",
+    "file_count": 10,
+    "status": "ALL_10_E10_FILES_SHA256_VERIFIED_PRIVATE_IGNORED",
+    "total_bytes": 296058880
+  },
+  "config_sha256": "d495b7557f5c293c5981e3ad6f39b8c672b3ba2ff0efbb650e3563e313d1ec7f",
+  "date": "2026-12-26",
+  "earlier_cutoff_sensitivity_source_cv": {
+    "events": 375,
+    "mean_fold_c_index": {
+      "E10_PRIMARY_SCORE": 0.5053715199425293,
+      "E_COX": 0.5231782821634084,
+      "E_XGB": 0.4802888952664562
+    },
+    "note": "same external cohort under earlier 20240330 cutoff; sensitivity only, not independent validation",
+    "population_n": 531
+  },
+  "endpoint": "investigator-assessed documented progression after Day-99 treatment-start landmark; death without progression censored at death and never recoded",
+  "feature_representation": {
+    "feature_order": [
+      "age_group_common",
+      "ecog_impaired_common",
+      "grade_ordinal_common",
+      "grade_unknown_common",
+      "bmi_common"
+    ],
+    "name": "M14B_STRICT_COMMON_V1",
+    "no_registry_outcomes_used_for_external_fitting_or_selection": true
+  },
+  "final_frozen_external_models": {
+    "checkpoint_payload_sha256": "cd0a28fcd1eba3e381cc8b8230449a3c10b1c9772fdfca921a14fc755f8bfb30",
+    "fitted_on": "all eligible E10 Day-99 landmark documented-progression patients (primary 20250530 cutoff)",
+    "model_fingerprint": "9e9de0a3f10cac563adf0c8aada566cdefc0c0c647224b8d63cf610a9151cb57",
+    "source_validation_outcomes_used_for_registry_transfer_tuning": false,
+    "training_summary": {
+      "e_cox": {
+        "beta_raw_scale": [
+          -0.11170507312077417,
+          0.03926276872869418,
+          0.024497757607107037,
+          0.027222968708912717,
+          -0.01728978137886356
+        ],
+        "beta_standardized": [
+          -0.08797616858828375,
+          0.019591233701156924,
+          0.010243126028632194,
+          0.0135019798160764,
+          -0.06274616903566939
+        ],
+        "diagnostics": {
+          "coefficient_space": "standardized within external training cohort; beta_raw_scale = beta_std / external_training_std",
+          "convergence_status": "converged",
+          "iterations": 4,
+          "log_likelihood_penalized": -1934.1439314239085,
+          "n_events": 399,
+          "n_rows": 531,
+          "n_strata": 2,
+          "objective": "sum over arm strata of Efron partial log-likelihood with shared beta + 0.5*n*penalizer*||beta_std||^2",
+          "penalizer": 0.1,
+          "prediction_semantics": "linear predictor; higher = greater documented-progression risk; stratified risk sets only within randomized treatment arms",
+          "solver": "numpy_scipy_stratified_efron_cox_v1",
+          "stratum_counts": {
+            "stratum_0": {
+              "censored": 97,
+              "events": 173,
+              "n": 270
+            },
+            "stratum_1": {
+              "censored": 35,
+              "events": 226,
+              "n": 261
+            }
+          }
+        },
+        "feature_columns": [
+          "age_group_common",
+          "ecog_impaired_common",
+          "grade_ordinal_common",
+          "grade_unknown_common",
+          "bmi_common"
+        ],
+        "feature_mean": [
+          1.8361581920903955,
+          0.4613935969868173,
+          2.2184557438794728,
+          0.4331450094161959,
+          24.411487758945388
+        ],
+        "feature_std": [
+          0.787575408443312,
+          0.49897738584184914,
+          0.418125046092405,
+          0.49597749460939183,
+          3.6290897878197255
+        ],
+        "penalizer": 0.1,
+        "strata": [
+          "\u5421\u54af\u66ff\u5c3c + \u66f2\u59a5\u73e0\u5355\u6297 + \u591a\u897f\u4ed6\u8d5b",
+          "\u5b89\u6170\u5242 + \u66f2\u59a5\u73e0\u5355\u6297 + \u591a\u897f\u4ed6\u8d5b"
+        ]
+      },
+      "e_cox_training_reference_size": 531,
+      "e_cox_training_reference_stats": {
+        "max": 0.22636088188844714,
+        "mean": 2.92714168451077e-17,
+        "min": -0.3825576571508793,
+        "std": 0.11250180542248972
+      },
+      "e_xgb": {
+        "arm_labels": [
+          "arm_0",
+          "arm_1"
+        ],
+        "arm_model_fingerprints": {
+          "arm_0": "64fbe17aae6ff6914cae692b817ae1940473fe4fe5fae13d2bc2eeaa926b0bc2",
+          "arm_1": "3baf23dd29911ee4a03fb05937dfbf5157426a61e34a38b5202330a2efafbb01"
+        },
+        "arm_normalization_reference_sizes": {
+          "arm_0": 270,
+          "arm_1": 261
+        },
+        "arm_training_events": {
+          "arm_0": 173,
+          "arm_1": 226
+        },
+        "arm_training_sizes": {
+          "arm_0": 270,
+          "arm_1": 261
+        },
+        "diagnostics": {
+          "early_stopping_used": false,
+          "label_convention": "positive label = observed documented-progression time; negative label = right-censored time",
+          "model_family": "xgboost_survival_cox_arm_specific",
+          "model_params": {
+            "colsample_bytree": 0.8,
+            "device": "cpu",
+            "eta": 0.05,
+            "max_depth": 2,
+            "min_child_weight": 10.0,
+            "nthread": 2,
+            "num_boost_round": 100,
+            "reg_alpha": 0.0,
+            "reg_lambda": 10.0,
+            "seed": 0,
+            "subsample": 0.8,
+            "tree_method": "hist",
+            "verbosity": 0
+          },
+          "n_events": 399,
+          "n_rows": 531,
+          "normalization": "per-arm training-reference empirical CDF midrank on arm training raw predictions; equal 0.5/0.5 average across arms",
+          "num_boost_round": 100,
+          "objective": "survival:cox",
+          "prognostic_score_construction_not_causal_treatment_effect": true
+        },
+        "feature_columns": [
+          "age_group_common",
+          "ecog_impaired_common",
+          "grade_ordinal_common",
+          "grade_unknown_common",
+          "bmi_common"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ]
+      },
+      "feature_columns": [
+        "age_group_common",
+        "ecog_impaired_common",
+        "grade_ordinal_common",
+        "grade_unknown_common",
+        "bmi_common"
+      ],
+      "n_censored": 132,
+      "n_events": 399,
+      "n_rows": 531,
+      "preprocessor": {
+        "bmi_clipping_bounds": [
+          15.06,
+          43.26
+        ],
+        "feature_order": [
+          "age_group_common",
+          "ecog_impaired_common",
+          "grade_ordinal_common",
+          "grade_unknown_common",
+          "bmi_common"
+        ],
+        "fit_on_validation_or_test": false,
+        "imputation": "fold_local_training_median_after_fixed_bmi_clip",
+        "missingness_indicators": false,
+        "scaling": "identity; Cox solvers standardize internally on training partition",
+        "training_medians": {
+          "age_group_common": 2.0,
+          "bmi_common": 24.02,
+          "ecog_impaired_common": 0.0,
+          "grade_ordinal_common": 2.0,
+          "grade_unknown_common": 0.0
+        }
+      },
+      "prognostic_not_causal": true,
+      "source_label": "E10_primary_20250530",
+      "training_normalized_score_correlation_spearman_e_cox_vs_e_xgb": 0.6373856196356102,
+      "weights_for_e10_primary_score": {
+        "e_cox_norm": 0.5,
+        "e_xgb_norm": 0.5
+      }
+    }
+  },
+  "limitations": [
+    "Source validation is internal E10 validity evidence, not external-to-registry transfer performance and not competition trial C-index.",
+    "E10 treatment arms differ in prognosis and sample size; XGBoost arm models are prognostic score components, not causal treatment-effect estimators.",
+    "Earlier cutoff sensitivity uses the same subjects and is not an independent validation cohort."
+  ],
+  "milestone": "M14B",
+  "patient_level_stratified_cv": {
+    "fold_assignment_fingerprint_sha256": "7bb98a9a6e8f0f0344ee4d4a8c040c9e650bbb564ee06238035c2486fb6debf1",
+    "mean_over_folds": {
+      "E10_PRIMARY_SCORE": {
+        "by_arm": {
+          "arm_0": {
+            "max_fold": 0.5352400408580184,
+            "mean_fold_c_index": 0.48451199152444896,
+            "min_fold": 0.4130859375,
+            "n_folds_with_metric": 5,
+            "sd_across_folds": 0.049364408935513984
+          },
+          "arm_1": {
+            "max_fold": 0.5335714285714286,
+            "mean_fold_c_index": 0.5099417290654167,
+            "min_fold": 0.4285143769968051,
+            "n_folds_with_metric": 5,
+            "sd_across_folds": 0.04563035289729835
+          }
+        },
+        "overall": {
+          "max_fold": 0.514825345247766,
+          "mean_fold_c_index": 0.4954892441280495,
+          "min_fold": 0.47530054644808745,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.01794147091397872
+        }
+      },
+      "E_COX": {
+        "by_arm": {
+          "arm_0": {
+            "max_fold": 0.5296220633299284,
+            "mean_fold_c_index": 0.4803139555067887,
+            "min_fold": 0.42138671875,
+            "n_folds_with_metric": 5,
+            "sd_across_folds": 0.042633046105342985
+          },
+          "arm_1": {
+            "max_fold": 0.5435714285714286,
+            "mean_fold_c_index": 0.5193124743486679,
+            "min_fold": 0.46365814696485624,
+            "n_folds_with_metric": 5,
+            "sd_across_folds": 0.03195647736819097
+          }
+        },
+        "overall": {
+          "max_fold": 0.518324607329843,
+          "mean_fold_c_index": 0.5021087225155332,
+          "min_fold": 0.4901898734177215,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.013097286550738899
+        }
+      },
+      "E_XGB": {
+        "by_arm": {
+          "arm_0": {
+            "max_fold": 0.5353143841515935,
+            "mean_fold_c_index": 0.4872819403436043,
+            "min_fold": 0.392578125,
+            "n_folds_with_metric": 5,
+            "sd_across_folds": 0.060629992822318186
+          },
+          "arm_1": {
+            "max_fold": 0.5246428571428572,
+            "mean_fold_c_index": 0.4907361851839623,
+            "min_fold": 0.4029552715654952,
+            "n_folds_with_metric": 5,
+            "sd_across_folds": 0.049795398376606057
+          }
+        },
+        "overall": {
+          "max_fold": 0.5082250203086921,
+          "mean_fold_c_index": 0.4804514159782177,
+          "min_fold": 0.453551912568306,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.02220863549394122
+        }
+      }
+    },
+    "n_splits": 5,
+    "per_fold": [
+      {
+        "arms": {
+          "arm_0": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.5018155410312273,
+              "censored": 20,
+              "comparable_pairs": 1377,
+              "events": 38,
+              "n": 58
+            },
+            "E_COX": {
+              "c_index": 0.4832970225127088,
+              "censored": 20,
+              "comparable_pairs": 1377,
+              "events": 38,
+              "n": 58
+            },
+            "E_XGB": {
+              "c_index": 0.523602033405955,
+              "censored": 20,
+              "comparable_pairs": 1377,
+              "events": 38,
+              "n": 58
+            },
+            "censored": 20,
+            "events": 38,
+            "n": 58
+          },
+          "arm_1": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.5257032007759457,
+              "censored": 8,
+              "comparable_pairs": 1031,
+              "events": 42,
+              "n": 50
+            },
+            "E_COX": {
+              "c_index": 0.5344325897187197,
+              "censored": 8,
+              "comparable_pairs": 1031,
+              "events": 42,
+              "n": 50
+            },
+            "E_XGB": {
+              "c_index": 0.5082444228903976,
+              "censored": 8,
+              "comparable_pairs": 1031,
+              "events": 42,
+              "n": 50
+            },
+            "censored": 8,
+            "events": 42,
+            "n": 50
+          }
+        },
+        "fold": 0,
+        "overall": {
+          "E10_PRIMARY_SCORE": {
+            "c_index": 0.514825345247766,
+            "censored": 28,
+            "comparable_pairs": 4924,
+            "events": 80,
+            "n": 108
+          },
+          "E_COX": {
+            "c_index": 0.5142160844841592,
+            "censored": 28,
+            "comparable_pairs": 4924,
+            "events": 80,
+            "n": 108
+          },
+          "E_XGB": {
+            "c_index": 0.5082250203086921,
+            "censored": 28,
+            "comparable_pairs": 4924,
+            "events": 80,
+            "n": 108
+          }
+        },
+        "test_censored": 28,
+        "test_events": 80,
+        "test_n": 108,
+        "train_events": 319,
+        "train_n": 423
+      },
+      {
+        "arms": {
+          "arm_0": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.5159345391903531,
+              "censored": 23,
+              "comparable_pairs": 1161,
+              "events": 34,
+              "n": 57
+            },
+            "E_COX": {
+              "c_index": 0.5094745908699397,
+              "censored": 23,
+              "comparable_pairs": 1161,
+              "events": 34,
+              "n": 57
+            },
+            "E_XGB": {
+              "c_index": 0.5353143841515935,
+              "censored": 23,
+              "comparable_pairs": 1161,
+              "events": 34,
+              "n": 57
+            },
+            "censored": 23,
+            "events": 34,
+            "n": 57
+          },
+          "arm_1": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.5289855072463768,
+              "censored": 5,
+              "comparable_pairs": 1242,
+              "events": 46,
+              "n": 51
+            },
+            "E_COX": {
+              "c_index": 0.5318035426731079,
+              "censored": 5,
+              "comparable_pairs": 1242,
+              "events": 46,
+              "n": 51
+            },
+            "E_XGB": {
+              "c_index": 0.5020128824476651,
+              "censored": 5,
+              "comparable_pairs": 1242,
+              "events": 46,
+              "n": 51
+            },
+            "censored": 5,
+            "events": 46,
+            "n": 51
+          }
+        },
+        "fold": 1,
+        "overall": {
+          "E10_PRIMARY_SCORE": {
+            "c_index": 0.5118807893677003,
+            "censored": 28,
+            "comparable_pairs": 4966,
+            "events": 80,
+            "n": 108
+          },
+          "E_COX": {
+            "c_index": 0.518324607329843,
+            "censored": 28,
+            "comparable_pairs": 4966,
+            "events": 80,
+            "n": 108
+          },
+          "E_XGB": {
+            "c_index": 0.48268223922674186,
+            "censored": 28,
+            "comparable_pairs": 4966,
+            "events": 80,
+            "n": 108
+          }
+        },
+        "test_censored": 28,
+        "test_events": 80,
+        "test_n": 108,
+        "train_events": 319,
+        "train_n": 423
+      },
+      {
+        "arms": {
+          "arm_0": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.4130859375,
+              "censored": 19,
+              "comparable_pairs": 1024,
+              "events": 33,
+              "n": 52
+            },
+            "E_COX": {
+              "c_index": 0.42138671875,
+              "censored": 19,
+              "comparable_pairs": 1024,
+              "events": 33,
+              "n": 52
+            },
+            "E_XGB": {
+              "c_index": 0.392578125,
+              "censored": 19,
+              "comparable_pairs": 1024,
+              "events": 33,
+              "n": 52
+            },
+            "censored": 19,
+            "events": 33,
+            "n": 52
+          },
+          "arm_1": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.5335714285714286,
+              "censored": 9,
+              "comparable_pairs": 1400,
+              "events": 47,
+              "n": 56
+            },
+            "E_COX": {
+              "c_index": 0.5435714285714286,
+              "censored": 9,
+              "comparable_pairs": 1400,
+              "events": 47,
+              "n": 56
+            },
+            "E_XGB": {
+              "c_index": 0.5246428571428572,
+              "censored": 9,
+              "comparable_pairs": 1400,
+              "events": 47,
+              "n": 56
+            },
+            "censored": 9,
+            "events": 47,
+            "n": 56
+          }
+        },
+        "fold": 2,
+        "overall": {
+          "E10_PRIMARY_SCORE": {
+            "c_index": 0.48008088978766433,
+            "censored": 28,
+            "comparable_pairs": 4945,
+            "events": 80,
+            "n": 108
+          },
+          "E_COX": {
+            "c_index": 0.49393326592517695,
+            "censored": 28,
+            "comparable_pairs": 4945,
+            "events": 80,
+            "n": 108
+          },
+          "E_XGB": {
+            "c_index": 0.46359959555106167,
+            "censored": 28,
+            "comparable_pairs": 4945,
+            "events": 80,
+            "n": 108
+          }
+        },
+        "test_censored": 28,
+        "test_events": 80,
+        "test_n": 108,
+        "train_events": 319,
+        "train_n": 423
+      },
+      {
+        "arms": {
+          "arm_0": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.4564838990426458,
+              "censored": 18,
+              "comparable_pairs": 1149,
+              "events": 35,
+              "n": 53
+            },
+            "E_COX": {
+              "c_index": 0.4577893820713664,
+              "censored": 18,
+              "comparable_pairs": 1149,
+              "events": 35,
+              "n": 53
+            },
+            "E_XGB": {
+              "c_index": 0.46040034812880765,
+              "censored": 18,
+              "comparable_pairs": 1149,
+              "events": 35,
+              "n": 53
+            },
+            "censored": 18,
+            "events": 35,
+            "n": 53
+          },
+          "arm_1": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.5329341317365269,
+              "censored": 6,
+              "comparable_pairs": 1169,
+              "events": 45,
+              "n": 51
+            },
+            "E_COX": {
+              "c_index": 0.5230966638152267,
+              "censored": 6,
+              "comparable_pairs": 1169,
+              "events": 45,
+              "n": 51
+            },
+            "E_XGB": {
+              "c_index": 0.5158254918733961,
+              "censored": 6,
+              "comparable_pairs": 1169,
+              "events": 45,
+              "n": 51
+            },
+            "censored": 6,
+            "events": 45,
+            "n": 51
+          }
+        },
+        "fold": 3,
+        "overall": {
+          "E10_PRIMARY_SCORE": {
+            "c_index": 0.49535864978902955,
+            "censored": 24,
+            "comparable_pairs": 4740,
+            "events": 80,
+            "n": 104
+          },
+          "E_COX": {
+            "c_index": 0.4901898734177215,
+            "censored": 24,
+            "comparable_pairs": 4740,
+            "events": 80,
+            "n": 104
+          },
+          "E_XGB": {
+            "c_index": 0.4941983122362869,
+            "censored": 24,
+            "comparable_pairs": 4740,
+            "events": 80,
+            "n": 104
+          }
+        },
+        "test_censored": 24,
+        "test_events": 80,
+        "test_n": 104,
+        "train_events": 319,
+        "train_n": 427
+      },
+      {
+        "arms": {
+          "arm_0": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.5352400408580184,
+              "censored": 17,
+              "comparable_pairs": 979,
+              "events": 33,
+              "n": 50
+            },
+            "E_COX": {
+              "c_index": 0.5296220633299284,
+              "censored": 17,
+              "comparable_pairs": 979,
+              "events": 33,
+              "n": 50
+            },
+            "E_XGB": {
+              "c_index": 0.524514811031665,
+              "censored": 17,
+              "comparable_pairs": 979,
+              "events": 33,
+              "n": 50
+            },
+            "censored": 17,
+            "events": 33,
+            "n": 50
+          },
+          "arm_1": {
+            "E10_PRIMARY_SCORE": {
+              "c_index": 0.4285143769968051,
+              "censored": 7,
+              "comparable_pairs": 1252,
+              "events": 46,
+              "n": 53
+            },
+            "E_COX": {
+              "c_index": 0.46365814696485624,
+              "censored": 7,
+              "comparable_pairs": 1252,
+              "events": 46,
+              "n": 53
+            },
+            "E_XGB": {
+              "c_index": 0.4029552715654952,
+              "censored": 7,
+              "comparable_pairs": 1252,
+              "events": 46,
+              "n": 53
+            },
+            "censored": 7,
+            "events": 46,
+            "n": 53
+          }
+        },
+        "fold": 4,
+        "overall": {
+          "E10_PRIMARY_SCORE": {
+            "c_index": 0.47530054644808745,
+            "censored": 24,
+            "comparable_pairs": 4575,
+            "events": 79,
+            "n": 103
+          },
+          "E_COX": {
+            "c_index": 0.49387978142076505,
+            "censored": 24,
+            "comparable_pairs": 4575,
+            "events": 79,
+            "n": 103
+          },
+          "E_XGB": {
+            "c_index": 0.453551912568306,
+            "censored": 24,
+            "comparable_pairs": 4575,
+            "events": 79,
+            "n": 103
+          }
+        },
+        "test_censored": 24,
+        "test_events": 79,
+        "test_n": 103,
+        "train_events": 320,
+        "train_n": 428
+      }
+    ],
+    "pooled_oof_overall": {
+      "E10_PRIMARY_SCORE": {
+        "c_index": 0.4948454032350957,
+        "censored": 132,
+        "comparable_pairs": 121542,
+        "events": 399,
+        "n": 531
+      },
+      "E_COX": {
+        "c_index": 0.504516957101249,
+        "censored": 132,
+        "comparable_pairs": 121542,
+        "events": 399,
+        "n": 531
+      },
+      "E_XGB": {
+        "c_index": 0.4814755393197413,
+        "censored": 132,
+        "comparable_pairs": 121542,
+        "events": 399,
+        "n": 531
+      }
+    },
+    "seed": 4201,
+    "strata": "event status x 4 within-status observed residual-time rank bins"
+  },
+  "primary_external_cutoff": "20250530",
+  "schema_version": "m14b-report-v1",
+  "site_grouped_holdout": {
+    "E10_PRIMARY_SCORE": {
+      "c_index": 0.5040080160320641,
+      "censored": 27,
+      "comparable_pairs": 4990,
+      "events": 80,
+      "n": 107
+    },
+    "E_COX": {
+      "c_index": 0.5014028056112224,
+      "censored": 27,
+      "comparable_pairs": 4990,
+      "events": 80,
+      "n": 107
+    },
+    "E_XGB": {
+      "c_index": 0.5027054108216433,
+      "censored": 27,
+      "comparable_pairs": 4990,
+      "events": 80,
+      "n": 107
+    },
+    "arms": {
+      "arm_0": {
+        "E10_PRIMARY_SCORE": {
+          "c_index": 0.3941860465116279,
+          "censored": 19,
+          "comparable_pairs": 860,
+          "events": 28,
+          "n": 47
+        },
+        "E_COX": {
+          "c_index": 0.3877906976744186,
+          "censored": 19,
+          "comparable_pairs": 860,
+          "events": 28,
+          "n": 47
+        },
+        "E_XGB": {
+          "c_index": 0.41104651162790695,
+          "censored": 19,
+          "comparable_pairs": 860,
+          "events": 28,
+          "n": 47
+        },
+        "censored": 19,
+        "events": 28,
+        "n": 47
+      },
+      "arm_1": {
+        "E10_PRIMARY_SCORE": {
+          "c_index": 0.6037151702786377,
+          "censored": 8,
+          "comparable_pairs": 1615,
+          "events": 52,
+          "n": 60
+        },
+        "E_COX": {
+          "c_index": 0.5990712074303406,
+          "censored": 8,
+          "comparable_pairs": 1615,
+          "events": 52,
+          "n": 60
+        },
+        "E_XGB": {
+          "c_index": 0.5860681114551084,
+          "censored": 8,
+          "comparable_pairs": 1615,
+          "events": 52,
+          "n": 60
+        },
+        "censored": 8,
+        "events": 52,
+        "n": 60
+      }
+    },
+    "censored": 27,
+    "events": 80,
+    "n": 107,
+    "split_metadata": {
+      "heldout_events": 80,
+      "heldout_fraction": 0.2015065913370998,
+      "heldout_patient_count": 107,
+      "heldout_site_count": 9,
+      "selection_rule": "sort unique SITEID by SHA-256(f'{seed}:{site}'), take sites until >=20% of landmark patients",
+      "site_id_used_as_predictor": false,
+      "train_events": 319,
+      "train_patient_count": 424
+    }
+  },
+  "source_only_no_registry_outcomes_used_for_external_model_fitting_or_selection": true,
+  "starting_checkpoint": "50fa687934c8d3f3f1b021e69ff56a07c123691b",
+  "treatment_arm_prognostic_consistency": {
+    "cv_mean_by_arm": {
+      "E10_PRIMARY_SCORE": {
+        "arm_0": {
+          "max_fold": 0.5352400408580184,
+          "mean_fold_c_index": 0.48451199152444896,
+          "min_fold": 0.4130859375,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.049364408935513984
+        },
+        "arm_1": {
+          "max_fold": 0.5335714285714286,
+          "mean_fold_c_index": 0.5099417290654167,
+          "min_fold": 0.4285143769968051,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.04563035289729835
+        }
+      },
+      "E_COX": {
+        "arm_0": {
+          "max_fold": 0.5296220633299284,
+          "mean_fold_c_index": 0.4803139555067887,
+          "min_fold": 0.42138671875,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.042633046105342985
+        },
+        "arm_1": {
+          "max_fold": 0.5435714285714286,
+          "mean_fold_c_index": 0.5193124743486679,
+          "min_fold": 0.46365814696485624,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.03195647736819097
+        }
+      },
+      "E_XGB": {
+        "arm_0": {
+          "max_fold": 0.5353143841515935,
+          "mean_fold_c_index": 0.4872819403436043,
+          "min_fold": 0.392578125,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.060629992822318186
+        },
+        "arm_1": {
+          "max_fold": 0.5246428571428572,
+          "mean_fold_c_index": 0.4907361851839623,
+          "min_fold": 0.4029552715654952,
+          "n_folds_with_metric": 5,
+          "sd_across_folds": 0.049795398376606057
+        }
+      }
+    },
+    "definition": "E_COX uses shared coefficients with arm-stratified risk sets; E_XGB fits separate arm models, normalizes each arm using its own external training-reference ECDF and averages equally. Within-arm held-out C-index summarizes prognostic consistency, not causal treatment effect.",
+    "site_holdout_by_arm": {
+      "arm_0": {
+        "E10_PRIMARY_SCORE": {
+          "c_index": 0.3941860465116279,
+          "censored": 19,
+          "comparable_pairs": 860,
+          "events": 28,
+          "n": 47
+        },
+        "E_COX": {
+          "c_index": 0.3877906976744186,
+          "censored": 19,
+          "comparable_pairs": 860,
+          "events": 28,
+          "n": 47
+        },
+        "E_XGB": {
+          "c_index": 0.41104651162790695,
+          "censored": 19,
+          "comparable_pairs": 860,
+          "events": 28,
+          "n": 47
+        },
+        "censored": 19,
+        "events": 28,
+        "n": 47
+      },
+      "arm_1": {
+        "E10_PRIMARY_SCORE": {
+          "c_index": 0.6037151702786377,
+          "censored": 8,
+          "comparable_pairs": 1615,
+          "events": 52,
+          "n": 60
+        },
+        "E_COX": {
+          "c_index": 0.5990712074303406,
+          "censored": 8,
+          "comparable_pairs": 1615,
+          "events": 52,
+          "n": 60
+        },
+        "E_XGB": {
+          "c_index": 0.5860681114551084,
+          "censored": 8,
+          "comparable_pairs": 1615,
+          "events": 52,
+          "n": 60
+        },
+        "censored": 8,
+        "events": 52,
+        "n": 60
+      }
+    }
+  }
+}

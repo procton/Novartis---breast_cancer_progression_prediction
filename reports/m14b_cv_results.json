@@ -1,0 +1,1278 @@
+{
+  "config_sha256": "d495b7557f5c293c5981e3ad6f39b8c672b3ba2ff0efbb650e3563e313d1ec7f",
+  "date": "2026-12-26",
+  "final_stop_condition": "M14B_NEGATIVE_SCREENING_RESULT",
+  "limitations": [
+    "Repeated registry development folds are dependent; repeated CV is exploratory evidence, not independent confirmation.",
+    "No test outcomes, trial outcomes, or official combined score are available locally; registry C-index is not a trial-performance estimate.",
+    "Confirmation partition is consumed and not accessed again."
+  ],
+  "milestone": "M14B",
+  "primary_metric": "mean over repeats of per-repeat mean of 5 outer-fold official registry Harrell C-indices on frozen M3 development folds",
+  "reference_k03_full_15_fold": {
+    "clean_primary_c_index": 0.6499275292421289,
+    "clean_repeat_means": {
+      "2027": 0.6565124612100831,
+      "2028": 0.6509086630280919,
+      "2029": 0.6423614634882118
+    },
+    "mean_frozen_primary": 0.647185483631395,
+    "mean_schedule_primary": 0.6481294850005804,
+    "worst_frozen_primary": 0.6422227588859797,
+    "worst_frozen_scenario": "S05d_longitudinal_absent",
+    "worst_schedule_primary": 0.6458949201631937,
+    "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+  },
+  "schema_version": "m14b-report-v1",
+  "stage": "Registry development cross-validation results (Stage C1; Stage C2 if activated)",
+  "stage_c1": {
+    "candidates": {
+      "ENS_E_COX20": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6362787076683535,
+          "2027:1": 0.6638119091863941,
+          "2027:2": 0.6711886839275374,
+          "2027:3": 0.6764312018747908,
+          "2027:4": 0.6170319979843789
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": -0.0008174386920980492,
+          "2027:1": -0.0010907328108589187,
+          "2027:2": -0.005045909504508228,
+          "2027:3": -0.0029712085704720614,
+          "2027:4": -0.00789451583102374
+        },
+        "clean_fold_delta_vs_matched_control": {
+          "2027:0": -0.0015570260801868185,
+          "2027:1": 0.010826533085561918,
+          "2027:2": 0.0010753577632558464,
+          "2027:3": 0.004352192835621049,
+          "2027:4": -0.011631813219114884
+        },
+        "clean_primary_c_index": 0.652948500128291,
+        "clean_repeat_means": {
+          "2027": 0.652948500128291
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.003563961081792133,
+        "delta_vs_matched_control_clean": 0.0006130488770274001,
+        "family": "fixed_80_20_k03_plus_external_component",
+        "matched_control": "ENS_R_CTRL_COX20",
+        "nonnegative_fold_count_vs_k03": 0,
+        "nonnegative_fold_count_vs_matched_control": 3,
+        "representation": "accepted K03 + M14B_STRICT_COMMON_V1",
+        "role": "transfer_candidate",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.003563961081792133,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": 0.0006130488770274001,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 0.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_matched_control",
+              "observed": 3.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.0050147900379513555,
+              "passed": false,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -0.003364467494730715,
+              "passed": false,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.004273637111522066,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.00342104985929746,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "clean_delta_vs_matched_control_failed",
+            "nonnegative_folds_vs_k03_failed",
+            "nonnegative_folds_vs_matched_control_failed",
+            "worst_robustness_delta_vs_k03_failed",
+            "mean_robustness_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.0050147900379513555,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_matched_control",
+              "observed": -0.0015451961115729995,
+              "passed": false,
+              "requirement": "> 0.0"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.003563961081792133,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": 0.0006130488770274001,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.004273637111522066,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.00342104985929746,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_robustness_delta_vs_k03_failed",
+            "worst_robustness_delta_vs_matched_control_failed",
+            "clean_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "ENS_E_XGB20": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6368236667964189,
+          "2027:1": 0.6646198594166599,
+          "2027:2": 0.6687898089171974,
+          "2027:3": 0.6728322731837965,
+          "2027:4": 0.6169480137734106
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": -0.00027247956403264606,
+          "2027:1": -0.00028278258059311057,
+          "2027:2": -0.007444784514848202,
+          "2027:3": -0.00657013726146638,
+          "2027:4": -0.007978500041992076
+        },
+        "clean_fold_delta_vs_matched_control": {
+          "2027:0": -0.0016738030362007938,
+          "2027:1": 0.009978185343782808,
+          "2027:2": 0.0023161551823971394,
+          "2027:3": -0.0005858721124873956,
+          "2027:4": -0.011967750062988225
+        },
+        "clean_primary_c_index": 0.6520027244174967,
+        "clean_repeat_means": {
+          "2027": 0.6520027244174967
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.004509736792586372,
+        "delta_vs_matched_control_clean": -0.0003866169370991823,
+        "family": "fixed_80_20_k03_plus_external_component",
+        "matched_control": "ENS_R_CTRL_XGB20",
+        "nonnegative_fold_count_vs_k03": 0,
+        "nonnegative_fold_count_vs_matched_control": 2,
+        "representation": "accepted K03 + M14B_STRICT_COMMON_V1",
+        "role": "transfer_candidate",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.004509736792586372,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": -0.0003866169370991823,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 0.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_matched_control",
+              "observed": 2.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.005652128739272233,
+              "passed": false,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -0.0043788997245703485,
+              "passed": false,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.004912404693548034,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0042783509573004795,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "clean_delta_vs_matched_control_failed",
+            "nonnegative_folds_vs_k03_failed",
+            "nonnegative_folds_vs_matched_control_failed",
+            "worst_robustness_delta_vs_k03_failed",
+            "mean_robustness_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.005652128739272233,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_matched_control",
+              "observed": -0.0010584290073922809,
+              "passed": false,
+              "requirement": "> 0.0"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.004509736792586372,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": -0.0003866169370991823,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.004912404693548034,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0042783509573004795,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_robustness_delta_vs_k03_failed",
+            "worst_robustness_delta_vs_matched_control_failed",
+            "clean_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "ENS_R_CTRL_COX20": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6378357337485403,
+          "2027:1": 0.6529853761008322,
+          "2027:2": 0.6701133261642815,
+          "2027:3": 0.6720790090391697,
+          "2027:4": 0.6286638112034938
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.0007395873880887693,
+          "2027:1": -0.011917265896420837,
+          "2027:2": -0.0061212672677640745,
+          "2027:3": -0.007323401406093111,
+          "2027:4": 0.003737297388091143
+        },
+        "clean_fold_delta_vs_matched_control": null,
+        "clean_primary_c_index": 0.6523354512512636,
+        "clean_repeat_means": {
+          "2027": 0.6523354512512636
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.004177009958819533,
+        "delta_vs_matched_control_clean": null,
+        "family": "fixed_80_20_k03_plus_reduced_control",
+        "matched_control": null,
+        "nonnegative_fold_count_vs_k03": 2,
+        "nonnegative_fold_count_vs_matched_control": null,
+        "representation": "accepted K03 + M14B_STRICT_COMMON_V1",
+        "role": "registry_only_control"
+      },
+      "ENS_R_CTRL_XGB20": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6384974698326197,
+          "2027:1": 0.6546416740728771,
+          "2027:2": 0.6664736537348003,
+          "2027:3": 0.6734181452962839,
+          "2027:4": 0.6289157638363988
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.0014013234721681478,
+          "2027:1": -0.010260967924375919,
+          "2027:2": -0.009760939697245341,
+          "2027:3": -0.005984265148978984,
+          "2027:4": 0.003989250020996149
+        },
+        "clean_fold_delta_vs_matched_control": null,
+        "clean_primary_c_index": 0.6523893413545959,
+        "clean_repeat_means": {
+          "2027": 0.6523893413545959
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.0041231198554871895,
+        "delta_vs_matched_control_clean": null,
+        "family": "fixed_80_20_k03_plus_reduced_control",
+        "matched_control": null,
+        "nonnegative_fold_count_vs_k03": 2,
+        "nonnegative_fold_count_vs_matched_control": null,
+        "representation": "accepted K03 + M14B_STRICT_COMMON_V1",
+        "role": "registry_only_control"
+      },
+      "ENS_R_PRIOR_COX20": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6380692876605684,
+          "2027:1": 0.6529853761008322,
+          "2027:2": 0.6715195632393085,
+          "2027:3": 0.6718279209909608,
+          "2027:4": 0.625976316452507
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.000973141300116831,
+          "2027:1": -0.011917265896420837,
+          "2027:2": -0.004715030192737113,
+          "2027:3": -0.007574489454302058,
+          "2027:4": 0.0010498026371043023
+        },
+        "clean_fold_delta_vs_matched_control": {
+          "2027:0": 0.00023355391202806164,
+          "2027:1": 0.0,
+          "2027:2": 0.0014062370750269615,
+          "2027:3": -0.00025108804820894726,
+          "2027:4": -0.0026874947509868408
+        },
+        "clean_primary_c_index": 0.6520756928888354,
+        "clean_repeat_means": {
+          "2027": 0.6520756928888354
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.0044367683212477305,
+        "delta_vs_matched_control_clean": -0.0002597583624281974,
+        "family": "fixed_80_20_k03_plus_prior_centered_cox",
+        "matched_control": "ENS_R_CTRL_COX20",
+        "nonnegative_fold_count_vs_k03": 2,
+        "nonnegative_fold_count_vs_matched_control": 3,
+        "representation": "accepted K03 + M14B_STRICT_COMMON_V1",
+        "role": "transfer_candidate",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.0044367683212477305,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": -0.0002597583624281974,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 2.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_matched_control",
+              "observed": 3.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.004635776076037046,
+              "passed": false,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -0.0038224919542264473,
+              "passed": false,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.004042784382898179,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0034019911203592474,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "clean_delta_vs_matched_control_failed",
+            "nonnegative_folds_vs_k03_failed",
+            "nonnegative_folds_vs_matched_control_failed",
+            "worst_robustness_delta_vs_k03_failed",
+            "mean_robustness_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.004635776076037046,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_matched_control",
+              "observed": -0.0004877088381889383,
+              "passed": false,
+              "requirement": "> 0.0"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.0044367683212477305,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": -0.0002597583624281974,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.004042784382898179,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0034019911203592474,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_robustness_delta_vs_k03_failed",
+            "worst_robustness_delta_vs_matched_control_failed",
+            "clean_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "E_COX_ONLY": {
+        "clean_fold_c_index": {
+          "2027:0": 0.5570650058388478,
+          "2027:1": 0.5872586248687081,
+          "2027:2": 0.5460335842501448,
+          "2027:3": 0.5755356545028457,
+          "2027:4": 0.5455194423448392
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": -0.08003114052160376,
+          "2027:1": -0.07764401712854496,
+          "2027:2": -0.1302010091819008,
+          "2027:3": -0.10386675594241712,
+          "2027:4": -0.07940707147056347
+        },
+        "clean_fold_delta_vs_matched_control": {
+          "2027:0": -0.018995718178279497,
+          "2027:1": 0.04362931243435397,
+          "2027:2": -0.030606336338820372,
+          "2027:3": -0.002092400401740857,
+          "2027:4": -0.0388426975728563
+        },
+        "clean_primary_c_index": 0.562282462361077,
+        "clean_repeat_means": {
+          "2027": 0.562282462361077
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.09422999884900607,
+        "delta_vs_matched_control_clean": -0.009381568011468722,
+        "family": "external_frozen_cox_score",
+        "matched_control": "R_CTRL_COX",
+        "nonnegative_fold_count_vs_k03": 0,
+        "nonnegative_fold_count_vs_matched_control": 1,
+        "representation": "M14B_STRICT_COMMON_V1",
+        "role": "transfer_candidate",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.09422999884900607,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": -0.009381568011468722,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 0.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_matched_control",
+              "observed": 1.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.0958518358468411,
+              "passed": false,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -0.09130703720939097,
+              "passed": false,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.09297276798592635,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0917374906603402,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "clean_delta_vs_matched_control_failed",
+            "nonnegative_folds_vs_k03_failed",
+            "nonnegative_folds_vs_matched_control_failed",
+            "worst_robustness_delta_vs_k03_failed",
+            "mean_robustness_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.0958518358468411,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_matched_control",
+              "observed": -0.013123790853755368,
+              "passed": false,
+              "requirement": "> 0.0"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.09422999884900607,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": -0.009381568011468722,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.09297276798592635,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0917374906603402,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_robustness_delta_vs_k03_failed",
+            "worst_robustness_delta_vs_matched_control_failed",
+            "clean_delta_vs_k03_failed",
+            "clean_delta_vs_matched_control_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "E_XGB_ONLY": {
+        "clean_fold_c_index": {
+          "2027:0": 0.5179836512261581,
+          "2027:1": 0.5077159246990386,
+          "2027:2": 0.4788650839606254,
+          "2027:3": 0.5351104787412119,
+          "2027:4": 0.4966406315612665
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": -0.11911249513429345,
+          "2027:1": -0.15718671729821443,
+          "2027:2": -0.19736950947142023,
+          "2027:3": -0.14429193170405097,
+          "2027:4": -0.12828588225413617
+        },
+        "clean_fold_delta_vs_matched_control": {
+          "2027:0": -0.0569093032308291,
+          "2027:1": -0.02690474266785159,
+          "2027:2": -0.05447100670030608,
+          "2027:3": -0.025318044861064704,
+          "2027:4": -0.0878474846728815
+        },
+        "clean_primary_c_index": 0.5072631540376602,
+        "clean_repeat_means": {
+          "2027": 0.5072631540376602
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.1492493071724229,
+        "delta_vs_matched_control_clean": -0.05029011642658654,
+        "family": "external_frozen_xgb_score",
+        "matched_control": "R_CTRL_XGB",
+        "nonnegative_fold_count_vs_k03": 0,
+        "nonnegative_fold_count_vs_matched_control": 0,
+        "representation": "M14B_STRICT_COMMON_V1",
+        "role": "transfer_candidate",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.1492493071724229,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": -0.05029011642658654,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 0.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_matched_control",
+              "observed": 0.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.15146162741254765,
+              "passed": false,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -0.1475674324585728,
+              "passed": false,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.1479920763093432,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.14675679898375704,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "clean_delta_vs_matched_control_failed",
+            "nonnegative_folds_vs_k03_failed",
+            "nonnegative_folds_vs_matched_control_failed",
+            "worst_robustness_delta_vs_k03_failed",
+            "mean_robustness_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.15146162741254765,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_matched_control",
+              "observed": -0.07121070936247043,
+              "passed": false,
+              "requirement": "> 0.0"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.1492493071724229,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": -0.05029011642658654,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.1479920763093432,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.14675679898375704,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_robustness_delta_vs_k03_failed",
+            "worst_robustness_delta_vs_matched_control_failed",
+            "clean_delta_vs_k03_failed",
+            "clean_delta_vs_matched_control_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "K03_AUX_E10": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6395095367847411,
+          "2027:1": 0.6610648784034904,
+          "2027:2": 0.6688311688311688,
+          "2027:3": 0.673167057248075,
+          "2027:4": 0.6214411690602166
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.002413390424289563,
+          "2027:1": -0.003837763593762644,
+          "2027:2": -0.00740342460087684,
+          "2027:3": -0.006235353197187821,
+          "2027:4": -0.003485344755186026
+        },
+        "clean_fold_delta_vs_matched_control": {
+          "2027:0": 0.005254963020630554,
+          "2027:1": 0.006705986911206274,
+          "2027:2": -0.00045495905368519995,
+          "2027:3": -0.004101104787412102,
+          "2027:4": 0.005626942134878576
+        },
+        "clean_primary_c_index": 0.6528027620655383,
+        "clean_repeat_means": {
+          "2027": 0.6528027620655383
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.003709699144544776,
+        "delta_vs_matched_control_clean": 0.0026063656451236206,
+        "family": "k03_components_ab_augmented_external_aux",
+        "matched_control": "K03_AUX_REGISTRY",
+        "nonnegative_fold_count_vs_k03": 1,
+        "nonnegative_fold_count_vs_matched_control": 3,
+        "representation": "accepted K03 compact + one frozen E10 prognostic score",
+        "role": "transfer_candidate",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.003709699144544776,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": 0.0026063656451236206,
+              "passed": true,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 1.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_matched_control",
+              "observed": 3.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.004315116505129946,
+              "passed": false,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -0.0028141669679528094,
+              "passed": false,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.0037704007710717136,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0031269325908271917,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "nonnegative_folds_vs_k03_failed",
+            "nonnegative_folds_vs_matched_control_failed",
+            "worst_robustness_delta_vs_k03_failed",
+            "mean_robustness_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.004315116505129946,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_matched_control",
+              "observed": -0.00022057352149018605,
+              "passed": false,
+              "requirement": "> 0.0"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.003709699144544776,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": 0.0026063656451236206,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.0037704007710717136,
+              "passed": true,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0031269325908271917,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_robustness_delta_vs_k03_failed",
+            "worst_robustness_delta_vs_matched_control_failed",
+            "clean_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ]
+        }
+      },
+      "K03_AUX_REGISTRY": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6342545737641105,
+          "2027:1": 0.6543588914922841,
+          "2027:2": 0.669286127884854,
+          "2027:3": 0.6772681620354871,
+          "2027:4": 0.615814226925338
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": -0.002841572596340991,
+          "2027:1": -0.010543750504968918,
+          "2027:2": -0.00694846554719164,
+          "2027:3": -0.0021342484097757186,
+          "2027:4": -0.009112286890064603
+        },
+        "clean_fold_delta_vs_matched_control": null,
+        "clean_primary_c_index": 0.6501963964204147,
+        "clean_repeat_means": {
+          "2027": 0.6501963964204147
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.006316064789668396,
+        "delta_vs_matched_control_clean": null,
+        "family": "k03_components_ab_augmented_registry_aux",
+        "matched_control": null,
+        "nonnegative_fold_count_vs_k03": 0,
+        "nonnegative_fold_count_vs_matched_control": null,
+        "representation": "accepted K03 compact + one registry-derived reduced prognostic score",
+        "role": "registry_only_control"
+      },
+      "REF_K03": {
+        "clean_fold_c_index": {
+          "2027:0": 0.6370961463604515,
+          "2027:1": 0.664902641997253,
+          "2027:2": 0.6762345934320456,
+          "2027:3": 0.6794024104452628,
+          "2027:4": 0.6249265138154027
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": 0.0,
+          "2027:1": 0.0,
+          "2027:2": 0.0,
+          "2027:3": 0.0,
+          "2027:4": 0.0
+        },
+        "clean_fold_delta_vs_matched_control": null,
+        "clean_primary_c_index": 0.6565124612100831,
+        "clean_repeat_means": {
+          "2027": 0.6565124612100831
+        },
+        "definition": null,
+        "delta_vs_k03_clean": 0.0,
+        "delta_vs_matched_control_clean": null,
+        "family": "k03_reference",
+        "matched_control": null,
+        "nonnegative_fold_count_vs_k03": 5,
+        "nonnegative_fold_count_vs_matched_control": null,
+        "representation": "accepted K03 full representations",
+        "role": "reference"
+      },
+      "R_CTRL_COX": {
+        "clean_fold_c_index": {
+          "2027:0": 0.5760607240171273,
+          "2027:1": 0.5436293124343541,
+          "2027:2": 0.5766399205889652,
+          "2027:3": 0.5776280549045866,
+          "2027:4": 0.5843621399176955
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": -0.061035422343324264,
+          "2027:1": -0.12127332956289893,
+          "2027:2": -0.09959467284308043,
+          "2027:3": -0.10177435554067626,
+          "2027:4": -0.04056437389770717
+        },
+        "clean_fold_delta_vs_matched_control": null,
+        "clean_primary_c_index": 0.5716640303725458,
+        "clean_repeat_means": {
+          "2027": 0.5716640303725458
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.08484843083753735,
+        "delta_vs_matched_control_clean": null,
+        "family": "registry_reduced_ridge_cox",
+        "matched_control": null,
+        "nonnegative_fold_count_vs_k03": 0,
+        "nonnegative_fold_count_vs_matched_control": null,
+        "representation": "M14B_STRICT_COMMON_V1",
+        "role": "registry_only_control"
+      },
+      "R_CTRL_XGB": {
+        "clean_fold_c_index": {
+          "2027:0": 0.5748929544569872,
+          "2027:1": 0.5346206673668902,
+          "2027:2": 0.5333360906609315,
+          "2027:3": 0.5604285236022766,
+          "2027:4": 0.584488116234148
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": -0.06220319190346435,
+          "2027:1": -0.13028197463036284,
+          "2027:2": -0.14289850277111416,
+          "2027:3": -0.11897388684298627,
+          "2027:4": -0.04043839758125467
+        },
+        "clean_fold_delta_vs_matched_control": null,
+        "clean_primary_c_index": 0.5575532704642467,
+        "clean_repeat_means": {
+          "2027": 0.5575532704642467
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.09895919074583637,
+        "delta_vs_matched_control_clean": null,
+        "family": "registry_reduced_xgboost_cox",
+        "matched_control": null,
+        "nonnegative_fold_count_vs_k03": 0,
+        "nonnegative_fold_count_vs_matched_control": null,
+        "representation": "M14B_STRICT_COMMON_V1",
+        "role": "registry_only_control"
+      },
+      "R_PRIOR_COX": {
+        "clean_fold_c_index": {
+          "2027:0": 0.5747761775009731,
+          "2027:1": 0.5459723681021249,
+          "2027:2": 0.5760195218793945,
+          "2027:3": 0.5801389353866756,
+          "2027:4": 0.5829344083312338
+        },
+        "clean_fold_delta_vs_k03": {
+          "2027:0": -0.062319968859478436,
+          "2027:1": -0.11893027389512811,
+          "2027:2": -0.10021507155265108,
+          "2027:3": -0.09926347505858724,
+          "2027:4": -0.04199210548416887
+        },
+        "clean_fold_delta_vs_matched_control": {
+          "2027:0": -0.0012845465161541725,
+          "2027:1": 0.0023430556677708214,
+          "2027:2": -0.0006203987095706465,
+          "2027:3": 0.0025108804820890285,
+          "2027:4": -0.0014277315864617002
+        },
+        "clean_primary_c_index": 0.5719682822400805,
+        "clean_repeat_means": {
+          "2027": 0.5719682822400805
+        },
+        "definition": null,
+        "delta_vs_k03_clean": -0.08454417897000266,
+        "delta_vs_matched_control_clean": 0.00030425186753468836,
+        "family": "registry_prior_centered_cox",
+        "matched_control": "R_CTRL_COX",
+        "nonnegative_fold_count_vs_k03": 0,
+        "nonnegative_fold_count_vs_matched_control": 2,
+        "representation": "M14B_STRICT_COMMON_V1",
+        "role": "transfer_candidate",
+        "route_assessment": {
+          "clean_route_checks": [
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.08454417897000266,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": 0.00030425186753468836,
+              "passed": false,
+              "requirement": ">= 0.001"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_k03",
+              "observed": 0.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "nonnegative_folds_vs_matched_control",
+              "observed": 2.0,
+              "passed": false,
+              "requirement": ">= 4"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.0848723946250719,
+              "passed": false,
+              "requirement": ">= -0.003"
+            },
+            {
+              "criterion": "mean_robustness_delta_vs_k03",
+              "observed": -0.08176892657081077,
+              "passed": false,
+              "requirement": ">= -0.001"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.08328694810692294,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0820516707813368,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "clean_route_pass": false,
+          "clean_route_reasons": [
+            "clean_delta_vs_k03_failed",
+            "clean_delta_vs_matched_control_failed",
+            "nonnegative_folds_vs_k03_failed",
+            "nonnegative_folds_vs_matched_control_failed",
+            "worst_robustness_delta_vs_k03_failed",
+            "mean_robustness_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ],
+          "meets_either_route": false,
+          "robustness_route_checks": [
+            {
+              "criterion": "worst_robustness_delta_vs_k03",
+              "observed": -0.0848723946250719,
+              "passed": false,
+              "requirement": ">= 0.005"
+            },
+            {
+              "criterion": "worst_robustness_delta_vs_matched_control",
+              "observed": 0.0002511940030895943,
+              "passed": true,
+              "requirement": "> 0.0"
+            },
+            {
+              "criterion": "clean_delta_vs_k03",
+              "observed": -0.08454417897000266,
+              "passed": false,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "clean_delta_vs_matched_control",
+              "observed": 0.00030425186753468836,
+              "passed": true,
+              "requirement": ">= -0.002"
+            },
+            {
+              "criterion": "worst_schedule_delta_vs_k03",
+              "observed": -0.08328694810692294,
+              "passed": false,
+              "requirement": ">= -0.004"
+            },
+            {
+              "criterion": "mean_schedule_delta_vs_k03",
+              "observed": -0.0820516707813368,
+              "passed": false,
+              "requirement": ">= -0.001"
+            }
+          ],
+          "robustness_route_pass": false,
+          "robustness_route_reasons": [
+            "worst_robustness_delta_vs_k03_failed",
+            "clean_delta_vs_k03_failed",
+            "worst_schedule_delta_vs_k03_failed",
+            "mean_schedule_delta_vs_k03_failed"
+          ]
+        }
+      }
+    },
+    "folds": [
+      {
+        "outer_fold": 0,
+        "repeat_seed": 2027,
+        "split_fingerprint": "e1d85c95b41efbbcc27c84d9d702928de7c47476f53534a6d863da1ba02b3342"
+      },
+      {
+        "outer_fold": 1,
+        "repeat_seed": 2027,
+        "split_fingerprint": "cff7b28abd7cdc07f36e252964f44264fd58408a91b3eb1cf39e2cbe007e8d4f"
+      },
+      {
+        "outer_fold": 2,
+        "repeat_seed": 2027,
+        "split_fingerprint": "d917d4eb569f57cfd919f1fedf3e701b8b7508cc5d685d43d2959101a3d2d5ec"
+      },
+      {
+        "outer_fold": 3,
+        "repeat_seed": 2027,
+        "split_fingerprint": "f22a65b406ff2bb0dcbbaf749430c03dfd01cd0854319a07b5b3970c4edc291c"
+      },
+      {
+        "outer_fold": 4,
+        "repeat_seed": 2027,
+        "split_fingerprint": "35d685484f3995c8afaece24ef7f1d8d97b188e92a0b7d0df55d5ee6ef1bb3b1"
+      }
+    ],
+    "reference_k03": {
+      "clean_fold_scores": {
+        "2027:0": 0.6370961463604515,
+        "2027:1": 0.664902641997253,
+        "2027:2": 0.6762345934320456,
+        "2027:3": 0.6794024104452628,
+        "2027:4": 0.6249265138154027
+      },
+      "clean_primary_c_index": 0.6565124612100831,
+      "clean_repeat_means": {
+        "2027": 0.6565124612100831
+      }
+    }
+  },
+  "stage_c2": {
+    "note": "No non-reference transfer candidate passed Stage C1 clean or robustness screening; Stage C2 was explicitly not activated.",
+    "status": "NOT_ACTIVATED_NO_STAGE_C1_QUALIFIED_TRANSFER_CANDIDATE"
+  },
+  "stage_c2_activated": false,
+  "starting_checkpoint": "50fa687934c8d3f3f1b021e69ff56a07c123691b"
+}

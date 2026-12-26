@@ -1,0 +1,174 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "asset_verification": {
+    "asset_manifest_path": "reports/m14a_asset_manifest.json",
+    "asset_manifest_sha256": "060048b0e90f010f66e01f0c593740074e7674fdde44d1ec1b742ad55070d211",
+    "file_count": 10,
+    "status": "ALL_10_E10_FILES_SHA256_VERIFIED_PRIVATE_IGNORED",
+    "total_bytes": 296058880
+  },
+  "config_sha256": "d495b7557f5c293c5981e3ad6f39b8c672b3ba2ff0efbb650e3563e313d1ec7f",
+  "date": "2026-12-26",
+  "last_assessment_sensitivity_events_built": 399,
+  "last_assessment_sensitivity_landmark_n_built": 490,
+  "last_documented_progression_free_assessment_sensitivity": {
+    "censored": 91,
+    "definition": "for non-progression patients censor at latest independently recorded progression-free assessment date among ADSLRS investigator F_CRDT/F_PRDT/F_SDDT/F_CRPRDT/L_PDELDT on or before ADT; require assessment > Day 99 after treatment start; documented progression events unchanged",
+    "documented_progression_events": 399,
+    "excluded_non_progression_due_to_missing_or_pre_day99_assessment": 41,
+    "landmark_primary_n": 531,
+    "limitation": "ADSLRS contains first response dates and a last pre-gap assessment date rather than a complete longitudinal assessment schedule; assessment-based censoring is often much earlier than ADT and this sensitivity is not the primary endpoint.",
+    "retained_n": 490,
+    "source_table": "adslrs20250530.sas7bdat RSEVAL=INVESTIGATOR, repeated three PARAM rows verified identical per subject"
+  },
+  "limitations": [
+    "E10 is an external HER2-positive trial cohort; source performance is not a competition trial performance estimate.",
+    "Earlier cutoff and last-assessment censoring are sensitivity analyses of the same external cohort, not independent validation."
+  ],
+  "milestone": "M14B",
+  "origin_convention": "treatment_start T0 = ADT - TRTSDT (days); landmark eligibility T0 > 99; residual time T0 - 99",
+  "origin_verification": {
+    "ADTTE_PFS_rows_primary": 590,
+    "AVAL_convention": "AVAL months * 30.4375 = ADT - RANDDT + 1 days (randomization origin)",
+    "AVAL_vs_randomization_origin_max_abs_days": 2.2737367544323206e-13,
+    "AVAL_vs_treatment_start_origin_max_abs_days": 7.0,
+    "T0_gt_99_landmark_n_primary": 531,
+    "T0_le_0_all_excluded_before_landmark": true,
+    "T0_le_0_censoring_reasons_counts": {
+      "PD/\u6b7b\u4ea1\u524d\u8fde\u7eed2\u4e2a\u8ba1\u5212\u8bbf\u89c6\u90fd\u7f3a\u5931\u6709\u6548\u8bc4\u4f30": 2,
+      "\u63a5\u53d7\u65b0\u6297\u80bf\u7624\u6cbb\u7597": 6,
+      "\u65e0PD/\u6b7b\u4ea1\uff0c\u4ecd\u5728\u968f\u8bbf": 1,
+      "\u65e0\u6b7b\u4ea1\uff0c\u57fa\u7ebf\u540e\u65e0\u6709\u6548\u8bc4\u4f30\uff0c\u5df2\u7ec8\u6b62\u7814\u7a76": 4
+    },
+    "T0_le_0_count": 13,
+    "T0_le_0_event_count": 0,
+    "T0_le_0_values": {
+      "-1.0": 6,
+      "-2.0": 1,
+      "0.0": 6
+    },
+    "T0_le_99_count": 59,
+    "T0_summary_days": {
+      "max": 2185.0,
+      "median": 380.5,
+      "min": -2.0
+    },
+    "landmark_membership_identical_treatment_start_vs_randomization_origin": true,
+    "landmark_residual_T0_minus_99_summary_days": {
+      "max": 2086.0,
+      "median": 344.0,
+      "min": 1.0
+    },
+    "landmark_symmetric_difference_size": 0,
+    "origin_harmonization_effect": "Recomputing landmark eligibility on treatment-start origin preserves the 531-patient landmark set but changes residual times by 1-7 days relative to randomization+1 origin (shift direction random assignment minus treatment start), and correctly excludes 13 nonpositive treatment-start times (all censored before/at first dose). Survival Cox/Efron risk ordering is invariant to the common residual origin shift; landmark membership must always use treatment-start origin.",
+    "randomized_n": 590,
+    "treatment_start_minus_randomization_origin_shift_days_range": [
+      1.0,
+      7.0
+    ]
+  },
+  "primary_cutoff": "20250530",
+  "primary_documented_progression_20250530": {
+    "by_arm": {
+      "arm_0": {
+        "composite_pfs_censored": 96,
+        "composite_pfs_events_including_death": 174,
+        "death_without_progression_censored_for_primary": 1,
+        "documented_progression_events": 173,
+        "n": 270,
+        "other_censored": 96
+      },
+      "arm_1": {
+        "composite_pfs_censored": 33,
+        "composite_pfs_events_including_death": 228,
+        "death_without_progression_censored_for_primary": 2,
+        "documented_progression_events": 226,
+        "n": 261,
+        "other_censored": 33
+      }
+    },
+    "death_censoring_convention": "death without documented progression is right-censored at the death date (ADT) for the primary documented-progression endpoint and is never converted to a progression event",
+    "death_without_progression": 3,
+    "documented_progression_events": 399,
+    "landmark_n": 531,
+    "other_censored": 129
+  },
+  "primary_endpoint_definition": {
+    "cutoffs": {
+      "primary": "20250530",
+      "sensitivity_same_population": "20240330"
+    },
+    "death_without_progression": "CNSR=0 and EVNTDESC='\u65e0\u75be\u75c5\u8fdb\u5c55\u7684\u6b7b\u4ea1'; never recoded as progression; right-censored at death date ADT for primary endpoint",
+    "other_censoring": "CNSR=1 retained at original censoring date ADT",
+    "population": "randomized E10 subjects (FASFL=Y) with treatment-start Day-99 landmark T0 = ADT - TRTSDT > 99",
+    "primary_event": "CNSR=0 and EVNTDESC='\u75be\u75c5\u8fdb\u5c55(PD)' (investigator-assessed documented progression)",
+    "residual_time": "T0 - 99 days (always positive in landmark); external models satisfy SurvivalTargets interface using absolute T0 > 99 (constant shift invariant for Cox ranking objectives)"
+  },
+  "schema_version": "m14b-report-v1",
+  "sensitivity_cutoff": "20240330",
+  "sensitivity_documented_progression_20240330": {
+    "by_arm": {
+      "arm_0": {
+        "composite_pfs_censored": 113,
+        "composite_pfs_events_including_death": 157,
+        "death_without_progression_censored_for_primary": 0,
+        "documented_progression_events": 157,
+        "n": 270,
+        "other_censored": 113
+      },
+      "arm_1": {
+        "composite_pfs_censored": 41,
+        "composite_pfs_events_including_death": 220,
+        "death_without_progression_censored_for_primary": 2,
+        "documented_progression_events": 218,
+        "n": 261,
+        "other_censored": 41
+      }
+    },
+    "death_without_progression": 2,
+    "documented_progression_events": 375,
+    "landmark_n": 531,
+    "note": "same population sensitivity analysis under earlier database cutoff, not an independent external validation cohort",
+    "other_censored": 154
+  },
+  "separate_auxiliary_endpoints_not_used_as_primary_target": {
+    "composite_PFS_including_death_20240330": {
+      "composite_pfs_censored": 154,
+      "composite_pfs_events_including_death": 377,
+      "death_without_progression_censored_for_primary": 2,
+      "documented_progression_events": 375,
+      "n": 531,
+      "other_censored": 154
+    },
+    "composite_PFS_including_death_20250530": {
+      "composite_pfs_censored": 129,
+      "composite_pfs_events_including_death": 402,
+      "death_without_progression_censored_for_primary": 3,
+      "documented_progression_events": 399,
+      "n": 531,
+      "other_censored": 129
+    },
+    "overall_survival_20240330": {
+      "censored": 440,
+      "death_events": 142,
+      "landmark_n": 582
+    },
+    "overall_survival_20250530": {
+      "censored": 400,
+      "death_events": 182,
+      "landmark_n": 582
+    }
+  },
+  "site_and_censoring_diagnostics": {
+    "landmark_sites": 39,
+    "randomized_sites": 40,
+    "site_patient_counts_landmark": {
+      "max": 53,
+      "median": 11.0,
+      "min": 1
+    },
+    "sites_with_at_least_five_documented_progressions": 30,
+    "sites_with_at_least_one_documented_progression": 37
+  },
+  "starting_checkpoint": "50fa687934c8d3f3f1b021e69ff56a07c123691b"
+}
