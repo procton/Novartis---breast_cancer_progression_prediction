@@ -1,0 +1,228 @@
+{
+  "acquisition": {
+    "acquisition_date": "2026-12-26",
+    "acquisition_requires_additional_agreement": false,
+    "doi_versioned": "10.6084/m9.figshare.13365521.v1",
+    "download_url": "https://ndownloader.figshare.com/files/25756271",
+    "file_name": "ctDNA and clinical dataset.xlsx",
+    "integrity_checks": {
+      "is_public_file_name": true,
+      "md5_matches_figshare_metadata": true,
+      "sha256_matches_verified_acquisition": true,
+      "size_bytes_matches": true
+    },
+    "license_evidence": {
+      "article_license_note": "Related publication is CC BY 4.0; open data file metadata license is CC0.",
+      "metadata_source": "Figshare REST API article/version metadata",
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "local_storage_ignored_path": "experiments/local/m12c/e03/ctDNA and clinical dataset.xlsx",
+    "md5": "9c2efba220e4fc4e5d1a1679f13aa256",
+    "outside_tracked_git": true,
+    "restricted_companion_accessed": false,
+    "restricted_companion_name_not_acquired": "CDK series - ctDNA and clinicopathological dataset",
+    "sha256": "43b4a60c2c2f8d17769eabdb81e1d9c3f54d3d283b6f574cd238e8f7228b03d3",
+    "size_bytes": 44532,
+    "source_url": "https://api.figshare.com/v2/articles/13365521",
+    "version": 1
+  },
+  "date": "2026-12-26",
+  "decision": {
+    "blockers": [
+      "PFS Event combines progression or death; no separate documented-progression versus death fields.",
+      "No per-patient treatment start date or Day-99 landmark timing; no calendar/dates to verify landmark eligibility.",
+      "Workbook PFS time units are not documented in the file.",
+      "Only subtype is potentially shared; competition core clinical/longitudinal/toxicity/history variables absent.",
+      "Small single-center cohort (n=45) unsuitable for independent survival training."
+    ],
+    "eligible_for_bounded_feasibility_audit_completed": true,
+    "eligible_for_m12c_external_validation": false,
+    "eligible_for_m12c_training": false,
+    "lifecycle_status": "EXTERNAL_FEASIBILITY_COMPLETE_NOT_COMPATIBLE_FOR_COMPETITION_TRAINING_OR_VALIDATION",
+    "no_outcome_driven_model_selection_or_training": true,
+    "other_external_datasets_remain_blocked_until_independently_cleared": true
+  },
+  "eligibility_assessment": {
+    "acquisition_checks_passed": true,
+    "additional_agreements_accepted": false,
+    "license_permits_commercial_prize_bearing_use_and_derivatives_for_public_file": true,
+    "no_additional_individualized_public_organizer_authorization_required_when_rules_and_license_clearly_permit": true,
+    "provider_or_organizer_contact_performed": false,
+    "published_competition_rules_allow_publicly_available_external_data_subject_to_official_rules": true,
+    "source_level_independence_from_competition_populations": {
+      "basis": "Public single-center prospective investigator-initiated Hospital Clinic Barcelona/SOLTI/IDIBAPS study (Martinez-Saez et al., npj Breast Cancer 2021); no shared sponsor registry/trial provenance identified; individual-level non-overlap cannot be proven without prohibited linkage.",
+      "status": "SOURCE_LEVEL_INDEPENDENT_NO_PATIENT_LINKAGE_PERFORMED"
+    }
+  },
+  "inspected_content_aggregate_only": {
+    "clinical_population": {
+      "censored": 16,
+      "clinical_subject_rows": 45,
+      "event_codes": [
+        0,
+        1
+      ],
+      "event_fraction": 0.6444444444444445,
+      "event_meaning": "Combined PFS event (progression OR death) per publication/workbook convention; no separate progression/death/cause column in workbook.",
+      "events_combined_pfs": 29,
+      "pfs_summary": {
+        "count": 45,
+        "max": 33.65289256198347,
+        "mean": 11.520293847566576,
+        "median": 11.338842975206612,
+        "min": 1.5867768595041323,
+        "numeric_range_consistent_with_months_but_unverified": true,
+        "units_not_documented_in_workbook": true
+      },
+      "pfs_values_count": 45,
+      "subtype_distribution": {
+        "Basal": 1,
+        "Her2": 4,
+        "LumA": 8,
+        "LumB": 10,
+        "NA": 19,
+        "Normal": 3
+      },
+      "unique_clinical_subjects": 45
+    },
+    "ctdna_population": {
+      "clinical_subjects_without_matching_ctdna_key": 1,
+      "column_count": 17,
+      "subject_key_overlap_with_clinical_sheet": 44,
+      "unique_subjects": 45,
+      "variant_rows": 358,
+      "visit_distribution": {
+        "C1": 198,
+        "C2": 160
+      }
+    },
+    "day99_landmark_eligibility": {
+      "approx_count_note": "Illustrative only, assumes undocumented PFS units are months and uses treatment start not Day-99 landmark; not a verified eligible count.",
+      "approx_count_with_pfs_ge_99d_if_months_assumed": 37,
+      "status": "UNVERIFIABLE_NO_TREATMENT_START_OR_DAY_DATES_AND_PFS_UNITS_UNDOCUMENTED",
+      "verified_day99_landmark_patients": 0
+    },
+    "documented_shared_clinical_variables": {
+      "absent_competition_shared_variables": [
+        "age",
+        "ECOG performance status",
+        "stage at diagnosis/baseline",
+        "menopausal status",
+        "histologic grade",
+        "metastatic site pattern",
+        "baseline therapy class count",
+        "ECG/QTc",
+        "QoL",
+        "longitudinal vitals",
+        "prior treatment sequence detail",
+        "toxicity/safety counts",
+        "medical history/concomitant medication slots"
+      ],
+      "ctdna_variables_external_only": true,
+      "masked_identity_mapping_performed": false,
+      "patient_linkage_performed": false,
+      "potential_shared_external_variables": [
+        "Subtype (LumA/LumB/Her2/Basal/Normal/NA; external subtype labels not equivalent to competition masked receptor slots)"
+      ]
+    },
+    "progression_and_death_distinction": {
+      "can_distinguish_documented_progression_from_death": false,
+      "combined_pfs_event_only": true,
+      "note": "PFS Event combines progression or death and cannot be treated as the competition documented-progression endpoint.",
+      "separate_cause_or_censoring_reason_present": false,
+      "separate_death_column_present": false,
+      "separate_progression_column_present": false
+    },
+    "suitability_counts": {
+      "evaluable_for_combined_pfs_feasibility_audit": 45,
+      "verified_day99_landmark_documented_progression_patients": 0,
+      "verified_suitable_for_competition_documented_progression_endpoint_external_validation": 0,
+      "verified_suitable_for_competition_documented_progression_endpoint_training": 0
+    },
+    "treatment_start": {
+      "notes": "Workbook has no treatment start or calendar date column; study design implies CDK4/6 inhibitor + endocrine therapy initiation but per-patient start/landmark timing cannot be established from workbook.",
+      "per_patient_treatment_start_date_present": false
+    },
+    "worksheets": {
+      "Clinical": {
+        "column_count": 4,
+        "headers": [
+          "CDK-subjetc",
+          "PFS",
+          "Event",
+          "Subtype"
+        ],
+        "row_count": 45
+      },
+      "ctDNA": {
+        "column_count": 17,
+        "headers": [
+          "Patient_ID",
+          "Visit_name",
+          "Variant_type",
+          "Indel_type",
+          "Gen",
+          "Chromosome",
+          "Position",
+          "Exon",
+          "Mut_aa",
+          "Mut_nt",
+          "Mut_cdna",
+          "Transcript",
+          "Percentage",
+          "Splice_effect",
+          "Amplification_type",
+          "COSMIC",
+          "dbSNP"
+        ],
+        "row_count": 358
+      }
+    }
+  },
+  "milestone": "M12C",
+  "purpose": "M12C.0 bounded public external dataset feasibility qualification only; no training, outcome-driven selection or external validation scoring performed.",
+  "schema_version": "m12c-external-asset-qualification-v1",
+  "source_id": "E03_FIGSHARE_CDK46_CTDNA",
+  "source_verification": {
+    "all_metadata_checks_passed": true,
+    "article_id": 13365521,
+    "checks": {
+      "article_id_matches": true,
+      "doi_matches": true,
+      "exactly_one_public_file": true,
+      "is_public_true": true,
+      "license_cc0": true,
+      "license_url_matches": true,
+      "no_restricted_file_listed_in_open_record": true,
+      "not_embargoed": true,
+      "public_download_url_matches": true,
+      "public_file_md5_matches": true,
+      "public_file_name": true,
+      "public_file_not_link_only": true,
+      "public_file_size_expected": true,
+      "version_doi_matches": true,
+      "version_matches": true
+    },
+    "doi": "10.6084/m9.figshare.13365521",
+    "embargoed": false,
+    "license": {
+      "name": "CC0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "public": true,
+    "public_file": {
+      "download_url": "https://ndownloader.figshare.com/files/25756271",
+      "file_id": 25756271,
+      "md5": "9c2efba220e4fc4e5d1a1679f13aa256",
+      "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "name": "ctDNA and clinical dataset.xlsx",
+      "size_bytes": 44532
+    },
+    "published_date": "2021-01-12T12:20:06Z",
+    "restricted_companion_file_not_in_public_record": true,
+    "title": "Metadata record for the manuscript: Circulating tumor DNA dynamics using a standardized multi-gene panel in advanced breast cancer treated with CDK4/6 inhibition and endocrine therapy",
+    "version": 1,
+    "version_doi": "10.6084/m9.figshare.13365521.v1"
+  }
+}

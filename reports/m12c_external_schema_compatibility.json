@@ -1,0 +1,137 @@
+{
+  "clinical_sheet_columns": [
+    "CDK-subjetc",
+    "PFS",
+    "Event",
+    "Subtype"
+  ],
+  "compatibility_matrix": [
+    {
+      "compatibility": "INCOMPATIBLE",
+      "competition_concept": "documented progression endpoint (PROGRESS=1) with right censoring",
+      "e03_field": "Event + PFS",
+      "reason": "Event is combined progression OR death; no separation or death/censoring reason; PFS includes death and PFS units undocumented."
+    },
+    {
+      "compatibility": "UNVERIFIABLE",
+      "competition_concept": "Day-99 landmark risk-set entry (PROGRESSDAY>99)",
+      "e03_field": "(no treatment start or calendar date; PFS numeric)",
+      "reason": "No per-patient treatment start; no dates; PFS units not documented; cannot construct Day-99 landmark."
+    },
+    {
+      "compatibility": "INCOMPATIBLE",
+      "competition_concept": "PROGRESSDAY observed/censored follow-up time",
+      "e03_field": "PFS",
+      "reason": "Combined PFS time from treatment start includes death as event; endpoint definition and units differ."
+    },
+    {
+      "compatibility": "PARTIAL_EXTERNAL_LABEL_ONLY",
+      "competition_concept": "masked receptor_status_slot_1..3",
+      "e03_field": "Subtype",
+      "reason": "LumA/LumB/Her2/Basal/Normal/NA published subtype is not the same as masked competition RECSTATUS slot codes; no mapping allowed."
+    },
+    {
+      "compatibility": "NOT_AVAILABLE",
+      "competition_concept": "age_group / menopausal_status / ethnicity",
+      "e03_field": "(absent)",
+      "reason": "No patient-level age/menopausal/ethnicity columns in open workbook."
+    },
+    {
+      "compatibility": "NOT_AVAILABLE",
+      "competition_concept": "stage_initial / stage_baseline / metastatic pattern / histologic grade",
+      "e03_field": "(absent)",
+      "reason": "Only subtype and PFS/Event in Clinical sheet; no stage/metastatic/grade fields."
+    },
+    {
+      "compatibility": "NOT_AVAILABLE",
+      "competition_concept": "ECOG performance status",
+      "e03_field": "(absent)",
+      "reason": "No ECOG column in open workbook; publication baseline table not per-patient data."
+    },
+    {
+      "compatibility": "NOT_AVAILABLE",
+      "competition_concept": "prior treatment sequence / toxicity / medical history / concomitant medication",
+      "e03_field": "(absent)",
+      "reason": "Open workbook has no prior treatment, toxicity, medical history, medication, QoL, ECG or longitudinal vitals columns."
+    },
+    {
+      "compatibility": "EXTERNAL_ONLY_NOT_IN_COMPETITION_SCHEMA",
+      "competition_concept": "ctDNA variants/VAF",
+      "e03_field": "ctDNA sheet (Patient_ID, Visit_name C1/C2, variant fields, Percentage)",
+      "reason": "ctDNA variables have no competition counterpart; 358 variant rows across 45 subjects; not usable as shared features."
+    }
+  ],
+  "conclusion": {
+    "approved_use": "bounded feasibility inspection only (completed)",
+    "prohibited_use": [
+      "predictive training",
+      "outcome-driven model selection",
+      "external validation scoring against competition endpoint",
+      "death-to-progression recoding",
+      "patient linkage",
+      "masked identity mapping"
+    ],
+    "qualification_status": "PUBLIC_AND_CC0_VERIFIED_BUT_ENDPOINT_AND_SCHEMA_INCOMPATIBLE_FOR_COMPETITION_USE",
+    "recommended_next_action": "Close E03 for M12C predictive use; keep all other external datasets blocked pending separate clearance; no external data acquisition/training in M12C."
+  },
+  "ctdna_sheet_columns": [
+    "Patient_ID",
+    "Visit_name",
+    "Variant_type",
+    "Indel_type",
+    "Gen",
+    "Chromosome",
+    "Position",
+    "Exon",
+    "Mut_aa",
+    "Mut_nt",
+    "Mut_cdna",
+    "Transcript",
+    "Percentage",
+    "Splice_effect",
+    "Amplification_type",
+    "COSMIC",
+    "dbSNP"
+  ],
+  "date": "2026-12-26",
+  "endpoint_semantics": {
+    "competition_endpoint": "Observed documented disease progression (PROGRESS=1) with right-censoring at last follow-up; all subjects in Day-99 risk set; higher risk = earlier progression hazard.",
+    "death_recoding_prohibited": true,
+    "e03_endpoint": "Combined progression-free survival event (progression or death) with PFS time; no separate progression/death flags; units undocumented in workbook.",
+    "equivalent": false
+  },
+  "feature_compatibility": {
+    "external_only_variables": [
+      "ctDNA mutation/VAF fields",
+      "PFS",
+      "Event"
+    ],
+    "masked_code_mapping_allowed": false,
+    "not_available_count": 7,
+    "patient_linkage_attempted": false,
+    "potentially_shared_count": 1,
+    "potentially_shared_variables": [
+      "Subtype (external labels; not mapped to masked competition receptor codes)"
+    ]
+  },
+  "landmark_compatibility": {
+    "day99_landmark_constructible": false,
+    "reason": "No per-patient treatment start/date fields; PFS units undocumented; no baseline landmark date."
+  },
+  "milestone": "M12C",
+  "sample_size_and_power": {
+    "censored": 16,
+    "clinical_patients": 45,
+    "combined_pfs_events": 29,
+    "suitable_for_independent_external_validation": false,
+    "suitable_for_training": false,
+    "verified_documented_progression_day99_landmark_patients": 0
+  },
+  "schema_version": "m12c-external-schema-compatibility-v1",
+  "source_file_sha256": "43b4a60c2c2f8d17769eabdb81e1d9c3f54d3d283b6f574cd238e8f7228b03d3",
+  "source_id": "E03_FIGSHARE_CDK46_CTDNA",
+  "workbook_sheets": [
+    "Clinical",
+    "ctDNA"
+  ]
+}
