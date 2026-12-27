@@ -1,0 +1,215 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "checks": {
+    "analytic_gradient_matches_finite_differences": {
+      "detail": {
+        "grad_inf_norm": 0.6958159920234128,
+        "max_abs_diff": 6.661615703507096e-11,
+        "relative": 6.661615703507096e-11
+      },
+      "passed": true
+    },
+    "comparable_pair_conventions": {
+      "detail": {
+        "event_censor_equal_time_included": true,
+        "event_event_tie_excluded": true,
+        "orientation_anchor_event": true
+      },
+      "passed": true
+    },
+    "deterministic_optimization": {
+      "detail": {
+        "coef_max_abs_diff": 0.0
+      },
+      "passed": true
+    },
+    "effective_pair_weights_nonnegative_and_sum_one": {
+      "detail": {
+        "max": 0.0009811175223353487,
+        "min": 0.00016739203213927018,
+        "sum": 1.0
+      },
+      "passed": true
+    },
+    "effective_weight_diagnostic_sanity": {
+      "detail": {
+        "ess": 2025.3775471030226,
+        "gini_uniform_weights": 0.0,
+        "pair_count": 2987
+      },
+      "passed": true
+    },
+    "empty_conditional_stratum_fails_closed": {
+      "detail": {
+        "short_event_event_empty": true,
+        "short_observed_empty": true,
+        "within_stage_empty": true
+      },
+      "passed": true
+    },
+    "event_censor_equal_time_inclusion": {
+      "detail": {
+        "count": 1
+      },
+      "passed": true
+    },
+    "event_event_equal_time_exclusion": {
+      "detail": {
+        "event_event_equal_time_count": 0
+      },
+      "passed": true
+    },
+    "exact_conditional_pair_set_construction": {
+      "detail": {
+        "short": 16,
+        "short_ee": 8,
+        "within": 4
+      },
+      "passed": true
+    },
+    "indexed_risk_difference_and_bincount_gradient_no_pair_by_feature_tensor": {
+      "detail": {
+        "uses_indexed_risk_differences_and_bincount": true
+      },
+      "passed": true
+    },
+    "missing_initial_stage_not_assigned_to_below_iv": {
+      "detail": {
+        "all_unclassified": true,
+        "missing_involved_pair_count": 8
+      },
+      "passed": true
+    },
+    "no_validation_outcome_exposure_in_fit": {
+      "detail": {
+        "validation_arrays_excluded_by_api": true
+      },
+      "passed": true
+    },
+    "numerical_stability_extreme_risk_differences": {
+      "detail": {
+        "grad_inf_norm": 1000.2537842120912,
+        "loss": 6001691.172712674
+      },
+      "passed": true
+    },
+    "objective_convexity": {
+      "detail": {
+        "convexity_slack_max": -1.0324442983329867,
+        "directional_second_derivatives": [
+          23.702908569234182,
+          26.92809055737655
+        ]
+      },
+      "passed": true
+    },
+    "overlapping_conditional_stratum_contributions": {
+      "detail": {
+        "expected": 0.0009811175223353487,
+        "observed_weight": 0.0009811175223353487,
+        "overlap_pair_count": 200
+      },
+      "passed": true
+    },
+    "pair_weight_gradient_equivalence": {
+      "detail": {
+        "grad_inf_diff": 5.551115123125783e-17,
+        "loss_diff": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    "r0_synthetic_parity_with_authoritative_component_c": {
+      "detail": {
+        "accepted_iterations": 7,
+        "coef_equal": true,
+        "coef_max_abs_diff": 0.0
+      },
+      "passed": true
+    },
+    "row_order_invariance_training_and_prediction": {
+      "detail": {
+        "coef_max_abs_diff": 4.163336342344337e-17,
+        "prediction_max_abs_diff": 1.1102230246251565e-16
+      },
+      "passed": true
+    },
+    "short_gap_boundary_365_included_366_excluded": {
+      "detail": {
+        "gap365_short_count": 0,
+        "gap366_short_count": 0
+      },
+      "passed": true
+    },
+    "short_gap_boundary_exact_365_366": {
+      "detail": {
+        "boundary_pairs": [
+          [
+            0,
+            1,
+            365.0,
+            true
+          ],
+          [
+            0,
+            2,
+            366.0,
+            false
+          ],
+          [
+            1,
+            2,
+            1.0,
+            true
+          ]
+        ]
+      },
+      "passed": true
+    },
+    "training_partition_isolation_api_has_no_validation_arguments": {
+      "detail": {
+        "forbidden_parameters": [],
+        "parameters": [
+          "X",
+          "targets",
+          "stage_classes",
+          "ranker_id",
+          "weights",
+          "l2",
+          "max_iter"
+        ]
+      },
+      "passed": true
+    },
+    "weighted_loss_equals_pair_weight_form_and_regularizer_once": {
+      "detail": {
+        "l2": 1.0,
+        "loss_components": 1.1424187939939128,
+        "loss_pair_weights": 1.1424187939939126
+      },
+      "passed": true
+    },
+    "weighted_objective_and_pair_weight_gradient_agree": {
+      "detail": {
+        "note": "General weighted objective and accepted baseline share exact softplus/L2 definitions."
+      },
+      "passed": true
+    }
+  },
+  "milestone": "M20",
+  "real_development_outer_fold_parity": {
+    "all_ab_parity_passed": true,
+    "all_e0_k03_parity_passed": true,
+    "all_passed": true,
+    "all_r0_component_c_parity_passed": true,
+    "folds": 15,
+    "max_e0_clean_diff_vs_accepted_k03": 0.0,
+    "max_e0_scenario_diff_vs_accepted_k03": 0.0,
+    "max_r0_clean_raw_diff_vs_m7": 0.0,
+    "max_r0_scenario_normalized_diff_vs_m12c_component_c": 0.0,
+    "max_r0_training_reference_diff_vs_m7": 0.0,
+    "tolerance": 1e-09
+  },
+  "schema_version": "m20-objective-verification-v1",
+  "synthetic_fixture_only": true
+}

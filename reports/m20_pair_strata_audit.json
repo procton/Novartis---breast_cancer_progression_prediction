@@ -1,0 +1,790 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "comparison_definitions": {
+    "aggregate_diagnostic_concordance_within_stratum": "sum over 15 folds of concordance units / sum over 15 folds of eligible pair instances",
+    "overlap_warning": "Only listed disjoint partitions reconstruct overall totals; overlapping categories must not be summed.",
+    "pair_count_weighted_within_fold_sensitivity": "sum_fold(pair_count_fold * C_fold) / sum_fold(pair_count_fold); equals aggregate pair-instance weighted concordance",
+    "primary_metric": "mean over repeats of per-repeat mean outer-fold C-index",
+    "weights_semantics": "pair score 1 concordant, 0.5 tied, 0 discordant"
+  },
+  "config_sha256": "bf5e8dfdad5ee267173945eeb4bb5015c8349021c2bd4cdcaa892015327573fc",
+  "disjoint_partition_reconciliation": {
+    "partitions": {
+      "event_status": {
+        "members": [
+          "event_event",
+          "event_censor"
+        ],
+        "pair_counts": {
+          "event_censor": 104778,
+          "event_event": 78758
+        },
+        "reconstructs_total_pair_instances": true,
+        "sum_pair_counts": 183536
+      },
+      "event_status_x_observed_gap": {
+        "members": [
+          "event_event__gap_0_180",
+          "event_event__gap_181_365",
+          "event_event__gap_366_730",
+          "event_event__gap_gt_730",
+          "event_censor__gap_0_180",
+          "event_censor__gap_181_365",
+          "event_censor__gap_366_730",
+          "event_censor__gap_gt_730"
+        ],
+        "pair_counts": {
+          "event_censor__gap_0_180": 9945,
+          "event_censor__gap_181_365": 9622,
+          "event_censor__gap_366_730": 19278,
+          "event_censor__gap_gt_730": 65933,
+          "event_event__gap_0_180": 20117,
+          "event_event__gap_181_365": 17005,
+          "event_event__gap_366_730": 23257,
+          "event_event__gap_gt_730": 18379
+        },
+        "reconstructs_total_pair_instances": true,
+        "sum_pair_counts": 183536
+      },
+      "initial_stage": {
+        "members": [
+          "within_initial_stage_iv",
+          "within_initial_stage_below_iv",
+          "cross_initial_stage_supported",
+          "initial_stage_unclassified"
+        ],
+        "pair_counts": {
+          "cross_initial_stage_supported": 77541,
+          "initial_stage_unclassified": 16756,
+          "within_initial_stage_below_iv": 67011,
+          "within_initial_stage_iv": 22228
+        },
+        "reconstructs_total_pair_instances": true,
+        "sum_pair_counts": 183536
+      },
+      "observed_gap": {
+        "members": [
+          "gap_0_180",
+          "gap_181_365",
+          "gap_366_730",
+          "gap_gt_730"
+        ],
+        "pair_counts": {
+          "gap_0_180": 30062,
+          "gap_181_365": 26627,
+          "gap_366_730": 42535,
+          "gap_gt_730": 84312
+        },
+        "reconstructs_total_pair_instances": true,
+        "sum_pair_counts": 183536
+      },
+      "stage_class_x_observed_gap": {
+        "members": [
+          "within_initial_stage_iv__gap_0_180",
+          "within_initial_stage_iv__gap_181_365",
+          "within_initial_stage_iv__gap_366_730",
+          "within_initial_stage_iv__gap_gt_730",
+          "within_initial_stage_below_iv__gap_0_180",
+          "within_initial_stage_below_iv__gap_181_365",
+          "within_initial_stage_below_iv__gap_366_730",
+          "within_initial_stage_below_iv__gap_gt_730",
+          "cross_initial_stage_supported__gap_0_180",
+          "cross_initial_stage_supported__gap_181_365",
+          "cross_initial_stage_supported__gap_366_730",
+          "cross_initial_stage_supported__gap_gt_730",
+          "initial_stage_unclassified__gap_0_180",
+          "initial_stage_unclassified__gap_181_365",
+          "initial_stage_unclassified__gap_366_730",
+          "initial_stage_unclassified__gap_gt_730"
+        ],
+        "pair_counts": {
+          "cross_initial_stage_supported__gap_0_180": 12739,
+          "cross_initial_stage_supported__gap_181_365": 11337,
+          "cross_initial_stage_supported__gap_366_730": 18316,
+          "cross_initial_stage_supported__gap_gt_730": 35149,
+          "initial_stage_unclassified__gap_0_180": 2109,
+          "initial_stage_unclassified__gap_181_365": 2091,
+          "initial_stage_unclassified__gap_366_730": 3679,
+          "initial_stage_unclassified__gap_gt_730": 8877,
+          "within_initial_stage_below_iv__gap_0_180": 11825,
+          "within_initial_stage_below_iv__gap_181_365": 10050,
+          "within_initial_stage_below_iv__gap_366_730": 15159,
+          "within_initial_stage_below_iv__gap_gt_730": 29977,
+          "within_initial_stage_iv__gap_0_180": 3389,
+          "within_initial_stage_iv__gap_181_365": 3149,
+          "within_initial_stage_iv__gap_366_730": 5381,
+          "within_initial_stage_iv__gap_gt_730": 10309
+        },
+        "reconstructs_total_pair_instances": true,
+        "sum_pair_counts": 183536
+      }
+    },
+    "per_model_all_vs_partition": {
+      "REF_K03": {
+        "event_status": {
+          "all_units": 119310.0,
+          "concordance_reconstructs_all_within_1e-12": true,
+          "pair_count_reconstructs_all": true,
+          "units_abs_diff": 0.0,
+          "units_sum": 119310.0
+        },
+        "event_status_x_observed_gap": {
+          "all_units": 119310.0,
+          "concordance_reconstructs_all_within_1e-12": true,
+          "pair_count_reconstructs_all": true,
+          "units_abs_diff": 0.0,
+          "units_sum": 119310.0
+        },
+        "initial_stage": {
+          "all_units": 119310.0,
+          "concordance_reconstructs_all_within_1e-12": true,
+          "pair_count_reconstructs_all": true,
+          "units_abs_diff": 0.0,
+          "units_sum": 119310.0
+        },
+        "observed_gap": {
+          "all_units": 119310.0,
+          "concordance_reconstructs_all_within_1e-12": true,
+          "pair_count_reconstructs_all": true,
+          "units_abs_diff": 0.0,
+          "units_sum": 119310.0
+        },
+        "stage_class_x_observed_gap": {
+          "all_units": 119310.0,
+          "concordance_reconstructs_all_within_1e-12": true,
+          "pair_count_reconstructs_all": true,
+          "units_abs_diff": 0.0,
+          "units_sum": 119310.0
+        }
+      }
+    },
+    "total_pair_instances_15fold": 183536
+  },
+  "milestone": "M20",
+  "reconstructed_expected_pair_counts": {
+    "concordance_units_total": 119310.0,
+    "cross_initial_stage_supported_pairs": 77541,
+    "event_censor_pair_instances": 104778,
+    "event_event_pair_instances": 78758,
+    "initial_stage_both_endpoints_missing_pairs": 371,
+    "initial_stage_one_endpoint_missing_pairs": 16385,
+    "initial_stage_unclassified_pairs": 16756,
+    "pair_instances_15fold_total": 183536,
+    "prediction_tied_pairs": 48,
+    "within_initial_stage_below_iv_pairs": 67011,
+    "within_initial_stage_iv_pairs": 22228
+  },
+  "reference_k03_pair_audit": {
+    "categories": {
+      "all": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6500632028593846,
+        "concordance_units": 119310.0,
+        "eligible_pair_count_15fold_instances": 183536,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 194.6,
+        "mean_within_fold_concordance_for_stratum": 0.649927529242129,
+        "prediction_tied_pair_fraction": 0.0002615290733153169,
+        "prediction_tied_pairs": 48,
+        "unique_contributing_development_patients_any_repeat": 974
+      },
+      "cross_initial_stage_supported": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6416025070607807,
+        "concordance_units": 49750.5,
+        "eligible_pair_count_15fold_instances": 77541,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 184.26666666666668,
+        "mean_within_fold_concordance_for_stratum": 0.6416171476056427,
+        "prediction_tied_pair_fraction": 0.0001676532415109426,
+        "prediction_tied_pairs": 13,
+        "unique_contributing_development_patients_any_repeat": 925
+      },
+      "cross_initial_stage_supported__gap_0_180": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5527906429076066,
+        "concordance_units": 7042.0,
+        "eligible_pair_count_15fold_instances": 12739,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 165.2,
+        "mean_within_fold_concordance_for_stratum": 0.5525031941161127,
+        "prediction_tied_pair_fraction": 0.0,
+        "prediction_tied_pairs": 0,
+        "unique_contributing_development_patients_any_repeat": 875
+      },
+      "cross_initial_stage_supported__gap_181_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5909411660933227,
+        "concordance_units": 6699.5,
+        "eligible_pair_count_15fold_instances": 11337,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 159.46666666666667,
+        "mean_within_fold_concordance_for_stratum": 0.5909862155889265,
+        "prediction_tied_pair_fraction": 8.820675663755844e-05,
+        "prediction_tied_pairs": 1,
+        "unique_contributing_development_patients_any_repeat": 838
+      },
+      "cross_initial_stage_supported__gap_366_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6285215112469972,
+        "concordance_units": 11512.0,
+        "eligible_pair_count_15fold_instances": 18316,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 164.86666666666667,
+        "mean_within_fold_concordance_for_stratum": 0.6286466745695714,
+        "prediction_tied_pair_fraction": 0.00032758244158113123,
+        "prediction_tied_pairs": 6,
+        "unique_contributing_development_patients_any_repeat": 833
+      },
+      "cross_initial_stage_supported__gap_gt_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6969472815727332,
+        "concordance_units": 24497.0,
+        "eligible_pair_count_15fold_instances": 35149,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 155.0,
+        "mean_within_fold_concordance_for_stratum": 0.6966984814002534,
+        "prediction_tied_pair_fraction": 0.00017070186918546757,
+        "prediction_tied_pairs": 6,
+        "unique_contributing_development_patients_any_repeat": 776
+      },
+      "event_censor": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6835881578193895,
+        "concordance_units": 71625.0,
+        "eligible_pair_count_15fold_instances": 104778,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 194.6,
+        "mean_within_fold_concordance_for_stratum": 0.6836384079364514,
+        "prediction_tied_pair_fraction": 0.00020996774131974268,
+        "prediction_tied_pairs": 22,
+        "unique_contributing_development_patients_any_repeat": 974
+      },
+      "event_censor__gap_0_180": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6318250377073906,
+        "concordance_units": 6283.5,
+        "eligible_pair_count_15fold_instances": 9945,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 181.8,
+        "mean_within_fold_concordance_for_stratum": 0.6317530511929569,
+        "prediction_tied_pair_fraction": 0.00030165912518853697,
+        "prediction_tied_pairs": 3,
+        "unique_contributing_development_patients_any_repeat": 941
+      },
+      "event_censor__gap_181_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6245583038869258,
+        "concordance_units": 6009.5,
+        "eligible_pair_count_15fold_instances": 9622,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 174.66666666666666,
+        "mean_within_fold_concordance_for_stratum": 0.6234271616650372,
+        "prediction_tied_pair_fraction": 0.00010392849719393057,
+        "prediction_tied_pairs": 1,
+        "unique_contributing_development_patients_any_repeat": 895
+      },
+      "event_censor__gap_366_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6365286855482933,
+        "concordance_units": 12271.0,
+        "eligible_pair_count_15fold_instances": 19278,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 175.53333333333333,
+        "mean_within_fold_concordance_for_stratum": 0.6377467049885973,
+        "prediction_tied_pair_fraction": 0.0003112356053532524,
+        "prediction_tied_pairs": 6,
+        "unique_contributing_development_patients_any_repeat": 880
+      },
+      "event_censor__gap_gt_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.7137700392823018,
+        "concordance_units": 47061.0,
+        "eligible_pair_count_15fold_instances": 65933,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 161.33333333333334,
+        "mean_within_fold_concordance_for_stratum": 0.7138041276629093,
+        "prediction_tied_pair_fraction": 0.0001820029423809018,
+        "prediction_tied_pairs": 12,
+        "unique_contributing_development_patients_any_repeat": 811
+      },
+      "event_censor_equal_time": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6,
+        "concordance_units": 42.0,
+        "eligible_pair_count_15fold_instances": 70,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 8.866666666666667,
+        "mean_within_fold_concordance_for_stratum": 0.6307936507936508,
+        "prediction_tied_pair_fraction": 0.0,
+        "prediction_tied_pairs": 0,
+        "unique_contributing_development_patients_any_repeat": 115
+      },
+      "event_event": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6054623022423119,
+        "concordance_units": 47685.0,
+        "eligible_pair_count_15fold_instances": 78758,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 103.0,
+        "mean_within_fold_concordance_for_stratum": 0.6050844113186656,
+        "prediction_tied_pair_fraction": 0.0003301251936311232,
+        "prediction_tied_pairs": 26,
+        "unique_contributing_development_patients_any_repeat": 515
+      },
+      "event_event__gap_0_180": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5232887607496147,
+        "concordance_units": 10527.0,
+        "eligible_pair_count_15fold_instances": 20117,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 102.86666666666666,
+        "mean_within_fold_concordance_for_stratum": 0.5229515776012742,
+        "prediction_tied_pair_fraction": 0.0003976736093850972,
+        "prediction_tied_pairs": 8,
+        "unique_contributing_development_patients_any_repeat": 515
+      },
+      "event_event__gap_181_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5825639517788885,
+        "concordance_units": 9906.5,
+        "eligible_pair_count_15fold_instances": 17005,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 102.66666666666667,
+        "mean_within_fold_concordance_for_stratum": 0.582378286940871,
+        "prediction_tied_pair_fraction": 0.00029403116730373417,
+        "prediction_tied_pairs": 5,
+        "unique_contributing_development_patients_any_repeat": 515
+      },
+      "event_event__gap_366_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6311648105946597,
+        "concordance_units": 14679.0,
+        "eligible_pair_count_15fold_instances": 23257,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 103.0,
+        "mean_within_fold_concordance_for_stratum": 0.630603291523805,
+        "prediction_tied_pair_fraction": 0.00034398245689469835,
+        "prediction_tied_pairs": 8,
+        "unique_contributing_development_patients_any_repeat": 515
+      },
+      "event_event__gap_gt_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6840687741444039,
+        "concordance_units": 12572.5,
+        "eligible_pair_count_15fold_instances": 18379,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 103.0,
+        "mean_within_fold_concordance_for_stratum": 0.6837009217654612,
+        "prediction_tied_pair_fraction": 0.00027204962185102565,
+        "prediction_tied_pairs": 5,
+        "unique_contributing_development_patients_any_repeat": 515
+      },
+      "gap_0_180": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5591943317144568,
+        "concordance_units": 16810.5,
+        "eligible_pair_count_15fold_instances": 30062,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 182.6,
+        "mean_within_fold_concordance_for_stratum": 0.5591084138204044,
+        "prediction_tied_pair_fraction": 0.00036591045173308496,
+        "prediction_tied_pairs": 11,
+        "unique_contributing_development_patients_any_repeat": 941
+      },
+      "gap_181_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5977391369662373,
+        "concordance_units": 15916.0,
+        "eligible_pair_count_15fold_instances": 26627,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 175.2,
+        "mean_within_fold_concordance_for_stratum": 0.5975308431986924,
+        "prediction_tied_pair_fraction": 0.00022533518608930785,
+        "prediction_tied_pairs": 6,
+        "unique_contributing_development_patients_any_repeat": 895
+      },
+      "gap_366_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6335958622311038,
+        "concordance_units": 26950.0,
+        "eligible_pair_count_15fold_instances": 42535,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 175.66666666666666,
+        "mean_within_fold_concordance_for_stratum": 0.6337270678302706,
+        "prediction_tied_pair_fraction": 0.00032914070765252144,
+        "prediction_tied_pairs": 14,
+        "unique_contributing_development_patients_any_repeat": 880
+      },
+      "gap_gt_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.7072955213967169,
+        "concordance_units": 59633.5,
+        "eligible_pair_count_15fold_instances": 84312,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 163.73333333333332,
+        "mean_within_fold_concordance_for_stratum": 0.7071958812809994,
+        "prediction_tied_pair_fraction": 0.0002016320333997533,
+        "prediction_tied_pairs": 17,
+        "unique_contributing_development_patients_any_repeat": 819
+      },
+      "initial_stage_unclassified": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6932740510861781,
+        "concordance_units": 11616.5,
+        "eligible_pair_count_15fold_instances": 16756,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 180.13333333333333,
+        "mean_within_fold_concordance_for_stratum": 0.6999223300850095,
+        "prediction_tied_pair_fraction": 0.00017904034375746002,
+        "prediction_tied_pairs": 3,
+        "unique_contributing_development_patients_any_repeat": 938
+      },
+      "initial_stage_unclassified__gap_0_180": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5874822190611664,
+        "concordance_units": 1239.0,
+        "eligible_pair_count_15fold_instances": 2109,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 98.66666666666667,
+        "mean_within_fold_concordance_for_stratum": 0.5941856481944624,
+        "prediction_tied_pair_fraction": 0.000948316737790422,
+        "prediction_tied_pairs": 2,
+        "unique_contributing_development_patients_any_repeat": 701
+      },
+      "initial_stage_unclassified__gap_181_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6389287422285987,
+        "concordance_units": 1336.0,
+        "eligible_pair_count_15fold_instances": 2091,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 96.33333333333333,
+        "mean_within_fold_concordance_for_stratum": 0.6528038305628644,
+        "prediction_tied_pair_fraction": 0.0,
+        "prediction_tied_pairs": 0,
+        "unique_contributing_development_patients_any_repeat": 697
+      },
+      "initial_stage_unclassified__gap_366_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6779016036966568,
+        "concordance_units": 2494.0,
+        "eligible_pair_count_15fold_instances": 3679,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 120.6,
+        "mean_within_fold_concordance_for_stratum": 0.6801724166242479,
+        "prediction_tied_pair_fraction": 0.0,
+        "prediction_tied_pairs": 0,
+        "unique_contributing_development_patients_any_repeat": 781
+      },
+      "initial_stage_unclassified__gap_gt_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.7375802636025685,
+        "concordance_units": 6547.5,
+        "eligible_pair_count_15fold_instances": 8877,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 156.86666666666667,
+        "mean_within_fold_concordance_for_stratum": 0.7453012775910648,
+        "prediction_tied_pair_fraction": 0.00011265067027148812,
+        "prediction_tied_pairs": 1,
+        "unique_contributing_development_patients_any_repeat": 813
+      },
+      "observed_gap_le_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5772989468856392,
+        "concordance_units": 32726.5,
+        "eligible_pair_count_15fold_instances": 56689,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 189.8,
+        "mean_within_fold_concordance_for_stratum": 0.5771344357397749,
+        "prediction_tied_pair_fraction": 0.00029988181128614015,
+        "prediction_tied_pairs": 17,
+        "unique_contributing_development_patients_any_repeat": 962
+      },
+      "short_event_event_le_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5504417865416734,
+        "concordance_units": 20433.5,
+        "eligible_pair_count_15fold_instances": 37122,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 103.0,
+        "mean_within_fold_concordance_for_stratum": 0.5502123378086167,
+        "prediction_tied_pair_fraction": 0.00035019664888745217,
+        "prediction_tied_pairs": 13,
+        "unique_contributing_development_patients_any_repeat": 515
+      },
+      "within_initial_stage_below_iv": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6658682902807002,
+        "concordance_units": 44620.5,
+        "eligible_pair_count_15fold_instances": 67011,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 114.8,
+        "mean_within_fold_concordance_for_stratum": 0.6656382611654882,
+        "prediction_tied_pair_fraction": 0.0003730730775544314,
+        "prediction_tied_pairs": 25,
+        "unique_contributing_development_patients_any_repeat": 574
+      },
+      "within_initial_stage_below_iv__gap_0_180": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5671035940803383,
+        "concordance_units": 6706.0,
+        "eligible_pair_count_15fold_instances": 11825,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 104.33333333333333,
+        "mean_within_fold_concordance_for_stratum": 0.5689086461496375,
+        "prediction_tied_pair_fraction": 0.000507399577167019,
+        "prediction_tied_pairs": 6,
+        "unique_contributing_development_patients_any_repeat": 545
+      },
+      "within_initial_stage_below_iv__gap_181_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6118407960199005,
+        "concordance_units": 6149.0,
+        "eligible_pair_count_15fold_instances": 10050,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 101.2,
+        "mean_within_fold_concordance_for_stratum": 0.6121992353317104,
+        "prediction_tied_pair_fraction": 0.0003980099502487562,
+        "prediction_tied_pairs": 4,
+        "unique_contributing_development_patients_any_repeat": 524
+      },
+      "within_initial_stage_below_iv__gap_366_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6484266772214526,
+        "concordance_units": 9829.5,
+        "eligible_pair_count_15fold_instances": 15159,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 103.26666666666667,
+        "mean_within_fold_concordance_for_stratum": 0.6485914146701472,
+        "prediction_tied_pair_fraction": 0.00046177188468896367,
+        "prediction_tied_pairs": 7,
+        "unique_contributing_development_patients_any_repeat": 521
+      },
+      "within_initial_stage_below_iv__gap_gt_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.731761016779531,
+        "concordance_units": 21936.0,
+        "eligible_pair_count_15fold_instances": 29977,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 97.6,
+        "mean_within_fold_concordance_for_stratum": 0.7309740957483659,
+        "prediction_tied_pair_fraction": 0.00026687126797211196,
+        "prediction_tied_pairs": 8,
+        "unique_contributing_development_patients_any_repeat": 488
+      },
+      "within_initial_stage_iv": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5993566672665107,
+        "concordance_units": 13322.5,
+        "eligible_pair_count_15fold_instances": 22228,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 69.33333333333333,
+        "mean_within_fold_concordance_for_stratum": 0.6011326809092413,
+        "prediction_tied_pair_fraction": 0.000314918121288465,
+        "prediction_tied_pairs": 7,
+        "unique_contributing_development_patients_any_repeat": 350
+      },
+      "within_initial_stage_iv__gap_0_180": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5380643257598111,
+        "concordance_units": 1823.5,
+        "eligible_pair_count_15fold_instances": 3389,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 60.2,
+        "mean_within_fold_concordance_for_stratum": 0.5421511467942199,
+        "prediction_tied_pair_fraction": 0.0008852168781351431,
+        "prediction_tied_pairs": 3,
+        "unique_contributing_development_patients_any_repeat": 327
+      },
+      "within_initial_stage_iv__gap_181_365": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5498570974912671,
+        "concordance_units": 1731.5,
+        "eligible_pair_count_15fold_instances": 3149,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 58.53333333333333,
+        "mean_within_fold_concordance_for_stratum": 0.5519716474494004,
+        "prediction_tied_pair_fraction": 0.00031756113051762465,
+        "prediction_tied_pairs": 1,
+        "unique_contributing_development_patients_any_repeat": 313
+      },
+      "within_initial_stage_iv__gap_366_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.5787957628693552,
+        "concordance_units": 3114.5,
+        "eligible_pair_count_15fold_instances": 5381,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 61.333333333333336,
+        "mean_within_fold_concordance_for_stratum": 0.5799643732979428,
+        "prediction_tied_pair_fraction": 0.00018583906337112061,
+        "prediction_tied_pairs": 1,
+        "unique_contributing_development_patients_any_repeat": 311
+      },
+      "within_initial_stage_iv__gap_gt_730": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.6453584246774663,
+        "concordance_units": 6653.0,
+        "eligible_pair_count_15fold_instances": 10309,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 57.4,
+        "mean_within_fold_concordance_for_stratum": 0.6473997499461029,
+        "prediction_tied_pair_fraction": 0.00019400523814142983,
+        "prediction_tied_pairs": 2,
+        "unique_contributing_development_patients_any_repeat": 288
+      },
+      "within_initial_stage_supported": {
+        "aggregate_15fold_pair_instance_weighted_concordance": 0.649301314447719,
+        "concordance_units": 57943.0,
+        "eligible_pair_count_15fold_instances": 89239,
+        "fold_count_with_positive_stratum_pairs": 15,
+        "mean_unique_contributing_patients_per_fold": 184.13333333333333,
+        "mean_within_fold_concordance_for_stratum": 0.6489304139794926,
+        "prediction_tied_pair_fraction": 0.0003585876130391421,
+        "prediction_tied_pairs": 32,
+        "unique_contributing_development_patients_any_repeat": 924
+      }
+    },
+    "fold_weighted_concordance_reconstructed": 0.6500632028593846,
+    "per_fold_rows": [
+      {
+        "c_index": 0.6370961463604515,
+        "comparable_pairs": 12845,
+        "concordant_units": 8183.5,
+        "outer_fold": 0,
+        "prediction_tied_pairs": 1,
+        "repeat_seed": 2027
+      },
+      {
+        "c_index": 0.664902641997253,
+        "comparable_pairs": 12377,
+        "concordant_units": 8229.5,
+        "outer_fold": 1,
+        "prediction_tied_pairs": 3,
+        "repeat_seed": 2027
+      },
+      {
+        "c_index": 0.6762345934320456,
+        "comparable_pairs": 12089,
+        "concordant_units": 8175.0,
+        "outer_fold": 2,
+        "prediction_tied_pairs": 2,
+        "repeat_seed": 2027
+      },
+      {
+        "c_index": 0.6794024104452628,
+        "comparable_pairs": 11948,
+        "concordant_units": 8117.5,
+        "outer_fold": 3,
+        "prediction_tied_pairs": 5,
+        "repeat_seed": 2027
+      },
+      {
+        "c_index": 0.6249265138154027,
+        "comparable_pairs": 11907,
+        "concordant_units": 7441.0,
+        "outer_fold": 4,
+        "prediction_tied_pairs": 4,
+        "repeat_seed": 2027
+      },
+      {
+        "c_index": 0.6460830562214832,
+        "comparable_pairs": 12931,
+        "concordant_units": 8354.5,
+        "outer_fold": 0,
+        "prediction_tied_pairs": 5,
+        "repeat_seed": 2028
+      },
+      {
+        "c_index": 0.6737873433986509,
+        "comparable_pairs": 12452,
+        "concordant_units": 8390.0,
+        "outer_fold": 1,
+        "prediction_tied_pairs": 2,
+        "repeat_seed": 2028
+      },
+      {
+        "c_index": 0.6284617269830897,
+        "comparable_pairs": 12241,
+        "concordant_units": 7693.0,
+        "outer_fold": 2,
+        "prediction_tied_pairs": 2,
+        "repeat_seed": 2028
+      },
+      {
+        "c_index": 0.652192386131883,
+        "comparable_pairs": 11768,
+        "concordant_units": 7675.0,
+        "outer_fold": 3,
+        "prediction_tied_pairs": 2,
+        "repeat_seed": 2028
+      },
+      {
+        "c_index": 0.6540188024053527,
+        "comparable_pairs": 11807,
+        "concordant_units": 7722.0,
+        "outer_fold": 4,
+        "prediction_tied_pairs": 2,
+        "repeat_seed": 2028
+      },
+      {
+        "c_index": 0.6798269545560839,
+        "comparable_pairs": 12829,
+        "concordant_units": 8721.5,
+        "outer_fold": 0,
+        "prediction_tied_pairs": 3,
+        "repeat_seed": 2029
+      },
+      {
+        "c_index": 0.6515675241157556,
+        "comparable_pairs": 12440,
+        "concordant_units": 8105.5,
+        "outer_fold": 1,
+        "prediction_tied_pairs": 1,
+        "repeat_seed": 2029
+      },
+      {
+        "c_index": 0.6232310838445808,
+        "comparable_pairs": 12225,
+        "concordant_units": 7619.0,
+        "outer_fold": 2,
+        "prediction_tied_pairs": 4,
+        "repeat_seed": 2029
+      },
+      {
+        "c_index": 0.6313494751100576,
+        "comparable_pairs": 11812,
+        "concordant_units": 7457.5,
+        "outer_fold": 3,
+        "prediction_tied_pairs": 5,
+        "repeat_seed": 2029
+      },
+      {
+        "c_index": 0.6258322798145807,
+        "comparable_pairs": 11865,
+        "concordant_units": 7425.5,
+        "outer_fold": 4,
+        "prediction_tied_pairs": 7,
+        "repeat_seed": 2029
+      }
+    ],
+    "reconciliation": {
+      "concordance_units_total": 119310.0,
+      "count_checks": {
+        "both_missing_stage_equals_expected": true,
+        "cross_stage_supported_equals_expected": true,
+        "event_censor_equals_expected": true,
+        "event_event_equals_expected": true,
+        "event_status_partition_sums_to_total": true,
+        "gap_partition_sums_to_total": true,
+        "m19r_cross_group_reconciles_as_supported_cross_plus_one_missing": true,
+        "one_missing_stage_equals_expected": true,
+        "reported_m19r_stage_sum_explained_by_unclassified_pairs": true,
+        "stage_partition_sums_to_total": true,
+        "stage_unclassified_equals_expected": true,
+        "total_equals_expected": true,
+        "within_below_iv_equals_expected": true,
+        "within_iv_equals_expected": true
+      },
+      "disjoint_units_reconstruct_overall_for_k03": true,
+      "event_censor_equal_time_pair_instances": 70,
+      "event_censor_pair_instances": 104778,
+      "event_event_pair_instances": 78758,
+      "half_credit_tied_prediction_equivalent_pairs": 24.0,
+      "initial_stage_disjoint_counts": {
+        "cross_initial_stage_supported": 77541,
+        "initial_stage_unclassified": 16756,
+        "within_initial_stage_below_iv": 67011,
+        "within_initial_stage_iv": 22228
+      },
+      "initial_stage_reconciliation": "M19R displayed initial-stage groups within-IV, within-below-IV, and cross-group totals 22228, 67011, 93926 summing to 183165 (371 short of 183536). The M19R cross-group total 93926 equals supported cross-group pairs 77541 plus 16385 pairs with exactly one missing/unclassified stage; the omitted 371 were missing-missing pairs. M20 separates supported cross (77541) from total unclassified (16756 = 16385 + 371); no missing stage is assigned to below-IV.",
+      "initial_stage_unclassified_breakdown": {
+        "both_endpoints_missing_stage": 371,
+        "one_endpoint_missing_stage": 16385,
+        "sum": 16756
+      },
+      "initial_stage_unclassified_pair_instances": 16756,
+      "mean_outer_fold_c_primary": 0.6499275292421289,
+      "observed_gap_bin_counts": {
+        "gap_0_180": 30062,
+        "gap_181_365": 26627,
+        "gap_366_730": 42535,
+        "gap_gt_730": 84312
+      },
+      "pair_weighted_concordance_from_units": 0.6500632028593846,
+      "prediction_tied_pair_fraction": 0.0002615290733153169,
+      "prediction_tied_pairs_total": 48,
+      "primary_minus_pair_weighted_concordance": -0.0001356736172556383,
+      "total_comparable_pair_instances": 183536
+    }
+  },
+  "schema_version": "m20-pair-strata-audit-v1",
+  "scope": {
+    "confirmation_partition_accessed": false,
+    "development_patients": 974,
+    "frozen_outer_folds": 15,
+    "independent_pair_reconstruction": true,
+    "official_metric_reference": "lifelines.utils.concordance_index(PROGRESSDAY, -prediction, PROGRESS); exact oracle pair convention cross-checked"
+  }
+}
