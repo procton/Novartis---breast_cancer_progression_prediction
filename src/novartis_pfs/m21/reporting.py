@@ -14,7 +14,8 @@ from scipy.optimize import linear_sum_assignment
 from scipy.stats import spearmanr
 
 from novartis_pfs.modeling.bootstrap import paired_patient_bootstrap
-from novartis_pfs.validation.metric import fold_registry_concordance
+from novartis_pfs.modeling.m6_models import build_comparable_pairs
+from novartis_pfs.validation.metric import fold_registry_concordance, pairwise_diagnostics
 
 from .categorical import (
     FIELD_NAMES,
@@ -1361,6 +1362,8 @@ def build_main_markdown(context: Any, payloads: Mapping[str, Any], runtime_conte
         "",
         "Exact-invariant scenarios are computed per model from prediction equality, never assumed from scenario labels. Existing 26 stresses do not alter the 19 baseline categorical fields; their representation invariance is explicit. New M21 stresses blank validation-only R/M/T/S source columns with valid missing semantics.",
         "",
+        "Accepted M8C clinical pseudo-domain diagnostics (ten overlapping registry proxy domains) and opposite-axis cross-domain pair behavior are reported descriptively in `m21_clinical_domain_diagnostics.json`; they are not trial populations and are not selection targets.",
+        "",
         "## 9. Decision-rule evaluation",
         "",
         "### 9.1 Mechanism qualification (C04-C10 vs C00 raw standalone)",
@@ -1398,6 +1401,138 @@ def build_main_markdown(context: Any, payloads: Mapping[str, Any], runtime_conte
         "",
     ])
     return "\n".join(lines)
+
+
+def build_clinical_domain_diagnostics(context: Any, collected: Mapping[str, Any]) -> dict[str, Any]:
+    """Descriptive accepted M8C clinical pseudo-domain diagnostics for all 25 models."""
+    dev_ids = list(context.dev_ids)
+    dev_index = {pid: i for i, pid in enumerate(dev_ids)}
+    comparator_map = {}
+    for mid in ALL_MODEL_IDS:
+        if mid in RANKER_ORDER:
+            comparator_map[mid] = None if mid == "C00_CTRL_ORIGINAL" else "C00_CTRL_ORIGINAL"
+        elif mid in TREE_CONTROL_IDS:
+            comparator_map[mid] = None if mid == "TREE0_ORIGINAL" else "TREE0_ORIGINAL"
+        else:
+            comparator_map[mid] = None if mid == "ENS_00" else "ENS_00"
+    within_scores: dict[str, dict[str, dict[tuple[int, int], float]]] = {
+        d: {m: {} for m in ALL_MODEL_IDS} for d in context.domain_names
+    }
+    fold_keys = sorted(context.fold_index)
+    for key in fold_keys:
+        meta = context.fold_index[key]
+        val_ids = list(meta["val_ids"])
+        val_dev_idx = np.asarray([dev_index[p] for p in val_ids], dtype=int)
+        times = np.asarray([context.dev_target_lookup[p][1] for p in val_ids], dtype=float)
+        events = np.asarray([context.dev_target_lookup[p][0] for p in val_ids], dtype=int)
+        for d in context.domain_names:
+            mask = np.asarray(context.domain_masks[d][val_dev_idx], dtype=bool)
+            if int(mask.sum()) == 0:
+                continue
+            for mid in ALL_MODEL_IDS:
+                pred = np.asarray(collected["clean_arrays"][key][mid], dtype=float)
+                diag = pairwise_diagnostics(times[mask], pred[mask], events[mask])
+                if diag.comparable_pairs > 0 and diag.c_index is not None:
+                    within_scores[d][mid][key] = float(diag.c_index)
+    within_out = {}
+    for d in context.domain_names:
+        rec = context.domain_records[d]
+        by_model = {}
+        for mid in ALL_MODEL_IDS:
+            fs = within_scores[d][mid]
+            if not fs:
+                by_model[mid] = {"valid_fold_count": 0, "primary_mean_over_valid_folds": None}
+                continue
+            rep: dict[str, list[float]] = {}
+            for (seed, _fold), value in fs.items():
+                rep.setdefault(str(seed), []).append(float(value))
+            rep_means = {s: float(np.mean(v)) for s, v in sorted(rep.items())}
+            comp = comparator_map[mid]
+            delta = None
+            if comp is not None:
+                common = sorted(set(fs) & set(within_scores[d][comp]))
+                if common:
+                    delta = float(np.mean([fs[k] - within_scores[d][comp][k] for k in common]))
+            by_model[mid] = {
+                "valid_fold_count": len(fs),
+                "primary_mean_over_repeats": float(np.mean(list(rep_means.values()))),
+                "repeat_means": rep_means,
+                "mean_paired_fold_delta_vs_comparator": delta,
+                "fold_scores": {f"{k[0]}:{k[1]}": float(v) for k, v in sorted(fs.items())},
+            }
+        within_out[d] = {
+            "axis_id": context.domain_axis[d],
+            "adequacy_status": rec.get("adequacy_status"),
+            "support": {
+                "n_patients": rec.get("n_patients"),
+                "events": rec.get("events"),
+                "censored": rec.get("censored"),
+                "comparable_pairs": rec.get("comparable_pairs"),
+            },
+            "by_model": by_model,
+        }
+    # Cross-domain opposite-axis pair behavior (descriptive).
+    cross_units = {
+        axis: {m: {"units": 0.0, "pairs": 0} for m in ALL_MODEL_IDS}
+        for axis in context.axis_domains
+    }
+    for key in fold_keys:
+        meta = context.fold_index[key]
+        val_ids = list(meta["val_ids"])
+        val_dev_idx = np.asarray([dev_index[p] for p in val_ids], dtype=int)
+        times = np.asarray([context.dev_target_lookup[p][1] for p in val_ids], dtype=float)
+        events = np.asarray([context.dev_target_lookup[p][0] for p in val_ids], dtype=int)
+        a_idx, b_idx = build_comparable_pairs(events, times)
+        for axis, (d1, d2) in context.axis_domains.items():
+            m1 = np.asarray(context.domain_masks[d1][val_dev_idx], dtype=bool)
+            m2 = np.asarray(context.domain_masks[d2][val_dev_idx], dtype=bool)
+            mask = (m1[a_idx] & m2[b_idx]) | (m2[a_idx] & m1[b_idx])
+            cnt = int(mask.sum())
+            if cnt == 0:
+                continue
+            for mid in ALL_MODEL_IDS:
+                pred = np.asarray(collected["clean_arrays"][key][mid], dtype=float)
+                diff = pred[a_idx[mask]] - pred[b_idx[mask]]
+                units = float(np.sum((diff > 0.0).astype(float) + 0.5 * (diff == 0.0).astype(float)))
+                cross_units[axis][mid]["units"] += units
+                cross_units[axis][mid]["pairs"] += cnt
+    cross_out = {}
+    for axis, (d1, d2) in context.axis_domains.items():
+        by_model = {}
+        for mid in ALL_MODEL_IDS:
+            pairs = int(cross_units[axis][mid]["pairs"])
+            units = float(cross_units[axis][mid]["units"])
+            conc = float(units / pairs) if pairs > 0 else None
+            comp = comparator_map[mid]
+            ref = None
+            if comp is not None and cross_units[axis][comp]["pairs"] > 0:
+                ref = float(cross_units[axis][comp]["units"] / cross_units[axis][comp]["pairs"])
+            by_model[mid] = {
+                "eligible_cross_domain_pair_instances_15fold": pairs,
+                "aggregate_cross_domain_pair_weighted_concordance": conc,
+                "delta_vs_comparator": (None if conc is None or ref is None else float(conc - ref)),
+            }
+        cross_out[axis] = {"domains": [d1, d2], "by_model": by_model}
+    return {
+        "schema_version": "m21-clinical-domain-diagnostics-v1",
+        "aggregate_only_no_patient_identifiers": True,
+        "milestone": "M21",
+        "config_sha256": context.config_sha,
+        "experiment_fingerprint": context.fingerprint,
+        "scope": {
+            "accepted_pseudo_domain_definitions_only": True,
+            "descriptive_only_no_subgroup_optimization_or_selection": True,
+            "overlapping_axes_not_independent_trial_populations": True,
+            "registry_proxies_not_trial_performance": True,
+            "no_leaderboard_or_trial_subscore_inference": True,
+        },
+        "within_domain_descriptive": within_out,
+        "cross_domain_pair_behavior_descriptive": cross_out,
+        "definitions": {
+            "within_domain_primary": "mean over repeats of outer-fold registry C-index restricted to domain patients with >0 comparable pairs",
+            "cross_domain_pair_weighted_concordance": "aggregate 15-fold pair-instance weighted concordance on opposite-axis cross-domain admissible pairs",
+        },
+    }
 
 
 def build_and_write_all_reports(
@@ -1444,6 +1579,7 @@ def build_and_write_all_reports(
         for key in sorted(context.fold_index)
     }
     targeted = evaluate_targeted_pair_results(context, checkpoints, primary_preds_by_fold)
+    clinical_domains = build_clinical_domain_diagnostics(context, collected)
     matched = build_matched_control_comparisons(context, ranker_cv, ensemble_cv, tree_cv, paired, targeted)
     decisions = build_decision_assessment(context, ranker_cv, ensemble_cv, tree_cv, robustness, targeted)
     candidate_rows = build_candidate_rows(ranker_cv, tree_cv, ensemble_cv, robustness, decisions)
@@ -1491,6 +1627,7 @@ def build_and_write_all_reports(
     write_json("m21_effective_regularization_and_collinearity.json", feature_diag)
     write_json("m21_matched_control_comparisons.json", matched)
     write_json("m21_targeted_pair_results.json", targeted)
+    write_json("m21_clinical_domain_diagnostics.json", clinical_domains)
     write_json("m21_complementarity.json", {
         "schema_version": "m21-complementarity-v1",
         "aggregate_only_no_patient_identifiers": True,

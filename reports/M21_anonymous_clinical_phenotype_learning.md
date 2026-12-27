@@ -168,6 +168,8 @@ All 25 models evaluated on all 30 scenarios (13 frozen robustness + 6 M12C featu
 
 Exact-invariant scenarios are computed per model from prediction equality, never assumed from scenario labels. Existing 26 stresses do not alter the 19 baseline categorical fields; their representation invariance is explicit. New M21 stresses blank validation-only R/M/T/S source columns with valid missing semantics.
 
+Accepted M8C clinical pseudo-domain diagnostics (ten overlapping registry proxy domains) and opposite-axis cross-domain pair behavior are reported descriptively in `m21_clinical_domain_diagnostics.json`; they are not trial populations and are not selection targets.
+
 ## 9. Decision-rule evaluation
 
 ### 9.1 Mechanism qualification (C04-C10 vs C00 raw standalone)

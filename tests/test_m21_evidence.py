@@ -28,6 +28,7 @@ REQUIRED = [
     "reports/m21_tree_control_results.json",
     "reports/m21_matched_control_comparisons.json",
     "reports/m21_targeted_pair_results.json",
+    "reports/m21_clinical_domain_diagnostics.json",
     "reports/m21_complementarity.json",
     "reports/m21_paired_comparisons.json",
     "reports/m21_robustness_results.json",
