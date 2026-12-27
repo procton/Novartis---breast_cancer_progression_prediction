@@ -1,0 +1,141 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "canonical_rows": [
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E00",
+      "expected_from_completion_summary": 935.5,
+      "lost_vs_ab": 6790.0,
+      "net_vs_ab": 935.5,
+      "net_vs_k03_E00": 0.0,
+      "ranker_id": "R00_ORIGINAL",
+      "recovered_minus_lost": 935.5,
+      "recovered_vs_ab": 7725.5
+    },
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E01",
+      "expected_from_completion_summary": 877.5,
+      "lost_vs_ab": 5890.5,
+      "net_vs_ab": 877.5,
+      "net_vs_k03_E00": -58.0,
+      "ranker_id": "R01_CATEGORICAL_FULL",
+      "recovered_minus_lost": 877.5,
+      "recovered_vs_ab": 6768.0
+    },
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E02",
+      "expected_from_completion_summary": 889.5,
+      "lost_vs_ab": 6575.0,
+      "net_vs_ab": 889.5,
+      "net_vs_k03_E00": -46.0,
+      "ranker_id": "R02_EXACT_DEDUPLICATED",
+      "recovered_minus_lost": 889.5,
+      "recovered_vs_ab": 7464.5
+    },
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E03",
+      "expected_from_completion_summary": 746.5,
+      "lost_vs_ab": 6199.5,
+      "net_vs_ab": 746.5,
+      "net_vs_k03_E00": -189.0,
+      "ranker_id": "R03_DUPLICATION_ONLY",
+      "recovered_minus_lost": 746.5,
+      "recovered_vs_ab": 6946.0
+    },
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E04",
+      "expected_from_completion_summary": 877.5,
+      "lost_vs_ab": 5890.5,
+      "net_vs_ab": 877.5,
+      "net_vs_k03_E00": -58.0,
+      "ranker_id": "R04_RANK_COMPRESSED_EQUIVALENT",
+      "recovered_minus_lost": 877.5,
+      "recovered_vs_ab": 6768.0
+    },
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E05",
+      "expected_from_completion_summary": 877.5,
+      "lost_vs_ab": 5890.5,
+      "net_vs_ab": 877.5,
+      "net_vs_k03_E00": -58.0,
+      "ranker_id": "R05_GENERALIZED_RIDGE_EQUIVALENT",
+      "recovered_minus_lost": 877.5,
+      "recovered_vs_ab": 6768.0
+    },
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E06",
+      "expected_from_completion_summary": 733.5,
+      "lost_vs_ab": 6871.5,
+      "net_vs_ab": 733.5,
+      "net_vs_k03_E00": -202.0,
+      "ranker_id": "R06_RESIDUAL_CATEGORICAL",
+      "recovered_minus_lost": 733.5,
+      "recovered_vs_ab": 7605.0
+    },
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E07",
+      "expected_from_completion_summary": 919.5,
+      "lost_vs_ab": 5873.0,
+      "net_vs_ab": 919.5,
+      "net_vs_k03_E00": -16.0,
+      "ranker_id": "R07_PROJECTED_GEOMETRY_ONLY",
+      "recovered_minus_lost": 919.5,
+      "recovered_vs_ab": 6792.5
+    },
+    {
+      "consistent": true,
+      "corresponding_ensemble_id": "E08",
+      "expected_from_completion_summary": 897.5,
+      "lost_vs_ab": 6168.0,
+      "net_vs_ab": 897.5,
+      "net_vs_k03_E00": -38.0,
+      "ranker_id": "R08_CLINICAL_BLOCK_RIDGE",
+      "recovered_minus_lost": 897.5,
+      "recovered_vs_ab": 7065.5
+    }
+  ],
+  "config_sha256": "e9ce7aa5db030d7d75e082df95b9e81e2089999904ebdef83b5bf4b202712259",
+  "date": "2026-12-27",
+  "definitions": {
+    "lost": "sum over pairs of max(reference_units - candidate_units, 0)",
+    "net": "sum over pairs of (candidate_units - reference_units) = recovered - lost",
+    "recovered": "sum over pairs of max(candidate_units - reference_units, 0)",
+    "units": "1 for correct order, 0.5 tie, 0 incorrect; earlier-event anchor orientation"
+  },
+  "experiment_fingerprint": "acdf9e86ba6ad952caffdbc5532980f17fb8572c4ef7e5d1ed3730b441064d38",
+  "future_reporting_rule": "All numerical summary tables are generated directly from canonical JSON evidence; no manual transcription.",
+  "milestone": "M21.1a",
+  "misattribution_identified": {
+    "correct_attribution": {
+      "E00_vs_AB_net_equivalent_pairs": 935.5,
+      "E01_vs_AB_net_equivalent_pairs": 877.5,
+      "E01_vs_E00_net_equivalent_pairs": -58.0
+    },
+    "explanation": "E00 is K03/reference component-C R00 and has +935.5 net equivalent pairs versus AB. E01 has +877.5 versus AB; because E00 has zero delta versus K03 itself, E01 minus E00 equals E01's -58.0 net versus K03.",
+    "historical_claim": "M21.1 completion summary Q5 attributed +935.5 equivalent pairs versus AB to E01."
+  },
+  "other_completion_summary_equivalent_pair_attributions_verified": {
+    "E03_vs_AB": 746.5,
+    "E07_vs_AB": 919.5,
+    "E08_vs_AB": 897.5,
+    "all_consistent": true
+  },
+  "schema_version": "m21-1a-equivalent-pair-arithmetic-audit-v1",
+  "source": "reports/m21_1a_ab_complementarity.json",
+  "targeted_checks": {
+    "E00_vs_AB_equals_935_5": true,
+    "E01_vs_AB_equals_877_5": true,
+    "E01_vs_E00_equals_minus_58_0": true,
+    "E03_vs_AB_equals_746_5": true,
+    "E07_vs_AB_equals_919_5": true,
+    "E08_vs_AB_equals_897_5": true
+  }
+}

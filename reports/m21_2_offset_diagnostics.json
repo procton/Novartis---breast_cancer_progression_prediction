@@ -1,0 +1,2772 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "config_sha256": "941f12e833c988e78b2a0cb9f4d75f6cbc3c1a878ef08b9969f315d292927df0",
+  "date": "2026-12-27",
+  "definitions": {
+    "a_i": "ECDF_A_inner(raw_A_i) fitted on inner-training predictions and transformed on inner-validation scores",
+    "b_i": "ECDF_B_inner(raw_B_i) fitted on inner-training predictions and transformed on inner-validation scores",
+    "o_i": "a_i + b_i in [0,2]",
+    "offset_unit": "one full objective unit on normalized A+B scale; fixed multiplier 1.0 and temperature 1.0 with no fitted scaling",
+    "permutation_seed": 20261228
+  },
+  "experiment_fingerprint": "259568497aa48ba92250b298b03517866e137e2ab2e6a8940094bca73eeeeeea",
+  "milestone": "M21.2",
+  "per_fold": {
+    "2027:0": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9980694980694981,
+          "mean": 0.5074298165075992,
+          "min": 0.0,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.059961315280464215,
+            0.2643413417489565,
+            0.5227067354726929,
+            0.728733432680801,
+            0.9601089968111243
+          ],
+          "sd_ddof0": 0.28092062087592445
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.5053188725987642,
+          "min": 0.001949317738791423,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.05253411306042888,
+            0.2594491951994752,
+            0.52046783625731,
+            0.7504863868245727,
+            0.9387814313346227
+          ],
+          "sd_ddof0": 0.28337492999755154
+        },
+        "o_a_plus_b": {
+          "max": 1.9961389961389961,
+          "mean": 1.0127486891063633,
+          "min": 0.003898635477582846,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.13017408123791105,
+            0.5420505091557724,
+            1.0125594646871243,
+            1.470502901353965,
+            1.8588961785770297
+          ],
+          "sd_ddof0": 0.5458939404318295
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.5080586737170725,
+            "a_sd_ddof0": 0.2718476585068809,
+            "b_mean": 0.5094291710544987,
+            "b_sd_ddof0": 0.2797083993116368,
+            "group_size": 261,
+            "o_mean": 1.0174878447715712,
+            "o_sd_ddof0": 0.5423957379160915
+          },
+          "1": {
+            "a_mean": 0.5013020343345702,
+            "a_sd_ddof0": 0.2919245311146408,
+            "b_mean": 0.4793819476326306,
+            "b_sd_ddof0": 0.28934592581415675,
+            "group_size": 257,
+            "o_mean": 0.9806839819672009,
+            "o_sd_ddof0": 0.5657139164044809
+          },
+          "2": {
+            "a_mean": 0.5129403957528957,
+            "a_sd_ddof0": 0.27862693546296663,
+            "b_mean": 0.5271665359555985,
+            "b_sd_ddof0": 0.2789323714156736,
+            "group_size": 256,
+            "o_mean": 1.0401069317084943,
+            "o_sd_ddof0": 0.5272190924813841
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 261,
+        "1": 257,
+        "2": 256
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.009999124060876219,
+        "mean_b_outer_validation_minus_inner_crossfit": -0.0012781749243454543,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.008720949136530765,
+        "sd_a_outer_validation_minus_inner_crossfit": -0.0010052386560118198,
+        "sd_b_outer_validation_minus_inner_crossfit": -0.004676842160319661,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.0014815648534798331,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.0027140159356007
+      },
+      "offset_fingerprints": {
+        "a_sha256": "1444d5121686be952748c24b621ecd556a0e4b3b3235f7a4a2bbd19d3542b29d",
+        "b_sha256": "cd5dae16640094b7f58c64e5b02dd7f5da714da05da5b7f744286bd67d891d0d",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "61dbcfcad90ec40d27a2aa4971d5ab43f1ba4866dced6d8cc24b6b055dc7b157"
+      },
+      "outer_fold": 0,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9987080103359173,
+          "mean": 0.5174289405684754,
+          "min": 0.002583979328165375,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.07558139534883722,
+            0.2877906976744186,
+            0.524547803617571,
+            0.7493540051679587,
+            0.9521963824289406
+          ],
+          "sd_ddof0": 0.27991538221991263
+        },
+        "a_plus_b": {
+          "max": 1.9896640826873384,
+          "mean": 1.021469638242894,
+          "min": 0.010981912144702843,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.18320413436692506,
+            0.562984496124031,
+            1.052325581395349,
+            1.4518733850129197,
+            1.8940568475452197
+          ],
+          "sd_ddof0": 0.5473755052853093
+        },
+        "b": {
+          "max": 0.9909560723514211,
+          "mean": 0.5040406976744187,
+          "min": 0.008397932816537468,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.07080103359173127,
+            0.24935400516795866,
+            0.5322997416020672,
+            0.7231912144702842,
+            0.9497416020671834
+          ],
+          "sd_ddof0": 0.2786980878372319
+        }
+      },
+      "outer_train_n": 774,
+      "outer_validation_n": 200,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "eff637ad473c7d422e1bc303409359c7a0eb7df593b4f746dc6c2768364df2c7",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 2,
+            "group": 0,
+            "moved_rows": 259,
+            "size": 261
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 256,
+            "size": 257
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 256,
+            "size": 256
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 3,
+        "total_moved_rows": 771
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2027
+    },
+    "2027:1": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9942307692307693,
+          "mean": 0.5029971698473638,
+          "min": 0.001941747572815534,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.06892738013156179,
+            0.2506067961165048,
+            0.4990403071017274,
+            0.7399038461538462,
+            0.9485838312173263
+          ],
+          "sd_ddof0": 0.28509471645106377
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.5007168742439465,
+          "min": 0.000970873786407767,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.053742802303262956,
+            0.2744608849887976,
+            0.48991584231507457,
+            0.7519230769230769,
+            0.9437865941151259
+          ],
+          "sd_ddof0": 0.28196341853887624
+        },
+        "o_a_plus_b": {
+          "max": 1.9942307692307693,
+          "mean": 1.0037140440913102,
+          "min": 0.003883495145631068,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.13960418222554147,
+            0.5373553024645258,
+            0.9844660194174757,
+            1.4716719566840926,
+            1.8661811604901815
+          ],
+          "sd_ddof0": 0.5522827591629765
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.494455313965078,
+            "a_sd_ddof0": 0.28680729435356095,
+            "b_mean": 0.4820296061131825,
+            "b_sd_ddof0": 0.2831237875957472,
+            "group_size": 263,
+            "o_mean": 0.9764849200782606,
+            "o_sd_ddof0": 0.5508891383000415
+          },
+          "1": {
+            "a_mean": 0.5217687835420394,
+            "a_sd_ddof0": 0.28942666435594866,
+            "b_mean": 0.5346265652951699,
+            "b_sd_ddof0": 0.2829181696543999,
+            "group_size": 258,
+            "o_mean": 1.056395348837209,
+            "o_sd_ddof0": 0.5609248564448691
+          },
+          "2": {
+            "a_mean": 0.49289379149644885,
+            "a_sd_ddof0": 0.27793476630187325,
+            "b_mean": 0.48579878563373347,
+            "b_sd_ddof0": 0.27668876717822793,
+            "group_size": 257,
+            "o_mean": 0.9786925771301822,
+            "o_sd_ddof0": 0.5410736850416373
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 263,
+        "1": 258,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": -0.061582107678537334,
+        "mean_b_outer_validation_minus_inner_crossfit": -0.058032859764118594,
+        "mean_o_outer_validation_minus_inner_crossfit": -0.11961496744265587,
+        "sd_a_outer_validation_minus_inner_crossfit": 0.012903501798120054,
+        "sd_b_outer_validation_minus_inner_crossfit": 0.013763276328276675,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.028850058678487778,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.0522378404899186
+      },
+      "offset_fingerprints": {
+        "a_sha256": "677f8e43553c6663267817b17d322c9060b60829e18cfcfe5ef506652054a148",
+        "b_sha256": "069d794577dc059c030100d76e838baeff88ce5ce9261169878a219cb44ff44f",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "84a6ef08c79bddc8e083b9961f8559dcfa0007d07cde7373773db836fffde6e2"
+      },
+      "outer_fold": 1,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9974293059125964,
+          "mean": 0.4414150621688264,
+          "min": 0.005141388174807198,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.030526992287917738,
+            0.16532776349614398,
+            0.42159383033419023,
+            0.6899100257069409,
+            0.9321979434447301
+          ],
+          "sd_ddof0": 0.2979982182491838
+        },
+        "a_plus_b": {
+          "max": 1.9768637532133675,
+          "mean": 0.8840990766486543,
+          "min": 0.006426735218508997,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.08194087403598971,
+            0.32230077120822626,
+            0.8541131105398457,
+            1.3884961439588688,
+            1.8785347043701799
+          ],
+          "sd_ddof0": 0.5811328178414643
+        },
+        "b": {
+          "max": 0.9884318766066839,
+          "mean": 0.4426840144798279,
+          "min": 0.0012853470437017994,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.03374035989717224,
+            0.16597043701799485,
+            0.4530848329048843,
+            0.6624357326478149,
+            0.955012853470437
+          ],
+          "sd_ddof0": 0.2957266948671529
+        }
+      },
+      "outer_train_n": 778,
+      "outer_validation_n": 196,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "f8492852ddbeef08e4073d76dfd150b2e64261686741983f3041a0c3d7d1410e",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 1,
+            "group": 0,
+            "moved_rows": 262,
+            "size": 263
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 257,
+            "size": 258
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 776
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2027
+    },
+    "2027:2": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.998062015503876,
+          "mean": 0.5091962837284494,
+          "min": 0.0,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.055592256989391305,
+            0.2815401397134312,
+            0.5014395393474088,
+            0.7543186180422264,
+            0.9481765834932822
+          ],
+          "sd_ddof0": 0.28212136952635114
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.5029003762073134,
+          "min": 0.0019120458891013384,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.05555594293955954,
+            0.2553294573643411,
+            0.5047801147227533,
+            0.750119961612284,
+            0.9515736359713729
+          ],
+          "sd_ddof0": 0.28349656682298674
+        },
+        "o_a_plus_b": {
+          "max": 1.9922480620155039,
+          "mean": 1.0120966599357628,
+          "min": 0.005813953488372093,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.11704236039816096,
+            0.5507674753381243,
+            0.9941860465116279,
+            1.4833197562826408,
+            1.8840116279069765
+          ],
+          "sd_ddof0": 0.5514377386864951
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.5214462943387361,
+            "a_sd_ddof0": 0.2686874387997163,
+            "b_mean": 0.5141237961005403,
+            "b_sd_ddof0": 0.27289092585399854,
+            "group_size": 264,
+            "o_mean": 1.0355700904392764,
+            "o_sd_ddof0": 0.5271720432118321
+          },
+          "1": {
+            "a_mean": 0.4969097147600028,
+            "a_sd_ddof0": 0.2959211629521423,
+            "b_mean": 0.48663840698389643,
+            "b_sd_ddof0": 0.28815829633960227,
+            "group_size": 259,
+            "o_mean": 0.983548121743899,
+            "o_sd_ddof0": 0.5673000987022422
+          },
+          "2": {
+            "a_mean": 0.5089947995327763,
+            "a_sd_ddof0": 0.28079933850690786,
+            "b_mean": 0.5077597815654968,
+            "b_sd_ddof0": 0.28866367000611426,
+            "group_size": 257,
+            "o_mean": 1.0167545810982732,
+            "o_sd_ddof0": 0.5582801228724559
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 264,
+        "1": 259,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.04241949739764106,
+        "mean_b_outer_validation_minus_inner_crossfit": 0.03015539963196756,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.07257489702960851,
+        "sd_a_outer_validation_minus_inner_crossfit": -0.013367605055462917,
+        "sd_b_outer_validation_minus_inner_crossfit": -0.024689520920402552,
+        "sd_o_outer_validation_minus_inner_crossfit": -0.03780798400064489,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 0.9314374382669163
+      },
+      "offset_fingerprints": {
+        "a_sha256": "3f90943056324def3b133d59006272a6c19dd8fa4bfd142c3d25628aea9793ce",
+        "b_sha256": "94127bf79e78502cbdab697c37fb254ec84d9ffc7dca2b7b50f913547e55295c",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "af40122f52fd12619a2c7aec1e617ab1376c7d3585fe0df698530e0d3b38c2bf"
+      },
+      "outer_fold": 2,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9871794871794872,
+          "mean": 0.5516157811260904,
+          "min": 0.00641025641025641,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.08605769230769232,
+            0.33541666666666664,
+            0.5532051282051282,
+            0.7855769230769231,
+            0.9547435897435897
+          ],
+          "sd_ddof0": 0.2687537644708882
+        },
+        "a_plus_b": {
+          "max": 1.967948717948718,
+          "mean": 1.0846715569653713,
+          "min": 0.008333333333333333,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.1810576923076923,
+            0.6503205128205128,
+            1.0782051282051281,
+            1.5067307692307692,
+            1.839423076923077
+          ],
+          "sd_ddof0": 0.5136297546858503
+        },
+        "b": {
+          "max": 0.9948717948717949,
+          "mean": 0.533055775839281,
+          "min": 0.0019230769230769232,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.06474358974358975,
+            0.3451923076923077,
+            0.5423076923076923,
+            0.7554487179487179,
+            0.9333333333333333
+          ],
+          "sd_ddof0": 0.2588070459025842
+        }
+      },
+      "outer_train_n": 780,
+      "outer_validation_n": 194,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "fe61dca6b160214e2b17671c3a735412043e0b4fcdefaa16bcea9545c0a81bad",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 264,
+            "size": 264
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 259
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 1,
+        "total_moved_rows": 779
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2027
+    },
+    "2027:3": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9961315280464217,
+          "mean": 0.5113288408188237,
+          "min": 0.0009578544061302681,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.07287137383689109,
+            0.28407224958949095,
+            0.509141302978427,
+            0.7519342359767892,
+            0.9438382356210675
+          ],
+          "sd_ddof0": 0.27418840407346123
+        },
+        "b": {
+          "max": 0.9941972920696325,
+          "mean": 0.5090362370732886,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.061961693234620606,
+            0.27852998065764023,
+            0.518095238095238,
+            0.731711338307083,
+            0.9388571428571426
+          ],
+          "sd_ddof0": 0.2738567999417553
+        },
+        "o_a_plus_b": {
+          "max": 1.990328820116054,
+          "mean": 1.0203650778921123,
+          "min": 0.0009578544061302681,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.16283634373289543,
+            0.5944499178981938,
+            1.0230634613613336,
+            1.4586371100164204,
+            1.847597863129778
+          ],
+          "sd_ddof0": 0.5306126111270805
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.5274077588409182,
+            "a_sd_ddof0": 0.2723993803390398,
+            "b_mean": 0.5149775555636655,
+            "b_sd_ddof0": 0.27076209374851606,
+            "group_size": 265,
+            "o_mean": 1.0423853144045838,
+            "o_sd_ddof0": 0.5158726898807334
+          },
+          "1": {
+            "a_mean": 0.4883989095195992,
+            "a_sd_ddof0": 0.27463333361386894,
+            "b_mean": 0.49945475979958737,
+            "b_sd_ddof0": 0.28044450347865135,
+            "group_size": 260,
+            "o_mean": 0.9878536693191867,
+            "o_sd_ddof0": 0.5438149357035519
+          },
+          "2": {
+            "a_mean": 0.5179470075968131,
+            "a_sd_ddof0": 0.2740405854898752,
+            "b_mean": 0.5126032981285898,
+            "b_sd_ddof0": 0.26999861273555276,
+            "group_size": 257,
+            "o_mean": 1.030550305725403,
+            "o_sd_ddof0": 0.5305011171095072
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.0053351617387210615,
+        "mean_b_outer_validation_minus_inner_crossfit": 0.01733178296081206,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.02266694469953312,
+        "sd_a_outer_validation_minus_inner_crossfit": 0.02850414987952954,
+        "sd_b_outer_validation_minus_inner_crossfit": 0.02954159315221011,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.06794651918678962,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.1280529670081976
+      },
+      "offset_fingerprints": {
+        "a_sha256": "cd7c290acbdb631f1d93a86a7982423d7d9025f52806697c4a648884cb31b30c",
+        "b_sha256": "48917df5a233e50e23720535e01ba22dac97857d3a6ff5276a84591c391c53da",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "9ac0edc6eff0888b7ad263a5b2e58d937761dd163f0866d4e9f9d35d8c1f9461"
+      },
+      "outer_fold": 3,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9936061381074168,
+          "mean": 0.5166640025575447,
+          "min": 0.0038363171355498722,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.061381074168797956,
+            0.22058823529411764,
+            0.540920716112532,
+            0.782608695652174,
+            0.9640025575447568
+          ],
+          "sd_ddof0": 0.3026925539529908
+        },
+        "a_plus_b": {
+          "max": 1.9859335038363173,
+          "mean": 1.0430320225916454,
+          "min": 0.020460358056265986,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.12244245524296675,
+            0.5370843989769821,
+            1.0441176470588234,
+            1.572730179028133,
+            1.9167519181585677
+          ],
+          "sd_ddof0": 0.5985591303138701
+        },
+        "b": {
+          "max": 0.9961636828644501,
+          "mean": 0.5263680200341007,
+          "min": 0.00639386189258312,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.0610613810741688,
+            0.25671355498721227,
+            0.5358056265984654,
+            0.8017902813299232,
+            0.9583759590792839
+          ],
+          "sd_ddof0": 0.30339839309396543
+        }
+      },
+      "outer_train_n": 782,
+      "outer_validation_n": 192,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "62cf97ce9ec4f1ccf0ae583a15a247aea63dac441c97a7840a79eeea50847c4b",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 265,
+            "size": 265
+          },
+          {
+            "fixed_point_rows": 2,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 260
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 780
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2027
+    },
+    "2027:4": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9961685823754789,
+          "mean": 0.4996136523814768,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.05180459770114943,
+            0.2710348162475822,
+            0.5028735632183908,
+            0.7466537717601548,
+            0.916676115520576
+          ],
+          "sd_ddof0": 0.2772398975485676
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.49954480949957863,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.05232108317214701,
+            0.26531362784114065,
+            0.49616837063645575,
+            0.7449226305609284,
+            0.9367816091954023
+          ],
+          "sd_ddof0": 0.28018377093292707
+        },
+        "o_a_plus_b": {
+          "max": 1.9904214559386972,
+          "mean": 0.9991584618810555,
+          "min": 0.0038095238095238095,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.11992649903288201,
+            0.5407542038136315,
+            1.0100574712643677,
+            1.4545019157088122,
+            1.838905933880255
+          ],
+          "sd_ddof0": 0.5448798691076435
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.5295719134338164,
+            "a_sd_ddof0": 0.2747486245871641,
+            "b_mean": 0.5242399912411956,
+            "b_sd_ddof0": 0.2742656373970875,
+            "group_size": 265,
+            "o_mean": 1.0538119046750118,
+            "o_sd_ddof0": 0.5370885180703
+          },
+          "1": {
+            "a_mean": 0.49960580607132343,
+            "a_sd_ddof0": 0.2649419384695478,
+            "b_mean": 0.5124778956675509,
+            "b_sd_ddof0": 0.2669031750850317,
+            "group_size": 260,
+            "o_mean": 1.0120837017388742,
+            "o_sd_ddof0": 0.5207632156644707
+          },
+          "2": {
+            "a_mean": 0.46873077635723553,
+            "a_sd_ddof0": 0.2883509970875172,
+            "b_mean": 0.4609968501019085,
+            "b_sd_ddof0": 0.2948776837460815,
+            "group_size": 257,
+            "o_mean": 0.929727626459144,
+            "o_sd_ddof0": 0.568785187387282
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": -0.011089302424102498,
+        "mean_b_outer_validation_minus_inner_crossfit": -0.010291159670081595,
+        "mean_o_outer_validation_minus_inner_crossfit": -0.021380462094184205,
+        "sd_a_outer_validation_minus_inner_crossfit": 0.0066835377238670945,
+        "sd_b_outer_validation_minus_inner_crossfit": 0.0038196351850359744,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.015791690803500513,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.028981967767249
+      },
+      "offset_fingerprints": {
+        "a_sha256": "98a04d0fafc3c2e26631d944b727ae18e2d26d1b5f154373e5e3f346f96cc915",
+        "b_sha256": "7cfb93da7ef2bd3ff460c85ff3121339559c7863a77827a166947e045135b4b4",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "2d1e167b0efb1d6d9d4d69b829391ab88c76ff2f648ce8a438ef0843e1203ffb"
+      },
+      "outer_fold": 4,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9987212276214834,
+          "mean": 0.4885243499573743,
+          "min": 0.0,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.04328644501278773,
+            0.23257672634271098,
+            0.4757033248081841,
+            0.7490409207161126,
+            0.9116368286445012
+          ],
+          "sd_ddof0": 0.2839234352724347
+        },
+        "a_plus_b": {
+          "max": 1.9808184143222507,
+          "mean": 0.9777779997868713,
+          "min": 0.0038363171355498722,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.11134910485933505,
+            0.4964833759590793,
+            0.9926470588235294,
+            1.4840153452685423,
+            1.811061381074169
+          ],
+          "sd_ddof0": 0.560671559911144
+        },
+        "b": {
+          "max": 0.9948849104859335,
+          "mean": 0.48925364982949704,
+          "min": 0.0012787723785166241,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.05760869565217393,
+            0.25831202046035806,
+            0.5166240409207161,
+            0.7247442455242967,
+            0.9049872122762148
+          ],
+          "sd_ddof0": 0.28400340611796304
+        }
+      },
+      "outer_train_n": 782,
+      "outer_validation_n": 192,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "a704f3740510186722649c07e12c1f5c09794b65383ac38048bd9520716d39f2",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 265,
+            "size": 265
+          },
+          {
+            "fixed_point_rows": 2,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 260
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 780
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2027
+    },
+    "2028:0": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 1.0,
+          "mean": 0.510420045790614,
+          "min": 0.0,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.059245125202572024,
+            0.27523095076286563,
+            0.5053417715791737,
+            0.7510823793718531,
+            0.9362133410005751
+          ],
+          "sd_ddof0": 0.2801798950484417
+        },
+        "b": {
+          "max": 0.9961315280464217,
+          "mean": 0.5097354347233539,
+          "min": 0.0019342359767891683,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.0682261208576998,
+            0.28709401581742006,
+            0.4941972920696325,
+            0.7543859649122807,
+            0.9400386847195358
+          ],
+          "sd_ddof0": 0.2775568567956008
+        },
+        "o_a_plus_b": {
+          "max": 1.9864603481624759,
+          "mean": 1.0201554805139679,
+          "min": 0.0019342359767891683,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.1346293585655288,
+            0.5822050290135397,
+            1.0126177791351363,
+            1.4809941520467835,
+            1.8598532146404476
+          ],
+          "sd_ddof0": 0.5441072953208195
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.48684023810057286,
+            "a_sd_ddof0": 0.28506040953436657,
+            "b_mean": 0.48215739433726934,
+            "b_sd_ddof0": 0.27710453757554937,
+            "group_size": 261,
+            "o_mean": 0.9689976324378421,
+            "o_sd_ddof0": 0.5443586633978418
+          },
+          "1": {
+            "a_mean": 0.5093513159578231,
+            "a_sd_ddof0": 0.2763767590114122,
+            "b_mean": 0.5234704859673813,
+            "b_sd_ddof0": 0.2749968727222383,
+            "group_size": 257,
+            "o_mean": 1.0328218019252045,
+            "o_sd_ddof0": 0.540030729453881
+          },
+          "2": {
+            "a_mean": 0.5355333011583011,
+            "a_sd_ddof0": 0.2767931894623141,
+            "b_mean": 0.5240634049227799,
+            "b_sd_ddof0": 0.27846645226690847,
+            "group_size": 256,
+            "o_mean": 1.0595967060810811,
+            "o_sd_ddof0": 0.5438986206229633
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 261,
+        "1": 257,
+        "2": 256
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": -0.005400665945652694,
+        "mean_b_outer_validation_minus_inner_crossfit": -0.012697321028263542,
+        "mean_o_outer_validation_minus_inner_crossfit": -0.01809798697391618,
+        "sd_a_outer_validation_minus_inner_crossfit": 0.0051356977122311576,
+        "sd_b_outer_validation_minus_inner_crossfit": -0.00463419076491256,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.001599897246660431,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.0029404076372788
+      },
+      "offset_fingerprints": {
+        "a_sha256": "b2fec8b699f0c11820061770cac216b4803058b0036952581695171fe110c75e",
+        "b_sha256": "7e397d982c7be5307c66f433687a1d40412aa32c93d6cf5b13256821a9749522",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "095cb883b68f1ce4898aa5b0289093e9281c0b1945b62b3596524041a36bc1aa"
+      },
+      "outer_fold": 0,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9961240310077519,
+          "mean": 0.5050193798449613,
+          "min": 0.003875968992248062,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.06040051679586564,
+            0.2682493540051679,
+            0.4796511627906977,
+            0.7554909560723514,
+            0.9280361757105942
+          ],
+          "sd_ddof0": 0.28531559276067286
+        },
+        "a_plus_b": {
+          "max": 1.9883720930232558,
+          "mean": 1.0020574935400517,
+          "min": 0.01227390180878553,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.136046511627907,
+            0.5271317829457365,
+            0.9534883720930232,
+            1.4916020671834627,
+            1.8523901808785528
+          ],
+          "sd_ddof0": 0.5457071925674799
+        },
+        "b": {
+          "max": 0.9922480620155039,
+          "mean": 0.4970381136950904,
+          "min": 0.00516795865633075,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.04470284237726099,
+            0.27583979328165376,
+            0.479328165374677,
+            0.7170542635658914,
+            0.920219638242894
+          ],
+          "sd_ddof0": 0.27292266603068827
+        }
+      },
+      "outer_train_n": 774,
+      "outer_validation_n": 200,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "360591c8cba45541a6cf3492429cce2e5f0b0c5d7b881bec7fe1796cfd3b47f2",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 2,
+            "group": 0,
+            "moved_rows": 259,
+            "size": 261
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 256,
+            "size": 257
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 256,
+            "size": 256
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 3,
+        "total_moved_rows": 771
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2028
+    },
+    "2028:1": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9980806142034548,
+          "mean": 0.5045665455401329,
+          "min": 0.0,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.07661302229440425,
+            0.2559045929798357,
+            0.5019193857965452,
+            0.7570206660082366,
+            0.9444408140403285
+          ],
+          "sd_ddof0": 0.2868268398097205
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.503306146051149,
+          "min": 0.0019230769230769232,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.059902912621359224,
+            0.23934694295883568,
+            0.5067961165048543,
+            0.7595173637042569,
+            0.9483772804353092
+          ],
+          "sd_ddof0": 0.28834717701379553
+        },
+        "o_a_plus_b": {
+          "max": 1.9980806142034548,
+          "mean": 1.007872691591282,
+          "min": 0.0038461538461538464,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.14563106796116504,
+            0.5088817732171858,
+            1.0201720064963826,
+            1.4992774619813967,
+            1.8727184466019415
+          ],
+          "sd_ddof0": 0.562592099928726
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.5248551072391008,
+            "a_sd_ddof0": 0.28720773847093783,
+            "b_mean": 0.5246446897264572,
+            "b_sd_ddof0": 0.2902442018202906,
+            "group_size": 263,
+            "o_mean": 1.049499796965558,
+            "o_sd_ddof0": 0.5673030308315432
+          },
+          "1": {
+            "a_mean": 0.4700506857483602,
+            "a_sd_ddof0": 0.29051556026253683,
+            "b_mean": 0.4698345259391771,
+            "b_sd_ddof0": 0.2908287403492379,
+            "group_size": 258,
+            "o_mean": 0.9398852116875372,
+            "o_sd_ddof0": 0.5688597040635847
+          },
+          "2": {
+            "a_mean": 0.5184544836702839,
+            "a_sd_ddof0": 0.2794599263103453,
+            "b_mean": 0.5150712861378522,
+            "b_sd_ddof0": 0.2808005024047289,
+            "group_size": 257,
+            "o_mean": 1.0335257698081362,
+            "o_sd_ddof0": 0.5448596373491631
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 263,
+        "1": 258,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.008864019487934804,
+        "mean_b_outer_validation_minus_inner_crossfit": 0.014072270611145687,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.022936290099080603,
+        "sd_a_outer_validation_minus_inner_crossfit": -0.00457136870514907,
+        "sd_b_outer_validation_minus_inner_crossfit": -0.00834630608987047,
+        "sd_o_outer_validation_minus_inner_crossfit": -0.009664994602195054,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 0.9828206002120906
+      },
+      "offset_fingerprints": {
+        "a_sha256": "313837d6156bc0fd2c47f025633ee3f260ac61959aebc1647ad5f151c10c5cf5",
+        "b_sha256": "0e57e188d7d69968d1ed03bf58f109fee7e0061ebd7a21bac3cd7c2a421faf59",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "293153f53e1dbf1e2abbe9f6a18d0b51e9aaa4363eb3fa5150965e98173479c1"
+      },
+      "outer_fold": 1,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9987146529562982,
+          "mean": 0.5134305650280677,
+          "min": 0.0012853470437017994,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.07101542416452442,
+            0.2609254498714653,
+            0.5533419023136247,
+            0.7385925449871464,
+            0.9321979434447301
+          ],
+          "sd_ddof0": 0.28225547110457144
+        },
+        "a_plus_b": {
+          "max": 1.974293059125964,
+          "mean": 1.0308089816903625,
+          "min": 0.015424164524421594,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.13206940874035988,
+            0.5253856041131105,
+            1.1529562982005142,
+            1.4865038560411312,
+            1.8502570694087404
+          ],
+          "sd_ddof0": 0.552927105326531
+        },
+        "b": {
+          "max": 0.9755784061696658,
+          "mean": 0.5173784166622947,
+          "min": 0.014138817480719794,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.05510925449871465,
+            0.2671915167095116,
+            0.5761568123393316,
+            0.7393958868894601,
+            0.9347686375321337
+          ],
+          "sd_ddof0": 0.28000087092392506
+        }
+      },
+      "outer_train_n": 778,
+      "outer_validation_n": 196,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "cfac241049c0273d307d273e18ae373d53c07f129bce695857503d06d172f3c2",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 1,
+            "group": 0,
+            "moved_rows": 262,
+            "size": 263
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 257,
+            "size": 258
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 776
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2028
+    },
+    "2028:2": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 1.0,
+          "mean": 0.4979666019638361,
+          "min": 0.0,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.050387596899224806,
+            0.258775796396316,
+            0.4893410852713178,
+            0.754553495080427,
+            0.9321705426356589
+          ],
+          "sd_ddof0": 0.28719839959929394
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.4926556567659274,
+          "min": 0.0047984644913627635,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.04844961240310078,
+            0.24569376805158488,
+            0.4927558065140085,
+            0.750119961612284,
+            0.9515828108556775
+          ],
+          "sd_ddof0": 0.2885123489999145
+        },
+        "o_a_plus_b": {
+          "max": 2.0,
+          "mean": 0.9906222587297634,
+          "min": 0.0047984644913627635,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.11789893577600903,
+            0.5319000245502835,
+            0.9552531237493886,
+            1.4992802303262955,
+            1.8753358925143953
+          ],
+          "sd_ddof0": 0.5619757582440641
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.49964396875734085,
+            "a_sd_ddof0": 0.29976104930980924,
+            "b_mean": 0.4835748473103124,
+            "b_sd_ddof0": 0.3022523661340851,
+            "group_size": 264,
+            "o_mean": 0.9832188160676533,
+            "o_sd_ddof0": 0.5829076686622651
+          },
+          "1": {
+            "a_mean": 0.488713418655837,
+            "a_sd_ddof0": 0.28075633357780233,
+            "b_mean": 0.49575734220647844,
+            "b_sd_ddof0": 0.27635002772384615,
+            "group_size": 259,
+            "o_mean": 0.9844707608623154,
+            "o_sd_ddof0": 0.5468139728426851
+          },
+          "2": {
+            "a_mean": 0.5055687406536667,
+            "a_sd_ddof0": 0.28008680358139876,
+            "b_mean": 0.49885798037363005,
+            "b_sd_ddof0": 0.28581777269663905,
+            "group_size": 257,
+            "o_mean": 1.0044267210272968,
+            "o_sd_ddof0": 0.5548481589672899
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 264,
+        "1": 259,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.008747645987525254,
+        "mean_b_outer_validation_minus_inner_crossfit": 0.010493299089214037,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.019240945076739346,
+        "sd_a_outer_validation_minus_inner_crossfit": 0.0063149767851859995,
+        "sd_b_outer_validation_minus_inner_crossfit": 0.013870901798995583,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.027174397454747812,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.048355106169804
+      },
+      "offset_fingerprints": {
+        "a_sha256": "2c01ad0c04989dbac511ebc8f5d0e7cd2af1e1bddc6e8920532c8f371fc66ed0",
+        "b_sha256": "6dfd7014f758779aac1e4902b415df5d307dbc63ab5172940cd4e719935ddf68",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "4c5c62f94e76b13a5eb5e66dbe6abbd8605c92f44160fe6a70c9c7b805bc5029"
+      },
+      "outer_fold": 2,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9923076923076923,
+          "mean": 0.5067142479513613,
+          "min": 0.001282051282051282,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.05070512820512821,
+            0.24583333333333332,
+            0.5185897435897436,
+            0.7536858974358974,
+            0.9398717948717948
+          ],
+          "sd_ddof0": 0.29351337638447994
+        },
+        "a_plus_b": {
+          "max": 1.991025641025641,
+          "mean": 1.0098632038065027,
+          "min": 0.003205128205128205,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.101474358974359,
+            0.4733974358974359,
+            1.0416666666666665,
+            1.5088141025641026,
+            1.9018910256410255
+          ],
+          "sd_ddof0": 0.5891501556988119
+        },
+        "b": {
+          "max": 0.9987179487179487,
+          "mean": 0.5031489558551414,
+          "min": 0.0019230769230769232,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.03076923076923077,
+            0.22435897435897437,
+            0.5384615384615384,
+            0.7517628205128205,
+            0.9615384615384616
+          ],
+          "sd_ddof0": 0.3023832507989101
+        }
+      },
+      "outer_train_n": 780,
+      "outer_validation_n": 194,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "d08c538bb7f2b272bc9c523f77b1bf968f96b8e88b96fe9e968190b890a04b56",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 264,
+            "size": 264
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 259
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 1,
+        "total_moved_rows": 779
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2028
+    },
+    "2028:3": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9961315280464217,
+          "mean": 0.4975880491478981,
+          "min": 0.0019342359767891683,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.040812379110251464,
+            0.2556656069128556,
+            0.5104980842911877,
+            0.7520251778872469,
+            0.9293725706917194
+          ],
+          "sd_ddof0": 0.2869659999700782
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.5012868030954264,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.03810618500273673,
+            0.26063829787234044,
+            0.508667007566494,
+            0.7479720853858784,
+            0.933185041908446
+          ],
+          "sd_ddof0": 0.285693845006264
+        },
+        "o_a_plus_b": {
+          "max": 1.9885057471264367,
+          "mean": 0.9988748522433245,
+          "min": 0.0019342359767891683,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.10098139025725233,
+            0.5284157686285345,
+            1.0023809523809524,
+            1.4942304504006632,
+            1.8562523622134772
+          ],
+          "sd_ddof0": 0.5622021925462005
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.5012554286339914,
+            "a_sd_ddof0": 0.2970149395295338,
+            "b_mean": 0.488069778475238,
+            "b_sd_ddof0": 0.2986450155388627,
+            "group_size": 265,
+            "o_mean": 0.9893252071092294,
+            "o_sd_ddof0": 0.5898973265241813
+          },
+          "1": {
+            "a_mean": 0.5180923961096375,
+            "a_sd_ddof0": 0.28164654577232473,
+            "b_mean": 0.5270372826407308,
+            "b_sd_ddof0": 0.2844792706022472,
+            "group_size": 260,
+            "o_mean": 1.0451296787503683,
+            "o_sd_ddof0": 0.5521429332781224
+          },
+          "2": {
+            "a_mean": 0.4730628126737076,
+            "a_sd_ddof0": 0.2798530813201569,
+            "b_mean": 0.48886418380581803,
+            "b_sd_ddof0": 0.2711325322648197,
+            "group_size": 257,
+            "o_mean": 0.9619269964795256,
+            "o_sd_ddof0": 0.5393395941899417
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": -0.02383618427151285,
+        "mean_b_outer_validation_minus_inner_crossfit": -0.012898988730550065,
+        "mean_o_outer_validation_minus_inner_crossfit": -0.03673517300206286,
+        "sd_a_outer_validation_minus_inner_crossfit": -0.010157700184089291,
+        "sd_b_outer_validation_minus_inner_crossfit": -0.014193915829688097,
+        "sd_o_outer_validation_minus_inner_crossfit": -0.02209274816677198,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 0.9607031981381744
+      },
+      "offset_fingerprints": {
+        "a_sha256": "76bd9514103707e99e892e4b9ed5a35c9096b61c02e95bf7f44d79813fc73634",
+        "b_sha256": "c80cf005c0ae55e69b7f6fb8a2080dfe84ee358506a1ed7f80eb839d112a4d17",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "8d33533dea18127a6d1c5d0bde394e4c3f30019b71078fceba9295c0f115000b"
+      },
+      "outer_fold": 3,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9961636828644501,
+          "mean": 0.47375186487638526,
+          "min": 0.011508951406649617,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.09974424552429667,
+            0.2509590792838875,
+            0.4322250639386189,
+            0.7177109974424553,
+            0.9629156010230179
+          ],
+          "sd_ddof0": 0.2768082997859889
+        },
+        "a_plus_b": {
+          "max": 1.9936061381074168,
+          "mean": 0.9621396792412616,
+          "min": 0.01918158567774936,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.14964833759590793,
+            0.5159846547314578,
+            0.8638107416879796,
+            1.3262468030690537,
+            1.8996163682864449
+          ],
+          "sd_ddof0": 0.5401094443794285
+        },
+        "b": {
+          "max": 0.9974424552429667,
+          "mean": 0.4883878143648763,
+          "min": 0.0076726342710997444,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.0551150895140665,
+            0.2874040920716113,
+            0.46675191815856776,
+            0.6771099744245525,
+            0.9568414322250639
+          ],
+          "sd_ddof0": 0.2714999291765759
+        }
+      },
+      "outer_train_n": 782,
+      "outer_validation_n": 192,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "f98f1aeb2769d344fb1bb32de479961005bee28154b9a0e2836eb0d00b692187",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 265,
+            "size": 265
+          },
+          {
+            "fixed_point_rows": 2,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 260
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 780
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2028
+    },
+    "2028:4": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9980657640232108,
+          "mean": 0.4973035300206633,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.04980952380952384,
+            0.23778735632183906,
+            0.4837164750957854,
+            0.7615626710454296,
+            0.9443208682570383
+          ],
+          "sd_ddof0": 0.28939571315554696
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.49595696223211316,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.05938697318007663,
+            0.2572533849129594,
+            0.49142857142857144,
+            0.7485714285714286,
+            0.941972920696325
+          ],
+          "sd_ddof0": 0.2847681185830073
+        },
+        "o_a_plus_b": {
+          "max": 1.998065764023211,
+          "mean": 0.9932604922527764,
+          "min": 0.0038314176245210726,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.1314663382594417,
+            0.5099129593810445,
+            0.9880623973727423,
+            1.4798850574712643,
+            1.8676245210727966
+          ],
+          "sd_ddof0": 0.5599137968680324
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.5080508010656546,
+            "a_sd_ddof0": 0.2911581434256102,
+            "b_mean": 0.5112076201598481,
+            "b_sd_ddof0": 0.2858358735340941,
+            "group_size": 265,
+            "o_mean": 1.0192584212255027,
+            "o_sd_ddof0": 0.5641443579148989
+          },
+          "1": {
+            "a_mean": 0.4960212201591512,
+            "a_sd_ddof0": 0.27970468896094997,
+            "b_mean": 0.4882957559681697,
+            "b_sd_ddof0": 0.27927848593645443,
+            "group_size": 260,
+            "o_mean": 0.9843169761273209,
+            "o_sd_ddof0": 0.539035789767194
+          },
+          "2": {
+            "a_mean": 0.4875189920326107,
+            "a_sd_ddof0": 0.2967454938422906,
+            "b_mean": 0.48798221234018896,
+            "b_sd_ddof0": 0.2885037362280051,
+            "group_size": 257,
+            "o_mean": 0.9755012043727997,
+            "o_sd_ddof0": 0.5750812949150638
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.016856209962286428,
+        "mean_b_outer_validation_minus_inner_crossfit": 0.015122401578628542,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.03197861154091508,
+        "sd_a_outer_validation_minus_inner_crossfit": -0.0017010055578967065,
+        "sd_b_outer_validation_minus_inner_crossfit": 0.0030411212079269334,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.0006785160594964257,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.0012118223613917
+      },
+      "offset_fingerprints": {
+        "a_sha256": "a20ceb4985fbe38a86f28d4cee91bc29633d685ac846a458439f31a664c131b8",
+        "b_sha256": "469498c238b11bf092626495ef31bbbac8a9e0fce2b804514ee8e47d97e5edb3",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "4892ab2487f9a30a1fd78412b2c999af2876790f2947cc2a81122f1d971078b4"
+      },
+      "outer_fold": 4,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9948849104859335,
+          "mean": 0.5141597399829497,
+          "min": 0.0076726342710997444,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.06911764705882353,
+            0.2687020460358056,
+            0.5274936061381075,
+            0.7669437340153453,
+            0.9622122762148337
+          ],
+          "sd_ddof0": 0.28769470759765026
+        },
+        "a_plus_b": {
+          "max": 1.985933503836317,
+          "mean": 1.0252391037936914,
+          "min": 0.016624040920716114,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.1485294117647059,
+            0.5260549872122762,
+            1.0684143222506393,
+            1.5297314578005115,
+            1.8687340153452685
+          ],
+          "sd_ddof0": 0.5605923129275289
+        },
+        "b": {
+          "max": 0.9948849104859335,
+          "mean": 0.5110793638107417,
+          "min": 0.008951406649616368,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.04769820971867008,
+            0.29012148337595906,
+            0.5294117647058824,
+            0.768542199488491,
+            0.9413363171355497
+          ],
+          "sd_ddof0": 0.28780923979093426
+        }
+      },
+      "outer_train_n": 782,
+      "outer_validation_n": 192,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "e8f0ff9b1ddcf5d181012f2a7c71f50431d0238d4706d9967a6313e2a798fa03",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 265,
+            "size": 265
+          },
+          {
+            "fixed_point_rows": 2,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 260
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 780
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2028
+    },
+    "2029:0": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9961389961389961,
+          "mean": 0.5033727791944875,
+          "min": 0.0,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.05263157894736842,
+            0.2528957528957529,
+            0.5029239766081871,
+            0.7566513882303356,
+            0.9376218323586745
+          ],
+          "sd_ddof0": 0.2860114659780356
+        },
+        "b": {
+          "max": 0.9980694980694981,
+          "mean": 0.5028354841066979,
+          "min": 0.0009746588693957114,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.05584795321637428,
+            0.2635688727514035,
+            0.49176243913086015,
+            0.7501213565043352,
+            0.948380899696689
+          ],
+          "sd_ddof0": 0.2857092758107579
+        },
+        "o_a_plus_b": {
+          "max": 1.9902534113060428,
+          "mean": 1.0062082633011853,
+          "min": 0.00682261208576998,
+          "n": 774,
+          "quantiles_05_25_50_75_95": [
+            0.14482853259449008,
+            0.5531914893617021,
+            0.9776863329494909,
+            1.485464951870327,
+            1.8629142300194932
+          ],
+          "sd_ddof0": 0.5550524409087427
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.49269939429245735,
+            "a_sd_ddof0": 0.2954263908627292,
+            "b_mean": 0.49355828908158006,
+            "b_sd_ddof0": 0.29013834230194063,
+            "group_size": 261,
+            "o_mean": 0.9862576833740375,
+            "o_sd_ddof0": 0.5661518482284486
+          },
+          "1": {
+            "a_mean": 0.5224996048739735,
+            "a_sd_ddof0": 0.28407670786834716,
+            "b_mean": 0.5028900646501443,
+            "b_sd_ddof0": 0.2861861778244727,
+            "group_size": 257,
+            "o_mean": 1.0253896695241176,
+            "o_sd_ddof0": 0.5548223406312874
+          },
+          "2": {
+            "a_mean": 0.49505308880308885,
+            "a_sd_ddof0": 0.27708502377365585,
+            "b_mean": 0.5122390805984556,
+            "b_sd_ddof0": 0.2803204017789477,
+            "group_size": 256,
+            "o_mean": 1.0072921694015444,
+            "o_sd_ddof0": 0.5430243922271416
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 261,
+        "1": 257,
+        "2": 256
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": -0.04477781795417751,
+        "mean_b_outer_validation_minus_inner_crossfit": -0.05009000607052222,
+        "mean_o_outer_validation_minus_inner_crossfit": -0.09486782402469951,
+        "sd_a_outer_validation_minus_inner_crossfit": 0.001799093702649912,
+        "sd_b_outer_validation_minus_inner_crossfit": 0.002185478184474565,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.0106323662024711,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.0191556066036995
+      },
+      "offset_fingerprints": {
+        "a_sha256": "ea5e6313c4156326c161b43332367d2ba81870e457da3eef1ec7bce19dd96610",
+        "b_sha256": "e3aae97cfb1703cf6bb42e00a6a20639cbadd51e90b3f58a12e4c82cfffebe22",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "d0d8deb42c8c52cd10f36960dcb1f18286a23199c07f624fe01f09cf89b79e60"
+      },
+      "outer_fold": 0,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9857881136950905,
+          "mean": 0.45859496124031,
+          "min": 0.0,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.0409560723514212,
+            0.18959948320413436,
+            0.4664082687338501,
+            0.6983204134366925,
+            0.9173772609819122
+          ],
+          "sd_ddof0": 0.28781055968068553
+        },
+        "a_plus_b": {
+          "max": 1.950904392764858,
+          "mean": 0.9113404392764858,
+          "min": 0.004521963824289405,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.07806847545219638,
+            0.3798449612403101,
+            0.8940568475452196,
+            1.3737080103359174,
+            1.8308139534883718
+          ],
+          "sd_ddof0": 0.5656848071112138
+        },
+        "b": {
+          "max": 0.9883720930232558,
+          "mean": 0.45274547803617565,
+          "min": 0.004521963824289405,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            0.041214470284237734,
+            0.16925064599483206,
+            0.43023255813953487,
+            0.7031653746770026,
+            0.9122093023255814
+          ],
+          "sd_ddof0": 0.28789475399523246
+        }
+      },
+      "outer_train_n": 774,
+      "outer_validation_n": 200,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "fa6b1500cf0351cf77a6b6f19678a9879a01d7dc781fa861f230da1e7f106fd2",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 2,
+            "group": 0,
+            "moved_rows": 259,
+            "size": 261
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 256,
+            "size": 257
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 256,
+            "size": 256
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 3,
+        "total_moved_rows": 771
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2029
+    },
+    "2029:1": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9923076923076923,
+          "mean": 0.5086084581349641,
+          "min": 0.0019193857965451055,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.05,
+            0.27766990291262134,
+            0.52257308430533,
+            0.7425386206511003,
+            0.93875
+          ],
+          "sd_ddof0": 0.2823337253672101
+        },
+        "b": {
+          "max": 0.9961538461538462,
+          "mean": 0.5023394740107751,
+          "min": 0.003838771593090211,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.05825242718446602,
+            0.2621359223300971,
+            0.4888909634055265,
+            0.7432038834951457,
+            0.9404017791229883
+          ],
+          "sd_ddof0": 0.28331962893742757
+        },
+        "o_a_plus_b": {
+          "max": 1.9846153846153847,
+          "mean": 1.010947932145739,
+          "min": 0.005758157389635317,
+          "n": 778,
+          "quantiles_05_25_50_75_95": [
+            0.1338188395098184,
+            0.5587962098581031,
+            1.0072060017717406,
+            1.4740291262135923,
+            1.8662126587005228
+          ],
+          "sd_ddof0": 0.5532761010281616
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.5245634759496474,
+            "a_sd_ddof0": 0.2868926512142918,
+            "b_mean": 0.5155782790062386,
+            "b_sd_ddof0": 0.2871554622439761,
+            "group_size": 263,
+            "o_mean": 1.0401417549558862,
+            "o_sd_ddof0": 0.5625337804090581
+          },
+          "1": {
+            "a_mean": 0.5177288312462731,
+            "a_sd_ddof0": 0.2891423187328882,
+            "b_mean": 0.518198419797257,
+            "b_sd_ddof0": 0.292334389870044,
+            "group_size": 258,
+            "o_mean": 1.0359272510435305,
+            "o_sd_ddof0": 0.5713047457961078
+          },
+          "2": {
+            "a_mean": 0.48312508868757326,
+            "a_sd_ddof0": 0.2686208964457034,
+            "b_mean": 0.4728709381091436,
+            "b_sd_ddof0": 0.26743385093074457,
+            "group_size": 257,
+            "o_mean": 0.9559960267967168,
+            "o_sd_ddof0": 0.5202611167218825
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 263,
+        "1": 258,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.016596803918443315,
+        "mean_b_outer_validation_minus_inner_crossfit": 0.003169156176518362,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.019765960094961788,
+        "sd_a_outer_validation_minus_inner_crossfit": -0.0016236954932696834,
+        "sd_b_outer_validation_minus_inner_crossfit": -0.0033980245200435633,
+        "sd_o_outer_validation_minus_inner_crossfit": -0.010360715895244454,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 0.9812738777691807
+      },
+      "offset_fingerprints": {
+        "a_sha256": "890cc404a95d32b790d66ab57ff943f9a130d670cce21de21a56c4d4a864bfd3",
+        "b_sha256": "d4088ae8d36518630915ebd962733d2d8c2eef1116d155488614f641fb6a9dc9",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "1e5843c6151062bc956e1b0a5b29a0fc1d1fd15717a8063f7c5716f001bb9cf0"
+      },
+      "outer_fold": 1,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 1.0,
+          "mean": 0.5252052620534075,
+          "min": 0.002570694087403599,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.06973007712082262,
+            0.2861503856041131,
+            0.5231362467866324,
+            0.7442159383033419,
+            0.9865038560411311
+          ],
+          "sd_ddof0": 0.2807100298739404
+        },
+        "a_plus_b": {
+          "max": 1.9897172236503855,
+          "mean": 1.0307138922407009,
+          "min": 0.014138817480719794,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.15809768637532134,
+            0.5555912596401028,
+            1.0652313624678662,
+            1.4669023136246788,
+            1.8794987146529563
+          ],
+          "sd_ddof0": 0.5429153851329171
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.5055086301872934,
+          "min": 0.0038560411311053984,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            0.07551413881748072,
+            0.256426735218509,
+            0.506426735218509,
+            0.7358611825192802,
+            0.9338046272493573
+          ],
+          "sd_ddof0": 0.279921604417384
+        }
+      },
+      "outer_train_n": 778,
+      "outer_validation_n": 196,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "060013927f540a3a7b13ad4d5ed3df3647805e153f9850304f39179ba1eb4803",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 1,
+            "group": 0,
+            "moved_rows": 262,
+            "size": 263
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 257,
+            "size": 258
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 776
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2029
+    },
+    "2029:2": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9961759082217974,
+          "mean": 0.5018523800946151,
+          "min": 0.0019193857965451055,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.06132437619961613,
+            0.25339147286821706,
+            0.5053015593149728,
+            0.7617199705396599,
+            0.9347533607601207
+          ],
+          "sd_ddof0": 0.28507737841141717
+        },
+        "b": {
+          "max": 0.9941860465116279,
+          "mean": 0.49873305768344484,
+          "min": 0.0,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.05736137667304015,
+            0.2559980806142035,
+            0.4971264262357652,
+            0.7505998080614203,
+            0.9439213870166197
+          ],
+          "sd_ddof0": 0.2852226242167694
+        },
+        "o_a_plus_b": {
+          "max": 1.9769673704414585,
+          "mean": 1.00058543777806,
+          "min": 0.0038240917782026767,
+          "n": 780,
+          "quantiles_05_25_50_75_95": [
+            0.1304845705188293,
+            0.5131572428371678,
+            1.0154294811706766,
+            1.4997674789156181,
+            1.8643403441682598
+          ],
+          "sd_ddof0": 0.5595499747997774
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.4953275487432465,
+            "a_sd_ddof0": 0.2891161209233678,
+            "b_mean": 0.4939621505755226,
+            "b_sd_ddof0": 0.28628005989412453,
+            "group_size": 264,
+            "o_mean": 0.9892896993187692,
+            "o_sd_ddof0": 0.5622982746208134
+          },
+          "1": {
+            "a_mean": 0.524700049652065,
+            "a_sd_ddof0": 0.28204985179270103,
+            "b_mean": 0.5189604191523578,
+            "b_sd_ddof0": 0.28451040658237814,
+            "group_size": 259,
+            "o_mean": 1.0436604688044229,
+            "o_sd_ddof0": 0.5567049542967629
+          },
+          "2": {
+            "a_mean": 0.48552945815446663,
+            "a_sd_ddof0": 0.2824553654028798,
+            "b_mean": 0.4832491388353632,
+            "b_sd_ddof0": 0.28366287387332506,
+            "group_size": 257,
+            "o_mean": 0.9687785969898296,
+            "o_sd_ddof0": 0.556881371497021
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 264,
+        "1": 259,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.011123432752331852,
+        "mean_b_outer_validation_minus_inner_crossfit": 0.019714602903391054,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.030838035655722518,
+        "sd_a_outer_validation_minus_inner_crossfit": -0.013104097894633793,
+        "sd_b_outer_validation_minus_inner_crossfit": -0.013985475690749039,
+        "sd_o_outer_validation_minus_inner_crossfit": -0.02534124772287627,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 0.9547113772421416
+      },
+      "offset_fingerprints": {
+        "a_sha256": "9c72b12e809d120889dc092e52e94e32ec5edfdc35825bad0156f6caa5df41cc",
+        "b_sha256": "446d99577c6f5d24632f5b37fb7acb75e5afc840852f49d1abf15e585246eb0b",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "c3b7f0a40ae64e902781205d36fc3d599a63b980b738dcb8fd4b13bbd222fd0f"
+      },
+      "outer_fold": 2,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9935897435897436,
+          "mean": 0.5129758128469469,
+          "min": 0.0019230769230769232,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.0908974358974359,
+            0.2923076923076923,
+            0.5032051282051282,
+            0.7589743589743589,
+            0.9025641025641026
+          ],
+          "sd_ddof0": 0.2719732805167834
+        },
+        "a_plus_b": {
+          "max": 1.9692307692307693,
+          "mean": 1.0314234734337826,
+          "min": 0.003205128205128205,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.19083333333333335,
+            0.6033653846153846,
+            1.0192307692307692,
+            1.5294871794871794,
+            1.8162179487179484
+          ],
+          "sd_ddof0": 0.5342087270769011
+        },
+        "b": {
+          "max": 0.9935897435897436,
+          "mean": 0.5184476605868359,
+          "min": 0.001282051282051282,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            0.07217948717948719,
+            0.2982371794871795,
+            0.5025641025641026,
+            0.7685897435897436,
+            0.9449679487179486
+          ],
+          "sd_ddof0": 0.2712371485260204
+        }
+      },
+      "outer_train_n": 780,
+      "outer_validation_n": 194,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "52d009a9160d05f2713e0dd8ccb08fa18da4a6f9c9ffd616414ce3b3f4335dbe",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 264,
+            "size": 264
+          },
+          {
+            "fixed_point_rows": 1,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 259
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 1,
+        "total_moved_rows": 779
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2029
+    },
+    "2029:3": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9941972920696325,
+          "mean": 0.5117544436067215,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.051915708812260555,
+            0.2654094132817537,
+            0.524904214559387,
+            0.7546633825944171,
+            0.9447619047619048
+          ],
+          "sd_ddof0": 0.29018210557815954
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.49743588587731286,
+          "min": 0.0019157088122605363,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.05081417624521073,
+            0.25642857142857145,
+            0.49520125264806114,
+            0.7366159763445164,
+            0.9400386847195358
+          ],
+          "sd_ddof0": 0.2832064053870387
+        },
+        "o_a_plus_b": {
+          "max": 1.9828571428571429,
+          "mean": 1.009190329484034,
+          "min": 0.007662835249042145,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.11822495894909689,
+            0.5126382047071703,
+            1.0095238095238095,
+            1.477190744569688,
+            1.8778550244082153
+          ],
+          "sd_ddof0": 0.5575145162679327
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.49921900660559837,
+            "a_sd_ddof0": 0.28933579087609385,
+            "b_mean": 0.4877960658370132,
+            "b_sd_ddof0": 0.2754362212222856,
+            "group_size": 265,
+            "o_mean": 0.9870150724426116,
+            "o_sd_ddof0": 0.5500595521446123
+          },
+          "1": {
+            "a_mean": 0.49992631889183614,
+            "a_sd_ddof0": 0.2924071079383635,
+            "b_mean": 0.48676318891836134,
+            "b_sd_ddof0": 0.2819373769636344,
+            "group_size": 260,
+            "o_mean": 0.9866895078101974,
+            "o_sd_ddof0": 0.5550634278853739
+          },
+          "2": {
+            "a_mean": 0.5366462849731333,
+            "a_sd_ddof0": 0.2871877645365063,
+            "b_mean": 0.5181730591069112,
+            "b_sd_ddof0": 0.2911463807721764,
+            "group_size": 257,
+            "o_mean": 1.0548193440800444,
+            "o_sd_ddof0": 0.5647955315715716
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": -0.021481772038094094,
+        "mean_b_outer_validation_minus_inner_crossfit": -0.011099435536306934,
+        "mean_o_outer_validation_minus_inner_crossfit": -0.03258120757440075,
+        "sd_a_outer_validation_minus_inner_crossfit": 0.006960911037805939,
+        "sd_b_outer_validation_minus_inner_crossfit": 0.012139130462763381,
+        "sd_o_outer_validation_minus_inner_crossfit": 0.026219039548290635,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 1.047028442817604
+      },
+      "offset_fingerprints": {
+        "a_sha256": "b8e34cd04e25ec9cf6d7aab2320e2696b40bc9e18945376b4980dbe0012f1737",
+        "b_sha256": "f626178a7e6dd028f10223c66ca9a9d5cd89a12583b5f99c4c5656ad1a4dbaaf",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "defcb782de5f666cc1d9e9101905ca214d9265c85609bad562e1932dced299aa"
+      },
+      "outer_fold": 3,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9833759590792839,
+          "mean": 0.4902726715686274,
+          "min": 0.014066496163682864,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.055242966751918164,
+            0.20012787723785166,
+            0.501918158567775,
+            0.7608695652173914,
+            0.9512787723785165
+          ],
+          "sd_ddof0": 0.2971430166159655
+        },
+        "a_plus_b": {
+          "max": 1.9680306905370843,
+          "mean": 0.9766091219096333,
+          "min": 0.01918158567774936,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.12384910485933505,
+            0.462116368286445,
+            0.9367007672634271,
+            1.5303708439897696,
+            1.9178388746803068
+          ],
+          "sd_ddof0": 0.5837335558162233
+        },
+        "b": {
+          "max": 0.9910485933503836,
+          "mean": 0.4863364503410059,
+          "min": 0.004475703324808184,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.04827365728900256,
+            0.22858056265984655,
+            0.44501278772378516,
+            0.7584718670076727,
+            0.9705242966751917
+          ],
+          "sd_ddof0": 0.29534553584980205
+        }
+      },
+      "outer_train_n": 782,
+      "outer_validation_n": 192,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "221f90dbf78ce270b47686f41d24cf8db4136f4592bea01bd94d5773f7aa6dd0",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 265,
+            "size": 265
+          },
+          {
+            "fixed_point_rows": 2,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 260
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 780
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2029
+    },
+    "2029:4": {
+      "inner_crossfit_distribution": {
+        "a": {
+          "max": 0.9980842911877394,
+          "mean": 0.4955510286591774,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.04597701149425287,
+            0.22866037219485494,
+            0.4879994473611495,
+            0.755,
+            0.9447460317460318
+          ],
+          "sd_ddof0": 0.29115407335511423
+        },
+        "b": {
+          "max": 1.0,
+          "mean": 0.49426010454562824,
+          "min": 0.0,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.05609284332688588,
+            0.23597678916827852,
+            0.4912959381044487,
+            0.7390476190476191,
+            0.939047619047619
+          ],
+          "sd_ddof0": 0.2900370621657714
+        },
+        "o_a_plus_b": {
+          "max": 1.9923371647509578,
+          "mean": 0.9898111332048055,
+          "min": 0.005747126436781609,
+          "n": 782,
+          "quantiles_05_25_50_75_95": [
+            0.12970470717022442,
+            0.4961867919314728,
+            0.9923093740041649,
+            1.5004872432532006,
+            1.8853333333333329
+          ],
+          "sd_ddof0": 0.5679849304327828
+        },
+        "per_inner_group": {
+          "0": {
+            "a_mean": 0.45484471369658047,
+            "a_sd_ddof0": 0.29253171821727514,
+            "b_mean": 0.44775008211379147,
+            "b_sd_ddof0": 0.2974481084920975,
+            "group_size": 265,
+            "o_mean": 0.9025947958103719,
+            "o_sd_ddof0": 0.5753968322828127
+          },
+          "1": {
+            "a_mean": 0.4868000294724433,
+            "a_sd_ddof0": 0.2823313999368334,
+            "b_mean": 0.4919945475979958,
+            "b_sd_ddof0": 0.27899663314123013,
+            "group_size": 260,
+            "o_mean": 0.9787945770704392,
+            "o_sd_ddof0": 0.5504084776048139
+          },
+          "2": {
+            "a_mean": 0.5463776171947379,
+            "a_sd_ddof0": 0.29101699158213007,
+            "b_mean": 0.5445099129145822,
+            "b_sd_ddof0": 0.28500358775782586,
+            "group_size": 257,
+            "o_mean": 1.09088753010932,
+            "o_sd_ddof0": 0.561758494193156
+          }
+        }
+      },
+      "inner_fold_assignment_counts": {
+        "0": 265,
+        "1": 260,
+        "2": 257
+      },
+      "inner_vs_outer_scale_change": {
+        "mean_a_outer_validation_minus_inner_crossfit": 0.030170944912860043,
+        "mean_b_outer_validation_minus_inner_crossfit": 0.028654564039197028,
+        "mean_o_outer_validation_minus_inner_crossfit": 0.05882550895205718,
+        "sd_a_outer_validation_minus_inner_crossfit": -0.009734674778031582,
+        "sd_b_outer_validation_minus_inner_crossfit": -0.0011974546628051308,
+        "sd_o_outer_validation_minus_inner_crossfit": -0.005597721376751741,
+        "sd_ratio_o_outer_validation_over_inner_crossfit": 0.9901445952580353
+      },
+      "offset_fingerprints": {
+        "a_sha256": "8240bde3f825f46d4055365e6e37bfbb639dab3959ec75261d348dfef7003d1c",
+        "b_sha256": "53ed2d48bd9d5e40584d43625e7d589ad16da121acffa87a7d2b4c6740246e6e",
+        "definition": "raw float64 little-endian contiguous arrays aligned to outer_train_ids sorted order",
+        "o_sha256": "295d85545a6c72ddc7e899b56890a6f4c474868a0b18fdd95db39c98b5eca806"
+      },
+      "outer_fold": 4,
+      "outer_full_normalized_validation_distribution": {
+        "a": {
+          "max": 0.9731457800511509,
+          "mean": 0.5257219735720374,
+          "min": 0.021739130434782608,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.08945012787723787,
+            0.2966751918158568,
+            0.501918158567775,
+            0.8021099744245525,
+            0.9437340153452686
+          ],
+          "sd_ddof0": 0.28141939857708265
+        },
+        "a_plus_b": {
+          "max": 1.948849104859335,
+          "mean": 1.0486366421568627,
+          "min": 0.034526854219948847,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.18005115089514068,
+            0.5545076726342711,
+            1.026854219948849,
+            1.5578644501278773,
+            1.879539641943734
+          ],
+          "sd_ddof0": 0.562387209056031
+        },
+        "b": {
+          "max": 0.9923273657289002,
+          "mean": 0.5229146685848253,
+          "min": 0.008951406649616368,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            0.07289002557544758,
+            0.2723785166240409,
+            0.5358056265984654,
+            0.7723785166240409,
+            0.9595268542199488
+          ],
+          "sd_ddof0": 0.2888396075029663
+        }
+      },
+      "outer_train_n": 782,
+      "outer_validation_n": 192,
+      "permutation": {
+        "definition": "A and B permuted jointly within each inner-validation group after canonical patient order; identical permutation for G0/G7/G8; outcomes/features untouched",
+        "fingerprint": "2cb56db8da76fcf7cb947967ccc45ce3673bd99436a9f2b03f58f59c172bab3a",
+        "fingerprint_matches_fold_checkpoint": true,
+        "groups": [
+          {
+            "fixed_point_rows": 0,
+            "group": 0,
+            "moved_rows": 265,
+            "size": 265
+          },
+          {
+            "fixed_point_rows": 2,
+            "group": 1,
+            "moved_rows": 258,
+            "size": 260
+          },
+          {
+            "fixed_point_rows": 0,
+            "group": 2,
+            "moved_rows": 257,
+            "size": 257
+          }
+        ],
+        "seed": 20261228,
+        "total_fixed_point_rows": 2,
+        "total_moved_rows": 780
+      },
+      "range_checks": {
+        "a_in_unit_interval": true,
+        "b_in_unit_interval": true,
+        "o_equals_a_plus_b_exact": true,
+        "o_in_0_2": true,
+        "outer_A_in_unit_interval": true,
+        "outer_B_in_unit_interval": true,
+        "permuted_o_equals_a_perm_plus_b_perm_exact": true
+      },
+      "repeat_seed": 2029
+    }
+  },
+  "schema_version": "m21-2-offset-diagnostics-v1",
+  "status": "PASS",
+  "summary": {
+    "all_permutation_fingerprints_verified": true,
+    "all_range_and_exactness_checks_passed": true,
+    "inner_crossfit_mean_a_across_folds": {
+      "max": 0.5117544436067215,
+      "mean": 0.5039699750291214,
+      "min": 0.4955510286591774,
+      "n": 15,
+      "sd_ddof1": 0.005570104246255926
+    },
+    "inner_crossfit_mean_b_across_folds": {
+      "max": 0.5097354347233539,
+      "mean": 0.5010708119143146,
+      "min": 0.4926556567659274,
+      "n": 15,
+      "sd_ddof1": 0.004885603638756795
+    },
+    "inner_crossfit_mean_o_across_folds": {
+      "max": 1.0203650778921123,
+      "mean": 1.0050407869434363,
+      "min": 0.9898111332048055,
+      "n": 15,
+      "sd_ddof1": 0.009661496632280912
+    },
+    "outer_minus_inner_sd_o_scale_change": {
+      "max": 0.06794651918678962,
+      "mean": 0.004633909217962651,
+      "min": -0.03780798400064489,
+      "n": 15,
+      "sd_ddof1": 0.02633884610473681
+    },
+    "outer_validation_mean_a_across_folds": {
+      "max": 0.5516157811260904,
+      "mean": 0.5027663076895578,
+      "min": 0.4414150621688264,
+      "n": 15,
+      "sd_ddof1": 0.028169331937266992
+    },
+    "outer_validation_mean_b_across_folds": {
+      "max": 0.533055775839281,
+      "mean": 0.49989251399876033,
+      "min": 0.4426840144798279,
+      "n": 15,
+      "sd_ddof1": 0.025492906366614988
+    },
+    "outer_validation_mean_o_across_folds": {
+      "max": 1.0846715569653713,
+      "mean": 1.0026588216883183,
+      "min": 0.8840990766486543,
+      "n": 15,
+      "sd_ddof1": 0.05286630820438508
+    }
+  }
+}
