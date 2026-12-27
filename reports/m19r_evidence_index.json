@@ -1,0 +1,336 @@
+{
+  "schema_version": "m19r-evidence-index-v1",
+  "review_checkpoint": "420dc358df2f39eedf933748a308c570778efd76",
+  "evidence_classes": {
+    "DIRECTLY_OBSERVED": "Source, schema, notebook, configuration or aggregate report directly inspected",
+    "RECOMPUTED_AGGREGATE": "New bounded aggregate calculation on authorized development-only data or existing OOF",
+    "MATHEMATICAL_DEDUCTION": "Derived from definitions without new empirical validation",
+    "HISTORICAL_AGGREGATE": "Previously committed aggregate result read for context, not independently refit",
+    "SCIENTIFIC_HYPOTHESIS": "Proposed mechanism requiring future authorization and evaluation",
+    "UNVERIFIED_ASSUMPTION": "Context or limitation that cannot be established locally"
+  },
+  "entries": [
+    {
+      "id": "E001",
+      "paths": ["AGENTS.md", "docs/COMPETITION.md", "docs/DATA_SCHEMA.md", "docs/VALIDATION.md"],
+      "reviewed_as": "Mandatory governance and competition/schema contracts; full relevant sections",
+      "functions_or_lines": "AGENTS sections 1-10; COMPETITION 5-19; DATA_SCHEMA 3-27; VALIDATION 1-68",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Day-99 documented-progression target, right censoring, exact study-stratified score, masked-code/acquisition rules, development-only scope, native-runtime policy"
+    },
+    {
+      "id": "E002",
+      "paths": ["src/novartis_pfs/validation/metric.py"],
+      "reviewed_as": "Full source",
+      "functions_or_lines": "_admissible_matrix 199-212; pairwise_diagnostics 214-253; lifelines_concordance_index 281-314; domain_stratified_competition_score 386-448",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Correct risk sign, event/event and event/censor ties, prediction half credit, no-pair failures and equal 50/50 study weighting"
+    },
+    {
+      "id": "E003",
+      "paths": ["src/novartis_pfs/modeling/m6_models.py"],
+      "reviewed_as": "Targeted authoritative model source",
+      "functions_or_lines": "build_comparable_pairs 48-73; pairwise_linear_objective_gradient 205-224; fit_pairwise_ranking_linear 268-343; fit_xgboost_aft_model 915-1031",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Exact Harrell pair ranking, softplus/L2 objective, optimizer convergence, correct AFT bounds and negative-time risk"
+    },
+    {
+      "id": "E004",
+      "paths": ["src/novartis_pfs/modeling/m7_models.py"],
+      "reviewed_as": "Targeted normalization source",
+      "functions_or_lines": "TrainingReferenceECDF 183-228; transform 196-204",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Midrank ECDF is training-only and monotone nondecreasing but merges distinct query scores between reference knots"
+    },
+    {
+      "id": "E005",
+      "paths": ["src/novartis_pfs/deployment/k03_pipeline.py", "configs/k03_calibration.json"],
+      "reviewed_as": "Full pipeline/targeted config",
+      "functions_or_lines": "fit_k03_production_model 668-766; predict_k03_inference 787-881; submission validation 884-1099; component definitions/config",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Three accepted components, fold-local preprocessing, in-sample training references, equal weights, dynamic batch-independent inference and strict output validation"
+    },
+    {
+      "id": "E006",
+      "paths": ["src/novartis_pfs/deployment/k04_pipeline.py", "configs/k04_full_data_refit.json", "reports/k04_training_manifest.json"],
+      "reviewed_as": "Targeted full-data deployment review",
+      "functions_or_lines": "scientific definition 239-259; load_k04_config 262-439; dynamic inference loader 464 onward; training manifest components",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "K04 changes only training membership and deterministic learned consequences; historical confirmation is non-independent; no second normalization"
+    },
+    {
+      "id": "E007",
+      "paths": ["reports/k04_1a_cross_environment_parity.json", "reports/k04_1a_local_notebook_parity.json", "configs/k04_1a_kaggle_native_runtime.json", "configs/kaggle_native_runtime_profile_registry.json"],
+      "reviewed_as": "Native-runtime configuration and aggregate parity evidence",
+      "functions_or_lines": "Acceptance criteria, component comparisons, protected evidence, runtime registry profiles",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "Same-runtime exact parity and tested cross-runtime final-rank agreement; component raw differences are documented and not universal invariance proof"
+    },
+    {
+      "id": "E008",
+      "paths": ["src/novartis_pfs/modeling/preprocessing_m5.py"],
+      "reviewed_as": "Targeted fit/transform/filter source",
+      "functions_or_lines": "fit 326-564; numeric support 350-400; categorical 402-455; duplicate/rank filtering 479-598; transform 600-668",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Fold-local medians/encoding/scaling and exact linear filtering; numeric nonmissing support does not ensure positive clinical support"
+    },
+    {
+      "id": "E009",
+      "paths": ["src/novartis_pfs/validation/splits.py", "src/novartis_pfs/validation/aggregation.py", "src/novartis_pfs/validation/isolation.py", "src/novartis_pfs/modeling/bootstrap.py"],
+      "reviewed_as": "Validation construction and uncertainty implementation",
+      "functions_or_lines": "build_labeled_frame 130-170; build_validation_splits 929-939; repeat aggregation; FoldIsolationGuard; paired patient bootstrap",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Deterministic patient-level splits, no pooled raw OOF primary, fold isolation and conditional fixed-OOF bootstrap limitations"
+    },
+    {
+      "id": "E010",
+      "paths": ["reports/m2_inventory.json", "reports/m2_longitudinal_audit.json", "reports/m2_survival_audit.json", "reports/m2_prior_history_audit.json", "reports/m2_missingness_audit.json", "reports/m2_duplicate_key_audit.json", "reports/m2_feature_audit.csv", "reports/m2_feature_space_manifest.json"],
+      "reviewed_as": "Original aggregate data intelligence and schema evidence",
+      "functions_or_lines": "Coverage, measurement/day distributions, outcome/censor/tie summaries, prior temporal masks, candidate feature spaces",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "Raw information availability, missingness/acquisition semantics, survival/censoring composition and preliminary exclusions; not new full-1146 analysis"
+    },
+    {
+      "id": "E011",
+      "paths": ["src/novartis_pfs/features/factory.py", "src/novartis_pfs/features/m5_factory.py", "reports/m4_feature_manifest.json", "reports/m5_feature_space_manifest.json"],
+      "reviewed_as": "Feature definitions, manifests and targeted factory source",
+      "functions_or_lines": "Baseline/latest/change, duplicate/conflict policies, modular blocks and restricted feature spaces",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Current feature semantics, temporal eligibility, acquisition restrictions and substantial aggregation choices"
+    },
+    {
+      "id": "E012",
+      "paths": ["reports/M12A_1_semantic_corrections.md", "reports/M14A_1_semantic_temporal_erratum.md", "reports/m14b_shared_feature_manifest.json"],
+      "reviewed_as": "Mandatory semantic/temporal corrections",
+      "functions_or_lines": "CTCAE Grade>=3 definitions, RADIOLOC labels, external treatment-start and strict-common mapping corrections",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Grade>=3 burden exists but individual grades/onsets do not; documented RADIOLOC labels are not general masked mappings; external semantic equivalence restrictions preserved"
+    },
+    {
+      "id": "E013",
+      "paths": ["reports/M3_validation_framework.md", "reports/m3_metric_verification.json", "reports/m3_fold_manifest.json", "configs/m3_validation.json"],
+      "reviewed_as": "Frozen validation contract and aggregate verification",
+      "functions_or_lines": "Metric cases, repeat/fold fingerprints, split/confirmation protocol",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "21 deterministic metric cases and randomized agreement; frozen 974/172 and 15 outer/45 inner folds"
+    },
+    {
+      "id": "E014",
+      "paths": ["reports/M4_baseline_campaign.md", "reports/M5_feature_engineering.md", "reports/m5_block_ablation_comparison.csv", "reports/m5_missingness_policy_comparison.csv"],
+      "reviewed_as": "Baseline and feature-campaign aggregate evidence",
+      "functions_or_lines": "B00-B04, block ablations, missingness policies, transfer/acquisition representations",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "B01/B02 baseline, ECOG/PriorMED signals, missingness/acquisition tradeoffs and negative broad blocks"
+    },
+    {
+      "id": "E015",
+      "paths": ["reports/M6_advanced_survival_modeling.md", "reports/K02_calibration_readiness.md", "reports/M7_domain_generalization.md", "reports/k03_fixed_config_cv.json"],
+      "reviewed_as": "AFT/Cox/ranking and K03 aggregate evidence",
+      "functions_or_lines": "Candidate comparisons, fixed K02/K03 verification, augmentation and ensemble pilot",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "K02 0.642866 and K03 0.649928; K03 +0.007061 versus K02; alternative models below references"
+    },
+    {
+      "id": "E016",
+      "paths": ["reports/M8A_foundation_model_research.md", "reports/m8a_cv_results.json", "reports/M8B_1_gpu_research_readiness.md", "reports/M8B_1d_accelerated_gpu_research.md", "reports/m8b_model_provenance_registry.json"],
+      "reviewed_as": "Foundation-model results, GPU execution status and licenses",
+      "functions_or_lines": "Stage B/C performance, candidate/preflight gates, provenance/blocking",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "CPU foundation models below K03; M8B GPU performance unexecuted rather than negative; blocked model restrictions preserved"
+    },
+    {
+      "id": "E017",
+      "paths": ["reports/M8C_1_2_clinical_domain_generalization.md", "reports/M8C_3_uncertainty_aware_survival_ranking.md", "reports/M8C_4_temporal_harmonization.md", "reports/m8c3_timing_robustness.json", "reports/m8c4_temporal_coverage.json"],
+      "reviewed_as": "Clinical priors, pair weighting and temporal evidence",
+      "functions_or_lines": "Matched prior/no-prior, gap-weighted ranking, timing and fixed-window coverage/results",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "Clinical priors and most harmonization negative; M8C.3 emphasizes longer gaps; QoL result uncertain and early support sparse"
+    },
+    {
+      "id": "E018",
+      "paths": ["reports/M9_1_robust_ensemble_research.md", "reports/M9_2_variance_reduced_survival_ensemble.md", "reports/M9_3_complementary_survival_models.md"],
+      "reviewed_as": "Fixed ensemble, bagging and native-complement evidence",
+      "functions_or_lines": "W10/W20, seed/subsample members, CatBoost/RSF/ExtraTrees panels and robustness",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "Small positive but unconfirmed ensemble effects; variance reduction no route; no basis for further weight/seed searches"
+    },
+    {
+      "id": "E019",
+      "paths": ["reports/M9_4A_independent_confirmation_protocol.md", "reports/m9_4_confirmation_evaluation.json", "reports/M9_4B_confirmation_evaluation.md"],
+      "reviewed_as": "Historical aggregate confirmation evidence only",
+      "functions_or_lines": "Candidate lock, official registry C, paired delta/CI, robustness and recommendation",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "K03 0.605684 and challenger 0.604105; delta -0.001579 CI [-0.006701,+0.003263]; inconclusive retain K03; no private patient content parsed"
+    },
+    {
+      "id": "E020",
+      "paths": ["reports/m10_grouped_permutation_importance.json", "reports/m10_component_importance.json", "reports/m10_robustness_and_failure_modes.json", "reports/M10_selected_architecture_audit.md", "reports/M11_final_release_audit.md"],
+      "reviewed_as": "Interpretation and production-release aggregate evidence",
+      "functions_or_lines": "Grouped permutations, component importances, robustness/failure modes and final production audit",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "Baseline dominates sensitivity; ECOG/prior modalities smaller; K04 release is engineering evidence not independent generalization"
+    },
+    {
+      "id": "E021",
+      "paths": ["reports/M12A_data_centric_research_audit.md", "reports/M12B_survival_aware_augmentation.md", "reports/m12b_stage_b_screening.json", "src/novartis_pfs/m12b/representation.py"],
+      "reviewed_as": "Data-centric/external audit, augmentation results and representation source",
+      "functions_or_lines": "Augmentation candidates, duplication controls, numeric-only rank-4 SVD representation",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Synthetic augmentation negative; low-rank candidate is not a masked categorical reconstruction and remains inconclusive"
+    },
+    {
+      "id": "E022",
+      "paths": ["src/novartis_pfs/m12c/features.py", "reports/m12c_feature_manifest.json", "reports/m12c_feature_support_audit.json", "reports/M12C_clinical_information_recovery.md", "reports/m12c_domain_specialization_assessment.json"],
+      "reviewed_as": "Toxicity/prior/history representation and results",
+      "functions_or_lines": "T/P/H/I blocks, support rules, Stage B/C and robustness",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Toxicity-coded small positive; prior sequence/history/combined blocks negative; independent sparse slots remain unstable"
+    },
+    {
+      "id": "E023",
+      "paths": ["src/novartis_pfs/m13/methods.py", "reports/M13_multihorizon_survival_learning.md", "reports/m13_stage_b_screening.json"],
+      "reviewed_as": "Multi-horizon targets and aggregate results",
+      "functions_or_lines": "IPCW, exact-exposure PWE/Poisson, pseudo-RMST and ensemble screening",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Standalones below K03; fixed ensembles inconclusive and Stage C not activated; conditional-KM log-time remains distinct"
+    },
+    {
+      "id": "E024",
+      "paths": ["reports/M14A_external_cohort_transfer_feasibility.md", "reports/M14B_external_supervised_survival_transfer.md", "reports/M14B_1_reporting_erratum.md"],
+      "reviewed_as": "External feasibility, transfer results and reporting correction",
+      "functions_or_lines": "E10 endpoint qualification, strict common features, source/site validation and paired comparisons",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "E10 is feasible but strict-common source discrimination near chance and registry transfer negative; Markdown integrity-count erratum preserved"
+    },
+    {
+      "id": "E025",
+      "paths": ["src/novartis_pfs/m15/stacking.py", "reports/M15_cross_fitted_concordance_stacking.md", "reports/m15_ensemble_opportunity_audit.json", "reports/m15_registry_specialization_assessment.json"],
+      "reviewed_as": "Nested stacking/objective and component/routing diagnostics",
+      "functions_or_lines": "Cross-fit and bounded SLSQP stacking; component correlations; prospective routing fixture",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Conditional stack tiny unstable positive; A/B Spearman 0.92557; no actual registry-only QRS/PR specialist campaign"
+    },
+    {
+      "id": "E026",
+      "paths": ["src/novartis_pfs/m16/eb.py", "src/novartis_pfs/m16/reconstruction.py", "reports/M16_joint_longitudinal_health_state.md", "reports/M16_1_independent_eb_survival_screening.md", "reports/m16_1_measurement_gate.json"],
+      "reviewed_as": "Longitudinal latent model and measurement/survival evidence",
+      "functions_or_lines": "Independent/joint EB, reconstruction gate and two-feature survival basis",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Joint EB fails measurement gate; independent improves RMSE but MAE conflicts and survival/robustness are negative/inconclusive"
+    },
+    {
+      "id": "E027",
+      "paths": ["reports/M16_2_kernel_multiview_survival.md", "reports/m16_2_pair_weight_diagnostics.json", "reports/m16_2_public_notebook_methodology_audit.json"],
+      "reviewed_as": "Kernel/opponent/martingale/multiview evidence",
+      "functions_or_lines": "Matched linear/kernel controls, pair weights, view invariance and candidate results",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "Central kernel and multiview mechanisms negative; opponent Cox improves only over linear control; other kernel families lower priority"
+    },
+    {
+      "id": "E028",
+      "paths": ["reports/M17A_targeted_cdk46_external_qualification.md", "reports/M17A_1_protocol_reconciliation.md"],
+      "reviewed_as": "External/pretrained qualification and corrected protocol",
+      "functions_or_lines": "Endpoint/landmark/shared-feature/license/independence gates and minimum-concept correction",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "E13 remains infeasible/blocked; corrected threshold does not change decision"
+    },
+    {
+      "id": "E029",
+      "paths": ["src/novartis_pfs/m18/adaptation.py", "src/novartis_pfs/m18/strategic.py", "reports/M18_strategic_reset_and_domain_shift.md", "reports/m18_historical_opportunity_matrix.csv", "reports/m18_validation_gap_analysis.json"],
+      "reviewed_as": "Domain adaptation, robust ranking and opportunity-matrix source/results",
+      "functions_or_lines": "Overlap safeguards, adaptation objectives, strategic.py:99 M7 delta mapping, matrix and validation-gap analysis",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Adaptation/environment objectives negative; M7 delta-vs-K02 mislabeled as delta-vs-K03 and evaluation designs mixed"
+    },
+    {
+      "id": "E030",
+      "paths": ["reports/M19_asymmetric_and_residual_survival.md", "reports/m19a_factorial_results.json", "reports/m19b_residual_diagnostics.json", "reports/m19_paired_comparisons.json", "reports/m19_reference_verification.json"],
+      "reviewed_as": "Latest campaign and verified reference evidence",
+      "functions_or_lines": "Factorial toxicity replacements, residual/negative controls, paired comparisons, K03 reconstruction",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "Asymmetric toxicity small uncertain; residual correction negative with near-identical permuted control; K03 reproduction exact"
+    },
+    {
+      "id": "E031",
+      "paths": ["other/day-99-a-second-opinion-beyond-0-73.ipynb"],
+      "reviewed_as": "Original static JSON cells independently inspected before prior audit conclusions; hash verified; never executed",
+      "functions_or_lines": "Cells 3,5,7,10,14-16,20-21,23,25-26,28,30,32-35,37,39; zero-based cell/source-line citations in M19R notebook report",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Legitimate multi-family ideas mixed with masked mappings, public-score weights/live solver, cohort ranks, temporal imputation, blocked dependencies and fail-open behavior; actual Probit path 50 bags"
+    },
+    {
+      "id": "E032",
+      "paths": ["reports/M18D_public_notebook_static_methodology_audit.md", "reports/m18_public_notebook_integrated_audit.json", "reports/m18_public_notebook_benchmark_proposal.json"],
+      "reviewed_as": "Prior notebook audit and clean benchmark proposal after original-cell review",
+      "functions_or_lines": "Static findings, integrated mechanisms and proposed clean controls",
+      "evidence_class": "HISTORICAL_AGGREGATE",
+      "material_findings": "Direct adoption rejection confirmed; narrow clean interaction benchmark remains unexecuted"
+    },
+    {
+      "id": "E033",
+      "paths": ["reports/m19r_first_principles_assessment.md", "reports/m19r_pass1_freeze.json"],
+      "reviewed_as": "Frozen Pass-1 assessment and hash",
+      "functions_or_lines": "SHA-256 e70d23a0b0078807e02295588dcd69dbe08ef79b7128ccde9e1ce8d319bc4763",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Incomplete-blinding disclosure and unchanged initial hypotheses predating systematic Pass-2 campaign review"
+    },
+    {
+      "id": "E034",
+      "paths": ["src/novartis_pfs/m19r/diagnostics.py", "scripts/run_m19r_audit.py", "reports/m19r_development_diagnostic_results.json", "reports/m19r_development_feature_coverage.csv"],
+      "reviewed_as": "New deterministic development-only diagnostics and outputs",
+      "functions_or_lines": "prepare_development_context; load_verified_k03_oof; admissible_pair_units; build_pair_decomposition; build_ecdf_summary; build_development_coverage; verify_metric_and_landmark_semantics",
+      "evidence_class": "RECOMPUTED_AGGREGATE",
+      "material_findings": "K03 exact 0.649927529242; pair strata; 375/425/471 ECDF-created pair ties; in-sample optimism; 291-column coverage and 35 sparse-positive toxicity slots"
+    },
+    {
+      "id": "E035",
+      "paths": ["reports/m19r_feature_opportunity_matrix.csv", "reports/m19r_research_family_assessment.csv"],
+      "reviewed_as": "M19R synthesis of direct and historical evidence",
+      "functions_or_lines": "F01-F16 opportunities and family A-F classifications",
+      "evidence_class": "SCIENTIFIC_HYPOTHESIS",
+      "material_findings": "Prioritized underused information, adequately closed branches and restrictive/inconclusive hypotheses; not experimental proof"
+    },
+    {
+      "id": "E036",
+      "paths": ["reports/m19r_original_research_hypotheses.md", "reports/m19r_recommendation_registry.json"],
+      "reviewed_as": "Prospective unexecuted research specifications",
+      "functions_or_lines": "H1-H5 with 20 required fields and structured falsification/stopping criteria",
+      "evidence_class": "SCIENTIFIC_HYPOTHESIS",
+      "material_findings": "H1 pair-stratified objective primary; H2/H3 representations; H4 normalization; H5 separately gated registry specialist"
+    },
+    {
+      "id": "E037",
+      "paths": ["src/novartis_pfs/m19r/diagnostics.py:verify_metric_and_landmark_semantics"],
+      "reviewed_as": "Synthetic mathematical/metric checks",
+      "functions_or_lines": "Absolute versus PROGRESSDAY-99 scoring and five synthetic pair/tie cases",
+      "evidence_class": "MATHEMATICAL_DEDUCTION",
+      "material_findings": "Common 99-day offset preserves order/ties and yields 0.0 first-fold C difference; constant offset does not change official pairs"
+    },
+    {
+      "id": "E038",
+      "paths": ["reports/m19r_competitive_gap_analysis.md"],
+      "reviewed_as": "Alternative explanations and identifiability assessment",
+      "functions_or_lines": "Feature/model/case-mix/censoring/study/external/sampling/adaptation explanations",
+      "evidence_class": "UNVERIFIED_ASSUMPTION",
+      "material_findings": "No dominant explanation or valid performance ceiling can be identified from local/public evidence; public scores cannot be decomposed"
+    },
+    {
+      "id": "E039",
+      "paths": ["tests/test_m19r_diagnostics.py", "tests/test_m19r_evidence.py"],
+      "reviewed_as": "Focused correctness and evidence regression tests",
+      "functions_or_lines": "Pair/tie oracle, category completeness, ECDF tie summaries, fail-closed scope, Pass-1 freeze, aggregate-only/protected evidence",
+      "evidence_class": "DIRECTLY_OBSERVED",
+      "material_findings": "Eight focused tests passing at latest directed run; full-suite result recorded separately in status/completion evidence"
+    }
+  ],
+  "not_reviewed_or_not_verifiable": [
+    "No hidden-test records/outcomes or consumed confirmation patient-level artifacts were accessed; private confirmation files were only hash-verified.",
+    "No complete-1,146-patient new diagnostic was run. Historical full-training M2/K04 counts are quoted only as committed aggregate context.",
+    "Not every line of every M1-M19 implementation was exhaustively reviewed. Material metric, deployment, preprocessing, objective, representation and validation files were inspected directly; remaining conclusions rely on committed aggregate reports/configurations as labeled.",
+    "No Kaggle notebook was executed and no native cloud runtime was independently verified in M19R.",
+    "No third-party notebook code, external patient dataset, pretrained model or GPU/CUDA process was executed.",
+    "Public leaderboard values and notebook-advertised scores remain unverified external context and were not used for selection or tuning.",
+    "The six public test placeholders were not used for target-population inference.",
+    "All H1-H5 expected effects are unverified hypotheses; resource values are estimates until a separately authorized execution measures them."
+  ]
+}

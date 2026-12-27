@@ -1,0 +1,52 @@
+{
+  "schema_version": "m19r-runtime-resources-v1",
+  "cpu_only": true,
+  "gpu_or_cuda_used": false,
+  "new_dependencies_installed": false,
+  "diagnostic_execution": {
+    "command": ".venv/bin/python scripts/run_m19r_audit.py",
+    "wall_seconds_latest_measured": 6.440104103006888,
+    "peak_rss_kib_latest_measured": 187800,
+    "core_payload_deterministic": true,
+    "coverage_csv_deterministic": true,
+    "note": "A prior GNU-time diagnostic run measured 7.17 s wall and 187,840 KiB peak RSS; values vary slightly by run. Two core-payload comparisons were identical."
+  },
+  "focused_tests": {
+    "command": ".venv/bin/python -m pytest -q tests/test_m19r_diagnostics.py tests/test_m19r_evidence.py",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 0.82
+  },
+  "full_regression": {
+    "command": "/usr/bin/time -v .venv/bin/python -m pytest -q",
+    "passed": 702,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 299.36,
+    "gnu_wall_seconds": 299.84,
+    "user_seconds": 399.73,
+    "system_seconds": 5.43,
+    "max_rss_kib": 419692,
+    "swap_used": false
+  },
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "xgboost": "3.5.0",
+    "kaggle_install_dependencies_added": false
+  },
+  "scope": {
+    "development_patients": 974,
+    "confirmation_access": false,
+    "hidden_test_access": false,
+    "full_1146_patient_diagnostics": false,
+    "new_survival_model_training": false,
+    "new_survival_optimization": false,
+    "ensemble_weight_optimization": false,
+    "notebook_generation": false,
+    "submission": false
+  }
+}

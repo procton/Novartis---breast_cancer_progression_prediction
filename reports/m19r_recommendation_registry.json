@@ -1,0 +1,90 @@
+{
+  "schema_version": "m19r-recommendation-registry-v1",
+  "review_checkpoint": "420dc358df2f39eedf933748a308c570778efd76",
+  "execution_status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "primary_recommendation": "M19R_H1_PAIR_STRATIFIED_CONCORDANCE",
+  "recommendations": [
+    {
+      "hypothesis_id": "M19R_H1_PAIR_STRATIFIED_CONCORDANCE",
+      "priority": 1,
+      "title": "Global plus short-gap plus within-clinical-group pairwise logistic survival ranking",
+      "novelty_classification": "Materially new objective/estimand; distinct from M8C.3 long-gap weighting, M15 stacking and M18 environment objectives",
+      "evidence_strength": "Post-hoc exploratory; strong direct OOF evidence of weak short-gap and within-stage discrimination, but no evidence yet that reweighting improves outcomes",
+      "required_dependencies": ["numpy", "pandas", "scipy", "xgboost for secondary K03 A/B components"],
+      "resource_estimate": "Approximately 1-3 CPU minutes and <1 GiB RSS for locked 15-fold matched panel; measure during execution",
+      "execution_feasibility": "High; extends existing exact-pair linear objective and uses current native stack",
+      "required_authorization": "Architect review and Owner authorization for a new survival-model training campaign",
+      "principal_risks": ["Post-hoc subgroup overfitting", "Overall C loss while targeted strata improve", "Later-censor gaps are lower bounds", "Accumulated development-selection bias"],
+      "falsification_criteria": "No short-gap or within-stage benefit relative to uniform ranking, overall clean loss >0.002, or full-15-fold standalone delta <+0.001 without consistent pair-level benefit",
+      "stopping_rule": "Stop after locked global/composite and two ablation controls; no horizon, group, L2 or ensemble-weight sweep",
+      "potential_impact": "Moderate; directly targets measured fine-ordering weakness rather than another model family"
+    },
+    {
+      "hypothesis_id": "M19R_H2_JOINT_BASELINE_PATTERNS",
+      "priority": 2,
+      "title": "Fold-local anonymous joint receptor, metastatic, therapy and initial/baseline-stage categorical patterns",
+      "novelty_classification": "New compact representation of existing dominant information; not evaluated as a matched independent-slot alternative",
+      "evidence_strength": "Post-hoc exploratory; strong baseline importance and observed pattern counts, but prior broad interactions were negative and rare-pattern risk is material",
+      "required_dependencies": ["numpy", "pandas", "scipy", "xgboost for matched tree control"],
+      "resource_estimate": "Approximately 1-3 CPU minutes and <1 GiB RSS for 15-fold panel",
+      "execution_feasibility": "High; deterministic tuple encoders and existing ranking pipeline",
+      "required_authorization": "Architect review and Owner authorization for feature/model campaign",
+      "principal_risks": ["Rare-level overfitting", "Pooling loses key pattern", "Acquisition/missingness proxy", "No gain beyond tree interactions"],
+      "falsification_criteria": "Delta versus independent slots <+0.001 without within-stage benefit, or no material increment in matched tree control",
+      "stopping_rule": "One locked support threshold and tuple panel; no threshold, tuple or model sweep",
+      "potential_impact": "Moderate to high information potential with moderate variance/transfer risk"
+    },
+    {
+      "hypothesis_id": "M19R_H3_PREVALENCE_AWARE_TOXICITY_SET",
+      "priority": 3,
+      "title": "Toxicity burden, normalized composition, entropy and fixed rank-2 masked-set representation",
+      "novelty_classification": "Materially different from M12C independent slots and M12B numeric-only SVD",
+      "evidence_strength": "Post-hoc exploratory; small positive raw-coded toxicity evidence and direct sparse-positive-support audit, but transfer confounding is substantial",
+      "required_dependencies": ["numpy", "pandas", "scipy", "xgboost"],
+      "resource_estimate": "Approximately 2-5 CPU minutes and <1 GiB RSS for matched 15-fold panel",
+      "execution_feasibility": "High; small deterministic summaries and SVD with accepted component-B model",
+      "required_authorization": "Architect review and Owner authorization for feature/model campaign",
+      "principal_risks": ["Surveillance/coding confounding", "SVD captures prevalence only", "Raw slots outperform pooling", "Toxicity-absence fragility"],
+      "falsification_criteria": "Does not exceed original and raw-coded component B by +0.001, SVD adds nothing over simple summaries, or toxicity-absence delta <-0.005",
+      "stopping_rule": "Stop after fixed rank-2 panel; no rank increase, MH/CM expansion or feature search",
+      "potential_impact": "Moderate; addresses concrete sparse-slot instability but small expected effect"
+    },
+    {
+      "hypothesis_id": "M19R_H4_STRICT_ECDF_INTERPOLATION",
+      "priority": 4,
+      "title": "Strict monotone training-reference interpolation and separate cross-fitted-reference sensitivity",
+      "novelty_classification": "New normalization control for K03; distinct from prior cross-fitted TabICL/stacking references",
+      "evidence_strength": "Direct implementation and OOF evidence of avoidable ties and in-sample optimism; pair fraction is small so expected effect is low",
+      "required_dependencies": ["numpy", "pandas", "scipy", "xgboost for component refits"],
+      "resource_estimate": "Seconds for OOF interpolation diagnostic; a few CPU minutes and <1 GiB for full reference sensitivity",
+      "execution_feasibility": "Very high for interpolation; high for cross-fitting with existing inner-fold infrastructure",
+      "required_authorization": "Architect/Owner approval for normalization experiment; deterministic OOF diagnostic followed by authorized fold-local refits if needed",
+      "principal_risks": ["Ensemble spacing worsens C", "Tail extrapolation instability", "Cross-fit reference variance", "Implicit normalization search"],
+      "falsification_criteria": "No tie reduction, clean C reduction >0.001 without robust offset, or cross-fitting increases variance without reducing mismatch",
+      "stopping_rule": "Only four locked normalization conditions; no alternative transform, tail scale, knot grid or weight search",
+      "potential_impact": "Low magnitude but high certainty and very low cost"
+    },
+    {
+      "hypothesis_id": "M19R_H5_REGISTRY_QRS_PR_SPECIALIST",
+      "priority": 5,
+      "title": "Registry-only QRS/PR component-C specialist with bit-identical K03 trial fallback",
+      "novelty_classification": "Unexplored clean study-routed use of deliberately excluded registry measurements; no dedicated prior campaign found",
+      "evidence_strength": "Metric/feature-governance rationale only; predictive QRS/PR signal unverified and trial performance unobservable",
+      "required_dependencies": ["numpy", "pandas", "scipy", "xgboost"],
+      "resource_estimate": "Approximately 1-3 CPU minutes and <1 GiB RSS for registry 15-fold panel",
+      "execution_feasibility": "Technically high, but blocked pending separate STUDYTYPE routing scientific and competition-compliance approval",
+      "required_authorization": "Separate explicit Architect/Owner routing and competition-compliance approval in addition to model-campaign authorization",
+      "principal_risks": ["Routing noncompliance", "No predictive signal", "Registry ECG-absence instability", "Official benefit capped at half registry delta"],
+      "falsification_criteria": "Registry delta <+0.003, any trial prediction mismatch, registry ECG-absence delta <-0.002, or unresolved compliance concern",
+      "stopping_rule": "Stop after locked QRS/PR panel; no acquisition features, specialist weight fitting or trial-specific model",
+      "potential_impact": "Moderate but capped and governance-sensitive"
+    }
+  ],
+  "not_prioritized": [
+    "Broad public-notebook reconstruction or kernel/seed/weight search",
+    "Additional RMST horizons or same-form discrete hazards",
+    "Further synthetic augmentation or residual correction",
+    "Unqualified external data/pretrained models",
+    "New GPU campaign before CPU mechanism diagnostics"
+  ]
+}
