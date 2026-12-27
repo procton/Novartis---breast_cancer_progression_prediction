@@ -1,0 +1,209 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "3de769e135401355dfd6a63c2677ee9b9c6f7f0ceffb988dc9757b60aeb0c96a",
+  "experiment_fingerprint": "99d691517abb7aed30a0b9e2fc0f1b32dad546b32e7679fe71d8174d5dad6da0",
+  "lifcycle": "Every learned mapping implements fit(outer_training_covariates)->transform(query_covariates)->release(); no survival outcomes accepted; no fitted-state mutation during inference.",
+  "milestone": "M21",
+  "no_clinical_phenotype_naming": true,
+  "no_masked_identity_inference": true,
+  "panel": {
+    "component_a": "REF_K02_AFT_ECOG_CLEAN",
+    "component_b": "M7_XGBCOX_ECOG_CLEAN",
+    "component_c": "corresponding C00-C10 ranker",
+    "ensemble_ids": [
+      "ENS_00",
+      "ENS_01",
+      "ENS_02",
+      "ENS_03",
+      "ENS_04",
+      "ENS_05",
+      "ENS_06",
+      "ENS_07",
+      "ENS_08",
+      "ENS_09",
+      "ENS_10",
+      "ENS_TREE1"
+    ],
+    "ensemble_method": "equal_weight_average_of_training_reference_step_ecdf_midrank_normalized_component_risks",
+    "ensemble_tree1_id": "ENS_TREE1",
+    "ranker_ids": [
+      "C00_CTRL_ORIGINAL",
+      "C01_CTRL_INDEPENDENT_CATEGORICAL",
+      "C02_CTRL_SVD4",
+      "C03_CTRL_RANDOM4",
+      "C04_JOINT_REPLACE",
+      "C05_JOINT_APPEND",
+      "C06_JOINT_NO_STAGE",
+      "C07_MCA4_APPEND",
+      "C08_NMF4_APPEND",
+      "C09_LCA4_APPEND",
+      "C10_MASKED4_APPEND"
+    ],
+    "ranker_to_ensemble": {
+      "C00": "ENS_00",
+      "C01": "ENS_01",
+      "C02": "ENS_02",
+      "C03": "ENS_03",
+      "C04": "ENS_04",
+      "C05": "ENS_05",
+      "C06": "ENS_06",
+      "C07": "ENS_07",
+      "C08": "ENS_08",
+      "C09": "ENS_09",
+      "C10": "ENS_10"
+    },
+    "total_evaluation_rows": 25,
+    "tree_control_ids": [
+      "TREE0_ORIGINAL",
+      "TREE1_JOINT_APPEND"
+    ]
+  },
+  "representation_specifications": {
+    "controls": {
+      "CTRL_INDEPENDENT_CATEGORICAL": "same 19-field rare-pooled disjunctive encoding appended independently to accepted component C",
+      "CTRL_RANDOM4": "four-dimensional Gaussian random projection of same training-derived categorical design matrix with fixed seed 20261227",
+      "CTRL_SVD4": "four-dimensional centered SVD projection of same training-only categorical design matrix; deterministic sign orientation",
+      "standardization": "training mean and population standard deviation (ddof=0), zero-variance columns dropped; no validation centering/scaling"
+    },
+    "family_A": {
+      "groups": {
+        "M": [
+          "METALOC1",
+          "METALOC2",
+          "METALOC3",
+          "METALOC4",
+          "METALOC5",
+          "METALOC6"
+        ],
+        "R": [
+          "RECSTATUS1",
+          "RECSTATUS2",
+          "RECSTATUS3"
+        ],
+        "S": [
+          "STAGEINIT",
+          "STAGEBSL"
+        ],
+        "T": [
+          "THERAPY1",
+          "THERAPY2",
+          "THERAPY3",
+          "THERAPY4"
+        ]
+      },
+      "incomplete_tuple_representation": "explicit __INCOMPLETE__ category when present in training; missing/incomplete patterns never fabricated into complete tuples",
+      "name": "anonymous joint categorical tuple encoding",
+      "one_hot_encoding": "full deterministic category ordering; no interaction Cartesian product across tuple groups",
+      "pooling": "complete observed tuple levels with training support <20 pooled into __OTHER_SUPPORTED_PATTERN__; supported levels retained deterministically",
+      "replacement_boundaries": {
+        "A1_removed_raw_features": [
+          "stage_initial",
+          "stage_baseline",
+          "metastatic_location_slot_1",
+          "metastatic_location_slot_2",
+          "metastatic_location_slot_3",
+          "metastatic_location_slot_4",
+          "metastatic_location_slot_5",
+          "metastatic_location_slot_6",
+          "receptor_status_slot_1",
+          "receptor_status_slot_2",
+          "receptor_status_slot_3",
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy",
+          "metastatic_site_count",
+          "stage_initial_baseline_gap",
+          "therapy_class_count"
+        ],
+        "A3_removed_raw_features": [
+          "metastatic_location_slot_1",
+          "metastatic_location_slot_2",
+          "metastatic_location_slot_3",
+          "metastatic_location_slot_4",
+          "metastatic_location_slot_5",
+          "metastatic_location_slot_6",
+          "receptor_status_slot_1",
+          "receptor_status_slot_2",
+          "receptor_status_slot_3",
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy",
+          "metastatic_site_count",
+          "therapy_class_count"
+        ],
+        "indirect_feature_audit": "Only raw component-C features declaring source_columns in RECSTATUS1-3, METALOC1-6, THERAPY1-4, STAGEINIT/STAGEBSL were identified: the listed direct slots plus metastatic_site_count, therapy_class_count and stage_initial_baseline_gap. age_group_x_metastatic derives from AGEGROUP and META (not METALOC) and remains in A1; no remaining feature after replacement declares a removed source column."
+      },
+      "support_threshold_patients": 20,
+      "unseen_handling": "unseen complete tuple maps deterministically to trained OTHER_PATTERN category if present, otherwise training marginal over tuple categories; unseen rate reported",
+      "variants": {
+        "C04_JOINT_REPLACE": "drop 18 direct R/M/T/S raw component-C features and derived site/stage/therapy counts; append four tuple one-hot blocks",
+        "C05_JOINT_APPEND": "preserve complete accepted component-C raw feature space; append four tuple one-hot blocks",
+        "C06_JOINT_NO_STAGE": "drop 15 direct R/M/T raw component-C features and derived site/therapy counts; append R/M/T tuple blocks; retain original independent stage representation"
+      }
+    },
+    "lca": {
+      "alpha_categorical": 1.0,
+      "alpha_mixture": 1.0,
+      "class_ordering": "descending prior then lexicographic rounded conditional probability matrices",
+      "classes": 4,
+      "empty_profile": "training-fitted class prior returned deterministically",
+      "init_perturbation": 0.1,
+      "initialization": "deterministic Dirichlet-perturbed outer-training empirical category frequencies, uniform class prior",
+      "input": "original 19 categorical fields as multinomial field observations, not independent Bernoulli dummy columns",
+      "max_iter": 300,
+      "missing_handling": "genuinely missing field category omitted from likelihood contribution (marginalized); documented unknown categories retained distinct; unseen query values marginalized and reported",
+      "numerics": "log-domain likelihood, stable logsumexp, positive Dirichlet smoothing",
+      "output": "four posterior class probabilities (simplex redundancy retained)",
+      "tolerance": 1e-07
+    },
+    "masked_reconstruction": {
+      "architecture": "single shared one-hidden-layer tanh encoder mapping field-masked categorical input to 4-d latent; 19 field-specific linear softmax decoders",
+      "embedding": "arithmetic mean of 19 field-masked latent vectors; identical masks/rules across clean/stressed query",
+      "field_balanced_loss": true,
+      "ftol": 1e-12,
+      "gtol": 1e-06,
+      "hidden_activation": "tanh",
+      "hidden_dimension": 4,
+      "initialization": "deterministic sinusoidal small weights, zero biases; no RNG/seed search",
+      "l2_regularization": 0.001,
+      "latent_dimension": 4,
+      "masking": "strict target field complete input block zeroed for its reconstruction path; no target shortcut",
+      "max_iter": 1000,
+      "missing_targets_excluded": true,
+      "optimizer": "deterministic L-BFGS-B with bounds [-5,5] and analytic gradients",
+      "references": {
+        "conditional_baseline": "outer-training deterministic highest-mutual-information single parent field conditional frequency table (Laplace alpha 1); training-only and outcome-independent",
+        "marginal": "outer-training Laplace-smoothed marginal category frequencies"
+      },
+      "weight_bound": 5.0
+    },
+    "mca": {
+      "degenerate_singular_values": "directions with singular value <= max(1e-12, 1e-12*singular_value_max) zeroed and excluded from coordinates; zero-mass columns excluded; fixed 4 dimensions padded/zeroed deterministically",
+      "dimension": 4,
+      "geometry": "standard correspondence-analysis chi-square residual SVD with training column masses; query row profiles projected using training-fitted right singular vectors",
+      "input": "complete disjunctive matrix of 19 permitted baseline categorical fields with explicit missing/unknown categories",
+      "rare_support_min": 20,
+      "sign_orientation": "first maximum absolute loading in each right singular vector forced positive; deterministic",
+      "training_only": "all category frequencies, column masses and singular vectors fitted on outer-training only",
+      "unseen_fallback": "fold-local rare category pooled to __OTHER_RARE__ if present; otherwise neutral training marginal distribution restores field mass"
+    },
+    "nmf": {
+      "factor_normalization": "each basis factor row normalized to unit L2 norm; scale absorbed in training coefficients; factors sorted by descending training coefficient mass then lexicographic rounded basis",
+      "factors": 4,
+      "inference": "each training and validation patient independently projected onto frozen basis by nonnegative L2-regularized least squares (scipy.optimize.nnls augmented rows); no query-batch joint fitting",
+      "init": "NNDSVD-style positive-part truncated SVD of outer-training disjunctive matrix with fixed positive floor 1e-6 for zero entries",
+      "l2_stabilization": 0.01,
+      "max_iter": 2000,
+      "numerical_failure": "non-finite/nonpositive factor or failed finite projection fails closed",
+      "rare_support_min": 20,
+      "tolerance": 0.0005,
+      "update": "multiplicative Frobenius nonnegative alternating updates with fixed L2 stabilization"
+    },
+    "rare_category_support_min": 20,
+    "tuple_support_min": 20
+  },
+  "schema_version": "m21-representation-specification-v1",
+  "verification_report": "reports/m21_representation_verification.json"
+}

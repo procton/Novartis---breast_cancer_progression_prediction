@@ -1,0 +1,1124 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "excluded_representation_inputs": [
+    "STUDYTYPE",
+    "USUBJID",
+    "PROGRESS",
+    "PROGRESSDAY",
+    "all post-Day-99 observations",
+    "visit-frequency/acquisition metadata",
+    "toxicity blocks reserved for H3",
+    "QRS/PR specialization reserved for H5",
+    "longitudinal follow-up ECOG (>Day 0)"
+  ],
+  "features": [
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 3,
+      "category_frequencies_development": {
+        "0": {
+          "count": 834,
+          "fraction": 0.8562628336755647
+        },
+        "1": {
+          "count": 24,
+          "fraction": 0.024640657084188913
+        },
+        "__MISSING__": {
+          "count": 116,
+          "fraction": 0.11909650924024641
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.11909650924024641,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "receptor_status_slot_1",
+      "source_columns": [
+        "RECSTATUS1"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 3,
+          "mean": 3.0,
+          "min": 3
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.02454780361757106,
+          "mean": 0.01378684936863614,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 3,
+      "category_frequencies_development": {
+        "0": {
+          "count": 114,
+          "fraction": 0.11704312114989733
+        },
+        "1": {
+          "count": 780,
+          "fraction": 0.8008213552361396
+        },
+        "__MISSING__": {
+          "count": 80,
+          "fraction": 0.08213552361396304
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.08213552361396304,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "receptor_status_slot_2",
+      "source_columns": [
+        "RECSTATUS2"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 3,
+          "mean": 3.0,
+          "min": 3
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 3,
+      "category_frequencies_development": {
+        "0": {
+          "count": 14,
+          "fraction": 0.014373716632443531
+        },
+        "1": {
+          "count": 883,
+          "fraction": 0.9065708418891171
+        },
+        "__MISSING__": {
+          "count": 77,
+          "fraction": 0.07905544147843943
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.07905544147843943,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.014373716632443531,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "receptor_status_slot_3",
+      "source_columns": [
+        "RECSTATUS3"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 3,
+          "mean": 3.0,
+          "min": 3
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.016795865633074936,
+          "mean": 0.014373444829827508,
+          "min": 0.011508951406649617
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 740,
+          "fraction": 0.7597535934291582
+        },
+        "1": {
+          "count": 234,
+          "fraction": 0.2402464065708419
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "metastatic_location_slot_1",
+      "source_columns": [
+        "METALOC1"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 333,
+          "fraction": 0.34188911704312114
+        },
+        "1": {
+          "count": 641,
+          "fraction": 0.6581108829568788
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "metastatic_location_slot_2",
+      "source_columns": [
+        "METALOC2"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 962,
+          "fraction": 0.9876796714579056
+        },
+        "1": {
+          "count": 12,
+          "fraction": 0.012320328542094456
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.012320328542094456,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "metastatic_location_slot_3",
+      "source_columns": [
+        "METALOC3"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.015345268542199489,
+          "mean": 0.012318621276096493,
+          "min": 0.007712082262210797
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 791,
+          "fraction": 0.8121149897330595
+        },
+        "1": {
+          "count": 183,
+          "fraction": 0.18788501026694046
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "metastatic_location_slot_4",
+      "source_columns": [
+        "METALOC4"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 715,
+          "fraction": 0.7340862422997947
+        },
+        "1": {
+          "count": 259,
+          "fraction": 0.26591375770020537
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "metastatic_location_slot_5",
+      "source_columns": [
+        "METALOC5"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 757,
+          "fraction": 0.7772073921971252
+        },
+        "1": {
+          "count": 217,
+          "fraction": 0.22279260780287474
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "metastatic_location_slot_6",
+      "source_columns": [
+        "METALOC6"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 776,
+          "fraction": 0.7967145790554415
+        },
+        "1": {
+          "count": 198,
+          "fraction": 0.2032854209445585
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "therapy_class_serd",
+      "source_columns": [
+        "THERAPY1"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 231,
+          "fraction": 0.23716632443531827
+        },
+        "1": {
+          "count": 743,
+          "fraction": 0.7628336755646817
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "therapy_class_nsai",
+      "source_columns": [
+        "THERAPY2"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 921,
+          "fraction": 0.9455852156057495
+        },
+        "1": {
+          "count": 53,
+          "fraction": 0.054414784394250515
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "therapy_class_sai",
+      "source_columns": [
+        "THERAPY3"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "opaque masked baseline categorical slot; no anatomical/receptor/drug identity inferred",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 2,
+      "category_frequencies_development": {
+        "0": {
+          "count": 960,
+          "fraction": 0.9856262833675564
+        },
+        "1": {
+          "count": 14,
+          "fraction": 0.014373716632443531
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.014373716632443531,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "therapy_class_chemotherapy",
+      "source_columns": [
+        "THERAPY4"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 2,
+          "mean": 2.0,
+          "min": 2
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.01808785529715762,
+          "mean": 0.014374768823557304,
+          "min": 0.011508951406649617
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "stage history categorical code; no ordinal assumption in representation families",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 8,
+      "category_frequencies_development": {
+        "1": {
+          "count": 97,
+          "fraction": 0.09958932238193019
+        },
+        "3": {
+          "count": 171,
+          "fraction": 0.175564681724846
+        },
+        "4": {
+          "count": 132,
+          "fraction": 0.13552361396303902
+        },
+        "5": {
+          "count": 89,
+          "fraction": 0.09137577002053388
+        },
+        "6": {
+          "count": 29,
+          "fraction": 0.029774127310061602
+        },
+        "7": {
+          "count": 56,
+          "fraction": 0.057494866529774126
+        },
+        "8": {
+          "count": 351,
+          "fraction": 0.3603696098562628
+        },
+        "__MISSING__": {
+          "count": 49,
+          "fraction": 0.050308008213552365
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.050308008213552365,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "stage_initial",
+      "source_columns": [
+        "STAGEINIT"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 8,
+          "mean": 8.0,
+          "min": 8
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "stage history categorical code; no ordinal assumption in representation families",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 8,
+      "category_frequencies_development": {
+        "1": {
+          "count": 1,
+          "fraction": 0.001026694045174538
+        },
+        "3": {
+          "count": 2,
+          "fraction": 0.002053388090349076
+        },
+        "4": {
+          "count": 2,
+          "fraction": 0.002053388090349076
+        },
+        "5": {
+          "count": 3,
+          "fraction": 0.003080082135523614
+        },
+        "6": {
+          "count": 8,
+          "fraction": 0.008213552361396304
+        },
+        "7": {
+          "count": 5,
+          "fraction": 0.00513347022587269
+        },
+        "8": {
+          "count": 946,
+          "fraction": 0.971252566735113
+        },
+        "__MISSING__": {
+          "count": 7,
+          "fraction": 0.007186858316221766
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.007186858316221766,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.021560574948665298,
+      "representation_family_membership": [
+        "Family_A_tuple_groups",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "stage_baseline",
+      "source_columns": [
+        "STAGEBSL"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 3,
+          "mean": 3.0,
+          "min": 3
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.02557544757033248,
+          "mean": 0.021562272137325988,
+          "min": 0.015384615384615385
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "documented baseline covariate category",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 5,
+      "category_frequencies_development": {
+        "1": {
+          "count": 94,
+          "fraction": 0.09650924024640657
+        },
+        "2": {
+          "count": 223,
+          "fraction": 0.22895277207392198
+        },
+        "3": {
+          "count": 284,
+          "fraction": 0.2915811088295688
+        },
+        "4": {
+          "count": 265,
+          "fraction": 0.2720739219712526
+        },
+        "5": {
+          "count": 108,
+          "fraction": 0.11088295687885011
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.0,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Families_B_E_permitted_fields",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "age_group",
+      "source_columns": [
+        "AGEGROUP"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 5,
+          "mean": 5.0,
+          "min": 5
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "documented baseline covariate category",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 6,
+      "category_frequencies_development": {
+        "1": {
+          "count": 66,
+          "fraction": 0.06776180698151951
+        },
+        "2": {
+          "count": 583,
+          "fraction": 0.5985626283367557
+        },
+        "3": {
+          "count": 236,
+          "fraction": 0.24229979466119098
+        },
+        "4": {
+          "count": 4,
+          "fraction": 0.004106776180698152
+        },
+        "99": {
+          "count": 11,
+          "fraction": 0.011293634496919919
+        },
+        "__MISSING__": {
+          "count": 74,
+          "fraction": 0.07597535934291581
+        }
+      },
+      "documented_unknown_values": [
+        "99"
+      ],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.07597535934291581,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.004106776180698152,
+      "representation_family_membership": [
+        "Families_B_E_permitted_fields",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "histologic_grade",
+      "source_columns": [
+        "HISTGRAD"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 6,
+          "mean": 6.0,
+          "min": 6
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.005141388174807198,
+          "mean": 0.004105031847579274,
+          "min": 0.002570694087403599
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "documented baseline covariate category",
+      "baseline_eligibility": "baseline_static_main_table",
+      "cardinality_development_all_values": 3,
+      "category_frequencies_development": {
+        "1": {
+          "count": 104,
+          "fraction": 0.10677618069815195
+        },
+        "2": {
+          "count": 860,
+          "fraction": 0.8829568788501027
+        },
+        "__MISSING__": {
+          "count": 10,
+          "fraction": 0.01026694045174538
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.01026694045174538,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.0,
+      "representation_family_membership": [
+        "Families_B_E_permitted_fields",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "menopausal_status",
+      "source_columns": [
+        "MENOSTAT"
+      ],
+      "source_table": "data/train.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 3,
+          "mean": 3.0,
+          "min": 3
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    },
+    {
+      "accepted_clinical_semantics": "documented baseline covariate category",
+      "baseline_eligibility": "baseline_latest_patient_day_le_0_unique_value",
+      "cardinality_development_all_values": 5,
+      "category_frequencies_development": {
+        "0": {
+          "count": 452,
+          "fraction": 0.46406570841889117
+        },
+        "1": {
+          "count": 333,
+          "fraction": 0.34188911704312114
+        },
+        "2": {
+          "count": 58,
+          "fraction": 0.059548254620123205
+        },
+        "3": {
+          "count": 12,
+          "fraction": 0.012320328542094456
+        },
+        "__MISSING__": {
+          "count": 119,
+          "fraction": 0.12217659137577003
+        }
+      },
+      "documented_unknown_values": [],
+      "masked_code_identity_inference_permitted": false,
+      "masked_identity_restrictions": "original opaque values retained; no named identity mapping",
+      "missing_fraction_development": 0.12217659137577003,
+      "missing_handling": "blank/absent -> explicit __MISSING__ category; never fabricated",
+      "rare_category_handling": "fold-local observed non-missing non-documented-unknown categories with training support <20 pooled into __OTHER_RARE__ for families B/C/controls; missing and documented unknown preserved",
+      "rare_observed_patient_fraction_below_support": 0.012320328542094456,
+      "representation_family_membership": [
+        "Families_B_E_permitted_fields",
+        "controls_independent_categorical_SVD_random"
+      ],
+      "representation_input_field": "ecog_baseline",
+      "source_columns": [
+        "ECOG_BASELINE_DERIVED"
+      ],
+      "source_table": "data/train/ECOG.csv",
+      "temporal_eligibility": "available at/before Day 99 landmark; baseline static fields or ECOG baseline <=0",
+      "training_fold_support": {
+        "training_category_cardinality": {
+          "max": 5,
+          "mean": 5.0,
+          "min": 5
+        },
+        "training_rare_pooled_fraction": {
+          "max": 0.015384615384615385,
+          "mean": 0.012316644908131755,
+          "min": 0.007712082262210797
+        },
+        "validation_unseen_rate": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0
+        }
+      },
+      "unknown_handling": "documented unknown values preserved as distinct categories, never ordinalized or pooled with missing"
+    }
+  ],
+  "field_count": 19,
+  "schema_version": "m21-feature-manifest-v1",
+  "tuple_groups_representation_fields": {
+    "M": [
+      "metastatic_location_slot_1",
+      "metastatic_location_slot_2",
+      "metastatic_location_slot_3",
+      "metastatic_location_slot_4",
+      "metastatic_location_slot_5",
+      "metastatic_location_slot_6"
+    ],
+    "R": [
+      "receptor_status_slot_1",
+      "receptor_status_slot_2",
+      "receptor_status_slot_3"
+    ],
+    "S": [
+      "stage_initial",
+      "stage_baseline"
+    ],
+    "T": [
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy"
+    ]
+  },
+  "tuple_groups_source_columns": {
+    "M": [
+      "METALOC1",
+      "METALOC2",
+      "METALOC3",
+      "METALOC4",
+      "METALOC5",
+      "METALOC6"
+    ],
+    "R": [
+      "RECSTATUS1",
+      "RECSTATUS2",
+      "RECSTATUS3"
+    ],
+    "S": [
+      "STAGEINIT",
+      "STAGEBSL"
+    ],
+    "T": [
+      "THERAPY1",
+      "THERAPY2",
+      "THERAPY3",
+      "THERAPY4"
+    ]
+  }
+}

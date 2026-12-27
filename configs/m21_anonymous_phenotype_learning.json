@@ -1,0 +1,775 @@
+{
+  "accepted_previous_status": "M20_NEGATIVE_SCREENING_RESULT",
+  "bootstrap": {
+    "bootstrap_frequencies_not_posterior_probabilities": true,
+    "common_patient_weights_across_models_and_repeats": true,
+    "fixed_oof": true,
+    "paired_patient_level": true,
+    "primary_deployment_comparison": [
+      "ENS_04",
+      "ENS_00"
+    ],
+    "primary_scientific_comparison": [
+      "C04_JOINT_REPLACE",
+      "C00_CTRL_ORIGINAL"
+    ],
+    "resamples": 2000,
+    "seed": 3201,
+    "stratification": "event status x five frozen observed-time strata within frozen 974 development partition"
+  },
+  "config_version": "1",
+  "date": "2026-12-27",
+  "decision_rules": {
+    "eligible_ensemble_candidates": [
+      "ENS_04",
+      "ENS_05",
+      "ENS_06",
+      "ENS_07",
+      "ENS_08",
+      "ENS_09",
+      "ENS_10",
+      "ENS_TREE1"
+    ],
+    "eligible_mechanism_candidates": [
+      "C04_JOINT_REPLACE",
+      "C05_JOINT_APPEND",
+      "C06_JOINT_NO_STAGE",
+      "C07_MCA4_APPEND",
+      "C08_NMF4_APPEND",
+      "C09_LCA4_APPEND",
+      "C10_MASKED4_APPEND"
+    ],
+    "ensemble_route_a": {
+      "clean_primary_delta_min": 0.003,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002
+    },
+    "ensemble_route_b": {
+      "clean_primary_delta_min": -0.001,
+      "mean_frozen_score_delta_min": 0.0,
+      "mean_schedule_score_delta_min": -0.001,
+      "worst_frozen_score_delta_min": 0.005,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002
+    },
+    "frozen_before_survival_evaluation": true,
+    "mechanism_qualification": {
+      "clean_primary_delta_min": 0.001,
+      "controls_diagnostic_only": true,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "require_positive_vs_random4_for_c07_c10": true,
+      "require_positive_vs_svd4_for_c07_c10": true,
+      "worst_frozen_score_delta_min": -0.003
+    },
+    "no_automatic_deployment_authorization": true,
+    "no_threshold_weakening_after_results": true,
+    "principal_statuses": [
+      "M21_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M21_REPRESENTATION_PROMISING_ENSEMBLE_INCONCLUSIVE",
+      "M21_TARGETED_SIGNAL_ONLY",
+      "M21_NEGATIVE_SCREENING_RESULT"
+    ],
+    "status_precedence": [
+      "M21_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M21_REPRESENTATION_PROMISING_ENSEMBLE_INCONCLUSIVE",
+      "M21_TARGETED_SIGNAL_ONLY",
+      "M21_NEGATIVE_SCREENING_RESULT"
+    ],
+    "targeted_h2_assessment": {
+      "candidate": "C04_JOINT_REPLACE",
+      "comparator": "C00_CTRL_ORIGINAL",
+      "overall_delta_min": 0.001,
+      "overall_metric": "primary mean-of-repeat mean outer-fold registry C-index delta >= 0 when using within-stage route",
+      "require_overall_not_reduced": true,
+      "within_stage_delta_min": 0.003,
+      "within_stage_metric": "aggregate 15-fold pair-instance weighted concordance on supported within-initial-stage pairs (IV/IV or below-IV/below-IV)"
+    },
+    "worst_score_delta_definition": "candidate_minimum_scenario_score_minus_reference_minimum_scenario_score_for_same_group; separate_minimum_of_scenario_specific_deltas_also_reported"
+  },
+  "expected_deliverables": [
+    "configs/m21_anonymous_phenotype_learning.json",
+    "reports/M20_1_reporting_erratum.md",
+    "reports/m21_reference_reconstruction.json",
+    "reports/m21_categorical_information_audit.json",
+    "reports/m21_feature_manifest.json",
+    "reports/m21_joint_pattern_support.json",
+    "reports/m21_representation_specification.json",
+    "reports/m21_representation_verification.json",
+    "reports/m21_mca_diagnostics.json",
+    "reports/m21_nmf_diagnostics.json",
+    "reports/m21_lca_diagnostics.json",
+    "reports/m21_masked_reconstruction.json",
+    "reports/m21_ranker_cv_results.json",
+    "reports/m21_ensemble_cv_results.json",
+    "reports/m21_tree_control_results.json",
+    "reports/m21_matched_control_comparisons.json",
+    "reports/m21_targeted_pair_results.json",
+    "reports/m21_complementarity.json",
+    "reports/m21_paired_comparisons.json",
+    "reports/m21_robustness_results.json",
+    "reports/m21_schedule_results.json",
+    "reports/m21_representation_stability.json",
+    "reports/m21_decision_assessment.json",
+    "reports/m21_candidate_comparison.csv",
+    "reports/m21_runtime_resources.json",
+    "reports/m21_protected_evidence_audit.json",
+    "reports/M21_anonymous_clinical_phenotype_learning.md"
+  ],
+  "expected_k03_reference": {
+    "clean_primary": 0.649927529242,
+    "component_a_standalone_primary": 0.6428796863725658,
+    "component_b_standalone_primary": 0.6411423820917677,
+    "component_c_raw_standalone_primary": 0.6298508369705311,
+    "component_c_standalone_primary": 0.6299027104698656,
+    "cross_initial_stage_supported_pairs": 77541,
+    "event_censor_pair_instances": 104778,
+    "event_event_pair_instances": 78758,
+    "initial_stage_both_missing_pairs": 371,
+    "initial_stage_missing_supported_pairs": 16385,
+    "initial_stage_unclassified_pairs": 16756,
+    "m20_erratum_e0_prior_modalities_primary": 0.6468909406813732,
+    "m20_erratum_e0_prior_sequence_primary": 0.6494078236052822,
+    "m20_erratum_invariant_scenarios": [
+      "S01",
+      "S04",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT"
+    ],
+    "mean_frozen_primary": 0.647185483631,
+    "mean_schedule_primary": 0.648129485001,
+    "pair_instances_15fold_total": 183536,
+    "repeat_2027_primary": 0.65651246121,
+    "repeat_2028_primary": 0.650908663028,
+    "repeat_2029_primary": 0.642361463488,
+    "within_initial_stage_below_iv_pairs": 67011,
+    "within_initial_stage_iv_pairs": 22228,
+    "worst_frozen_primary": 0.642222758886,
+    "worst_frozen_scenario": "S05d_longitudinal_absent",
+    "worst_schedule_primary": 0.645894920163,
+    "worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED"
+  },
+  "m12c_reference": {
+    "artifact_root": "artifacts/m12c/m12c-474970c09a616af9",
+    "component_c_artifact_schema": "m12c-component-c-fold-v1",
+    "component_c_id": "component_c_rank_transfer",
+    "config_path": "configs/m12c_clinical_information_recovery.json",
+    "config_sha256": "81cc9e82f2facb592606adefafcca5fbb04ecff446f8e8f1fde541bc3830cb40",
+    "feature_manifest_path": "reports/m12c_feature_manifest.json",
+    "feature_manifest_sha256": "6aed214528c5f3deaa5a0d51d37bc07049fe455e96be4d91fde7d604c2c5a9a7",
+    "m12c_experiment_fingerprint": "474970c09a616af9ce9e757a91bb909c216f1d69718e9c7cda66120cd00f1e2f"
+  },
+  "milestone": "M21",
+  "panel": {
+    "component_a": "REF_K02_AFT_ECOG_CLEAN",
+    "component_b": "M7_XGBCOX_ECOG_CLEAN",
+    "component_c": "corresponding C00-C10 ranker",
+    "ensemble_ids": [
+      "ENS_00",
+      "ENS_01",
+      "ENS_02",
+      "ENS_03",
+      "ENS_04",
+      "ENS_05",
+      "ENS_06",
+      "ENS_07",
+      "ENS_08",
+      "ENS_09",
+      "ENS_10",
+      "ENS_TREE1"
+    ],
+    "ensemble_method": "equal_weight_average_of_training_reference_step_ecdf_midrank_normalized_component_risks",
+    "ensemble_tree1_id": "ENS_TREE1",
+    "ranker_ids": [
+      "C00_CTRL_ORIGINAL",
+      "C01_CTRL_INDEPENDENT_CATEGORICAL",
+      "C02_CTRL_SVD4",
+      "C03_CTRL_RANDOM4",
+      "C04_JOINT_REPLACE",
+      "C05_JOINT_APPEND",
+      "C06_JOINT_NO_STAGE",
+      "C07_MCA4_APPEND",
+      "C08_NMF4_APPEND",
+      "C09_LCA4_APPEND",
+      "C10_MASKED4_APPEND"
+    ],
+    "ranker_to_ensemble": {
+      "C00": "ENS_00",
+      "C01": "ENS_01",
+      "C02": "ENS_02",
+      "C03": "ENS_03",
+      "C04": "ENS_04",
+      "C05": "ENS_05",
+      "C06": "ENS_06",
+      "C07": "ENS_07",
+      "C08": "ENS_08",
+      "C09": "ENS_09",
+      "C10": "ENS_10"
+    },
+    "total_evaluation_rows": 25,
+    "tree_control_ids": [
+      "TREE0_ORIGINAL",
+      "TREE1_JOINT_APPEND"
+    ]
+  },
+  "protected_historical_evidence": {
+    "explicit_k03_k04_runtime_sha256": {
+      "configs/k03_calibration.json": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "configs/k04_1a_kaggle_native_runtime.json": "552d618fe21d568776cade2e12de92ff4638ec5fa9be5777a0fe67fc7395b6bb",
+      "configs/k04_full_data_refit.json": "02a8397ab1949ee669cd47afba597e72e06ba17e9246514a9f251dcb9a683448",
+      "configs/kaggle_native_runtime_profile_registry.json": "965fd02406cde48d8d0f649c25120c7fdfce83bc36e6099ca1aa2123dde9b049",
+      "notebooks/k03_three_family_ensemble.ipynb": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+      "notebooks/k04_1a_native_runtime_ensemble.ipynb": "322a1e5f46972e6c127c893bc10eaf7025aa7b5a8a1a56d206bab65f80ca55d7",
+      "notebooks/k04_full_data_three_family_ensemble.ipynb": "b70dbc9a81567f8ecbcf624d2912df6b3e1d9da6ab09d460758d5aa06a5c54f3"
+    },
+    "m19_integrity_config_path": "configs/m19_asymmetric_residual_survival.json",
+    "m19_integrity_config_sha256": "cacde515eed9012fef18b4c4e7d9804b5f2a8b84f4d17b2b3000ab09c66853ab",
+    "m19r_completion_manifest_path": "reports/m19r_completion_manifest.json",
+    "m19r_completion_manifest_sha256": "c0ed73709650ab3a5c98890e24decbbeb89a197910b49312e59dd636dedf9978",
+    "m20_config_sha256": "bf5e8dfdad5ee267173945eeb4bb5015c8349021c2bd4cdcaa892015327573fc",
+    "m20_files_sha256": {
+      "configs/m20_pair_stratified_ranking.json": "bf5e8dfdad5ee267173945eeb4bb5015c8349021c2bd4cdcaa892015327573fc",
+      "reports/M18_1_comparison_matrix_erratum.md": "7a5c08b79570289b4d7792bfb3b8ae72bbcb15976ff71377e0c1c24f4b2d8394",
+      "reports/M20_pair_stratified_survival_ranking.md": "34aeff87a87af29896361324ec65138254e2fcf6ffae65c5568bd5df938804cb",
+      "reports/M20_prospective_validation_governance.md": "e919f70763c616f9aad0dab0b666c0636d47f2966054fbcfb74b2bdc65931c59",
+      "reports/m18_1_comparison_integrity.json": "0a278a8a00bac3827a6a7a7cd6ce75d0dadf877ceeada2ff049559d4e38811a9",
+      "reports/m18_1_corrected_comparison_matrix.csv": "b3cf203c711542cd6a8060c49939d1197524a8089e8988325f234567a29c665f",
+      "reports/m20_candidate_comparison.csv": "d3a4ed3713f1c26a4971c2d74ee867f420e13012cb40a2f5040b779e05e99ff1",
+      "reports/m20_coefficient_stability.json": "c72213985022a755bf12e2af100debd9705e587a238747719f6f9563ddb92fe1",
+      "reports/m20_config_freeze.json": "752487d81b407b8df52e60869cf5517fded3a5b1eef4f95ff861da2debdefbae",
+      "reports/m20_decision_assessment.json": "84acbefe50262f716cee9d8c1d62bb56b87630021b8bde7e426398fe4246e661",
+      "reports/m20_domain_diagnostics.json": "343a85301e641b592deaba56bb0c73183210130869a5d25d3ac4f0cd47c94061",
+      "reports/m20_effective_weight_diagnostics.json": "d8c9128a119241cff4dc720eaa13249be14d85c41e86ec1772faa619d9520fc2",
+      "reports/m20_ensemble_cv_results.json": "ee2e64e2a2b516a3aa3218e2a7db263616c322e548954afe0b7bafc1fe995fb1",
+      "reports/m20_objective_verification.json": "8854e4670857d17b2f7e10598aae719f70a3376b973378f182e12d4c81cc41cd",
+      "reports/m20_pair_strata_audit.json": "4c58920a8538722be66f09078709d286cd95ecc05bac5a83f219867310e843f2",
+      "reports/m20_paired_comparisons.json": "283031db1faaa385a2ba4222e8f491dcac19a9d146a5311cea8be5939ffb5e27",
+      "reports/m20_protected_evidence_audit.json": "7721b44bc32487038f2b82a43e85be7cf92031665c7c6452d1e51aa9ae1c7215",
+      "reports/m20_ranker_cv_results.json": "a4285dc248d44db9f6d375a2a3029b3e5e72766f41b6fc02704fc130206b86d4",
+      "reports/m20_reference_reconstruction.json": "76873cc24c182319722e53c110d05472f0205b390253d7ba91423631bf39e9fc",
+      "reports/m20_robustness_results.json": "755d84da8bc52767ba2f31275a2ff66be354473bac57b87e0d879584cacf4a29",
+      "reports/m20_run_summary.json": "6dcbad45ce89caf2298fd40e10f5873e7c32fabea49beb0270ec5a5d2e585f05",
+      "reports/m20_runtime_resources.json": "0d1576b414e4338a4b4f4f58f04b70f907594331460e97922f27f587cf74e28c",
+      "reports/m20_schedule_results.json": "8012ab6806b03850d951e4503e20c2b5f1182cb1135f957df3f1147c9c95cdbb",
+      "reports/m20_targeted_pair_results.json": "64232b5a569624b084b28b062e7a7958458aa59e343e07da407622d6c297f628",
+      "reports/m20_verification_tests.json": "6f07db68c23b1ffd24c04f8606c1876b6238aa16493bba90ff1002484ae8c567",
+      "scripts/run_m20_campaign.py": "5f8058872507386ee95a83ea1b8a3b32a36e2a55a238b813dcccfacd4f216a08",
+      "src/novartis_pfs/m20/__init__.py": "4743396846f2015c35d411df8b1e36c1b88f171451fafd171ed3c0d58b8b1d52",
+      "src/novartis_pfs/m20/bootstrap_m20.py": "120e7ead117bfe95fab2b15e665ea10a4fee78fcf597b6435d702b45e57a5ce1",
+      "src/novartis_pfs/m20/config.py": "b0e02c0d641618c7ae09482a9c99c756c3bf748635ef748e2da7bb54dc59aa22",
+      "src/novartis_pfs/m20/context.py": "ba2b6fbef9c482a0bb27d814f2b83990a4ad4003a9a7359f5f90eafcae11c160",
+      "src/novartis_pfs/m20/erratum.py": "f0c6313dd34db9de3103acfe3c33a1d4d9364ce237eeb36ebcbe9dec6b4e6858",
+      "src/novartis_pfs/m20/fold.py": "f9770b19af667c6e1bd7539f26033a9b63dc33a267dd2eea28a7d88d64bb1a51",
+      "src/novartis_pfs/m20/objective.py": "f8d29668e7902908208e1e39d26c9216d3db3a52ddc10fd5eb18c0080ccaf6bc",
+      "src/novartis_pfs/m20/pairs.py": "6d01eee60cd76a9d1b1c606e626880a50cdfb234cdfedd483148d88beb31fed7",
+      "src/novartis_pfs/m20/protected.py": "3f33f6c2c09b4b0ed2c721002549cd1878938f2e18d0721c5082d850c942f048",
+      "src/novartis_pfs/m20/reference.py": "353374f6bc74f26cb146560adbed8d4122d0976015d27b674c4dba24e2b70743",
+      "src/novartis_pfs/m20/reporting.py": "478662798014a43abdca3b13be915f2e0ce0e661dfa996652a39a99aee84da39",
+      "src/novartis_pfs/m20/runner.py": "ebdc6ac9c3ab86cbef91edc75544c7314afb4f93539978240e0d16c27a85a24c",
+      "src/novartis_pfs/m20/store.py": "32aea823fd5493d8a5131f2de21b2b613030ea27e63112e53d4bf071898d97ff",
+      "src/novartis_pfs/m20/verification.py": "cf952ec41fb7cf2af6bd451ecfb142d53fdcdfcbb7c7cb8eb1499d6e78e6a080",
+      "tests/test_m20_campaign_support.py": "b33807e55323a8a63173d79d43873d73b1d9b767709722436d412ac91f1df16e",
+      "tests/test_m20_erratum.py": "c6c2890e3486f14f8467796f9d942f188794101e779cd391c2801728538182c0",
+      "tests/test_m20_evidence.py": "7fec12a6db24b853d77844c99e4bbf2b29e94ff451ca731ce196f5e43c4f1246",
+      "tests/test_m20_objective.py": "ffedd7b878f7f0efdb379537f2e73eb2f0509d5ab8044affb6ea1ec1c3332555"
+    },
+    "private_m9_4b_artifacts_sha256": {
+      "artifacts/m9_4/confirmation_execution/confirmation_access_marker.json": "27c31c785ffbc4928997690a3df1186871c01c4fe5cd86de9da60443735b2f04",
+      "artifacts/m9_4/confirmation_execution/evaluation_receipt.json": "05c7f0688fb7578269df9a69a511192b0d39d270d5768b6891bb3b26594d15e7",
+      "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions.npz": "d492752164c82f5aa6188912ebb81d5090b4032cdca58cc86c37944a2d3f7f93",
+      "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions_manifest.json": "cd06a191a7ef0ecc62674f1007453c469c46ad50291b3af879c6a1b935b9bcdf"
+    },
+    "raw_csv_files_count": 19,
+    "third_party_notebook_expected_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "third_party_notebook_path": "other/day-99-a-second-opinion-beyond-0-73.ipynb"
+  },
+  "pseudo_domain_protocol": {
+    "adequacy_rule": {
+      "censored_min": 15,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 50
+    },
+    "axes": [
+      {
+        "axis_id": "age_at_diagnosis",
+        "domains": [
+          "age_under_70",
+          "age_70_or_older"
+        ]
+      },
+      {
+        "axis_id": "baseline_ecog_severity",
+        "domains": [
+          "baseline_ecog_0_1",
+          "baseline_ecog_2_4"
+        ]
+      },
+      {
+        "axis_id": "initial_metastatic_stage",
+        "domains": [
+          "initial_stage_IV",
+          "initial_stage_below_IV"
+        ]
+      },
+      {
+        "axis_id": "histologic_grade",
+        "domains": [
+          "histologic_grade_high",
+          "histologic_grade_low"
+        ]
+      },
+      {
+        "axis_id": "documented_nsai_therapy_class",
+        "domains": [
+          "nsai_class_yes",
+          "nsai_class_no"
+        ]
+      }
+    ],
+    "descriptive_only_no_subgroup_optimization_or_selection": true,
+    "m8c_config_path": "configs/m8c_clinical_domain_generalization.json",
+    "m8c_config_sha256": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a"
+  },
+  "reference_k03": {
+    "component_m7_candidate_ids": {
+      "component_a_aft_ecog": "REF_K02_AFT_ECOG_CLEAN",
+      "component_b_xgbcox_ecog": "M7_XGBCOX_ECOG_CLEAN",
+      "component_c_rank_transfer": "M7_RANK_TRANSFER_CLEAN"
+    },
+    "component_order": [
+      "component_a_aft_ecog",
+      "component_b_xgbcox_ecog",
+      "component_c_rank_transfer"
+    ],
+    "config_path": "configs/k03_calibration.json",
+    "config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+    "expected_component_checkpoints": 45,
+    "expected_schedule_caches": 15,
+    "k03_schedule_cache_root": "artifacts/m9_1/k03_schedule",
+    "k03_schedule_schema": "m9-k03-schedule-fold-v1",
+    "m7_checkpoint_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "m7_checkpoint_schema": "m7-fold-checkpoint-v1",
+    "m7_experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+    "m9_reference_config_sha256": "1c78a554e059989dff8b347e7c3f1f2d4dadef93f2552b11383de70b12ce4de4",
+    "reference_numerical_tolerance": 1e-09
+  },
+  "representation_specifications": {
+    "controls": {
+      "CTRL_INDEPENDENT_CATEGORICAL": "same 19-field rare-pooled disjunctive encoding appended independently to accepted component C",
+      "CTRL_RANDOM4": "four-dimensional Gaussian random projection of same training-derived categorical design matrix with fixed seed 20261227",
+      "CTRL_SVD4": "four-dimensional centered SVD projection of same training-only categorical design matrix; deterministic sign orientation",
+      "standardization": "training mean and population standard deviation (ddof=0), zero-variance columns dropped; no validation centering/scaling"
+    },
+    "family_A": {
+      "groups": {
+        "M": [
+          "METALOC1",
+          "METALOC2",
+          "METALOC3",
+          "METALOC4",
+          "METALOC5",
+          "METALOC6"
+        ],
+        "R": [
+          "RECSTATUS1",
+          "RECSTATUS2",
+          "RECSTATUS3"
+        ],
+        "S": [
+          "STAGEINIT",
+          "STAGEBSL"
+        ],
+        "T": [
+          "THERAPY1",
+          "THERAPY2",
+          "THERAPY3",
+          "THERAPY4"
+        ]
+      },
+      "incomplete_tuple_representation": "explicit __INCOMPLETE__ category when present in training; missing/incomplete patterns never fabricated into complete tuples",
+      "name": "anonymous joint categorical tuple encoding",
+      "one_hot_encoding": "full deterministic category ordering; no interaction Cartesian product across tuple groups",
+      "pooling": "complete observed tuple levels with training support <20 pooled into __OTHER_SUPPORTED_PATTERN__; supported levels retained deterministically",
+      "replacement_boundaries": {
+        "A1_removed_raw_features": [
+          "stage_initial",
+          "stage_baseline",
+          "metastatic_location_slot_1",
+          "metastatic_location_slot_2",
+          "metastatic_location_slot_3",
+          "metastatic_location_slot_4",
+          "metastatic_location_slot_5",
+          "metastatic_location_slot_6",
+          "receptor_status_slot_1",
+          "receptor_status_slot_2",
+          "receptor_status_slot_3",
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy",
+          "metastatic_site_count",
+          "stage_initial_baseline_gap",
+          "therapy_class_count"
+        ],
+        "A3_removed_raw_features": [
+          "metastatic_location_slot_1",
+          "metastatic_location_slot_2",
+          "metastatic_location_slot_3",
+          "metastatic_location_slot_4",
+          "metastatic_location_slot_5",
+          "metastatic_location_slot_6",
+          "receptor_status_slot_1",
+          "receptor_status_slot_2",
+          "receptor_status_slot_3",
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy",
+          "metastatic_site_count",
+          "therapy_class_count"
+        ],
+        "indirect_feature_audit": "Only raw component-C features declaring source_columns in RECSTATUS1-3, METALOC1-6, THERAPY1-4, STAGEINIT/STAGEBSL were identified: the listed direct slots plus metastatic_site_count, therapy_class_count and stage_initial_baseline_gap. age_group_x_metastatic derives from AGEGROUP and META (not METALOC) and remains in A1; no remaining feature after replacement declares a removed source column."
+      },
+      "support_threshold_patients": 20,
+      "unseen_handling": "unseen complete tuple maps deterministically to trained OTHER_PATTERN category if present, otherwise training marginal over tuple categories; unseen rate reported",
+      "variants": {
+        "C04_JOINT_REPLACE": "drop 18 direct R/M/T/S raw component-C features and derived site/stage/therapy counts; append four tuple one-hot blocks",
+        "C05_JOINT_APPEND": "preserve complete accepted component-C raw feature space; append four tuple one-hot blocks",
+        "C06_JOINT_NO_STAGE": "drop 15 direct R/M/T raw component-C features and derived site/therapy counts; append R/M/T tuple blocks; retain original independent stage representation"
+      }
+    },
+    "lca": {
+      "alpha_categorical": 1.0,
+      "alpha_mixture": 1.0,
+      "class_ordering": "descending prior then lexicographic rounded conditional probability matrices",
+      "classes": 4,
+      "empty_profile": "training-fitted class prior returned deterministically",
+      "init_perturbation": 0.1,
+      "initialization": "deterministic Dirichlet-perturbed outer-training empirical category frequencies, uniform class prior",
+      "input": "original 19 categorical fields as multinomial field observations, not independent Bernoulli dummy columns",
+      "max_iter": 300,
+      "missing_handling": "genuinely missing field category omitted from likelihood contribution (marginalized); documented unknown categories retained distinct; unseen query values marginalized and reported",
+      "numerics": "log-domain likelihood, stable logsumexp, positive Dirichlet smoothing",
+      "output": "four posterior class probabilities (simplex redundancy retained)",
+      "tolerance": 1e-07
+    },
+    "masked_reconstruction": {
+      "architecture": "single shared one-hidden-layer tanh encoder mapping field-masked categorical input to 4-d latent; 19 field-specific linear softmax decoders",
+      "embedding": "arithmetic mean of 19 field-masked latent vectors; identical masks/rules across clean/stressed query",
+      "field_balanced_loss": true,
+      "ftol": 1e-12,
+      "gtol": 1e-06,
+      "hidden_activation": "tanh",
+      "hidden_dimension": 4,
+      "initialization": "deterministic sinusoidal small weights, zero biases; no RNG/seed search",
+      "l2_regularization": 0.001,
+      "latent_dimension": 4,
+      "masking": "strict target field complete input block zeroed for its reconstruction path; no target shortcut",
+      "max_iter": 1000,
+      "missing_targets_excluded": true,
+      "optimizer": "deterministic L-BFGS-B with bounds [-5,5] and analytic gradients",
+      "references": {
+        "conditional_baseline": "outer-training deterministic highest-mutual-information single parent field conditional frequency table (Laplace alpha 1); training-only and outcome-independent",
+        "marginal": "outer-training Laplace-smoothed marginal category frequencies"
+      },
+      "weight_bound": 5.0
+    },
+    "mca": {
+      "degenerate_singular_values": "directions with singular value <= max(1e-12, 1e-12*singular_value_max) zeroed and excluded from coordinates; zero-mass columns excluded; fixed 4 dimensions padded/zeroed deterministically",
+      "dimension": 4,
+      "geometry": "standard correspondence-analysis chi-square residual SVD with training column masses; query row profiles projected using training-fitted right singular vectors",
+      "input": "complete disjunctive matrix of 19 permitted baseline categorical fields with explicit missing/unknown categories",
+      "rare_support_min": 20,
+      "sign_orientation": "first maximum absolute loading in each right singular vector forced positive; deterministic",
+      "training_only": "all category frequencies, column masses and singular vectors fitted on outer-training only",
+      "unseen_fallback": "fold-local rare category pooled to __OTHER_RARE__ if present; otherwise neutral training marginal distribution restores field mass"
+    },
+    "nmf": {
+      "factor_normalization": "each basis factor row normalized to unit L2 norm; scale absorbed in training coefficients; factors sorted by descending training coefficient mass then lexicographic rounded basis",
+      "factors": 4,
+      "inference": "each training and validation patient independently projected onto frozen basis by nonnegative L2-regularized least squares (scipy.optimize.nnls augmented rows); no query-batch joint fitting",
+      "init": "NNDSVD-style positive-part truncated SVD of outer-training disjunctive matrix with fixed positive floor 1e-6 for zero entries",
+      "l2_stabilization": 0.01,
+      "max_iter": 2000,
+      "numerical_failure": "non-finite/nonpositive factor or failed finite projection fails closed",
+      "rare_support_min": 20,
+      "tolerance": 0.0005,
+      "update": "multiplicative Frobenius nonnegative alternating updates with fixed L2 stabilization"
+    },
+    "rare_category_support_min": 20,
+    "tuple_support_min": 20
+  },
+  "representation_stresses": {
+    "M21_S_METASTATIC_UNKNOWN": {
+      "blank_source_columns": [
+        "METALOC1",
+        "METALOC2",
+        "METALOC3",
+        "METALOC4",
+        "METALOC5",
+        "METALOC6"
+      ],
+      "scope": "validation features only; clean-fitted states reused; no fabricated values"
+    },
+    "M21_S_RECEPTOR_UNKNOWN": {
+      "blank_source_columns": [
+        "RECSTATUS1",
+        "RECSTATUS2",
+        "RECSTATUS3"
+      ],
+      "scope": "validation features only; clean-fitted states reused; no fabricated values"
+    },
+    "M21_S_STAGE_HISTORY_UNKNOWN": {
+      "blank_source_columns": [
+        "STAGEINIT",
+        "STAGEBSL"
+      ],
+      "scope": "validation features only; clean-fitted states reused; no fabricated values"
+    },
+    "M21_S_THERAPY_UNKNOWN": {
+      "blank_source_columns": [
+        "THERAPY1",
+        "THERAPY2",
+        "THERAPY3",
+        "THERAPY4"
+      ],
+      "scope": "validation features only; clean-fitted states reused; no fabricated values"
+    }
+  },
+  "resource_policy": {
+    "accepted_ab_nthread": 2,
+    "atomic_checksum_verified_checkpoints": true,
+    "cpu_only": true,
+    "hard_process_tree_ceiling_gib": 10.0,
+    "initial_campaign_wall_budget_seconds": 3600,
+    "initial_environment_overrides": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "max_total_compute_threads": 4,
+    "max_workers": 1,
+    "measure_first_complete_outer_fold_runtime": true,
+    "preferred_peak_rss_gib": 2.0,
+    "private_artifacts_root": "artifacts/m21",
+    "ranker_blas_omp_threads": 1,
+    "resumable": true
+  },
+  "scenario_lists": {
+    "all_26_existing": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "all_30": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN"
+    ],
+    "extended_robustness_19": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "m12c_feature_block_6": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "m21_representation_4": [
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN"
+    ],
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ]
+  },
+  "schema_version": "m21-anonymous-phenotype-learning-config-v1",
+  "scope_and_constraints": {
+    "allowed_packages_only_stdlib_numpy_pandas_scipy_xgboost": true,
+    "committed_reports_aggregate_only_no_patient_identifiers": true,
+    "confirmation_partition_unavailable": true,
+    "cpu_only": true,
+    "development_censored": 459,
+    "development_events": 515,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_patients": 974,
+    "frozen_development_partition_only": true,
+    "kaggle_install_dependencies_empty": true,
+    "no_adaptive_candidate_expansion": true,
+    "no_automatic_candidate_promotion": true,
+    "no_changes_to_accepted_survival_objectives": true,
+    "no_external_communications": true,
+    "no_external_datasets_or_pretrained_assets": true,
+    "no_full_1146_diagnostic_or_refit": true,
+    "no_gpu_or_cuda": true,
+    "no_hidden_test_access": true,
+    "no_historical_branch_reopening": true,
+    "no_hyperparameter_seed_dimension_or_weight_search": true,
+    "no_kaggle_execution": true,
+    "no_leaderboard_optimization": true,
+    "no_mapping_of_masked_slots_to_named_identities": true,
+    "no_modification_of_k03_or_k04_1a": true,
+    "no_network_downloads": true,
+    "no_new_acquisition_sensitive_or_technical_predictors": true,
+    "no_new_dependencies": true,
+    "no_notebook_generation": true,
+    "no_outcome_dependent_representation_construction": true,
+    "no_public_notebook_execution": true,
+    "no_scientific_changes_to_historical_artifacts": true,
+    "no_submission": true,
+    "no_supervised_embedding_learning": true,
+    "no_target_encoding": true,
+    "no_torch_or_tensorflow": true,
+    "no_transductive_representations": true,
+    "no_treatment_recommendations": true,
+    "no_validation_derived_vocabularies_frequencies_centering_or_normalization": true,
+    "patient_level_artifacts_only_in_ignored_artifacts_m21": true,
+    "preserve_adr_057_adr_058_adr_075": true,
+    "preserve_existing_environments": true
+  },
+  "starting_checkpoint": "2198ddbe40d217a60e6f8c733f0975b2f16d672c",
+  "survival_contract": {
+    "ab_components": "accepted K03 component A/B definitions refitted fold-locally with exact parity to M7 checkpoints",
+    "exact_comparable_pairs": true,
+    "feature_space": "F_SHARED_TRANSFER_V2",
+    "l2": 1.0,
+    "max_iter": 400,
+    "objective": "uniform_pairwise_logistic_ranking",
+    "optimizer": {
+      "ftol": 1e-13,
+      "gtol": 1e-08,
+      "initial_weights": "zeros",
+      "maxls": 50,
+      "method": "L-BFGS-B"
+    },
+    "pair_weighting": "uniform_no_m20_weighting",
+    "preprocessing_policy": "clinical_value_focused",
+    "regularizer": "0.5 * l2 * ||beta||^2 applied once",
+    "risk_direction": "higher_linear_score_means_earlier_progression_risk",
+    "tree_controls": "TREE0 = accepted component B; TREE1 = accepted component B parameters on compact encoded features plus scaled Family-A R/M/T/S tuple encodings"
+  },
+  "title": "Anonymous clinical phenotype representation learning",
+  "validation": {
+    "confirmation_partition_size": 172,
+    "confirmation_partition_used_for_modeling": false,
+    "development_partition_size": 974,
+    "inner_folds": 3,
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "outer_folds": 15,
+    "outer_folds_per_repeat": 5,
+    "primary_metric": "mean over repeats of per-repeat mean within-outer-fold registry Harrell C-index",
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  }
+}
