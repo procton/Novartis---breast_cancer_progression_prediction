@@ -1,0 +1,1015 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "component_model_config": {
+    "component_a_source": "unchanged_accepted_m21_k03_reference",
+    "component_b_family": "xgboost_cox",
+    "component_b_objective": "survival:cox",
+    "component_b_params": {
+      "colsample_bytree": 0.8,
+      "device": "cpu",
+      "eta": 0.05,
+      "max_depth": 2,
+      "min_child_weight": 10.0,
+      "nthread": 2,
+      "num_boost_round": 100,
+      "reg_alpha": 0.0,
+      "reg_lambda": 10.0,
+      "seed": 0,
+      "subsample": 0.8,
+      "tree_method": "hist",
+      "verbosity": 0
+    },
+    "component_c_source": "unchanged_accepted_m21_k03_reference",
+    "component_order": [
+      "component_a_aft_ecog",
+      "component_b_xgbcox_ecog",
+      "component_c_rank_transfer"
+    ],
+    "early_stopping_used": false,
+    "ensemble_formula": "E_k=(ECDF_A(raw_A)+ECDF_Bk(raw_Bk)+ECDF_C(raw_C))/3",
+    "ensemble_weights": {
+      "component_a": 0.3333333333333333,
+      "component_b": 0.3333333333333333,
+      "component_c": 0.3333333333333333
+    },
+    "fixed_train_budget": true,
+    "no_ensemble_weight_fitting": true,
+    "no_learned_routing": true,
+    "no_second_normalization": true,
+    "no_strict_ecdf_interpolation": true,
+    "no_validation_or_query_normalization": true,
+    "normalization": "accepted historical step ECDF midrank F(x)=(count(ref<x)+0.5*count(ref==x))/n_ref fitted independently on each component's own clean outer-training predictions only",
+    "risk_direction": "higher_prediction_higher_risk"
+  },
+  "config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+  "date": "2026-12-27",
+  "diagnostics_and_decision_rules": {
+    "bootstrap": {
+      "chunk_size": 100,
+      "common_weights_all_candidates_repeats": true,
+      "fixed_oof": true,
+      "frequencies_not_posterior_probabilities": true,
+      "patient_level_paired": true,
+      "resamples": 2000,
+      "seed": 3201,
+      "stratification": "event status x five frozen observed-time strata within development partition"
+    },
+    "documentation_strata_definition": {
+      "definitions": {
+        "documented_zero_no_positive_detail": "both totals documented finite ==0 and no positive detail cell in any of four views",
+        "positive_complete_detail": "at least one positive total or positive detail; for every family with positive total both SOC and HLG views fully observed (all schema slots finite) and at least one positive retained detail cell in that family",
+        "positive_incomplete_detail": "remaining observed-total patients with positive burden/detail but missing, partial, zero retained positive detail or source inconsistency",
+        "unknown_or_missing_total": "either CTCCOUNT or SAECOUNT missing in raw main"
+      },
+      "nonoverlapping_exhaustive": true,
+      "strata": [
+        "unknown_or_missing_total",
+        "documented_zero_no_positive_detail",
+        "positive_complete_detail",
+        "positive_incomplete_detail"
+      ],
+      "warning_condition_1": "if candidate minus reference total net equivalent-pair change >0 and cross-documentation-state net equivalent-pair change >0, compute cross_state_net / total_net; trigger if >0.75; leave ratio null and not triggered for zero or negative net gain",
+      "warning_condition_2": "complete detail removal reduction = candidate_clean_primary - candidate_M12C_S_TOX_DETAIL_UNAVAILABLE_primary (equals reduction of candidate K03-relative clean delta because reference is toxicity-invariant); trigger if >0.005",
+      "warning_condition_3": "diagnostic documentation-only comparison available: trigger if ED01 clean primary >= candidate ensemble clean primary -0.0005 for ensemble candidates, or D01 clean primary >= candidate standalone B clean primary -0.0005 for standalone candidates; also independently report ED01 versus E00"
+    },
+    "documentation_warning_label": "M22_DOCUMENTATION_SPECIALIZATION_WARNING",
+    "execution_completeness_statuses": [
+      "COMPLETE",
+      "PARTIAL_RESUMABLE_BUDGET_STOP",
+      "BLOCKED_OR_FAILED"
+    ],
+    "h3_original_m19r_assessment": {
+      "preserve_decision_even_if_secondary_representation_performs_well": true,
+      "primary_representation": "B09_SET_SVD2",
+      "report_B09_vs_B05": true,
+      "standalone_improve_B00_min": 0.001,
+      "standalone_improve_B01_min": 0.001,
+      "unsupported_if_any": [
+        "either primary standalone threshold vs B00 or B01 fails",
+        "B09 does not improve B05 AND E09 clean primary improvement vs E00 is less than 0.001",
+        "E09 complete toxicity-absence delta versus K03/E00 is below -0.005"
+      ]
+    },
+    "margin_bins": [
+      [
+        0.0,
+        0.025,
+        "[0,0.025)"
+      ],
+      [
+        0.025,
+        0.05,
+        "[0.025,0.05)"
+      ],
+      [
+        0.05,
+        0.1,
+        "[0.05,0.10)"
+      ],
+      [
+        0.1,
+        0.2,
+        "[0.10,0.20)"
+      ],
+      [
+        0.2,
+        1.0,
+        "[0.20,1.00]"
+      ]
+    ],
+    "mechanism_qualification": {
+      "applies_to": [
+        "B02_BURDEN",
+        "B03_BURDEN_BREADTH",
+        "B04_PREVALENCE_POOL",
+        "B05_COMPOSITION",
+        "B06_TF_NORMALIZED",
+        "B07_TFIDF",
+        "B08_SHRUNK_COMPOSITION",
+        "B09_SET_SVD2",
+        "B10_CONDITIONAL_BURDEN"
+      ],
+      "clean_delta_vs_B01_min": 0.0,
+      "clean_standalone_delta_vs_B00_min": 0.002,
+      "complete_toxicity_absence_delta_vs_B00_min": -0.005,
+      "direct_simpler_control_positive_clean_delta_required_for": [
+        "B03_BURDEN_BREADTH",
+        "B05_COMPOSITION",
+        "B07_TFIDF",
+        "B08_SHRUNK_COMPOSITION",
+        "B09_SET_SVD2",
+        "B10_CONDITIONAL_BURDEN"
+      ],
+      "interpretation_caveats": [
+        "do not attribute gains uniquely to one mechanism when several feature definitions change simultaneously",
+        "do not interpret B07 as evidence for IDF weighting if B06 performs equally well or better",
+        "do not interpret B09 as evidence for latent structure if B05 performs equally well or better"
+      ],
+      "mean_frozen_score_delta_vs_B00_min": -0.001,
+      "mean_schedule_score_delta_vs_B00_min": -0.001,
+      "minimum_nonnegative_folds_vs_B00": 9,
+      "minimum_positive_repeats": 2,
+      "report_B04_pooling_vs_historical_B01": true,
+      "worst_frozen_score_delta_vs_B00_min": -0.003
+    },
+    "no_automatic_promotion_or_deployment": true,
+    "no_incomplete_campaign_definitive_negative": true,
+    "no_threshold_relaxation_after_results": true,
+    "principal_status_selection_order": [
+      "M22_BLOCKED_INTEGRITY_OR_NUMERICAL_FAILURE",
+      "M22_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M22_TOXICITY_REPRESENTATION_PROMISING",
+      "M22_H3_TARGETED_SIGNAL_ONLY",
+      "M22_NEGATIVE_SCREENING_RESULT"
+    ],
+    "principal_statuses": [
+      "M22_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M22_TOXICITY_REPRESENTATION_PROMISING",
+      "M22_H3_TARGETED_SIGNAL_ONLY",
+      "M22_NEGATIVE_SCREENING_RESULT",
+      "M22_BLOCKED_INTEGRITY_OR_NUMERICAL_FAILURE"
+    ],
+    "route_a": {
+      "applies_to": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "clean_primary_delta_vs_E00_min": 0.003,
+      "complete_detail_absence_delta_vs_E00_min": -0.003,
+      "complete_toxicity_absence_delta_vs_E00_min": -0.003,
+      "mean_frozen_score_delta_vs_E00_min": -0.001,
+      "mean_schedule_score_delta_vs_E00_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeats": 2,
+      "require_positive_clean_delta_vs_E01": true,
+      "worst_frozen_score_delta_vs_E00_min": -0.002,
+      "worst_m21_stress_score_delta_vs_E00_min": -0.005,
+      "worst_schedule_score_delta_vs_E00_min": -0.002,
+      "worst_toxicity_specific_stress_score_delta_vs_E00_min": -0.003
+    },
+    "route_b": {
+      "applies_to": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "clean_primary_delta_vs_E00_min": -0.001,
+      "complete_detail_absence_delta_vs_E00_min": -0.003,
+      "complete_toxicity_absence_delta_vs_E00_min": -0.003,
+      "mean_frozen_score_delta_vs_E00_min": 0.0,
+      "mean_schedule_score_delta_vs_E00_min": -0.001,
+      "worst_frozen_score_improvement_vs_E00_min": 0.005,
+      "worst_m21_stress_score_delta_vs_E00_min": -0.005,
+      "worst_schedule_score_delta_vs_E00_min": -0.002,
+      "worst_toxicity_specific_stress_score_delta_vs_E00_min": -0.003
+    },
+    "subgroup_adequacy_rule": {
+      "censored_min": 15,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 50
+    },
+    "subgroup_definitions": {
+      "CTC_documented_zero": "documented CTCCOUNT == 0",
+      "CTC_positive": "documented CTCCOUNT > 0",
+      "SAE_documented_zero": "documented SAECOUNT == 0",
+      "SAE_positive": "documented SAECOUNT > 0",
+      "both_CTC_SAE_positive": "CTCCOUNT > 0 and SAECOUNT > 0",
+      "neither_documented_positive": "both totals == 0",
+      "no_positive_rare_category_mass": "no positive count in training-rare slots",
+      "positive_rare_category_mass": "any positive count in training-rare slots (using training-derived rare slots; for subgroup definitions fixed descriptive full-development support map? use clean training fold rare per fold; report per fold eligibility)",
+      "positive_total_complete_retained_detail": "positive total and all positive families fully observed with positive retained detail",
+      "positive_total_incomplete_retained_detail": "positive total and at least one positive family missing/partial/zero retained positive detail",
+      "unknown_or_insufficient_documentation": "missing total or incomplete detail state"
+    },
+    "worst_score_gate_definition": "candidate minimum scenario score in group minus reference minimum scenario score in same group; minimum scenario-specific paired deltas reported separately"
+  },
+  "experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+  "fixed_pre_results_activation": {
+    "D01_DOCUMENTATION_ONLY_activated": true,
+    "ED01_activated": true,
+    "reason": "permitted development-only diagnostic coherence control under Stage E; excluded from all research/deployment routes"
+  },
+  "implementation_contract": {
+    "authoritative_factory": "src/novartis_pfs/m22/toxicity.py:ToxicityRepresentationFactory",
+    "component_a_c": "unchanged accepted M21/K03 references; component A independently refit deterministically for exact all-scenario normalized predictions; component C from accepted M21 checkpoints",
+    "component_b": "locked accepted XGBoost survival:cox fixed 100-round budget; only raw feature representation changes",
+    "conditional_burden_ridge": "src/novartis_pfs/m22/conditional.py:ConditionalBurdenRidge",
+    "ensemble": "fixed equal one-third average of independently training-reference step-ECDF normalized components; no weight fitting or query normalization",
+    "feature_assembly": "src/novartis_pfs/m22/features.py",
+    "preprocessing": "fresh M5ClinicalPreprocessor fitted per outer fold and candidate on outer-training clean raw features only",
+    "state_immutability": "fitted factory state and numpy arrays are immutable; fit/transform separated; query transformations independent of batch composition"
+  },
+  "milestone": "M22",
+  "panel": {
+    "all_eligible_candidates_reported_descriptively_against_D01_ED01": true,
+    "component_b_roles": {
+      "B00_ORIGINAL": "immutable_original_k03_component_b_reference",
+      "B01_HISTORICAL_CODED": "historical_m12c_m19a_diagnostic_comparator_not_deployment_eligible",
+      "B02_BURDEN": "eligible_research_candidate_section_7_1",
+      "B03_BURDEN_BREADTH": "eligible_research_candidate_section_7_2_matched_control_for_pooling",
+      "B04_PREVALENCE_POOL": "eligible_research_candidate_section_7_3_pooling",
+      "B05_COMPOSITION": "eligible_research_candidate_section_7_3_composition",
+      "B06_TF_NORMALIZED": "eligible_research_candidate_section_7_4_tf_matched_control",
+      "B07_TFIDF": "eligible_research_candidate_section_7_4_tfidf",
+      "B08_SHRUNK_COMPOSITION": "eligible_research_candidate_section_7_5_shrinkage",
+      "B09_SET_SVD2": "eligible_research_candidate_primary_m19r_h3",
+      "B10_CONDITIONAL_BURDEN": "eligible_research_candidate_section_7_7_conditional_burden",
+      "D01_DOCUMENTATION_ONLY": "diagnostic_only_never_eligible_for_research_or_deployment_route"
+    },
+    "dependency_activation": {
+      "D01_DOCUMENTATION_ONLY_activated": true,
+      "ED01_activated": true,
+      "decision_made_before_survival_results": true,
+      "governance_basis": "Stage E permits a clearly marked development-only diagnostic-only control using source-supported total/detail coherence states derived from permitted raw fields; excluded from all promotion-eligible mechanisms and routes; no documentation specialist deployment or routing authorized; no masked identities, invented events, visit counts, monitoring frequency, documentation length or technical metadata used."
+    },
+    "diagnostic_only_rows": [
+      "D01_DOCUMENTATION_ONLY",
+      "ED01"
+    ],
+    "direct_simpler_matched_control_for": {
+      "B03_BURDEN_BREADTH": "B02_BURDEN",
+      "B05_COMPOSITION": "B04_PREVALENCE_POOL",
+      "B07_TFIDF": "B06_TF_NORMALIZED",
+      "B08_SHRUNK_COMPOSITION": "B05_COMPOSITION",
+      "B09_SET_SVD2": "B05_COMPOSITION",
+      "B10_CONDITIONAL_BURDEN": "B02_BURDEN"
+    },
+    "eligible_research_ensembles": [
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10"
+    ],
+    "eligible_standalone_mechanism_candidates": [
+      "B02_BURDEN",
+      "B03_BURDEN_BREADTH",
+      "B04_PREVALENCE_POOL",
+      "B05_COMPOSITION",
+      "B06_TF_NORMALIZED",
+      "B07_TFIDF",
+      "B08_SHRUNK_COMPOSITION",
+      "B09_SET_SVD2",
+      "B10_CONDITIONAL_BURDEN"
+    ],
+    "ensemble_ids": [
+      "E00",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "ED01"
+    ],
+    "mapping": {
+      "B00_ORIGINAL": "E00",
+      "B01_HISTORICAL_CODED": "E01",
+      "B02_BURDEN": "E02",
+      "B03_BURDEN_BREADTH": "E03",
+      "B04_PREVALENCE_POOL": "E04",
+      "B05_COMPOSITION": "E05",
+      "B06_TF_NORMALIZED": "E06",
+      "B07_TFIDF": "E07",
+      "B08_SHRUNK_COMPOSITION": "E08",
+      "B09_SET_SVD2": "E09",
+      "B10_CONDITIONAL_BURDEN": "E10",
+      "D01_DOCUMENTATION_ONLY": "ED01"
+    },
+    "primary_deployment_contrast": [
+      "E09",
+      "E00"
+    ],
+    "primary_scientific_contrasts": [
+      [
+        "B09_SET_SVD2",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B09_SET_SVD2",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B09_SET_SVD2",
+        "B05_COMPOSITION"
+      ]
+    ],
+    "required_ensemble_comparisons": [
+      [
+        "E01",
+        "E00"
+      ],
+      [
+        "E02",
+        "E00"
+      ],
+      [
+        "E02",
+        "E01"
+      ],
+      [
+        "E03",
+        "E00"
+      ],
+      [
+        "E03",
+        "E01"
+      ],
+      [
+        "E03",
+        "E02"
+      ],
+      [
+        "E04",
+        "E00"
+      ],
+      [
+        "E04",
+        "E01"
+      ],
+      [
+        "E04",
+        "E02"
+      ],
+      [
+        "E05",
+        "E00"
+      ],
+      [
+        "E05",
+        "E01"
+      ],
+      [
+        "E05",
+        "E03"
+      ],
+      [
+        "E05",
+        "E04"
+      ],
+      [
+        "E06",
+        "E00"
+      ],
+      [
+        "E06",
+        "E04"
+      ],
+      [
+        "E07",
+        "E00"
+      ],
+      [
+        "E07",
+        "E01"
+      ],
+      [
+        "E07",
+        "E06"
+      ],
+      [
+        "E08",
+        "E00"
+      ],
+      [
+        "E08",
+        "E01"
+      ],
+      [
+        "E08",
+        "E05"
+      ],
+      [
+        "E09",
+        "E00"
+      ],
+      [
+        "E09",
+        "E01"
+      ],
+      [
+        "E09",
+        "E03"
+      ],
+      [
+        "E09",
+        "E05"
+      ],
+      [
+        "E10",
+        "E00"
+      ],
+      [
+        "E10",
+        "E01"
+      ],
+      [
+        "E10",
+        "E02"
+      ],
+      [
+        "ED01",
+        "E00"
+      ]
+    ],
+    "required_standalone_comparisons": [
+      [
+        "B01_HISTORICAL_CODED",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B02_BURDEN",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B02_BURDEN",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B03_BURDEN_BREADTH",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B03_BURDEN_BREADTH",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B03_BURDEN_BREADTH",
+        "B02_BURDEN"
+      ],
+      [
+        "B04_PREVALENCE_POOL",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B04_PREVALENCE_POOL",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B04_PREVALENCE_POOL",
+        "B02_BURDEN"
+      ],
+      [
+        "B05_COMPOSITION",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B05_COMPOSITION",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B05_COMPOSITION",
+        "B03_BURDEN_BREADTH"
+      ],
+      [
+        "B05_COMPOSITION",
+        "B04_PREVALENCE_POOL"
+      ],
+      [
+        "B06_TF_NORMALIZED",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B06_TF_NORMALIZED",
+        "B04_PREVALENCE_POOL"
+      ],
+      [
+        "B07_TFIDF",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B07_TFIDF",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B07_TFIDF",
+        "B06_TF_NORMALIZED"
+      ],
+      [
+        "B08_SHRUNK_COMPOSITION",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B08_SHRUNK_COMPOSITION",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B08_SHRUNK_COMPOSITION",
+        "B05_COMPOSITION"
+      ],
+      [
+        "B09_SET_SVD2",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B09_SET_SVD2",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B09_SET_SVD2",
+        "B03_BURDEN_BREADTH"
+      ],
+      [
+        "B09_SET_SVD2",
+        "B05_COMPOSITION"
+      ],
+      [
+        "B10_CONDITIONAL_BURDEN",
+        "B00_ORIGINAL"
+      ],
+      [
+        "B10_CONDITIONAL_BURDEN",
+        "B01_HISTORICAL_CODED"
+      ],
+      [
+        "B10_CONDITIONAL_BURDEN",
+        "B02_BURDEN"
+      ],
+      [
+        "D01_DOCUMENTATION_ONLY",
+        "B00_ORIGINAL"
+      ]
+    ],
+    "standalone_component_b_ids": [
+      "B00_ORIGINAL",
+      "B01_HISTORICAL_CODED",
+      "B02_BURDEN",
+      "B03_BURDEN_BREADTH",
+      "B04_PREVALENCE_POOL",
+      "B05_COMPOSITION",
+      "B06_TF_NORMALIZED",
+      "B07_TFIDF",
+      "B08_SHRUNK_COMPOSITION",
+      "B09_SET_SVD2",
+      "B10_CONDITIONAL_BURDEN",
+      "D01_DOCUMENTATION_ONLY"
+    ],
+    "total_evaluation_rows": 24
+  },
+  "preprocessing": {
+    "acquisition_restricted_for_promotion_relevant_B02_B10": false,
+    "acquisition_sensitive_raw_features_B02_B10": [],
+    "acquisition_sensitive_raw_features_D01": "all documentation-only diagnostic features (ablated under S03_input_ablation)",
+    "base_columns": "accepted compact clinical_baseline + ecog 30 raw features",
+    "constant_tolerance": 1e-12,
+    "fold_local_training_only": true,
+    "historical_B01_preprocessing": "exact M19 make_toxicity_preprocessor shared M5ClinicalPreprocessor clinical_value_focused min support 5 constant 1e-12 scale true with historical 4 documentation-sensitive features and M19 pre.ablate_acquisition_inputs on S03_input_ablation",
+    "min_encoded_support": 5,
+    "min_raw_support": 5,
+    "new_derived_feature_kinds": "numeric",
+    "policy": "clinical_value_focused",
+    "scale": true,
+    "winsorize_quantiles": null
+  },
+  "representation_spec": {
+    "breadth_concentration": {
+      "definition": "per view when detail observed and N_g>0: K_g positive slot count; shares p=x/N; max share; Shannon entropy natural log -sum p log p with 0 log 0=0; effective breadth exp(H); Simpson sum p^2; normalized entropy H/log(K) when K>1 else 0.0 deterministic single-category convention; N_g=0 observed zero-mass sets K=0 and composition summaries NaN; unavailable view sets all NaN",
+      "unpooled_namespace": "B03 computes summaries over raw observed detail slots"
+    },
+    "burden": {
+      "features_per_family": [
+        "raw_documented_total",
+        "log1p_total",
+        "indicator_total_gt_0",
+        "indicator_total_ge_2"
+      ],
+      "missing_totals": "all four family burden features NaN; never set to zero by factory; no extra threshold search"
+    },
+    "conditional_burden": {
+      "baseline_covariates": [
+        "age_group",
+        "menopausal_status",
+        "ethnicity",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "metastatic_indicator",
+        "locoregional_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "ecog_baseline"
+      ],
+      "model": "ordinary Ridge regression with intercept, L2 penalty lambda=1.0 on coefficients only, unpenalized intercept; closed-form normal equations",
+      "no_causal_or_exposure_independence_claim": true,
+      "no_longitudinal_visit_frequency_response_or_toxicity_detail_predictors": true,
+      "no_survival_outcomes_in_auxiliary_model": true,
+      "outer_training_crossfit": "three accepted M3 inner folds for outer-training residuals; each inner fit uses only inner-training rows with observed total; residual=observed_y - cross_fitted_expected_y; exactly one cross-fitted expected value per outer-training patient with observed total",
+      "predictor_matrix": "exactly 24 permitted compact baseline clinical covariates: BASE_COMPACT_COLUMNS excluding longitudinal ECOG summary features ecog_latest,ecog_change,ecog_best,ecog_worst,ecog_improved,ecog_worsened",
+      "preprocessing": "training-only median imputation for missing covariates, drop zero-variance columns, training-only mean and population standard deviation scaling on observed-target training rows",
+      "target": "log1p(documented family total) separately for CTCCOUNT and SAECOUNT; observed totals only",
+      "validation": "outer clean-fitted conditional model fit on complete outer-training rows with observed total; predict expected log1p total using frozen preprocessing; validation residual=observed scenario total - expected; missing total -> missing residual"
+    },
+    "documentation_diagnostic_D01": {
+      "acquisition_sensitive_diagnostic_only": true,
+      "excluded_from_all_promotion_eligible_mechanisms_and_routes": true,
+      "features": "per family missing-total flag, total-observed flag, positive-total flags, blank/zero/partial/complete detail state flags, positive-detail-with-missing-total flag, positive-detail-with-zero-total flag, any-view-mass-exceeds-total flag, any-view-mass-less-than-total flag, both-views-unavailable flag, view coherence flags; exact names and definitions in reports/m22_feature_manifest.json",
+      "no_documentation_specialist_deployment_or_routing": true,
+      "no_inferred_event_identities_or_counts": true,
+      "scope": "original B base clinical/ECOG features plus only source-supported total/detail coherence indicators and states; no actual toxicity totals, category identities or detail counts as direct predictors"
+    },
+    "empirical_shrinkage": {
+      "B08_other_features": "rare breadth, B02 burden and B05 Section 7.2 summary features preserved exactly as B05; only the composition share coordinates are replaced by shrunk shares",
+      "alpha": 2.0,
+      "degenerate_prior_fallback": "uniform over retained supported slots plus rare coordinate when training total mass equals zero",
+      "eligibility": "defined only for observed views with N_g>0; unavailable or zero-mass views retain NaN composition shares",
+      "no_alpha_optimization": true,
+      "prior_definition": "q_gk = sum_outer_training x_gk / sum_outer_training N_g over support-aware pooled vocabulary including rare category, observed entries only; if training total mass is zero deterministic uniform prior over pooled vocabulary is used and recorded",
+      "shrunk_share": "(x_gk + alpha*q_gk)/(N_g + alpha) for observed positive-mass views",
+      "sum_to_one": "exact on fully observed positive-mass view; partial views preserve NaN missing slots and finite observed shares computed with same denominator"
+    },
+    "raw_slot_schema": {
+      "CTCHLG": 25,
+      "CTCSOC": 17,
+      "SAEHLG": 39,
+      "SAESOC": 17
+    },
+    "support_pooling": {
+      "count_scale_transform": "log1p",
+      "fixed_positive_patient_support_threshold": 10,
+      "no_support_threshold_variation": true,
+      "rare_categories_always_defined": "observed view with no positive rare mass has rare_mass=0 and rare_breadth=0; unavailable view keeps view-level features NaN",
+      "rare_slots": "n_k < 10 pooled into one rare category; rare_mass=sum observed positive counts over rare slots; rare_breadth=count positive rare slots; rare support used by TF-IDF is union patient count with any positive rare slot (never sum of patient supports)",
+      "retained_slots": "n_k >= 10 retained individual slots preserving schema order",
+      "support_definition": "number of distinct outer-training patients with observed category count > 0; nonmissing observations not used for support",
+      "validation_unseen_or_unsupported_slot_fallback": "validation values in training-rare or training-zero-support raw slots contribute to deterministic rare mass; validation values in excluded constant/SVD columns are ignored by SVD but captured by rare pooling when applicable"
+    },
+    "svd": {
+      "constant_column_exclusion": "exclude columns with no observed finite value, <=1 unique observed finite value or variance <=1e-12 across observed training values (zero-support constant columns excluded)",
+      "degenerate_basis_handling": "fail closed if fewer than two retained columns, non-finite matrix/eigen-decomposition, second singular value <= tolerance, or zero-norm signed loading",
+      "deterministic_component_ordering": "descending singular value",
+      "deterministic_sign": "each right singular vector sign fixed so its loading with largest absolute magnitude is positive; ties broken by earliest retained schema column index",
+      "entirely_unavailable_view_treatment": "all view entries missing -> each coordinate imputed to training column mean -> centered neutral 0 scores; never represented as observed zero counts",
+      "input": "all 98 permitted existing-schema detail slots across four concatenated views with separate provenance; log1p(x)",
+      "loadings_are_statistical_coordinates_only": true,
+      "missing_entry_treatment": "for SVD matrix only, missing entries imputed with training column mean of observed log1p values; after centering missing entries are neutral 0; original clinical missing state preserved separately in factory outputs",
+      "no_new_technical_missingness_indicators": true,
+      "numerical_rank_tolerance": "singular value <= max(n_train,p_retained)*eps_float64*s_max is treated as zero",
+      "rank": 2,
+      "training_centering": "outer-training observed-value column means only",
+      "validation_transform": "independent supplementary-row projection using frozen training means and right singular vectors; no query-dependent centering or normalization; no refit on validation/test"
+    },
+    "tfidf": {
+      "idf_k": "log((1+n_train)/(1+n_k))+1 fitted on outer-training positive-patient support only",
+      "no_idf_semantic_interpretation": true,
+      "normalization": "each observed view independently divided by L2 norm of its TF or TF-IDF vector; unavailable view -> NaN; observed zero-mass view -> zero vector on observed entries; partial missing slots retain NaN and normalization uses finite entries",
+      "rare_idf": "rare support equals number of outer-training patients with any positive rare slot; idf_rare=log((1+n_train)/(1+n_rare))+1",
+      "risk_note": "rarity may encode coding peculiarity or monitoring differences; constant positive rescaling of an individual input column is generally order-preserving for tree splits; matched B06 term-frequency-only control isolates patient-dependent normalization,pools and interactions",
+      "tf_definition": "log1p(x) for supported slots and log1p(rare_mass) for rare category"
+    },
+    "view_family": {
+      "CTCHLG": "CTC",
+      "CTCSOC": "CTC",
+      "SAEHLG": "SAE",
+      "SAESOC": "SAE"
+    },
+    "views": [
+      "CTCSOC",
+      "CTCHLG",
+      "SAESOC",
+      "SAEHLG"
+    ]
+  },
+  "schema_version": "m22-representation-specification-v1",
+  "source_semantics": {
+    "absent_schema_slots": [
+      "SAEHLG_13",
+      "SAEHLG_22"
+    ],
+    "aeacnrib_excluded_from_new_representations": true,
+    "aeacnrib_preserved_only_for_exact_historical_b01_reproduction": true,
+    "ctc_definition": "CTCCOUNT and CTCSOC_1..17/CTCHLG_1..25 are documented observation-window CTCAE Grade >=3 adverse-event total and masked MedDRA SOC/HLG category counts.",
+    "erratum_path": "reports/M12A_1_semantic_corrections.md",
+    "erratum_version": "m12a1-semantic-erratum-v1",
+    "no_adding_ctc_and_sae_totals": true,
+    "no_adding_soc_and_hlg_counts_as_event_total": true,
+    "no_individual_grade_onset_timing_inference": true,
+    "no_missing_event_identity_reconstruction": true,
+    "no_parent_child_soc_hlg_inference": true,
+    "no_patient_level_ctc_sae_overlap_inference": true,
+    "no_slot_index_biological_ordinal_or_hierarchy_interpretation": true,
+    "only_observation_window_features_available_by_day_99": true,
+    "permitted_source_fields": {
+      "totals": [
+        "CTCCOUNT",
+        "SAECOUNT"
+      ],
+      "views": {
+        "CTCHLG": [
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25"
+        ],
+        "CTCSOC": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17"
+        ],
+        "SAEHLG": [
+          "SAEHLG_1",
+          "SAEHLG_2",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_10",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_29",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_37",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "SAESOC": [
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17"
+        ]
+      }
+    },
+    "sae_definition": "SAECOUNT and SAESOC_1..17/SAEHLG existing slots are documented serious adverse-event total and masked MedDRA SOC/HLG category counts under the accepted source definition.",
+    "state_vocabulary": [
+      "known_documented_zero",
+      "missing_value",
+      "blank_detail",
+      "all_zero_retained_detail",
+      "positive_documented_total_with_incomplete_detail",
+      "positive_retained_detail_with_unavailable_total",
+      "source_inconsistency",
+      "structurally_absent_schema_slot"
+    ],
+    "view_source_columns_count": {
+      "CTCHLG": 25,
+      "CTCSOC": 17,
+      "SAEHLG": 39,
+      "SAESOC": 17
+    },
+    "zero_positive_support_schema_slots": [
+      "SAEHLG_10",
+      "SAEHLG_29",
+      "SAEHLG_37"
+    ],
+    "zero_support_treatment": "schema-present zero-positive-support columns are parsed as permitted source slots, map to rare pool because training positive support 0 < 10, contribute zero positive mass, and are excluded from SVD by constant-column exclusion; absent slots 13 and 22 are never fabricated"
+  },
+  "state_missingness_conventions": {
+    "missing_total": "burden features and total-dependent document states NaN (documentation total_missing flag 1); conditional residual NaN",
+    "observed_zero_mass_view": "K=0 and rare_breadth=0; composition summaries and shares NaN; TF/TF-IDF zero vector on observed supported entries; SVD neutral",
+    "partial_view": "finite observed values retained; missing slots remain NaN in shares/count features; summaries use finite entries; SVD missing entries training-mean neutral",
+    "unavailable_view": "all view-level features NaN for breadth/composition/TF/TF-IDF/pooling; SVD neutral training-mean projection; no observed-zero substitution"
+  },
+  "stress_protocol": {
+    "all_36": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "clean_fitted_states_reused": true,
+    "complete_detail_absence_scenario": "M12C_S_TOX_DETAIL_UNAVAILABLE",
+    "complete_toxicity_absence_scenario": "M12C_S_TOXICITY_ABSENT",
+    "existing_duplicate_check": "all six new T scenarios are distinct from existing M12C_S_TOXDETAIL_UNAVAILABLE and M12C_S_TOXICITY_ABSENT by field scope and preservation rules; no scenario duplication",
+    "frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "hypothetical_representation_perturbations_not_trial_simulations": true,
+    "invariance_reporting_from_actual_predictions": true,
+    "m12c_feature_block_6": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "m21_representation_4": [
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN"
+    ],
+    "membership_unchanged": true,
+    "new_scenario_definitions": {
+      "T01_CTC_DETAIL_ABSENT": "blank all CTCSOC and CTCHLG detail fields on validation only; preserve CTCCOUNT and complete SAE family",
+      "T02_SAE_DETAIL_ABSENT": "blank all SAESOC and existing SAEHLG detail fields on validation only; preserve SAECOUNT and complete CTC family",
+      "T03_SOC_ONLY": "blank both HLG views CTCHLG and SAEHLG on validation only; preserve SOC views and documented totals",
+      "T04_HLG_ONLY": "blank both SOC views CTCSOC and SAESOC on validation only; preserve HLG views and documented totals",
+      "T05_RARE_DETAIL_PRUNED": "for each fold blank validation raw detail slots whose clean outer-training positive patient support is <10 in that view; preserve documented totals and supported categories; training-derived rare status only; no retraining",
+      "T06_DETERMINISTIC_DETAIL_THINNING": "blank observed positive detailed slot entries using stable patient-field hash rule: remove cell iff first 8 bytes big-endian of SHA-256('m22-detail-thinning-v1|seed=20261230|USUBJID|column') are even; approximately 50% removal; documented totals preserved; no fabricated values; identifiers only inside stress operator and never model features"
+    },
+    "no_retraining_under_stress": true,
+    "outcomes_unchanged": true,
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "thinning_seed": 20261230,
+    "toxicity_specific_6": [
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "validation_only_perturbations": true
+  }
+}

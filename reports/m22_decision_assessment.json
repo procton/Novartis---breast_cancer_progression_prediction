@@ -1,0 +1,2857 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "automatic_promotion": false,
+  "candidate_clean_primaries": {
+    "B00_ORIGINAL": 0.6411423820917677,
+    "B01_HISTORICAL_CODED": 0.6434176135598667,
+    "B02_BURDEN": 0.6445624799384678,
+    "B03_BURDEN_BREADTH": 0.6416523186412653,
+    "B04_PREVALENCE_POOL": 0.6422532548324477,
+    "B05_COMPOSITION": 0.6413870458736168,
+    "B06_TF_NORMALIZED": 0.6409140168556443,
+    "B07_TFIDF": 0.6406509858908717,
+    "B08_SHRUNK_COMPOSITION": 0.6403331228456387,
+    "B09_SET_SVD2": 0.6414710343654457,
+    "B10_CONDITIONAL_BURDEN": 0.6416072645375758,
+    "D01_DOCUMENTATION_ONLY": 0.6431564540576015,
+    "E00": 0.6499275292421289,
+    "E01": 0.6499620379019949,
+    "E02": 0.6503941641502174,
+    "E03": 0.6500193674487982,
+    "E04": 0.6501664820808771,
+    "E05": 0.6502198874942019,
+    "E06": 0.6495857169728344,
+    "E07": 0.6496827965525401,
+    "E08": 0.6499443835024521,
+    "E09": 0.6498915397588826,
+    "E10": 0.6506964596669965,
+    "ED01": 0.650341961310782
+  },
+  "config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+  "date": "2026-12-27",
+  "deployment_authorized": false,
+  "documentation_specialization_warning_label": "M22_DOCUMENTATION_SPECIALIZATION_WARNING",
+  "documentation_specialization_warnings": {
+    "B03_BURDEN_BREADTH": true,
+    "B04_PREVALENCE_POOL": true,
+    "B05_COMPOSITION": true,
+    "B09_SET_SVD2": true,
+    "B10_CONDITIONAL_BURDEN": true,
+    "E02": true,
+    "E03": true,
+    "E04": true,
+    "E05": true,
+    "E08": true,
+    "E10": true
+  },
+  "documentation_warning_candidate_count": 11,
+  "ensemble_routes": {
+    "E02": {
+      "ensemble": "E02",
+      "metrics_vs_E00": {
+        "candidate": "E02",
+        "clean_delta": 0.0004666349080885146,
+        "clean_primary": 0.6503941641502174,
+        "complete_detail_absence_delta": 0.0004666349080885146,
+        "complete_toxicity_absence_delta": -6.021878933959446e-05,
+        "fold_losses": 3,
+        "fold_ties": 0,
+        "fold_wins": 12,
+        "max_fold_delta": 0.0028951939779965352,
+        "mean_frozen_score_delta": 0.0012283215326145914,
+        "mean_schedule_score_delta": 0.0012205181861392825,
+        "min_fold_delta": -0.004099678456591649,
+        "minimum_scenario_specific_paired_delta": 0.0002801097602805891,
+        "nonnegative_fold_count": 12,
+        "positive_repeat_delta_count": 2,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": 0.0008445591507253436,
+          "2028": 0.0005942982903060834,
+          "2029": -3.8952716765972004e-05
+        },
+        "worst_frozen_score_delta": 0.00269508746651137,
+        "worst_m21_stress_score_delta": 0.0002801097602805891,
+        "worst_schedule_score_delta": 0.002009862937311535,
+        "worst_toxicity_specific_stress_score_delta": 0.0004666349080885146
+      },
+      "metrics_vs_E01": {
+        "candidate": "E02",
+        "clean_delta": 0.00043212624822253076,
+        "clean_primary": 0.6503941641502174,
+        "complete_detail_absence_delta": 7.377207760683735e-05,
+        "complete_toxicity_absence_delta": -0.0003045288418110914,
+        "fold_losses": 9,
+        "fold_ties": 0,
+        "fold_wins": 6,
+        "max_fold_delta": 0.004531210298975186,
+        "mean_frozen_score_delta": 0.0004813848147002979,
+        "mean_schedule_score_delta": 0.0006213036478998861,
+        "min_fold_delta": -0.0028613409635758202,
+        "minimum_scenario_specific_paired_delta": 4.9188342185702005e-05,
+        "nonnegative_fold_count": 6,
+        "positive_repeat_delta_count": 2,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": 0.0010920708755001618,
+          "2028": 0.0005317788754876318,
+          "2029": -0.00032747100632055657
+        },
+        "worst_frozen_score_delta": 0.0007950576755579863,
+        "worst_m21_stress_score_delta": 0.00010377294679908555,
+        "worst_schedule_score_delta": 0.0009880934694657117,
+        "worst_toxicity_specific_stress_score_delta": 0.0004641853816100827
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": 0.0004666349080885146
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0004666349080885146
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -6.021878933959446e-05
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0012283215326145914
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0012205181861392825
+        },
+        "minimum_nonnegative_folds": {
+          "pass": true,
+          "threshold": 9,
+          "value": 12
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 2
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.00043212624822253076
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.00269508746651137
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.0002801097602805891
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.002009862937311535
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0004666349080885146
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0004666349080885146
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0004666349080885146
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -6.021878933959446e-05
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.0012283215326145914
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0012205181861392825
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.00269508746651137
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.0002801097602805891
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.002009862937311535
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0004666349080885146
+        }
+      },
+      "route_b_pass": false
+    },
+    "E03": {
+      "ensemble": "E03",
+      "metrics_vs_E00": {
+        "candidate": "E03",
+        "clean_delta": 9.183820666924802e-05,
+        "clean_primary": 0.6500193674487982,
+        "complete_detail_absence_delta": 0.00017236975121204257,
+        "complete_toxicity_absence_delta": 3.2047903307463876e-05,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.003101631543168004,
+        "mean_frozen_score_delta": 0.000342362393604779,
+        "mean_schedule_score_delta": 0.0004233637459755135,
+        "min_fold_delta": -0.0033360128617362372,
+        "minimum_scenario_specific_paired_delta": -0.00031045886998037897,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 1,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": -0.0002786138798543503,
+          "2028": 0.0006484201680192925,
+          "2029": -9.429166815686508e-05
+        },
+        "worst_frozen_score_delta": 0.0012183067274974535,
+        "worst_m21_stress_score_delta": 3.205228709357577e-05,
+        "worst_schedule_score_delta": 0.0008967384982365711,
+        "worst_toxicity_specific_stress_score_delta": 3.5536067873320754e-05
+      },
+      "metrics_vs_E01": {
+        "candidate": "E03",
+        "clean_delta": 5.7329546803264186e-05,
+        "clean_primary": 0.6500193674487982,
+        "complete_detail_absence_delta": -0.00022049307926963468,
+        "complete_toxicity_absence_delta": -0.00021226214916403308,
+        "fold_losses": 7,
+        "fold_ties": 0,
+        "fold_wins": 8,
+        "max_fold_delta": 0.0055899042940629196,
+        "mean_frozen_score_delta": -0.00040457432430951457,
+        "mean_schedule_score_delta": -0.0001758507922638827,
+        "min_fold_delta": -0.00297734127291005,
+        "minimum_scenario_specific_paired_delta": -0.0010163728105528902,
+        "nonnegative_fold_count": 8,
+        "positive_repeat_delta_count": 1,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": -3.110215507953207e-05,
+          "2028": 0.0005859007532008409,
+          "2029": -0.00038280995771144966
+        },
+        "worst_frozen_score_delta": -0.0006817230634559301,
+        "worst_m21_stress_score_delta": -0.00014428452638792777,
+        "worst_schedule_score_delta": -0.0001250309696092522,
+        "worst_toxicity_specific_stress_score_delta": 3.308654139488887e-05
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min",
+        "minimum_nonnegative_folds",
+        "minimum_positive_repeats"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": 9.183820666924802e-05
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00017236975121204257
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 3.2047903307463876e-05
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.000342362393604779
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0004233637459755135
+        },
+        "minimum_nonnegative_folds": {
+          "pass": false,
+          "threshold": 9,
+          "value": 7
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 1
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 5.7329546803264186e-05
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0012183067274974535
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 3.205228709357577e-05
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0008967384982365711
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 3.5536067873320754e-05
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 9.183820666924802e-05
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00017236975121204257
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 3.2047903307463876e-05
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.000342362393604779
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0004233637459755135
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.0012183067274974535
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 3.205228709357577e-05
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0008967384982365711
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 3.5536067873320754e-05
+        }
+      },
+      "route_b_pass": false
+    },
+    "E04": {
+      "ensemble": "E04",
+      "metrics_vs_E00": {
+        "candidate": "E04",
+        "clean_delta": 0.0002389528387481965,
+        "clean_primary": 0.6501664820808771,
+        "complete_detail_absence_delta": 0.0010560447881551305,
+        "complete_toxicity_absence_delta": 0.000741200277926235,
+        "fold_losses": 5,
+        "fold_ties": 0,
+        "fold_wins": 10,
+        "max_fold_delta": 0.0040455120101138276,
+        "mean_frozen_score_delta": 0.0005943274066341806,
+        "mean_schedule_score_delta": 0.0006647484128188909,
+        "min_fold_delta": -0.005293469975438225,
+        "minimum_scenario_specific_paired_delta": -0.00024747555894766293,
+        "nonnegative_fold_count": 10,
+        "positive_repeat_delta_count": 1,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": -0.0005912559165951681,
+          "2028": -0.0003245316841513857,
+          "2029": 0.0016326461169911654
+        },
+        "worst_frozen_score_delta": 0.0015829670823889197,
+        "worst_m21_stress_score_delta": 0.00030565148240380147,
+        "worst_schedule_score_delta": 0.0010873682230942983,
+        "worst_toxicity_specific_stress_score_delta": 0.00039352138586423724
+      },
+      "metrics_vs_E01": {
+        "candidate": "E04",
+        "clean_delta": 0.00020444417888221267,
+        "clean_primary": 0.6501664820808771,
+        "complete_detail_absence_delta": 0.0006631819576734532,
+        "complete_toxicity_absence_delta": 0.000496890225454738,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.0023598820058997605,
+        "mean_frozen_score_delta": -0.00015260931128011293,
+        "mean_schedule_score_delta": 6.553387457949469e-05,
+        "min_fold_delta": -0.0021798365122616126,
+        "minimum_scenario_specific_paired_delta": -0.001067927881161057,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 1,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": -0.00034374419182034985,
+          "2028": -0.0003870510989698372,
+          "2029": 0.001344127827436581
+        },
+        "worst_frozen_score_delta": -0.00031706270856446395,
+        "worst_m21_stress_score_delta": 0.00012931466892229793,
+        "worst_schedule_score_delta": 6.559875524847492e-05,
+        "worst_toxicity_specific_stress_score_delta": 0.00039107185938580535
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min",
+        "minimum_positive_repeats"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": 0.0002389528387481965
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0010560447881551305
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.000741200277926235
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0005943274066341806
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0006647484128188909
+        },
+        "minimum_nonnegative_folds": {
+          "pass": true,
+          "threshold": 9,
+          "value": 10
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 1
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.00020444417888221267
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0015829670823889197
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.00030565148240380147
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0010873682230942983
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00039352138586423724
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0002389528387481965
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0010560447881551305
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.000741200277926235
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.0005943274066341806
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0006647484128188909
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.0015829670823889197
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.00030565148240380147
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0010873682230942983
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00039352138586423724
+        }
+      },
+      "route_b_pass": false
+    },
+    "E05": {
+      "ensemble": "E05",
+      "metrics_vs_E00": {
+        "candidate": "E05",
+        "clean_delta": 0.0002923582520729662,
+        "clean_primary": 0.6502198874942019,
+        "complete_detail_absence_delta": 0.0009112141997761336,
+        "complete_toxicity_absence_delta": 0.0006790372587848204,
+        "fold_losses": 5,
+        "fold_ties": 0,
+        "fold_wins": 10,
+        "max_fold_delta": 0.004588715159755341,
+        "mean_frozen_score_delta": 0.0005101816655898125,
+        "mean_schedule_score_delta": 0.0005946841823329782,
+        "min_fold_delta": -0.006098077411704872,
+        "minimum_scenario_specific_paired_delta": -0.00019861019411071545,
+        "nonnegative_fold_count": 10,
+        "positive_repeat_delta_count": 3,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": 0.0005824343771506424,
+          "2028": 2.656410102883644e-05,
+          "2029": 0.0002680762780393753
+        },
+        "worst_frozen_score_delta": 0.0014713505357599743,
+        "worst_m21_stress_score_delta": -0.00019861019411071545,
+        "worst_schedule_score_delta": 0.0013304459638072696,
+        "worst_toxicity_specific_stress_score_delta": 0.00030154979898544543
+      },
+      "metrics_vs_E01": {
+        "candidate": "E05",
+        "clean_delta": 0.00025784959220698234,
+        "clean_primary": 0.6502198874942019,
+        "complete_detail_absence_delta": 0.0005183513692944564,
+        "complete_toxicity_absence_delta": 0.0004347272063133234,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.0028538340640251736,
+        "mean_frozen_score_delta": -0.0002367550523244811,
+        "mean_schedule_score_delta": -4.530355906418038e-06,
+        "min_fold_delta": -0.002456170068603325,
+        "minimum_scenario_specific_paired_delta": -0.0007006179360743436,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 1,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": 0.0008299461019254606,
+          "2028": -3.595531378961514e-05,
+          "2029": -2.0442011515209303e-05
+        },
+        "worst_frozen_score_delta": -0.0004286792551934093,
+        "worst_m21_stress_score_delta": -0.000374947007592219,
+        "worst_schedule_score_delta": 0.0003086764959614463,
+        "worst_toxicity_specific_stress_score_delta": 0.00029910027250701354
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": 0.0002923582520729662
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0009112141997761336
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0006790372587848204
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0005101816655898125
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0005946841823329782
+        },
+        "minimum_nonnegative_folds": {
+          "pass": true,
+          "threshold": 9,
+          "value": 10
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 3
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.00025784959220698234
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0014713505357599743
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00019861019411071545
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0013304459638072696
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00030154979898544543
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0002923582520729662
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0009112141997761336
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0006790372587848204
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.0005101816655898125
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0005946841823329782
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.0014713505357599743
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00019861019411071545
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0013304459638072696
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00030154979898544543
+        }
+      },
+      "route_b_pass": false
+    },
+    "E06": {
+      "ensemble": "E06",
+      "metrics_vs_E00": {
+        "candidate": "E06",
+        "clean_delta": -0.000341812269294528,
+        "clean_primary": 0.6495857169728344,
+        "complete_detail_absence_delta": 0.0007431286055227249,
+        "complete_toxicity_absence_delta": 0.00028737278168600167,
+        "fold_losses": 5,
+        "fold_ties": 1,
+        "fold_wins": 9,
+        "max_fold_delta": 0.0029386745031320105,
+        "mean_frozen_score_delta": 0.00016892592419708136,
+        "mean_schedule_score_delta": -1.4037790774817133e-05,
+        "min_fold_delta": -0.005335817735241721,
+        "minimum_scenario_specific_paired_delta": -0.0006883602541526423,
+        "nonnegative_fold_count": 10,
+        "positive_repeat_delta_count": 0,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": -0.0003068350639956474,
+          "2028": -0.000145472938502067,
+          "2029": -0.0005731288053858252
+        },
+        "worst_frozen_score_delta": 0.0016619793971597296,
+        "worst_m21_stress_score_delta": -0.00035754245351327096,
+        "worst_schedule_score_delta": 0.0006925544392500926,
+        "worst_toxicity_specific_stress_score_delta": -0.00014948035569961604
+      },
+      "metrics_vs_E01": {
+        "candidate": "E06",
+        "clean_delta": -0.00037632092916051185,
+        "clean_primary": 0.6495857169728344,
+        "complete_detail_absence_delta": 0.0003502657750410476,
+        "complete_toxicity_absence_delta": 4.3062729214504714e-05,
+        "fold_losses": 8,
+        "fold_ties": 1,
+        "fold_wins": 6,
+        "max_fold_delta": 0.0028107934468358797,
+        "mean_frozen_score_delta": -0.0005780107937172122,
+        "mean_schedule_score_delta": -0.0006132523290142133,
+        "min_fold_delta": -0.0029742765273311766,
+        "minimum_scenario_specific_paired_delta": -0.0015095600842214285,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 0,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": -5.9323339220829216e-05,
+          "2028": -0.00020799235332051856,
+          "2029": -0.0008616470949404098
+        },
+        "worst_frozen_score_delta": -0.000238050393793654,
+        "worst_m21_stress_score_delta": -0.0005338792669947745,
+        "worst_schedule_score_delta": -0.0003292150285957307,
+        "worst_toxicity_specific_stress_score_delta": -0.00015192988217804793
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min",
+        "minimum_positive_repeats",
+        "positive_clean_delta_vs_E01"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": -0.000341812269294528
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0007431286055227249
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00028737278168600167
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.00016892592419708136
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -1.4037790774817133e-05
+        },
+        "minimum_nonnegative_folds": {
+          "pass": true,
+          "threshold": 9,
+          "value": 10
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 0
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.00037632092916051185
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0016619793971597296
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00035754245351327096
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0006925544392500926
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -0.00014948035569961604
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -0.000341812269294528
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0007431286055227249
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00028737278168600167
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.00016892592419708136
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -1.4037790774817133e-05
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.0016619793971597296
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00035754245351327096
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0006925544392500926
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -0.00014948035569961604
+        }
+      },
+      "route_b_pass": false
+    },
+    "E07": {
+      "ensemble": "E07",
+      "metrics_vs_E00": {
+        "candidate": "E07",
+        "clean_delta": -0.00024473268958880023,
+        "clean_primary": 0.6496827965525401,
+        "complete_detail_absence_delta": 0.0008215629785900402,
+        "complete_toxicity_absence_delta": 0.0005348717531393765,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.0038666769778052945,
+        "mean_frozen_score_delta": 0.00013185782715627529,
+        "mean_schedule_score_delta": 3.7410288501063936e-05,
+        "min_fold_delta": -0.006945032607775015,
+        "minimum_scenario_specific_paired_delta": -0.0005925664298770394,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 1,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": -0.0007857618184167858,
+          "2028": -0.0005276453538601178,
+          "2029": 0.0005792091035105029
+        },
+        "worst_frozen_score_delta": 0.0017402041148200098,
+        "worst_m21_stress_score_delta": -0.00010230434087254991,
+        "worst_schedule_score_delta": 0.0007390944453372628,
+        "worst_toxicity_specific_stress_score_delta": 2.8964247118290487e-05
+      },
+      "metrics_vs_E01": {
+        "candidate": "E07",
+        "clean_delta": -0.00027924134945478407,
+        "clean_primary": 0.6496827965525401,
+        "complete_detail_absence_delta": 0.000428700148108363,
+        "complete_toxicity_absence_delta": 0.00029056170066787956,
+        "fold_losses": 7,
+        "fold_ties": 0,
+        "fold_wins": 8,
+        "max_fold_delta": 0.0028038165383327263,
+        "mean_frozen_score_delta": -0.0006150788907580183,
+        "mean_schedule_score_delta": -0.0005618042497383323,
+        "min_fold_delta": -0.0036979369404437357,
+        "minimum_scenario_specific_paired_delta": -0.0012932452455408638,
+        "nonnegative_fold_count": 8,
+        "positive_repeat_delta_count": 1,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": -0.0005382500936419677,
+          "2028": -0.0005901647686785694,
+          "2029": 0.0002906908139559183
+        },
+        "worst_frozen_score_delta": -0.00015982567613337384,
+        "worst_m21_stress_score_delta": -0.00027864115435405346,
+        "worst_schedule_score_delta": -0.0002826750225085606,
+        "worst_toxicity_specific_stress_score_delta": 2.6514720639858602e-05
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min",
+        "minimum_nonnegative_folds",
+        "minimum_positive_repeats",
+        "positive_clean_delta_vs_E01"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": -0.00024473268958880023
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0008215629785900402
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0005348717531393765
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.00013185782715627529
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 3.7410288501063936e-05
+        },
+        "minimum_nonnegative_folds": {
+          "pass": false,
+          "threshold": 9,
+          "value": 7
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 1
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.00027924134945478407
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0017402041148200098
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00010230434087254991
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0007390944453372628
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 2.8964247118290487e-05
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -0.00024473268958880023
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0008215629785900402
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0005348717531393765
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.00013185782715627529
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 3.7410288501063936e-05
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.0017402041148200098
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00010230434087254991
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0007390944453372628
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 2.8964247118290487e-05
+        }
+      },
+      "route_b_pass": false
+    },
+    "E08": {
+      "ensemble": "E08",
+      "metrics_vs_E00": {
+        "candidate": "E08",
+        "clean_delta": 1.6854260323162507e-05,
+        "clean_primary": 0.6499443835024521,
+        "complete_detail_absence_delta": 0.0006581333265666123,
+        "complete_toxicity_absence_delta": 0.00048276903752764166,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.004886131883072742,
+        "mean_frozen_score_delta": 0.00035142130804568004,
+        "mean_schedule_score_delta": 0.0003621712508577536,
+        "min_fold_delta": -0.004726508847055055,
+        "minimum_scenario_specific_paired_delta": -0.00040692728670055356,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 2,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": 5.097484437390776e-05,
+          "2028": 0.0003302387693094211,
+          "2029": -0.00033065083271359707
+        },
+        "worst_frozen_score_delta": 0.0012683855034268943,
+        "worst_m21_stress_score_delta": -0.00040692728670055356,
+        "worst_schedule_score_delta": 0.0009502813432181734,
+        "worst_toxicity_specific_stress_score_delta": -0.000366821164789477
+      },
+      "metrics_vs_E01": {
+        "candidate": "E08",
+        "clean_delta": -1.765439954282133e-05,
+        "clean_primary": 0.6499443835024521,
+        "complete_detail_absence_delta": 0.000265270496084935,
+        "complete_toxicity_absence_delta": 0.0002384589850561447,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.004053271569195216,
+        "mean_frozen_score_delta": -0.00039551540986861353,
+        "mean_schedule_score_delta": -0.00023704328738164256,
+        "min_fold_delta": -0.002474673265795313,
+        "minimum_scenario_specific_paired_delta": -0.0009107169076885135,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 2,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": 0.00029848656914872597,
+          "2028": 0.0002677193544909695,
+          "2029": -0.0006191691222681816
+        },
+        "worst_frozen_score_delta": -0.0006316442875264894,
+        "worst_m21_stress_score_delta": -0.0005832641001820571,
+        "worst_schedule_score_delta": -7.148812462764997e-05,
+        "worst_toxicity_specific_stress_score_delta": -0.0003692706912679089
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min",
+        "minimum_nonnegative_folds",
+        "positive_clean_delta_vs_E01"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": 1.6854260323162507e-05
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0006581333265666123
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00048276903752764166
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.00035142130804568004
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0003621712508577536
+        },
+        "minimum_nonnegative_folds": {
+          "pass": false,
+          "threshold": 9,
+          "value": 7
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 2
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -1.765439954282133e-05
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0012683855034268943
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00040692728670055356
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0009502813432181734
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -0.000366821164789477
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 1.6854260323162507e-05
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0006581333265666123
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00048276903752764166
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.00035142130804568004
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0003621712508577536
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.0012683855034268943
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00040692728670055356
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0009502813432181734
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -0.000366821164789477
+        }
+      },
+      "route_b_pass": false
+    },
+    "E09": {
+      "ensemble": "E09",
+      "metrics_vs_E00": {
+        "candidate": "E09",
+        "clean_delta": -3.598948324634588e-05,
+        "clean_primary": 0.6498915397588826,
+        "complete_detail_absence_delta": 0.0006232608395771999,
+        "complete_toxicity_absence_delta": 0.0004280621468308876,
+        "fold_losses": 7,
+        "fold_ties": 0,
+        "fold_wins": 8,
+        "max_fold_delta": 0.004053271569195216,
+        "mean_frozen_score_delta": 0.0005005529737107917,
+        "mean_schedule_score_delta": 0.00041507418693203276,
+        "min_fold_delta": -0.006267468450918856,
+        "minimum_scenario_specific_paired_delta": -0.00029829906693590313,
+        "nonnegative_fold_count": 8,
+        "positive_repeat_delta_count": 1,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": 0.0003393849233164881,
+          "2028": -0.0001671668503266055,
+          "2029": -0.00028018652272909783
+        },
+        "worst_frozen_score_delta": 0.0012632279948452396,
+        "worst_m21_stress_score_delta": -0.00029829906693590313,
+        "worst_schedule_score_delta": 0.001531181875485732,
+        "worst_toxicity_specific_stress_score_delta": -2.2768432650477344e-05
+      },
+      "metrics_vs_E01": {
+        "candidate": "E09",
+        "clean_delta": -7.049814311232971e-05,
+        "clean_primary": 0.6498915397588826,
+        "complete_detail_absence_delta": 0.00023039800909552266,
+        "complete_toxicity_absence_delta": 0.00018375209435939066,
+        "fold_losses": 9,
+        "fold_ties": 0,
+        "fold_wins": 6,
+        "max_fold_delta": 0.004342790966994858,
+        "mean_frozen_score_delta": -0.00024638374420350186,
+        "mean_schedule_score_delta": -0.00018414035130736344,
+        "min_fold_delta": -0.003029813363496836,
+        "minimum_scenario_specific_paired_delta": -0.0007275690090615683,
+        "nonnegative_fold_count": 6,
+        "positive_repeat_delta_count": 1,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": 0.0005868966480913063,
+          "2028": -0.00022968626514505708,
+          "2029": -0.0005687048122836824
+        },
+        "worst_frozen_score_delta": -0.000636801796108144,
+        "worst_m21_stress_score_delta": -0.0004746358804174067,
+        "worst_schedule_score_delta": 0.0005094124076399087,
+        "worst_toxicity_specific_stress_score_delta": -2.521795912890923e-05
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min",
+        "minimum_nonnegative_folds",
+        "minimum_positive_repeats",
+        "positive_clean_delta_vs_E01"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": -3.598948324634588e-05
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0006232608395771999
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0004280621468308876
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0005005529737107917
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.00041507418693203276
+        },
+        "minimum_nonnegative_folds": {
+          "pass": false,
+          "threshold": 9,
+          "value": 8
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 1
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -7.049814311232971e-05
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0012632279948452396
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00029829906693590313
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.001531181875485732
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -2.2768432650477344e-05
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -3.598948324634588e-05
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0006232608395771999
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0004280621468308876
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.0005005529737107917
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.00041507418693203276
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.0012632279948452396
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00029829906693590313
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.001531181875485732
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -2.2768432650477344e-05
+        }
+      },
+      "route_b_pass": false
+    },
+    "E10": {
+      "ensemble": "E10",
+      "metrics_vs_E00": {
+        "candidate": "E10",
+        "clean_delta": 0.0007689304248675866,
+        "clean_primary": 0.6506964596669965,
+        "complete_detail_absence_delta": 0.0007689304248675866,
+        "complete_toxicity_absence_delta": -0.0003701212859471559,
+        "fold_losses": 5,
+        "fold_ties": 0,
+        "fold_wins": 10,
+        "max_fold_delta": 0.008710061182868878,
+        "mean_frozen_score_delta": 0.0012359531415938596,
+        "mean_schedule_score_delta": 0.0011532958413186562,
+        "min_fold_delta": -0.0031350482315112282,
+        "minimum_scenario_specific_paired_delta": 0.00026518981940026887,
+        "nonnegative_fold_count": 10,
+        "positive_repeat_delta_count": 2,
+        "reference": "E00",
+        "reference_clean_primary": 0.6499275292421289,
+        "repeat_mean_deltas": {
+          "2027": 0.00079461223316184,
+          "2028": 0.002197356854865551,
+          "2029": -0.0006851778134245423
+        },
+        "worst_frozen_score_delta": 0.0021371837020793816,
+        "worst_m21_stress_score_delta": 0.00026518981940026887,
+        "worst_schedule_score_delta": 0.001669897362674977,
+        "worst_toxicity_specific_stress_score_delta": 0.0007689304248675866
+      },
+      "metrics_vs_E01": {
+        "candidate": "E10",
+        "clean_delta": 0.0007344217650016027,
+        "clean_primary": 0.6506964596669965,
+        "complete_detail_absence_delta": 0.0003760675943859093,
+        "complete_toxicity_absence_delta": -0.0006144313384186528,
+        "fold_losses": 6,
+        "fold_ties": 0,
+        "fold_wins": 9,
+        "max_fold_delta": 0.006500679809653298,
+        "mean_frozen_score_delta": 0.000489016423679566,
+        "mean_schedule_score_delta": 0.00055408130307926,
+        "min_fold_delta": -0.0027066738844636618,
+        "minimum_scenario_specific_paired_delta": 2.6478188118628232e-05,
+        "nonnegative_fold_count": 9,
+        "positive_repeat_delta_count": 2,
+        "reference": "E01",
+        "reference_clean_primary": 0.6499620379019949,
+        "repeat_mean_deltas": {
+          "2027": 0.0010421239579366582,
+          "2028": 0.002134837440047099,
+          "2029": -0.0009736961029791269
+        },
+        "worst_frozen_score_delta": 0.00023715391112599793,
+        "worst_m21_stress_score_delta": 8.885300591876533e-05,
+        "worst_schedule_score_delta": 0.0006481278948291536,
+        "worst_toxicity_specific_stress_score_delta": 0.0007664808983891547
+      },
+      "route_a_failed_gates": [
+        "clean_primary_delta_vs_E00_min"
+      ],
+      "route_a_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.003,
+          "value": 0.0007689304248675866
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0007689304248675866
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -0.0003701212859471559
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0012359531415938596
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0011532958413186562
+        },
+        "minimum_nonnegative_folds": {
+          "pass": true,
+          "threshold": 9,
+          "value": 10
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 2
+        },
+        "positive_clean_delta_vs_E01": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.0007344217650016027
+        },
+        "worst_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.0021371837020793816
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.00026518981940026887
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.001669897362674977
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0007689304248675866
+        }
+      },
+      "route_a_pass": false,
+      "route_b_failed_gates": [
+        "worst_frozen_score_improvement_vs_E00_min"
+      ],
+      "route_b_gates": {
+        "clean_primary_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0007689304248675866
+        },
+        "complete_detail_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0007689304248675866
+        },
+        "complete_toxicity_absence_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": -0.0003701212859471559
+        },
+        "mean_frozen_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.0012359531415938596
+        },
+        "mean_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0011532958413186562
+        },
+        "worst_frozen_score_improvement_vs_E00_min": {
+          "pass": false,
+          "threshold": 0.005,
+          "value": 0.0021371837020793816
+        },
+        "worst_m21_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.00026518981940026887
+        },
+        "worst_schedule_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.002,
+          "value": 0.001669897362674977
+        },
+        "worst_toxicity_specific_stress_score_delta_vs_E00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0007689304248675866
+        }
+      },
+      "route_b_pass": false
+    }
+  },
+  "execution_completeness": "COMPLETE",
+  "execution_status": "COMPLETE",
+  "experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+  "h3_original_m19r_assessment": {
+    "B09_improves_B00_passed": false,
+    "B09_improves_B01_passed": false,
+    "B09_vs_B00_clean_delta": 0.00032865227367806504,
+    "B09_vs_B00_threshold": 0.001,
+    "B09_vs_B01_clean_delta": -0.0019465791944209831,
+    "B09_vs_B01_threshold": 0.001,
+    "B09_vs_B05_clean_delta": 8.398849182889023e-05,
+    "E09_complete_toxicity_absence_delta_vs_E00": 0.0004280621468308876,
+    "E09_improves_K03_by_at_least_0.001": false,
+    "E09_toxicity_absence_not_below_minus_0.005": true,
+    "E09_vs_E00_clean_delta": -3.598948324634588e-05,
+    "h3_assessment_passed": false,
+    "low_rank_and_E09_joint_condition_fails": false,
+    "low_rank_block_improves_simpler_B05": true,
+    "note": "H3 assessment preserved independently even if another secondary representation performs well; unsupported unless all original H3 conditions pass.",
+    "primary_representation": "B09_SET_SVD2",
+    "unsupported_conditions_met": [
+      "B09_does_not_improve_B00_by_0.001",
+      "B09_does_not_improve_B01_by_0.001"
+    ]
+  },
+  "integrity_and_numerical_verification_passed": true,
+  "integrity_checks_used": {
+    "novelty": "PASS",
+    "protected_evidence": "PASS",
+    "reference_reconstruction": "PASS",
+    "representation_verification": "PASS"
+  },
+  "mechanism_qualification": {
+    "B02_BURDEN": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": true,
+          "threshold": 0.0,
+          "value": 0.001144866378601117
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": 0.002,
+          "value": 0.0034200978467001653
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.0018410431454920495
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.00408762613836767
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.003780596057988718
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": true,
+          "threshold": 9,
+          "value": 10
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 3
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.004130292009651315
+        }
+      },
+      "base_gates_passed": true,
+      "candidate": "B02_BURDEN",
+      "direct_control_passed": true,
+      "direct_simpler_control_gate": null,
+      "failed_gates": [],
+      "metrics_vs_B00": {
+        "candidate": "B02_BURDEN",
+        "clean_delta": 0.0034200978467001653,
+        "clean_primary": 0.6445624799384678,
+        "complete_detail_absence_delta": 0.0034200978467001653,
+        "complete_toxicity_absence_delta": 0.0018410431454920495,
+        "fold_losses": 5,
+        "fold_ties": 0,
+        "fold_wins": 10,
+        "max_fold_delta": 0.011498056084043307,
+        "mean_frozen_score_delta": 0.00408762613836767,
+        "mean_schedule_score_delta": 0.003780596057988718,
+        "min_fold_delta": -0.0023312883435582243,
+        "minimum_scenario_specific_paired_delta": 0.001476227910918504,
+        "nonnegative_fold_count": 10,
+        "positive_repeat_delta_count": 3,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": 0.004140267530690545,
+          "2028": 0.00433879541925557,
+          "2029": 0.0017812305901546033
+        },
+        "worst_frozen_score_delta": 0.004130292009651315,
+        "worst_m21_stress_score_delta": 0.001476227910918504,
+        "worst_schedule_score_delta": 0.004058998553434723,
+        "worst_toxicity_specific_stress_score_delta": 0.0034200978467001653
+      },
+      "metrics_vs_B01": {
+        "candidate": "B02_BURDEN",
+        "clean_delta": 0.001144866378601117,
+        "clean_primary": 0.6445624799384678,
+        "complete_detail_absence_delta": 0.0006705610054018596,
+        "complete_toxicity_absence_delta": -0.0005022584339769987,
+        "fold_losses": 6,
+        "fold_ties": 0,
+        "fold_wins": 9,
+        "max_fold_delta": 0.009358854916574955,
+        "mean_frozen_score_delta": 0.001378333601486938,
+        "mean_schedule_score_delta": 0.0011892308712859892,
+        "min_fold_delta": -0.005807155662951091,
+        "minimum_scenario_specific_paired_delta": 0.0005508742634598995,
+        "nonnegative_fold_count": 9,
+        "positive_repeat_delta_count": 3,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": 0.00128008994591835,
+          "2028": 0.002140225481575664,
+          "2029": 1.4283708309670296e-05
+        },
+        "worst_frozen_score_delta": 0.0007615710723727354,
+        "worst_m21_stress_score_delta": 0.001677211685996105,
+        "worst_schedule_score_delta": 0.0010073139906957573,
+        "worst_toxicity_specific_stress_score_delta": 0.0015878784856280248
+      },
+      "qualified_for_mechanism_interpretation": true
+    },
+    "B03_BURDEN_BREADTH": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.0017652949186014455
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": false,
+          "threshold": 0.002,
+          "value": 0.0005099365494976027
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.0005378847858005242
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0009986295115987577
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0007634500991806308
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": false,
+          "threshold": 9,
+          "value": 8
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 2
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0013464446040361011
+        }
+      },
+      "base_gates_passed": false,
+      "candidate": "B03_BURDEN_BREADTH",
+      "direct_control_passed": false,
+      "direct_simpler_control_gate": {
+        "clean_delta_vs_direct_control": -0.0029101612972025626,
+        "control": "B02_BURDEN",
+        "pass_positive_clean_delta": false
+      },
+      "failed_gates": [
+        "clean_standalone_delta_vs_B00_min",
+        "minimum_nonnegative_folds_vs_B00",
+        "clean_delta_vs_B01_min",
+        "direct_simpler_control_positive_clean_delta"
+      ],
+      "metrics_vs_B00": {
+        "candidate": "B03_BURDEN_BREADTH",
+        "clean_delta": 0.0005099365494976027,
+        "clean_primary": 0.6416523186412653,
+        "complete_detail_absence_delta": 0.0013824617318489718,
+        "complete_toxicity_absence_delta": 0.0005378847858005242,
+        "fold_losses": 7,
+        "fold_ties": 0,
+        "fold_wins": 8,
+        "max_fold_delta": 0.010546778062701656,
+        "mean_frozen_score_delta": 0.0009986295115987577,
+        "mean_schedule_score_delta": 0.0007634500991806308,
+        "min_fold_delta": -0.006666666666666599,
+        "minimum_scenario_specific_paired_delta": -0.0017928760951834155,
+        "nonnegative_fold_count": 8,
+        "positive_repeat_delta_count": 2,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": 0.00023439480578797413,
+          "2028": 0.0018667957104431699,
+          "2029": -0.0005713808677384024
+        },
+        "worst_frozen_score_delta": 0.0013464446040361011,
+        "worst_m21_stress_score_delta": -0.0017928760951834155,
+        "worst_schedule_score_delta": 0.0010548377486169214,
+        "worst_toxicity_specific_stress_score_delta": 0.0005099365494976027
+      },
+      "metrics_vs_B01": {
+        "candidate": "B03_BURDEN_BREADTH",
+        "clean_delta": -0.0017652949186014455,
+        "clean_primary": 0.6416523186412653,
+        "complete_detail_absence_delta": -0.0013670751094493339,
+        "complete_toxicity_absence_delta": -0.001805416793668524,
+        "fold_losses": 10,
+        "fold_ties": 1,
+        "fold_wins": 4,
+        "max_fold_delta": 0.009570593715592435,
+        "mean_frozen_score_delta": -0.0017106630252819743,
+        "mean_schedule_score_delta": -0.0018279150875220981,
+        "min_fold_delta": -0.008096535616971545,
+        "minimum_scenario_specific_paired_delta": -0.0022393337644477374,
+        "nonnegative_fold_count": 5,
+        "positive_repeat_delta_count": 0,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": -0.00262578277898422,
+          "2028": -0.00033177422723673633,
+          "2029": -0.0023383277495833354
+        },
+        "worst_frozen_score_delta": -0.0020222763332424787,
+        "worst_m21_stress_score_delta": -0.0015918923201058144,
+        "worst_schedule_score_delta": -0.001996846814122044,
+        "worst_toxicity_specific_stress_score_delta": -0.0013222828115745378
+      },
+      "qualified_for_mechanism_interpretation": false
+    },
+    "B04_PREVALENCE_POOL": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.0011643587274190459
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": false,
+          "threshold": 0.002,
+          "value": 0.0011108727406800023
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.00207989624284588
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0011966634776994906
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0012019760013034508
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": true,
+          "threshold": 9,
+          "value": 9
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 2
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0012172308587587999
+        }
+      },
+      "base_gates_passed": false,
+      "candidate": "B04_PREVALENCE_POOL",
+      "direct_control_passed": true,
+      "direct_simpler_control_gate": null,
+      "failed_gates": [
+        "clean_standalone_delta_vs_B00_min",
+        "clean_delta_vs_B01_min"
+      ],
+      "metrics_vs_B00": {
+        "candidate": "B04_PREVALENCE_POOL",
+        "clean_delta": 0.0011108727406800023,
+        "clean_primary": 0.6422532548324477,
+        "complete_detail_absence_delta": 0.003486563930798936,
+        "complete_toxicity_absence_delta": 0.00207989624284588,
+        "fold_losses": 6,
+        "fold_ties": 0,
+        "fold_wins": 9,
+        "max_fold_delta": 0.010001673920321363,
+        "mean_frozen_score_delta": 0.0011966634776994906,
+        "mean_schedule_score_delta": 0.0012019760013034508,
+        "min_fold_delta": -0.01693910392140252,
+        "minimum_scenario_specific_paired_delta": -0.0015114663109878634,
+        "nonnegative_fold_count": 9,
+        "positive_repeat_delta_count": 2,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": 0.0011443811512954704,
+          "2028": -0.0005407768112950517,
+          "2029": 0.0027290138820394994
+        },
+        "worst_frozen_score_delta": 0.0012172308587587999,
+        "worst_m21_stress_score_delta": -0.0015114663109878634,
+        "worst_schedule_score_delta": 0.0014837352612936394,
+        "worst_toxicity_specific_stress_score_delta": 0.0013775854811386434
+      },
+      "metrics_vs_B01": {
+        "candidate": "B04_PREVALENCE_POOL",
+        "clean_delta": -0.0011643587274190459,
+        "clean_primary": 0.6422532548324477,
+        "complete_detail_absence_delta": 0.0007370270895006303,
+        "complete_toxicity_absence_delta": -0.0002634053366231681,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.005565785068630702,
+        "mean_frozen_score_delta": -0.0015126290591812414,
+        "mean_schedule_score_delta": -0.0013893891853992782,
+        "min_fold_delta": -0.012238502583213351,
+        "minimum_scenario_specific_paired_delta": -0.0030642255915528382,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 1,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": -0.001715796433476724,
+          "2028": -0.0027393467489749577,
+          "2029": 0.0009620670001945664
+        },
+        "worst_frozen_score_delta": -0.00215149007851978,
+        "worst_m21_stress_score_delta": -0.0013104825359102623,
+        "worst_schedule_score_delta": -0.001567949301445326,
+        "worst_toxicity_specific_stress_score_delta": -0.000454633879933497
+      },
+      "pooling_performance_vs_historical_B01": {
+        "candidate": "B04_PREVALENCE_POOL",
+        "clean_delta": -0.0011643587274190459,
+        "clean_primary": 0.6422532548324477,
+        "complete_detail_absence_delta": 0.0007370270895006303,
+        "complete_toxicity_absence_delta": -0.0002634053366231681,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.005565785068630702,
+        "mean_frozen_score_delta": -0.0015126290591812414,
+        "mean_schedule_score_delta": -0.0013893891853992782,
+        "min_fold_delta": -0.012238502583213351,
+        "minimum_scenario_specific_paired_delta": -0.0030642255915528382,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 1,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": -0.001715796433476724,
+          "2028": -0.0027393467489749577,
+          "2029": 0.0009620670001945664
+        },
+        "worst_frozen_score_delta": -0.00215149007851978,
+        "worst_m21_stress_score_delta": -0.0013104825359102623,
+        "worst_schedule_score_delta": -0.001567949301445326,
+        "worst_toxicity_specific_stress_score_delta": -0.000454633879933497
+      },
+      "qualified_for_mechanism_interpretation": false
+    },
+    "B05_COMPOSITION": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.0020305676862498734
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": false,
+          "threshold": 0.002,
+          "value": 0.0002446637818491748
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.001997059879269125
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0005483207099334833
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0004418036277235503
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": false,
+          "threshold": 9,
+          "value": 8
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 1
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0009338291070518645
+        }
+      },
+      "base_gates_passed": false,
+      "candidate": "B05_COMPOSITION",
+      "direct_control_passed": false,
+      "direct_simpler_control_gate": {
+        "clean_delta_vs_direct_control": -0.0008662089588308275,
+        "control": "B04_PREVALENCE_POOL",
+        "pass_positive_clean_delta": false
+      },
+      "failed_gates": [
+        "clean_standalone_delta_vs_B00_min",
+        "minimum_nonnegative_folds_vs_B00",
+        "minimum_positive_repeats",
+        "clean_delta_vs_B01_min",
+        "direct_simpler_control_positive_clean_delta"
+      ],
+      "metrics_vs_B00": {
+        "candidate": "B05_COMPOSITION",
+        "clean_delta": 0.0002446637818491748,
+        "clean_primary": 0.6413870458736168,
+        "complete_detail_absence_delta": 0.002871732433484153,
+        "complete_toxicity_absence_delta": 0.001997059879269125,
+        "fold_losses": 7,
+        "fold_ties": 0,
+        "fold_wins": 8,
+        "max_fold_delta": 0.010712217718587103,
+        "mean_frozen_score_delta": 0.0005483207099334833,
+        "mean_schedule_score_delta": 0.0004418036277235503,
+        "min_fold_delta": -0.016092148725332378,
+        "minimum_scenario_specific_paired_delta": -0.0018481681750384116,
+        "nonnegative_fold_count": 8,
+        "positive_repeat_delta_count": 1,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": 0.0016894845163212934,
+          "2028": -0.0005036661919953778,
+          "2029": -0.00045182697877832467
+        },
+        "worst_frozen_score_delta": 0.0009338291070518645,
+        "worst_m21_stress_score_delta": -0.0018481681750384116,
+        "worst_schedule_score_delta": 0.0005987462420510292,
+        "worst_toxicity_specific_stress_score_delta": 0.0004762687167306767
+      },
+      "metrics_vs_B01": {
+        "candidate": "B05_COMPOSITION",
+        "clean_delta": -0.0020305676862498734,
+        "clean_primary": 0.6413870458736168,
+        "complete_detail_absence_delta": 0.00012219559218584752,
+        "complete_toxicity_absence_delta": -0.00034624170019992295,
+        "fold_losses": 9,
+        "fold_ties": 0,
+        "fold_wins": 6,
+        "max_fold_delta": 0.0035690006798096974,
+        "mean_frozen_score_delta": -0.0021609718269472488,
+        "mean_schedule_score_delta": -0.002149561558979179,
+        "min_fold_delta": -0.011391547387143208,
+        "minimum_scenario_specific_paired_delta": -0.002990870148277258,
+        "nonnegative_fold_count": 6,
+        "positive_repeat_delta_count": 0,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": -0.001170693068450901,
+          "2028": -0.0027022361296752838,
+          "2029": -0.002218773860623258
+        },
+        "worst_frozen_score_delta": -0.0024348918302267153,
+        "worst_m21_stress_score_delta": -0.0016471843999608105,
+        "worst_schedule_score_delta": -0.0024529383206879363,
+        "worst_toxicity_specific_stress_score_delta": -0.0013559506443414637
+      },
+      "qualified_for_mechanism_interpretation": false
+    },
+    "B06_TF_NORMALIZED": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.0025035967042223994
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": false,
+          "threshold": 0.002,
+          "value": -0.00022836523612335125
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.0016954503653615616
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.00017022287446792733
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -0.00014099127456999674
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": false,
+          "threshold": 9,
+          "value": 8
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 2
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 3.925583298869384e-06
+        }
+      },
+      "base_gates_passed": false,
+      "candidate": "B06_TF_NORMALIZED",
+      "direct_control_passed": true,
+      "direct_simpler_control_gate": null,
+      "failed_gates": [
+        "clean_standalone_delta_vs_B00_min",
+        "minimum_nonnegative_folds_vs_B00",
+        "clean_delta_vs_B01_min"
+      ],
+      "metrics_vs_B00": {
+        "candidate": "B06_TF_NORMALIZED",
+        "clean_delta": -0.00022836523612335125,
+        "clean_primary": 0.6409140168556443,
+        "complete_detail_absence_delta": 0.002141801504831564,
+        "complete_toxicity_absence_delta": 0.0016954503653615616,
+        "fold_losses": 7,
+        "fold_ties": 0,
+        "fold_wins": 8,
+        "max_fold_delta": 0.011257114161365989,
+        "mean_frozen_score_delta": 0.00017022287446792733,
+        "mean_schedule_score_delta": -0.00014099127456999674,
+        "min_fold_delta": -0.018421275514525215,
+        "minimum_scenario_specific_paired_delta": -0.0024790203775650888,
+        "nonnegative_fold_count": 8,
+        "positive_repeat_delta_count": 2,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": 0.00033786363035044343,
+          "2028": -0.0010858611671821672,
+          "2029": 6.290182846198089e-05
+        },
+        "worst_frozen_score_delta": 3.925583298869384e-06,
+        "worst_m21_stress_score_delta": -0.0024790203775650888,
+        "worst_schedule_score_delta": 0.0002574891679670843,
+        "worst_toxicity_specific_stress_score_delta": 0.00011358763645041847
+      },
+      "metrics_vs_B01": {
+        "candidate": "B06_TF_NORMALIZED",
+        "clean_delta": -0.0025035967042223994,
+        "clean_primary": 0.6409140168556443,
+        "complete_detail_absence_delta": -0.0006077353364667415,
+        "complete_toxicity_absence_delta": -0.0006478512141074866,
+        "fold_losses": 8,
+        "fold_ties": 0,
+        "fold_wins": 7,
+        "max_fold_delta": 0.006821225309675327,
+        "mean_frozen_score_delta": -0.002539069662412805,
+        "mean_schedule_score_delta": -0.0027323564612727258,
+        "min_fold_delta": -0.013720674176336045,
+        "minimum_scenario_specific_paired_delta": -0.003853192620027479,
+        "nonnegative_fold_count": 7,
+        "positive_repeat_delta_count": 0,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": -0.002522313954421751,
+          "2028": -0.0032844311048620734,
+          "2029": -0.001704045053382952
+        },
+        "worst_frozen_score_delta": -0.0033647953539797104,
+        "worst_m21_stress_score_delta": -0.0022780366024874876,
+        "worst_schedule_score_delta": -0.002794195394771881,
+        "worst_toxicity_specific_stress_score_delta": -0.001718631724621722
+      },
+      "qualified_for_mechanism_interpretation": false
+    },
+    "B07_TFIDF": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.0027666276689950475
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": false,
+          "threshold": 0.002,
+          "value": -0.0004913962008959993
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.0015278246484252689
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 1.8123108814088314e-05
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -0.00033290870648751614
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": true,
+          "threshold": 9,
+          "value": 9
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 1
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00030180572632876324
+        }
+      },
+      "base_gates_passed": false,
+      "candidate": "B07_TFIDF",
+      "direct_control_passed": false,
+      "direct_simpler_control_gate": {
+        "clean_delta_vs_direct_control": -0.0002630309647726481,
+        "control": "B06_TF_NORMALIZED",
+        "pass_positive_clean_delta": false
+      },
+      "failed_gates": [
+        "clean_standalone_delta_vs_B00_min",
+        "minimum_positive_repeats",
+        "clean_delta_vs_B01_min",
+        "direct_simpler_control_positive_clean_delta"
+      ],
+      "metrics_vs_B00": {
+        "candidate": "B07_TFIDF",
+        "clean_delta": -0.0004913962008959993,
+        "clean_primary": 0.6406509858908717,
+        "complete_detail_absence_delta": 0.0019667501512298236,
+        "complete_toxicity_absence_delta": 0.0015278246484252689,
+        "fold_losses": 6,
+        "fold_ties": 0,
+        "fold_wins": 9,
+        "max_fold_delta": 0.010796786072982956,
+        "mean_frozen_score_delta": 1.8123108814088314e-05,
+        "mean_schedule_score_delta": -0.00033290870648751614,
+        "min_fold_delta": -0.020157533666468996,
+        "minimum_scenario_specific_paired_delta": -0.0023235615807579713,
+        "nonnegative_fold_count": 9,
+        "positive_repeat_delta_count": 1,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": -0.0015594025533804512,
+          "2028": -0.0009880954863886072,
+          "2029": 0.0010733094370809272
+        },
+        "worst_frozen_score_delta": 0.00030180572632876324,
+        "worst_m21_stress_score_delta": -0.0023235615807579713,
+        "worst_schedule_score_delta": 9.036937046447147e-05,
+        "worst_toxicity_specific_stress_score_delta": -0.00013328520449484849
+      },
+      "metrics_vs_B01": {
+        "candidate": "B07_TFIDF",
+        "clean_delta": -0.0027666276689950475,
+        "clean_primary": 0.6406509858908717,
+        "complete_detail_absence_delta": -0.0007827866900684821,
+        "complete_toxicity_absence_delta": -0.0008154769310437793,
+        "fold_losses": 9,
+        "fold_ties": 0,
+        "fold_wins": 6,
+        "max_fold_delta": 0.006360897221292294,
+        "mean_frozen_score_delta": -0.002691169428066644,
+        "mean_schedule_score_delta": -0.002924273893190245,
+        "min_fold_delta": -0.015456932328279827,
+        "minimum_scenario_specific_paired_delta": -0.003926962236886822,
+        "nonnegative_fold_count": 6,
+        "positive_repeat_delta_count": 0,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": -0.004419580138152646,
+          "2028": -0.0031866654240685134,
+          "2029": -0.0006936374447640059
+        },
+        "worst_frozen_score_delta": -0.0030669152109498166,
+        "worst_m21_stress_score_delta": -0.00212257780568037,
+        "worst_schedule_score_delta": -0.002961315192274494,
+        "worst_toxicity_specific_stress_score_delta": -0.001965504565566989
+      },
+      "qualified_for_mechanism_interpretation": false
+    },
+    "B08_SHRUNK_COMPOSITION": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.0030844907142280054
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": false,
+          "threshold": 0.002,
+          "value": -0.0008092592461289572
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.001791819182305976
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -0.00020300486498438561
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": -0.0005842255508043483
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": false,
+          "threshold": 9,
+          "value": 6
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 0
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.00033707989942022287
+        }
+      },
+      "base_gates_passed": false,
+      "candidate": "B08_SHRUNK_COMPOSITION",
+      "direct_control_passed": false,
+      "direct_simpler_control_gate": {
+        "clean_delta_vs_direct_control": -0.001053923027978132,
+        "control": "B05_COMPOSITION",
+        "pass_positive_clean_delta": false
+      },
+      "failed_gates": [
+        "clean_standalone_delta_vs_B00_min",
+        "minimum_nonnegative_folds_vs_B00",
+        "minimum_positive_repeats",
+        "clean_delta_vs_B01_min",
+        "direct_simpler_control_positive_clean_delta"
+      ],
+      "metrics_vs_B00": {
+        "candidate": "B08_SHRUNK_COMPOSITION",
+        "clean_delta": -0.0008092592461289572,
+        "clean_primary": 0.6403331228456387,
+        "complete_detail_absence_delta": 0.0018433079870864288,
+        "complete_toxicity_absence_delta": 0.001791819182305976,
+        "fold_losses": 9,
+        "fold_ties": 0,
+        "fold_wins": 6,
+        "max_fold_delta": 0.011746215567871587,
+        "mean_frozen_score_delta": -0.00020300486498438561,
+        "mean_schedule_score_delta": -0.0005842255508043483,
+        "min_fold_delta": -0.014341116587218261,
+        "minimum_scenario_specific_paired_delta": -0.0032057852638316398,
+        "nonnegative_fold_count": 6,
+        "positive_repeat_delta_count": 0,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": -0.0010020153481676175,
+          "2028": -0.00028242254468526797,
+          "2029": -0.0011433398455337417
+        },
+        "worst_frozen_score_delta": 0.00033707989942022287,
+        "worst_m21_stress_score_delta": -0.0032057852638316398,
+        "worst_schedule_score_delta": -0.0002822209786138563,
+        "worst_toxicity_specific_stress_score_delta": -0.001267764445916142
+      },
+      "metrics_vs_B01": {
+        "candidate": "B08_SHRUNK_COMPOSITION",
+        "clean_delta": -0.0030844907142280054,
+        "clean_primary": 0.6403331228456387,
+        "complete_detail_absence_delta": -0.0009062288542118768,
+        "complete_toxicity_absence_delta": -0.0005514823971630722,
+        "fold_losses": 10,
+        "fold_ties": 0,
+        "fold_wins": 5,
+        "max_fold_delta": 0.0045495905368516665,
+        "mean_frozen_score_delta": -0.002912297401865118,
+        "mean_schedule_score_delta": -0.0031755907375070774,
+        "min_fold_delta": -0.013129191241819549,
+        "minimum_scenario_specific_paired_delta": -0.003991232349962237,
+        "nonnegative_fold_count": 5,
+        "positive_repeat_delta_count": 0,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": -0.0038621929329398117,
+          "2028": -0.0024809924823651743,
+          "2029": -0.002910286727378675
+        },
+        "worst_frozen_score_delta": -0.003031641037858357,
+        "worst_m21_stress_score_delta": -0.0030048014887540386,
+        "worst_schedule_score_delta": -0.003333905541352822,
+        "worst_toxicity_specific_stress_score_delta": -0.0030999838069882824
+      },
+      "qualified_for_mechanism_interpretation": false
+    },
+    "B09_SET_SVD2": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.0019465791944209831
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": false,
+          "threshold": 0.002,
+          "value": 0.00032865227367806504
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": 0.0021634304561473083
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.00044952112451973185
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0004267644647841636
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": false,
+          "threshold": 9,
+          "value": 8
+        },
+        "minimum_positive_repeats": {
+          "pass": false,
+          "threshold": 2,
+          "value": 1
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.000977240604121743
+        }
+      },
+      "base_gates_passed": false,
+      "candidate": "B09_SET_SVD2",
+      "direct_control_passed": true,
+      "direct_simpler_control_gate": {
+        "clean_delta_vs_direct_control": 8.398849182889023e-05,
+        "control": "B05_COMPOSITION",
+        "pass_positive_clean_delta": true
+      },
+      "failed_gates": [
+        "clean_standalone_delta_vs_B00_min",
+        "minimum_nonnegative_folds_vs_B00",
+        "minimum_positive_repeats",
+        "clean_delta_vs_B01_min"
+      ],
+      "metrics_vs_B00": {
+        "candidate": "B09_SET_SVD2",
+        "clean_delta": 0.00032865227367806504,
+        "clean_primary": 0.6414710343654457,
+        "complete_detail_absence_delta": 0.0025650321207425497,
+        "complete_toxicity_absence_delta": 0.0021634304561473083,
+        "fold_losses": 7,
+        "fold_ties": 0,
+        "fold_wins": 8,
+        "max_fold_delta": 0.011396127767339226,
+        "mean_frozen_score_delta": 0.00044952112451973185,
+        "mean_schedule_score_delta": 0.0004267644647841636,
+        "min_fold_delta": -0.01922588295079186,
+        "minimum_scenario_specific_paired_delta": -0.00285085311163058,
+        "nonnegative_fold_count": 8,
+        "positive_repeat_delta_count": 1,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": 0.0018629215705789238,
+          "2028": -9.182967689191912e-05,
+          "2029": -0.0007851350726528983
+        },
+        "worst_frozen_score_delta": 0.000977240604121743,
+        "worst_m21_stress_score_delta": -0.00285085311163058,
+        "worst_schedule_score_delta": 0.0007872705349000197,
+        "worst_toxicity_specific_stress_score_delta": -0.00037897993834923316
+      },
+      "metrics_vs_B01": {
+        "candidate": "B09_SET_SVD2",
+        "clean_delta": -0.0019465791944209831,
+        "clean_primary": 0.6414710343654457,
+        "complete_detail_absence_delta": -0.00018450472055575595,
+        "complete_toxicity_absence_delta": -0.00017987112332173982,
+        "fold_losses": 9,
+        "fold_ties": 0,
+        "fold_wins": 6,
+        "max_fold_delta": 0.006194690265486691,
+        "mean_frozen_score_delta": -0.002259771412361,
+        "mean_schedule_score_delta": -0.0021646007219185653,
+        "min_fold_delta": -0.014525281612602692,
+        "minimum_scenario_specific_paired_delta": -0.0030788106343317967,
+        "nonnegative_fold_count": 6,
+        "positive_repeat_delta_count": 0,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": -0.0009972560141932707,
+          "2028": -0.002290399614571825,
+          "2029": -0.0025520819544978313
+        },
+        "worst_frozen_score_delta": -0.002391480333156837,
+        "worst_m21_stress_score_delta": -0.002649869336552979,
+        "worst_schedule_score_delta": -0.0022644140278389457,
+        "worst_toxicity_specific_stress_score_delta": -0.0022111992994213736
+      },
+      "qualified_for_mechanism_interpretation": false
+    },
+    "B10_CONDITIONAL_BURDEN": {
+      "base_gates": {
+        "clean_delta_vs_B01_min": {
+          "pass": false,
+          "threshold": 0.0,
+          "value": -0.0018103490222909357
+        },
+        "clean_standalone_delta_vs_B00_min": {
+          "pass": false,
+          "threshold": 0.002,
+          "value": 0.00046488244580811244
+        },
+        "complete_toxicity_absence_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.005,
+          "value": -0.00016061756831231566
+        },
+        "mean_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0011238776049251951
+        },
+        "mean_schedule_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.001,
+          "value": 0.0006762980993211107
+        },
+        "minimum_nonnegative_folds_vs_B00": {
+          "pass": false,
+          "threshold": 9,
+          "value": 8
+        },
+        "minimum_positive_repeats": {
+          "pass": true,
+          "threshold": 2,
+          "value": 2
+        },
+        "worst_frozen_score_delta_vs_B00_min": {
+          "pass": true,
+          "threshold": -0.003,
+          "value": 0.0013516032269240696
+        }
+      },
+      "base_gates_passed": false,
+      "candidate": "B10_CONDITIONAL_BURDEN",
+      "direct_control_passed": false,
+      "direct_simpler_control_gate": {
+        "clean_delta_vs_direct_control": -0.002955215400892053,
+        "control": "B02_BURDEN",
+        "pass_positive_clean_delta": false
+      },
+      "failed_gates": [
+        "clean_standalone_delta_vs_B00_min",
+        "minimum_nonnegative_folds_vs_B00",
+        "clean_delta_vs_B01_min",
+        "direct_simpler_control_positive_clean_delta"
+      ],
+      "metrics_vs_B00": {
+        "candidate": "B10_CONDITIONAL_BURDEN",
+        "clean_delta": 0.00046488244580811244,
+        "clean_primary": 0.6416072645375758,
+        "complete_detail_absence_delta": 0.00046488244580811244,
+        "complete_toxicity_absence_delta": -0.00016061756831231566,
+        "fold_losses": 7,
+        "fold_ties": 0,
+        "fold_wins": 8,
+        "max_fold_delta": 0.012697493589213349,
+        "mean_frozen_score_delta": 0.0011238776049251951,
+        "mean_schedule_score_delta": 0.0006762980993211107,
+        "min_fold_delta": -0.013968845242126715,
+        "minimum_scenario_specific_paired_delta": -0.004627852379530228,
+        "nonnegative_fold_count": 8,
+        "positive_repeat_delta_count": 2,
+        "reference": "B00_ORIGINAL",
+        "reference_clean_primary": 0.6411423820917677,
+        "repeat_mean_deltas": {
+          "2027": 0.0038346125188211564,
+          "2028": 0.00028194892567965366,
+          "2029": -0.002721914107076606
+        },
+        "worst_frozen_score_delta": 0.0013516032269240696,
+        "worst_m21_stress_score_delta": -0.004627852379530228,
+        "worst_schedule_score_delta": 0.0011103356206491055,
+        "worst_toxicity_specific_stress_score_delta": 0.00046488244580811244
+      },
+      "metrics_vs_B01": {
+        "candidate": "B10_CONDITIONAL_BURDEN",
+        "clean_delta": -0.0018103490222909357,
+        "clean_primary": 0.6416072645375758,
+        "complete_detail_absence_delta": -0.0022846543954901932,
+        "complete_toxicity_absence_delta": -0.002503919147781364,
+        "fold_losses": 10,
+        "fold_ties": 0,
+        "fold_wins": 5,
+        "max_fold_delta": 0.0056960491233739585,
+        "mean_frozen_score_delta": -0.001585414931955537,
+        "mean_schedule_score_delta": -0.0019150670873816183,
+        "min_fold_delta": -0.011048086691500258,
+        "minimum_scenario_specific_paired_delta": -0.004426868604452627,
+        "nonnegative_fold_count": 5,
+        "positive_repeat_delta_count": 1,
+        "reference": "B01_HISTORICAL_CODED",
+        "reference_clean_primary": 0.6434176135598667,
+        "repeat_mean_deltas": {
+          "2027": 0.0009744349340489622,
+          "2028": -0.0019166210120002524,
+          "2029": -0.004488860988921539
+        },
+        "worst_frozen_score_delta": -0.00201711771035451,
+        "worst_m21_stress_score_delta": -0.004426868604452627,
+        "worst_schedule_score_delta": -0.00194134894208986,
+        "worst_toxicity_specific_stress_score_delta": -0.001367336915264028
+      },
+      "qualified_for_mechanism_interpretation": false
+    }
+  },
+  "milestone": "M22",
+  "no_automatic_deployment_or_next_milestone": true,
+  "primary_deployment_contrast_E09_vs_E00": {
+    "candidate": "E09",
+    "clean_delta": -3.598948324634588e-05,
+    "clean_primary": 0.6498915397588826,
+    "complete_detail_absence_delta": 0.0006232608395771999,
+    "complete_toxicity_absence_delta": 0.0004280621468308876,
+    "fold_losses": 7,
+    "fold_ties": 0,
+    "fold_wins": 8,
+    "max_fold_delta": 0.004053271569195216,
+    "mean_frozen_score_delta": 0.0005005529737107917,
+    "mean_schedule_score_delta": 0.00041507418693203276,
+    "min_fold_delta": -0.006267468450918856,
+    "minimum_scenario_specific_paired_delta": -0.00029829906693590313,
+    "nonnegative_fold_count": 8,
+    "positive_repeat_delta_count": 1,
+    "reference": "E00",
+    "reference_clean_primary": 0.6499275292421289,
+    "repeat_mean_deltas": {
+      "2027": 0.0003393849233164881,
+      "2028": -0.0001671668503266055,
+      "2029": -0.00028018652272909783
+    },
+    "worst_frozen_score_delta": 0.0012632279948452396,
+    "worst_m21_stress_score_delta": -0.00029829906693590313,
+    "worst_schedule_score_delta": 0.001531181875485732,
+    "worst_toxicity_specific_stress_score_delta": -2.2768432650477344e-05
+  },
+  "primary_scientific_contrasts": {
+    "B09_vs_B00": {
+      "candidate": "B09_SET_SVD2",
+      "clean_delta": 0.00032865227367806504,
+      "clean_primary": 0.6414710343654457,
+      "complete_detail_absence_delta": 0.0025650321207425497,
+      "complete_toxicity_absence_delta": 0.0021634304561473083,
+      "fold_losses": 7,
+      "fold_ties": 0,
+      "fold_wins": 8,
+      "max_fold_delta": 0.011396127767339226,
+      "mean_frozen_score_delta": 0.00044952112451973185,
+      "mean_schedule_score_delta": 0.0004267644647841636,
+      "min_fold_delta": -0.01922588295079186,
+      "minimum_scenario_specific_paired_delta": -0.00285085311163058,
+      "nonnegative_fold_count": 8,
+      "positive_repeat_delta_count": 1,
+      "reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "repeat_mean_deltas": {
+        "2027": 0.0018629215705789238,
+        "2028": -9.182967689191912e-05,
+        "2029": -0.0007851350726528983
+      },
+      "worst_frozen_score_delta": 0.000977240604121743,
+      "worst_m21_stress_score_delta": -0.00285085311163058,
+      "worst_schedule_score_delta": 0.0007872705349000197,
+      "worst_toxicity_specific_stress_score_delta": -0.00037897993834923316
+    },
+    "B09_vs_B01": {
+      "candidate": "B09_SET_SVD2",
+      "clean_delta": -0.0019465791944209831,
+      "clean_primary": 0.6414710343654457,
+      "complete_detail_absence_delta": -0.00018450472055575595,
+      "complete_toxicity_absence_delta": -0.00017987112332173982,
+      "fold_losses": 9,
+      "fold_ties": 0,
+      "fold_wins": 6,
+      "max_fold_delta": 0.006194690265486691,
+      "mean_frozen_score_delta": -0.002259771412361,
+      "mean_schedule_score_delta": -0.0021646007219185653,
+      "min_fold_delta": -0.014525281612602692,
+      "minimum_scenario_specific_paired_delta": -0.0030788106343317967,
+      "nonnegative_fold_count": 6,
+      "positive_repeat_delta_count": 0,
+      "reference": "B01_HISTORICAL_CODED",
+      "reference_clean_primary": 0.6434176135598667,
+      "repeat_mean_deltas": {
+        "2027": -0.0009972560141932707,
+        "2028": -0.002290399614571825,
+        "2029": -0.0025520819544978313
+      },
+      "worst_frozen_score_delta": -0.002391480333156837,
+      "worst_m21_stress_score_delta": -0.002649869336552979,
+      "worst_schedule_score_delta": -0.0022644140278389457,
+      "worst_toxicity_specific_stress_score_delta": -0.0022111992994213736
+    },
+    "B09_vs_B05": {
+      "candidate": "B09_SET_SVD2",
+      "clean_delta": 8.398849182889023e-05,
+      "clean_primary": 0.6414710343654457,
+      "complete_detail_absence_delta": -0.0003067003127416035,
+      "complete_toxicity_absence_delta": 0.00016637057687818313,
+      "fold_losses": 9,
+      "fold_ties": 0,
+      "fold_wins": 6,
+      "max_fold_delta": 0.005138186064616579,
+      "mean_frozen_score_delta": -9.87995854137515e-05,
+      "mean_schedule_score_delta": -1.503916293938661e-05,
+      "min_fold_delta": -0.0037379421221864773,
+      "minimum_scenario_specific_paired_delta": -0.001637776458838669,
+      "nonnegative_fold_count": 6,
+      "positive_repeat_delta_count": 2,
+      "reference": "B05_COMPOSITION",
+      "reference_clean_primary": 0.6413870458736168,
+      "repeat_mean_deltas": {
+        "2027": 0.00017343705425763024,
+        "2028": 0.00041183651510345864,
+        "2029": -0.00033330809387457363
+      },
+      "worst_frozen_score_delta": 4.341149706987846e-05,
+      "worst_m21_stress_score_delta": -0.0010026849365921686,
+      "worst_schedule_score_delta": 0.00018852429284899053,
+      "worst_toxicity_specific_stress_score_delta": -0.0008552486550799099
+    }
+  },
+  "principal_status": "M22_TOXICITY_REPRESENTATION_PROMISING",
+  "principal_status_reason": "No eligible ensemble passed Route A/B, but at least one representation mechanism qualified",
+  "principal_status_selection_order": [
+    "M22_BLOCKED_INTEGRITY_OR_NUMERICAL_FAILURE",
+    "M22_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+    "M22_TOXICITY_REPRESENTATION_PROMISING",
+    "M22_H3_TARGETED_SIGNAL_ONLY",
+    "M22_NEGATIVE_SCREENING_RESULT"
+  ],
+  "qualified_mechanism_candidates": [
+    "B02_BURDEN"
+  ],
+  "schema_version": "m22-decision-assessment-v1",
+  "thresholds_frozen_before_survival_results": true,
+  "thresholds_unchanged_after_results": true
+}

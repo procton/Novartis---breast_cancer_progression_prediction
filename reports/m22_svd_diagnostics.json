@@ -1,0 +1,3356 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+  "conventions": {
+    "constant_column_exclusion": "exclude columns with no observed finite value, <=1 unique observed finite value or variance <=1e-12 across observed training values (zero-support constant columns excluded)",
+    "degenerate_basis_handling": "fail closed if fewer than two retained columns, non-finite matrix/eigen-decomposition, second singular value <= tolerance, or zero-norm signed loading",
+    "deterministic_component_ordering": "descending singular value",
+    "deterministic_sign": "each right singular vector sign fixed so its loading with largest absolute magnitude is positive; ties broken by earliest retained schema column index",
+    "entirely_unavailable_view_treatment": "all view entries missing -> each coordinate imputed to training column mean -> centered neutral 0 scores; never represented as observed zero counts",
+    "input": "all 98 permitted existing-schema detail slots across four concatenated views with separate provenance; log1p(x)",
+    "loadings_are_statistical_coordinates_only": true,
+    "missing_entry_treatment": "for SVD matrix only, missing entries imputed with training column mean of observed log1p values; after centering missing entries are neutral 0; original clinical missing state preserved separately in factory outputs",
+    "no_new_technical_missingness_indicators": true,
+    "numerical_rank_tolerance": "singular value <= max(n_train,p_retained)*eps_float64*s_max is treated as zero",
+    "rank": 2,
+    "training_centering": "outer-training observed-value column means only",
+    "validation_transform": "independent supplementary-row projection using frozen training means and right singular vectors; no query-dependent centering or normalization; no refit on validation/test"
+  },
+  "date": "2026-12-27",
+  "experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+  "fold_summary": {
+    "cross_fold_loading_subspace_overlap_max": [
+      0.9992407352789201,
+      0.9934580239534933
+    ],
+    "cross_fold_loading_subspace_overlap_mean": [
+      0.9968415325239152,
+      0.849400920420746
+    ],
+    "cross_fold_loading_subspace_overlap_min": [
+      0.9932406514442604,
+      0.1326620535739376
+    ],
+    "excluded_constant_columns_count_min_mean_max": [
+      5,
+      6.333333333333333,
+      9
+    ],
+    "explained_energy_component_1_mean": 0.22561475831621536,
+    "explained_energy_component_2_mean": 0.09108405676266912,
+    "explained_energy_top2_mean": 0.31669881507888437,
+    "fold_pairs_count": 105,
+    "per_view_mean_loading_energy_fraction": {
+      "CTCHLG": {
+        "component_1": 0.45115540106639757,
+        "component_2": 0.2919409294165805
+      },
+      "CTCSOC": {
+        "component_1": 0.507482841906537,
+        "component_2": 0.4686746144301065
+      },
+      "SAEHLG": {
+        "component_1": 0.016204401133333348,
+        "component_2": 0.09410051843978436
+      },
+      "SAESOC": {
+        "component_1": 0.025157355893732157,
+        "component_2": 0.14528393771352857
+      }
+    },
+    "retained_columns_count_min_mean_max": [
+      89,
+      91.66666666666667,
+      93
+    ],
+    "top_two_singular_values_max": [
+      10.040578470588448,
+      6.478755847303627
+    ],
+    "top_two_singular_values_mean": [
+      9.772031624143658,
+      6.21183889100041
+    ],
+    "top_two_singular_values_min": [
+      9.506210709857061,
+      5.649391867472817
+    ],
+    "training_relative_reconstruction_error_mean": 0.8266051796362384,
+    "validation_captured_energy_top2_mean": 0.29158235474667177,
+    "validation_relative_reconstruction_error_mean": 0.8414237115563915
+  },
+  "milestone": "M22",
+  "per_fold": [
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.8086350934756323,
+          "mean": -0.0074020393828303985,
+          "min": -0.944217611225522,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            -0.673502943533493,
+            0.0,
+            0.0,
+            0.0,
+            0.41783256559001836
+          ],
+          "std_ddof0": 0.3633753104017101
+        },
+        "latent_component_2": {
+          "max": 1.0256680356507117,
+          "mean": -0.003012186092821778,
+          "min": -0.7024828435488548,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            -0.2558900886066731,
+            -0.02826837301172142,
+            0.0,
+            0.0,
+            0.2297319391729953
+          ],
+          "std_ddof0": 0.18479403445896428
+        },
+        "missing_entry_fraction_retained": 0.746,
+        "n_rows": 200,
+        "retained_columns": 90,
+        "validation_centered_energy_fraction_captured_top2": 0.24864003400523096,
+        "validation_relative_reconstruction_error": 0.8668102249020653
+      },
+      "fold_key": "2027:0",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_19",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_25",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_32",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_36",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.23313553635547846,
+          "component_2": 0.08349533763785404,
+          "top2": 0.3166308739933325
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.46618530960873505,
+            "component_2_energy_fraction_of_loadings": 0.29208693569683686,
+            "retained_columns": 25
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5024955579243048,
+            "component_2_energy_fraction_of_loadings": 0.3352880414267547,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.01310240599726199,
+            "component_2_energy_fraction_of_loadings": 0.1753507953360935,
+            "retained_columns": 31
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.018216726469698186,
+            "component_2_energy_fraction_of_loadings": 0.19727422754031512,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 90,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.672407620303219
+          },
+          {
+            "anchor_column": "CTCSOC_16",
+            "anchor_retained_column_index": 15,
+            "applied_sign": 1.0,
+            "component": 2,
+            "original_anchor_value": 0.5019030623842067
+          }
+        ],
+        "singular_value_tolerance": 1.6499373954902002e-12,
+        "top_two_singular_values": [
+          9.600332609191618,
+          5.7453058570422515
+        ],
+        "training_imputed_zero_fraction": 0.7794142980189492,
+        "training_reconstruction_max_abs_error": 1.7213014872995922,
+        "training_reconstruction_relative_frobenius_error": 0.8266614337240291
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 0.9587818172216189,
+          "mean": -0.034031758351746114,
+          "min": -0.8547309512185683,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            -0.6702499950850136,
+            0.0,
+            0.0,
+            0.0,
+            0.4138580924300721
+          ],
+          "std_ddof0": 0.3433451645588727
+        },
+        "latent_component_2": {
+          "max": 1.0253554401412333,
+          "mean": -0.001648445905716958,
+          "min": -0.6965330484805132,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            -0.1748039181102946,
+            -0.005927555576860063,
+            0.0,
+            0.0,
+            0.300920343818198
+          ],
+          "std_ddof0": 0.17600097606964335
+        },
+        "missing_entry_fraction_retained": 0.7593811718235681,
+        "n_rows": 196,
+        "retained_columns": 93,
+        "validation_centered_energy_fraction_captured_top2": 0.2780116384824845,
+        "validation_relative_reconstruction_error": 0.8496989828860073
+      },
+      "fold_key": "2027:1",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_8",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.22494342040323548,
+          "component_2": 0.09568452165944762,
+          "top2": 0.32062794206268314
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4482227122983475,
+            "component_2_energy_fraction_of_loadings": 0.32148516134070476,
+            "retained_columns": 25
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5049208141030769,
+            "component_2_energy_fraction_of_loadings": 0.47100810532202525,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.017793847973725106,
+            "component_2_energy_fraction_of_loadings": 0.08689066308176419,
+            "retained_columns": 34
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.029062625624850312,
+            "component_2_energy_fraction_of_loadings": 0.12061607025550598,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 93,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.674740266748474
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.5901741319984853
+          }
+        ],
+        "singular_value_tolerance": 1.6888837235772125e-12,
+        "top_two_singular_values": [
+          9.776421732872018,
+          6.37623222062133
+        ],
+        "training_imputed_zero_fraction": 0.779334936561904,
+        "training_reconstruction_max_abs_error": 1.7191442453424335,
+        "training_reconstruction_relative_frobenius_error": 0.8242402913818985
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.3361145415265994,
+          "mean": 0.04507402749943186,
+          "min": -0.8642092078962643,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            -0.5318602645308974,
+            0.0,
+            0.0,
+            0.0,
+            0.6544421075621152
+          ],
+          "std_ddof0": 0.3381515735159698
+        },
+        "latent_component_2": {
+          "max": 1.0253913928560459,
+          "mean": -0.02320250646974295,
+          "min": -0.787518366012519,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            -0.22701385006359215,
+            0.0,
+            0.0,
+            0.0,
+            0.03989579282093082
+          ],
+          "std_ddof0": 0.1473093696285687
+        },
+        "missing_entry_fraction_retained": 0.805823042936445,
+        "n_rows": 194,
+        "retained_columns": 91,
+        "validation_centered_energy_fraction_captured_top2": 0.26444608168245526,
+        "validation_relative_reconstruction_error": 0.8576444008547743
+      },
+      "fold_key": "2027:2",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "CTCHLG_9",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_17",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_38",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.22558732041096483,
+          "component_2": 0.09802517553423272,
+          "top2": 0.32361249594519753
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.44519459832839187,
+            "component_2_energy_fraction_of_loadings": 0.2966608027693303,
+            "retained_columns": 24
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5103485273987661,
+            "component_2_energy_fraction_of_loadings": 0.5206221784225328,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.016617169431593925,
+            "component_2_energy_fraction_of_loadings": 0.0612334707597574,
+            "retained_columns": 33
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.02783970484124803,
+            "component_2_energy_fraction_of_loadings": 0.12148354804837931,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 91,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6752251097083977
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.6544836384417323
+          }
+        ],
+        "singular_value_tolerance": 1.7022171840422e-12,
+        "top_two_singular_values": [
+          9.828339327892445,
+          6.478755847303627
+        ],
+        "training_imputed_zero_fraction": 0.7679768948999718,
+        "training_reconstruction_max_abs_error": 1.711149302754653,
+        "training_reconstruction_relative_frobenius_error": 0.8224278108471297
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.333062868774866,
+          "mean": -0.004953128699547519,
+          "min": -0.8653447353381051,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.6462391356961557,
+            0.0,
+            0.0,
+            0.0,
+            0.4141587631626117
+          ],
+          "std_ddof0": 0.33061627094544394
+        },
+        "latent_component_2": {
+          "max": 0.8582762240109347,
+          "mean": -0.00029146149235932846,
+          "min": -0.637293967557995,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.15524422478267877,
+            0.0,
+            0.0,
+            0.0,
+            0.2423265110964934
+          ],
+          "std_ddof0": 0.1600060624984276
+        },
+        "missing_entry_fraction_retained": 0.7869623655913979,
+        "n_rows": 192,
+        "retained_columns": 93,
+        "validation_centered_energy_fraction_captured_top2": 0.29184741180614787,
+        "validation_relative_reconstruction_error": 0.8415180260659021
+      },
+      "fold_key": "2027:3",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_23",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.2220504910969348,
+          "component_2": 0.09496344426385865,
+          "top2": 0.3170139353607935
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4430105120545031,
+            "component_2_energy_fraction_of_loadings": 0.3070289955919641,
+            "retained_columns": 25
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5060928099704117,
+            "component_2_energy_fraction_of_loadings": 0.49579334265614167,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.020063249387738322,
+            "component_2_energy_fraction_of_loadings": 0.0762142107877837,
+            "retained_columns": 34
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.030833428587346952,
+            "component_2_energy_fraction_of_loadings": 0.12096345096411047,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 93,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6771532685320232
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.6180208084144735
+          }
+        ],
+        "singular_value_tolerance": 1.7200790854133876e-12,
+        "top_two_singular_values": [
+          9.906071007820353,
+          6.478191719397943
+        ],
+        "training_imputed_zero_fraction": 0.7724610180678162,
+        "training_reconstruction_max_abs_error": 1.3477861976318914,
+        "training_reconstruction_relative_frobenius_error": 0.8264297094364442
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.7881557294997492,
+          "mean": 0.0033539904306575754,
+          "min": -0.8113842230034645,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.6521629312771638,
+            0.0,
+            0.0,
+            0.0,
+            0.4194834989536842
+          ],
+          "std_ddof0": 0.3512067844878064
+        },
+        "latent_component_2": {
+          "max": 1.4735588507953121,
+          "mean": 0.0003383819297880511,
+          "min": -1.1614996390303598,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.22064552543965874,
+            -0.011127512359789756,
+            0.0,
+            0.0,
+            0.3244366020847016
+          ],
+          "std_ddof0": 0.2193995204643005
+        },
+        "missing_entry_fraction_retained": 0.7770497311827957,
+        "n_rows": 192,
+        "retained_columns": 93,
+        "validation_centered_energy_fraction_captured_top2": 0.3259626279768954,
+        "validation_relative_reconstruction_error": 0.8209977905104887
+      },
+      "fold_key": "2027:4",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_4",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.22163899506259271,
+          "component_2": 0.08679663273848427,
+          "top2": 0.308435627801077
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4529602113834952,
+            "component_2_energy_fraction_of_loadings": 0.30119616990904596,
+            "retained_columns": 25
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.514193896730931,
+            "component_2_energy_fraction_of_loadings": 0.508755197820732,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.012778028157744046,
+            "component_2_energy_fraction_of_loadings": 0.0738663093658269,
+            "retained_columns": 34
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.020067863727829656,
+            "component_2_energy_fraction_of_loadings": 0.11618232290439486,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 93,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6842626553091498
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.6346043583900843
+          }
+        ],
+        "singular_value_tolerance": 1.693623763299096e-12,
+        "top_two_singular_values": [
+          9.753712722889547,
+          6.103772138756113
+        ],
+        "training_imputed_zero_fraction": 0.7748948106591865,
+        "training_reconstruction_max_abs_error": 1.707411031298475,
+        "training_reconstruction_relative_frobenius_error": 0.8316034945807547
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.3554645694243148,
+          "mean": 0.039736894799802795,
+          "min": -0.7777620316508641,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            -0.5184158793167436,
+            0.0,
+            0.0,
+            0.0,
+            0.4430212272014423
+          ],
+          "std_ddof0": 0.300621155348494
+        },
+        "latent_component_2": {
+          "max": 1.1994386311684115,
+          "mean": -0.004621964851916045,
+          "min": -0.4494043364313639,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            -0.1697037362761807,
+            0.0,
+            0.0,
+            0.0,
+            0.052299878925436534
+          ],
+          "std_ddof0": 0.1506718210693583
+        },
+        "missing_entry_fraction_retained": 0.8216666666666667,
+        "n_rows": 200,
+        "retained_columns": 93,
+        "validation_centered_energy_fraction_captured_top2": 0.30927034148215765,
+        "validation_relative_reconstruction_error": 0.8311014730571967
+      },
+      "fold_key": "2028:0",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "CTCHLG_17",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.22109565368595704,
+          "component_2": 0.09160517327664887,
+          "top2": 0.3127008269626059
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4411724282152804,
+            "component_2_energy_fraction_of_loadings": 0.31798732545896075,
+            "retained_columns": 24
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5084312948906639,
+            "component_2_energy_fraction_of_loadings": 0.4837062515438318,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.019719899246977313,
+            "component_2_energy_fraction_of_loadings": 0.08667821779448723,
+            "retained_columns": 35
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.03067637764707846,
+            "component_2_energy_fraction_of_loadings": 0.11162820520272036,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 93,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6731022170359998
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.5820130385356452
+          }
+        ],
+        "singular_value_tolerance": 1.7255991605037345e-12,
+        "top_two_singular_values": [
+          10.040578470588448,
+          6.462917800049391
+        ],
+        "training_imputed_zero_fraction": 0.7658303464755077,
+        "training_reconstruction_max_abs_error": 1.727860241730964,
+        "training_reconstruction_relative_frobenius_error": 0.829035085528589
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.3377093822734216,
+          "mean": 0.013238113243685665,
+          "min": -0.8639635712433752,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            -0.6621806046245551,
+            0.0,
+            0.0,
+            0.0,
+            0.6686639219766313
+          ],
+          "std_ddof0": 0.3764227127985442
+        },
+        "latent_component_2": {
+          "max": 1.3956133471240209,
+          "mean": 0.017635608095828696,
+          "min": -0.9904098333447934,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            -0.09359053700920048,
+            0.0,
+            0.0,
+            0.0,
+            0.5321718636743257
+          ],
+          "std_ddof0": 0.22588717920342485
+        },
+        "missing_entry_fraction_retained": 0.77273735581189,
+        "n_rows": 196,
+        "retained_columns": 92,
+        "validation_centered_energy_fraction_captured_top2": 0.329791917172342,
+        "validation_relative_reconstruction_error": 0.8186623741370175
+      },
+      "fold_key": "2028:1",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_8",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_17",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.21853883011961373,
+          "component_2": 0.08356829548431498,
+          "top2": 0.3021071256039287
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4590726154625185,
+            "component_2_energy_fraction_of_loadings": 0.28191159253470427,
+            "retained_columns": 25
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.49836819606724886,
+            "component_2_energy_fraction_of_loadings": 0.4553339443416169,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.01741733392918214,
+            "component_2_energy_fraction_of_loadings": 0.11724566253506336,
+            "retained_columns": 33
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.025141854541050404,
+            "component_2_energy_fraction_of_loadings": 0.1455088005886154,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 92,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6797808550282979
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.5058855435958423
+          }
+        ],
+        "singular_value_tolerance": 1.6458371062170363e-12,
+        "top_two_singular_values": [
+          9.527238275413342,
+          5.891467579573824
+        ],
+        "training_imputed_zero_fraction": 0.7748407287358892,
+        "training_reconstruction_max_abs_error": 1.717513980917361,
+        "training_reconstruction_relative_frobenius_error": 0.8353998290615523
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.8241223441000392,
+          "mean": 0.04372015606233314,
+          "min": -0.833095669871294,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            -0.6358444963407548,
+            0.0,
+            0.0,
+            0.0,
+            0.486337877364706
+          ],
+          "std_ddof0": 0.37696798342159193
+        },
+        "latent_component_2": {
+          "max": 1.121913843628016,
+          "mean": -0.0031719044150760292,
+          "min": -0.8832732684040526,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            -0.1651408891468475,
+            -0.041742938139462886,
+            0.0,
+            0.0,
+            0.27186351296582906
+          ],
+          "std_ddof0": 0.19474940724472842
+        },
+        "missing_entry_fraction_retained": 0.7573439751690499,
+        "n_rows": 194,
+        "retained_columns": 93,
+        "validation_centered_energy_fraction_captured_top2": 0.2730910211745946,
+        "validation_relative_reconstruction_error": 0.8525895723180089
+      },
+      "fold_key": "2028:2",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "CTCHLG_9",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.22482294324693763,
+          "component_2": 0.09742126659199273,
+          "top2": 0.3222442098389304
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4569381459457542,
+            "component_2_energy_fraction_of_loadings": 0.2772987251201207,
+            "retained_columns": 24
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5227816621819719,
+            "component_2_energy_fraction_of_loadings": 0.486750210975152,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.007134882993359544,
+            "component_2_energy_fraction_of_loadings": 0.08817214018793176,
+            "retained_columns": 35
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.013145308878914375,
+            "component_2_energy_fraction_of_loadings": 0.1477789237167958,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 93,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.687668600856982
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.6276727323005601
+          }
+        ],
+        "singular_value_tolerance": 1.6464261850953638e-12,
+        "top_two_singular_values": [
+          9.506210709857061,
+          6.257689465405642
+        ],
+        "training_imputed_zero_fraction": 0.782258064516129,
+        "training_reconstruction_max_abs_error": 1.3284146028890722,
+        "training_reconstruction_relative_frobenius_error": 0.8232592484515856
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.3549042151610746,
+          "mean": -0.04586921640737024,
+          "min": -0.8650463947426537,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.6879774679757643,
+            0.0,
+            0.0,
+            0.0,
+            0.3921090290622402
+          ],
+          "std_ddof0": 0.34965165722814867
+        },
+        "latent_component_2": {
+          "max": 0.7985296716821781,
+          "mean": -0.0041555767692787226,
+          "min": -0.9017847875285241,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.2935955486300326,
+            -0.007739165603167992,
+            0.0,
+            0.0,
+            0.3598494292856816
+          ],
+          "std_ddof0": 0.196286589618158
+        },
+        "missing_entry_fraction_retained": 0.7419871794871795,
+        "n_rows": 192,
+        "retained_columns": 91,
+        "validation_centered_energy_fraction_captured_top2": 0.2829983656502833,
+        "validation_relative_reconstruction_error": 0.8467594902625637
+      },
+      "fold_key": "2028:3",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_4",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_23",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_32",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.22795813990020874,
+          "component_2": 0.0933931851492977,
+          "top2": 0.3213513250495064
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.45491134301738984,
+            "component_2_energy_fraction_of_loadings": 0.3230363860443079,
+            "retained_columns": 25
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5018916071727765,
+            "component_2_energy_fraction_of_loadings": 0.4948324304827358,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.01800312812744568,
+            "component_2_energy_fraction_of_loadings": 0.07139140409627533,
+            "retained_columns": 32
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.02519392168238794,
+            "component_2_energy_fraction_of_loadings": 0.11073977937668095,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 91,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6720630547512588
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.616253829380112
+          }
+        ],
+        "singular_value_tolerance": 1.6963049679618944e-12,
+        "top_two_singular_values": [
+          9.769153991841316,
+          6.2529793833278955
+        ],
+        "training_imputed_zero_fraction": 0.7812315561676175,
+        "training_reconstruction_max_abs_error": 1.7062434859408724,
+        "training_reconstruction_relative_frobenius_error": 0.8238013564874078
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.3009620053839182,
+          "mean": -0.05323538499324065,
+          "min": -0.8576534289095094,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.678432654236229,
+            0.0,
+            0.0,
+            0.0,
+            0.3899743045747376
+          ],
+          "std_ddof0": 0.3147627079369658
+        },
+        "latent_component_2": {
+          "max": 1.0352950310576345,
+          "mean": 0.002472133459519583,
+          "min": -0.8536856696238598,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.20829191822892165,
+            0.0,
+            0.0,
+            0.0,
+            0.2864204927890638
+          ],
+          "std_ddof0": 0.19851569843324565
+        },
+        "missing_entry_fraction_retained": 0.7808493589743589,
+        "n_rows": 192,
+        "retained_columns": 91,
+        "validation_centered_energy_fraction_captured_top2": 0.2645383144808971,
+        "validation_relative_reconstruction_error": 0.8575906281665528
+      },
+      "fold_key": "2028:4",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_19",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_36",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_38",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.23406669109269898,
+          "component_2": 0.0889947474164142,
+          "top2": 0.3230614385091131
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4461753423642596,
+            "component_2_energy_fraction_of_loadings": 0.27708229577734234,
+            "retained_columns": 25
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.504005779917693,
+            "component_2_energy_fraction_of_loadings": 0.4548820466515056,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.01909317228316429,
+            "component_2_energy_fraction_of_loadings": 0.09370539136423696,
+            "retained_columns": 32
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.030725705434883104,
+            "component_2_energy_fraction_of_loadings": 0.174330266206915,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 91,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.669055408399995
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": 1.0,
+            "component": 2,
+            "original_anchor_value": 0.5630355676005573
+          }
+        ],
+        "singular_value_tolerance": 1.7369701684101143e-12,
+        "top_two_singular_values": [
+          10.003348085940484,
+          6.168190252915849
+        ],
+        "training_imputed_zero_fraction": 0.7716899468817627,
+        "training_reconstruction_max_abs_error": 1.715707403043535,
+        "training_reconstruction_relative_frobenius_error": 0.8227627613661708
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.8531539731893776,
+          "mean": 0.05296548521176998,
+          "min": -0.8090870470791307,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            -0.5293754704665871,
+            0.0,
+            0.0,
+            0.0,
+            0.454552122565241
+          ],
+          "std_ddof0": 0.3451034032904585
+        },
+        "latent_component_2": {
+          "max": 1.1141254611606797,
+          "mean": -0.013592722248657308,
+          "min": -0.7350673741681657,
+          "n": 200,
+          "quantiles_05_25_50_75_95": [
+            -0.19942823050974737,
+            0.0,
+            0.0,
+            0.0,
+            0.10966350254476556
+          ],
+          "std_ddof0": 0.16352867197185675
+        },
+        "missing_entry_fraction_retained": 0.7943956043956044,
+        "n_rows": 200,
+        "retained_columns": 91,
+        "validation_centered_energy_fraction_captured_top2": 0.3512052314552254,
+        "validation_relative_reconstruction_error": 0.8054779752077486
+      },
+      "fold_key": "2029:0",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "CTCHLG_9",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_38",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_41",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.21351882966976274,
+          "component_2": 0.09309759846422078,
+          "top2": 0.30661642813398354
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4442008936698902,
+            "component_2_energy_fraction_of_loadings": 0.2890205597781459,
+            "retained_columns": 24
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5151145357167861,
+            "component_2_energy_fraction_of_loadings": 0.483243710089133,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.014871249632864793,
+            "component_2_energy_fraction_of_loadings": 0.07990140054499736,
+            "retained_columns": 33
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.025813320980458958,
+            "component_2_energy_fraction_of_loadings": 0.14783432958772377,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_39",
+          "SAEHLG_40"
+        ],
+        "retained_count": 91,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6753975481316723
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.6052523912966631
+          }
+        ],
+        "singular_value_tolerance": 1.6745161279668157e-12,
+        "top_two_singular_values": [
+          9.743346524466714,
+          6.43367765105784
+        ],
+        "training_imputed_zero_fraction": 0.7706363404037823,
+        "training_reconstruction_max_abs_error": 1.712558522132223,
+        "training_reconstruction_relative_frobenius_error": 0.8326965665030789
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.3534230508042209,
+          "mean": 0.004406118912696167,
+          "min": -0.9604561410889931,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            -0.6391626133370187,
+            0.0,
+            0.0,
+            0.0,
+            0.4589359516363479
+          ],
+          "std_ddof0": 0.3600976891477201
+        },
+        "latent_component_2": {
+          "max": 1.0509636660899508,
+          "mean": -0.016529724647641866,
+          "min": -0.9107960699558818,
+          "n": 196,
+          "quantiles_05_25_50_75_95": [
+            -0.32705738788563204,
+            0.0,
+            0.0,
+            0.0,
+            0.10704682054156232
+          ],
+          "std_ddof0": 0.20933080071713558
+        },
+        "missing_entry_fraction_retained": 0.7234126984126984,
+        "n_rows": 196,
+        "retained_columns": 90,
+        "validation_centered_energy_fraction_captured_top2": 0.2246272860901287,
+        "validation_relative_reconstruction_error": 0.8805525049137453
+      },
+      "fold_key": "2029:1",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "CTCHLG_3",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_4",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_19",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_39",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.24882217538517307,
+          "component_2": 0.0848795809058127,
+          "top2": 0.33370175629098575
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.46005487841779824,
+            "component_2_energy_fraction_of_loadings": 0.19627963722170724,
+            "retained_columns": 24
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5067714022998676,
+            "component_2_energy_fraction_of_loadings": 0.35921041056822,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.014129930533906284,
+            "component_2_energy_fraction_of_loadings": 0.1606836333386679,
+            "retained_columns": 32
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.019043788748427916,
+            "component_2_energy_fraction_of_loadings": 0.28382631887140486,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 90,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6793935788017449
+          },
+          {
+            "anchor_column": "SAESOC_2",
+            "anchor_retained_column_index": 42,
+            "applied_sign": 1.0,
+            "component": 2,
+            "original_anchor_value": 0.48680154847791474
+          }
+        ],
+        "singular_value_tolerance": 1.6709538332341028e-12,
+        "top_two_singular_values": [
+          9.672631183427258,
+          5.649391867472817
+        ],
+        "training_imputed_zero_fraction": 0.7874892887746359,
+        "training_reconstruction_max_abs_error": 1.3013501827459815,
+        "training_reconstruction_relative_frobenius_error": 0.8162709376849174
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.320738365648859,
+          "mean": -0.020841154135559432,
+          "min": -0.7908316982512265,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            -0.5770125329989739,
+            0.0,
+            0.0,
+            0.0,
+            0.4036587776908815
+          ],
+          "std_ddof0": 0.32441167614303185
+        },
+        "latent_component_2": {
+          "max": 0.8471454930327763,
+          "mean": -0.024666696585299075,
+          "min": -0.9322299772742147,
+          "n": 194,
+          "quantiles_05_25_50_75_95": [
+            -0.24208256852679666,
+            -0.0004627269537354437,
+            0.0,
+            0.0,
+            0.059497616511002306
+          ],
+          "std_ddof0": 0.17092254689233988
+        },
+        "missing_entry_fraction_retained": 0.7976388427003658,
+        "n_rows": 194,
+        "retained_columns": 93,
+        "validation_centered_energy_fraction_captured_top2": 0.32302780143942256,
+        "validation_relative_reconstruction_error": 0.8227832026485333
+      },
+      "fold_key": "2029:2",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_8",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.21916228455669687,
+          "component_2": 0.0907825502487859,
+          "top2": 0.3099448348054828
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.4445313050979759,
+            "component_2_energy_fraction_of_loadings": 0.30762961975151903,
+            "retained_columns": 25
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5069274385402712,
+            "component_2_energy_fraction_of_loadings": 0.5231588686328286,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.01880534419550174,
+            "component_2_energy_fraction_of_loadings": 0.061511837255645616,
+            "retained_columns": 34
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.029735912166251023,
+            "component_2_energy_fraction_of_loadings": 0.1076996743600068,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 93,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6734779427971225
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.6631300376663483
+          }
+        ],
+        "singular_value_tolerance": 1.7184517563481461e-12,
+        "top_two_singular_values": [
+          9.922075243004725,
+          6.385880629258609
+        ],
+        "training_imputed_zero_fraction": 0.7697684036393714,
+        "training_reconstruction_max_abs_error": 1.7006223550049953,
+        "training_reconstruction_relative_frobenius_error": 0.8306955911731547
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.3730551648219995,
+          "mean": -0.030227707313904523,
+          "min": -0.8932122862876148,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.6844191804617029,
+            0.0,
+            0.0,
+            0.0,
+            0.39444768671530356
+          ],
+          "std_ddof0": 0.3568644560612484
+        },
+        "latent_component_2": {
+          "max": 1.029000910773843,
+          "mean": 0.027034793847648564,
+          "min": -0.7691908643031208,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.09560768722280476,
+            0.0,
+            0.0,
+            0.0,
+            0.3832494632055415
+          ],
+          "std_ddof0": 0.19313621581824064
+        },
+        "missing_entry_fraction_retained": 0.7937047101449275,
+        "n_rows": 192,
+        "retained_columns": 92,
+        "validation_centered_energy_fraction_captured_top2": 0.33346358652910596,
+        "validation_relative_reconstruction_error": 0.8164168135645505
+      },
+      "fold_key": "2029:3",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "CTCHLG_20",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_17",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.2166245009254176,
+          "component_2": 0.09132370268607624,
+          "top2": 0.30794820361149383
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.45111423572900466,
+            "component_2_energy_fraction_of_loadings": 0.29796469889110405,
+            "retained_columns": 24
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5035770285961557,
+            "component_2_energy_fraction_of_loadings": 0.4624376529322295,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.017774202176419607,
+            "component_2_energy_fraction_of_loadings": 0.09673663040538459,
+            "retained_columns": 34
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.027534533498419816,
+            "component_2_energy_fraction_of_loadings": 0.1428610177712821,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_19",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_23",
+          "SAEHLG_24",
+          "SAEHLG_25",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_32",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_36",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 92,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6840681143215692
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.5834193821065387
+          }
+        ],
+        "singular_value_tolerance": 1.68336464605336e-12,
+        "top_two_singular_values": [
+          9.694629658177211,
+          6.294615278247298
+        ],
+        "training_imputed_zero_fraction": 0.7721700211275436,
+        "training_reconstruction_max_abs_error": 1.727148603921573,
+        "training_reconstruction_relative_frobenius_error": 0.8318965058157811
+      }
+    },
+    {
+      "clean_validation": {
+        "latent_component_1": {
+          "max": 1.1650636114752757,
+          "mean": -0.004573183468927895,
+          "min": -0.8368749996434051,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.6588432174726707,
+            0.0,
+            0.0,
+            0.0,
+            0.43227123646413373
+          ],
+          "std_ddof0": 0.33812076304987804
+        },
+        "latent_component_2": {
+          "max": 1.1193202246208356,
+          "mean": -0.006096506393763408,
+          "min": -0.6961492419695088,
+          "n": 192,
+          "quantiles_05_25_50_75_95": [
+            -0.3013947395712807,
+            -0.020111166148494623,
+            0.0,
+            0.0,
+            0.3388326331922309
+          ],
+          "std_ddof0": 0.20704311688426993
+        },
+        "missing_entry_fraction_retained": 0.7669709737827716,
+        "n_rows": 192,
+        "retained_columns": 89,
+        "validation_centered_energy_fraction_captured_top2": 0.27281366177270483,
+        "validation_relative_reconstruction_error": 0.8527522138507148
+      },
+      "fold_key": "2029:4",
+      "metadata": {
+        "excluded_columns": [
+          {
+            "column": "CTCHLG_19",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_2",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_10",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_23",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_25",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_29",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_32",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_36",
+            "reason": "constant_or_single_value_in_training"
+          },
+          {
+            "column": "SAEHLG_37",
+            "reason": "constant_or_single_value_in_training"
+          }
+        ],
+        "explained_energy": {
+          "component_1": 0.23225556283155746,
+          "component_2": 0.09222963938259514,
+          "top2": 0.3244852022141526
+        },
+        "input_flat_schema_columns": 98,
+        "per_view_loading_energy": {
+          "CTCHLG": {
+            "component_1_energy_fraction_of_loadings": 0.45358648440261773,
+            "component_2_energy_fraction_of_loadings": 0.2924450353629145,
+            "retained_columns": 24
+          },
+          "CTCSOC": {
+            "component_1_energy_fraction_of_loadings": 0.5063220770871296,
+            "component_2_energy_fraction_of_loadings": 0.49509682458615784,
+            "retained_columns": 17
+          },
+          "SAEHLG": {
+            "component_1_energy_fraction_of_loadings": 0.015762172933115413,
+            "component_2_energy_fraction_of_loadings": 0.08192600974284976,
+            "retained_columns": 31
+          },
+          "SAESOC": {
+            "component_1_energy_fraction_of_loadings": 0.02432926557713718,
+            "component_2_energy_fraction_of_loadings": 0.1305321303080779,
+            "retained_columns": 17
+          }
+        },
+        "rank": 2,
+        "retained_columns": [
+          "CTCSOC_1",
+          "CTCSOC_2",
+          "CTCSOC_3",
+          "CTCSOC_4",
+          "CTCSOC_5",
+          "CTCSOC_6",
+          "CTCSOC_7",
+          "CTCSOC_8",
+          "CTCSOC_9",
+          "CTCSOC_10",
+          "CTCSOC_11",
+          "CTCSOC_12",
+          "CTCSOC_13",
+          "CTCSOC_14",
+          "CTCSOC_15",
+          "CTCSOC_16",
+          "CTCSOC_17",
+          "CTCHLG_1",
+          "CTCHLG_2",
+          "CTCHLG_3",
+          "CTCHLG_4",
+          "CTCHLG_5",
+          "CTCHLG_6",
+          "CTCHLG_7",
+          "CTCHLG_8",
+          "CTCHLG_9",
+          "CTCHLG_10",
+          "CTCHLG_11",
+          "CTCHLG_12",
+          "CTCHLG_13",
+          "CTCHLG_14",
+          "CTCHLG_15",
+          "CTCHLG_16",
+          "CTCHLG_17",
+          "CTCHLG_18",
+          "CTCHLG_20",
+          "CTCHLG_21",
+          "CTCHLG_22",
+          "CTCHLG_23",
+          "CTCHLG_24",
+          "CTCHLG_25",
+          "SAESOC_1",
+          "SAESOC_2",
+          "SAESOC_3",
+          "SAESOC_4",
+          "SAESOC_5",
+          "SAESOC_6",
+          "SAESOC_7",
+          "SAESOC_8",
+          "SAESOC_9",
+          "SAESOC_10",
+          "SAESOC_11",
+          "SAESOC_12",
+          "SAESOC_13",
+          "SAESOC_14",
+          "SAESOC_15",
+          "SAESOC_16",
+          "SAESOC_17",
+          "SAEHLG_1",
+          "SAEHLG_3",
+          "SAEHLG_4",
+          "SAEHLG_5",
+          "SAEHLG_6",
+          "SAEHLG_7",
+          "SAEHLG_8",
+          "SAEHLG_9",
+          "SAEHLG_11",
+          "SAEHLG_12",
+          "SAEHLG_14",
+          "SAEHLG_15",
+          "SAEHLG_16",
+          "SAEHLG_17",
+          "SAEHLG_18",
+          "SAEHLG_19",
+          "SAEHLG_20",
+          "SAEHLG_21",
+          "SAEHLG_24",
+          "SAEHLG_26",
+          "SAEHLG_27",
+          "SAEHLG_28",
+          "SAEHLG_30",
+          "SAEHLG_31",
+          "SAEHLG_33",
+          "SAEHLG_34",
+          "SAEHLG_35",
+          "SAEHLG_38",
+          "SAEHLG_39",
+          "SAEHLG_40",
+          "SAEHLG_41"
+        ],
+        "retained_count": 89,
+        "sign_anchors": [
+          {
+            "anchor_column": "CTCSOC_7",
+            "anchor_retained_column_index": 6,
+            "applied_sign": 1.0,
+            "component": 1,
+            "original_anchor_value": 0.6696425941937524
+          },
+          {
+            "anchor_column": "CTCSOC_1",
+            "anchor_retained_column_index": 0,
+            "applied_sign": -1.0,
+            "component": 2,
+            "original_anchor_value": -0.6224736330941736
+          }
+        ],
+        "singular_value_tolerance": 1.7079788535223502e-12,
+        "top_two_singular_values": [
+          9.836384818772306,
+          6.198515674575712
+        ],
+        "training_imputed_zero_fraction": 0.7752952671053766,
+        "training_reconstruction_max_abs_error": 1.7101030123281906,
+        "training_reconstruction_relative_frobenius_error": 0.8218970725010812
+      }
+    }
+  ],
+  "schema_version": "m22-svd-diagnostics-v1",
+  "standardization_missingness_sensitivity": {
+    "note": "SVD uses training column means with missing entries set to neutral zero after centering; original missing state retained separately in other blocks; stress shifts measure fixed-basis validation score shifts",
+    "stress_shift_summary": {
+      "M12C_S_TOXICITY_ABSENT": {
+        "max_abs_component_shift_max_across_folds": 1.8531539731893776,
+        "mean_abs_component_shift_max_across_folds": 0.14363100867581008,
+        "mean_abs_component_shift_mean_across_folds": 0.12711514002066668
+      },
+      "M12C_S_TOX_DETAIL_UNAVAILABLE": {
+        "max_abs_component_shift_max_across_folds": 1.8531539731893776,
+        "mean_abs_component_shift_max_across_folds": 0.14363100867581008,
+        "mean_abs_component_shift_mean_across_folds": 0.12711514002066668
+      },
+      "T01_CTC_DETAIL_ABSENT": {
+        "max_abs_component_shift_max_across_folds": 1.7162029686129807,
+        "mean_abs_component_shift_max_across_folds": 0.133687079374086,
+        "mean_abs_component_shift_mean_across_folds": 0.1175140409345088
+      },
+      "T02_SAE_DETAIL_ABSENT": {
+        "max_abs_component_shift_max_across_folds": 0.7890249864745199,
+        "mean_abs_component_shift_max_across_folds": 0.02535147693940039,
+        "mean_abs_component_shift_mean_across_folds": 0.012889172561067789
+      },
+      "T03_SOC_ONLY": {
+        "max_abs_component_shift_max_across_folds": 0.8763379792021602,
+        "mean_abs_component_shift_max_across_folds": 0.06622969444772679,
+        "mean_abs_component_shift_mean_across_folds": 0.0574061366055655
+      },
+      "T04_HLG_ONLY": {
+        "max_abs_component_shift_max_across_folds": 1.000132929151199,
+        "mean_abs_component_shift_max_across_folds": 0.08377056168645575,
+        "mean_abs_component_shift_mean_across_folds": 0.07390126531561193
+      },
+      "T05_RARE_DETAIL_PRUNED": {
+        "max_abs_component_shift_max_across_folds": 0.18723749946235246,
+        "mean_abs_component_shift_max_across_folds": 0.007035245166159263,
+        "mean_abs_component_shift_mean_across_folds": 0.00485586849050331
+      },
+      "T06_DETERMINISTIC_DETAIL_THINNING": {
+        "max_abs_component_shift_max_across_folds": 1.302036608786706,
+        "mean_abs_component_shift_max_across_folds": 0.05682545673887608,
+        "mean_abs_component_shift_mean_across_folds": 0.04105585595900079
+      }
+    }
+  }
+}

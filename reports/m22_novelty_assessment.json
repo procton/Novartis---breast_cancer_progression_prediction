@@ -1,0 +1,129 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "comparison_matrix": {
+    "M12C_TOXICITY_COMPACT_and_CODED": {
+      "distinctness": "M22 B01 preserves historical coded features exactly only as diagnostic comparator; M22 B02-B10 use separate fit/transform operations with fixed positive-support=10 rare pooling, TF/TF-IDF, empirical shrinkage, rank-2 SVD, and baseline Ridge residuals. M22 never adds AEACNRIB to new representations.",
+      "historical_sources": [
+        "src/novartis_pfs/m12c/features.py",
+        "src/novartis_pfs/m12c/runner.py",
+        "configs/m12c_clinical_information_recovery.json"
+      ],
+      "same_mathematical_form_as_M22": false,
+      "toxicity_representation": "independent sparse raw-slot count columns and coherence flags without positive-support pooling or sample-normalized composition/TF-IDF/SVD/conditional-burden residuals",
+      "what_was_tested": "M12C_TOXICITY_COMPACT (21 T_COMPACT features incl. totals/logs/multi/flags/AEACNRIB/documentation flags) and M12C_TOXICITY_CODED (95 supported independent masked slot counts plus T_COMPACT and documentation flags); both components A and B refit together; 15-fold coded Stage C evaluated; compact Stage B five-fold only"
+    },
+    "M19A_asymmetric_toxicity_replacement": {
+      "distinctness": "M19A A02 is historical reference only. M22 tests nine new representations in a matched ladder against B00 original and B01 historical coded, including new support-aware pooling, composition, TF/TF-IDF, shrinkage, SVD2, conditional burden and documentation-only diagnostic D01; new 36-scenario robustness includes six toxicity-specific stresses.",
+      "historical_sources": [
+        "src/novartis_pfs/m19/asymmetric.py",
+        "src/novartis_pfs/m19/features.py",
+        "reports/m19a_factorial_results.json"
+      ],
+      "same_mathematical_form_as_M22": false,
+      "toxicity_representation": "same historical M12C T_COMPACT+T_CODED independent slots with four documentation-sensitive flags and AEACNRIB; preprocessing M19 make_toxicity_preprocessor",
+      "what_was_tested": "factorial replacement of component A and/or B with M12C CODED toxicity features; A02 replaced only component B; A01 reproduced M12C; A03 replaced only component A"
+    },
+    "M19B_residual_toxicity_correction": {
+      "distinctness": "M22 B02-B10 replace component B directly inside the fixed equal-third K03 arithmetic and never learn a K03 residual correction or survival-offset objective. M22 B10 baseline-adjusted documented burden is auxiliary Ridge target residual (log1p total on clinical baseline covariates), not a survival residual correction.",
+      "historical_sources": [
+        "src/novartis_pfs/m19/residual.py",
+        "src/novartis_pfs/m19/objectives.py",
+        "src/novartis_pfs/m19/crossfit.py"
+      ],
+      "same_mathematical_form_as_M22": false,
+      "toxicity_representation": "M12C toxicity features enter a separate additive residual model; survival model is not component B replacement; component B unchanged",
+      "what_was_tested": "nested cross-fitted residual risk correction added to frozen K03 around A+B+C_crossfit offset using Z_TOX (M12C T_COMPACT+T_CODED excluding 4 documentation flags) or prior-sequence features, linear or XGBoost, centered/capped correction"
+    },
+    "M19R_H3_proposal": {
+      "distinctness": "M22 is the first execution of H3 in locked mathematical form: fixed support threshold 10, rare pooling, empirical shrinkage alpha=2, fixed rank-2 neutral-imputed SVD, matched non-latent controls B03/B05, six toxicity-specific stresses, full 15 folds.",
+      "historical_sources": [
+        "reports/m19r_original_research_hypotheses.md",
+        "reports/M19R_independent_scientific_review.md"
+      ],
+      "same_mathematical_form_as_M22": false,
+      "toxicity_representation": "proposed support-aware burden/composition/breadth/rank-2 masked-set reconstruction",
+      "what_was_tested": "proposal only; H3 had never been executed in any prior campaign"
+    },
+    "M21_1_regularization_decomposition": {
+      "distinctness": "No overlap; M22 does not combine M21.1 regularization with toxicity or change component C.",
+      "historical_sources": [
+        "src/novartis_pfs/m21_1/math_core.py",
+        "configs/m21_1_regularization_decomposition.json"
+      ],
+      "same_mathematical_form_as_M22": false,
+      "what_was_tested": "component-C linear ranker regularization/duplication/projection geometry; no toxicity features; no component B replacement"
+    },
+    "M21_2_explicit_complementarity": {
+      "distinctness": "M22 does not modify component C, objective or weights; complementarity analysis in M22 is purely diagnostic of fixed A/C vs candidate B replacement, not an optimized objective.",
+      "historical_sources": [
+        "src/novartis_pfs/m21_2/objective.py",
+        "configs/m21_2_explicit_complementarity.json"
+      ],
+      "same_mathematical_form_as_M22": false,
+      "what_was_tested": "component-C convex complementarity objective with cross-fitted A+B offsets; no toxicity features; fixed equal ensemble weights"
+    },
+    "M21_categorical_representation_learning": {
+      "distinctness": "M22 applies low-rank/set/composition ideas to sparse toxicity detail views inside component B, with separate support-aware pooling, TF-IDF, shrinkage, rank-2 SVD2 and conditional baseline burden; not a re-run of M21 categorical phenotype families or component C replacement.",
+      "historical_sources": [
+        "src/novartis_pfs/m21/fold.py",
+        "src/novartis_pfs/m21/categorical.py",
+        "configs/m21_anonymous_phenotype_learning.json"
+      ],
+      "same_mathematical_form_as_M22": false,
+      "toxicity_representation": "none; categories were baseline receptor/metastatic/therapy/stage fields; toxicity fields were not represented",
+      "what_was_tested": "anonymous baseline categorical R/M/T/S tuple, MCA4, NMF4, LCA4, masked shared 4-d reconstruction, independent categorical control and random projection; component C replacement"
+    },
+    "M5_toxicity_and_history_processing": {
+      "distinctness": "M5 did not model sparse toxicity category composition or positive-patient support thresholds.",
+      "historical_sources": [
+        "src/novartis_pfs/features/m5_factory.py"
+      ],
+      "same_mathematical_form_as_M22": false,
+      "toxicity_representation": "compact counts/coherence/longitudinal summaries; no support-aware prevalence pooling, TF-IDF, empirical composition shrinkage, masked-set rank-2 SVD or baseline-adjusted residuals",
+      "what_was_tested": "coarse safety/history/concomitant-medication summaries and acquisition proxies; toxicity slots excluded from restricted transfer spaces"
+    }
+  },
+  "conclusion": "Existing M5/M12C/M19A/M19B/M21/M21_1/M21_2 toxicity processing did not test this support-aware masked-set representation ladder, fixed rank-2 toxicity-detail SVD, TF-IDF control, empirical shrinkage, conditional baseline burden residuals, or six toxicity-specific stresses. B01 is an explicitly labeled historical reproduction comparator and is not counted as a novel M22 mechanism.",
+  "config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+  "date": "2026-12-27",
+  "decision": "DISTINCT_MATHEMATICAL_FORM_AND_PANEL_NOT_EQUIVALENT_TO_PRIOR_CAMPAIGNS",
+  "equivalent_historical_experiment_found": false,
+  "experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+  "milestone": "M22",
+  "no_assumption_of_improvement": true,
+  "novel_mechanisms": [
+    "positive-patient support threshold 10 applied separately per view for rare pooling (vs nonmissing support or unfiltered slots)",
+    "support-aware log-count representation with pooled rare mass and separate rare-breadth feature (B04)",
+    "within-view support-aware composition shares with pooled rare category and deterministic entropy/effective breadth/Simpson summaries (B05) and matched unpooled breadth control (B03)",
+    "term-frequency-only L2-normalized per-view representation (B06) and training-only IDF-weighted variant (B07) with rare support computed as union patient count",
+    "deterministic empirical within-view composition shrinkage alpha=2.0 toward training marginal composition (B08)",
+    "fixed rank-2 truncated SVD of log1p masked toxicity detail matrix with training-mean neutral imputation, deterministic sign/order, constant-column exclusion and supplementary-row projection (B09)",
+    "baseline-adjusted documented burden residuals from cross-fitted ordinary Ridge on 24 compact baseline clinical covariates only (B10)",
+    "separate documentation-only diagnostic coherence block D01 and ED01 excluded from promotion routes",
+    "six new toxicity-specific validation stress operators T01-T06 including training-support rare pruning and deterministic patient-field hash thinning"
+  ],
+  "novelty_gate_passed": true,
+  "schema_version": "m22-novelty-assessment-v1",
+  "source_hashes_sha256": {
+    "configs/m12c_clinical_information_recovery.json": "81cc9e82f2facb592606adefafcca5fbb04ecff446f8e8f1fde541bc3830cb40",
+    "configs/m19_asymmetric_residual_survival.json": "cacde515eed9012fef18b4c4e7d9804b5f2a8b84f4d17b2b3000ab09c66853ab",
+    "configs/m21_anonymous_phenotype_learning.json": "3de769e135401355dfd6a63c2677ee9b9c6f7f0ceffb988dc9757b60aeb0c96a",
+    "reports/M12C_clinical_information_recovery.md": "658645e08bc22c9a18a89b0d8e88e6b2686056fd722ba54f0b49a27a4abcaedb",
+    "reports/M19R_independent_scientific_review.md": "bffa37adb44d7354a39fce72528db88582271c6f6586c6929e4434950a2a6f69",
+    "reports/m12c_feature_manifest.json": "6aed214528c5f3deaa5a0d51d37bc07049fe455e96be4d91fde7d604c2c5a9a7",
+    "reports/m19a_factorial_results.json": "828f3651898dbb31c02825ac451a0dabd3a7729580d6e87a8e1bd292a21167d4",
+    "reports/m19r_original_research_hypotheses.md": "dc73edc9da7afa90a7bff2c9bc5711affe49ba703dba1466c3926e5d079a3484",
+    "src/novartis_pfs/features/m5_factory.py": "dc5015bd41c02601eb72718e71ae59d38ef5c9acac3f97a93d45cff3e5fd36f1",
+    "src/novartis_pfs/m12c/features.py": "1f2cedbf6d67b6060373e651b87fa14baf614085418a8ae990ce7c5d8c489514",
+    "src/novartis_pfs/m12c/runner.py": "db14197652ea645c00430cdd0219bfa667cd2898d9abe7edfbb924b59b2b75d1",
+    "src/novartis_pfs/m12c/stress.py": "d999becd73686c48cbbf2119bb05070d7dac6c8ab90cb1bd94061c58c38196c9",
+    "src/novartis_pfs/m19/asymmetric.py": "0b804f3c1585fbfcda2c7714b369ccb0f2053445e8e07f5c7ca63dcf9149a1cf",
+    "src/novartis_pfs/m19/features.py": "43fb63a9d2bbf4bbe95eab899796a4f711e9390e1e8c02e3846d85aa13f46885",
+    "src/novartis_pfs/m19/objectives.py": "9b9daa9554223060cbe010bd70261c39464a9498993009378135224dcda28edd",
+    "src/novartis_pfs/m19/residual.py": "ab300a4bcc3afc8b39fa8f976afd2577bdbc95baf110f714700be3dd84ab272a",
+    "src/novartis_pfs/m21/categorical.py": "2de8e9fb0381a1c7266741a8037dd1db9a090cb0bf64dc8a6eaa98069ac408ee",
+    "src/novartis_pfs/m21/fold.py": "1faaba796d7e3a097ca969316618c7d30a256deabec705ff09677a01d7a85960",
+    "src/novartis_pfs/m21_1/math_core.py": "fb3e0c8e36e92dc54070837465b2f519bcf3fe8213f68c73927476a3dfdfab48"
+  },
+  "status": "PASS"
+}

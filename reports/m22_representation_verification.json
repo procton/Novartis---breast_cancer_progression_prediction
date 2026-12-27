@@ -1,0 +1,387 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "all_mandatory_checks_passed_before_interpretation": true,
+  "check_count": 34,
+  "checks": [
+    {
+      "check": "synthetic:documented_zero_vs_missing_total",
+      "detail": "zero documented total gives finite zero burden; missing total stays NaN across all burden fields",
+      "passed": true
+    },
+    {
+      "check": "synthetic:positive_total_blank_detail",
+      "detail": "positive documented total with blank detail preserved as missing detail and flagged; burden retained",
+      "passed": true
+    },
+    {
+      "check": "synthetic:positive_total_partial_detail",
+      "detail": "partial observed detail preserved with NaN missing slots; partial flag raised",
+      "passed": true
+    },
+    {
+      "check": "synthetic:positive_detail_unknown_total",
+      "detail": "positive detail with missing total flagged; total positive predicate remains NaN",
+      "passed": true
+    },
+    {
+      "check": "synthetic:unknown_vs_absent_slot",
+      "detail": "schema-absent SAEHLG_13/22 never fabricated; schema-present zero-support slots retained in 39-slot schema view",
+      "passed": true
+    },
+    {
+      "check": "synthetic:missing_vs_literal_zero_detail",
+      "detail": "literal zero detail yields observed zero features; missing detail yields NaN",
+      "passed": true
+    },
+    {
+      "check": "synthetic:separate_ctc_sae_semantics",
+      "detail": "CTC and SAE families retained separately; no combined total feature exists",
+      "passed": true
+    },
+    {
+      "check": "synthetic:soc_hlg_view_separation",
+      "detail": "SOC and HLG views independent; no cross-view count addition",
+      "passed": true
+    },
+    {
+      "check": "synthetic:no_double_counting",
+      "detail": "rare mass computed per view from same-view rare slots only; no cross-view summing",
+      "passed": true
+    },
+    {
+      "check": "synthetic:no_fabricated_masked_codes",
+      "detail": "all retained feature names come from schema slot indices; no biological/code identity inferred",
+      "passed": true
+    },
+    {
+      "check": "synthetic:support_boundary_9_vs_10",
+      "detail": "exactly support 10 retained, support 9 pooled; rare threshold applies positive patient count only",
+      "passed": true
+    },
+    {
+      "check": "synthetic:unsupported_validation_category_handling",
+      "detail": "validation positive in training-rare slot deterministically contributes to rare mass/breadth without error",
+      "passed": true
+    },
+    {
+      "check": "synthetic:pooling_consistency",
+      "detail": "supported/rare slot counts and rare union support match independent computation",
+      "passed": true
+    },
+    {
+      "check": "synthetic:nonnegative_mass_and_nonfinite_rejection",
+      "detail": "negative/non-numeric/non-finite toxicity raw inputs fail closed",
+      "passed": true
+    },
+    {
+      "check": "synthetic:entropy_breadth_formula",
+      "detail": "hand-computed 2-category composition gives H=ln2, effective breadth=2, Simpson=0.5, normalized entropy=1",
+      "passed": true
+    },
+    {
+      "check": "synthetic:single_category_entropy_convention",
+      "detail": "single-category deterministic convention: H=0, effective breadth=1, normalized entropy=0",
+      "passed": true
+    },
+    {
+      "check": "synthetic:zero_detail_handling",
+      "detail": "observed zero-mass view keeps K=0/rare_breadth=0 with NaN composition summaries; unavailable view all NaN",
+      "passed": true
+    },
+    {
+      "check": "synthetic:composition_sum_and_shrinkage",
+      "detail": "empirical and alpha=2 shrunk compositions nonnegative, finite and sum to one on fully observed positive views; formula verified",
+      "passed": true
+    },
+    {
+      "check": "synthetic:tf_tfidf_and_query_invariance",
+      "detail": "TF/TF-IDF per-view unit norms, exact IDF formula/rare union support, and single-row batch composition invariance",
+      "passed": true
+    },
+    {
+      "check": "synthetic:svd_checks",
+      "detail": "SVD basis orthonormal/sign-anchored/constant-excluded, supplementary projection exact, row-order/ID/reload invariant, state read-only",
+      "passed": true
+    },
+    {
+      "check": "synthetic:degenerate_svd_fails",
+      "detail": "degenerate SVD rank < 2 fails closed",
+      "passed": true
+    },
+    {
+      "check": "synthetic:conditional_burden_checks",
+      "detail": "inner-fold cross-fit isolation, missing-target preservation, outer validation mutation leaves all training states resident",
+      "passed": true
+    },
+    {
+      "check": "synthetic:forbidden_feature_absence",
+      "detail": "no identifier, outcome, visit/monitoring, or AEACNRIB features in new factories; object arrays immutable",
+      "passed": true
+    },
+    {
+      "check": "real_fold_adversarial:validation_toxicity_mutation_preserves_training_states",
+      "detail": "factory/conditional/preprocessor/model states unchanged",
+      "passed": true
+    },
+    {
+      "check": "real_fold_adversarial:fitted_survival_model_fingerprint_unchanged",
+      "detail": "deterministic refit fingerprint equal",
+      "passed": true
+    },
+    {
+      "check": "real_fold_adversarial:validation_toxicity_mutation_changes_some_validation_features",
+      "detail": "maximum absolute validation representation change=0.693147 (legitimate validation-only effect)",
+      "passed": true
+    },
+    {
+      "check": "real_fold_adversarial:validation_baseline_mutation_preserves_training_states",
+      "detail": "factory/conditional/preprocessor/model states unchanged",
+      "passed": true
+    },
+    {
+      "check": "real_fold_adversarial:validation_baseline_mutation_changes_validation_expectation",
+      "detail": "validation conditional residuals recomputed only from mutated validation covariates; changed=True",
+      "passed": true
+    },
+    {
+      "check": "real_fold_adversarial:validation_outcome_mutation_preserves_training_states",
+      "detail": "validation outcomes are not accepted by representation, preprocessing, conditional or survival-fitting APIs",
+      "passed": true
+    },
+    {
+      "check": "reference:original_B00_K03_C_A_exact_reproduction",
+      "detail": "reference reconstruction all exact checks passed",
+      "passed": true
+    },
+    {
+      "check": "reference:A_component_scenario_parity_max<=1e-9",
+      "detail": "max abs diff vs M21.1 clean A=0.0; scenario reconstruction all <=1e-9",
+      "passed": true
+    },
+    {
+      "check": "historical:B01_normalized_clean_matches_M19A_B_TOX",
+      "detail": "max abs diff=0.0",
+      "passed": true
+    },
+    {
+      "check": "historical:E01_clean_matches_M19A_A02",
+      "detail": "max abs diff=0.0",
+      "passed": true
+    },
+    {
+      "check": "historical:E01_26_scenario_scores_match_M19A_A02",
+      "detail": "max abs score diff=0.0",
+      "passed": true
+    }
+  ],
+  "component_a_clean_parity_max_abs_vs_m21_1": 0.0,
+  "config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+  "date": "2026-12-27",
+  "experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+  "failed_count": 0,
+  "historical_B01_E01_parity_across_folds": {
+    "B01_clean_matches_M19A_B_TOX_max_abs": 0.0,
+    "E01_26_scenario_score_matches_M19A_A02_max_abs": 0.0,
+    "E01_clean_matches_M19A_A02_max_abs": 0.0,
+    "all_within_1e-9": true
+  },
+  "milestone": "M22",
+  "passed_count": 34,
+  "real_fold_adversarial_isolation": {
+    "aggregate_only_no_patient_identifiers": true,
+    "all_checks_passed": true,
+    "check_count": 6,
+    "checks": [
+      {
+        "check": "validation_toxicity_mutation_preserves_training_states",
+        "detail": "factory/conditional/preprocessor/model states unchanged",
+        "passed": true
+      },
+      {
+        "check": "fitted_survival_model_fingerprint_unchanged",
+        "detail": "deterministic refit fingerprint equal",
+        "passed": true
+      },
+      {
+        "check": "validation_toxicity_mutation_changes_some_validation_features",
+        "detail": "maximum absolute validation representation change=0.693147 (legitimate validation-only effect)",
+        "passed": true
+      },
+      {
+        "check": "validation_baseline_mutation_preserves_training_states",
+        "detail": "factory/conditional/preprocessor/model states unchanged",
+        "passed": true
+      },
+      {
+        "check": "validation_baseline_mutation_changes_validation_expectation",
+        "detail": "validation conditional residuals recomputed only from mutated validation covariates; changed=True",
+        "passed": true
+      },
+      {
+        "check": "validation_outcome_mutation_preserves_training_states",
+        "detail": "validation outcomes are not accepted by representation, preprocessing, conditional or survival-fitting APIs",
+        "passed": true
+      }
+    ],
+    "date": "2026-12-27",
+    "failed_count": 0,
+    "fold_key": [
+      2027,
+      0
+    ],
+    "milestone": "M22",
+    "passed_count": 6,
+    "schema_version": "m22-real-fold-adversarial-isolation-v1"
+  },
+  "reference_checks": {
+    "A_TOX_clean_primary_exact": true,
+    "A_norm_clean_primary_exact": true,
+    "B00_norm_clean_primary_exact": true,
+    "B_TOX_clean_primary_exact": true,
+    "C_norm_clean_primary_exact": true,
+    "C_raw_clean_primary_exact": true,
+    "E00_clean_primary_exact": true,
+    "E00_mean_frozen_primary_exact": true,
+    "E00_mean_schedule_primary_exact": true,
+    "E00_repeat_2027_exact": true,
+    "E00_worst_frozen_primary_exact": true,
+    "E00_worst_frozen_scenario_exact": true,
+    "E00_worst_schedule_primary_exact": true,
+    "E00_worst_schedule_scenario_exact": true,
+    "M12C_CODED_clean_primary_exact": true,
+    "M19A_component_clean_parity": true,
+    "M19_A02_clean_primary_exact": true,
+    "M21_1_clean_AB_parity": true,
+    "new_T_stress_E00_invariant": true
+  },
+  "schema_version": "m22-representation-verification-v1",
+  "status": "PASS",
+  "synthetic_verification": {
+    "aggregate_only_no_patient_identifiers": true,
+    "all_checks_passed": true,
+    "check_count": 23,
+    "checks": [
+      {
+        "check": "documented_zero_vs_missing_total",
+        "detail": "zero documented total gives finite zero burden; missing total stays NaN across all burden fields",
+        "passed": true
+      },
+      {
+        "check": "positive_total_blank_detail",
+        "detail": "positive documented total with blank detail preserved as missing detail and flagged; burden retained",
+        "passed": true
+      },
+      {
+        "check": "positive_total_partial_detail",
+        "detail": "partial observed detail preserved with NaN missing slots; partial flag raised",
+        "passed": true
+      },
+      {
+        "check": "positive_detail_unknown_total",
+        "detail": "positive detail with missing total flagged; total positive predicate remains NaN",
+        "passed": true
+      },
+      {
+        "check": "unknown_vs_absent_slot",
+        "detail": "schema-absent SAEHLG_13/22 never fabricated; schema-present zero-support slots retained in 39-slot schema view",
+        "passed": true
+      },
+      {
+        "check": "missing_vs_literal_zero_detail",
+        "detail": "literal zero detail yields observed zero features; missing detail yields NaN",
+        "passed": true
+      },
+      {
+        "check": "separate_ctc_sae_semantics",
+        "detail": "CTC and SAE families retained separately; no combined total feature exists",
+        "passed": true
+      },
+      {
+        "check": "soc_hlg_view_separation",
+        "detail": "SOC and HLG views independent; no cross-view count addition",
+        "passed": true
+      },
+      {
+        "check": "no_double_counting",
+        "detail": "rare mass computed per view from same-view rare slots only; no cross-view summing",
+        "passed": true
+      },
+      {
+        "check": "no_fabricated_masked_codes",
+        "detail": "all retained feature names come from schema slot indices; no biological/code identity inferred",
+        "passed": true
+      },
+      {
+        "check": "support_boundary_9_vs_10",
+        "detail": "exactly support 10 retained, support 9 pooled; rare threshold applies positive patient count only",
+        "passed": true
+      },
+      {
+        "check": "unsupported_validation_category_handling",
+        "detail": "validation positive in training-rare slot deterministically contributes to rare mass/breadth without error",
+        "passed": true
+      },
+      {
+        "check": "pooling_consistency",
+        "detail": "supported/rare slot counts and rare union support match independent computation",
+        "passed": true
+      },
+      {
+        "check": "nonnegative_mass_and_nonfinite_rejection",
+        "detail": "negative/non-numeric/non-finite toxicity raw inputs fail closed",
+        "passed": true
+      },
+      {
+        "check": "entropy_breadth_formula",
+        "detail": "hand-computed 2-category composition gives H=ln2, effective breadth=2, Simpson=0.5, normalized entropy=1",
+        "passed": true
+      },
+      {
+        "check": "single_category_entropy_convention",
+        "detail": "single-category deterministic convention: H=0, effective breadth=1, normalized entropy=0",
+        "passed": true
+      },
+      {
+        "check": "zero_detail_handling",
+        "detail": "observed zero-mass view keeps K=0/rare_breadth=0 with NaN composition summaries; unavailable view all NaN",
+        "passed": true
+      },
+      {
+        "check": "composition_sum_and_shrinkage",
+        "detail": "empirical and alpha=2 shrunk compositions nonnegative, finite and sum to one on fully observed positive views; formula verified",
+        "passed": true
+      },
+      {
+        "check": "tf_tfidf_and_query_invariance",
+        "detail": "TF/TF-IDF per-view unit norms, exact IDF formula/rare union support, and single-row batch composition invariance",
+        "passed": true
+      },
+      {
+        "check": "svd_checks",
+        "detail": "SVD basis orthonormal/sign-anchored/constant-excluded, supplementary projection exact, row-order/ID/reload invariant, state read-only",
+        "passed": true
+      },
+      {
+        "check": "degenerate_svd_fails",
+        "detail": "degenerate SVD rank < 2 fails closed",
+        "passed": true
+      },
+      {
+        "check": "conditional_burden_checks",
+        "detail": "inner-fold cross-fit isolation, missing-target preservation, outer validation mutation leaves all training states resident",
+        "passed": true
+      },
+      {
+        "check": "forbidden_feature_absence",
+        "detail": "no identifier, outcome, visit/monitoring, or AEACNRIB features in new factories; object arrays immutable",
+        "passed": true
+      }
+    ],
+    "date": "2026-12-27",
+    "failed_count": 0,
+    "milestone": "M22",
+    "passed_count": 23,
+    "schema_version": "m22-synthetic-verification-v1"
+  }
+}
