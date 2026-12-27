@@ -1,0 +1,313 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "check_count": 33,
+  "checks": {
+    "analytical_gradient_finite_difference_discrepancy_le_1e-6": {
+      "detail": {
+        "max_abs_error": 5.682376791327215e-11
+      },
+      "passed": true
+    },
+    "constant_column_handling_dropped_without_nonfinite_standardization": {
+      "detail": {
+        "dropped": [
+          "const"
+        ]
+      },
+      "passed": true
+    },
+    "duplicate_multiplicity_2_3_5_historical_counter_vs_unordered_pairs": {
+      "detail": {
+        "classes": 3,
+        "historical_repeated_counter": 7,
+        "max_multiplicity": 5,
+        "unordered_duplicate_pairs": 14
+      },
+      "passed": true
+    },
+    "duplicate_penalty_identity_signed_multiplicity_2_3_5_effective_lambda_over_m": {
+      "detail": {
+        "2": {
+          "beta_min_norm_max_deviation": 0.0,
+          "objective_diff": 0.0,
+          "prediction_diff": 0.0,
+          "theta": 0.5727849034097905
+        },
+        "3": {
+          "beta_min_norm_max_deviation": 2.7755575615628914e-17,
+          "objective_diff": 1.1102230246251565e-16,
+          "prediction_diff": 5.3307136482771966e-11,
+          "theta": 0.742467233169904
+        },
+        "5": {
+          "beta_min_norm_max_deviation": 5.551115123125783e-17,
+          "objective_diff": 0.0,
+          "prediction_diff": 3.906149625976241e-09,
+          "theta": 0.9965636911116971
+        }
+      },
+      "passed": true
+    },
+    "fitted_state_immutability_and_serialization_reload_parity": {
+      "detail": {
+        "projection_reload_diff": 4.440892098500626e-16,
+        "qr_reload_diff": 0.0,
+        "state_unchanged": true,
+        "svd_reload_diff": 8.881784197001252e-16
+      },
+      "passed": true
+    },
+    "historical_byte_counter_matches_m21_definition_separate_from_unordered_pairs": {
+      "detail": {
+        "historical_counter": 7,
+        "unordered_pairs": 14
+      },
+      "passed": true
+    },
+    "near_linear_dependence_high_correlation_not_exact_signed_duplicate": {
+      "detail": {
+        "abs_corr": 0.9999999999499812,
+        "redundant_columns": 0
+      },
+      "passed": true
+    },
+    "nonfinite_input_rejection_fail_closed": {
+      "detail": {
+        "rejected": 3
+      },
+      "passed": true
+    },
+    "optimizer_convergence_and_diagnostics_all_reported": {
+      "detail": {
+        "R01_iterations": 10,
+        "R03_direct_gradient_norm": 1.5368668281855264e-09,
+        "R05_gradient_norm": 7.719737388044719e-10,
+        "R05_iterations": 11,
+        "R07_gradient_norm": 2.6919370069575133e-09,
+        "R07_iterations": 11
+      },
+      "passed": true
+    },
+    "ordinary_ranker_authoritative_fit_finite_converged": {
+      "detail": {
+        "R00_iter": 6,
+        "R01_iter": 10
+      },
+      "passed": true
+    },
+    "positive_definite_penalty_enforced_reject_non_spd": {
+      "detail": {
+        "rejected": true
+      },
+      "passed": true
+    },
+    "projection_field_summary_covers_all_appended_columns": {
+      "detail": {
+        "columns": 16,
+        "field_count": 1
+      },
+      "passed": true
+    },
+    "projection_orthogonality_and_rank_decomposition_identity": {
+      "detail": {
+        "orth_max_abs": 1.271812487309545e-13,
+        "orth_rel": 2.0868848097843012e-16,
+        "rank_residual": 4,
+        "rank_w": 11,
+        "rank_x": 7,
+        "rank_z": 9
+      },
+      "passed": true
+    },
+    "projection_residual_preserves_original_Z_scale_no_whitening": {
+      "detail": {
+        "parallel_fraction": 0.6609720305241883,
+        "preserved_energy": 0.9999999999999993,
+        "residual_fraction": 0.3390279694758114
+      },
+      "passed": true
+    },
+    "r02_ordinary_ridge_reduced_columns_no_multiplicity_compensation": {
+      "detail": {
+        "objective_full": 0.501396301768306,
+        "objective_reduced": 0.5819315199776989,
+        "prediction_diff_vs_full": 1.0101669456605817
+      },
+      "passed": true
+    },
+    "r02_retains_one_canonical_per_signed_class_prefers_x_and_preserves_unrelated": {
+      "detail": {
+        "retained_count": 14,
+        "total": 23
+      },
+      "passed": true
+    },
+    "r03_copies_only_cross_block_x_z_multiplicities_no_z_only_directions": {
+      "detail": {
+        "copy_count": 9,
+        "cross_classes": 3,
+        "x_only_classes": 4
+      },
+      "passed": true
+    },
+    "r03_matches_direct_multiplicity_adjusted_ridge_high_precision": {
+      "detail": {
+        "copy_count": 9,
+        "gradient_norm": 1.5368668281855264e-09,
+        "objective_diff": 0.0,
+        "train_pred_diff": 1.4239198931065289e-08,
+        "validation_pred_diff": 1.4365567180263383e-08
+      },
+      "passed": true
+    },
+    "r03_query_uses_x_copies_even_when_training_equivalent_z_query_differs": {
+      "detail": {
+        "max_abs_diff": 0.0
+      },
+      "passed": true
+    },
+    "r04_svd_rank_compression_matches_r01_raw_prediction_and_objective": {
+      "detail": {
+        "beta_max_abs_diff": 8.326672684688674e-17,
+        "objective_diff": 0.0,
+        "rank": 11,
+        "train_pred_diff": 8.881784197001252e-16,
+        "validation_pred_diff": 4.440892098500626e-16
+      },
+      "passed": true
+    },
+    "r05_qr_generalized_ridge_matches_r01_raw_prediction_beta_and_objective": {
+      "detail": {
+        "beta_max_abs_diff": 1.613570110511886e-08,
+        "objective_diff": 1.1102230246251565e-15,
+        "penalty_condition": 7.422204375682508,
+        "penalty_min_eig": 0.001984654684854468,
+        "qr_reconstruction": 5.10702591327572e-15,
+        "train_pred_diff": 1.4270274140137928e-07,
+        "validation_pred_diff": 1.3465331116790935e-07
+      },
+      "passed": true
+    },
+    "r06_residual_categorical_maps_to_original_space_and_preserves_scale": {
+      "detail": {
+        "eq_train_diff": 3.885780586188048e-16,
+        "eq_val_diff": 1.8735013540549517e-16,
+        "rank_z": 9,
+        "residual_rank": 4
+      },
+      "passed": true
+    },
+    "r07_projected_geometry_matches_direct_generalized_penalty_on_X": {
+      "detail": {
+        "beta_max_abs_diff": 7.492084397320298e-09,
+        "gradient_norm": 2.6919370069575133e-09,
+        "objective_diff": 1.1102230246251565e-16,
+        "penalty_min_eig": 0.1992876721236651,
+        "train_pred_diff": 3.436130580070085e-08,
+        "validation_pred_diff": 3.352679489587729e-08
+      },
+      "passed": true
+    },
+    "r08_fixed_group_diagonal_penalty_fit_and_positive_definite": {
+      "detail": {
+        "gradient_norm": 1.586791687437972e-08,
+        "optimizer_success": true,
+        "values": [
+          0.5,
+          1.0
+        ]
+      },
+      "passed": true
+    },
+    "rank_cutoff_behavior_retains_above_and_drops_below_predeclared_tolerance": {
+      "detail": {
+        "cutoff": 1e-10,
+        "rank": 2,
+        "retained": [
+          0.9999999999999999,
+          9.999999999828401e-07
+        ]
+      },
+      "passed": true
+    },
+    "stable_deterministic_class_and_retained_feature_ordering": {
+      "detail": {
+        "class_count": 14
+      },
+      "passed": true
+    },
+    "synthetic_fixture_has_comparable_pairs": {
+      "detail": {
+        "n_pairs": 4186
+      },
+      "passed": true
+    },
+    "synthetic_signed_classes_contain_multiplicity_3_4_5_signed_negatives_and_canonical_prefers_x": {
+      "detail": {
+        "canonical_indices": [
+          0,
+          1,
+          2
+        ],
+        "class_sizes": [
+          3,
+          4,
+          5
+        ],
+        "exact_negative_pairs": 7,
+        "signed_redundant": 9,
+        "signed_unordered_pairs": 19
+      },
+      "passed": true
+    },
+    "training_equivalent_columns_do_not_force_query_equality_detection": {
+      "detail": {
+        "R01_query_prediction_shift_when_equivalent_z_changes": 0.1647124575695926
+      },
+      "passed": true
+    },
+    "training_row_order_invariance_prediction_difference_le_1e-6": {
+      "detail": {
+        "max_abs_pred_diff": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    "unsigned_multiplicity_matrix_signed_audit_equals_byte_groups": {
+      "detail": {
+        "exact_negative_pairs": 0,
+        "max_multiplicity": 5,
+        "redundant_columns": 7,
+        "unordered_pairs": 14
+      },
+      "passed": true
+    },
+    "validation_outcome_id_mutation_invariance_and_query_row_order_batch_invariance": {
+      "detail": {
+        "batch_diff": 0.0,
+        "outcome_mutation_pred_diff": 0.0,
+        "row_order_diff": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    "zero_residual_handling_discards_all_residual_directions": {
+      "detail": {
+        "residual_energy": 7.691979097959371e-28,
+        "residual_rank": 0
+      },
+      "passed": true
+    }
+  },
+  "milestone": "M21.1",
+  "schema_version": "m21-1-mathematical-verification-synthetic-v1",
+  "synthetic_fixture_only": true,
+  "tolerances_used": {
+    "gradient_fd_tol": 1e-06,
+    "numerical_identity_abs_tol": 1e-12,
+    "objective_abs_tol": 1e-09,
+    "rank_abs_tol": 1e-10,
+    "rank_rel_tol": 1e-10,
+    "raw_prediction_max_abs_tol": 1e-06,
+    "signed_equivalence_abs_tol": 1e-12
+  }
+}

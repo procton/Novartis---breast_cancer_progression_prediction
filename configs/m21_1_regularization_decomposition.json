@@ -1,0 +1,720 @@
+{
+  "ab_complementarity_protocol": {
+    "actual_ensemble_corrections": "classify using sign of arithmetic ensemble prediction difference and compare with sign of AB prediction difference; recovered/lost equivalent pairs use unit-score difference against AB and K03 E00",
+    "diagnostic_reference": "AB=(A_norm+B_norm)/2 strictly diagnostic, not a deployment candidate; A_norm and B_norm are unchanged accepted K03 normalized AFT/Cox component predictions.",
+    "long_observed_gap_definition": "observed time difference > 365 days for comparable pair",
+    "margin_bins": [
+      [
+        0.0,
+        0.025,
+        "[0,0.025)"
+      ],
+      [
+        0.025,
+        0.05,
+        "[0.025,0.05)"
+      ],
+      [
+        0.05,
+        0.1,
+        "[0.05,0.10)"
+      ],
+      [
+        0.1,
+        0.2,
+        "[0.10,0.20)"
+      ],
+      [
+        0.2,
+        1.0,
+        "[0.20,1.00]"
+      ]
+    ],
+    "margin_definitions": {
+      "ab_average_score_margin": "abs((A_i-A_j+B_i-B_j)/2) = abs(margin_AB)/2 used for fixed margin bins",
+      "margin_AB": "(A_i-A_j)+(B_i-B_j)",
+      "margin_C": "C_i-C_j",
+      "margin_ensemble": "margin_AB+margin_C"
+    },
+    "short_observed_gap_definition": "observed time difference <= 365 days for comparable pair",
+    "strata": [
+      "all",
+      "event_event",
+      "event_censor",
+      "within_initial_stage_iv",
+      "within_initial_stage_below_iv",
+      "cross_initial_stage_supported",
+      "short_observed_gap_le_365",
+      "long_observed_gap_gt_365"
+    ]
+  },
+  "accepted_previous_status": "M21_NEGATIVE_SCREENING_RESULT",
+  "bootstrap": {
+    "bootstrap_frequencies_not_posterior_probabilities": true,
+    "common_patient_weights_across_all_models_and_repeats": true,
+    "diagnostic_ab_model_id": "AB_DIAGNOSTIC",
+    "fixed_oof": true,
+    "limitations": [
+      "Fixed-OOF patient bootstrap does not refit preprocessing, projections, penalties or rankers.",
+      "Repeated folds overlap and are not independent.",
+      "Development outcomes were reused across many historical milestones; results are exploratory.",
+      "Multiple comparisons are reported without multiplicity adjustment.",
+      "Bootstrap frequencies are not posterior probabilities and do not establish independent confirmation.",
+      "No trial-domain outcomes or leaderboard generalization are locally observable; confirmation partition is consumed and unavailable."
+    ],
+    "paired_patient_level": true,
+    "primary_deployment_contrast": [
+      "E08",
+      "E00"
+    ],
+    "primary_scientific_contrasts": [
+      [
+        "R03_DUPLICATION_ONLY",
+        "R00_ORIGINAL"
+      ],
+      [
+        "R06_RESIDUAL_CATEGORICAL",
+        "R00_ORIGINAL"
+      ],
+      [
+        "R07_PROJECTED_GEOMETRY_ONLY",
+        "R00_ORIGINAL"
+      ]
+    ],
+    "resamples": 2000,
+    "seed": 3201,
+    "stratification": "event status x five frozen observed-time strata within frozen 974 development partition"
+  },
+  "config_version": "1",
+  "date": "2026-12-27",
+  "decision_rules": {
+    "blocked_status": "M21_1_BLOCKED_INTEGRITY_OR_NUMERICAL_FAILURE",
+    "categorical_information_mechanism": "R06_RESIDUAL_CATEGORICAL",
+    "deduplication_only_mechanism": "R02_EXACT_DEDUPLICATED",
+    "eligible_ensembles": [
+      "E02",
+      "E03",
+      "E06",
+      "E07",
+      "E08"
+    ],
+    "eligible_mechanisms": [
+      "R02_EXACT_DEDUPLICATED",
+      "R03_DUPLICATION_ONLY",
+      "R06_RESIDUAL_CATEGORICAL",
+      "R07_PROJECTED_GEOMETRY_ONLY",
+      "R08_CLINICAL_BLOCK_RIDGE"
+    ],
+    "ensemble_route_a": {
+      "clean_primary_delta_min": 0.003,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002
+    },
+    "ensemble_route_b": {
+      "clean_primary_delta_min": -0.001,
+      "mean_frozen_score_delta_min": 0.0,
+      "mean_schedule_score_delta_min": -0.001,
+      "worst_frozen_score_delta_min": 0.005,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002
+    },
+    "execution_completeness_statuses": [
+      "COMPLETE",
+      "PARTIAL_RESUMABLE_BUDGET_STOP",
+      "BLOCKED_OR_FAILED"
+    ],
+    "frozen_before_survival_evaluation": true,
+    "historical_r01_half_benchmark": {
+      "descriptive_not_causal": true,
+      "fraction_of_r01_delta": 0.5,
+      "reference_delta": "R01_CATEGORICAL_FULL minus R00_ORIGINAL clean raw standalone primary"
+    },
+    "incomplete_campaign_cannot_be_definitive_negative": true,
+    "mechanism_qualification": {
+      "clean_raw_delta_min": 0.002,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_score_delta_definition": "candidate minimum scenario score minus reference minimum scenario score"
+    },
+    "no_automatic_deployment_authorization": true,
+    "no_threshold_weakening_after_results": true,
+    "principal_statuses": [
+      "M21_1_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M21_1_REGULARIZATION_MECHANISM_PROMISING",
+      "M21_1_CATEGORICAL_INFORMATION_PROMISING",
+      "M21_1_DEDUPLICATION_SIGNAL_ONLY",
+      "M21_1_NEGATIVE_SCREENING_RESULT"
+    ],
+    "regularization_mechanism_priority": [
+      "R03_DUPLICATION_ONLY",
+      "R07_PROJECTED_GEOMETRY_ONLY",
+      "R08_CLINICAL_BLOCK_RIDGE"
+    ]
+  },
+  "diagnostic_solver": {
+    "ftol": 1e-15,
+    "gtol": 1e-12,
+    "initial_weights": "zeros",
+    "max_iter": 2000,
+    "maxls": 50,
+    "method": "L-BFGS-B",
+    "use": "Stage F synthetic high-precision numerical-equivalence checks only; production rankers use solver"
+  },
+  "direct_r08_raw_features": [
+    "age_group",
+    "menopausal_status",
+    "stage_initial",
+    "stage_baseline",
+    "metastatic_location_slot_1",
+    "metastatic_location_slot_2",
+    "metastatic_location_slot_3",
+    "metastatic_location_slot_4",
+    "metastatic_location_slot_5",
+    "metastatic_location_slot_6",
+    "receptor_status_slot_1",
+    "receptor_status_slot_2",
+    "receptor_status_slot_3",
+    "histologic_grade_ordinal",
+    "histologic_grade_unknown",
+    "therapy_class_serd",
+    "therapy_class_nsai",
+    "therapy_class_sai",
+    "therapy_class_chemotherapy",
+    "ecog_baseline"
+  ],
+  "expected_deliverables": [
+    "configs/m21_1_regularization_decomposition.json",
+    "reports/m21_1_reference_reconstruction.json",
+    "reports/m21_1_matrix_redundancy_audit.json",
+    "reports/m21_1_duplicate_equivalence_classes.json",
+    "reports/m21_1_projection_diagnostics.json",
+    "reports/m21_1_mathematical_verification.json",
+    "reports/m21_1_ranker_cv_results.json",
+    "reports/m21_1_ensemble_cv_results.json",
+    "reports/m21_1_mechanism_comparisons.json",
+    "reports/m21_1_effective_regularization.json",
+    "reports/m21_1_coefficient_stability.json",
+    "reports/m21_1_ab_complementarity.json",
+    "reports/m21_1_ab_margin_decomposition.json",
+    "reports/m21_1_targeted_pair_results.json",
+    "reports/m21_1_paired_comparisons.json",
+    "reports/m21_1_robustness_results.json",
+    "reports/m21_1_schedule_results.json",
+    "reports/m21_1_decision_assessment.json",
+    "reports/m21_1_candidate_comparison.csv",
+    "reports/m21_1_runtime_resources.json",
+    "reports/m21_1_protected_evidence_audit.json",
+    "reports/M21_1_effective_regularization_decomposition.md"
+  ],
+  "expected_reference": {
+    "component_a_standalone_primary": 0.6428796863725658,
+    "component_b_standalone_primary": 0.6411423820917677,
+    "component_c_raw_standalone_primary": 0.6298508369705311,
+    "component_c_standalone_primary": 0.6299027104698656,
+    "cross_initial_stage_supported_pairs": 77541,
+    "event_censor_pair_instances": 104778,
+    "event_event_pair_instances": 78758,
+    "initial_stage_unclassified_pairs": 16756,
+    "k03_clean_primary": 0.6499275292421289,
+    "k03_mean_frozen_primary": 0.647185483631395,
+    "k03_mean_schedule_primary": 0.6481294850005804,
+    "k03_repeat_2027_primary": 0.6565124612100831,
+    "k03_repeat_2028_primary": 0.6509086630280919,
+    "k03_repeat_2029_primary": 0.6423614634882118,
+    "k03_worst_frozen_primary": 0.6422227588859797,
+    "k03_worst_frozen_scenario": "S05d_longitudinal_absent",
+    "k03_worst_schedule_primary": 0.6458949201631937,
+    "k03_worst_schedule_scenario": "SCHED_EARLY_FOLLOWUP_RETAINED",
+    "m21_c00_normalized_primary": 0.6299027104698656,
+    "m21_c00_raw_primary": 0.6298508369705311,
+    "m21_c01_bootstrap_ci_high": 0.013590261387,
+    "m21_c01_bootstrap_ci_low": -0.001058262651,
+    "m21_c01_bootstrap_positive_frequency": 0.952,
+    "m21_c01_mean_frozen_delta": 0.006344131516301976,
+    "m21_c01_net_equivalent_pairs": 1114.0,
+    "m21_c01_nonnegative_folds": 10,
+    "m21_c01_normalized_primary": 0.6361084832731003,
+    "m21_c01_positive_repeats": 3,
+    "m21_c01_raw_delta_vs_c00": 0.0062024329133889555,
+    "m21_c01_raw_primary": 0.6360532698839201,
+    "m21_c01_worst_frozen_score_delta": 0.007566763389390441,
+    "m21_c01_worst_schedule_delta": 0.006574803272603291,
+    "m21_ens00_primary": 0.6499275292421289,
+    "m21_ens01_delta_vs_ens00": -0.00026668936614060446,
+    "m21_ens01_net_equivalent_pairs": -58.0,
+    "m21_ens01_primary": 0.6496608398759883,
+    "pair_instances_15fold_total": 183536,
+    "within_initial_stage_below_iv_pairs": 67011,
+    "within_initial_stage_iv_pairs": 22228
+  },
+  "feature_group_mapping": {
+    "equivalent_prediction_contribution_convention": "All ranker coefficients mapped to original standardized [X,Z] coefficient space when defined; group coefficient energy uses sum of squared equivalent coefficients; group prediction contribution uses X_group/Z_group @ beta_group on validation and reports standard deviation and mean absolute contribution. Splitting among exact duplicates is reported as non-independent.",
+    "groups": {
+      "baseline_clinical": [
+        "clinical_baseline",
+        "clinical_enhancements",
+        "Z categorical columns sourced from RECSTATUS1-3, METALOC1-6, THERAPY1-4, STAGEINIT, STAGEBSL, AGEGROUP, HISTGRAD, MENOSTAT"
+      ],
+      "ecg": [
+        "ecg"
+      ],
+      "ecog": [
+        "ecog block X columns",
+        "Z categorical columns sourced from ecog_baseline"
+      ],
+      "prior_medication": [
+        "prior_med"
+      ],
+      "prior_radiotherapy": [
+        "prior_rad"
+      ],
+      "prior_surgery": [
+        "prior_sur"
+      ],
+      "quality_of_life": [
+        "qs1",
+        "qs2"
+      ],
+      "vital_signs": [
+        "vitals"
+      ]
+    },
+    "provenance_rule": "X columns grouped by accepted M5 feature block of authoritative preprocessing origin; Z columns grouped by source field nature (ecog_baseline -> ecog; all other 18 baseline categorical fields -> baseline_clinical)."
+  },
+  "m21_reference": {
+    "checkpoint_root": "artifacts/m21/m21-99d691517abb7aed",
+    "config_path": "configs/m21_anonymous_phenotype_learning.json",
+    "config_sha256": "3de769e135401355dfd6a63c2677ee9b9c6f7f0ceffb988dc9757b60aeb0c96a",
+    "expected_checkpoints": 15,
+    "expected_historical_invariant_scenario_count": 6,
+    "expected_historical_invariant_scenarios": [
+      "S01",
+      "S04",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT"
+    ],
+    "experiment_fingerprint": "99d691517abb7aed30a0b9e2fc0f1b32dad546b32e7679fe71d8174d5dad6da0",
+    "historical_exact_duplicate_counting_convention": "M21 repeated-byte counter increments once per repeated byte-identical column after first occurrence (sum_g (m_g-1)); M21.1 separately reports unordered duplicate pairs sum_g m_g*(m_g-1)/2, equivalence class count, redundant columns, and maximum multiplicity.",
+    "reference_reuse_policy": "M21 checkpoints are checksum-verified and used for accepted A/B normalized predictions and reference-reconstruction; M21 R00/R01 rankers, rare-categorical encoder, standardization, ECDF references and all scenario predictions are independently reconstructed for parity checks."
+  },
+  "milestone": "M21.1",
+  "numerical_tolerances": {
+    "byte_identity": "exact_float64_tobytes_equality",
+    "gradient_fd_tol": 1e-06,
+    "invariant_prediction_equality_tol": 1e-12,
+    "near_duplicate_corr_thresholds": [
+      0.95,
+      0.999,
+      0.9999
+    ],
+    "numerical_identity_abs_tol": 1e-12,
+    "numerical_identity_definition": "max_abs(column_a-column_b) <= numerical_identity_abs_tol on outer-training columns",
+    "projection_orthogonality_abs_tol": 1e-08,
+    "projection_orthogonality_rel_tol": 1e-10,
+    "query_relationship_violation_abs_tol": 1e-10,
+    "rank_abs_tol": 1e-10,
+    "rank_definition": "singular_value > max(rank_abs_tol, rank_rel_tol * largest_singular_value)",
+    "rank_rel_tol": 1e-10,
+    "real_fold_equivalence_coef_l2_tol": 0.0001,
+    "real_fold_equivalence_objective_tol": 1e-08,
+    "real_fold_equivalence_raw_prediction_tol": 1e-05,
+    "reference_numerical_tolerance": 1e-09,
+    "signed_equivalence_abs_tol": 1e-12,
+    "signed_equivalence_definition": "max_abs(column_a - s*column_b) <= signed_equivalence_abs_tol for s in {+1,-1} on outer-training columns",
+    "synthetic_objective_abs_tol": 1e-09,
+    "synthetic_raw_prediction_max_abs_tol": 1e-06
+  },
+  "panel": {
+    "ensemble_definition": "E_k=(ECDF_A(raw_A)+ECDF_B(raw_B)+ECDF_Rk(raw_Rk))/3; each component uses its own outer-training-only step-ECDF reference; no interpolation, validation ranks, second normalization, weight optimization or A/B changes.",
+    "ensemble_formula": "equal_thirds_training_reference_step_ecdf",
+    "ensemble_ids": [
+      "E00",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08"
+    ],
+    "equivalence_control_ensembles": [
+      "E04",
+      "E05"
+    ],
+    "equivalence_control_rankers": [
+      "R04_RANK_COMPRESSED_EQUIVALENT",
+      "R05_GENERALIZED_RIDGE_EQUIVALENT"
+    ],
+    "historical_reproduction_ensembles": [
+      "E01"
+    ],
+    "historical_reproduction_rankers": [
+      "R01_CATEGORICAL_FULL"
+    ],
+    "ranker_definitions": {
+      "R00_ORIGINAL": "Exact component-C input X (accepted normalized feature matrix), authoritative ordinary pairwise logistic ridge l2=1.0 max_iter=400.",
+      "R01_CATEGORICAL_FULL": "Exact M21 C01 input W=[X,Z], where Z is training-only standardized rare-pooled categorical block; authoritative ordinary ridge.",
+      "R02_EXACT_DEDUPLICATED": "Ordinary ridge on W columns after removing all but one canonical representative per outer-training signed-equivalence class (max|a +/- b| <= 1e-12); representative prefers original X column, then earliest index; no correlated-column removal and no multiplicity compensation.",
+      "R03_DUPLICATION_ONLY": "Original X plus signed copies constructed directly from X for each Z member of every outer-training cross-block X/Z signed-equivalence class; no Z-only duplicates, no new categorical directions; queries copy X_query with same signs.",
+      "R04_RANK_COMPRESSED_EQUIVALENT": "Orthogonal thin-SVD rank compression Q=W V_r fitted on outer training; ordinary ridge on Q; queries Q=W_query V_r; no restandardization; mathematical equivalence control.",
+      "R05_GENERALIZED_RIDGE_EQUIVALENT": "Independent pivoted-QR orthogonal basis B spanning W with A=B^T W; generalized penalty P=(A A^T)^-1 on theta; beta=A^T P theta; queries W_query beta; mathematical equivalence control.",
+      "R06_RESIDUAL_CATEGORICAL": "Design [X, Q_res] where Q_res=Z_residual V_res from outer-training projection and orthogonal residual SVD; no whitening or restandardization; ordinary ridge; queries use Z_res_query=X/Z query residual projected with the same V_res.",
+      "R07_PROJECTED_GEOMETRY_ONLY": "Design [X, X B] from outer-training projection B; queries [X_query, X_query B]; no residual categorical information; ordinary ridge; equivalent direct generalized penalty P=(I+B B^T)^-1 on X.",
+      "R08_CLINICAL_BLOCK_RIDGE": "Original X with fixed diagonal Ridge penalty lambda=0.5 on direct encoded columns of the 19 permitted M21 categorical fields and lambda=1.0 on all remaining columns; no penalty optimization."
+    },
+    "ranker_ids": [
+      "R00_ORIGINAL",
+      "R01_CATEGORICAL_FULL",
+      "R02_EXACT_DEDUPLICATED",
+      "R03_DUPLICATION_ONLY",
+      "R04_RANK_COMPRESSED_EQUIVALENT",
+      "R05_GENERALIZED_RIDGE_EQUIVALENT",
+      "R06_RESIDUAL_CATEGORICAL",
+      "R07_PROJECTED_GEOMETRY_ONLY",
+      "R08_CLINICAL_BLOCK_RIDGE"
+    ],
+    "ranker_to_ensemble": {
+      "R00_ORIGINAL": "E00",
+      "R01_CATEGORICAL_FULL": "E01",
+      "R02_EXACT_DEDUPLICATED": "E02",
+      "R03_DUPLICATION_ONLY": "E03",
+      "R04_RANK_COMPRESSED_EQUIVALENT": "E04",
+      "R05_GENERALIZED_RIDGE_EQUIVALENT": "E05",
+      "R06_RESIDUAL_CATEGORICAL": "E06",
+      "R07_PROJECTED_GEOMETRY_ONLY": "E07",
+      "R08_CLINICAL_BLOCK_RIDGE": "E08"
+    },
+    "reference_ensemble": "E00",
+    "reference_rankers": [
+      "R00_ORIGINAL"
+    ],
+    "research_ensembles": [
+      "E02",
+      "E03",
+      "E06",
+      "E07",
+      "E08"
+    ],
+    "research_mechanism_rankers": [
+      "R02_EXACT_DEDUPLICATED",
+      "R03_DUPLICATION_ONLY",
+      "R06_RESIDUAL_CATEGORICAL",
+      "R07_PROJECTED_GEOMETRY_ONLY",
+      "R08_CLINICAL_BLOCK_RIDGE"
+    ],
+    "total_evaluation_rows": 18
+  },
+  "projection_rules": {
+    "no_restandardization_of_compressed_controls": true,
+    "no_whitening": true,
+    "orthogonality_check": "X^T Z_residual approximately zero; report absolute and relative Frobenius residual before survival interpretation",
+    "pinv_rank_cutoff": "singular_value > max(rank_abs_tol, rank_rel_tol * largest_singular_value)",
+    "pinv_uses_training_only_X_svd": true,
+    "preserve_original_Z_scale_after_residualization": true,
+    "provenance": "Stage C 6.4: B = pinv(X) Z, Z_parallel = X B, Z_residual = Z - X B; query Z_residual_query = Z_query - X_query B",
+    "residual_compression": "thin SVD of outer-training Z_residual; retain right-singular directions above cutoff; Q_residual = Z_residual @ V_r; queries use Z_residual_query @ V_r",
+    "zero_residual_directions_discarded": true
+  },
+  "protected_historical_evidence": {
+    "explicit_k03_k04_runtime_sha256": {
+      "configs/k03_calibration.json": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "configs/k04_1a_kaggle_native_runtime.json": "552d618fe21d568776cade2e12de92ff4638ec5fa9be5777a0fe67fc7395b6bb",
+      "configs/k04_full_data_refit.json": "02a8397ab1949ee669cd47afba597e72e06ba17e9246514a9f251dcb9a683448",
+      "configs/kaggle_native_runtime_profile_registry.json": "965fd02406cde48d8d0f649c25120c7fdfce83bc36e6099ca1aa2123dde9b049",
+      "notebooks/k03_three_family_ensemble.ipynb": "94485d85f8f1d8a527d6a439856451dab33ea370acd5f5c4f0b6566e69b61421",
+      "notebooks/k04_1a_native_runtime_ensemble.ipynb": "322a1e5f46972e6c127c893bc10eaf7025aa7b5a8a1a56d206bab65f80ca55d7",
+      "notebooks/k04_full_data_three_family_ensemble.ipynb": "b70dbc9a81567f8ecbcf624d2912df6b3e1d9da6ab09d460758d5aa06a5c54f3"
+    },
+    "m19_integrity_config_path": "configs/m19_asymmetric_residual_survival.json",
+    "m19_integrity_config_sha256": "cacde515eed9012fef18b4c4e7d9804b5f2a8b84f4d17b2b3000ab09c66853ab",
+    "m21_config_path": "configs/m21_anonymous_phenotype_learning.json",
+    "m21_config_sha256": "3de769e135401355dfd6a63c2677ee9b9c6f7f0ceffb988dc9757b60aeb0c96a",
+    "m21_experimental_files_sha256": {
+      "configs/m21_anonymous_phenotype_learning.json": "3de769e135401355dfd6a63c2677ee9b9c6f7f0ceffb988dc9757b60aeb0c96a",
+      "reports/M20_1_reporting_erratum.md": "226072a41018717f207bc2777108bb4ddd56d55983755db99e9f829a032452df",
+      "reports/M21_anonymous_clinical_phenotype_learning.md": "c1c8e6a200ce682a8f2785d94a8c8dded9f1bec7d1687fb83ad2a87c78f0d71f",
+      "reports/m21_candidate_comparison.csv": "82033292596ebfa60794f114fba3418a6cff0b4bf01c130dd21801195c028ba3",
+      "reports/m21_categorical_information_audit.json": "41d45b8a2ded61209ed542bdf8861d73dd806ebca0d93c8f94907e1569ac7cac",
+      "reports/m21_clinical_domain_diagnostics.json": "6175897454c22ad512a526372ff73d54890ee6c276be86fb9287ec397860b9cc",
+      "reports/m21_complementarity.json": "1bfb50204fae481e0dc8808fac8e4f6a75ca969086ef54c1bf90e9d3e7e0c67c",
+      "reports/m21_config_freeze.json": "8098ecb033f5b9f765020c34cd01ad1611afb1f31ac6a4772c7a06d7dce364ca",
+      "reports/m21_decision_assessment.json": "2979f3b52c268d1624478e7e5c10d6c8e4462c3e855fbead9d4db718aabf9350",
+      "reports/m21_effective_regularization_and_collinearity.json": "7859f423ec44bc5a27bde1361d46a0577036d691419be1010adf0718e6232c28",
+      "reports/m21_ensemble_cv_results.json": "9cd573bd998596b9b3ec3a2fe01a8df16ace9ed3e3ac0f08619572aa54707eb1",
+      "reports/m21_feature_manifest.json": "ab4a80f952507353b98756579557d5ab7caa46c85c6918d9c429bf5393c53251",
+      "reports/m21_joint_pattern_support.json": "efc82dedfae0757cee4b82849b3be86760d4d86a73d290b3ea86ae6ce35cfe00",
+      "reports/m21_lca_diagnostics.json": "2a5322e50958b64ad2f27f5ddaba4459e93490f122b2d9c2b29bfe0d3a996c1b",
+      "reports/m21_masked_reconstruction.json": "2ad82ac3786d741cae1843b73bde2ef6ebd389739a338d5b348436278548a8b0",
+      "reports/m21_matched_control_comparisons.json": "3164d11fd8f73884bb1c951f888d9957fdc39c25c4efb3071c4f3f1146249b15",
+      "reports/m21_mca_diagnostics.json": "fb24ccd61fcc6323805695630aa9c22b994b5bc784384189705f7e1b05a65048",
+      "reports/m21_nmf_diagnostics.json": "cd3c1d50d7f6c707546154256502e5d660b6af58e190bdcc90cbaf1d8d18a701",
+      "reports/m21_paired_comparisons.json": "a4f47caf5d5fb0a43432af9deb719eb147d51502e558a75122e98a63ba106174",
+      "reports/m21_protected_evidence_audit.json": "f6e3b14c1d532e268ac752b862fb1306310b9812f3f38574777a5e774633ab2b",
+      "reports/m21_ranker_cv_results.json": "dc4fcb4b49cd4867f47f642ac52309e20fddb7f5ce75fcc8582a3e569e37f535",
+      "reports/m21_reference_reconstruction.json": "3fa16af8e319844d0b0c429660353ce27daa654ea7835fc5792e3eda96fca188",
+      "reports/m21_representation_specification.json": "d8b1ff1765d87b86f97bf4c0c84191361ad3983fd10b7b84c4ae54acff49d550",
+      "reports/m21_representation_stability.json": "0b6148733ce3ff6d5ba82aff50e5dcecc8aa59259c12657c7495f9036587d298",
+      "reports/m21_representation_verification.json": "7c0f668cfc1e46e9a01fefcae01f8bb495eb0f15bc48bd2444d75067d1f78d7a",
+      "reports/m21_robustness_results.json": "de69df9e78133bee79cf9119ef14f7d0e0a4b5b466319b1f11ff8549e2a969f0",
+      "reports/m21_run_summary.json": "293968b57852e64f1c27bddf55cddacb8a42d7d568060c06c5977e0a11bf1d32",
+      "reports/m21_runtime_resources.json": "bc9581100a50f7c30a0e8e6893f17dc47dc35f6a10c2fe32f8f263486cb946a3",
+      "reports/m21_schedule_results.json": "410bc212c31278ad016d8a99ca10751f5d813838cc6f7a68d08439dce9e94515",
+      "reports/m21_targeted_pair_results.json": "1092392f75018b9766e5f5c1d9635db6632d940f332fd5c9434eab9ff141edcc",
+      "reports/m21_tree_control_results.json": "1a2034faf45e4d0653264c61634138e9df1e1ff1e626ccafac23a5b00abe7989",
+      "reports/m21_verification_tests.json": "14c3f6bae5d18b31a0f0a1a7453e86ede11641e453be4401c03b8114f02433f4",
+      "scripts/run_m21_campaign.py": "f4e50a374784f8a75a544c8a06c60b3d5a7848a38c030e69430967b88c15f296",
+      "src/novartis_pfs/m21/__init__.py": "55b1d657a606dbcbd73c91021aa2c2a5035748d66469e5daec53c7de980816ca",
+      "src/novartis_pfs/m21/categorical.py": "2de8e9fb0381a1c7266741a8037dd1db9a090cb0bf64dc8a6eaa98069ac408ee",
+      "src/novartis_pfs/m21/common.py": "58b4c9f923fac8d879071fff8855d4bdf5c96473d73bf5d78741faf856be4ed3",
+      "src/novartis_pfs/m21/config.py": "49d3e7dadf3484643be1454b12f83de1156bafc91801e5134efaa5f7fbf5ab10",
+      "src/novartis_pfs/m21/context.py": "ad947334694b531ba2b1d61ad961d88516d3c99216d2576d03f1bfecaab7b07a",
+      "src/novartis_pfs/m21/controls.py": "d4661d0949922c6474cc9ddfb53c3447fd645eb11b1713c2f2cabe7696cde15d",
+      "src/novartis_pfs/m21/fold.py": "1faaba796d7e3a097ca969316618c7d30a256deabec705ff09677a01d7a85960",
+      "src/novartis_pfs/m21/lca.py": "6a6a2f8836fc6a275577b9bd81a5ec555c89d9711846aa21ee53ab55f30b6c78",
+      "src/novartis_pfs/m21/masked.py": "cbe30bec72399c12e7c248583b61c29d4bbad8c985f3b8466567090dc1c0f34d",
+      "src/novartis_pfs/m21/mca.py": "ec90aca95d38021e2d35af1f1507efea2d0f5e79be03ca671ffcb00713c4f2f2",
+      "src/novartis_pfs/m21/nmf.py": "eb67ee525766e91929aa1a83a87304d630db2a47f5e40d5d3d98e892526e2fec",
+      "src/novartis_pfs/m21/pairs.py": "b457b00c0b3d99ab92e638bf2ec368ff64cf6ea74950e975adaff3287bb64a50",
+      "src/novartis_pfs/m21/protected.py": "0a6018aa3a9907bb331bf7b24be2d1d9c19d5e7049a71706079786ee0ccdf1b6",
+      "src/novartis_pfs/m21/reference.py": "fc3c0eca1d569e00ded8a7564b623f6c557c261d3973d8ea0fb497a4ec8b7f23",
+      "src/novartis_pfs/m21/reporting.py": "c1ff860c2d7eb7a44926796954ffac75a96d060bb6107439d08c22647af37866",
+      "src/novartis_pfs/m21/runner.py": "8ec58f148b6130ac2d36f6cf6dd0727841d2d7ff5f5d84cbd552c4c3652eba4b",
+      "src/novartis_pfs/m21/store.py": "dc19f0007b2566c881e25cf8d0c74f2d90867513320cde3670bc14122f822504",
+      "src/novartis_pfs/m21/verification.py": "9b3dfd3148dad581266979a3ade78554f0f8d53523de06daaa60b891fdc99413",
+      "tests/test_m21_campaign_support.py": "064b9ed6ce2ec4611512a18d5761506fbf44c703189f69d4e7a7d8e2be88dac0",
+      "tests/test_m21_erratum.py": "6d3f0930a16f41389c544d5acac903fa19bf9482f921475371641eef2997110e",
+      "tests/test_m21_evidence.py": "7f94cfc373170d1b18ee668afd1e16697f0c2b02bfe9477ff3840343bd17ef61",
+      "tests/test_m21_representations.py": "e20396ffa1b1cbf9fc6c336c7d0b3f628547c50e47e10ae6783fe6ece7efda02"
+    },
+    "m21_protected_evidence_audit_path": "reports/m21_protected_evidence_audit.json",
+    "m21_protected_evidence_audit_sha256": "f6e3b14c1d532e268ac752b862fb1306310b9812f3f38574777a5e774633ab2b",
+    "m21_protected_historical_config_sha256": "3de769e135401355dfd6a63c2677ee9b9c6f7f0ceffb988dc9757b60aeb0c96a",
+    "m21_run_summary_path": "reports/m21_run_summary.json",
+    "m21_run_summary_sha256": "293968b57852e64f1c27bddf55cddacb8a42d7d568060c06c5977e0a11bf1d32",
+    "private_m9_4b_artifacts_verified_hash_only_expected": 4,
+    "raw_csv_files_count": 19,
+    "third_party_notebook_expected_sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "third_party_notebook_path": "other/day-99-a-second-opinion-beyond-0-73.ipynb"
+  },
+  "r08_group_penalty": {
+    "excluded_derived_or_ambiguous_raw_features": [
+      "age_group_x_metastatic",
+      "metastatic_site_count",
+      "stage_initial_baseline_gap",
+      "therapy_class_count",
+      "time_since_initial_diagnosis_days",
+      "ecog_latest",
+      "ecog_change",
+      "ecog_best",
+      "ecog_worst",
+      "ecog_improved",
+      "ecog_worsened"
+    ],
+    "feature_mapping_rule": "An encoded X column belongs to the clinical penalty group iff the preprocessing preprocessor authoritative origin record (_encoded_origin_raw) maps it to one of the 20 direct raw features representing the 19 M21 fields. Binary/multicategory dummy encodings and baseline missing indicators originating from those fields are included; derived interactions, longitudinal ECOG features, acquisition/proxy features and all other columns receive lambda_other=1.0.",
+    "included_raw_features": [
+      "age_group",
+      "menopausal_status",
+      "stage_initial",
+      "stage_baseline",
+      "metastatic_location_slot_1",
+      "metastatic_location_slot_2",
+      "metastatic_location_slot_3",
+      "metastatic_location_slot_4",
+      "metastatic_location_slot_5",
+      "metastatic_location_slot_6",
+      "receptor_status_slot_1",
+      "receptor_status_slot_2",
+      "receptor_status_slot_3",
+      "histologic_grade_ordinal",
+      "histologic_grade_unknown",
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy",
+      "ecog_baseline"
+    ],
+    "lambda_clinical": 0.5,
+    "lambda_other": 1.0,
+    "mapping_fingerprint_evaluated_each_fold": true,
+    "no_penalty_optimization": true
+  },
+  "resource_policy": {
+    "atomic_checksum_verified_checkpoints": true,
+    "cpu_only": true,
+    "hard_process_tree_ceiling_gib": 10.0,
+    "initial_campaign_wall_budget_seconds": 3600,
+    "initial_environment_overrides": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "max_total_compute_threads": 4,
+    "max_workers": 1,
+    "measure_first_complete_outer_fold_runtime": true,
+    "preferred_peak_rss_gib": 2.0,
+    "private_artifacts_root": "artifacts/m21_1",
+    "ranker_blas_omp_threads": 1,
+    "resumable": true
+  },
+  "scenario_lists": {
+    "all_30": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN"
+    ],
+    "frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "m12c_feature_block_6": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "m21_representation_4": [
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN"
+    ],
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ]
+  },
+  "schema_version": "m21-1-regularization-decomposition-config-v1",
+  "scope_and_constraints": {
+    "allowed_packages_only_stdlib_numpy_pandas_scipy_xgboost": true,
+    "committed_reports_aggregate_only_no_patient_identifiers": true,
+    "confirmation_partition_unavailable": true,
+    "cpu_only": true,
+    "development_censored": 459,
+    "development_events": 515,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_patients": 974,
+    "frozen_development_partition_only": true,
+    "kaggle_install_dependencies_empty": true,
+    "no_additional_feature_acquisition": true,
+    "no_automatic_candidate_promotion": true,
+    "no_changes_to_historical_artifacts": true,
+    "no_changes_to_k03_or_k04_1a": true,
+    "no_ensemble_weight_search": true,
+    "no_external_communications": true,
+    "no_external_datasets_or_pretrained_assets": true,
+    "no_full_1146_diagnostic_or_refit": true,
+    "no_gpu_or_cuda": true,
+    "no_hidden_test_access": true,
+    "no_hyperparameter_or_regularization_sweep": true,
+    "no_kaggle_execution": true,
+    "no_leaderboard_optimization": true,
+    "no_m20_pair_weighting": true,
+    "no_m21_learned_representation_retraining": true,
+    "no_mapping_of_masked_slots_to_named_identities": true,
+    "no_network_downloads": true,
+    "no_new_clinical_variables": true,
+    "no_new_dependencies": true,
+    "no_notebook_generation": true,
+    "no_public_notebook_execution": true,
+    "no_retrospective_threshold_modification": true,
+    "no_seed_search": true,
+    "no_submission": true,
+    "no_target_encoding": true,
+    "no_torch_or_tensorflow": true,
+    "no_transductive_preprocessing": true,
+    "no_validation_derived_feature_support": true,
+    "patient_level_artifacts_only_in_ignored_artifacts_m21_1": true,
+    "preserve_adr_057_adr_058_adr_075": true,
+    "preserve_existing_environments": true
+  },
+  "solver": {
+    "ftol": 1e-13,
+    "generalized_objective": "mean softplus(r_j-r_i) over exact uniform comparable training pairs + 0.5 * w^T Q w",
+    "generalized_preconditioning": "w = Q^{-1/2} u solved stably via Cholesky/diagonal scaling; equivalent to optimizing in original coordinates",
+    "gtol": 1e-08,
+    "initial_weights": "zeros",
+    "max_iter": 400,
+    "maxls": 50,
+    "method": "L-BFGS-B",
+    "ordinary_authoritative_function": "novartis_pfs.modeling.m6_models.fit_pairwise_ranking_linear",
+    "precondition_positive_definite_penalty": true
+  },
+  "starting_checkpoint": "114652cddaf28df54a8d5b2046d36a03562301e8",
+  "title": "Effective Regularization and Categorical Encoding Decomposition",
+  "validation": {
+    "confirmation_partition_size": 172,
+    "confirmation_partition_used_for_modeling": false,
+    "development_partition_size": 974,
+    "inner_folds": 3,
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "outer_folds": 15,
+    "outer_folds_per_repeat": 5,
+    "primary_metric": "mean over repeats of per-repeat mean within-outer-fold registry Harrell C-index",
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  }
+}

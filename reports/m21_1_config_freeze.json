@@ -1,0 +1,143 @@
+{
+  "config_path": "configs/m21_1_regularization_decomposition.json",
+  "config_sha256": "e9ce7aa5db030d7d75e082df95b9e81e2089999904ebdef83b5bf4b202712259",
+  "date": "2026-12-27",
+  "decision_rules_sha256": "43a838a5e56f3d3bf1b15aea7ae8dd283383a7fe5bf663d401d35b8ed7dce108",
+  "experiment_fingerprint": "acdf9e86ba6ad952caffdbc5532980f17fb8572c4ef7e5d1ed3730b441064d38",
+  "frozen_before_survival_campaign": true,
+  "implementation_combined_sha256": "2ba698946956e67a9aaebe4e06c18880553abd67c16137a3e5382510d32bce31",
+  "implementation_files_sha256": {
+    "scripts/run_m21_1_campaign.py": "751deb8d3a7d9ea3c61fbc76ed188560f7936b123df44cedff0687579e83350d",
+    "src/novartis_pfs/m21_1/__init__.py": "30e3e334ea9e311fc69793e9ef9eafc2211d4d5c88e8a03b0527d3afa30ed8c2",
+    "src/novartis_pfs/m21_1/ab_analysis.py": "3a39e391ac48ed31a226527f8cb22bc38a33f203916e4342916f2c434dad0abc",
+    "src/novartis_pfs/m21_1/config.py": "268b986c515b4c6b6f0ce0784d06de3d0244b1313228f05f18358a5821d73d6a",
+    "src/novartis_pfs/m21_1/fold_utils.py": "89a6c40b8879f9cb093bd8e48b701c73d86b7d7d05802c0a380cc19fba030f7d",
+    "src/novartis_pfs/m21_1/folds.py": "bc25755f0915e2839bd881fcf2a0b882a7482b6299e09c3eaea2310c0f51e2a3",
+    "src/novartis_pfs/m21_1/markdown_report.py": "85b6495b998b5f1f2a10534f71e1ceb4f21d2255f495f8a1d771ecc2f1964789",
+    "src/novartis_pfs/m21_1/math_core.py": "fb3e0c8e36e92dc54070837465b2f519bcf3fe8213f68c73927476a3dfdfab48",
+    "src/novartis_pfs/m21_1/mechanisms.py": "8784a3f7882447296bd10f6a7e2046bb4088b7a353078e67196476c4bc597685",
+    "src/novartis_pfs/m21_1/protected.py": "514d0d449d815e71e476414e6284954f7071b918850d36665f93e7e756f8f3c0",
+    "src/novartis_pfs/m21_1/reference.py": "3447a7aa1c6ce02cf135457b3dd5ecde25809fa2d3622c565f547286ac8e5e08",
+    "src/novartis_pfs/m21_1/reporting.py": "255e77b5052309ffa3d6029ee96d9262f7a20a4a97635588409fd74f12dd80f8",
+    "src/novartis_pfs/m21_1/runner.py": "095b0fe5ed99a8b7a96a7a74ea4ab7d7f4b7ec165cd76d8f2caae9dc7d5b7a92",
+    "src/novartis_pfs/m21_1/scoring.py": "310a5709c024b9ca04c24cd82c63810e588bc7d0a797db869a5edcb05f83175d",
+    "src/novartis_pfs/m21_1/store.py": "a2186d98171b9b809b4f4ae8adad9f4ea01e0a2b9e5fcfc4d5a5f702e364a53f",
+    "src/novartis_pfs/m21_1/verification.py": "729d30510bed68b213ef95485821504a0a318c2af480656e4c0b670254126013"
+  },
+  "implementation_version": "m21-1-regularization-decomposition-v1",
+  "milestone": "M21.1",
+  "panel": {
+    "ensemble_definition": "E_k=(ECDF_A(raw_A)+ECDF_B(raw_B)+ECDF_Rk(raw_Rk))/3; each component uses its own outer-training-only step-ECDF reference; no interpolation, validation ranks, second normalization, weight optimization or A/B changes.",
+    "ensemble_formula": "equal_thirds_training_reference_step_ecdf",
+    "ensemble_ids": [
+      "E00",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08"
+    ],
+    "equivalence_control_ensembles": [
+      "E04",
+      "E05"
+    ],
+    "equivalence_control_rankers": [
+      "R04_RANK_COMPRESSED_EQUIVALENT",
+      "R05_GENERALIZED_RIDGE_EQUIVALENT"
+    ],
+    "historical_reproduction_ensembles": [
+      "E01"
+    ],
+    "historical_reproduction_rankers": [
+      "R01_CATEGORICAL_FULL"
+    ],
+    "ranker_definitions": {
+      "R00_ORIGINAL": "Exact component-C input X (accepted normalized feature matrix), authoritative ordinary pairwise logistic ridge l2=1.0 max_iter=400.",
+      "R01_CATEGORICAL_FULL": "Exact M21 C01 input W=[X,Z], where Z is training-only standardized rare-pooled categorical block; authoritative ordinary ridge.",
+      "R02_EXACT_DEDUPLICATED": "Ordinary ridge on W columns after removing all but one canonical representative per outer-training signed-equivalence class (max|a +/- b| <= 1e-12); representative prefers original X column, then earliest index; no correlated-column removal and no multiplicity compensation.",
+      "R03_DUPLICATION_ONLY": "Original X plus signed copies constructed directly from X for each Z member of every outer-training cross-block X/Z signed-equivalence class; no Z-only duplicates, no new categorical directions; queries copy X_query with same signs.",
+      "R04_RANK_COMPRESSED_EQUIVALENT": "Orthogonal thin-SVD rank compression Q=W V_r fitted on outer training; ordinary ridge on Q; queries Q=W_query V_r; no restandardization; mathematical equivalence control.",
+      "R05_GENERALIZED_RIDGE_EQUIVALENT": "Independent pivoted-QR orthogonal basis B spanning W with A=B^T W; generalized penalty P=(A A^T)^-1 on theta; beta=A^T P theta; queries W_query beta; mathematical equivalence control.",
+      "R06_RESIDUAL_CATEGORICAL": "Design [X, Q_res] where Q_res=Z_residual V_res from outer-training projection and orthogonal residual SVD; no whitening or restandardization; ordinary ridge; queries use Z_res_query=X/Z query residual projected with the same V_res.",
+      "R07_PROJECTED_GEOMETRY_ONLY": "Design [X, X B] from outer-training projection B; queries [X_query, X_query B]; no residual categorical information; ordinary ridge; equivalent direct generalized penalty P=(I+B B^T)^-1 on X.",
+      "R08_CLINICAL_BLOCK_RIDGE": "Original X with fixed diagonal Ridge penalty lambda=0.5 on direct encoded columns of the 19 permitted M21 categorical fields and lambda=1.0 on all remaining columns; no penalty optimization."
+    },
+    "ranker_ids": [
+      "R00_ORIGINAL",
+      "R01_CATEGORICAL_FULL",
+      "R02_EXACT_DEDUPLICATED",
+      "R03_DUPLICATION_ONLY",
+      "R04_RANK_COMPRESSED_EQUIVALENT",
+      "R05_GENERALIZED_RIDGE_EQUIVALENT",
+      "R06_RESIDUAL_CATEGORICAL",
+      "R07_PROJECTED_GEOMETRY_ONLY",
+      "R08_CLINICAL_BLOCK_RIDGE"
+    ],
+    "ranker_to_ensemble": {
+      "R00_ORIGINAL": "E00",
+      "R01_CATEGORICAL_FULL": "E01",
+      "R02_EXACT_DEDUPLICATED": "E02",
+      "R03_DUPLICATION_ONLY": "E03",
+      "R04_RANK_COMPRESSED_EQUIVALENT": "E04",
+      "R05_GENERALIZED_RIDGE_EQUIVALENT": "E05",
+      "R06_RESIDUAL_CATEGORICAL": "E06",
+      "R07_PROJECTED_GEOMETRY_ONLY": "E07",
+      "R08_CLINICAL_BLOCK_RIDGE": "E08"
+    },
+    "reference_ensemble": "E00",
+    "reference_rankers": [
+      "R00_ORIGINAL"
+    ],
+    "research_ensembles": [
+      "E02",
+      "E03",
+      "E06",
+      "E07",
+      "E08"
+    ],
+    "research_mechanism_rankers": [
+      "R02_EXACT_DEDUPLICATED",
+      "R03_DUPLICATION_ONLY",
+      "R06_RESIDUAL_CATEGORICAL",
+      "R07_PROJECTED_GEOMETRY_ONLY",
+      "R08_CLINICAL_BLOCK_RIDGE"
+    ],
+    "total_evaluation_rows": 18
+  },
+  "protected_evidence_audit_sha256": "b7b7dc57195555ac6cfc647d4092e403d009eb7f7f3ffbbe05a21e1631f93252",
+  "reference_core_pre_survival_sha256": "c3eea8c27e50dbb21f1e4748026c9ec3e1677d321cb25278d83ffd9fa77354db",
+  "schema_version": "m21-1-config-freeze-v1",
+  "starting_checkpoint": "114652cddaf28df54a8d5b2046d36a03562301e8",
+  "synthetic_check_count": 33,
+  "synthetic_pre_survival_sha256": "34fd58b682aac9c4f82c4e1fab8f72e44e276b41adc7bc8c7cd85f312647c1b9",
+  "synthetic_verification_passed_before_survival": true,
+  "tolerances": {
+    "byte_identity": "exact_float64_tobytes_equality",
+    "gradient_fd_tol": 1e-06,
+    "invariant_prediction_equality_tol": 1e-12,
+    "near_duplicate_corr_thresholds": [
+      0.95,
+      0.999,
+      0.9999
+    ],
+    "numerical_identity_abs_tol": 1e-12,
+    "numerical_identity_definition": "max_abs(column_a-column_b) <= numerical_identity_abs_tol on outer-training columns",
+    "projection_orthogonality_abs_tol": 1e-08,
+    "projection_orthogonality_rel_tol": 1e-10,
+    "query_relationship_violation_abs_tol": 1e-10,
+    "rank_abs_tol": 1e-10,
+    "rank_definition": "singular_value > max(rank_abs_tol, rank_rel_tol * largest_singular_value)",
+    "rank_rel_tol": 1e-10,
+    "real_fold_equivalence_coef_l2_tol": 0.0001,
+    "real_fold_equivalence_objective_tol": 1e-08,
+    "real_fold_equivalence_raw_prediction_tol": 1e-05,
+    "reference_numerical_tolerance": 1e-09,
+    "signed_equivalence_abs_tol": 1e-12,
+    "signed_equivalence_definition": "max_abs(column_a - s*column_b) <= signed_equivalence_abs_tol for s in {+1,-1} on outer-training columns",
+    "synthetic_objective_abs_tol": 1e-09,
+    "synthetic_raw_prediction_max_abs_tol": 1e-06
+  }
+}
