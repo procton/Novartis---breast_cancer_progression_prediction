@@ -1,0 +1,82 @@
+{
+  "H6A_smooth_group_dro": {
+    "L_g": "mean pair loss over comparable pairs where both endpoints are members of eligible group g",
+    "L_global": "mean over all official comparable training pairs; retained to preserve cross-group discrimination",
+    "L_robust": "tau*log((1/G)*sum_{g=1}^G exp(L_g/tau)) with stable max-shift log-sum-exp",
+    "L_total": "(1-alpha)*L_global + alpha*L_robust + 0.5*l2*||w||^2",
+    "alpha": 0.25,
+    "empty_groups": "ineligible groups excluded before fitting; if no eligible group exists candidate fails explicitly",
+    "fixed_not_tuned": true,
+    "negative_control": {
+      "id": "V05_GROUP_DRO_PERMUTED",
+      "operator": "jointly permute patient-level domain-membership matrix rows within outer-training partition; preserve group sizes, domain-overlap structure, covariates and outcomes; re-check adequacy after permutation; no alternative seed; no validation permutation",
+      "seed": 24121
+    },
+    "softmax_group_weights": "w_g = exp((L_g - max L)/tau)/sum_h exp((L_h - max L)/tau); recorded per fold",
+    "tau": 0.05
+  },
+  "H6B_group_loss_dispersion": {
+    "L_group_mean": "mean_g L_g",
+    "L_total": "L_global + lambda_group*V_group + 0.5*l2*||w||^2",
+    "V_group": "mean_g (L_g - L_group_mean)^2",
+    "fixed_not_tuned": true,
+    "lambda_group": 0.5,
+    "not_guarantee": "loss dispersion regularization is not a guarantee of equal subgroup C-indices; higher-performing-group degradation explicitly reported",
+    "status": "secondary mechanism without dedicated permutation control"
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "base_objective": "L_global = mean_{official comparable training pairs (i,j) with i earlier observed progression} log(1+exp(-(f(x_i)-f(x_j)))) = mean softplus(s_j-s_i)",
+  "comparability_conventions": "exact accepted M6/M21.1 build_comparable_pairs conventions: event-event equal-time excluded, event-censor equal-time included, anchor is event subject with earlier time, risk higher = earlier progression",
+  "config_sha256": "8f021466cf0f9a21efb9e4024016e8ba92d708a170eae126aa69c6456f22ac14",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "b40e6ca12d472f3bcceb8f3287bd526c58c538ed6c8db278d1b0dc908b6d5995",
+  "group_definitions": {
+    "eligibility_outcomes_used_only_for_support": true,
+    "eligibility_rule": {
+      "censored_min": 20,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 60
+    },
+    "family": "predeclared training domain family D01-D04 only",
+    "groups": [
+      "D01_ECOG_0",
+      "D01_ECOG_1",
+      "D01_ECOG_GE2",
+      "D02_STAGE_IV",
+      "D02_STAGE_BELOW_IV",
+      "D03_AGE_UNDER_70",
+      "D03_AGE_70_OR_OLDER",
+      "D04_SITE_COUNT_LOW_LE2",
+      "D04_SITE_COUNT_HIGH_GE3"
+    ],
+    "no_group_merging": true,
+    "no_validation_data_in_weights": true,
+    "overlap": "groups across/within axes overlap; each group contributes equal weight to the smooth DRO aggregate; overlapping groups are not independent studies"
+  },
+  "hypothesis": "H6 distributionally robust pairwise survival learning",
+  "integrity_checks": [
+    "uniform/global objective parity at alpha=0",
+    "finite-difference gradient agreement",
+    "extreme-margin numerical stability",
+    "softmax group-weight normalization and equal-loss symmetry",
+    "training-only eligibility and no validation-derived robust weights",
+    "row-order invariance and deterministic convergence",
+    "C7 original projected design preserved"
+  ],
+  "memory_and_implementation": "pair-index vectorization with bincount per-patient gradient accumulation followed by matrix-vector product; no pair-by-feature materialization; deterministic convergence",
+  "milestone": "M24B",
+  "normalization": "candidate-specific N00 for K candidates and N08 recomputed from own outer-training raw component scores for V candidates; equal one-third aggregation; no second normalization",
+  "optimizer": {
+    "ftol": 1e-13,
+    "gtol": 1e-08,
+    "initial_weights": "zeros",
+    "max_iter": 400,
+    "maxls": 50,
+    "method": "L-BFGS-B"
+  },
+  "regularization": "accepted 0.5*l2*||w||^2 with l2=1.0 preserved; projected C7 design [X, X B] uses same scalar Ridge penalty on all coordinates",
+  "risk_direction": "higher linear score = higher progression risk",
+  "schema_version": "m24b-group-dro-specification-v1",
+  "starting_checkpoint": "df9a058b1abdbf5d749ffb45726f1a7ebc9b2258"
+}

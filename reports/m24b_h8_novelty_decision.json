@@ -1,0 +1,35 @@
+{
+  "activated": true,
+  "aggregate_only_no_patient_identifiers": true,
+  "candidate_id": "V07_DIFFICULT_PAIR",
+  "classification": "PARTIALLY_DISTINCT",
+  "config_sha256": "8f021466cf0f9a21efb9e4024016e8ba92d708a170eae126aa69c6456f22ac14",
+  "date": "2026-12-28",
+  "decision": "ACTIVATE_AS_PREDECLARED_SECONDARY_CANDIDATE_NOT_PRIMARY",
+  "detailed_comparisons": {
+    "M16.2": "M16.2 balanced ranking uses comparable-pair degree w_ij=1/sqrt(d_i d_j); H8 uses cross-fitted A/B risk margin threshold. Not equivalent.",
+    "M19B": "M19B learns separate residual correction around K03 offset using difficulty/feature blocks; H8 fits a single C7 linear ranker with bounded pair weights and no residual component. Not equivalent.",
+    "M20": "M20 weights pairs by observed outcome-time gap, event-event status and initial clinical stage strata with fixed mixture weights; H8 weights only same-inner-fold cross-fitted A/B low-margin pairs by 1.5 with baseline weight 1.0 for all other pairs. Different weight source, target and normalization; not equivalent.",
+    "M21.2": "M21.2 restricts pairs to within-inner-group and adds a fixed cross-fitted A+B predictor offset inside the loss; H8 retains all pairs, has no offset, and multiplies low-margin same-inner pairs by 1.5 with global mass normalization. Different objective and pair set; not equivalent.",
+    "M8C.3": "M8C.3 used fixed uncertainty-gap pair weights from baseline predictor margin; H8 uses strictly inner-cross-fitted normalized A0/B0 margin restricted to same inner fold. Related concept but different signal and crossfit isolation; not equivalent."
+  },
+  "experiment_fingerprint": "b40e6ca12d472f3bcceb8f3287bd526c58c538ed6c8db278d1b0dc908b6d5995",
+  "hypothesis_id": "H8",
+  "material_redundancy": false,
+  "mathematical_equivalence": false,
+  "milestone": "M24B",
+  "rationale": "Not mathematically equivalent to M20 (outcome-gap/stage strata weighting), M21.2 (within-inner-group pair restriction with A/B offset), M16.2 (degree-balanced weighting), M19B (residual correction around K03 offset) or M15/M18 ensemble weighting. Shares inner-crossfitting concept with M21.2/M19B but uses cross-fitted A/B margin as a bounded difficulty weight on all comparable pairs.",
+  "reason_not_disabled": "Explicitly not mathematically equivalent or materially redundant with a closed branch; shares only general ingredients (pair weighting or inner crossfit) with historical methods. Activating yields a falsifiable test of whether cross-fitted A/B difficulty weighting transfers to robustness while remaining secondary to combined H6+H7 V04.",
+  "safeguards": {
+    "bounded_weight_predeclared": 1.5,
+    "cannot_replace_primary": true,
+    "no_outer_validation_outcomes_or_predictions": true,
+    "other_weight_predeclared": 1.0,
+    "patient_difficulty_excludes_own_outcome": true,
+    "same_inner_fold_restriction": true,
+    "threshold_predeclared": 0.1,
+    "total_pair_weight_mass_preserved": true
+  },
+  "schema_version": "m24b-h8-novelty-decision-v1",
+  "starting_checkpoint": "df9a058b1abdbf5d749ffb45726f1a7ebc9b2258"
+}

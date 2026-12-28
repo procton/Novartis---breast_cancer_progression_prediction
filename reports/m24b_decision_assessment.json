@@ -1,0 +1,1637 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "automatic_promotion": false,
+  "candidate_clean_primaries": {
+    "K01_GROUP_DRO": 0.6499960940357427,
+    "K02_CONSISTENCY": 0.6499875368995154,
+    "R00_K03": 0.6499275292421289,
+    "R01_V4_N08": 0.6522793713904805,
+    "R02_V0_N08": 0.6512091611449796,
+    "R03_V4_N07": 0.6524739556571552,
+    "V01_GROUP_DRO": 0.6519609685439282,
+    "V02_GROUP_DISPERSION": 0.6522370291904015,
+    "V03_CONSISTENCY": 0.652391672240242,
+    "V04_GROUP_DRO_CONSISTENCY": 0.6521026170224326,
+    "V05_GROUP_DRO_PERMUTED": 0.6521788892834223,
+    "V06_CONSISTENCY_MISALIGNED": 0.6519591512851991,
+    "V07_DIFFICULT_PAIR": 0.6523265618630942
+  },
+  "candidate_statuses": {
+    "K01_GROUP_DRO": "NEGATIVE_SCREENING",
+    "K02_CONSISTENCY": "DIAGNOSTIC_IMPROVEMENT_ONLY",
+    "R00_K03": "REFERENCE",
+    "R01_V4_N08": "REFERENCE",
+    "R02_V0_N08": "REFERENCE",
+    "R03_V4_N07": "REFERENCE",
+    "V01_GROUP_DRO": "NEGATIVE_SCREENING",
+    "V02_GROUP_DISPERSION": "NEGATIVE_SCREENING",
+    "V03_CONSISTENCY": "DIAGNOSTIC_IMPROVEMENT_ONLY",
+    "V04_GROUP_DRO_CONSISTENCY": "DIAGNOSTIC_IMPROVEMENT_ONLY",
+    "V05_GROUP_DRO_PERMUTED": "NEGATIVE_CONTROL",
+    "V06_CONSISTENCY_MISALIGNED": "NEGATIVE_CONTROL",
+    "V07_DIFFICULT_PAIR": "NEGATIVE_SCREENING"
+  },
+  "config_sha256": "8f021466cf0f9a21efb9e4024016e8ba92d708a170eae126aa69c6456f22ac14",
+  "date": "2026-12-28",
+  "diagnostic_improvement_candidate_ids": [
+    "K02_CONSISTENCY",
+    "V03_CONSISTENCY",
+    "V04_GROUP_DRO_CONSISTENCY"
+  ],
+  "diagnostic_improvement_flags": {
+    "K01_GROUP_DRO": {
+      "mechanism_qualified": false,
+      "repeatable_heldout_predictive_improvement_flag": false,
+      "repeatable_invariance_improvement_flag": false,
+      "route_passed": false
+    },
+    "K02_CONSISTENCY": {
+      "mechanism_qualified": false,
+      "repeatable_heldout_predictive_improvement_flag": false,
+      "repeatable_invariance_improvement_flag": true,
+      "route_passed": false
+    },
+    "V01_GROUP_DRO": {
+      "mechanism_qualified": false,
+      "repeatable_heldout_predictive_improvement_flag": false,
+      "repeatable_invariance_improvement_flag": false,
+      "route_passed": false
+    },
+    "V02_GROUP_DISPERSION": {
+      "mechanism_qualified": false,
+      "repeatable_heldout_predictive_improvement_flag": false,
+      "repeatable_invariance_improvement_flag": false,
+      "route_passed": false
+    },
+    "V03_CONSISTENCY": {
+      "mechanism_qualified": false,
+      "repeatable_heldout_predictive_improvement_flag": false,
+      "repeatable_invariance_improvement_flag": true,
+      "route_passed": false
+    },
+    "V04_GROUP_DRO_CONSISTENCY": {
+      "mechanism_qualified": false,
+      "repeatable_heldout_predictive_improvement_flag": false,
+      "repeatable_invariance_improvement_flag": true,
+      "route_passed": false
+    },
+    "V07_DIFFICULT_PAIR": {
+      "mechanism_qualified": false,
+      "repeatable_heldout_predictive_improvement_flag": false,
+      "repeatable_invariance_improvement_flag": false,
+      "route_passed": false
+    }
+  },
+  "experiment_fingerprint": "b40e6ca12d472f3bcceb8f3287bd526c58c538ed6c8db278d1b0dc908b6d5995",
+  "limitations": [
+    "Repeated development folds overlap; three repeats are not independent confirmation.",
+    "Development outcomes have been reused across many historical milestones; accumulated selection and reuse uncertainty is not captured.",
+    "Fixed-OOF paired bootstrap (B=2000, seed 3201) does not refit preprocessing, projection, inner crossfit or models.",
+    "Multiple comparisons are reported without multiplicity adjustment; bootstrap frequencies are not posterior probabilities.",
+    "No labeled clinical-trial outcomes are available locally; no trial performance or actual official combined-score improvement is claimed.",
+    "Confirmation partition (172 patients) is consumed and was not accessed or rescored; no independent confirmation exists for M24B.",
+    "Pseudo-domains and held-out shift scenarios are hypothetical registry proxies, not reconstructed trial populations.",
+    "Matched controls for H6/H7 may induce stronger shrinkage or reflect algorithmic differences; single training permutation is diagnostic, not a definitive randomization test.",
+    "K03/K04.1a remain immutable deployment solutions; no automatic promotion or production routing was implemented."
+  ],
+  "mechanism_evaluations": {
+    "H6B_secondary_no_permutation_control": {
+      "all_checks_passed": false,
+      "candidate": "V02_GROUP_DISPERSION",
+      "checks": {
+        "bottom_three_eligible_domain_mean_delta": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": -7.810062803004225e-05
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": -4.234220007903744e-05
+        },
+        "cross_group_discrimination_degradation": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": -9.655508257577772e-05
+        },
+        "mean_heldout_shift_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.0015,
+          "value": -3.2370502528758505e-05
+        },
+        "mean_schedule_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": -4.070849257872425e-05
+        },
+        "no_score_collapse_or_numerical_failure": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.25,
+          "value": 1.0000088610808444
+        },
+        "worst_frozen_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 3.8905124468024965e-05
+        },
+        "worst_heldout_shift_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.002,
+          "value": 4.703325018973192e-05
+        }
+      },
+      "combined_H6A_plus_H7_primary": false,
+      "matched_parent": "R01_V4_N08",
+      "qualified_as_promising_mechanism": false,
+      "secondary_no_dedicated_permutation_control": true
+    },
+    "H6_group_dro": {
+      "K01_GROUP_DRO": {
+        "all_checks_passed": false,
+        "candidate": "K01_GROUP_DRO",
+        "checks": {
+          "bottom_three_eligible_domain_mean_delta": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.001,
+            "value": -0.0004370508043729515
+          },
+          "clean_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 6.856479361372347e-05
+          },
+          "cross_group_discrimination_degradation": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.002,
+            "value": -0.0003132951290851782
+          },
+          "mean_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.0015,
+            "value": -7.799837663911846e-05
+          },
+          "mean_schedule_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 6.0307691584097055e-05
+          },
+          "no_score_collapse_or_numerical_failure": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.25,
+            "value": 1.0001194426574456
+          },
+          "worst_frozen_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -8.92108302350536e-05
+          },
+          "worst_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.002,
+            "value": -0.00017163490787541757
+          }
+        },
+        "combined_H6A_plus_H7_primary": false,
+        "matched_parent": "R00_K03",
+        "qualified_as_promising_mechanism": false,
+        "secondary_no_dedicated_permutation_control": false
+      },
+      "V01_GROUP_DRO": {
+        "all_checks_passed": false,
+        "candidate": "V01_GROUP_DRO",
+        "checks": {
+          "bottom_three_eligible_domain_mean_delta": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.001,
+            "value": -0.000496727871772018
+          },
+          "clean_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -0.00031840284655237916
+          },
+          "cross_group_discrimination_degradation": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.002,
+            "value": -0.00032217393841149633
+          },
+          "mean_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.0015,
+            "value": -0.0002057287021206139
+          },
+          "mean_schedule_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -7.48470576285338e-05
+          },
+          "no_score_collapse_or_numerical_failure": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.25,
+            "value": 1.000489720653458
+          },
+          "v01_mean_heldout_contrast_vs_v05": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.001,
+            "value": -0.00014133708957206337
+          },
+          "worst_frozen_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -0.00024872570072209665
+          },
+          "worst_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.002,
+            "value": -1.4256977823645656e-05
+          }
+        },
+        "combined_H6A_plus_H7_primary": false,
+        "matched_parent": "R01_V4_N08",
+        "qualified_as_promising_mechanism": false,
+        "secondary_no_dedicated_permutation_control": false
+      },
+      "V02_GROUP_DISPERSION": {
+        "all_checks_passed": false,
+        "candidate": "V02_GROUP_DISPERSION",
+        "checks": {
+          "bottom_three_eligible_domain_mean_delta": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.001,
+            "value": -7.810062803004225e-05
+          },
+          "clean_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -4.234220007903744e-05
+          },
+          "cross_group_discrimination_degradation": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.002,
+            "value": -9.655508257577772e-05
+          },
+          "mean_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.0015,
+            "value": -3.2370502528758505e-05
+          },
+          "mean_schedule_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -4.070849257872425e-05
+          },
+          "no_score_collapse_or_numerical_failure": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.25,
+            "value": 1.0000088610808444
+          },
+          "worst_frozen_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 3.8905124468024965e-05
+          },
+          "worst_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.002,
+            "value": 4.703325018973192e-05
+          }
+        },
+        "combined_H6A_plus_H7_primary": false,
+        "matched_parent": "R01_V4_N08",
+        "qualified_as_promising_mechanism": false,
+        "secondary_no_dedicated_permutation_control": true
+      },
+      "V04_GROUP_DRO_CONSISTENCY": {
+        "all_checks_passed": false,
+        "candidate": "V04_GROUP_DRO_CONSISTENCY",
+        "checks": {
+          "bottom_three_eligible_domain_mean_delta": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.001,
+            "value": -0.0005161340329410032
+          },
+          "clean_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -0.00017675436804798217
+          },
+          "cross_group_discrimination_degradation": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.002,
+            "value": -0.0005163597894259908
+          },
+          "mean_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.0015,
+            "value": -0.00016248083525144397
+          },
+          "mean_schedule_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -7.341879647109513e-05
+          },
+          "no_score_collapse_or_numerical_failure": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.25,
+            "value": 1.001579778366675
+          },
+          "worst_frozen_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -0.00032159660140407276
+          },
+          "worst_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.002,
+            "value": 2.696019545789241e-05
+          }
+        },
+        "combined_H6A_plus_H7_primary": true,
+        "matched_parent": "R01_V4_N08",
+        "qualified_as_promising_mechanism": false,
+        "secondary_no_dedicated_permutation_control": false
+      }
+    },
+    "H7_consistency": {
+      "K02_CONSISTENCY": {
+        "all_checks_passed": false,
+        "candidate": "K02_CONSISTENCY",
+        "checks": {
+          "candidate_raw_score_sd_ratio_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.75,
+            "value": 0.9873239934080081
+          },
+          "clean_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 6.000765738645164e-05
+          },
+          "mean_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.0015,
+            "value": 5.2071130139955124e-05
+          },
+          "mean_raw_score_instability_reduction": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.1,
+            "value": 0.029349215732023093
+          },
+          "mean_schedule_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 8.185526920973756e-05
+          },
+          "no_score_collapse_or_numerical_failure": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.25,
+            "value": 1.001739673405912
+          },
+          "worst_frozen_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 8.554727772003279e-05
+          },
+          "worst_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.002,
+            "value": 4.3493442759778844e-05
+          }
+        },
+        "matched_parent": "R00_K03",
+        "qualified_as_promising_mechanism": false,
+        "stability_details": {
+          "component_sd_ratio_of_means": 0.9873239934080081,
+          "ensemble_sd_ratio_of_means": 1.001739673405912,
+          "min_fold_component_sd_ratio": 0.978287457774633,
+          "relative_instability_reduction_of_means": 0.029349215732023093,
+          "tr_relative_instability_reduction_of_means": 0.06779743289232054
+        }
+      },
+      "V03_CONSISTENCY": {
+        "all_checks_passed": false,
+        "candidate": "V03_CONSISTENCY",
+        "checks": {
+          "candidate_raw_score_sd_ratio_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.75,
+            "value": 0.9909985284204282
+          },
+          "clean_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 0.0001123008497614375
+          },
+          "mean_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.0015,
+            "value": 1.4734452671819054e-05
+          },
+          "mean_raw_score_instability_reduction": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.1,
+            "value": 0.033074651764851026
+          },
+          "mean_schedule_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 6.674394967906164e-05
+          },
+          "no_score_collapse_or_numerical_failure": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.25,
+            "value": 1.0010423692825174
+          },
+          "v03_mean_heldout_performance_vs_v06": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.001,
+            "value": 0.00037187011829713235
+          },
+          "worst_frozen_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": 0.00010206595140593855
+          },
+          "worst_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.002,
+            "value": 5.44989434070331e-06
+          }
+        },
+        "matched_parent": "R01_V4_N08",
+        "qualified_as_promising_mechanism": false,
+        "stability_details": {
+          "component_sd_ratio_of_means": 0.9909985284204282,
+          "ensemble_sd_ratio_of_means": 1.0010423692825174,
+          "min_fold_component_sd_ratio": 0.9829821424516885,
+          "relative_instability_reduction_of_means": 0.033074651764851026,
+          "tr_relative_instability_reduction_of_means": 0.07111510671198984
+        }
+      },
+      "V04_GROUP_DRO_CONSISTENCY": {
+        "all_checks_passed": false,
+        "candidate": "V04_GROUP_DRO_CONSISTENCY",
+        "checks": {
+          "candidate_raw_score_sd_ratio_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.75,
+            "value": 0.980972074880184
+          },
+          "clean_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -0.00017675436804798217
+          },
+          "mean_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.0015,
+            "value": -0.00016248083525144397
+          },
+          "mean_raw_score_instability_reduction": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.1,
+            "value": 0.030787017116165938
+          },
+          "mean_schedule_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -7.341879647109513e-05
+          },
+          "no_score_collapse_or_numerical_failure": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": 0.25,
+            "value": 1.001579778366675
+          },
+          "worst_frozen_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": true,
+            "threshold": -0.001,
+            "value": -0.00032159660140407276
+          },
+          "worst_heldout_shift_delta_vs_parent": {
+            "comparison": ">=",
+            "passed": false,
+            "threshold": 0.002,
+            "value": 2.696019545789241e-05
+          }
+        },
+        "matched_parent": "R01_V4_N08",
+        "qualified_as_promising_mechanism": false,
+        "stability_details": {
+          "component_sd_ratio_of_means": 0.980972074880184,
+          "ensemble_sd_ratio_of_means": 1.001579778366675,
+          "min_fold_component_sd_ratio": 0.9750754157211682,
+          "relative_instability_reduction_of_means": 0.030787017116165938,
+          "tr_relative_instability_reduction_of_means": 0.05860067395627555
+        }
+      }
+    }
+  },
+  "milestone": "M24B",
+  "negative_controls_cannot_qualify": true,
+  "official_combined_score_claimed": false,
+  "preserved_references": {
+    "K03_clean_primary": 0.6499275292421289,
+    "K03_mean_frozen": 0.647185483631395,
+    "K03_mean_schedule": 0.6481294850005713,
+    "K03_worst_frozen": 0.6422227588859797,
+    "K03_worst_schedule": 0.6458949201631937,
+    "V0_N08_clean_primary": 0.6512091611449796,
+    "V4_N07_clean_primary": 0.6524739556571552,
+    "V4_N08_clean_primary": 0.6522793713904805,
+    "V4_N08_delta_vs_K03": 0.0023518421483516,
+    "V4_N08_mean_frozen_delta": 0.0028320510328155,
+    "V4_N08_mean_schedule_delta": 0.0026511420042955,
+    "V4_N08_worst_frozen_delta": 0.0042050042067517,
+    "V4_N08_worst_schedule_delta": 0.0038397130277932
+  },
+  "primary_candidate_V04_assessment": {
+    "clean_delta_V04_minus_K03": 0.0021750877803036195,
+    "clean_delta_V04_minus_V01": 0.000141648478504397,
+    "clean_delta_V04_minus_V03": -0.0002890552178094197,
+    "clean_delta_V04_minus_V4_N08": -0.00017675436804798217,
+    "factorial_interaction_clean": {
+      "bootstrap_ci_95_high": 0.0004795852905648175,
+      "bootstrap_ci_95_low": -0.0004231456706398351,
+      "bootstrap_mean": 2.5430925978509377e-05,
+      "bootstrap_probability_positive_not_posterior": 0.5355,
+      "bootstrap_sd": 0.00023430521371957277,
+      "formula": "C(V04_GROUP_DRO_CONSISTENCY)-C(V01_GROUP_DRO)-C(V03_CONSISTENCY)+C(R01_V4_N08)",
+      "invalid_or_skipped_replicates": 0,
+      "name": "V04_factorial_interaction",
+      "observed_primary_interaction": 2.9347628742959486e-05,
+      "requested_replicates": 2000,
+      "terms": [
+        [
+          "V04_GROUP_DRO_CONSISTENCY",
+          1.0
+        ],
+        [
+          "V01_GROUP_DRO",
+          -1.0
+        ],
+        [
+          "V03_CONSISTENCY",
+          -1.0
+        ],
+        [
+          "R01_V4_N08",
+          1.0
+        ]
+      ],
+      "valid_replicates": 2000
+    },
+    "improves_clean_over_V01": true,
+    "improves_clean_over_V03": false,
+    "improves_worst_frozen_robustness_vs_V4_N08": false,
+    "improves_worst_heldout_robustness_vs_V4_N08": true,
+    "incremental_value_beyond_ordinary_shrinkage": {
+      "clean_delta_vs_V01": 0.000141648478504397,
+      "clean_delta_vs_V03": -0.0002890552178094197,
+      "component_sd_ratio_vs_parent": 0.980972074880184,
+      "ensemble_sd_ratio_vs_parent": 1.001579778366675,
+      "note": "Evidence for incremental value beyond shrinkage is reported via component/ensemble SD and clean/robustness contrasts; no claim of synergy unless factorial interaction CI excludes zero.",
+      "relative_instability_reduction_vs_parent": 0.030787017116165938
+    },
+    "mean_frozen_delta_V04_minus_V4_N08": -0.00020025434727457034,
+    "mean_heldout_delta_V04_minus_V4_N08": -0.00016248083525144397,
+    "mean_schedule_delta_V04_minus_V4_N08": -7.341879647109513e-05,
+    "preserves_historical_low_margin_benefit": {
+      "V04_vs_K03_low_margin_net_equivalent_pairs": 314.5,
+      "V04_vs_K03_low_margin_positive_fold_count": 13,
+      "V04_vs_K03_total_net_equivalent_pairs": 393.0,
+      "historical_V4_N08_vs_K03_low_margin_net": 331.5,
+      "historical_V4_N08_vs_K03_total_net": 425.0,
+      "preserved_positive_low_margin": true
+    },
+    "preserves_or_improves_V4_N08_clean": false,
+    "worst_frozen_delta_V04_minus_V4_N08": -0.00032159660140407276,
+    "worst_heldout_delta_V04_minus_V4_N08": 2.696019545789241e-05,
+    "worst_schedule_delta_V04_minus_V4_N08": -2.7018822628788186e-05
+  },
+  "principal_status": "M24B_DIAGNOSTIC_IMPROVEMENT_ONLY",
+  "principal_status_reason": "No predeclared mechanism or ensemble route qualified; repeatable diagnostic invariance signal only for ['K02_CONSISTENCY', 'V03_CONSISTENCY', 'V04_GROUP_DRO_CONSISTENCY']: modest raw-score instability reduction on all 15 folds/repeats with preserved component variance, without material held-out predictive improvement. No predictive route, trial-performance claim or promotion is implied.",
+  "production_routing_authorized": false,
+  "route_evaluations": {
+    "K01_GROUP_DRO": {
+      "candidate": "K01_GROUP_DRO",
+      "matched_parent": "R00_K03",
+      "route_A_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 6.856479361372347e-05
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": 6.856479361372347e-05
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 4.5705239026096507e-05
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": -7.799837663911846e-05
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 6.0307691584097055e-05
+        },
+        "nonnegative_folds_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 9,
+          "value": 7
+        },
+        "positive_repeat_means_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 2,
+          "value": 1
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": -8.92108302350536e-05
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": -0.00017163490787541757
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": -0.0001806659464622662
+        }
+      },
+      "route_A_passed": false,
+      "route_B_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 6.856479361372347e-05
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 6.856479361372347e-05
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.002,
+          "value": 4.5705239026096507e-05
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.002,
+          "value": -7.799837663911846e-05
+        },
+        "mean_heldout_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": -7.799837663911846e-05
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 6.0307691584097055e-05
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.005,
+          "value": -8.92108302350536e-05
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": -0.00017163490787541757
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": -0.0001806659464622662
+        }
+      },
+      "route_B_passed": false
+    },
+    "K02_CONSISTENCY": {
+      "candidate": "K02_CONSISTENCY",
+      "matched_parent": "R00_K03",
+      "route_A_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 6.000765738645164e-05
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": 6.000765738645164e-05
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 3.8155915862844084e-05
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 5.2071130139955124e-05
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 8.185526920973756e-05
+        },
+        "nonnegative_folds_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 9,
+          "value": 7
+        },
+        "positive_repeat_means_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 2,
+          "value": 2
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 8.554727772003279e-05
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 4.3493442759778844e-05
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.00014807661246352133
+        }
+      },
+      "route_A_passed": false,
+      "route_B_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 6.000765738645164e-05
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 6.000765738645164e-05
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.002,
+          "value": 3.8155915862844084e-05
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.002,
+          "value": 5.2071130139955124e-05
+        },
+        "mean_heldout_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": 5.2071130139955124e-05
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 8.185526920973756e-05
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.005,
+          "value": 8.554727772003279e-05
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 4.3493442759778844e-05
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.00014807661246352133
+        }
+      },
+      "route_B_passed": false
+    },
+    "V01_GROUP_DRO": {
+      "candidate": "V01_GROUP_DRO",
+      "matched_parent": "R01_V4_N08",
+      "route_A_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.0020334393017992225
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": -0.00031840284655237916
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002625369415380129
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0022184238465607214
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002576294946666922
+        },
+        "nonnegative_folds_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 9,
+          "value": 10
+        },
+        "positive_repeat_means_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 2,
+          "value": 3
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.003956278506029642
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.002172604982393911
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0036929404437781033
+        }
+      },
+      "route_A_passed": false,
+      "route_B_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0020334393017992225
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": -0.00031840284655237916
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.002625369415380129
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.0022184238465607214
+        },
+        "mean_heldout_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": -0.0002057287021206139
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002576294946666922
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.005,
+          "value": 0.003956278506029642
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.002172604982393911
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0036929404437781033
+        }
+      },
+      "route_B_passed": false
+    },
+    "V02_GROUP_DISPERSION": {
+      "candidate": "V02_GROUP_DISPERSION",
+      "matched_parent": "R01_V4_N08",
+      "route_A_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.0023094999482725642
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": -4.234220007903744e-05
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002790493233659396
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002391782046152577
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0026104335117167316
+        },
+        "nonnegative_folds_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 9,
+          "value": 10
+        },
+        "positive_repeat_means_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 2,
+          "value": 3
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.004243909331219764
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0022338952104072884
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0038080382915948174
+        }
+      },
+      "route_A_passed": false,
+      "route_B_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0023094999482725642
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": -4.234220007903744e-05
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.002790493233659396
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.002391782046152577
+        },
+        "mean_heldout_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": -3.2370502528758505e-05
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0026104335117167316
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.005,
+          "value": 0.004243909331219764
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.0022338952104072884
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0038080382915948174
+        }
+      },
+      "route_B_passed": false
+    },
+    "V03_CONSISTENCY": {
+      "candidate": "V03_CONSISTENCY",
+      "matched_parent": "R01_V4_N08",
+      "route_A_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.002464142998113039
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": 0.0001123008497614375
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0028645011143972887
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0024388870013531544
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0027178859539745176
+        },
+        "nonnegative_folds_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 9,
+          "value": 11
+        },
+        "positive_repeat_means_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 2,
+          "value": 3
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.004307070158157678
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.00219231185455826
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0037251573593408693
+        }
+      },
+      "route_A_passed": false,
+      "route_B_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002464142998113039
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0001123008497614375
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.0028645011143972887
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.0024388870013531544
+        },
+        "mean_heldout_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": 1.4734452671819054e-05
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0027178859539745176
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.005,
+          "value": 0.004307070158157678
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.00219231185455826
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0037251573593408693
+        }
+      },
+      "route_B_passed": false
+    },
+    "V04_GROUP_DRO_CONSISTENCY": {
+      "candidate": "V04_GROUP_DRO_CONSISTENCY",
+      "matched_parent": "R01_V4_N08",
+      "route_A_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.0021750877803036195
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": -0.00017675436804798217
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0026317966855409726
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0022616717134298914
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002577723207824361
+        },
+        "nonnegative_folds_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 9,
+          "value": 10
+        },
+        "positive_repeat_means_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 2,
+          "value": 3
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0038834076053476663
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.002213822155675449
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.003812694205164391
+        }
+      },
+      "route_A_passed": false,
+      "route_B_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0021750877803036195
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": -0.00017675436804798217
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.0026317966855409726
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.0022616717134298914
+        },
+        "mean_heldout_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": -0.00016248083525144397
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002577723207824361
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.005,
+          "value": 0.0038834076053476663
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.002213822155675449
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.003812694205164391
+        }
+      },
+      "route_B_passed": false
+    },
+    "V07_DIFFICULT_PAIR": {
+      "candidate": "V07_DIFFICULT_PAIR",
+      "matched_parent": "R01_V4_N08",
+      "route_A_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.0023990326209653023
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": 4.7190472613700685e-05
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0028464771430101433
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002449195372147328
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002665175404881331
+        },
+        "nonnegative_folds_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 9,
+          "value": 12
+        },
+        "positive_repeat_means_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 2,
+          "value": 3
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.004208375720016977
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.0022357359017222134
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.003931890993110976
+        }
+      },
+      "route_A_passed": false,
+      "route_B_checks": {
+        "all_integrity_checks_pass": {
+          "comparison": "==",
+          "passed": true,
+          "threshold": true,
+          "value": true
+        },
+        "clean_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.0023990326209653023
+        },
+        "clean_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 4.7190472613700685e-05
+        },
+        "mean_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.0028464771430101433
+        },
+        "mean_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": 0.002,
+          "value": 0.002449195372147328
+        },
+        "mean_heldout_delta_vs_parent": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.001,
+          "value": 2.5042823465992736e-05
+        },
+        "mean_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.001,
+          "value": 0.002665175404881331
+        },
+        "worst_frozen_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.005,
+          "value": 0.004208375720016977
+        },
+        "worst_heldout_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": false,
+          "threshold": 0.003,
+          "value": 0.0022357359017222134
+        },
+        "worst_schedule_delta_vs_k03": {
+          "comparison": ">=",
+          "passed": true,
+          "threshold": -0.002,
+          "value": 0.003931890993110976
+        }
+      },
+      "route_B_passed": false
+    }
+  },
+  "schema_version": "m24b-decision-assessment-v1",
+  "starting_checkpoint": "df9a058b1abdbf5d749ffb45726f1a7ebc9b2258",
+  "status": "PASS",
+  "trial_performance_claimed": false
+}

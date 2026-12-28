@@ -1,0 +1,56 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "8f021466cf0f9a21efb9e4024016e8ba92d708a170eae126aa69c6456f22ac14",
+  "date": "2026-12-28",
+  "design_and_preprocessing": {
+    "C0_design": "accepted transfer-preprocessed X",
+    "C7_design": "accepted original projected design [X, X B]; B computed only from original clean outer-training X/Z; transformed view uses same frozen B on X_k; new block integration unchanged",
+    "clean_preprocessing_fitted_once_on_clean_outer_training": true,
+    "no_additional_missingness_indicators": true,
+    "no_transformed_view_preprocessing_refit": true,
+    "no_validation_derived_consistency_target": true,
+    "same_frozen_preprocessing_applied_to_each_transformed_view": true
+  },
+  "experiment_fingerprint": "b40e6ca12d472f3bcceb8f3287bd526c58c538ed6c8db278d1b0dc908b6d5995",
+  "heldout_stability_metric": "mean over held-out HO transformations of RMS(raw_C_clean - raw_C_stressed)/SD(raw_C_clean) on validation rows, averaged over folds; candidate-specific dimensionless scale; absolute RMS and clean SD ratio reported separately",
+  "hypothesis": "H7 observation-process consistency regularization for base linear ranker",
+  "key_idea": "risk predictions should retain reasonable stability when the same authorized patient history is observed through a different legitimate documentation process",
+  "milestone": "M24B",
+  "negative_control": {
+    "id": "V06_CONSISTENCY_MISALIGNED",
+    "operator": "preserve clean X; permute transformed patient rows within outer-training partition (seed 24122) preserving transformed feature marginals; apply identical consistency objective and coefficient; never mix train/validation rows; may induce stronger shrinkage and not retrospectively rescaled",
+    "patient_specific_consistency_contrast": "V03 vs V06",
+    "seed": 24122
+  },
+  "objective": {
+    "D_k": "X - X_k under same frozen preprocessing/projection",
+    "L_consistency": "(1/K)*mean_i (D_k[i] @ w)^2 averaged over K=3 training views",
+    "L_total": "L_global + lambda_consistency*L_consistency + 0.5*l2*||w||^2",
+    "P_consistency": "(1/K)*sum_k (D_k^T D_k)/n",
+    "fixed_not_tuned": true,
+    "lambda_consistency": 0.1,
+    "linear_score": "f(x)=x^T w",
+    "quadratic_equivalence": "L_consistency = w^T P_consistency w"
+  },
+  "schema_version": "m24b-observation-consistency-specification-v1",
+  "starting_checkpoint": "df9a058b1abdbf5d749ffb45726f1a7ebc9b2258",
+  "training_views": {
+    "TR01_REDUCED_LONGITUDINAL_OBSERVATION": "retain accepted baseline observation and latest eligible follow-up observation per longitudinal table (ECOG, ECG, VS, QS1, QS2) using existing accepted patient-day aggregation; no value/day alteration",
+    "TR02_REDUCED_HISTORICAL_DOCUMENTATION": "remove PriorMED response and discontinuation reason fields; preserve treatment class and timing where available",
+    "TR03_REDUCED_SUPPLEMENTARY_CLINICAL_DETAIL": "remove ECG and QoL (QS1/QS2) measurements; preserve clinical baseline, ECOG, vital signs and prior history",
+    "all_transformations_outcome_free": true,
+    "views_never_used_for_HO_validation_stress": true
+  },
+  "verification_requirements": [
+    "lambda=0 parity with accepted ranker",
+    "identity transformation gives zero penalty",
+    "identical clean/transformed predictions give zero penalty",
+    "quadratic penalty positive semidefinite within tolerance",
+    "direct vs quadratic penalty equivalence",
+    "finite-difference gradient agreement",
+    "training-only preprocessing",
+    "deterministic missing-modality behavior",
+    "row-order invariance and patient alignment",
+    "no alteration of accepted clean reference components"
+  ]
+}

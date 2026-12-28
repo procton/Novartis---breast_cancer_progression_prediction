@@ -1,0 +1,814 @@
+{
+  "accepted_previous_statuses": {
+    "M23_1a": "M23.1a CORRECTIONS PASS",
+    "M24A": "M24A_NEGATIVE_SCREENING_RESULT"
+  },
+  "bootstrap": {
+    "accepted_stratification": "frozen M3 event status x five observed-time strata",
+    "chunk_size": 100,
+    "common_weights_all_models_comparisons_repeats": true,
+    "fixed_oof_predictions": true,
+    "metric": "within-fold registry Harrell C-index",
+    "resamples": 2000,
+    "seed": 3201
+  },
+  "candidate_panel": [
+    {
+      "architecture": "V0_N00",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "group": "R",
+      "id": "R00_K03",
+      "normalization": "N00",
+      "parent": null,
+      "role": "reference_k03"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "group": "R",
+      "id": "R01_V4_N08",
+      "normalization": "N08",
+      "parent": null,
+      "role": "primary_experimental_reference"
+    },
+    {
+      "architecture": "V0_N08",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "group": "R",
+      "id": "R02_V0_N08",
+      "normalization": "N08",
+      "parent": null,
+      "role": "variance_normalized_reference"
+    },
+    {
+      "architecture": "V4_N07",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "group": "R",
+      "id": "R03_V4_N07",
+      "normalization": "N07",
+      "parent": null,
+      "role": "clean_performance_reference"
+    },
+    {
+      "architecture": "V0_N00",
+      "components": [
+        "A0",
+        "B0",
+        "C0_H6A"
+      ],
+      "group": "K",
+      "id": "K01_GROUP_DRO",
+      "negative_control": null,
+      "normalization": "N00",
+      "parent": "R00_K03",
+      "primary": false,
+      "role": "genuine_h6a_mechanism"
+    },
+    {
+      "architecture": "V0_N00",
+      "components": [
+        "A0",
+        "B0",
+        "C0_H7"
+      ],
+      "group": "K",
+      "id": "K02_CONSISTENCY",
+      "negative_control": null,
+      "normalization": "N00",
+      "parent": "R00_K03",
+      "primary": false,
+      "role": "genuine_h7_mechanism"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7_H6A"
+      ],
+      "group": "V",
+      "id": "V01_GROUP_DRO",
+      "negative_control": "V05_GROUP_DRO_PERMUTED",
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "primary": false,
+      "role": "genuine_h6a_mechanism"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7_H6B"
+      ],
+      "group": "V",
+      "id": "V02_GROUP_DISPERSION",
+      "negative_control": null,
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "primary": false,
+      "role": "secondary_h6b_mechanism_no_dedicated_permutation_control"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7_H7"
+      ],
+      "group": "V",
+      "id": "V03_CONSISTENCY",
+      "negative_control": "V06_CONSISTENCY_MISALIGNED",
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "primary": false,
+      "role": "genuine_h7_mechanism"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7_H6A_H7"
+      ],
+      "group": "V",
+      "id": "V04_GROUP_DRO_CONSISTENCY",
+      "negative_control": null,
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "primary": true,
+      "role": "primary_combined_h6a_h7_candidate"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7_H6A_PERMUTED"
+      ],
+      "group": "V",
+      "id": "V05_GROUP_DRO_PERMUTED",
+      "negative_control": null,
+      "negative_control_role": true,
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "primary": false,
+      "role": "h6a_negative_control_permuted_training_domains"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7_H7_MISALIGNED"
+      ],
+      "group": "V",
+      "id": "V06_CONSISTENCY_MISALIGNED",
+      "negative_control": null,
+      "negative_control_role": true,
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "primary": false,
+      "role": "h7_negative_control_misaligned_transformed_views"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7_H8"
+      ],
+      "group": "V",
+      "id": "V07_DIFFICULT_PAIR",
+      "negative_control": null,
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "primary": false,
+      "role": "conditional_h8_difficulty_weighted_ranker_secondary"
+    }
+  ],
+  "config_version": "1",
+  "criteria": {
+    "diagnostic_improvement_rule": {
+      "h7_candidate_component_sd_ratio_min": 0.75,
+      "h7_relative_instability_reduction_min_fraction": 0.0,
+      "h7_requires_all_15_folds_positive": true,
+      "h7_requires_all_3_repeat_means_positive": true,
+      "heldout_mean_delta_vs_parent_positive_min": 0.001,
+      "no_mechanism_or_route_qualifies_required": true,
+      "no_score_collapse_required": true,
+      "positive_repeat_heldout_deltas_min": 2
+    },
+    "h6_mechanism": {
+      "bottom_three_eligible_domain_mean_delta_min": 0.001,
+      "clean_delta_vs_parent_min": -0.001,
+      "cross_group_discrimination_degradation_max_abs": 0.002,
+      "mean_heldout_shift_delta_vs_parent_min": 0.0015,
+      "mean_schedule_delta_vs_parent_min": -0.001,
+      "v01_mean_heldout_contrast_vs_v05_min": 0.001,
+      "worst_frozen_delta_vs_parent_min": -0.001,
+      "worst_heldout_shift_delta_vs_parent_min": 0.002
+    },
+    "h7_mechanism": {
+      "candidate_raw_score_sd_ratio_vs_parent_min": 0.75,
+      "clean_delta_vs_parent_min": -0.001,
+      "mean_heldout_shift_delta_vs_parent_min": 0.0015,
+      "mean_raw_score_instability_reduction_min_fraction": 0.1,
+      "mean_schedule_delta_vs_parent_min": -0.001,
+      "v03_mean_heldout_performance_vs_v06_min": 0.001,
+      "worst_frozen_delta_vs_parent_min": -0.001,
+      "worst_heldout_shift_delta_vs_parent_min": 0.002
+    },
+    "minimum_matched_delta_definition": "min_s [C_candidate(s)-C_reference(s)]",
+    "no_automatic_promotion": true,
+    "principal_status_priority": [
+      "M24B_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M24B_ROBUST_TRAINING_MECHANISM_PROMISING",
+      "M24B_DIAGNOSTIC_IMPROVEMENT_ONLY",
+      "M24B_NEGATIVE_SCREENING_RESULT",
+      "M24B_INSUFFICIENT_DOMAIN_SUPPORT",
+      "M24B_BLOCKED"
+    ],
+    "route_a": {
+      "clean_delta_vs_k03_min": 0.003,
+      "clean_delta_vs_parent_min": 0.001,
+      "mean_frozen_delta_vs_k03_min": -0.001,
+      "mean_heldout_shift_delta_vs_k03_min": -0.001,
+      "mean_schedule_delta_vs_k03_min": -0.001,
+      "nonnegative_folds_vs_k03_min": 9,
+      "positive_repeat_means_vs_k03_min": 2,
+      "worst_frozen_delta_vs_k03_min": -0.002,
+      "worst_heldout_shift_delta_vs_k03_min": -0.002,
+      "worst_schedule_delta_vs_k03_min": -0.002
+    },
+    "route_b": {
+      "clean_delta_vs_k03_min": -0.001,
+      "clean_delta_vs_parent_min": -0.001,
+      "mean_frozen_delta_vs_k03_min": 0.002,
+      "mean_heldout_shift_delta_vs_k03_min": 0.002,
+      "mean_heldout_shift_delta_vs_parent_min": 0.001,
+      "mean_schedule_delta_vs_k03_min": -0.001,
+      "worst_frozen_delta_vs_k03_min": 0.005,
+      "worst_heldout_shift_delta_vs_k03_min": 0.003,
+      "worst_schedule_delta_vs_k03_min": -0.002
+    },
+    "worst_score_delta_definition": "min_s C_candidate(s) - min_s C_reference(s)"
+  },
+  "date": "2026-12-28",
+  "domain_protocol": {
+    "definitions": {
+      "D01_ECOG_0": "raw baseline ECOG == 0",
+      "D01_ECOG_1": "raw baseline ECOG == 1",
+      "D01_ECOG_GE2": "raw baseline ECOG >= 2",
+      "D02_STAGE_BELOW_IV": "STAGEINIT numeric in 0..7",
+      "D02_STAGE_IV": "STAGEINIT == 8",
+      "D03_AGE_70_OR_OLDER": "AGEGROUP in {4,5} (>=70)",
+      "D03_AGE_UNDER_70": "AGEGROUP in {1,2,3} (<70)",
+      "D04_SITE_COUNT_HIGH_GE3": "documented metastatic_site_count >= 3 using masked-slot count semantics",
+      "D04_SITE_COUNT_LOW_LE2": "documented metastatic_site_count <= 2 using masked-slot count semantics",
+      "D05_NO_PRIOR_HISTORY_RECORD": "no rows in PriorMED/PriorRAD/PriorSUR (collection absence, not confirmed clinical absence)",
+      "D05_PRIOR_HISTORY_DOCUMENTED": "at least one row in PriorMED/PriorRAD/PriorSUR (documentation proxy)",
+      "D06_CTC_POSITIVE": "documented observation-window CTCCOUNT > 0 (CTCAE Grade >=3 aggregate semantics)",
+      "D06_CTC_ZERO": "documented observation-window CTCCOUNT == 0"
+    },
+    "heldout_domain_axes": [
+      "D05_prior_treatment_history",
+      "D06_documented_toxicity_burden"
+    ],
+    "heldout_domains": [
+      "D05_PRIOR_HISTORY_DOCUMENTED",
+      "D05_NO_PRIOR_HISTORY_RECORD",
+      "D06_CTC_POSITIVE",
+      "D06_CTC_ZERO"
+    ],
+    "m8c_adequacy_rule": {
+      "censored_min": 15,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 50
+    },
+    "overlap_policy": "domains overlap clinically and across axes; memberships are not independent studies and are reported with pairwise overlap counts",
+    "training_domain_axes": [
+      "D01_baseline_ecog",
+      "D02_initial_stage",
+      "D03_age_group",
+      "D04_metastatic_burden"
+    ],
+    "training_domain_eligibility": {
+      "censored_min": 20,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 60
+    },
+    "training_domains": [
+      "D01_ECOG_0",
+      "D01_ECOG_1",
+      "D01_ECOG_GE2",
+      "D02_STAGE_IV",
+      "D02_STAGE_BELOW_IV",
+      "D03_AGE_UNDER_70",
+      "D03_AGE_70_OR_OLDER",
+      "D04_SITE_COUNT_LOW_LE2",
+      "D04_SITE_COUNT_HIGH_GE3"
+    ],
+    "unknown_categories_documented": [
+      "D01_ECOG_UNKNOWN",
+      "D02_STAGE_UNKNOWN",
+      "D03_AGE_UNKNOWN",
+      "D04_SITE_COUNT_UNKNOWN",
+      "D05_PRIOR_TIMING_UNKNOWN",
+      "D06_CTC_MISSING"
+    ],
+    "unknown_documentation_notes": {
+      "D01_ECOG_UNKNOWN": "missing raw baseline ECOG; excluded from D01 groups",
+      "D02_STAGE_UNKNOWN": "missing/non-numeric STAGEINIT; excluded from D02 groups",
+      "D03_AGE_UNKNOWN": "missing/non-numeric AGEGROUP; excluded from D03 groups",
+      "D04_SITE_COUNT_UNKNOWN": "any missing METALOC slot; excluded from D04 groups",
+      "D05_PRIOR_TIMING_UNKNOWN": "rows with unknown start or indeterminate timing among prior records; reported separately, not merged into absence",
+      "D06_CTC_MISSING": "blank/non-numeric CTCCOUNT; excluded from D06 groups"
+    }
+  },
+  "expected_deliverables": [
+    "configs/m24b_distributionally_robust_survival.json",
+    "reports/m24b_novelty_audit.json",
+    "reports/m24b_reference_reconstruction.json",
+    "reports/m24b_temporal_integrity.json",
+    "reports/m24b_population_domain_registry.json",
+    "reports/m24b_domain_support_audit.json",
+    "reports/m24b_group_dro_specification.json",
+    "reports/m24b_group_dro_verification.json",
+    "reports/m24b_group_influence.json",
+    "reports/m24b_observation_consistency_specification.json",
+    "reports/m24b_observation_consistency_verification.json",
+    "reports/m24b_consistency_penalty_diagnostics.json",
+    "reports/m24b_h8_novelty_decision.json",
+    "reports/m24b_objective_verification.json",
+    "reports/m24b_training_evaluation_overlap.json",
+    "reports/m24b_candidate_comparison.csv",
+    "reports/m24b_cv_results.json",
+    "reports/m24b_paired_comparisons.json",
+    "reports/m24b_robustness_results.json",
+    "reports/m24b_schedule_results.json",
+    "reports/m24b_heldout_shift_results.json",
+    "reports/m24b_domain_generalization.json",
+    "reports/m24b_pair_margin_analysis.json",
+    "reports/m24b_complementarity.json",
+    "reports/m24b_factorial_interaction.json",
+    "reports/m24b_primary_scenario_bootstrap.json",
+    "reports/m24b_decision_assessment.json",
+    "reports/m24b_runtime_resources.json",
+    "reports/m24b_protected_evidence_audit.json",
+    "reports/M24B_distributionally_robust_survival_learning.md"
+  ],
+  "factorial_interaction": {
+    "definition": "C(V04)-C(V01)-C(V03)+C(R01_V4_N08)",
+    "name": "V04_factorial_interaction",
+    "scenario_scope": [
+      "clean",
+      "frozen_robustness_13",
+      "heldout_shift_8"
+    ],
+    "terms": [
+      [
+        "V04_GROUP_DRO_CONSISTENCY",
+        1.0
+      ],
+      [
+        "V01_GROUP_DRO",
+        -1.0
+      ],
+      [
+        "V03_CONSISTENCY",
+        -1.0
+      ],
+      [
+        "R01_V4_N08",
+        1.0
+      ]
+    ]
+  },
+  "h8": {
+    "activated": true,
+    "branch": "V07_DIFFICULT_PAIR",
+    "historical_equivalence_summary": "Not mathematically equivalent to M20 (outcome-gap/stage strata weighting), M21.2 (within-inner-group pair restriction with A/B offset), M16.2 (degree-balanced weighting), M19B (residual correction around K03 offset) or M15/M18 ensemble weighting. Shares inner-crossfitting concept with M21.2/M19B but uses cross-fitted A/B margin as a bounded difficulty weight on all comparable pairs.",
+    "novelty_classification": "PARTIALLY_DISTINCT"
+  },
+  "heldout_scenario_descriptions": {
+    "HO01_HISTORICAL_TIMING_UNCERTAINTY": "M23.1a conservative exclusion of prior rows with unknown start or temporally indeterminate timing",
+    "HO02_COMBINED_TEMPORAL_UNCERTAINTY": "M23.1a combined conservative prior timing exclusion and prior response/reason blanking",
+    "HO03_EARLY_OBSERVATION_CONCENTRATION": "retain longitudinal monitoring observations through Day 56 only; outcomes and Day-99 population unchanged",
+    "HO04_LATE_OBSERVATION_CONCENTRATION": "retain baseline and follow-up observations in Days 57-99 only; remove Days 1-56 follow-up",
+    "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION": "remove ECG, QoL and prior response/reason detail; retain baseline and eligible ECOG observations",
+    "HO06_SPARSE_FOLLOWUP_COMBINATION": "baseline plus at most one follow-up per longitudinal table closest to Day 56; remove prior radiotherapy and surgery",
+    "HO07_TOXICITY_LONGITUDINAL_REDUCTION": "remove complete toxicity block using accepted M22/M23 missing-block semantics; longitudinal availability baseline only",
+    "HO08_EARLY_HISTORY_MODALITY_DISRUPTION": "HO01 prior-timing exclusion plus complete ECG absence and follow-up ECOG absence"
+  },
+  "implementation_version": "m24b-distributionally-robust-survival-v1",
+  "mandatory_comparisons": [
+    [
+      "K01_GROUP_DRO",
+      "R00_K03"
+    ],
+    [
+      "K02_CONSISTENCY",
+      "R00_K03"
+    ],
+    [
+      "V01_GROUP_DRO",
+      "R01_V4_N08"
+    ],
+    [
+      "V02_GROUP_DISPERSION",
+      "R01_V4_N08"
+    ],
+    [
+      "V03_CONSISTENCY",
+      "R01_V4_N08"
+    ],
+    [
+      "V04_GROUP_DRO_CONSISTENCY",
+      "R01_V4_N08"
+    ],
+    [
+      "V07_DIFFICULT_PAIR",
+      "R01_V4_N08"
+    ],
+    [
+      "V01_GROUP_DRO",
+      "R00_K03"
+    ],
+    [
+      "V02_GROUP_DISPERSION",
+      "R00_K03"
+    ],
+    [
+      "V03_CONSISTENCY",
+      "R00_K03"
+    ],
+    [
+      "V04_GROUP_DRO_CONSISTENCY",
+      "R00_K03"
+    ],
+    [
+      "V05_GROUP_DRO_PERMUTED",
+      "R00_K03"
+    ],
+    [
+      "V06_CONSISTENCY_MISALIGNED",
+      "R00_K03"
+    ],
+    [
+      "V07_DIFFICULT_PAIR",
+      "R00_K03"
+    ],
+    [
+      "V01_GROUP_DRO",
+      "V05_GROUP_DRO_PERMUTED"
+    ],
+    [
+      "V03_CONSISTENCY",
+      "V06_CONSISTENCY_MISALIGNED"
+    ],
+    [
+      "V04_GROUP_DRO_CONSISTENCY",
+      "V01_GROUP_DRO"
+    ],
+    [
+      "V04_GROUP_DRO_CONSISTENCY",
+      "V03_CONSISTENCY"
+    ]
+  ],
+  "milestone": "M24B",
+  "objectives": {
+    "h6_alpha": 0.25,
+    "h6_lambda_group": 0.5,
+    "h6_tau": 0.05,
+    "h6_training_permutation_seed": 24121,
+    "h6a": "L_total=(1-alpha)*L_global+alpha*tau*log(mean_g exp(L_g/tau))+0.5*l2||w||^2",
+    "h6b": "L_total=L_global+lambda_group*mean_g(L_g-mean_gL)^2+0.5*l2||w||^2",
+    "h7": "L_total=L_global+lambda_consistency*(1/K)*sum_k mean_i((D_k w)^2)+0.5*l2||w||^2; P=(1/K)*sum_k D_k^T D_k/n",
+    "h7_instability_definition": "mean over held-out HO transformations of RMS(raw_C_clean - raw_C_stressed)/SD(raw_C_clean) on validation rows, averaged over folds; candidate-specific dimensionless scale; absolute RMS and clean SD ratio reported separately",
+    "h7_lambda_consistency": 0.1,
+    "h7_misaligned_permutation_seed": 24122,
+    "h8": "pair weights normalized to mean 1: 1.5 for comparable outer-training pairs whose members share the same accepted inner-validation fold and inner-cross-fitted normalized A/B average-score margin < 0.10, otherwise 1.0; C7 design; no outcome/validation leakage",
+    "h8_low_margin_threshold": 0.1,
+    "h8_low_margin_weight": 1.5,
+    "h8_other_weight": 1.0,
+    "l2": 1.0,
+    "minimum_instability_defined_scenarios": [
+      "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+      "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+      "HO03_EARLY_OBSERVATION_CONCENTRATION",
+      "HO04_LATE_OBSERVATION_CONCENTRATION",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ],
+    "solver": {
+      "ftol": 1e-13,
+      "gtol": 1e-08,
+      "max_iter": 400,
+      "maxls": 50
+    }
+  },
+  "pair_margin_protocol": {
+    "descriptive_only": true,
+    "historical_bins": [
+      [
+        0.0,
+        0.025,
+        "[0,0.025)"
+      ],
+      [
+        0.025,
+        0.05,
+        "[0.025,0.05)"
+      ],
+      [
+        0.05,
+        0.1,
+        "[0.05,0.10)"
+      ],
+      [
+        0.1,
+        0.2,
+        "[0.10,0.20)"
+      ],
+      [
+        0.2,
+        1.0,
+        "[0.20,1.00]"
+      ]
+    ],
+    "low_region_max": 0.1,
+    "margin_definition": "historical K03 A0/B0 training-reference step-ECDF normalized average absolute score margin per comparable pair; fixed for every candidate"
+  },
+  "reference_contract": {
+    "component_definitions": {
+      "A0": "accepted K03 XGBoost survival:AFT compact clinical_baseline+ECOG",
+      "B0": "accepted K03 XGBoost survival:Cox compact clinical_baseline+ECOG",
+      "B2": "accepted M22 B02_BURDEN documented toxicity/SAE burden XGBoost Cox",
+      "C0": "accepted M21.1 R00 uniform full-pair linear ranking on F_SHARED_TRANSFER_V2",
+      "C7": "accepted M21.1 R07 projected geometry [X, X B] linear ranking"
+    },
+    "expected_references": {
+      "K03_clean_primary": 0.6499275292421289,
+      "K03_mean_frozen": 0.647185483631395,
+      "K03_mean_schedule": 0.6481294850005713,
+      "K03_worst_frozen": 0.6422227588859797,
+      "K03_worst_schedule": 0.6458949201631937,
+      "V0_N08_clean_primary": 0.6512091611449796,
+      "V4_N07_clean_primary": 0.6524739556571552,
+      "V4_N08_clean_primary": 0.6522793713904805,
+      "V4_N08_delta_vs_K03": 0.0023518421483516,
+      "V4_N08_mean_frozen_delta": 0.0028320510328155,
+      "V4_N08_mean_schedule_delta": 0.0026511420042955,
+      "V4_N08_worst_frozen_delta": 0.0042050042067517,
+      "V4_N08_worst_schedule_delta": 0.0038397130277932
+    },
+    "m19_inner_crossfit_config_sha256": "cacde515eed9012fef18b4c4e7d9804b5f2a8b84f4d17b2b3000ab09c66853ab",
+    "m19_inner_crossfit_fingerprint": "00df68384f362e2feaa018667aaa2f9a2eb263090f039d1f272ec4b3066bbb58",
+    "m19_inner_crossfit_root": "artifacts/m19/m19-00df68384f362e2f",
+    "m21_1_checkpoint_root": "artifacts/m21_1/m21_1-acdf9e86ba6ad952",
+    "m21_1_config_path": "configs/m21_1_regularization_decomposition.json",
+    "m21_1_config_sha256": "e9ce7aa5db030d7d75e082df95b9e81e2089999904ebdef83b5bf4b202712259",
+    "m21_1_experiment_fingerprint": "acdf9e86ba6ad952caffdbc5532980f17fb8572c4ef7e5d1ed3730b441064d38",
+    "m21_config_path": "configs/m21_anonymous_phenotype_learning.json",
+    "m21_config_sha256": "3de769e135401355dfd6a63c2677ee9b9c6f7f0ceffb988dc9757b60aeb0c96a",
+    "m21_experiment_fingerprint": "99d691517abb7aed30a0b9e2fc0f1b32dad546b32e7679fe71d8174d5dad6da0",
+    "m22_checkpoint_root": "artifacts/m22/m22-8a8d245c069c39cc",
+    "m22_config_path": "configs/m22_prevalence_aware_toxicity.json",
+    "m22_config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+    "m22_experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+    "m23_checkpoint_root": "artifacts/m23/m23-bd93c7ed3d7d9e3b",
+    "m23_config_path": "configs/m23_score_normalization_integration.json",
+    "m23_config_sha256": "8e22ad3c095460a2df9a7bfcb311987ddbe81a38aa1d828b939802cde6a8f0eb",
+    "m23_experiment_fingerprint": "bd93c7ed3d7d9e3b21be35b6c14247ac2207a546d04f3e41435d797516d97a16",
+    "m7_checkpoint_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "m7_experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5",
+    "m8c_config_path": "configs/m8c_clinical_domain_generalization.json",
+    "m8c_config_sha256": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a"
+  },
+  "reporting_contract": {
+    "aggregate_only": true,
+    "config_sha256_and_fingerprint_in_reports": true,
+    "deterministic_canonical_reports": true,
+    "no_patient_identifiers": true
+  },
+  "resource_policy": {
+    "budget_seconds": 3600,
+    "cpu_only": true,
+    "first_outer_fold_probe_required": true,
+    "hard_peak_rss_gib": 10.0,
+    "no_scientific_selection_from_probe": true,
+    "private_artifacts_root": "artifacts/m24b",
+    "resumable_checksummed_checkpoints": true,
+    "target_peak_rss_gib": 2.0,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "scenario_groups": {
+    "all_44_stresses": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING",
+      "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+      "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+      "HO03_EARLY_OBSERVATION_CONCENTRATION",
+      "HO04_LATE_OBSERVATION_CONCENTRATION",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ],
+    "frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "heldout_shift_8": [
+      "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+      "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+      "HO03_EARLY_OBSERVATION_CONCENTRATION",
+      "HO04_LATE_OBSERVATION_CONCENTRATION",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ],
+    "historical_36": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "m12c_feature_block_6": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "m21_categorical_4": [
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN"
+    ],
+    "m22_toxicity_6": [
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ]
+  },
+  "schema_version": "m24b-distributionally-robust-survival-config-v1",
+  "scope_and_constraints": {
+    "aggregate_only_committed_reports": true,
+    "all_active_candidates_all_15_outer_folds": true,
+    "cpu_only": true,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_patients": 974,
+    "frozen_m3_development_partition_only": true,
+    "kaggle_install_dependencies_empty": true,
+    "no_automatic_promotion": true,
+    "no_broad_feature_parameter_seed_weight_search": true,
+    "no_confirmation_access_or_rescoring": true,
+    "no_external_network_or_datasets_or_pretrained_models": true,
+    "no_full_data_refit_on_1146": true,
+    "no_gpu_cuda_torch_tensorflow": true,
+    "no_hidden_test_access": true,
+    "no_identifier_or_row_order_features": true,
+    "no_leaderboard_calibration": true,
+    "no_leaderboard_probing": true,
+    "no_m25_advancement": true,
+    "no_masked_code_identity_inference": true,
+    "no_new_dependencies": true,
+    "no_notebook_generation_or_execution": true,
+    "no_post_day99_information": true,
+    "no_production_routing": true,
+    "no_public_communications_or_disclosure": true,
+    "no_qrs_pr_features": true,
+    "no_studytpe_predictor": true,
+    "no_submission": true,
+    "preserve_adr_057_adr_058": true,
+    "preserve_hash_locked_readme_architecture_validation": true,
+    "private_patient_level_artifacts_ignored": true
+  },
+  "starting_checkpoint": "df9a058b1abdbf5d749ffb45726f1a7ebc9b2258",
+  "title": "M24B Trial-Oriented Distributionally Robust Survival Learning",
+  "training_views": [
+    "TR01_REDUCED_LONGITUDINAL_OBSERVATION",
+    "TR02_REDUCED_HISTORICAL_DOCUMENTATION",
+    "TR03_REDUCED_SUPPLEMENTARY_CLINICAL_DETAIL"
+  ]
+}
