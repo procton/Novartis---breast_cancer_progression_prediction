@@ -1,0 +1,70 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "date": "2026-12-28",
+  "duplication_assessment": {
+    "duplication_launch_decision": "PROCEED_WITH_M26_LOCKED_CAMPAIGN",
+    "equivalent_full_mechanism_previously_tested": false,
+    "m13_misrepresentation_warning": "M13's piecewise-exponential negative findings are not evidence for or against the M26 integrated pairwise functional; they are relevant only as prior evidence that generic piecewise-exponential scoring has not been competitive.",
+    "why_not_duplicate": "The exact integrated reference-averaged win-minus-loss functional built from regularized piecewise-exponential PH/TV hazards with expertise-matched finite-horizon RMST and PH identity controls has not been evaluated in reviewed configurations. M13 reused piecewise-exponential hazards but scored standalone negative RMST/metrics and did not fit the matched M26 TV zero-sum parameterization or reference-averaged D(i,j)."
+  },
+  "genuinely_different_in_m26": [
+    "Exact right-censored piecewise-exponential PH and TV hazards fitted by deterministic convex L-BFGS-B with fixed lambda_beta=0.10 and lambda_gamma=0.50 and zero-sum orthonormal contrast parameterization of two predeclared clinical axes.",
+    "New principal functional: integrated pairwise win-minus-loss D(i,j)=integral [f_i S_j - f_j S_i] over (0,266],(266,631],(631,inf) summarized against the complete frozen outer-training reference population, yielding scalar R_PAIR.",
+    "Matched finite-horizon integrated pair score at residual day 631 and exact negative RMST at the identical horizon from the identical TV hazards, isolating the ranking functional from tail extrapolation.",
+    "Matched PH analytic identity D_PH=tanh((lp_i-lp_j)/2) and explicit PH_RISK vs PH_PAIR ordering verification.",
+    "Fixed 0.80*REF_K05_P3 + 0.20*ECDF_midrank(new component) complementary ensembles for four new components with no weight search and explicit scale/contribution diagnostics.",
+    "Mechanism diagnostics for interval-specific coefficients, survival-curve crossing, time-bin concordance decomposition, tail mass/rank sensitivity, censoring-weighted reference sensitivity, and non-transitivity."
+  ],
+  "matched_comparisons_isolating_new_mechanism": {
+    "complementarity": "M26_ENS_TV_PAIR vs M26_ENS_PH_PAIR and M26_ENS_TV_PAIR_FINITE vs M26_ENS_TV_RMST versus REF_K05_P3 and REF_K03",
+    "primary_mechanistic": "M26_TV_PAIR_FINITE vs M26_TV_RMST (identical TV hazards and horizon 631; isolates integrated pair functional from tail/RMST scalarization)",
+    "proportional_identity": "M26_PH_RISK vs M26_PH_PAIR analytic ordering identity",
+    "tail_extrapolation": "M26_TV_PAIR vs M26_TV_PAIR_FINITE and M26_ENS_TV_PAIR vs M26_ENS_TV_PAIR_FINITE",
+    "time_dependence": "M26_TV_PAIR vs M26_PH_PAIR (same feature representation/regularization family; isolates time-varying effects)"
+  },
+  "mathematical_constructions_reused": [
+    "Right-censored piecewise-exponential likelihood and interval exposure/event accounting (conceptually related to M6 C2 PWE and M13 PWE, reused only for standard likelihood form).",
+    "M5 compact clinical_baseline+ecog 30-feature raw representation and M5ClinicalPreprocessor clinical_value_focused training-only imputation/encoding/scaling (shared with K03 A/B).",
+    "M7 training-reference empirical CDF midrank normalization for new ensemble components and accepted K05 P3 step-ECDF arithmetic.",
+    "M3 accepted 15-fold repeated validation, official lifelines concordance, paired patient bootstrap, and complementarity/recovered-lost-pair accounting.",
+    "PriorMED P3 complete linked-field exclusion reference features from M25R.2 for REF_K05_P3 reproduction."
+  ],
+  "milestone": "M26",
+  "prior_negative_findings_still_relevant": [
+    "M13 PWE XGBoost/pseudo-RMST standalone negatives warn that generic time-varying/piecewise ranking formulations have not produced a standalone competitive gain.",
+    "M20 pair-stratified ranking and M21.2 complementarity negatives caution that pair-loss changes and fixed blends may not improve K03/K05.",
+    "M24B distributional robustness produced diagnostic invariance only, not predictive gain.",
+    "M25R.2 P3 is a conservative negative information control with slight development loss vs P0; REF_K05_P3 clean 0.652184005916 is the primary comparator.",
+    "Repeated development folds and accumulated selection over M1-M25R.3 limit small-delta claims; no trial outcomes exist locally."
+  ],
+  "reviewed_historical_sources": [
+    "reports/M6_advanced_survival_modeling.md",
+    "reports/M8A_foundation_model_research.md",
+    "reports/M13_multihorizon_survival_learning.md",
+    "reports/M16_2_kernel_multiview_survival.md",
+    "reports/M20_pair_stratified_survival_ranking.md",
+    "reports/m21_1_regularization_decomposition.md",
+    "reports/M23_score_normalization_and_integration.md",
+    "reports/M24B_distributionally_robust_survival_learning.md",
+    "reports/M25A_experimental_calibration_readiness.md",
+    "reports/M25B_full_data_experimental_release.md",
+    "reports/M25R_independent_scientific_competitive_audit.md",
+    "reports/M25R_2_K05_temporal_integrity.md",
+    "reports/m25r/06_statistical_power_assessment.json",
+    "reports/m25r/07_model_mathematics_audit.md",
+    "reports/m25r/15_missed_opportunities.md",
+    "reports/m25r/18_alternative_research_roadmap.md",
+    "reports/m25r/19_ranked_hypotheses.json"
+  ],
+  "schema_version": "m26-novelty-audit-v1",
+  "what_was_already_tested": [
+    "M6 C2_PWE_ECOG and C2_PWE_ECOG_TIMEVARY fitted right-censored piecewise-exponential models with RMST risk scores on compact 30 features; C2 primary 0.624096 and time-vary primary 0.624193, below K01. M6 evaluated negative RMST, not the integrated reference-averaged win-minus-loss functional.",
+    "M8A discrete-time neural hazard comparator and TabICL pseudo-RMST adaptation; both below K03.",
+    "M13 Family B person-period XGBoost count:poisson piecewise-exponential models using exposure weighting and exact piecewise-exponential RMST; M13_PWE_XGB_COMPACT 0.648894 and TRANSFER 0.628078 on five repeat-2027 folds, both negative. M13 did not evaluate integrated pairwise win-minus-loss against a frozen training reference or a matched PH/TV pair functional.",
+    "M16.2 kernel/opponent Cox and ranking candidates, including a linear pair-ranking baseline, were negative on repeat 2027; none integrated time-specific piecewise hazards against a fixed reference population.",
+    "M20 pair-stratified observed-pair reweighting changed the global pairwise loss; it did not fit piecewise-exponential hazards or define an event-time-integrated pairwise functional.",
+    "M21.1 evaluated regularization geometry on linear pairwise rankers; M23 evaluated normalization/integration of existing K03/K05 components; M24B evaluated robust/invariance objectives; none evaluated matched PH vs time-varying piecewise hazards with integrated pair scoring.",
+    "M25A/M25B defined K05 K03/EH three-family V4_N07 ensemble with step-ECDF A/B and raw C7; M25R.2 verified PriorMED P3 linked-field exclusion. These define the accepted reference B(i)=REF_K05_P3.",
+    "M25R independent audit ranked 'time-specific pair preference over frozen reference' as an untested hypothesis (NEVER_TESTED for exact functional) and recommended matched RMST/proportional controls; historical fixed-OOF analysis found N07-N08 differences change sign across early/intermediate/late bins."
+  ]
+}

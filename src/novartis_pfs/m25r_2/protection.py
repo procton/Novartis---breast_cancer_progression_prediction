@@ -60,6 +60,18 @@ M25R3_AUTHORIZED_NEW_EXACT = {
     "reports/m25r_3_governance_traceability.csv",
 }
 M25R3_ALLOWED_NEW_CSV = {"reports/m25r_3_governance_traceability.csv"}
+M26_AUTHORIZED_NEW_PREFIXES = (
+    "src/novartis_pfs/m26/",
+    "tests/test_m26_",
+    "reports/m26_",
+    "reports/M26_",
+)
+M26_AUTHORIZED_NEW_EXACT = {
+    "configs/m26_time_dependent_pairwise_survival.json",
+    "scripts/run_m26_campaign.py",
+    "reports/m26_candidate_comparison.csv",
+}
+M26_ALLOWED_NEW_CSV = {"reports/m26_candidate_comparison.csv"}
 
 
 def _git_show_bytes(root: Path, revision: str, rel: str) -> bytes:
@@ -125,21 +137,32 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
     allowed_changes = sorted(allowed_changes)
     migration_authorized_changes = sorted(migration_authorized_changes)
     unauthorized_changes = sorted(unauthorized_changes)
-    # Untracked or newly-tracked paths expected only from M25R.2/M25R.3 authorized deliverables and docs;
+    # Untracked or newly-tracked paths expected only from M25R.2/M25R.3/M26 authorized deliverables and docs;
     # prohibit data/notebooks/binaries/submission and any unexpected newly-added path.
     untracked = [x for x in _git(root, ["ls-files", "--others", "--exclude-standard"]).splitlines() if x]
-    allowed_new_csv = {rel for rel in EXPECTED_DELIVERABLES if rel.endswith(".csv")} | set(M25R3_ALLOWED_NEW_CSV)
+    allowed_new_csv = (
+        {rel for rel in EXPECTED_DELIVERABLES if rel.endswith(".csv")}
+        | set(M25R3_ALLOWED_NEW_CSV)
+        | set(M26_ALLOWED_NEW_CSV)
+    )
     allowed_new_roots = (
         "src/novartis_pfs/m25r_2/",
         "tests/test_m25r_2_",
         "reports/m25r_2_",
         "reports/M25R_2_",
         *M25R3_AUTHORIZED_NEW_PREFIXES,
+        *M26_AUTHORIZED_NEW_PREFIXES,
     )
-    allowed_new_exact = set(EXPECTED_DELIVERABLES) | set(ALLOWED_CURRENT_DOCS) | set(M25R3_AUTHORIZED_NEW_EXACT) | {
-        "configs/m25r_2_temporal_integrity.json",
-        "scripts/run_m25r_2_campaign.py",
-    }
+    allowed_new_exact = (
+        set(EXPECTED_DELIVERABLES)
+        | set(ALLOWED_CURRENT_DOCS)
+        | set(M25R3_AUTHORIZED_NEW_EXACT)
+        | set(M26_AUTHORIZED_NEW_EXACT)
+        | {
+            "configs/m25r_2_temporal_integrity.json",
+            "scripts/run_m25r_2_campaign.py",
+        }
+    )
     def _is_authorized_new(rel: str) -> bool:
         return rel in allowed_new_exact or any(rel.startswith(pref) for pref in allowed_new_roots)
     new_candidates = sorted(set(untracked) | set(added_new_tracked))

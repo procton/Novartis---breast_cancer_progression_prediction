@@ -1,0 +1,795 @@
+{
+  "authorization": {
+    "all_15_outer_folds_required": true,
+    "commit_and_push_authorized": true,
+    "cpu_only": true,
+    "development_only": true,
+    "max_training_threads": 4,
+    "no_automatic_candidate_promotion": true,
+    "no_confirmation_access": true,
+    "no_confirmation_rescoring": true,
+    "no_external_data": true,
+    "no_feature_selection_using_performance": true,
+    "no_full_data_1146_refit": true,
+    "no_gpu_cuda_torch_tensorflow": true,
+    "no_hidden_test_access": true,
+    "no_hyperparameter_seed_horizon_blend_weight_search": true,
+    "no_kaggle_execution": true,
+    "no_leaderboard_tuning": true,
+    "no_m27_advancement": true,
+    "no_masked_clinical_code_identity_inference": true,
+    "no_new_dependencies": true,
+    "no_notebook_generation": true,
+    "no_post_day99_predictors": true,
+    "no_submission_generation_or_submission": true,
+    "owner_authorized_m26": true
+  },
+  "bootstrap": {
+    "fixed_oof_no_refit": true,
+    "frequencies_are_descriptive_not_posterior_probabilities": true,
+    "method": "accepted paired patient-level resampling with replacement stratified by frozen M3 event-status x five observed-time strata; common patient weights across all candidates, comparisons, folds and repeats; fixed OOF predictions only; no pair-level independent bootstrapping",
+    "replicates": 2000,
+    "seed": 3201,
+    "two_sided_interval": [
+      2.5,
+      97.5
+    ],
+    "valid_replicate_count_required": true
+  },
+  "candidate_id": "M26_TIME_DEPENDENT_INTEGRATED_PAIRWISE_SURVIVAL_RANKING",
+  "config_version": "1",
+  "date": "2026-12-28",
+  "decision_rules": {
+    "mechanistic_evidence": {
+      "exploratory_label_when_bootstrap_ci_includes_zero": true,
+      "finite_horizon_pair_vs_matched_rmst": {
+        "clean_delta_min": 0.001,
+        "comparison": [
+          "M26_TV_PAIR_FINITE",
+          "M26_TV_RMST"
+        ],
+        "positive_repeat_deltas_min": 2,
+        "requires_no_material_numerical_or_tail_support_failure": true
+      },
+      "mechanistic_success_does_not_authorize_deployment": true,
+      "no_retrospective_primary_replacement": true,
+      "time_dependent_effects_vs_proportional": {
+        "clean_delta_min": 0.001,
+        "comparison": [
+          "M26_TV_PAIR",
+          "M26_PH_PAIR"
+        ],
+        "positive_repeat_deltas_min": 2,
+        "requires_interpretable_departure_and_no_numerical_failure": true,
+        "stable_departure_definition": "at least one predeclared axis x orthonormal contrast has identical sign of fold-level coefficient deviation in >=12 of 15 folds and absolute mean deviation >= fold SD and > 0; report all axes/contrasts and repeats; no tuning"
+      }
+    },
+    "primary_candidate": "M26_ENS_TV_PAIR",
+    "reference": "REF_K05_P3",
+    "route_a_clean_improvement": {
+      "clean_delta_min": 0.003,
+      "mean_frozen_delta_min": -0.001,
+      "mean_schedule_delta_min": -0.001,
+      "nonnegative_fold_deltas_min": 10,
+      "positive_mean_delta_repeats_min": 2,
+      "worst_frozen_delta_min": -0.002,
+      "worst_schedule_delta_min": -0.003
+    },
+    "route_b_robustness_improvement": {
+      "clean_delta_min": -0.001,
+      "material_contradictory_repeat_pattern_rule": "any repeat clean mean delta below -0.003 fails Route B",
+      "mean_frozen_delta_min": 0.0,
+      "mean_schedule_delta_min": -0.001,
+      "worst_frozen_delta_min": 0.005,
+      "worst_schedule_delta_min": -0.003
+    },
+    "route_pass_qualifies_only_for_architect_review_not_promotion": true,
+    "status_precedence": [
+      "M26_NUMERICAL_OR_INTEGRITY_FAILURE",
+      "M26_INSUFFICIENT_INTERVAL_SUPPORT",
+      "M26_BLOCKED_GOVERNANCE_CONFLICT",
+      "M26_PARTIAL_RESOURCE_LIMIT",
+      "M26_COMPETITIVE_ROUTE_MET_PENDING_REVIEW",
+      "M26_MECHANISTIC_SIGNAL_ONLY",
+      "M26_NEGATIVE_OR_INCONCLUSIVE_RESULT"
+    ],
+    "worst_and_mean_calculation_definitions": {
+      "declared_sets_also_reported_separately": true,
+      "frozen_scenario_set": "UNIQUE_EFFECTIVE_FROZEN_11",
+      "mean_delta": "mean over unique-effective scenarios of candidate scenario primary minus mean over same scenarios of reference scenario primary (equals mean matched paired delta)",
+      "schedule_scenario_set": "UNIQUE_EFFECTIVE_SCHEDULE_6",
+      "worst_delta": "candidate minimum scenario primary within frozen unique-effective scenario set minus reference minimum scenario primary within the same set; minimum scenario-specific matched paired delta also reported separately"
+    }
+  },
+  "description": "Locked M26 time-dependent integrated pairwise survival ranking research protocol; frozen before any comparative model fitting or evaluation.",
+  "development_partition": {
+    "confirmation_partition_accessed": false,
+    "expected_patients": 974,
+    "forbidden_predictors": [
+      "USUBJID",
+      "STUDYTYPE",
+      "PROGRESS",
+      "PROGRESSDAY",
+      "row_order",
+      "split_membership",
+      "file_path",
+      "acquisition_metadata"
+    ],
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "observed_events": 515,
+    "right_censored": 459
+  },
+  "diagnostics_protocol": {
+    "censoring_sensitivity": {
+      "method": "marginal Kaplan-Meier censoring survival function estimated using only outer-training outcomes with censoring event convention (event = observation censored at tau; risk times tau); descriptive sensitivity only; no held-out censoring outcomes to construct predictions; primary official C-index unchanged; informative censoring not assumed solved",
+      "report": "estimated observation probabilities and possible influence on pairwise temporal contributions; distinguish latent modeled preference, observed comparable-pair concordance, and censoring-sensitive diagnostics"
+    },
+    "curve_crossing": "fraction of survival-curve pairs crossing within supported observation period (<= observed max follow-up), fraction of hazard-order changes between intervals, ranking disagreement TV_RMST vs TV_PAIR, finite vs infinite pair scores; distinguish supported-followup crossing and model-extrapolated tail crossing",
+    "non_transitivity_diagnostic": {
+      "method": "deterministic bounded patient-triple sample or exact enumeration where feasible; quantify cycles in direct model pairwise preferences and disagreement with total ordering induced by scalar reference-average score; diagnostic only",
+      "seed": 26002,
+      "triple_sample_size": 5000
+    },
+    "tail_sensitivity": "quantify final-infinite-interval contribution, prediction changes when tail removed, rank changes attributable to tail, estimated remaining event-free probability at residual day 631; not established clinical evidence",
+    "time_bin_concordance_decomposition": {
+      "bins": {
+        "early": "earlier observed event PROGRESSDAY <= 365",
+        "intermediate": "366 <= PROGRESSDAY <= 730",
+        "late": "earlier observed event PROGRESSDAY > 730"
+      },
+      "definition": "use original observed PROGRESSDAY of earlier observed event for comparable pairs; descriptive diagnostics only; never infer future event-time bin during inference",
+      "report": [
+        "eligible_pair_counts",
+        "recovered_lost_pairs",
+        "paired_concordance_differences"
+      ]
+    },
+    "time_dependent_effects": "report common beta coefficient (encoded feature), interval-specific gamma/effective coefficients for both axes across all 15 folds and repeats: common coefficient, deviations, effective per-interval coefficient, across-fold sign consistency, across-repeat stability, mean/SD, departure magnitude; no causal interpretation"
+  },
+  "ensemble": {
+    "arithmetic": "ENS(i) = 0.80 * B(i) + 0.20 * F_new(i), where B(i) is the accepted REF_K05_P3 prediction on its native N07 scale and F_new(i) is the training-reference ECDF midrank of the new component score",
+    "base_reference": "REF_K05_P3",
+    "new_component_panel_ids": [
+      "M26_PH_PAIR",
+      "M26_TV_RMST",
+      "M26_TV_PAIR",
+      "M26_TV_PAIR_FINITE"
+    ],
+    "normalization": {
+      "fit_scope": "outer-training predictions only (complete real outer-training reference; new pairwise training scores include zero self-comparison)",
+      "formula": "F(r) = (count(ref < r) + 0.5*count(ref == r)) / n_ref",
+      "method": "training_reference_empirical_cdf_midrank",
+      "no_clipping": true,
+      "no_renormalization_of_K05_P3": true,
+      "no_validation_normalization": true,
+      "shared_weights_all_four_ensembles": true
+    },
+    "required_reporting": "empirical scale, dispersion and effective contribution of base B and normalized new component using disjoint fold validation summary statistics; no weight search",
+    "weights": {
+      "base": 0.8,
+      "new_normalized": 0.2
+    }
+  },
+  "execution_command": "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/run_m26_campaign.py",
+  "feature_representation": {
+    "authoritative_feature_source": "src/novartis_pfs/features/m5_factory.py build_m5_feature_dataset(blocks=['clinical_baseline','ecog'], acquisition_restricted=True)",
+    "blocks": [
+      "clinical_baseline",
+      "ecog"
+    ],
+    "no_additional_interactions": true,
+    "no_qol_toxicity_prior_history_or_acquisition_predictors_in_new_component": true,
+    "preprocessing": {
+      "categorical_encoding": "one-hot with sorted first training level reference; missing/unseen explicit levels per clinical_value_focused; low-support/constant/duplicate/linearly-dependent filtered on training",
+      "constant_tolerance": 1e-12,
+      "fit_scope": "respective outer-training partition only, fresh per fold",
+      "min_encoded_support": 5,
+      "min_raw_support": 5,
+      "missing_indicators": "baseline blocks retain M5-style missing indicators where training missing; never used as time-interaction axes",
+      "no_acquisition_proxies": true,
+      "numeric_imputation": "fold-training median",
+      "policy": "clinical_value_focused",
+      "reused_authoritative_module": "src/novartis_pfs/modeling/preprocessing_m5.py M5ClinicalPreprocessor via src/novartis_pfs/m19/features.py make_compact_preprocessor",
+      "scale": true,
+      "scaling": "population mean/std (ddof=0) of retained encoded columns on outer-training",
+      "version": "m5-preprocessing-v1",
+      "winsorization": null
+    },
+    "raw_feature_columns": [
+      "age_group",
+      "menopausal_status",
+      "ethnicity",
+      "stage_initial",
+      "stage_baseline",
+      "time_since_initial_diagnosis_days",
+      "metastatic_indicator",
+      "locoregional_indicator",
+      "metastatic_location_slot_1",
+      "metastatic_location_slot_2",
+      "metastatic_location_slot_3",
+      "metastatic_location_slot_4",
+      "metastatic_location_slot_5",
+      "metastatic_location_slot_6",
+      "receptor_status_slot_1",
+      "receptor_status_slot_2",
+      "receptor_status_slot_3",
+      "histologic_grade_ordinal",
+      "histologic_grade_unknown",
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy",
+      "ecog_baseline",
+      "ecog_latest",
+      "ecog_change",
+      "ecog_best",
+      "ecog_worst",
+      "ecog_improved",
+      "ecog_worsened"
+    ],
+    "raw_feature_count": 30,
+    "time_interaction_axes": [
+      {
+        "authoritative_definition": "ECOG grade 0-4 maximum valid patient-day ECOG grade through Day 99 inclusive; M5 spec ecog_worst in clinical_baseline+ecog compact feature space",
+        "axis": "functional_severity",
+        "feature": "ecog_worst",
+        "imputation": "fold-training median of ecog_worst",
+        "missingness_indicator_used_as_axis": false,
+        "source": "compact_feature_direct",
+        "standardization": "fold-training mean and population std (ddof=0)"
+      },
+      {
+        "authoritative_definition": "M5 spec metastatic_site_count: sum of six binary METALOC1..6 recorded metastatic-site indicator slots equal to 1 (range 0-6), NaN if any constituent slot missing; no anatomical identity inference",
+        "availability_verification": "metastatic_site_count is a documented M5 clinical_enhancements feature not one of the 30 compact raw columns; its six source slots and documented formula are present in the compact feature space and allow exact deterministic construction without new raw fields or new feature families; no compact-feature redesign or additional interaction is introduced",
+        "axis": "disease_burden",
+        "feature": "metastatic_site_count",
+        "imputation": "fold-training median of metastatic_site_count",
+        "missingness_indicator_used_as_axis": false,
+        "source": "authoritative_m5_clinical_enhancements_definition computed deterministically from the six compact metastatic_location_slot_1..6 columns already present in the compact baseline representation",
+        "standardization": "fold-training mean and population std (ddof=0)"
+      }
+    ],
+    "x_features": "Accepted compact clinical_baseline + ecog representation used by K03 components A/B (30 raw features in fixed order)."
+  },
+  "hazard_model": {
+    "families": {
+      "PH": {
+        "definition": "Proportional piecewise-exponential: log(lambda_ik) = alpha_k + x_i' beta; gamma structurally zero",
+        "id": "M26_PH",
+        "parameters": "3 unpenalized interval intercepts + p common penalized clinical coefficients (p = fold encoded feature count)"
+      },
+      "TV": {
+        "definition": "Time-varying piecewise-exponential: log(lambda_ik) = alpha_k + x_i' beta + z_i' gamma_k; z_i contains only the two predeclared clinical axes; gamma_k interval-specific deviations with zero-sum constraint sum_k gamma_k = 0",
+        "disease_burden_axis_standardization_note": "z_ecog_worst may coincide with the compact encoded ecog_worst column; common beta absorbs the cross-interval average effective coefficient while zero-sum gamma contrasts identify interval deviations with full rank on the three interval rows",
+        "id": "M26_TV",
+        "identifiability_parameterization": "fixed orthonormal contrast basis C = [[1/sqrt(2), 1/sqrt(6)], [-1/sqrt(2), 1/sqrt(6)], [0, -2/sqrt(6)]]; gamma_{a,k} = C[k,0]*theta_{a,0} + C[k,1]*theta_{a,1}; C^T C = I_2 and C^T 1_3 = 0; therefore sum_k gamma_{a,k} = 0 and sum_k ||gamma_k||^2 = ||theta||^2 exactly",
+        "parameters": "3 unpenalized alpha + p beta + 2 axes x 2 orthonormal zero-sum contrasts = 4 theta parameters"
+      }
+    },
+    "objective": {
+      "censoring_handling": "exact right-censored piecewise-exponential negative log-likelihood up to parameter-independent constants; censored observations contribute exposure only through observed censoring time; no event conversion",
+      "fixed_regularization_not_tuned": true,
+      "formula": "L = (1/n) * sum_i sum_k [ exposure_ik * exp(eta_ik) - event_ik * eta_ik ] + (lambda_beta/2)*||beta||^2 + (lambda_gamma/2)*sum_k ||gamma_k||^2",
+      "lambda_beta": 0.1,
+      "lambda_gamma": 0.5,
+      "lambda_gamma_theta_note": "Under orthonormal zero-sum basis, (lambda_gamma/2)*sum_k ||gamma_k||^2 = (lambda_gamma/2)*||theta||^2",
+      "n_scaling": "1/n where n is outer-training patient count"
+    },
+    "optimizer": {
+      "analytical_gradient": true,
+      "convergence_requirements": "optimizer success, finite objective/parameters/hazards, finite gradient norm, and post-fit analytical gradient maximum absolute component <= 1e-4 (scale-aware verification tolerance 1e-6 on synthetic finite-difference tests)",
+      "deterministic": true,
+      "dtype": "float64",
+      "initialization": {
+        "alpha_k": "log(event_count_k / exposure_sum_k) from outer-training only",
+        "beta": "zeros",
+        "theta_gamma": "zeros"
+      },
+      "library": "scipy.optimize.minimize",
+      "method": "L-BFGS-B",
+      "options": {
+        "ftol": 1e-15,
+        "gtol": 1e-09,
+        "maxiter": 2000,
+        "maxls": 50
+      },
+      "overflow_policy": "explicit finite evaluation using float64; positive overflow is rejected as an invalid objective step during line search; final non-finite parameters, hazards, objective or optimizer failure raise explicit error; no silent clipping of hazards, coefficients or probabilities",
+      "support_requirements": {
+        "all_four_intervals_required": false,
+        "all_three_intervals_required": true,
+        "insufficient_support_stops_campaign": true,
+        "min_observed_progression_events_per_interval_per_outer_training_fold": 20,
+        "no_interval_merging_or_boundary_changes": true
+      }
+    }
+  },
+  "milestone": "M26",
+  "negative_controls": {
+    "proportional_hazard_synthetic": "synthetic non-crossing proportional hazards check PH ordering identity",
+    "real_fold_permuted_z_diagnostic": {
+      "enabled": true,
+      "method": "independently permute outer-training ecog_worst and metastatic_site_count axis columns across outer-training rows only, fit TV on permuted training, predict validation using unpermuted validation axes; diagnostic only, not a panel row",
+      "seed_template": "sha256('M26|permuted_time_interaction|{repeat_seed}|{outer_fold}') first 4 bytes big endian uint32",
+      "used_for_hyperparameter_optimization": false
+    },
+    "shuffled_axis_control": "reported with same budget and no tuning",
+    "synthetic_permuted_time_interaction": {
+      "fixed_seed": 26001,
+      "method": "independently permute each time-interaction axis column across training rows; fit TV with locked objective/regularization; compare interaction deviation magnitude against unpermuted TV; not used for tuning",
+      "used_for_hyperparameter_optimization": false
+    }
+  },
+  "pairwise_functional": {
+    "analytic_interval_calculation": {
+      "finite_interval": "D_ijk = S_i(a_k) S_j(a_k) * ((lambda_ik - lambda_jk)/h) * (1 - exp(-h*w_k)), h = lambda_ik + lambda_jk",
+      "infinite_final_interval": "D_ij_last = S_i(a_last) S_j(a_last) * ((lambda_i_last - lambda_j_last)/h) for h > 0",
+      "infinite_horizon_requires_positive_final_hazard_for_each_patient": true,
+      "time_units": "days",
+      "zero_rate_limiting_cases": "when h = 0 (both rates zero) interval contribution is 0; finite-interval limit as h -> 0 is S_i(a_k)S_j(a_k)*(lambda_ik-lambda_jk)*w_k with expm1 stable evaluation"
+    },
+    "definition": "D(i,j) = integral_0^infinity [f_i(t) S_j(t) - f_j(t) S_i(t)] dt = P(T_i < T_j) - P(T_j < T_i) under independent continuous model event-time draws; higher = greater predicted progression risk",
+    "finite_horizon_sensitivity": {
+      "horizon_original_day": 730.0,
+      "horizon_residual_day": 631.0,
+      "no_conditional_renormalization": true,
+      "unresolved_pair_mass_definition": "P(T_i > 631 and T_j > 631) = S_i(631) * S_j(631) under model draws; reported as mean over outer-validation-query x outer-training-reference pairs and separately per query mean"
+    },
+    "interpretation_limits": [
+      "Model-based pair probabilities are not verified clinical event probabilities.",
+      "Reference-averaged pairwise ranking is not claimed universally Bayes-optimal for observed censored C-index.",
+      "Unsupported tail extrapolation is not established clinical evidence."
+    ],
+    "matched_rmst": {
+      "definition": "R_RMST(i) = -integral_0^631 S_i(t) dt = -[ S_i(0)*(1-exp(-lambda_i1*266))/lambda_i1 + S_i(266)*(1-exp(-lambda_i2*365))/lambda_i2 ] with zero-rate limit width",
+      "horizon_residual_day": 631.0,
+      "same_hazards_as_TV:": true,
+      "same_horizon_as_TV_PAIR_FINITE": true
+    },
+    "proportional_hazards_identity": {
+      "formula": "D_PH(i,j) = (exp(x_i'beta) - exp(x_j'beta)) / (exp(x_i'beta) + exp(x_j'beta)) = tanh((x_i'beta - x_j'beta)/2) when cumulative baseline hazard diverges as t -> infinity (true for positive piecewise-constant hazard with final interval extending to infinity)",
+      "requirement": "PH_RISK and PH_PAIR ordering identity must hold; floating-point ties investigated explicitly; material ranking discrepancy stops performance evaluation",
+      "tie_investigation": "report max absolute PH pair functional minus analytic identity, Spearman/Kendall between PH_RISK and PH_PAIR per fold and paired deltas, tie counts at both raw and transformed precision"
+    },
+    "reference_population": {
+      "definition": "complete real outer-training covariate population (all n_train patients)",
+      "equal_weights": true,
+      "hazards_from_same_fitted_outer_training_model": true,
+      "no_observed_reference_outcomes_used_in_inference_functional": true,
+      "no_subsampling": true,
+      "no_validation_patients": true,
+      "score_formula": "R_PAIR(i) = (1/n_train) * sum_{j in outer_training_reference} D(i,j)",
+      "training_reference_for_ecdf": "new component training score uses fixed complete outer-training reference including zero self-comparison D(i,i)=0; no validation-dependent ranking"
+    },
+    "scores": {
+      "M26_PH_PAIR": "Infinite-horizon integrated pair score of PH hazards, averaged against frozen outer-training reference",
+      "M26_PH_RISK": "PH linear predictor x_i' beta (higher risk)",
+      "M26_TV_PAIR": "Infinite-horizon integrated pair score of TV hazards averaged against frozen outer-training reference",
+      "M26_TV_PAIR_FINITE": "Residual-day-631 truncated integrated pair score using intervals I1 and I2 only; unresolved pairs at horizon contribute zero net advantage; no conditional renormalization on event before horizon",
+      "M26_TV_RMST": "Negative restricted mean survival time -integral_0^631 S_i(t) dt from exact TV hazards (higher risk = more negative RMST)"
+    }
+  },
+  "panel": [
+    {
+      "definition": "Accepted K03 three-family ensemble",
+      "id": "REF_K03",
+      "role": "secondary_mandatory_reference",
+      "row": 1
+    },
+    {
+      "definition": "Accepted M25R.2 P3_COMPLETE_LINKED_EXCLUSION N07 arm",
+      "id": "REF_K05_P3",
+      "role": "primary_competitive_reference",
+      "row": 2
+    },
+    {
+      "definition": "PH linear predictor",
+      "id": "M26_PH_RISK",
+      "role": "experimental_ph_risk",
+      "row": 3
+    },
+    {
+      "definition": "Infinite-horizon integrated PH pair score",
+      "id": "M26_PH_PAIR",
+      "role": "experimental_ph_pair",
+      "row": 4
+    },
+    {
+      "definition": "Negative residual-day-631 RMST",
+      "id": "M26_TV_RMST",
+      "role": "experimental_tv_rmst",
+      "row": 5
+    },
+    {
+      "definition": "Infinite-horizon integrated TV pair score",
+      "id": "M26_TV_PAIR",
+      "role": "experimental_tv_pair",
+      "row": 6
+    },
+    {
+      "definition": "Residual-day-631 integrated TV pair score",
+      "id": "M26_TV_PAIR_FINITE",
+      "role": "experimental_tv_pair_finite",
+      "row": 7
+    },
+    {
+      "definition": "0.80*REF_K05_P3 + 0.20*training-reference ECDF midrank(M26_PH_PAIR)",
+      "id": "M26_ENS_PH_PAIR",
+      "role": "experimental_complementary_ensemble",
+      "row": 8
+    },
+    {
+      "definition": "0.80*REF_K05_P3 + 0.20*training-reference ECDF midrank(M26_TV_RMST)",
+      "id": "M26_ENS_TV_RMST",
+      "role": "experimental_complementary_ensemble",
+      "row": 9
+    },
+    {
+      "definition": "0.80*REF_K05_P3 + 0.20*training-reference ECDF midrank(M26_TV_PAIR)",
+      "id": "M26_ENS_TV_PAIR",
+      "role": "primary_competitive_candidate",
+      "row": 10
+    },
+    {
+      "definition": "0.80*REF_K05_P3 + 0.20*training-reference ECDF midrank(M26_TV_PAIR_FINITE)",
+      "id": "M26_ENS_TV_PAIR_FINITE",
+      "role": "experimental_complementary_ensemble",
+      "row": 11
+    }
+  ],
+  "references": {
+    "REF_K03": {
+      "config_path": "configs/k03_calibration.json",
+      "config_sha256": "70aac62b4a7507f532947a57d4e9ef21f437fa6961eee663ba447368ba091ff4",
+      "definition": "Accepted K03 ENS_K02_XGBCOX_RANK three-family ensemble: equal thirds of training-reference step-ECDF midrank normalized K02 XGBoost AFT compact, M7 XGBoost Cox compact, and M7 linear pairwise ranking F_SHARED_TRANSFER_V2 (historical P0 PriorMED path).",
+      "expected_clean_primary": 0.6499275292421289,
+      "expected_mean_frozen_robustness": 0.647185483631,
+      "expected_mean_schedule": 0.648129485001,
+      "expected_worst_frozen_robustness": 0.642222758886,
+      "expected_worst_schedule": 0.645894920163
+    },
+    "REF_K05_P3": {
+      "config_path": "configs/m25r_2_temporal_integrity.json",
+      "config_sha256": "1ea63ed1f6e1bec6bbec8451c33d75f496709995e5d4f265b1b258de004ddf69",
+      "definition": "Accepted M25R.2 P3_COMPLETE_LINKED_EXCLUSION arm of K05 V4_N07: A0 XGBoost AFT compact (training-reference step ECDF), B2 M22 B02_BURDEN XGBoost Cox compact+8 toxicity burden (training-reference step ECDF), C7 M21.1 R07 projected-geometry linear pairwise ranker on F_SHARED_TRANSFER_V2 under M25R.2 P3 PriorMED complete linked-field exclusion (raw unnormalized), N07 arithmetic mean.",
+      "expected_clean_primary": 0.6521840059161509,
+      "prior_med_policy": "P3_COMPLETE_LINKED_EXCLUSION"
+    },
+    "historical_context_references_not_experimental_candidates": {
+      "K05_P0": 0.6524739556571552,
+      "K05_P1": 0.6524739556571552,
+      "K05_P2": 0.6522391907339365,
+      "N08_context": 0.6522793713904805
+    },
+    "primary_competitive_comparator": "REF_K05_P3",
+    "secondary_mandatory_comparator": "REF_K03"
+  },
+  "reporting_requirements": {
+    "aggregate_only_no_patient_identifiers": true,
+    "private_artifacts_root": "artifacts/m26",
+    "reports_free_of_patient_ids": true,
+    "required_private_artifact_root": "artifacts/m26",
+    "required_reports": [
+      "reports/m26_novelty_audit.json",
+      "reports/m26_reference_verification.json",
+      "reports/m26_mathematical_specification.md",
+      "reports/m26_numerical_verification.json",
+      "reports/m26_interval_support.json",
+      "reports/m26_hazard_diagnostics.json",
+      "reports/m26_pairwise_functional_diagnostics.json",
+      "reports/m26_time_bin_decomposition.json",
+      "reports/m26_tail_sensitivity.json",
+      "reports/m26_censoring_sensitivity.json",
+      "reports/m26_cv_results.json",
+      "reports/m26_paired_comparisons.json",
+      "reports/m26_complementarity.json",
+      "reports/m26_robustness_results.json",
+      "reports/m26_runtime_resources.json",
+      "reports/m26_candidate_comparison.csv",
+      "reports/M26_time_dependent_integrated_pairwise_ranking.md"
+    ],
+    "visual_specification": "mathematical specification report must include derivations, zero-sum basis, likelihood, analytic pairwise integration, PH identity, RMST, tail treatment, limitations"
+  },
+  "resource_limits": {
+    "campaign_rss_max_gib": 3.0,
+    "exclude_regression_suite_from_campaign_budget": true,
+    "mkl_num_threads": 1,
+    "omp_num_threads": 1,
+    "openblas_num_threads": 1,
+    "process_tree_rss_target_gib": 2.0,
+    "scientific_campaign_wall_budget_seconds": 3600,
+    "total_training_threads_max": 4
+  },
+  "robustness_groups": {
+    "declared_frozen_robustness_13": "see scenario_protocol.declared_frozen_robustness_13",
+    "declared_m12c_feature_block_6": "see scenario_protocol.declared_m12c_feature_block_6",
+    "declared_m25r2_temporal_4": "see scenario_protocol.declared_m25r2_temporal_4",
+    "declared_schedule_7": "see scenario_protocol.declared_schedule_7"
+  },
+  "scenario_protocol": {
+    "all_declared_30": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "M25R2_T_LINKED_FIELDS_UNAVAILABLE",
+      "M25R2_T_END_DATES_UNAVAILABLE",
+      "M25R2_T_PRIORMED_UNAVAILABLE",
+      "M25R2_T_CLASS_SETTING_COMPLETION_UNAVAILABLE"
+    ],
+    "classification_rule": "EFFECTIVE if at least one panel row's outer-validation predictions differ from clean beyond exact equality in any fold; STRUCTURAL_NO_OP if all 11 panel rows' predictions are bit-equal to clean in all 15 folds; DUPLICATE_OF_EXISTING_SCENARIO if all 11 panel rows' predictions across all folds equal another declared scenario's, represented by earliest declared member; structural no-op and duplicate scenarios excluded from independent robustness evidence and unique-effective summaries",
+    "clean_fitted_states_reused_for_all_stresses": true,
+    "declared_frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "declared_m12c_feature_block_6": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "declared_m25r2_temporal_4": [
+      "M25R2_T_LINKED_FIELDS_UNAVAILABLE",
+      "M25R2_T_END_DATES_UNAVAILABLE",
+      "M25R2_T_PRIORMED_UNAVAILABLE",
+      "M25R2_T_CLASS_SETTING_COMPLETION_UNAVAILABLE"
+    ],
+    "declared_schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "paired_invariant_scenarios_reported_separately_note": "A globally unique-effective scenario (e.g., S03_input_ablation affects historical REF_K03 through its accepted M7 encoded ablation) may be prediction-invariant for both members of another pair; matched per-scenario deltas are reported separately and zero paired deltas are not counted as independent support.",
+    "predeclared_duplicates": [
+      {
+        "member": "SCHED_COMPLETE_QOL_DROPOUT",
+        "representative": "S05b_qol_absent"
+      }
+    ],
+    "predeclared_structural_no_ops": [
+      "S01",
+      "S04",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT"
+    ],
+    "pseudo_domains": "existing eligible M8C registry pseudo-domains evaluated descriptively only; never claimed as hidden trial",
+    "robustness_scenarios_are_registry_proxies_only": true,
+    "training_preprocessing_hazard_models_k05_reference_models_training_reference_hazards_ecdf_weights_outcomes_frozen": true,
+    "unique_effective_all_25": [
+      "S02_75pct",
+      "S02_50pct",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "M25R2_T_LINKED_FIELDS_UNAVAILABLE",
+      "M25R2_T_END_DATES_UNAVAILABLE",
+      "M25R2_T_PRIORMED_UNAVAILABLE",
+      "M25R2_T_CLASS_SETTING_COMPLETION_UNAVAILABLE"
+    ],
+    "unique_effective_frozen_11": [
+      "S02_75pct",
+      "S02_50pct",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "unique_effective_m12c_4": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "unique_effective_schedule_6": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP"
+    ],
+    "unique_effective_temporal_4": [
+      "M25R2_T_LINKED_FIELDS_UNAVAILABLE",
+      "M25R2_T_END_DATES_UNAVAILABLE",
+      "M25R2_T_PRIORMED_UNAVAILABLE",
+      "M25R2_T_CLASS_SETTING_COMPLETION_UNAVAILABLE"
+    ],
+    "validation_features_only_recomputed": true
+  },
+  "schema_version": "m26-time-dependent-pairwise-survival-config-v1",
+  "starting_checkpoint": "ec5b2596071b699ce3a86db07d6f7ed0c6e04f90",
+  "stop_conditions": {
+    "M26_BLOCKED_GOVERNANCE_CONFLICT": "binding requirement conflict, feature-axis unavailability/semantic incompatibility, or unauthorized scope requirement discovered before performance evaluation",
+    "M26_INSUFFICIENT_INTERVAL_SUPPORT": "fewer than 20 observed progression events in any fitted interval of any outer-training fold",
+    "M26_NUMERICAL_OR_INTEGRITY_FAILURE": "any mandatory numerical/isolation/identity/numerical verification failure, PH ordering discrepancy deemed material, checkpoint tamper, protected evidence or privacy violation, or incomplete/invalid folds",
+    "M26_PARTIAL_RESOURCE_LIMIT": "campaign exceeds 3600 s or memory limit before completion, or runtime failure prevents all 15 folds",
+    "no_automatic_mitigation_or_threshold_change": true
+  },
+  "time_origin": {
+    "definition": "tau_i = PROGRESSDAY_i - 99",
+    "delta_i": "PROGRESS_i in {0,1}; right-censored exposure ends at observed tau_i; never recode censoring or death as progression",
+    "equivalent_year_units_note": "Using days for exposure and per-day hazard is mathematically equivalent to scaling exposure by 365.25 and reporting hazards per year; baseline intercept shifts by log(365.25) while beta and gamma are invariant. Days are used consistently everywhere.",
+    "hazard_rate_units": "events_per_day",
+    "progress_required_greater_than_days": 99.0,
+    "units": "days"
+  },
+  "time_partition": {
+    "event_rule": "event_ik = 1 iff delta_i = 1 and lower_k < tau_i <= upper_k (for I3: tau_i > 631); boundary events assigned once",
+    "exposure_rule": "exposure_ik = max(0, min(tau_i, upper_k) - lower_k); for open-ended I3 use actual observed training follow-up max(0, tau_i - 631)",
+    "fixed": true,
+    "intervals": [
+      {
+        "id": "I1",
+        "lower": 0.0,
+        "original_days": "(99, 365]",
+        "upper": 266.0,
+        "upper_inclusive": true,
+        "width_days": 266.0
+      },
+      {
+        "id": "I2",
+        "lower": 266.0,
+        "original_days": "(365, 730]",
+        "upper": 631.0,
+        "upper_inclusive": true,
+        "width_days": 365.0
+      },
+      {
+        "id": "I3",
+        "lower": 631.0,
+        "original_days": "(730, infinity)",
+        "upper": null,
+        "upper_inclusive": false,
+        "width_days": null
+      }
+    ],
+    "no_fabricated_post_censoring_exposure": true,
+    "original_day_boundaries": [
+      99.0,
+      365.0,
+      730.0
+    ],
+    "residual_day_boundaries": [
+      266.0,
+      631.0
+    ]
+  },
+  "validation_protocol": {
+    "all_15_folds_reported": true,
+    "continue_all_folds_if_probe_passes": true,
+    "first_outer_fold_as_resource_and_correctness_probe": true,
+    "folds": 15,
+    "no_pooled_global_oof_c_index": true,
+    "no_preliminary_five_fold_selection": true,
+    "outer_folds_per_repeat": 5,
+    "paired_deltas_vs": [
+      "REF_K05_P3",
+      "REF_K03"
+    ],
+    "primary_metric": "accepted M3 registry mean over repeats of per-repeat mean outer-validation-fold lifelines Harrell C-index using PROGRESSDAY, -prediction, PROGRESS",
+    "repaired_diagnostics_per_comparison": [
+      "full_primary_c_index",
+      "per_repeat_means",
+      "all_15_fold_values",
+      "paired_deltas",
+      "fold_wins_losses_ties",
+      "comparable_pair_counts",
+      "recovered_equivalent_pairs",
+      "lost_equivalent_pairs",
+      "net_concordance_change",
+      "pair_ranking_disagreement",
+      "spearman_rank_correlation",
+      "kendall_tau_b",
+      "disagreement_pair_concordance",
+      "prediction_tie_fraction",
+      "normalization_induced_tie_fraction"
+    ],
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "repeated_folds_not_independent": true,
+    "required_comparisons": {
+      "every_experimental_candidate_vs": [
+        "REF_K05_P3",
+        "REF_K03"
+      ],
+      "ph_ordering_identity": [
+        "M26_PH_RISK",
+        "M26_PH_PAIR"
+      ],
+      "primary_mechanistic": [
+        [
+          "M26_TV_PAIR_FINITE",
+          "M26_TV_RMST"
+        ]
+      ],
+      "secondary_mechanistic": [
+        [
+          "M26_TV_PAIR",
+          "M26_PH_PAIR"
+        ],
+        [
+          "M26_TV_PAIR",
+          "M26_TV_PAIR_FINITE"
+        ],
+        [
+          "M26_ENS_TV_PAIR",
+          "M26_ENS_PH_PAIR"
+        ],
+        [
+          "M26_ENS_TV_PAIR_FINITE",
+          "M26_ENS_TV_RMST"
+        ]
+      ]
+    },
+    "secondary_sensitivity_metric": "comparable-pair-count weighted within-fold registry C-index"
+  }
+}

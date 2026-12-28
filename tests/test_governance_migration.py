@@ -208,15 +208,18 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "AGENTS.md", "README.md",
         "docs/GOVERNANCE.md", "docs/PROJECT_MAP.md",
         "docs/STATUS.md", "docs/ARCHITECTURE.md", "docs/DECISIONS.md",
-        "docs/ROADMAP.md", "docs/VALIDATION.md",
+        "docs/ROADMAP.md", "docs/VALIDATION.md", "docs/EXPERIMENTS.md",
         "configs/notebook_release_registry.json",
         "configs/m25r_3_historical_migration.json",
         "scripts/verify_project_governance.py",
+        "configs/m26_time_dependent_pairwise_survival.json",
+        "scripts/run_m26_campaign.py",
     }
     allowed_prefixes = (
         "docs/governance/", "src/novartis_pfs/governance/", "tests/test_governance_",
         "tests/test_notebook_release_registry.py", "tests/test_historical_inventory_compatibility.py",
         "reports/m25r_3_", "reports/M25R_3_",
+        "src/novartis_pfs/m26/", "tests/test_m26_", "reports/m26_", "reports/M26_",
     )
     unauthorized = []
     for rel in changed:

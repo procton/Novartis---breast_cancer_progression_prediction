@@ -1,0 +1,383 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "check_count": 28,
+  "checks": {
+    "01_exact_interval_exposure_accounting": {
+      "event_sum_match": true,
+      "events_manual_match": true,
+      "exposure_sum_error": 0.0,
+      "max_abs_error": 0.0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "02_event_assignment_boundaries": {
+      "assignment_unique": true,
+      "boundary_266_event_interval": "I1",
+      "boundary_631_event_interval": "I2",
+      "max_abs_exposure_error": 0.0,
+      "passed": true
+    },
+    "03_right_censoring_contribution": {
+      "censored_events": [
+        0,
+        0,
+        0
+      ],
+      "censored_exposure_total": 500.0,
+      "event_minus_censored_objective_gap": 2.3333333333333335,
+      "expected_event_vs_censored_gap": 2.3333333333333335,
+      "insufficient_support_detected": true,
+      "no_post_censor_exposure": true,
+      "passed": true
+    },
+    "04_analytical_gradient_finite_difference": {
+      "max_scale_aware_error": 6.724046874850842e-10,
+      "passed": true,
+      "records": {
+        "PH": {
+          "finite_difference_step": "1e-6 * max(1, |theta_j|), central difference",
+          "max_abs_error": 6.724046874850842e-10,
+          "max_scale_aware_error": 6.724046874850842e-10,
+          "mean_scale_aware_error": 2.1304931876226744e-10,
+          "n_parameters": 7,
+          "objective": 4.9964904346845875,
+          "passed": true,
+          "tolerance": 1e-06
+        },
+        "TV": {
+          "finite_difference_step": "1e-6 * max(1, |theta_j|), central difference",
+          "max_abs_error": 4.456523761131592e-10,
+          "max_scale_aware_error": 4.456523761131592e-10,
+          "mean_scale_aware_error": 1.8625987147837607e-10,
+          "n_parameters": 11,
+          "objective": 4.998448528098048,
+          "passed": true,
+          "tolerance": 1e-06
+        }
+      },
+      "tolerance": 1e-06
+    },
+    "05_convexity_and_identifiability": {
+      "convexity_midpoint_gap": -0.00019922475965028497,
+      "convexity_tolerance": 1e-10,
+      "fitted_gradient_max_abs": 5.686000425705884e-09,
+      "fitted_hessian_condition_number": 10.395276418731127,
+      "fitted_hessian_dimension": 11,
+      "fitted_hessian_rank": 11,
+      "fitted_objective": 4.742993465686768,
+      "numerical_hessian_max_eigenvalue": 0.6648702478235181,
+      "numerical_hessian_min_eigenvalue": 0.035479719318489485,
+      "passed": true
+    },
+    "06_zero_sum_interaction_parameterization": {
+      "basis": {
+        "basis": [
+          [
+            0.7071067811865475,
+            0.4082482904638631
+          ],
+          [
+            -0.7071067811865475,
+            0.4082482904638631
+          ],
+          [
+            0.0,
+            -0.8164965809277261
+          ]
+        ],
+        "orthonormality_max_abs_error": 2.220446049250313e-16,
+        "passed": true,
+        "rank": 2,
+        "zero_sum_column_max_abs": 0.0
+      },
+      "example_gamma_zero_sum_max_abs": 2.7755575615628914e-17,
+      "fitted_gamma_zero_sum_max_abs": 3.469446951953614e-18,
+      "gamma_frobenius_squared_minus_theta_squared": -1.1102230246251565e-16,
+      "passed": true
+    },
+    "07_constant_hazard_recovery": {
+      "equal_rate_baseline_intercept_spread": 0.0,
+      "equal_rate_recovery_error": 2.710505431213761e-19,
+      "event_support": {
+        "exposure_days_total_per_interval": [
+          8980.0,
+          8300.0,
+          2000.0
+        ],
+        "failed_intervals": [
+          1,
+          2,
+          3
+        ],
+        "minimum_events_per_interval": 20,
+        "observed_events_per_interval": [
+          10,
+          10,
+          10
+        ],
+        "supported": false,
+        "zero_exposure_route_l_i": {
+          "I1": true,
+          "I2": true,
+          "I3": true
+        }
+      },
+      "expected_alpha": [
+        -6.8001700683022,
+        -6.721425700790643,
+        -5.298317366548036
+      ],
+      "fitted_alpha": [
+        -6.8001700683022,
+        -6.721425700790643,
+        -5.298317366548036
+      ],
+      "fitted_hazard_constant_range_within_patient": 0.0,
+      "max_alpha_abs_error": 0.0,
+      "max_beta_abs": 0.0,
+      "max_gamma_abs": 0.0,
+      "passed": true
+    },
+    "08_ph_analytic_identity": {
+      "max_abs_general_vs_tanh": 3.3306690738754696e-16,
+      "max_abs_tanh_vs_ratio": 2.220446049250313e-16,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "09_pairwise_antisymmetry": {
+      "max_abs_antisymmetry_error": 0.0,
+      "passed": true,
+      "self_set_antisymmetry_error": 0.0,
+      "tolerance": 1e-10
+    },
+    "10_self_comparison_zero": {
+      "max_abs_self_diagonal": 0.0,
+      "passed": true,
+      "tolerance": 1e-15
+    },
+    "11_pairwise_score_within_unit_interval": {
+      "max_abs_value": 1.0,
+      "passed": true,
+      "tolerance": 1e-12
+    },
+    "12_survival_at_time_zero_equals_one": {
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    "13_survival_nonincreasing_finite": {
+      "finite": true,
+      "max_positive_increment": 0.0,
+      "nonincreasing": true,
+      "passed": true,
+      "within_unit_interval": true
+    },
+    "14_exact_rmst_vs_quadrature": {
+      "max_abs_error_vs_closed_form": 0.0,
+      "max_abs_error_vs_quad": 0.0,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "15_exact_pair_functional_vs_quadrature": {
+      "max_abs_error_finite_vs_quad": 1.1102230246251565e-16,
+      "max_abs_error_infinite_vs_quad": 1.1102230246251565e-16,
+      "max_abs_error_vs_scalar_closed_form": 1.1102230246251565e-16,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "16_infinite_tail_analytic_verification": {
+      "max_abs_tail_closure_error": 5.551115123125783e-17,
+      "max_abs_tail_formula_error": 5.551115123125783e-17,
+      "passed": true,
+      "tolerance": 1e-10
+    },
+    "17_finite_horizon_unresolved_mass": {
+      "max_abs_tail_probability_quadrature_error": 1.1102230246251565e-16,
+      "max_abs_unresolved_mass_formula_error": 0.0,
+      "no_conditional_renormalization": true,
+      "passed": true,
+      "tolerance": 1e-12,
+      "unresolved_mean_mass": 0.23236050515463505
+    },
+    "18_crossing_hazard_synthetic_examples": {
+      "crossing_residual_day": 897.0,
+      "crossing_survival_error": 0.0,
+      "hazard_order_change_count": 2,
+      "negative_rmst_i": -269.25621542218363,
+      "negative_rmst_j": -467.9405245869523,
+      "pair_D_i_j": 0.3648412612832132,
+      "passed": true,
+      "rmst_difference_j_minus_i": -198.68430916476865
+    },
+    "19_non_crossing_proportional_hazard_examples": {
+      "analytic_tanh": 0.3333333333333333,
+      "max_abs_identity_error": 5.551115123125783e-17,
+      "pair_D_high_vs_low": 0.33333333333333337,
+      "passed": true,
+      "rmst_high_hazard": 388.0865624490608,
+      "rmst_low_hazard": 488.49200704222613
+    },
+    "20_extreme_numerically_valid_hazards": {
+      "antisymmetry_max_abs": 0.0,
+      "bounds_ok": true,
+      "passed": true,
+      "rmst_finite": true,
+      "scalar_closed_form_max_abs": 1.1102230246251565e-16,
+      "scale_aware_tolerance": "1e-9 absolute for scalar closure across hazards 0 to 1e3; regular-range tolerance 1e-10",
+      "survival_finite": true
+    },
+    "21_row_order_invariance": {
+      "fit_max_parameter_diff": 7.632783294297951e-17,
+      "fit_objective_diff": 0.0,
+      "passed": true,
+      "reference_order_score_diff": 1.1102230246251565e-16,
+      "tolerance_fit": 1e-07,
+      "tolerance_reference": 1e-12
+    },
+    "22_batch_composition_invariance": {
+      "ecdf_query_subset_max_abs_diff": 0.0,
+      "pairwise_query_subset_max_abs_diff": 0.0,
+      "passed": true,
+      "tolerance": 1e-14
+    },
+    "23_synthetic_patient_id_relabeling_invariance": {
+      "concordance_row_permutation_abs_diff": 0.0,
+      "passed": true,
+      "prediction_map_relabel_max_abs_diff": 0.0
+    },
+    "24_training_reference_isolation": {
+      "passed": true,
+      "reference_hazards_fingerprint_stable_under_validation_mutation": true,
+      "training_outcome_mutation_changes_reference": true,
+      "validation_query_scores_changed_only_via_query_features": true
+    },
+    "25_held_out_outcome_mutation_invariance": {
+      "held_out_predictions_bit_unchanged": true,
+      "held_out_score_uses_no_outcome_arguments": true,
+      "mutated_outcome_fold_c_index": 0.4375,
+      "original_fold_c_index": 0.6666666666666666,
+      "passed": true
+    },
+    "26_frozen_preprocessing_reference_reuse_under_stress": {
+      "ecdf_reference_fingerprint_unchanged": true,
+      "no_retraining": true,
+      "passed": true,
+      "preprocessing_description_unchanged": true,
+      "reference_hazard_fingerprint_unchanged": true,
+      "stressed_query_scores_finite": true
+    },
+    "27_official_metric_direction_tie_conventions": {
+      "censor_before_event_excluded": true,
+      "direction_check_comparable_pairs": 9,
+      "event_censor_equal_time_comparable": true,
+      "event_event_equal_time_excluded": true,
+      "higher_score_earlier_event_direction": true,
+      "mixed_comparable_pairs": 4,
+      "mixed_expected_comparable_pairs": 4,
+      "passed": true,
+      "simple_comparable_pairs": 2,
+      "tied_prediction_credit_half": true
+    },
+    "28_deterministic_rerun_and_checkpoint_validation": {
+      "checkpoint_roundtrip_ok": true,
+      "passed": true,
+      "rerun_objective_abs_diff": 0.0,
+      "rerun_parameter_max_abs_diff": 0.0,
+      "tamper_rejected": true
+    }
+  },
+  "date": "2026-12-28",
+  "extra_diagnostics": {
+    "monte_carlo_pair_probability": {
+      "abs_error": 0.0016502583169858143,
+      "abs_error_in_standard_errors": 0.7537476138890745,
+      "analytic_D": 0.20158974168301422,
+      "empirical_D": 0.20324000000000003,
+      "monte_carlo_standard_error": 0.0021894043663648333,
+      "n_draws": 200000,
+      "note": "Monte Carlo is an additional independent diagnostic only; analytic exact checks above are authoritative."
+    },
+    "permuted_time_interaction_negative_control": {
+      "fitted_gamma_permuted": [
+        [
+          0.012946846692397906,
+          -0.001260831056515074
+        ],
+        [
+          0.007205303647390454,
+          -0.015733618668253405
+        ],
+        [
+          -0.02015215033978836,
+          0.01699444972476848
+        ]
+      ],
+      "fitted_gamma_unpermuted": [
+        [
+          0.33967939873596564,
+          -0.14645001088312454
+        ],
+        [
+          -0.13096034861377048,
+          0.2820435811607449
+        ],
+        [
+          -0.20871905012219513,
+          -0.13559357027762034
+        ]
+      ],
+      "gamma_l2_norm_permuted": 0.034111496244576454,
+      "gamma_l2_norm_unpermuted": 0.5435790212847216,
+      "n": 900,
+      "note": "Fixed-seed independently permuted time-interaction covariates; synthetic fixture only; no tuning.",
+      "permuted_interaction_eliminated": true,
+      "ratio_unpermuted_over_permuted": 15.935361421478184,
+      "seed": 26001,
+      "support": {
+        "exposure_days_total_per_interval": [
+          181797.23800860948,
+          150062.40205303853,
+          233679.99446435904
+        ],
+        "failed_intervals": [],
+        "minimum_events_per_interval": 20,
+        "observed_events_per_interval": [
+          365,
+          219,
+          316
+        ],
+        "supported": true,
+        "zero_exposure_route_l_i": {
+          "I1": true,
+          "I2": true,
+          "I3": true
+        }
+      },
+      "true_gamma": [
+        [
+          0.9,
+          -0.35
+        ],
+        [
+          -0.45,
+          0.7
+        ],
+        [
+          -0.45,
+          -0.35
+        ]
+      ],
+      "used_for_hyperparameter_optimization": false
+    }
+  },
+  "failed_checks": [],
+  "milestone": "M26",
+  "schema_version": "m26-numerical-verification-v1",
+  "synthetic_only": true,
+  "tolerances": {
+    "extreme_case_scale_aware_absolute": 1e-09,
+    "gradient_scale_aware_target": 1e-06,
+    "regular_case_absolute_target": 1e-10
+  },
+  "wall_seconds": 0.07877170003484935
+}

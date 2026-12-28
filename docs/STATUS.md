@@ -1,26 +1,29 @@
-# Current project state (M25R.3) — current status summary
+# Current project state (M26) — current status summary
 
-**Governance-Version:** `m25r3-1` | **Engineering milestone:** M25R.3 (governance refactoring and regression recovery; local completion report in `reports/M25R_3_governance_and_regression_recovery.md`).
+**Governance-Version:** `m25r3-1` | **Latest engineering milestone:** M25R.3 governance refactoring and regression recovery | **Latest scientific milestone:** M26 — Time-Dependent Integrated Pairwise Survival Ranking (completed locally; principal status **`M26_NEGATIVE_OR_INCONCLUSIVE_RESULT`**; awaiting Architect review).
 
 | Item | Current authoritative state |
 |---|---|
 | Latest accepted scientific milestone | **M25R.2 — K05 PriorMED temporal eligibility and provenance sensitivity** (`M25R_2_TEMPORAL_CONTRACT_VERIFIED`, accepted starting checkpoint `12961eab33c3e03a5dece59d91950e1f9dab9ade`) |
+| Latest completed scientific research milestone | **M26 — Time-Dependent Integrated Pairwise Survival Ranking** (complete locally from starting checkpoint `ec5b2596071b699ce3a86db07d6f7ed0c6e04f90`; principal status **`M26_NEGATIVE_OR_INCONCLUSIVE_RESULT`**; config SHA-256 `245b94a2a69a4fa5017cf3d090fd8c6663e35ebda4dbfe437ade9286e946f991`; experiment fingerprint `9f176253bdc4dbb497e2c4d937abdd9e6c25935f903658bc8f90829ed6f368ba`; awaiting review) |
 | Latest engineering milestone | **M25R.3** governance/instruction architecture, live release registry, versioned historical migration and M17A regression recovery (engineering-only, no scientific change) |
 | Active development population | Frozen M3 registry development partition: **974 patients (515 events, 459 censored)**, frozen repeated **15-fold** evaluation (5 folds × seeds 2027/2028/2029) |
 | Confirmation status | 172-patient confirmation partition **consumed once in M9.4B**; no further independent confirmation access or rescoring authorized; private artifacts verified hash-only |
-| Reference architectures | **K03** historical clean primary `0.649927529242` / immutable scientific reference; **K04.1a** immutable accepted full-data deployment reference (complete 1,146 registry training population 606 events/540 censored) |
+| Reference architectures | **K03** historical clean primary `0.649927529242` / immutable scientific reference; **K04.1a** immutable accepted full-data deployment reference (complete 1,146 registry training population 606 events/540 censored); **REF_K05_P3** primary M26 comparator clean primary `0.652184005916` |
 | Latest experimental calibration | **K05** `V4_N07` development clean primary `0.652473955657` (N08 historical context `0.652279371390`); Owner-reported public leaderboard `0.70` is supplementary external evidence only; K05 is current experimental calibration, **not automatically promoted** |
-| M25R.2 outcomes | P0 `0.652473955657`, P1 `0.652473955657` (exact-parity mandatory defensive guard), P2 `0.652239190734` (preferred conservative policy subject to timing provenance), P3 `0.652184005916` (complete exclusion alternative); P2/P3 conditionally non-inferior only; no automatic deployment or retrospective K05 change |
+| M25R.2 outcomes | P0 `0.652473955657`, P1 `0.652473955657`, P2 `0.652239190734`, P3 `0.652184005916`; P2/P3 conditionally non-inferior only; no automatic deployment or retrospective K05 change |
+| M26 outcomes | Locked 11-row panel all 15 folds; REF_K03/REF_K05_P3 exact reconstruction PASS; 28/28 synthetic numerical checks PASS; interval support PASS (min events I1/I2/I3 = 133/126/150); standalone M26 PH/TV scores `0.6278–0.6282`; primary candidate `M26_ENS_TV_PAIR` clean `0.649974906060` vs REF_K05_P3 `-0.002209099856` (bootstrap 95% CI `[-0.004915828084,+0.000708646139]`, 2000/2000 valid); Route A/B failed; finite-horizon pair vs RMST `-0.000256736841` and TV pair vs PH pair `-0.000048632064`, mechanistic thresholds failed; PH identity max error `9.16e-16`; declared 30 / unique-effective 23 scenarios (actual classification; locked route frozen/schedule sets match); no promotion |
 | Principal scientific uncertainty | **Registry-to-trial transportability**; only registry outcomes exist locally; combined/trial performance cannot be identified locally |
 | Current CPU-only policy | Current Owner authorization is CPU-only; no GPU/CUDA/Torch/TensorFlow, dependency installation, external data acquisition, hidden-test/confirmation access, full-data research refit, notebook generation/execution or Kaggle submission |
-| Current regression status | Baseline before M25R.3: 891 passed, 2 failed (M17A hardcoded notebook allowlist vs K05 release path), 0 skipped. Final M25R.3 local suite: **908 passed, 0 failed, 0 skipped**; both M17A regressions resolved; dedicated governance verification PASS. Evidence: `reports/m25r_3_baseline_regression.json`, `reports/m25r_3_final_regression.json`, `reports/M25R_3_governance_and_regression_recovery.md` |
-| Next proposed milestone | **M26 — Time-Dependent Integrated Pairwise Survival Ranking** (proposed only; **not executed**, requires separate Owner authorization after Architect review) |
-| Authorization status | M25R.2 accepted; M25R.3 engineering scope authorized; **no M26, scientific campaign, notebook/Kaggle execution or submission authorized** |
+| Current regression status | M25R.3 final local suite: **908 passed, 0 failed, 0 skipped**. Post-M26 final local suite: **926 passed, 0 failed, 0 skipped** in 343.25 s (CPU-only; max RSS 432,688 KiB); dedicated governance verification PASS (`verify_project_governance.py --json`); M26 protected-evidence report PASS |
+| Next proposed milestone | None authorized; M26 complete locally and awaiting independent Architect review and Owner authorization; no M27 advancement, candidate-panel expansion or automatic promotion |
+| Authorization status | M25R.2 and M25R.3 accepted; M26 bounded CPU-only research campaign executed locally under explicit Owner authorization; **no M27, production release, notebook/Kaggle execution or submission authorized** |
 
 Current authoritative documents: compact contract `AGENTS.md`; detailed governance
 `docs/GOVERNANCE.md`; navigation/reading paths `docs/PROJECT_MAP.md`; live notebook
 inventory `configs/notebook_release_registry.json`; historical instructions archive
-`docs/governance/archive/AGENTS_pre_M25R_3.md` (not active). Historical entries below are
+`docs/governance/archive/AGENTS_pre_M25R_3.md` (not active). M26 report:
+`reports/M26_time_dependent_integrated_pairwise_ranking.md`. Historical entries below are
 preserved unchanged for provenance.
 
 ---
