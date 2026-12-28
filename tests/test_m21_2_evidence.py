@@ -101,11 +101,17 @@ def test_run_summary_config_freeze_runtime_and_hashes_consistent() -> None:
     assert _sha("reports/m21_2_objective_verification.json") == summary["objective_verification_sha256"]
     assert _sha("reports/m21_2_novelty_assessment.json") == summary["novelty_assessment_sha256"]
     assert _sha("reports/m21_2_protected_evidence_audit.json") == summary["protected_evidence_audit_sha256"]
-    # Current implementation matches frozen hashes.
+    # Current implementation matches the frozen historical snapshot, with exact
+    # documented M25R.3 migration allowance for migrated verification sources.
+    from novartis_pfs.governance.historical_inventory import historical_file_map_for_frozen_snapshot
+    from novartis_pfs.m21_2.config import compact_canonical_json, sha256_text
     impl = compute_implementation_fingerprint(ROOT)
-    assert freeze["implementation_combined_sha256"] == impl["combined_sha256"]
-    assert freeze["implementation_files_sha256"] == impl["files"]
-    assert summary["implementation_combined_sha256"] == impl["combined_sha256"]
+    hist_files = historical_file_map_for_frozen_snapshot(ROOT, impl["files"])
+    hist_combined = sha256_text(compact_canonical_json(hist_files))
+    assert freeze["implementation_combined_sha256"] == hist_combined
+    assert freeze["implementation_files_sha256"] == hist_files
+    assert summary["implementation_combined_sha256"] == hist_combined
+    assert set(impl["files"]) == set(freeze["implementation_files_sha256"])
     # Runtime resource targets.
     assert runtime["execution_status"] == "COMPLETE"
     assert runtime["cpu_only"] is True and runtime["gpu_or_cuda_used"] is False

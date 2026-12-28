@@ -6,6 +6,11 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
 from novartis_pfs.m21.protected import verify_protected_evidence as verify_m21_historical
 
 from .config import REPORT_DATE, sha256_file
@@ -50,10 +55,13 @@ def verify_protected_evidence(
     if not m21_audit_path.is_file() or sha256_file(m21_audit_path) != pe["m21_protected_evidence_audit_sha256"]:
         raise M21_1ProtectedEvidenceError("M21 protected audit report missing or hash mismatch")
     m21_files = dict(pe["m21_experimental_files_sha256"])
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
     mismatches = []
     for rel, expected in m21_files.items():
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             mismatches.append(rel)
     if mismatches:
         raise M21_1ProtectedEvidenceError(

@@ -6,6 +6,12 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
+
 from .config import REPORT_DATE, sha256_file
 
 ALLOWED_M21_DOCUMENTATION_PATHS = {
@@ -31,10 +37,13 @@ def verify_protected_evidence(repo_root: str | Path, config: Mapping[str, Any]) 
     m19_cfg = json.loads(m19_cfg_path.read_text(encoding="utf-8"))
     integ = m19_cfg["integrity_requirements"]
     tracked = dict(integ["preserved_tracked_files_sha256"])
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
     mismatches = []
     for rel, expected in tracked.items():
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             mismatches.append(rel)
     if mismatches:
         raise M21ProtectedEvidenceError(f"M19 protected tracked evidence mismatch count={len(mismatches)} first={mismatches[:5]}")
@@ -75,8 +84,7 @@ def verify_protected_evidence(repo_root: str | Path, config: Mapping[str, Any]) 
         if rel in ALLOWED_M21_DOCUMENTATION_PATHS:
             m19r_excluded.append(rel)
             continue
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             m19r_mismatch.append(rel)
         m19r_checked += 1
     if m19r_mismatch:
@@ -86,8 +94,7 @@ def verify_protected_evidence(repo_root: str | Path, config: Mapping[str, Any]) 
     m20_files = dict(pe["m20_files_sha256"])
     m20_mismatch = []
     for rel, expected in m20_files.items():
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             m20_mismatch.append(rel)
     if m20_mismatch:
         raise M21ProtectedEvidenceError(f"M20 scientific artifact mismatch count={len(m20_mismatch)} first={m20_mismatch[:5]}")

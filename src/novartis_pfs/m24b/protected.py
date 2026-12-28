@@ -7,6 +7,13 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+    sha256_bytes,
+)
+
 from .config import M24B_STARTING_CHECKPOINT, sha256_file
 
 ALLOWED_CURRENT_DOC_UPDATES = frozenset({
@@ -30,6 +37,20 @@ def _git_blob_sha1(path: Path) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+def _migration_entries(root: Path) -> dict[str, Any]:
+    try:
+        return {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        return {}
+
+
+def _git_show_bytes(root: Path, rev: str, rel: str) -> bytes:
+    return subprocess.run(
+        ["git", "show", f"{rev}:{rel}"],
+        cwd=root, capture_output=True, check=True,
+    ).stdout
+
+
 def run_protected_audit(root: Path, cfg: dict[str, Any]) -> dict[str, Any]:
     ls = subprocess.run(
         ["git", "ls-tree", "-r", M24B_STARTING_CHECKPOINT],
@@ -37,7 +58,9 @@ def run_protected_audit(root: Path, cfg: dict[str, Any]) -> dict[str, Any]:
     ).stdout.splitlines()
     total = 0
     changed = []
+    migration_authorized_changes = []
     missing = []
+    entries = _migration_entries(root)
     for line in ls:
         meta, rel = line.split("\t", 1)
         parts = meta.split()
@@ -51,7 +74,11 @@ def run_protected_audit(root: Path, cfg: dict[str, Any]) -> dict[str, Any]:
             missing.append(rel)
             continue
         if _git_blob_sha1(p) != parts[2]:
-            changed.append(rel)
+            old_sha = sha256_bytes(_git_show_bytes(root, M24B_STARTING_CHECKPOINT, rel))
+            if historical_file_matches(root, rel, old_sha, entries=entries):
+                migration_authorized_changes.append(rel)
+            else:
+                changed.append(rel)
     m3_checks = {}
     for rel, expected in EXPECTED_M3.items():
         p = root / rel
@@ -86,6 +113,7 @@ def run_protected_audit(root: Path, cfg: dict[str, Any]) -> dict[str, Any]:
         "protected_tracked_files_verified_unchanged_excluding_allowed_current_docs": int(total - len(ALLOWED_CURRENT_DOC_UPDATES)),
         "allowed_current_doc_updates": sorted(ALLOWED_CURRENT_DOC_UPDATES),
         "changed_protected_tracked_files": changed,
+        "authorized_historical_migration_changes": sorted(migration_authorized_changes),
         "missing_protected_tracked_files": missing,
         "raw_csv_count": len(raw_files),
         "raw_csv_sha256": raw_hashes,

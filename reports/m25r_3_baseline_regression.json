@@ -1,0 +1,55 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "baseline_matches_expected": true,
+  "command": ".venv/bin/python -m pytest -q --disable-warnings (under /usr/bin/time -v)",
+  "date": "2026-12-28",
+  "environment": {
+    "cpu_only": true,
+    "gpu_or_cuda_used": false,
+    "kaggle_install_dependencies": [],
+    "new_dependencies_installed": false
+  },
+  "expected_baseline": {
+    "failed": 2,
+    "passed": 891,
+    "skipped": 0
+  },
+  "failed_tests": [
+    "tests/test_m17a_config_support.py::test_m17a_protected_evidence_and_helper_parsing",
+    "tests/test_m17a_evidence.py::test_m17a_deliverables_hashes_canonical_and_preservation"
+  ],
+  "gnu_time": {
+    "elapsed_wall": "5:55.54",
+    "exit_status": "1",
+    "involuntary_context_switches": "73988",
+    "max_rss_kib": "428392",
+    "percent_cpu": "151%",
+    "swaps": "0",
+    "system_seconds": "6.29",
+    "user_seconds": "531.39",
+    "voluntary_context_switches": "2837"
+  },
+  "milestone": "M25R.3",
+  "notes": "Baseline run executed before any M25R.3 repository modification; no confirmation or hidden-test outcomes accessed.",
+  "result": {
+    "errors": 0,
+    "exit_code": 1,
+    "failed": 2,
+    "passed": 891,
+    "pytest_elapsed_seconds": 355.04,
+    "skipped": 0,
+    "warnings": 2
+  },
+  "schema_version": "m25r-3-baseline-regression-v1",
+  "starting_checkpoint": "12961eab33c3e03a5dece59d91950e1f9dab9ade",
+  "verified_root_cause": {
+    "affected_tests": [
+      "tests/test_m17a_config_support.py::test_m17a_protected_evidence_and_helper_parsing",
+      "tests/test_m17a_evidence.py::test_m17a_deliverables_hashes_canonical_and_preservation"
+    ],
+    "classification": "HISTORICAL_SNAPSHOT_INVENTORY_CONFLATED_WITH_LIVE_RELEASE_INVENTORY",
+    "historical_manifest": "configs/m17a_targeted_cdk46_external_qualification.json preserves 701 tracked files; M19 config preserves 760 files including M17A runner/tests; downstream chains preserve those manifests.",
+    "mechanism": "src/novartis_pfs/m17a/runner.py verify_protected_evidence hardcodes historical allowed_notebooks set of 10 paths and rejects the later accepted tracked release notebook notebooks/releases/k05_enhanced_three_family_ensemble.ipynb as an unexpected notebook artifact.",
+    "scientific_evidence_invalidated": false
+  }
+}

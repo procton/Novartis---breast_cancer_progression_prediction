@@ -1,5 +1,22 @@
 # Architecture — local-first landmark survival ranking
 
+> **Current governance pointer (M25R.3, Governance-Version `m25r3-1`).** The historical
+> technical descriptions below remain authoritative for their recorded milestone scope and
+> scientific model architectures. Current operational authority is root [`AGENTS.md`](../AGENTS.md),
+> detailed [`docs/GOVERNANCE.md`](GOVERNANCE.md), navigation [`docs/PROJECT_MAP.md`](PROJECT_MAP.md)
+> and current state at the top of [`docs/STATUS.md`](STATUS.md). Where older operational
+> instructions conflict with current governance, accepted later ADRs (including ADR-057/058
+> native runtime, ADR-060 external confidentiality, ADR-085–ADR-093) or explicit Owner
+> authorization, the later authority controls. M25R.3 changes only governance/engineering
+> verification architecture (compact instructions, archive, release registry, versioned
+> historical inventory migration); it does not alter any accepted model architecture,
+> feature semantics, validation result or historical evidence.
+>
+> M12A/M12A.1/M12B/M12C, M19, K04.1/K04.1a and M25B.1 historical architecture entries remain
+> preserved below and in versioned reports; K03/K04.1a are immutable deployment references,
+> K05 is current experimental calibration, and `notebooks/releases/` is the governed release
+> directory (ADR-090).
+
 ## Local-First, GPU-Enabled Development (mandatory)
 
 Local CPU and memory constraints apply to local execution only. They must not prevent investigation of promising advanced architectures that can run on Kaggle GPUs.

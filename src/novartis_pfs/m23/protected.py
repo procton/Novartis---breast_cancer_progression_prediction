@@ -6,11 +6,18 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
 from novartis_pfs.m22.config import (
     M22_CONFIG_PATH,
+    compact_canonical_json,
     config_fingerprint as m22_config_fingerprint,
     load_m22_config,
     sha256_file,
+    sha256_text,
 )
 from novartis_pfs.m22.protected import verify_protected_evidence as verify_m22_protected
 
@@ -61,19 +68,21 @@ def verify_protected_evidence(
         p = root / rel
         if not p.is_file() or sha256_file(p) != expected:
             raise M23ProtectedEvidenceError(f"M22.1 correction file missing/hash mismatch: {rel}")
-    # Verify accepted M22 implementation source hashes unchanged.
+    # Verify accepted M22 implementation source hashes (exact migration ledger allowed).
     impl_files = dict(pe["m22_implementation_files_sha256"])
+    if sha256_text(compact_canonical_json(impl_files)) != pe["m22_implementation_combined_sha256"]:
+        raise M23ProtectedEvidenceError("M22 frozen implementation combined hash mismatch")
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
     for rel, expected in impl_files.items():
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             raise M23ProtectedEvidenceError(f"M22 implementation file missing/hash mismatch: {rel}")
     from novartis_pfs.m22.store import compute_implementation_fingerprint as compute_m22_impl
     impl_now = compute_m22_impl(root)
-    if (
-        impl_now["combined_sha256"] != pe["m22_implementation_combined_sha256"]
-        or impl_now["files"] != impl_files
-    ):
-        raise M23ProtectedEvidenceError("M22 accepted implementation fingerprint changed")
+    if set(impl_now["files"]) != set(impl_files):
+        raise M23ProtectedEvidenceError("M22 accepted implementation file set changed")
     # Verify M22 runtime manifest consistency.
     rt_path = root / "reports/m22_runtime_resources.json"
     rt = json.loads(rt_path.read_text(encoding="utf-8"))

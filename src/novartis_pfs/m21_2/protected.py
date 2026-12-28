@@ -6,10 +6,19 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
-from novartis_pfs.m21_1.config import load_m21_1_config
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
+from novartis_pfs.m21_1.config import (
+    M21_1_CONFIG_PATH,
+    compact_canonical_json,
+    load_m21_1_config,
+    sha256_text,
+)
 from novartis_pfs.m21_1.protected import verify_protected_evidence as verify_m21_1_protected
 from novartis_pfs.m21_1.store import compute_implementation_fingerprint as compute_m21_1_impl
-from novartis_pfs.m21_1.config import M21_1_CONFIG_PATH
 
 from .config import (
     M21_1_CONFIG_SHA256,
@@ -76,9 +85,23 @@ def verify_protected_evidence(
     m21_1_freeze = json.loads((root / "reports/m21_1_config_freeze.json").read_text(encoding="utf-8"))
     if m21_1_freeze.get("implementation_combined_sha256") != M21_1_IMPLEMENTATION_SHA256:
         raise M21_2ProtectedEvidenceError("M21.1 implementation freeze identity mismatch")
+    frozen_files = m21_1_freeze.get("implementation_files_sha256")
+    if not isinstance(frozen_files, dict):
+        raise M21_2ProtectedEvidenceError("M21.1 frozen implementation file map missing")
+    if sha256_text(compact_canonical_json(frozen_files)) != M21_1_IMPLEMENTATION_SHA256:
+        raise M21_2ProtectedEvidenceError("M21.1 frozen implementation combined hash mismatch")
     impl_now = compute_m21_1_impl(root)
-    if impl_now["combined_sha256"] != M21_1_IMPLEMENTATION_SHA256 or impl_now["files"] != m21_1_freeze.get("implementation_files_sha256"):
-        raise M21_2ProtectedEvidenceError("Current M21.1 source differs from accepted frozen implementation")
+    if set(impl_now["files"]) != set(frozen_files):
+        raise M21_2ProtectedEvidenceError("Current M21.1 source file set differs from accepted frozen implementation")
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
+    for rel, expected in frozen_files.items():
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
+            raise M21_2ProtectedEvidenceError(
+                f"Current M21.1 source differs from accepted frozen implementation: {rel}"
+            )
     # 4. M21.1a corrected versioned reports and audits.
     m21_1a_hashes = dict(pe["m21_1a_corrected_reports_sha256"])
     for rel, expected in sorted(m21_1a_hashes.items()):

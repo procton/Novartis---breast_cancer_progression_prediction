@@ -1,0 +1,240 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from novartis_pfs.governance.historical_inventory import (
+    HISTORICAL_MIGRATION_PATH,
+    MIGRATION_STARTING_CHECKPOINT,
+    HistoricalMigrationError,
+    historical_file_matches,
+    historical_manifest_matches,
+    load_migration_registry,
+    verify_migration_registry,
+)
+from novartis_pfs.governance.inventory import (
+    CLASSIFICATIONS,
+    TRACEABILITY_FIELDS,
+    build_governance_inventory,
+    build_protected_evidence_report,
+    build_startup_readiness_report,
+)
+from novartis_pfs.governance.instructions import (
+    ARCHIVE_PATH,
+    GOVERNANCE_VERSION,
+    evaluate_size_limits,
+    validate_agents_document,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _sha_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _git_show(rel: str) -> bytes:
+    return subprocess.run(
+        ["git", "-C", str(ROOT), "show", f"{MIGRATION_STARTING_CHECKPOINT}:{rel}"],
+        capture_output=True, check=True,
+    ).stdout
+
+
+def test_migration_ledger_exact_old_new_recovery_and_no_wildcards(tmp_path: Path) -> None:
+    payload = load_migration_registry(ROOT)
+    assert payload["schema_version"] == "m25r-3-historical-migration-v1"
+    assert payload["wildcard_acceptance"] is False
+    assert payload["starting_checkpoint"] == MIGRATION_STARTING_CHECKPOINT
+    entries = payload["entries"]
+    assert len(entries) == 22
+    verified = verify_migration_registry(ROOT)
+    assert verified["status"] == "PASS" and verified["all_checks_passed"] is True
+    assert verified["entry_count"] == 22
+    assert verified["counts_by_category"] == {
+        "AUTHORIZED_DOCUMENT_UPDATE": 3,
+        "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION": 14,
+        "AUTHORIZED_VERIFICATION_TEST_MIGRATION": 5,
+    }
+    seen: set[str] = set()
+    for entry in entries:
+        rel = entry["path"]
+        assert rel not in seen
+        seen.add(rel)
+        assert "*" not in rel and "?" not in rel and ".." not in rel
+        assert not rel.startswith(("data/", "notebooks/", "configs/", "reports/", "artifacts/"))
+        assert entry["old_sha256"] != entry["new_sha256"]
+        old_bytes = _git_show(rel)
+        assert _sha_bytes(old_bytes) == entry["old_sha256"]
+        current_bytes = (ROOT / rel).read_bytes()
+        assert _sha_bytes(current_bytes) == entry["new_sha256"]
+        assert entry["old_bytes_git_reference"] == f"{MIGRATION_STARTING_CHECKPOINT}:{rel}"
+        assert entry["rationale"].strip()
+    # Exact helper behavior: old bytes accepted only via exact entry; tampering/unknown rejected.
+    readme = next(e for e in entries if e["path"] == "README.md")
+    assert historical_file_matches(ROOT, "README.md", readme["old_sha256"]) is True
+    assert historical_file_matches(ROOT, "README.md", "0" * 64) is False
+    assert historical_file_matches(ROOT, "docs/STATUS.md", "0" * 64) is False
+    # No wildcard path or duplicate migration entries accepted.
+    bad = json.loads(json.dumps(payload))
+    bad["entries"].append(json.loads(json.dumps(bad["entries"][0])))
+    tmp = tmp_path / "bad_migration.json"
+    tmp.write_text(json.dumps(bad), encoding="utf-8")
+    with pytest.raises(HistoricalMigrationError):
+        load_migration_registry(ROOT, tmp)
+    # Old historical manifests remain byte-identical to starting checkpoint.
+    for rel in (
+        "configs/m17a_targeted_cdk46_external_qualification.json",
+        "configs/m19_asymmetric_residual_survival.json",
+        "configs/m21_anonymous_phenotype_learning.json",
+        "configs/m21_1_regularization_decomposition.json",
+        "configs/m21_2_explicit_complementarity.json",
+        "configs/m22_prevalence_aware_toxicity.json",
+        "configs/m23_score_normalization_integration.json",
+        "configs/m25r_2_temporal_integrity.json",
+    ):
+        assert (ROOT / rel).read_bytes() == _git_show(rel), rel
+
+
+def test_governance_inventory_complete_classified_and_destinations_exist() -> None:
+    inv = build_governance_inventory(ROOT)
+    assert inv["schema_version"] == "m25r-3-governance-inventory-v1"
+    assert inv["status"] == "PASS" and inv["all_checks_passed"] is True
+    assert inv["governance_version"] == GOVERNANCE_VERSION
+    entries = inv["entries"]
+    assert len(entries) >= 150
+    ids = [e["rule_id"] for e in entries]
+    assert len(ids) == len(set(ids))
+    assert list(TRACEABILITY_FIELDS) == [
+        "rule_id", "original_source_path", "source_section_or_line_range",
+        "source_fingerprint", "rule_summary", "classification",
+        "authoritative_destination", "current_applicability",
+        "superseding_decision", "verification_mechanism", "migration_status",
+    ]
+    empty_sha = hashlib.sha256(b"").hexdigest()
+    for e in entries:
+        assert set(e) == set(TRACEABILITY_FIELDS)
+        assert e["classification"] in CLASSIFICATIONS
+        assert re.fullmatch(r"[0-9a-f]{64}", e["source_fingerprint"])
+        assert e["source_fingerprint"] != empty_sha
+        assert e["rule_summary"] and e["authoritative_destination"]
+        assert e["current_applicability"] and e["verification_mechanism"] and e["migration_status"]
+        if e["classification"] == "SUPERSEDED":
+            assert e["superseding_decision"] and "None" != e["superseding_decision"]
+        if e["classification"] == "AMBIGUOUS_REQUIRES_REVIEW":
+            assert "escalat" in e["superseding_decision"].lower() or "review" in e["superseding_decision"].lower()
+    # All 23 compact operational sections mapped.
+    for n in range(1, 24):
+        assert any(e["rule_id"] == f"AGENTS-M25R3-S{n:02d}" for e in entries)
+    # Every ADR in docs/DECISIONS.md is represented (including active, historical and superseded).
+    dec_text = (ROOT / "docs/DECISIONS.md").read_text(encoding="utf-8")
+    decision_adrs = set(re.findall(r"^\|\s*(ADR-\d{3})\s*\|", dec_text, flags=re.M))
+    decision_adrs |= set(re.findall(r"^###\s+(ADR-\d{3})\s+—", dec_text, flags=re.M))
+    documented_adrs = {e["rule_id"] for e in entries if re.fullmatch(r"ADR-\d{3}", e["rule_id"])}
+    assert decision_adrs <= documented_adrs
+    # Active mandatory restrictions are accounted for by semantic review keywords in destinations.
+    for semantic_key in (
+        "Owner", "confirmation partition", "Day-99", "Harrell", "privacy",
+        "external", "CPU-only", "Kaggle Native Runtime First", "human-readable",
+        "release registry", "regression", "submit", "completion report",
+    ):
+        assert any(semantic_key.lower() in (e["rule_summary"] + " " + e["current_applicability"]).lower() for e in entries), semantic_key
+    assert inv["classification_counts"]["SUPERSEDED"] >= 4
+    assert inv["classification_counts"]["HISTORICAL_MILESTONE"] >= 20
+    assert inv["unresolved_policy_conflicts_between_binding_rules"] == []
+    assert inv["unresolved_external_documentation_ambiguities"] == ["AMBIGUITY-M25R-10", "AMBIGUITY-M25R-01"]
+    assert inv["all_active_rules_have_existing_destination"] is True
+    # Generated report and CSV traceability exist and match schema.
+    committed = json.loads((ROOT / "reports/m25r_3_governance_inventory.json").read_text(encoding="utf-8"))
+    assert committed["entry_count"] == inv["entry_count"]
+    assert committed["classification_counts"] == inv["classification_counts"]
+    csv_lines = (ROOT / "reports/m25r_3_governance_traceability.csv").read_text(encoding="utf-8").splitlines()
+    assert csv_lines[0] == ",".join(TRACEABILITY_FIELDS)
+    assert len(csv_lines) == inv["entry_count"] + 1
+
+
+def test_startup_readiness_answers_all_20_and_protected_evidence_clean() -> None:
+    startup = build_startup_readiness_report(ROOT)
+    assert startup["status"] == "PASS" and startup["all_checks_passed"] is True
+    assert startup["onboarding_questions_total"] == 20
+    assert startup["onboarding_questions_answered"] == 20
+    assert startup["all_20_questions_clear_consistent_and_traceable"] is True
+    assert startup["external_agent_startup_validation_claimed"] is False
+    assert startup["simulation_kind"] == "LOCAL_INSTRUCTION_BUDGET_AND_DOCUMENTATION_ONBOARDING_AUDIT"
+    assert len(startup["answers"]) == 20
+    for i, ans in enumerate(startup["answers"], start=1):
+        assert ans["question_number"] == i
+        assert ans["answered"] is True and ans["consistent_with_current_docs"] is True
+        assert ans["answer"].strip() and ans["traceable_sources"]
+    # Specific current scientific states are consistent across answers.
+    joined = " ".join(a["answer"] for a in startup["answers"])
+    for expected in (
+        "974 patients", "515 events", "459 censored", "172-patient confirmation", "M9.4B",
+        "0.649927529242", "0.652473955657", "0.652279371390", "CPU-only",
+        "Kaggle Native Runtime First Policy", "M26", "not authorized",
+        "notebook_release_registry.json", "P1", "P2", "P3",
+    ):
+        assert expected in joined, expected
+    prot = build_protected_evidence_report(ROOT)
+    assert prot["status"] == "PASS" and prot["all_checks_passed"] is True
+    assert prot["raw_csv_file_count"] == 19 and prot["raw_csv_files_verified"] == 19
+    assert prot["private_m9_4b_artifacts_verified_hash_only"] == 4
+    assert prot["private_artifact_contents_parsed"] is False
+    assert prot["third_party_notebook_unchanged"] is True
+    assert prot["repository_root_submission_csv_absent"] is True
+    assert prot["no_new_patient_identifiers_in_m25r_3_reports"] is True
+    assert all(v["match"] for v in prot["m3_scientific_definition_hashes"].values())
+    assert all(v["match"] for v in prot["key_notebook_config_evidence_hashes"].values())
+
+
+def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() -> None:
+    raw = load_migration_registry(ROOT)
+    migrated = {e["path"] for e in raw["entries"]}
+    baseline = MIGRATION_STARTING_CHECKPOINT
+    diff = subprocess.run(
+        ["git", "-C", str(ROOT), "diff", "--name-only", baseline, "--", "."],
+        capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+    untracked = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard"],
+        capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+    changed = sorted(set(diff) | set(untracked))
+    allowed_exact = {
+        "AGENTS.md", "README.md",
+        "docs/GOVERNANCE.md", "docs/PROJECT_MAP.md",
+        "docs/STATUS.md", "docs/ARCHITECTURE.md", "docs/DECISIONS.md",
+        "docs/ROADMAP.md", "docs/VALIDATION.md",
+        "configs/notebook_release_registry.json",
+        "configs/m25r_3_historical_migration.json",
+        "scripts/verify_project_governance.py",
+    }
+    allowed_prefixes = (
+        "docs/governance/", "src/novartis_pfs/governance/", "tests/test_governance_",
+        "tests/test_notebook_release_registry.py", "tests/test_historical_inventory_compatibility.py",
+        "reports/m25r_3_", "reports/M25R_3_",
+    )
+    unauthorized = []
+    for rel in changed:
+        if rel in migrated or rel in allowed_exact or any(rel.startswith(p) for p in allowed_prefixes):
+            continue
+        unauthorized.append(rel)
+    assert unauthorized == [], unauthorized
+    # No changed raw data, notebooks, artifacts or existing scientific reports/configs.
+    for rel in changed:
+        assert not rel.startswith(("data/", "notebooks/", "artifacts/", "kaggle_datasets/")), rel
+    # Dedicated governance verification command passes end-to-end.
+    proc = subprocess.run(
+        [str(ROOT / ".venv/bin/python"), str(ROOT / "scripts/verify_project_governance.py"), "--json"],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    assert proc.returncode == 0, proc.stderr[-1000:] + proc.stdout[-1000:]
+    payload = json.loads(proc.stdout)
+    assert payload["status"] == "PASS" and payload["all_checks_passed"] is True
+    assert payload["summary"]["migration_entries"] == 22
+    assert payload["summary"]["registered_notebooks"] == 12
+    assert payload["summary"]["onboarding_questions_answered"] == 20

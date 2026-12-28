@@ -85,9 +85,11 @@ def test_m23_config_contract_freeze_identity_and_constraints() -> None:
     assert freeze["implementation_combined_sha256"] == hashlib.sha256(
         json.dumps(freeze["implementation_files_sha256"], sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
-    # Every configured implementation file matches the recorded snapshot.
+    # Every configured implementation file matches the recorded snapshot, with exact
+    # documented migration entries permitted for historical verification sources.
+    from novartis_pfs.governance.historical_inventory import historical_file_matches
     for rel, expected in freeze["implementation_files_sha256"].items():
-        assert sha256_file(ROOT / rel) == expected
+        assert historical_file_matches(ROOT, rel, expected), rel
 
 
 def test_m23_configuration_ids_normalization_matrix() -> None:

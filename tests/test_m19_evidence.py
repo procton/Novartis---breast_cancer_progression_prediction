@@ -263,9 +263,10 @@ def test_runtime_and_evidence_protection_contracts() -> None:
     assert not (ROOT / "submission.csv").exists()
     assert not (ROOT / "notebooks/k04_2_full_data_three_family_ensemble.ipynb").exists()
     # Protected manifest all verify and raw CSV hashes unchanged.
+    from novartis_pfs.governance.historical_inventory import historical_manifest_matches
     config, _ = load_m19_config(CONFIG_PATH)
-    for rel, expected in config["integrity_requirements"]["preserved_tracked_files_sha256"].items():
-        assert sha256_file(ROOT / rel) == expected, rel
+    res = historical_manifest_matches(ROOT, config["integrity_requirements"]["preserved_tracked_files_sha256"])
+    assert res["all_match"], res["mismatches"][:5]
     for rel in (
         "notebooks/k01_ecog_calibration.ipynb",
         "notebooks/k02_xgb_aft_ecog.ipynb",

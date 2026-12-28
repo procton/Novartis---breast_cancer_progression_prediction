@@ -6,7 +6,17 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
-from novartis_pfs.m21_2.config import M21_2_CONFIG_PATH, load_m21_2_config
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
+from novartis_pfs.m21_2.config import (
+    M21_2_CONFIG_PATH,
+    compact_canonical_json,
+    load_m21_2_config,
+    sha256_text,
+)
 from novartis_pfs.m21_2.protected import verify_protected_evidence as verify_m21_2_protected
 from novartis_pfs.m21_2.store import compute_implementation_fingerprint as compute_m21_2_impl
 
@@ -69,12 +79,21 @@ def verify_protected_evidence(
         or freeze.get("implementation_combined_sha256") != "a1d7187dc598df493e57e4d4a7c68a49b41f4f1315a5560b3ee855aa13289cda"
     ):
         raise M22ProtectedEvidenceError("M21.2 config freeze identity mismatch")
+    frozen_files = freeze.get("implementation_files_sha256")
+    if not isinstance(frozen_files, dict):
+        raise M22ProtectedEvidenceError("M21.2 frozen implementation file map missing")
+    if sha256_text(compact_canonical_json(frozen_files)) != freeze.get("implementation_combined_sha256"):
+        raise M22ProtectedEvidenceError("M21.2 frozen implementation combined hash mismatch")
     impl_now = compute_m21_2_impl(root)
-    if (
-        impl_now["combined_sha256"] != freeze.get("implementation_combined_sha256")
-        or impl_now["files"] != freeze.get("implementation_files_sha256")
-    ):
-        raise M22ProtectedEvidenceError("M21.2 accepted implementation source hashes changed")
+    if set(impl_now["files"]) != set(frozen_files):
+        raise M22ProtectedEvidenceError("M21.2 current implementation file set changed")
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
+    for rel, expected in frozen_files.items():
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
+            raise M22ProtectedEvidenceError(f"M21.2 accepted implementation source hash changed: {rel}")
     report_hashes = dict(runtime.get("report_hashes_sha256", {}))
     if len(report_hashes) < 20:
         raise M22ProtectedEvidenceError("M21.2 report hash manifest unexpectedly small")

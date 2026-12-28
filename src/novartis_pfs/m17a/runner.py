@@ -23,6 +23,13 @@ from importlib import metadata as importlib_metadata
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    historical_notebook_snapshot_from_checkpoint,
+    load_migration_registry,
+)
+from novartis_pfs.governance.release_registry import ReleaseRegistryError, verify_release_registry
 from novartis_pfs.m17a.config import (
     ALLOWED_CLASSIFICATIONS,
     EXPECTED_DELIVERABLES,
@@ -114,13 +121,22 @@ def _base_report(config_sha: str) -> dict[str, Any]:
     }
 
 
+def _load_migration_entries_safe(root: Path) -> dict[str, Any]:
+    try:
+        payload = load_migration_registry(root)
+    except HistoricalMigrationError:
+        return {}
+    return {e["path"]: e for e in payload["entries"]}
+
+
 def verify_protected_evidence(root: Path, config: Mapping[str, Any]) -> dict[str, Any]:
     root = Path(root)
     integ = config["integrity_requirements"]
+    migration_entries = _load_migration_entries_safe(root)
     mismatches: list[str] = []
-    for rel, expected in dict(integ["preserved_tracked_files_sha256"]).items():
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+    preserved = dict(integ["preserved_tracked_files_sha256"])
+    for rel, expected in preserved.items():
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             mismatches.append(rel)
     for section in ("raw_csv_files_sha256", "m16_2_deliverables_sha256", "private_reference_artifacts_sha256"):
         for rel, expected in dict(integ.get(section, {})).items():
@@ -143,23 +159,42 @@ def verify_protected_evidence(root: Path, config: Mapping[str, Any]) -> dict[str
         )
     if bool(integ.get("submission_csv_must_be_absent", True)) and (root / "submission.csv").exists():
         raise M17AProtectedEvidenceError("Repository-root submission.csv must be absent")
+    # Historical snapshot verification: the immutable M17A notebook snapshot is exactly
+    # the notebooks present at the pinned M17A starting revision and recorded in the
+    # frozen M17A manifest. It is never widened by later release notebooks.
+    historical_notebooks = {rel: digest for rel, digest in preserved.items() if rel.endswith(".ipynb")}
+    if len(historical_notebooks) != 10:
+        raise M17AProtectedEvidenceError(
+            f"Unexpected historical M17A notebook snapshot size: {len(historical_notebooks)}"
+        )
+    if (root / ".git").exists():
+        try:
+            snapshot = historical_notebook_snapshot_from_checkpoint(
+                root, revision=M17A_STARTING_CHECKPOINT, prefix="notebooks/"
+            )
+        except HistoricalMigrationError as exc:
+            raise M17AProtectedEvidenceError(f"Historical M17A notebook snapshot unavailable: {exc}") from exc
+        if set(snapshot) != set(historical_notebooks):
+            raise M17AProtectedEvidenceError(
+                "Historical M17A notebook snapshot differs from pinned starting revision"
+            )
+    for rel, digest in historical_notebooks.items():
+        if not historical_file_matches(root, rel, digest, entries=migration_entries):
+            raise M17AProtectedEvidenceError(f"Historical M17A notebook snapshot modified: {rel}")
+    # Live repository inventory verification is a separate concept: all current governed
+    # tracked notebooks must be registered in the versioned live release registry, which
+    # admits K05 legitimately while rejecting unauthorized future notebooks.
+    try:
+        live_inventory = verify_release_registry(root)
+    except ReleaseRegistryError as exc:
+        raise M17AProtectedEvidenceError(f"Live notebook release registry validation failed: {exc}") from exc
+    if live_inventory.get("status") != "PASS" or not live_inventory.get("all_checks_passed"):
+        raise M17AProtectedEvidenceError("Live notebook release registry verification did not PASS")
     # No raw external patient-level files may be committed outside authorized data/.
-    allowed_notebooks = {
-        "notebooks/k01_ecog_calibration.ipynb",
-        "notebooks/k02_xgb_aft_ecog.ipynb",
-        "notebooks/k03_three_family_ensemble.ipynb",
-        "notebooks/k04_1_native_runtime_ensemble.ipynb",
-        "notebooks/k04_1a_native_runtime_ensemble.ipynb",
-        "notebooks/k04_full_data_three_family_ensemble.ipynb",
-        "notebooks/research/m8b_gpu_foundation_screening.ipynb",
-        "notebooks/research/m8b_gpu_preflight.ipynb",
-        "notebooks/research/m8b_gpu_stage_c_validation.ipynb",
-        "notebooks/research/m8b_gpu_stage_d_robustness.ipynb",
-    }
     tracked = _git_ls_files(root) if (root / ".git").exists() else []
     new_forbidden = [
         rel for rel in tracked
-        if (rel.endswith((".xlsx", ".joblib", ".pkl")) or (rel.endswith(".ipynb") and rel not in allowed_notebooks))
+        if rel.endswith((".xlsx", ".joblib", ".pkl"))
     ]
     if new_forbidden:
         raise M17AProtectedEvidenceError(f"Unexpected external/notebook artifact tracked: {new_forbidden[:5]}")

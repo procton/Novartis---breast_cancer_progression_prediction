@@ -1,0 +1,277 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "live_notebook_inventory": {
+    "counts_by_category": {
+      "CURRENT_CALIBRATION": 1,
+      "HISTORICAL_SUBMISSION": 6,
+      "RESEARCH": 4,
+      "THIRD_PARTY_REFERENCE": 1
+    },
+    "k05_registered": true,
+    "registered_entry_count": 12,
+    "registry_path": "configs/notebook_release_registry.json",
+    "tracked_notebook_count": 11,
+    "unknown_unregistered_notebooks_rejected": true
+  },
+  "m17a_historical_notebook_snapshot": {
+    "count": 10,
+    "historical_snapshot_independent_of_live_registry": true,
+    "k05_in_historical_snapshot": false,
+    "notebook_paths": [
+      "notebooks/k01_ecog_calibration.ipynb",
+      "notebooks/k02_xgb_aft_ecog.ipynb",
+      "notebooks/k03_three_family_ensemble.ipynb",
+      "notebooks/k04_1_native_runtime_ensemble.ipynb",
+      "notebooks/k04_1a_native_runtime_ensemble.ipynb",
+      "notebooks/k04_full_data_three_family_ensemble.ipynb",
+      "notebooks/research/m8b_gpu_foundation_screening.ipynb",
+      "notebooks/research/m8b_gpu_preflight.ipynb",
+      "notebooks/research/m8b_gpu_stage_c_validation.ipynb",
+      "notebooks/research/m8b_gpu_stage_d_robustness.ipynb"
+    ],
+    "pinned_revision": "40d29ff05230d0acde62aa72571475976b098729"
+  },
+  "m17a_regression_recovery": {
+    "engineering_correction": "M17A historical snapshot (10 notebooks at pinned M17A revision, manifest-hash verified) separated from live strict notebook_release_registry validation; no historical evidence repapered.",
+    "formerly_failing_tests": [
+      "tests/test_m17a_config_support.py::test_m17a_protected_evidence_and_helper_parsing",
+      "tests/test_m17a_evidence.py::test_m17a_deliverables_hashes_canonical_and_preservation"
+    ],
+    "root_cause": "Hardcoded historical allowed_notebooks set in M17A verify_protected_evidence rejected later accepted K05 release path.",
+    "shortcuts_prohibited_and_avoided": [
+      "no assertion removal",
+      "no skipped/xfailed tests",
+      "no suppressed verification errors",
+      "no global release-directory exclusion",
+      "no K-prefix wildcard acceptance",
+      "no pytest-specific production behavior",
+      "no Git shadowing or file hiding",
+      "no K05 removal or notebook movement",
+      "no weakening raw/privacy/external protection"
+    ]
+  },
+  "migration_ledger_entry_count": 22,
+  "migration_ledger_path": "configs/m25r_3_historical_migration.json",
+  "migration_rationale_summary": "Historical snapshot verification is separated from live release validation. Exact explicit migration entries preserve documented old->new SHA-256 for authorized documentation pointers and verification engineering source/tests; all historical manifests stay immutable and all scientific bytes/configs/notebooks/raw data remain unchanged.",
+  "migration_verification": {
+    "all_checks_passed": true,
+    "all_entries_within_allowlist": true,
+    "counts_by_category": {
+      "AUTHORIZED_DOCUMENT_UPDATE": 3,
+      "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION": 14,
+      "AUTHORIZED_VERIFICATION_TEST_MIGRATION": 5
+    },
+    "entries": [
+      {
+        "category": "AUTHORIZED_DOCUMENT_UPDATE",
+        "live_new_sha256_matches": true,
+        "new_sha256": "1e2c0c41b4b7cda42bf23f900cb134a2c043d99ae8360dd342c428f7c61c5657",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "f50d7449811a5606d782b377b71120a78be8ec7d9846c7767fa0ffa2a928ec84",
+        "path": "README.md",
+        "rationale": "Added compact current governance/navigation pointer while preserving all historical milestone content; historical README hash remains recoverable from pinned Git snapshot."
+      },
+      {
+        "category": "AUTHORIZED_DOCUMENT_UPDATE",
+        "live_new_sha256_matches": true,
+        "new_sha256": "ec74f7113239b682243ccd0a2f87e1b33b5e13624f9949e0b236dcc948dcf825",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "c38eed1a84035ab68e5503b1237d5dd832853454e0aa24ab7fa751ccc708a8b3",
+        "path": "docs/ARCHITECTURE.md",
+        "rationale": "Added explicit current governance/supersession pointer to compact operational docs while preserving historical architecture text; historical hash remains recoverable from pinned Git snapshot."
+      },
+      {
+        "category": "AUTHORIZED_DOCUMENT_UPDATE",
+        "live_new_sha256_matches": true,
+        "new_sha256": "9830e06c089075e612ca701f7c97bceeb6d0b9ceb24f2b4dd32bbe9301d63d72",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "741188f50c323a89cce5859c4a4553e5bebcbd27b2c01844806a63e5114223bd",
+        "path": "docs/VALIDATION.md",
+        "rationale": "Added explicit current governance/supersession pointer while preserving frozen M3 validation/metric contract and historical validation text; historical hash remains recoverable from pinned Git snapshot."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "b91a3f1c06d0a7601a73dc75f072c2592a18666edfbe100c16992745ca955841",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "059cc761c7655af643594e19a9d37abb515469d23b927cc8a87029598cadf83b",
+        "path": "src/novartis_pfs/m14b/runner.py",
+        "rationale": "M14B historical manifest verification now uses the exact versioned historical migration helper to separate immutable snapshot docs from authorized live documentation evolution; scientific model/evidence unchanged."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "bd51f3939ec75c37cb242edde4be0ad87410494b5f4954aa349dc6d78d0a37e5",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "b769b31d1c5b2638d78cf562d7ba2ad86f09549e455de0556fbf1de957b483bc",
+        "path": "src/novartis_pfs/m15/runner.py",
+        "rationale": "M15 historical manifest verification now uses the exact versioned historical migration helper for authorized documentation evolution; scientific model/evidence unchanged."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "3abb780e9070f4ae3b4a45a597315864a97e190fddfba12bf7fe3a74df3f6195",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "32557ba5d097e5c1054a17398a60b6c1133949ba566ae55ff57c6b8195bf7c3e",
+        "path": "src/novartis_pfs/m16/runner.py",
+        "rationale": "M16 historical manifest verification now uses the exact versioned historical migration helper for authorized documentation evolution; scientific model/evidence unchanged."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "cbc0bee6a18d9b79070583feed0c1c437ea72cac2d6fba1510129074b9fba7f5",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "8d85b5c10ab1aa8be34f2d0c35ff6a26e8abdd6199c52e601a40d5b0da45d021",
+        "path": "src/novartis_pfs/m16_1/runner.py",
+        "rationale": "M16.1 historical manifest verification now uses the exact versioned historical migration helper for authorized documentation evolution; scientific model/evidence unchanged."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "fef51447331dd7b0e2ddd9a40b05dea7a3df104926be26e183fc08ec89e22ee5",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "c12fd1f84c1b4b6fda83c5b2ea07ea0766bbff59a0a9a745c72818330e4f385c",
+        "path": "src/novartis_pfs/m16_2/runner.py",
+        "rationale": "M16.2 historical manifest verification now uses the exact versioned historical migration helper for authorized documentation evolution; scientific model/evidence unchanged."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "1a51c73da5dd24d341016341892117f3dce6cf13e59fd4edb626b37eec831181",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "3e1c92b4f938edb9bfabb653d32932b64892a7390823d3dcd4e859a88ac22714",
+        "path": "src/novartis_pfs/m17a/runner.py",
+        "rationale": "M17A now verifies its immutable pinned 10-notebook historical snapshot separately from strict live release-registry validation, resolving rejection of later K05 while rejecting unauthorized notebooks and preserving all M17A evidence."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "947e5daf39cd3287c4c1471d7a32397e0045c2a8713d7382b1e80cce670b0572",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "3f33f6c2c09b4b0ed2c721002549cd1878938f2e18d0721c5082d850c942f048",
+        "path": "src/novartis_pfs/m20/protected.py",
+        "rationale": "M20 protected verification now applies exact migration entries for migrated historical verification sources while preserving all non-migrated protected scientific evidence checks."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "11471956855631a065a3015f65053d79216316dbdc437115eecbe2773b2a7ec1",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "0a6018aa3a9907bb331bf7b24be2d1d9c19d5e7049a71706079786ee0ccdf1b6",
+        "path": "src/novartis_pfs/m21/protected.py",
+        "rationale": "M21 protected verification now applies exact migration entries for migrated historical verification sources and authorized docs while preserving all historical scientific checks."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "5ce343ee39182836ab435130eea6c8ba721b2a4bbeaa9db7bf0189b9f1a199e7",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "514d0d449d815e71e476414e6284954f7071b918850d36665f93e7e756f8f3c0",
+        "path": "src/novartis_pfs/m21_1/protected.py",
+        "rationale": "M21.1 protected verification now applies exact migration entries for migrated M21 protected verification source; returned audit fields and scientific evidence unchanged."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "9e4c66a8707d56204e5c320a30c1f4f19139b4439be102478c2da7f27a180db8",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "6411d1995c5795723a9995db78c2794da7e9a280d9f161038b7c8a1482ea6914",
+        "path": "src/novartis_pfs/m21_2/protected.py",
+        "rationale": "M21.2 frozen implementation check now validates exact frozen old hashes plus exact migration allowances with recoverable old bytes, instead of requiring live helper source bytes to equal old hashes."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "0a1cca8ba5be2f9112417b0310de7499d74354c92145a3ea098cf8767008d6d9",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "afc3ec49ee82f30225cee03f6b9cb78a3f1a59e7932c890771c0d6fc11fda0e6",
+        "path": "src/novartis_pfs/m22/protected.py",
+        "rationale": "M22 frozen M21.2 implementation check now validates exact old snapshot hashes with exact migration allowance for migrated verification source; scientific evidence unchanged."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "eaab385b8ee291ae26553389a4c985a50dda7deda8c5efe4f5dbe5800f0cafcf",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "a8fc5ae0c9ce038609cf92fb3837ecb972932cb680e5ffb27e8afa31f5bbaad7",
+        "path": "src/novartis_pfs/m23/protected.py",
+        "rationale": "M23 frozen M22 implementation check now validates exact old snapshot hashes with exact migration allowance for migrated verification source; scientific evidence unchanged."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "109f2bc3e9f8bda3f5cd3264ed5f1625fdd445d82dc9a611b3b7607a5df58437",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "b040ecaa04d69c1435d3a8c0e1e737841c7c3d665b72ff184845e62e87546086",
+        "path": "src/novartis_pfs/m24b/protected.py",
+        "rationale": "M24B live protected audit now recognizes only exact documented migration entries for authorized docs and verification source changes against its pinned starting checkpoint; all other protected bytes remain enforced."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "834835c3cacb7b891d3dde59acdbb77e707574811c5be058197731ae8cbab3dc",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "5cfa4e1d7c816dcbcc82b8113c102b2f08264419d328b83e96b19bb5a8cd7083",
+        "path": "src/novartis_pfs/m25r_2/protection.py",
+        "rationale": "M25R.2 live protected audit now authorizes M25R.3 governance deliverables and exact documented migration entries while preserving raw CSV, private artifact and M25R evidence protections."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_TEST_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "5181fe22eac0cb9075e93e4783dbfe82ae43603b2520839a858d0ca5fcb7b15f",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "9c4b99042cda69bda49dda7df7a3a6bfdb98ba91133a20073a27492014ae7730",
+        "path": "tests/test_m19_evidence.py",
+        "rationale": "Updated direct M19 manifest loop to use exact versioned historical migration helper without removing assertions; all non-migrated hashes still strictly compared."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_TEST_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "f7d42013477767a9c942c7b0f0e1e12d6e6f849fd0a82d49d92669168457908f",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "8efac02411473c75fd255ac896019e884914be908332bb4ae3a6bca2f94e8496",
+        "path": "tests/test_m19_reference.py",
+        "rationale": "Updated direct M19 manifest loop to use exact versioned historical migration helper without weakening protected evidence assertions."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_TEST_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "271140571e9cc4688d1324ac7b982decacff397dd68ba0915900c9081d3fa6f1",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "7dc47da290a2e20bad298602defad263fd320647e1cf3983550d4913f19bd286",
+        "path": "tests/test_m21_2_evidence.py",
+        "rationale": "Updated frozen implementation identity assertion to verify the historical snapshot fingerprint reconstructed through exact migration entries rather than weakened checks."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_TEST_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "d39308eddf2aa154116f30940a4b64e8cbe0f20fc7880b2e0866534d9d43737c",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "1c1616fc6550dc6173454ee377316572f6ab659f596ce578f0d1e3910d3cefc1",
+        "path": "tests/test_m23_config_support.py",
+        "rationale": "Updated frozen implementation file verification to use exact historical snapshot comparison with explicit migration allowance; combined hash and all other checks preserved."
+      },
+      {
+        "category": "AUTHORIZED_VERIFICATION_TEST_MIGRATION",
+        "live_new_sha256_matches": true,
+        "new_sha256": "8301027b2d9f1a59596afc97d2643c4500d5118faed0b3e6fecd9721be2a03bb",
+        "old_bytes_recoverable_from_pinned_git": true,
+        "old_sha256": "b3b8953f29819e2e8a6295f6a304d0e4e0cb38616ce85a5a46c08da868b75a55",
+        "path": "tests/test_m25r_2_evidence.py",
+        "rationale": "Updated report implementation identity assertion to reconstruct the frozen historical implementation fingerprint through exact migration entries while preserving full report/hash integrity checks."
+      }
+    ],
+    "entry_count": 22,
+    "protected_scientific_evidence_modified_by_migration": false,
+    "schema_version": "m25r-3-migration-verification-v1",
+    "starting_checkpoint": "12961eab33c3e03a5dece59d91950e1f9dab9ade",
+    "status": "PASS",
+    "wildcard_acceptance": false
+  },
+  "milestone": "M25R.3",
+  "protected_scientific_evidence_hashes_unchanged": true,
+  "schema_version": "m25r-3-historical-inventory-migration-v1",
+  "starting_checkpoint": "12961eab33c3e03a5dece59d91950e1f9dab9ade",
+  "status": "PASS"
+}

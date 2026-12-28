@@ -22,6 +22,11 @@ import pandas as pd
 from scipy.stats import kendalltau, spearmanr
 
 from novartis_pfs.deployment.k03_pipeline import development_membership_sha256, load_k03_config
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
 from novartis_pfs.features.m5_factory import build_m5_feature_dataset, load_m5_feature_sources
 from novartis_pfs.features.m8c4_schedule import schedule_stress_catalog
 from novartis_pfs.m12c.stress import apply_m12c_stress
@@ -218,9 +223,12 @@ def _base_report(context: M16_2Context) -> dict[str, Any]:
 def verify_protected_evidence(root: Path, config: Mapping[str, Any]) -> dict[str, int]:
     integ = config["integrity_requirements"]
     mismatches: list[str] = []
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
     for rel, expected in dict(integ["preserved_tracked_files_sha256"]).items():
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             mismatches.append(rel)
     for section in ("raw_csv_files_sha256", "m16_1_reports_sha256", "private_reference_artifacts_sha256"):
         for rel, expected in dict(integ.get(section, {})).items():

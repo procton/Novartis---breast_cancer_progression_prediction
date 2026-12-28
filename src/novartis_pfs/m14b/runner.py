@@ -28,6 +28,12 @@ from importlib import metadata as importlib_metadata
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
+
 import numpy as np
 import pandas as pd
 
@@ -225,9 +231,12 @@ def verify_protected_evidence(root: Path, config: Mapping[str, Any]) -> dict[str
     integ = config["integrity_requirements"]
     mismatches: list[str] = []
     preserved = integ["preserved_tracked_files_sha256"]
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
     for rel, expected in preserved.items():
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             mismatches.append(rel)
     raw = integ["raw_csv_files_sha256"]
     for rel, expected in raw.items():

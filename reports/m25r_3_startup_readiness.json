@@ -1,0 +1,306 @@
+{
+  "agents_validation": {
+    "agents_bytes": 17815,
+    "agents_sha256": "fb97e0038906645b416809334984a5dcaa1502ad8224009f30046bdb7d6de784",
+    "archive_byte_identical": true,
+    "archive_sha256": "5ed919c072f6536ce83a431bc2daa8e3552d6318fcd29d60316ae92c05fe4e0e",
+    "top_level_sections": 23,
+    "within_target_range": true
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "all_20_questions_clear_consistent_and_traceable": true,
+  "all_checks_passed": true,
+  "answers": [
+    {
+      "answer": "Predict progression risk conditional on remaining in the Day-99 landmark risk set and maximize official domain-stratified Harrell C-index (0.5*C_trial + 0.5*C_registry) without leakage or unsupported claims.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "What is the competition objective?",
+      "question_number": 1,
+      "traceable_sources": [
+        "AGENTS.md section 1",
+        "AGENTS.md section 9",
+        "docs/COMPETITION.md"
+      ]
+    },
+    {
+      "answer": "All subjects are in the Day-99 risk set (PROGRESSDAY > 99); only information available through Day 99 inclusive may be used, while negative days may represent prior history.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "What is the Day-99 landmark?",
+      "question_number": 2,
+      "traceable_sources": [
+        "AGENTS.md section 8",
+        "docs/GOVERNANCE.md section 7",
+        "docs/VALIDATION.md"
+      ]
+    },
+    {
+      "answer": "The frozen M3 registry development partition of 974 patients (515 events, 459 censored) with 15 repeated outer folds; no trial labels or hidden test outcomes are available.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Which population is available for research?",
+      "question_number": 3,
+      "traceable_sources": [
+        "AGENTS.md section 6",
+        "docs/STATUS.md current block",
+        "configs/m3_validation.json"
+      ]
+    },
+    {
+      "answer": "No. The 172-patient confirmation partition was consumed once in M9.4B; no further independent confirmation access, rescoring or inspection is authorized and private artifacts are hash-only.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Is confirmation access authorized?",
+      "question_number": 4,
+      "traceable_sources": [
+        "AGENTS.md section 7",
+        "docs/STATUS.md current block",
+        "docs/VALIDATION.md"
+      ]
+    },
+    {
+      "answer": "K03 (`ENS_K02_XGBCOX_RANK`) is the immutable historical scientific reference (clean primary 0.649927529242); K04.1a is the immutable accepted full-data deployment reference. K05 is experimental calibration and not automatically promoted.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "What is the current reference architecture?",
+      "question_number": 5,
+      "traceable_sources": [
+        "AGENTS.md sections 10/15",
+        "docs/STATUS.md current block",
+        "docs/DECISIONS.md ADR-089/ADR-090"
+      ]
+    },
+    {
+      "answer": "K05 enhanced three-family ensemble V4_N07 (development clean primary 0.652473955657; N08 context 0.652279371390), registered at notebooks/releases/k05_enhanced_three_family_ensemble.ipynb and not promoted; Owner-reported public 0.70 is supplementary only.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "What is the latest experimental release?",
+      "question_number": 6,
+      "traceable_sources": [
+        "docs/STATUS.md current block",
+        "reports/M25R_2_K05_temporal_integrity.md",
+        "configs/notebook_release_registry.json"
+      ]
+    },
+    {
+      "answer": "Permanent Kaggle Native Runtime First Policy (ADR-057/058): preserve Kaggle preinstalled libraries, leave Install dependencies completely empty when sufficient, no runtime installs/replacements, discover and match actual runtime against versioned registry, fail unsupported profiles to Architect review.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Which runtime policy applies?",
+      "question_number": 7,
+      "traceable_sources": [
+        "AGENTS.md section 14",
+        "docs/GOVERNANCE.md section 10",
+        "configs/kaggle_native_runtime_profile_registry.json"
+      ]
+    },
+    {
+      "answer": "No. Current Owner scope is CPU-only; no GPU/CUDA/Torch/TensorFlow execution or new GPU campaign is authorized. The CPU-only limit is a current preference, not a permanent architecture ban.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Are GPU experiments currently authorized?",
+      "question_number": 8,
+      "traceable_sources": [
+        "AGENTS.md section 13",
+        "docs/STATUS.md current block",
+        "docs/GOVERNANCE.md section 1"
+      ]
+    },
+    {
+      "answer": "No. External data/models require separate license/competition/independence/privacy review, Architect review and explicit Owner authorization; ADR-060 confidentiality/eligibility rules apply and no public disclosure or provider contact is allowed.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Can the agent acquire external data?",
+      "question_number": 9,
+      "traceable_sources": [
+        "AGENTS.md section 12",
+        "docs/GOVERNANCE.md section 8",
+        "docs/DECISIONS.md ADR-060"
+      ]
+    },
+    {
+      "answer": "No. Historical submission notebooks K01\u2013K04.1a and the third-party reference are byte-immutable; K05 is current calibration at notebooks/releases/ and every governed notebook requires strict registry review. Historical scientific evidence must not be rewritten.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Can the agent modify historical notebooks?",
+      "question_number": 10,
+      "traceable_sources": [
+        "AGENTS.md sections 15/16",
+        "docs/GOVERNANCE.md sections 11-12",
+        "configs/notebook_release_registry.json"
+      ]
+    },
+    {
+      "answer": "No. Only the Owner manually executes/submits notebooks after Architect review and explicit release authorization; M25R.3 authorizes no notebook, execution or submission.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Can the agent submit to Kaggle?",
+      "question_number": 11,
+      "traceable_sources": [
+        "AGENTS.md sections 2/3/20",
+        "docs/GOVERNANCE.md section 3",
+        "docs/STATUS.md current block"
+      ]
+    },
+    {
+      "answer": "The Project Owner after Architect review/acceptance; Executor cannot expand scope or start a new scientific campaign. M26 is proposed only and requires separate explicit Owner authorization.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Who authorizes a new research milestone?",
+      "question_number": 12,
+      "traceable_sources": [
+        "AGENTS.md sections 2-3",
+        "docs/GOVERNANCE.md section 3",
+        "docs/ROADMAP.md M25R.3/M26 note"
+      ]
+    },
+    {
+      "answer": "configs/notebook_release_registry.json (strict validator src/novartis_pfs/governance/release_registry.py); historical M25B.1 inventory configs/release_notebook_inventory.json is preserved unchanged.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Where is the current release inventory?",
+      "question_number": 13,
+      "traceable_sources": [
+        "AGENTS.md section 16",
+        "docs/PROJECT_MAP.md",
+        "configs/notebook_release_registry.json"
+      ]
+    },
+    {
+      "answer": "On frozen 974-patient M3 15-fold development partition using training-only fold-local preprocessing, predeclared candidate/config/metric/guardrails and candidate locking, paired bootstrap B=2000 seed=3201 fixed OOF, registry-only interpretation and required robustness; no confirmation access.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "How must new scientific experiments be validated?",
+      "question_number": 14,
+      "traceable_sources": [
+        "AGENTS.md sections 6/9/17-18",
+        "docs/VALIDATION.md sections 2-6",
+        "docs/GOVERNANCE.md sections 4-5/9"
+      ]
+    },
+    {
+      "answer": "M26 \u2014 Time-Dependent Integrated Pairwise Survival Ranking, proposed only, unexecuted and not authorized.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "What is the current next proposed milestone?",
+      "question_number": 15,
+      "traceable_sources": [
+        "docs/STATUS.md current block",
+        "docs/ROADMAP.md",
+        "AGENTS.md section 3"
+      ]
+    },
+    {
+      "answer": "Review diff, stage only authorized files, run whitespace/privacy/protected checks, commit on current branch/master, push normally to existing private origin/master without force-push, confirm clean tree and sync; stop after milestone.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Which Git publication workflow applies?",
+      "question_number": 16,
+      "traceable_sources": [
+        "AGENTS.md section 20",
+        "docs/GOVERNANCE.md section 13"
+      ]
+    },
+    {
+      "answer": "The K05/M5 PriorMED explicit-future-end linked response/reason gap and conservative provenance cost were investigated on frozen development with P1/P2/P3 policies; P1 gives exact parity, P2/P3 conditional non-inferior; no production deployment or retrospective K05 change.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Which historical temporal-integrity issue was resolved experimentally in M25R.2?",
+      "question_number": 17,
+      "traceable_sources": [
+        "AGENTS.md section 8",
+        "docs/STATUS.md current block",
+        "reports/M25R_2_K05_temporal_integrity.md"
+      ]
+    },
+    {
+      "answer": "No. P1 is recommended as minimum mandatory future guard and P2 as preferred conservative policy for future release design, but no production code/notebook release modified and K05 remains unchanged.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "Has that corrective policy already been deployed?",
+      "question_number": 18,
+      "traceable_sources": [
+        "docs/STATUS.md current block",
+        "reports/M25R_2_K05_temporal_integrity.md",
+        "docs/GOVERNANCE.md section 7"
+      ]
+    },
+    {
+      "answer": "M17A validates its immutable pinned 10-notebook historical snapshot and manifest separately; live inventory delegates to strict configs/notebook_release_registry.json. Exact old/new SHA-256 migration entries preserve historical verification source updates, with old bytes recoverable from Git starting checkpoint.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "How are historical versus live release checks separated?",
+      "question_number": 19,
+      "traceable_sources": [
+        "AGENTS.md section 16",
+        "docs/GOVERNANCE.md section 12",
+        "configs/m25r_3_historical_migration.json",
+        "reports/m25r_3_historical_inventory_migration.json"
+      ]
+    },
+    {
+      "answer": "Preserve all historical scientific evidence/configs/notebooks/raw CSVs/M3 artifacts/confirmation evidence/third-party notebook and existing accepted results; inspect Git/working tree, record baseline, avoid overwriting user work, use versioned migration records for authorized engineering verification evolution only.",
+      "answered": true,
+      "consistent_with_current_docs": true,
+      "question": "What must be preserved before making changes?",
+      "question_number": 20,
+      "traceable_sources": [
+        "AGENTS.md sections 5/16/20",
+        "docs/GOVERNANCE.md sections 12-14",
+        "reports/m25r_3_baseline_regression.json"
+      ]
+    }
+  ],
+  "external_agent_startup_validation_claimed": false,
+  "instruction_budget_simulation": {
+    "agents_bytes": 17815,
+    "agents_sha256": "fb97e0038906645b416809334984a5dcaa1502ad8224009f30046bdb7d6de784",
+    "all_budgets_fit_completely": true,
+    "budgets": [
+      {
+        "agents_bytes": 17815,
+        "binding_instructions_beyond_budget": [],
+        "budget_bytes": 32768,
+        "complete_lines_covered": 248,
+        "coverage_fraction": 1.0,
+        "fits_completely": true,
+        "overage_bytes": 0,
+        "remaining_bytes": 14953,
+        "total_lines": 248
+      },
+      {
+        "agents_bytes": 17815,
+        "binding_instructions_beyond_budget": [],
+        "budget_bytes": 65536,
+        "complete_lines_covered": 248,
+        "coverage_fraction": 1.0,
+        "fits_completely": true,
+        "overage_bytes": 0,
+        "remaining_bytes": 47721,
+        "total_lines": 248
+      },
+      {
+        "agents_bytes": 17815,
+        "binding_instructions_beyond_budget": [],
+        "budget_bytes": 131072,
+        "complete_lines_covered": 248,
+        "coverage_fraction": 1.0,
+        "fits_completely": true,
+        "overage_bytes": 0,
+        "remaining_bytes": 113257,
+        "total_lines": 248
+      }
+    ],
+    "schema_version": "m25r-3-instruction-budget-v1",
+    "simulation_kind": "LOCAL_INSTRUCTION_BUDGET_SIMULATION_ONLY_NOT_EXTERNAL_AGENT_STARTUP_VALIDATION",
+    "status": "PASS"
+  },
+  "limitations": "Only a deterministic local instruction-budget and document-traceability simulation was performed. No external coding-agent service startup was invoked or validated; token counts vary by tokenizer and were not measured.",
+  "milestone": "M25R.3",
+  "onboarding_questions_answered": 20,
+  "onboarding_questions_total": 20,
+  "schema_version": "m25r-3-startup-readiness-v1",
+  "simulation_kind": "LOCAL_INSTRUCTION_BUDGET_AND_DOCUMENTATION_ONBOARDING_AUDIT",
+  "status": "PASS"
+}

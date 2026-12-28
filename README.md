@@ -1,5 +1,13 @@
 # Novartis — Breast Cancer Progression Prediction
 
+## Current governance and navigation (M25R.3; Governance-Version `m25r3-1`)
+
+- Operational contract: [`AGENTS.md`](AGENTS.md) (compact; archive of pre-M25R.3 instructions is historical-only at [`docs/governance/archive/AGENTS_pre_M25R_3.md`](docs/governance/archive/AGENTS_pre_M25R_3.md)).
+- Detailed governance: [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md). Navigation/reading paths: [`docs/PROJECT_MAP.md`](docs/PROJECT_MAP.md). Current state: top block of [`docs/STATUS.md`](docs/STATUS.md).
+- Live notebook release inventory: [`configs/notebook_release_registry.json`](configs/notebook_release_registry.json) (strict validator in `src/novartis_pfs/governance/release_registry.py`; governance check script `scripts/verify_project_governance.py`). K05 remains the current experimental calibration at `notebooks/releases/k05_enhanced_three_family_ensemble.ipynb`; K03/K04.1a remain immutable reference deployment solutions.
+- M25R.3 is engineering-only: no scientific model, feature, objective, hyperparameter, validation result, historical evidence, notebook, raw CSV or confirmation artifact changes. It resolves the M17A/K05 notebook-inventory regression by separating historical snapshot verification (pinned M17A snapshot) from live release-registry verification, using explicit migration records in `configs/m25r_3_historical_migration.json`.
+- Historical sections below remain preserved for provenance; where older operational instructions conflict with current `AGENTS.md`, `docs/GOVERNANCE.md`, accepted later ADRs or explicit Owner authorization, current governance controls. M12A, M12A.1, M12B, M12C, M19, K04.1, K04.1a and M25B.1/ADR-090 evidence remains preserved below.
+
 Local-first, **GPU-enabled for authorized Kaggle execution** research repository for the Kaggle Day-99 landmark survival ranking task. Local CPU/memory limits apply to local execution only; configurable CPU/GPU backends are maintained for future advanced architectures, while the local repository remains the single source of truth. Competition notebooks are generated only for owner-approved leaderboard campaigns.
 
 Read AGENTS.md first. See docs/COMPETITION.md, ARCHITECTURE.md, DATA_SCHEMA.md, VALIDATION.md, ROADMAP.md, SECURITY.md, DECISIONS.md, EXPERIMENTS.md and STATUS.md.

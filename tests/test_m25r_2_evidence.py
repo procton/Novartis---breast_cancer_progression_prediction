@@ -56,7 +56,11 @@ def test_all_deliverables_exist_and_are_aggregate_only() -> None:
 
 def test_report_identity_matches_config_and_implementation() -> None:
     cfg, cfg_sha = load_m25r2_config(CONFIG_PATH)
-    impl = compute_implementation_fingerprint(REPO_ROOT)["combined_sha256"]
+    from novartis_pfs.governance.historical_inventory import historical_file_map_for_frozen_snapshot
+    from novartis_pfs.m25r_2.config import sha256_text as m25r2_sha256_text
+    impl_now = compute_implementation_fingerprint(REPO_ROOT)
+    hist_files = historical_file_map_for_frozen_snapshot(REPO_ROOT, impl_now["files_sha256"])
+    impl = m25r2_sha256_text("\n".join(f"{k}:{v}" for k, v in sorted(hist_files.items())))
     for name in (
         "m25r_2_development_support.json", "m25r_2_feature_differences.json",
         "m25r_2_cv_results.json", "m25r_2_paired_comparisons.json",

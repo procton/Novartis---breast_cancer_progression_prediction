@@ -7,6 +7,13 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+    sha256_bytes,
+)
+
 from .config import (
     M23_CONFIG_SHA256,
     M23_FINGERPRINT,
@@ -34,6 +41,40 @@ ALLOWED_CURRENT_DOCS = {
     "docs/DECISIONS.md",
     "docs/ROADMAP.md",
 }
+M25R3_AUTHORIZED_NEW_PREFIXES = (
+    "src/novartis_pfs/governance/",
+    "tests/test_governance_",
+    "tests/test_notebook_release_registry.py",
+    "tests/test_historical_inventory_compatibility.py",
+    "reports/m25r_3_",
+    "reports/M25R_3_",
+    "docs/governance/",
+)
+M25R3_AUTHORIZED_NEW_EXACT = {
+    "README.md",
+    "docs/GOVERNANCE.md",
+    "docs/PROJECT_MAP.md",
+    "configs/notebook_release_registry.json",
+    "configs/m25r_3_historical_migration.json",
+    "scripts/verify_project_governance.py",
+    "reports/m25r_3_governance_traceability.csv",
+}
+M25R3_ALLOWED_NEW_CSV = {"reports/m25r_3_governance_traceability.csv"}
+
+
+def _git_show_bytes(root: Path, revision: str, rel: str) -> bytes:
+    return subprocess.run(
+        ["git", "-C", str(root), "show", f"{revision}:{rel}"],
+        capture_output=True,
+        check=True,
+    ).stdout
+
+
+def _load_migration_entries(root: Path) -> dict[str, Any]:
+    try:
+        return {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        return {}
 EXPECTED_M9_4B_PRIVATE_HASHES = {
     "artifacts/m9_4/confirmation_execution/confirmation_access_marker.json": "27c31c785ffbc4928997690a3df1186871c01c4fe5cd86de9da60443735b2f04",
     "artifacts/m9_4/confirmation_execution/evaluation_receipt.json": "05c7f0688fb7578269df9a69a511192b0d39d270d5768b6891bb3b26594d15e7",
@@ -65,19 +106,37 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
     changed = [x for x in raw_diff if x in starting_set]
     added_new_tracked = sorted(x for x in raw_diff if x not in starting_set)
     deleted = [x for x in _git(root, ["diff", "--name-only", "--diff-filter=D", M25R2_STARTING_CHECKPOINT, "--", "."]).splitlines() if x]
-    unauthorized_changes = sorted(x for x in changed if x not in ALLOWED_CURRENT_DOCS)
-    allowed_changes = sorted(x for x in changed if x in ALLOWED_CURRENT_DOCS)
-    # Untracked or newly-tracked paths expected only from M25R.2 deliverables/modules/tests/current docs;
+    migration_entries = _load_migration_entries(root)
+    allowed_changes = []
+    migration_authorized_changes = []
+    unauthorized_changes = []
+    for x in changed:
+        if x in ALLOWED_CURRENT_DOCS:
+            allowed_changes.append(x)
+            continue
+        try:
+            old_sha = sha256_bytes(_git_show_bytes(root, M25R2_STARTING_CHECKPOINT, x))
+        except Exception:
+            old_sha = ""
+        if historical_file_matches(root, x, old_sha, entries=migration_entries):
+            migration_authorized_changes.append(x)
+        else:
+            unauthorized_changes.append(x)
+    allowed_changes = sorted(allowed_changes)
+    migration_authorized_changes = sorted(migration_authorized_changes)
+    unauthorized_changes = sorted(unauthorized_changes)
+    # Untracked or newly-tracked paths expected only from M25R.2/M25R.3 authorized deliverables and docs;
     # prohibit data/notebooks/binaries/submission and any unexpected newly-added path.
     untracked = [x for x in _git(root, ["ls-files", "--others", "--exclude-standard"]).splitlines() if x]
-    allowed_new_csv = {rel for rel in EXPECTED_DELIVERABLES if rel.endswith(".csv")}
+    allowed_new_csv = {rel for rel in EXPECTED_DELIVERABLES if rel.endswith(".csv")} | set(M25R3_ALLOWED_NEW_CSV)
     allowed_new_roots = (
         "src/novartis_pfs/m25r_2/",
         "tests/test_m25r_2_",
         "reports/m25r_2_",
         "reports/M25R_2_",
+        *M25R3_AUTHORIZED_NEW_PREFIXES,
     )
-    allowed_new_exact = set(EXPECTED_DELIVERABLES) | set(ALLOWED_CURRENT_DOCS) | {
+    allowed_new_exact = set(EXPECTED_DELIVERABLES) | set(ALLOWED_CURRENT_DOCS) | set(M25R3_AUTHORIZED_NEW_EXACT) | {
         "configs/m25r_2_temporal_integrity.json",
         "scripts/run_m25r_2_campaign.py",
     }
@@ -118,7 +177,10 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
     # K01-K04/K05 config/notebook/provenance receipts and historical M23-M25 evidence tracked files checked via git diff.
     historical_prefixes = ("configs/", "notebooks/", "reports/", "src/", "scripts/", "data/", "tests/", "kaggle_datasets/")
     historical_files = [x for x in starting if x.startswith(historical_prefixes) or x in {"README.md", "docs/ARCHITECTURE.md", "docs/VALIDATION.md", ".gitignore", "pyproject.toml"}]
-    historical_changed = [x for x in changed if x in set(historical_files)]
+    historical_changed = [
+        x for x in changed
+        if x in set(historical_files) and x not in set(ALLOWED_CURRENT_DOCS) and x not in set(migration_authorized_changes)
+    ]
     # Private M9.4B artifacts verified hash-only (no content parsed); M23 private checkpoint metadata.
     private_ok = 0
     private_hashes = {}
@@ -179,6 +241,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         "historical_tracked_files_verified": protected_tracked_count,
         "changed_tracked_files": changed,
         "allowed_current_doc_changes": allowed_changes,
+        "authorized_historical_migration_changes": migration_authorized_changes,
         "unauthorized_tracked_changes": unauthorized_changes,
         "deleted_tracked_files": deleted,
         "untracked_new_files": untracked,

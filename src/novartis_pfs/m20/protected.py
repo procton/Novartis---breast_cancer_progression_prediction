@@ -6,6 +6,12 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
+
 from .config import REPORT_DATE, sha256_file
 
 ALLOWED_M20_DOCUMENTATION_PATHS = {
@@ -44,6 +50,11 @@ def verify_protected_evidence(repo_root: str | Path, config: Mapping[str, Any]) 
     raw_hashes = integ["raw_csv_files_sha256"]
     private_hashes = integ["private_m9_4b_artifacts_sha256"]
 
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
+
     # 1. Protected tracked historical files (excluding documentation explicitly authorized for M20 update).
     mismatches = []
     allowed_doc_present = []
@@ -52,8 +63,7 @@ def verify_protected_evidence(repo_root: str | Path, config: Mapping[str, Any]) 
         if rel in ALLOWED_M20_DOCUMENTATION_PATHS:
             allowed_doc_present.append(rel)
             continue
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             mismatches.append(rel)
         checked_non_doc += 1
     if mismatches:
@@ -97,8 +107,7 @@ def verify_protected_evidence(repo_root: str | Path, config: Mapping[str, Any]) 
         if rel in ALLOWED_M20_DOCUMENTATION_PATHS:
             m19r_excluded_docs.append(rel)
             continue
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             m19r_deliverable_mismatches.append(rel)
         m19r_checked += 1
     if m19r_deliverable_mismatches:

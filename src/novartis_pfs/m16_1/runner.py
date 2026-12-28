@@ -31,6 +31,12 @@ from importlib import metadata as importlib_metadata
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from novartis_pfs.governance.historical_inventory import (
+    HistoricalMigrationError,
+    historical_file_matches,
+    load_migration_registry,
+)
+
 import numpy as np
 import pandas as pd
 
@@ -210,9 +216,12 @@ def _base_report(context: M16_1Context) -> dict[str, Any]:
 def verify_protected_evidence(root: Path, config: Mapping[str, Any]) -> dict[str, int]:
     integ = config["integrity_requirements"]
     mismatches: list[str] = []
+    try:
+        migration_entries = {e["path"]: e for e in load_migration_registry(root)["entries"]}
+    except HistoricalMigrationError:
+        migration_entries = {}
     for rel, expected in dict(integ["preserved_tracked_files_sha256"]).items():
-        p = root / rel
-        if not p.is_file() or sha256_file(p) != expected:
+        if not historical_file_matches(root, rel, expected, entries=migration_entries):
             mismatches.append(rel)
     for section in ("raw_csv_files_sha256", "m16_reports_sha256", "private_reference_artifacts_sha256"):
         for rel, expected in dict(integ.get(section, {})).items():

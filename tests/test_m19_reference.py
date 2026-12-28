@@ -150,7 +150,9 @@ def test_protected_evidence_discrepancy_audit() -> None:
     assert broader["private_m9_4b_artifacts_hash_verified"] == 4
     assert broader["private_m9_4b_hash_only_no_patient_content_parsed"] is True
     assert broader["submission_csv_present_at_repo_root"] is False
-    # All 760 protected files still match the recorded manifest in the working tree.
+    # All 760 protected files still match the recorded manifest in the working tree,
+    # with exact versioned migration entries permitted only where explicitly recorded.
+    from novartis_pfs.governance.historical_inventory import historical_manifest_matches
     config, _ = load_m19_config(CONFIG_PATH)
-    for rel, expected in config["integrity_requirements"]["preserved_tracked_files_sha256"].items():
-        assert sha256_file(ROOT / rel) == expected, rel
+    res = historical_manifest_matches(ROOT, config["integrity_requirements"]["preserved_tracked_files_sha256"])
+    assert res["all_match"], res["mismatches"][:5]

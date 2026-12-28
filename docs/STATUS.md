@@ -1,3 +1,30 @@
+# Current project state (M25R.3) — current status summary
+
+**Governance-Version:** `m25r3-1` | **Engineering milestone:** M25R.3 (governance refactoring and regression recovery; local completion report in `reports/M25R_3_governance_and_regression_recovery.md`).
+
+| Item | Current authoritative state |
+|---|---|
+| Latest accepted scientific milestone | **M25R.2 — K05 PriorMED temporal eligibility and provenance sensitivity** (`M25R_2_TEMPORAL_CONTRACT_VERIFIED`, accepted starting checkpoint `12961eab33c3e03a5dece59d91950e1f9dab9ade`) |
+| Latest engineering milestone | **M25R.3** governance/instruction architecture, live release registry, versioned historical migration and M17A regression recovery (engineering-only, no scientific change) |
+| Active development population | Frozen M3 registry development partition: **974 patients (515 events, 459 censored)**, frozen repeated **15-fold** evaluation (5 folds × seeds 2027/2028/2029) |
+| Confirmation status | 172-patient confirmation partition **consumed once in M9.4B**; no further independent confirmation access or rescoring authorized; private artifacts verified hash-only |
+| Reference architectures | **K03** historical clean primary `0.649927529242` / immutable scientific reference; **K04.1a** immutable accepted full-data deployment reference (complete 1,146 registry training population 606 events/540 censored) |
+| Latest experimental calibration | **K05** `V4_N07` development clean primary `0.652473955657` (N08 historical context `0.652279371390`); Owner-reported public leaderboard `0.70` is supplementary external evidence only; K05 is current experimental calibration, **not automatically promoted** |
+| M25R.2 outcomes | P0 `0.652473955657`, P1 `0.652473955657` (exact-parity mandatory defensive guard), P2 `0.652239190734` (preferred conservative policy subject to timing provenance), P3 `0.652184005916` (complete exclusion alternative); P2/P3 conditionally non-inferior only; no automatic deployment or retrospective K05 change |
+| Principal scientific uncertainty | **Registry-to-trial transportability**; only registry outcomes exist locally; combined/trial performance cannot be identified locally |
+| Current CPU-only policy | Current Owner authorization is CPU-only; no GPU/CUDA/Torch/TensorFlow, dependency installation, external data acquisition, hidden-test/confirmation access, full-data research refit, notebook generation/execution or Kaggle submission |
+| Current regression status | Baseline before M25R.3: 891 passed, 2 failed (M17A hardcoded notebook allowlist vs K05 release path), 0 skipped. Final M25R.3 local suite: **908 passed, 0 failed, 0 skipped**; both M17A regressions resolved; dedicated governance verification PASS. Evidence: `reports/m25r_3_baseline_regression.json`, `reports/m25r_3_final_regression.json`, `reports/M25R_3_governance_and_regression_recovery.md` |
+| Next proposed milestone | **M26 — Time-Dependent Integrated Pairwise Survival Ranking** (proposed only; **not executed**, requires separate Owner authorization after Architect review) |
+| Authorization status | M25R.2 accepted; M25R.3 engineering scope authorized; **no M26, scientific campaign, notebook/Kaggle execution or submission authorized** |
+
+Current authoritative documents: compact contract `AGENTS.md`; detailed governance
+`docs/GOVERNANCE.md`; navigation/reading paths `docs/PROJECT_MAP.md`; live notebook
+inventory `configs/notebook_release_registry.json`; historical instructions archive
+`docs/governance/archive/AGENTS_pre_M25R_3.md` (not active). Historical entries below are
+preserved unchanged for provenance.
+
+---
+
 # Project status — M19R independent scientific review complete locally; awaiting Architect review
 
 As of 2026-12-23. M8A complete locally (awaiting review); M1 accepted at `beccc07bd55d94ee1570f5bb6b0f81c26c1faace`; M2 accepted at `0ece6a817ae3b5203dd169ba62199b5236e7b592`; M3 accepted at `1946fa15e4712a9d0aa60c87bbd1848ccb58fa4a`; M4 accepted at `a37a0e027be0d7fdf448bf13f5d154b6b1499699`; M5 accepted at `449abfb3bef342ba986bf9b76cce438da8c066f4`; M6 accepted at `3a44841ddb71db028fb52d0e19cbd43dce128482`; K02 accepted at `d8ed4d57c1fc77e34542edf9cc8ea5bb0f1c79d7`; M7 accepted at `ab03bcc2cb661a1e32278737f254800d61f0da33`.

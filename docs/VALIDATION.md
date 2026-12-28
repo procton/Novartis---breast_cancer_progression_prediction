@@ -1,5 +1,17 @@
 # Validation protocol — M3 frozen framework (no model results yet)
 
+> **Current governance pointer (M25R.3, Governance-Version `m25r3-1`).** The frozen M3
+> metric, partition, fold and leakage contracts below remain unchanged and authoritative
+> for all scientific evaluation. Current operational requirements are root [`AGENTS.md`](../AGENTS.md),
+> [`docs/GOVERNANCE.md`](GOVERNANCE.md), [`docs/PROJECT_MAP.md`](PROJECT_MAP.md) and the
+> current-state block of [`docs/STATUS.md`](STATUS.md). Historical scientific validation
+> results are preserved as accepted; M25R.3 is engineering-only and does not change the
+> metric implementation, partitions, thresholds, experiments or confirmed status. The
+> 172-patient confirmation partition was consumed in M9.4B and is not an independent
+> holdout for later full-data releases. M12A/M12A.1/M12B/M12C, M19, K04.1/K04.1a, M25B.1
+> and M25R.2 records remain preserved; K05 remains experimental calibration only.
+
+
 ## 1. Official metric oracle and contracts
 
 - Authoritative implementation: pinned `lifelines==0.30.3` (resolved with compatible `pandas==2.3.3`, `numpy==2.5.5`, `scipy==1.18.1`, Python 3.13.7). Official within-stratum evaluation:

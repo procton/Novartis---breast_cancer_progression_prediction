@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Verify M25R.3 governance, instructions, historical migration and live notebooks.
+
+Default execution performs read-only verification and exits 0 only when every check
+passes. ``--write-reports`` additionally regenerates the aggregate M25R.3 governance
+reports deterministically. No model training, notebook execution, external access,
+confirmation access or submission occurs.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC = REPO_ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from novartis_pfs.governance.historical_inventory import (  # noqa: E402
+    MIGRATION_STARTING_CHECKPOINT,
+    verify_migration_registry,
+)
+from novartis_pfs.governance.instructions import (  # noqa: E402
+    GOVERNANCE_VERSION,
+    simulate_instruction_budget,
+    validate_agents_document,
+)
+from novartis_pfs.governance.inventory import (  # noqa: E402
+    build_governance_inventory,
+    build_protected_evidence_report,
+    build_startup_readiness_report,
+    generate_all_reports,
+)
+from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
+
+
+def run_checks(repo_root: Path) -> dict:
+    instructions = validate_agents_document(repo_root)
+    migration = verify_migration_registry(repo_root)
+    registry = verify_release_registry(repo_root)
+    inventory = build_governance_inventory(repo_root)
+    budget = simulate_instruction_budget(repo_root)
+    startup = build_startup_readiness_report(repo_root)
+    protected = build_protected_evidence_report(repo_root)
+    # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
+    legacy_ok = None
+    legacy_error = None
+    try:
+        from novartis_pfs.m25.release_inventory import verify_release_inventory
+
+        legacy = verify_release_inventory(repo_root)
+        legacy_ok = bool(legacy.get("status") == "PASS" and legacy.get("all_checks_passed") is True)
+    except Exception as exc:  # pragma: no cover - reported fail-closed
+        legacy_ok = False
+        legacy_error = f"{type(exc).__name__}: {exc}"
+    failures = []
+    if instructions.get("status") != "PASS":
+        failures.append("instructions")
+    if not instructions.get("within_hard_max"):
+        failures.append("agents_hard_max")
+    if not instructions.get("archive_byte_identical_to_original"):
+        failures.append("archive_integrity")
+    if migration.get("status") != "PASS":
+        failures.append("migration")
+    if registry.get("status") != "PASS" or not registry.get("k05_identity_verified"):
+        failures.append("release_registry")
+    if inventory.get("status") != "PASS":
+        failures.append("governance_inventory")
+    if inventory["classification_counts"].get("AMBIGUOUS_REQUIRES_REVIEW", 0) > 0:
+        # Unresolved ambiguities are explicitly documented/escalated, not silently resolved.
+        pass
+    if not budget.get("all_budgets_fit_completely"):
+        failures.append("instruction_budget")
+    if startup.get("status") != "PASS" or startup.get("onboarding_questions_answered") != 20:
+        failures.append("startup_readiness")
+    if protected.get("status") != "PASS":
+        failures.append("protected_evidence")
+    if legacy_ok is not True:
+        failures.append("legacy_release_inventory_compatibility")
+    return {
+        "schema_version": "m25r-3-governance-verification-v1",
+        "milestone": "M25R.3",
+        "governance_version": GOVERNANCE_VERSION,
+        "starting_checkpoint": MIGRATION_STARTING_CHECKPOINT,
+        "status": "PASS" if not failures else "FAIL",
+        "all_checks_passed": not failures,
+        "failures": failures,
+        "summary": {
+            "agents_bytes": instructions["agents_bytes"],
+            "agents_within_20000_warning_threshold": instructions["agents_bytes"] <= instructions["warning_threshold_bytes"],
+            "agents_within_25000_hard_max": instructions["within_hard_max"],
+            "archive_sha256": instructions["archive_sha256"],
+            "archive_byte_identical": instructions["archive_byte_identical_to_original"],
+            "required_sections_present": instructions["required_sections_present"],
+            "migration_entries": migration["entry_count"],
+            "migration_counts_by_category": migration["counts_by_category"],
+            "registered_notebooks": registry["registered_entry_count"],
+            "tracked_notebooks": registry["tracked_notebook_count"],
+            "notebook_counts_by_category": registry["counts_by_category"],
+            "k05_identity_verified": registry["k05_identity_verified"],
+            "inventory_entries": inventory["entry_count"],
+            "inventory_classification_counts": inventory["classification_counts"],
+            "ambiguities_escalated": inventory["unresolved_external_documentation_ambiguities"],
+            "budgets_all_fit": budget["all_budgets_fit_completely"],
+            "onboarding_questions_answered": startup["onboarding_questions_answered"],
+            "protected_evidence_status": protected["status"],
+            "raw_csvs_verified": protected["raw_csv_files_verified"],
+            "private_m9_4b_hashes_verified": protected["private_m9_4b_artifacts_verified_hash_only"],
+            "legacy_m25b1_inventory_compatible": legacy_ok,
+        },
+        "legacy_inventory_error": legacy_error,
+        "aggregate_only_no_patient_identifiers": True,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-reports", action="store_true", help="Regenerate aggregate M25R.3 governance reports")
+    parser.add_argument("--json", action="store_true", help="Print full JSON verification result")
+    parser.add_argument("--repo-root", default=str(REPO_ROOT))
+    args = parser.parse_args()
+    root = Path(args.repo_root).resolve()
+    try:
+        if args.write_reports:
+            written = generate_all_reports(root)
+            result = run_checks(root)
+            result["reports_written"] = written
+        else:
+            result = run_checks(root)
+    except Exception as exc:
+        result = {
+            "schema_version": "m25r-3-governance-verification-v1",
+            "status": "FAIL",
+            "all_checks_passed": False,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+        print(json.dumps(result, indent=2) if args.json else f"FAIL: {result['error']}")
+        return 2
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        print(f"M25R.3 governance verification: {result['status']}")
+        for key, value in result.get("summary", {}).items():
+            print(f"  {key}: {value}")
+        if result.get("failures"):
+            print(f"  failures: {result['failures']}")
+    return 0 if result.get("status") == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
