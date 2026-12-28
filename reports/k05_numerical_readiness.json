@@ -1,0 +1,63 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_m25a_numerical_gates_passed": true,
+  "config_sha256": "6f1fa38e37175896203fdaad7980d7af8c6eabb3fda83bfd8068131f6ffb6d75",
+  "date": "2026-12-28",
+  "measured": {
+    "max_c7_coefficient_diff": 4.3831865220722577e-13,
+    "max_final_prediction_diff_vs_m23": 5.095646127273312e-12,
+    "max_fold_score_diff_vs_m23": 0.0,
+    "max_n07_arithmetic_residual": 0.0,
+    "max_projection_entry_diff": 1.092459456231154e-13,
+    "max_training_raw_diffs": {
+      "A0": 0.0,
+      "B2": 0.0,
+      "C7": 1.3548495658710635e-11
+    },
+    "max_validation_raw_diffs": {
+      "A0": 0.0,
+      "B2": 0.0,
+      "C7": 1.5286744092790627e-11
+    },
+    "pooled_final_sd_ddof0": 0.31681756321117727
+  },
+  "milestone": "M25A",
+  "readiness_gate_definitions": [
+    "Finite model parameters",
+    "Finite projection and coefficients",
+    "Finite reference arrays",
+    "Finite component predictions",
+    "Finite ensemble predictions",
+    "No unexpected numerical collapse",
+    "No invalid dependency/API fallback",
+    "Accepted submission-format compatibility",
+    "Accepted development reproduction",
+    "Exact N07 arithmetic",
+    "No accidental normalization/clipping"
+  ],
+  "readiness_gates": {
+    "accepted_development_reproduction": true,
+    "finite_component_predictions": true,
+    "finite_ensemble_predictions": true,
+    "finite_model_parameters": true,
+    "finite_projection_and_coefficients": true,
+    "finite_reference_arrays": true,
+    "n07_arithmetic_exact": true,
+    "no_accidental_c_normalization_or_second_normalization": true,
+    "no_accidental_clipping": true,
+    "no_query_dependent_statistics": true,
+    "no_unexpected_numerical_collapse": true,
+    "single_row_batch_row_order_invariance_pending_m25b_parity": true,
+    "submission_contract_compatible": true
+  },
+  "runtime_profile_compatibility_verified_in_m25b": true,
+  "schema_version": "k05-numerical-readiness-v1",
+  "scientific_definition_sha256": "81d670299a717daa9fa0ee981b3d018d46d9b77eccef60d5576f7fb31c936541",
+  "status": "PASS",
+  "submission_contract": {
+    "accepted_project_validator": "validate_submission_frame validates finite numeric non-boolean/non-complex, exact IDs, UTF-8; no bounded-range restriction.",
+    "negative_and_gt_one_scores_permitted": true,
+    "no_silent_clipping_or_rescaling": true,
+    "official_contract_summary": "Notebook-only; UTF-8 submission.csv; exact header USUBJID,prediction; one row per test ID; finite numeric non-boolean risk. Row order aligned by evaluator; IDs must match exactly. No requirement that predictions lie in [0,1]."
+  }
+}

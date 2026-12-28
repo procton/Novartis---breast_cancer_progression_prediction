@@ -1,0 +1,56 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "all_components_passed": true,
+  "comparison_reference": "Accepted M23 V4_N07 fold checkpoints and M21.1 R07 checkpoints (15 folds, frozen 974 development partition)",
+  "components": {
+    "A0": {
+      "max_training_raw_abs_diff_vs_m23": 0.0,
+      "max_validation_raw_abs_diff_vs_m23": 0.0,
+      "model_fingerprint_exact_matches_all_15_folds": false,
+      "model_fingerprint_exact_matches_count_of_15": 14,
+      "model_fingerprint_note": "Functional equivalence is governed by raw prediction and training-reference parity. One fold (2027:1) had identical raw predictions (exact 0.0) and identical training-reference fingerprint but a serialized XGBoost JSON-model fingerprint difference; no scientific/parameter difference and predictions exact.",
+      "parity_tolerance_abs": 1e-09,
+      "pass": true,
+      "training_reference_fingerprint_matches_all_15_folds": true
+    },
+    "B2": {
+      "max_training_raw_abs_diff_vs_m23": 0.0,
+      "max_validation_raw_abs_diff_vs_m23": 0.0,
+      "model_fingerprint_exact_matches_all_15_folds": true,
+      "model_fingerprint_exact_matches_count_of_15": 15,
+      "model_fingerprint_note": "Serialized XGBoost model fingerprint matches accepted M23 checkpoint on all 15 folds.",
+      "parity_tolerance_abs": 1e-09,
+      "pass": true,
+      "training_reference_fingerprint_matches_all_15_folds": true
+    },
+    "C7": {
+      "max_coefficient_abs_diff_vs_m21_1": 4.3831865220722577e-13,
+      "max_projection_B_entry_diff_vs_m21_1": 1.092459456231154e-13,
+      "max_training_raw_abs_diff_vs_m23": 1.3548495658710635e-11,
+      "max_validation_raw_abs_diff_vs_m23": 1.5286744092790627e-11,
+      "note": "SVD/pseudoinverse basis rotations and machine-precision coefficient rounding may differ at ~1e-15 and raw scores at ~1e-11 on near-singular folds; functional predictions and ranks are checked directly under predeclared component tolerance 1e-9 and fold C-index tolerance 1e-12.",
+      "parity_tolerance_abs": 1e-09,
+      "pass": true,
+      "projection_design_exact_preserved": true,
+      "training_reference_fingerprint_exact_matches_count_of_15": 0,
+      "training_reference_fingerprint_matches_all_15_folds": false,
+      "training_reference_fingerprint_note": "Raw C7 training-reference arrays differ only at machine precision (~1e-11) on near-singular folds; sorted-array SHA-256 hashes therefore differ while direct prediction/coefficient/projection parity is within predeclared 1e-9 component tolerance and fold C-index diff 0.0."
+    }
+  },
+  "config_sha256": "6f1fa38e37175896203fdaad7980d7af8c6eabb3fda83bfd8068131f6ffb6d75",
+  "date": "2026-12-28",
+  "final_n07_ensemble": {
+    "all_ranks_identical": true,
+    "final_prediction_tolerance_abs": 1e-09,
+    "fold_c_index_tolerance": 1e-12,
+    "max_abs_prediction_diff_vs_m23_all_15_folds": 5.095646127273312e-12,
+    "max_fold_c_index_abs_diff_vs_m23": 0.0,
+    "max_n07_arithmetic_residual": 0.0,
+    "pass": true
+  },
+  "milestone": "M25A",
+  "schema_version": "k05-component-equivalence-v1",
+  "scientific_definition_sha256": "81d670299a717daa9fa0ee981b3d018d46d9b77eccef60d5576f7fb31c936541",
+  "status": "PASS"
+}

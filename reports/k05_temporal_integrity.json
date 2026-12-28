@@ -1,0 +1,213 @@
+{
+  "accepted_development_feature_equivalence_preserved": true,
+  "actual_development_training_counts": {
+    "patients": 1146,
+    "prior_rows": {
+      "PriorMED": 1180,
+      "PriorRAD": 738,
+      "PriorSUR": 909
+    },
+    "stageinitday_gt99_count": 0,
+    "stageinitday_max": -0.5,
+    "stageinitday_min": -16574.0
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "all_adversarial_tests_passed": true,
+  "authoritative_training_temporal_audit": {
+    "day_100_plus_rejected": true,
+    "day_99_included": true,
+    "explicit_future_information_rejected": true,
+    "longitudinal_tables": {
+      "ECG": {
+        "blank_rows": 0,
+        "column": "ECGDAY",
+        "gt_99_rejected_rows": 0,
+        "max_day": 99.0,
+        "min_day": -236.0,
+        "rows": 2324
+      },
+      "ECOG": {
+        "blank_rows": 0,
+        "column": "ECOGDAY",
+        "gt_99_rejected_rows": 0,
+        "max_day": 99.0,
+        "min_day": 0.0,
+        "rows": 4311
+      },
+      "QS1": {
+        "blank_rows": 0,
+        "column": "QSDAY",
+        "gt_99_rejected_rows": 0,
+        "max_day": 99.0,
+        "min_day": -21.0,
+        "rows": 1336
+      },
+      "QS2": {
+        "blank_rows": 0,
+        "column": "QSDAY",
+        "gt_99_rejected_rows": 0,
+        "max_day": 99.0,
+        "min_day": -35.0,
+        "rows": 1335
+      },
+      "VS": {
+        "blank_rows": 0,
+        "column": "VSTESTDAY",
+        "gt_99_rejected_rows": 0,
+        "max_day": 99.0,
+        "min_day": -75.0,
+        "rows": 4632
+      }
+    },
+    "no_silent_feature_removal": true,
+    "policy_id": "k05_defensive_temporal_validation_v1",
+    "prior_tables": {
+      "PriorMED": {
+        "end_blank_rows": 54,
+        "end_column": "PTMEDENDDAY",
+        "end_known_ongoing_gt_99_rows": 0,
+        "explicit_future_start_rejected_rows": 0,
+        "rows": 1180,
+        "start_blank_rows": 25,
+        "start_column": "PTMEDSTARTDAY",
+        "unknown_timing_retained_accepted_historical_semantics": true
+      },
+      "PriorRAD": {
+        "end_blank_rows": 44,
+        "end_column": "RADIOENDDAY",
+        "end_known_ongoing_gt_99_rows": 0,
+        "explicit_future_start_rejected_rows": 0,
+        "rows": 738,
+        "start_blank_rows": 25,
+        "start_column": "RADIOSTARTDAY",
+        "unknown_timing_retained_accepted_historical_semantics": true
+      },
+      "PriorSUR": {
+        "end_blank_rows": null,
+        "end_column": null,
+        "end_known_ongoing_gt_99_rows": null,
+        "explicit_future_start_rejected_rows": 0,
+        "rows": 909,
+        "start_blank_rows": 6,
+        "start_column": "SURGERYDAY",
+        "unknown_timing_retained_accepted_historical_semantics": true
+      }
+    },
+    "source_main_row_count": 1146,
+    "stageinitday": {
+      "blank_rows": 0,
+      "column": "STAGEINITDAY",
+      "gt_99_rejected_rows": 0,
+      "max_day": -0.5,
+      "min_day": -16574.0,
+      "rows": 1146
+    },
+    "status": "PASS",
+    "unknown_prior_timing_retained": true
+  },
+  "config_sha256": "6f1fa38e37175896203fdaad7980d7af8c6eabb3fda83bfd8068131f6ffb6d75",
+  "date": "2026-12-28",
+  "failure_semantics": "Fail closed with K05TemporalIntegrityError before feature aggregation; no future row is partially masked into clinical categories.",
+  "limitations": [
+    "Unknown prior start/end timing and blank prior end dates retain accepted historical semantics; they are not manufactured or imputed.",
+    "M22 aggregate toxicity counts are documented observation-window aggregates without row-level onset timestamps; M12A.1 semantics remain unchanged.",
+    "This is defensive production validation; it does not alter historical K03/K04.1a source."
+  ],
+  "milestone": "M25A",
+  "no_feature_change_on_valid_inputs": true,
+  "schema_version": "k05-temporal-integrity-v1",
+  "scientific_definition_sha256": "81d670299a717daa9fa0ee981b3d018d46d9b77eccef60d5576f7fb31c936541",
+  "status": "PASS",
+  "synthetic_adversarial_fixture_tests": [
+    {
+      "case": "valid_sparse_fixture",
+      "predictions_finite": true,
+      "rows": 12,
+      "status": "PASS"
+    },
+    {
+      "case": "missing_supplementary_table_files_tolerated",
+      "predictions_finite": true,
+      "rows": 11,
+      "status": "PASS"
+    },
+    {
+      "case": "day_99_longitudinal_included",
+      "expected": "PASS",
+      "observed": "PASS",
+      "passed": true
+    },
+    {
+      "case": "day_100_longitudinal_rejected",
+      "expected": "REJECT",
+      "message_class": "K05TemporalIntegrityError",
+      "message_summary": "ECOG: ECOGDAY >99 rejected before feature construction (1 rows)",
+      "passed": true
+    },
+    {
+      "case": "blank_required_longitudinal_day_rejected",
+      "expected": "REJECT",
+      "passed": true
+    },
+    {
+      "case": "stageinitday_gt99_rejected",
+      "expected": "REJECT",
+      "passed": true
+    },
+    {
+      "case": "stageinitday_negative_history_preserved",
+      "expected": "PASS",
+      "observed": "PASS",
+      "passed": true
+    },
+    {
+      "case": "future_PriorMED_PTMEDSTARTDAY_gt99_rejected_before_aggregation",
+      "expected": "REJECT",
+      "passed": true,
+      "populated_associated_categories_present": true
+    },
+    {
+      "case": "unknown_PriorMED_start_retained_historical_semantics",
+      "expected": "PASS",
+      "masked_end_not_imputed": true,
+      "passed": true
+    },
+    {
+      "case": "future_PriorRAD_RADIOSTARTDAY_gt99_rejected_before_aggregation",
+      "expected": "REJECT",
+      "passed": true,
+      "populated_associated_categories_present": true
+    },
+    {
+      "case": "unknown_PriorRAD_start_retained_historical_semantics",
+      "expected": "PASS",
+      "masked_end_not_imputed": true,
+      "passed": true
+    },
+    {
+      "case": "future_PriorSUR_SURGERYDAY_gt99_rejected_before_aggregation",
+      "expected": "REJECT",
+      "passed": true,
+      "populated_associated_categories_present": true
+    },
+    {
+      "case": "unknown_PriorSUR_start_retained_historical_semantics",
+      "expected": "PASS",
+      "masked_end_not_imputed": true,
+      "passed": true
+    },
+    {
+      "case": "toxicity_missing_zero_positive_duplicate_ecg_ecog_finite",
+      "expected": "PASS",
+      "observed": "PASS",
+      "passed": true,
+      "predictions_finite": true
+    },
+    {
+      "case": "reordered_patients_and_supplementary_rows_temporal_pass",
+      "expected": "PASS",
+      "observed": "PASS",
+      "passed": true
+    }
+  ]
+}

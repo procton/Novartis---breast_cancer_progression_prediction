@@ -208,6 +208,7 @@ def test_m14a_protected_evidence_and_no_new_notebooks_or_submission(m14a_bundle)
     assert sorted(p.name for p in (REPO_ROOT / "notebooks").glob("*.ipynb")) == [
         "k01_ecog_calibration.ipynb", "k02_xgb_aft_ecog.ipynb", "k03_three_family_ensemble.ipynb",
         "k04_1_native_runtime_ensemble.ipynb", "k04_1a_native_runtime_ensemble.ipynb", "k04_full_data_three_family_ensemble.ipynb",
+        "k05_enhanced_three_family_ensemble.ipynb",
     ]
     assert sorted(p.name for p in (REPO_ROOT / "notebooks/research").glob("*.ipynb")) == [
         "m8b_gpu_foundation_screening.ipynb", "m8b_gpu_preflight.ipynb",

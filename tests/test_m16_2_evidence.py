@@ -61,6 +61,7 @@ def test_m16_2_deliverables_hashes_canonical_and_historical_preservation() -> No
         "k01_ecog_calibration.ipynb", "k02_xgb_aft_ecog.ipynb", "k03_three_family_ensemble.ipynb",
         "k04_1_native_runtime_ensemble.ipynb", "k04_1a_native_runtime_ensemble.ipynb",
         "k04_full_data_three_family_ensemble.ipynb",
+        "k05_enhanced_three_family_ensemble.ipynb",
     ]
     assert sorted(p.name for p in (REPO_ROOT / "notebooks/research").glob("*.ipynb")) == [
         "m8b_gpu_foundation_screening.ipynb", "m8b_gpu_preflight.ipynb",
