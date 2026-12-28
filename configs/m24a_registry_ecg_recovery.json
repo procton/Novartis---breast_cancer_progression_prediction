@@ -1,0 +1,740 @@
+{
+  "accepted_previous_statuses": {
+    "M23": "M23_NORMALIZATION_AND_INTEGRATION_PROMISING",
+    "M23_1": "M23_1_DISTINCT_TRANSFER_HYPOTHESIS_IDENTIFIED"
+  },
+  "authorized_scope": "M23.1a statistical/temporal corrections and M24A local registry-only QRS/PR research; no M24B/routing/notebook/submission/confirmation/full-data refit",
+  "candidate_panel": [
+    {
+      "architecture": "V0_N00",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "group": "R",
+      "id": "R00_K03",
+      "normalization": "N00",
+      "role": "reference_k03"
+    },
+    {
+      "architecture": "V4_N08",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "group": "R",
+      "id": "R01_V4_N08",
+      "normalization": "N08",
+      "role": "primary_experimental_reference"
+    },
+    {
+      "architecture": "V0_N08",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "group": "R",
+      "id": "R02_V0_N08",
+      "normalization": "N08",
+      "role": "variance_normalized_reference"
+    },
+    {
+      "architecture": "V4_N07",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "group": "R",
+      "id": "R03_V4_N07",
+      "normalization": "N07",
+      "role": "clean_performance_reference"
+    },
+    {
+      "architecture": "V0_N00",
+      "block": "control",
+      "component_modified": "C0",
+      "group": "K",
+      "id": "K01_C_ECG_CONTROL",
+      "normalization": "N00",
+      "parent": "R00_K03",
+      "role": "matched_ecg_control"
+    },
+    {
+      "architecture": "V0_N00",
+      "block": "qrs_pr",
+      "component_modified": "C0",
+      "group": "K",
+      "id": "K02_C_QRS_PR",
+      "matched_control": "K01_C_ECG_CONTROL",
+      "normalization": "N00",
+      "parent": "R00_K03",
+      "role": "genuine_qrs_pr_recovery",
+      "training_permutation_control": "K03_C_QRS_PR_PERMUTED"
+    },
+    {
+      "architecture": "V0_N00",
+      "block": "qrs_pr_training_permuted",
+      "component_modified": "C0",
+      "group": "K",
+      "id": "K03_C_QRS_PR_PERMUTED",
+      "normalization": "N00",
+      "parent": "R00_K03",
+      "permutation_seed": 24101,
+      "role": "training_permutation_negative_control"
+    },
+    {
+      "architecture": "V4_N08",
+      "block": "control",
+      "component_modified": "C7",
+      "group": "V",
+      "id": "V01_C_ECG_CONTROL",
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "role": "matched_ecg_control"
+    },
+    {
+      "architecture": "V4_N08",
+      "block": "qrs_pr",
+      "component_modified": "C7",
+      "group": "V",
+      "id": "V02_C_QRS_PR",
+      "matched_control": "V01_C_ECG_CONTROL",
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "role": "genuine_qrs_pr_recovery_primary",
+      "training_permutation_control": "V03_C_QRS_PR_PERMUTED"
+    },
+    {
+      "architecture": "V4_N08",
+      "block": "qrs_pr_training_permuted",
+      "component_modified": "C7",
+      "group": "V",
+      "id": "V03_C_QRS_PR_PERMUTED",
+      "normalization": "N08",
+      "parent": "R01_V4_N08",
+      "permutation_seed": 24101,
+      "role": "training_permutation_negative_control"
+    },
+    {
+      "architecture": "V0_N00",
+      "block": "control",
+      "component_modified": "A0+B0",
+      "group": "T",
+      "id": "T01_AB_ECG_CONTROL",
+      "normalization": "N00",
+      "parent": "R00_K03",
+      "role": "matched_ecg_control"
+    },
+    {
+      "architecture": "V0_N00",
+      "block": "qrs_pr",
+      "component_modified": "A0+B0",
+      "group": "T",
+      "id": "T02_AB_QRS_PR",
+      "matched_control": "T01_AB_ECG_CONTROL",
+      "normalization": "N00",
+      "parent": "R00_K03",
+      "role": "nonlinear_secondary_signal",
+      "training_permutation_control": null
+    }
+  ],
+  "config_version": "1",
+  "contrasts": {
+    "all_candidates_vs_k03": true,
+    "all_primary_contrasts_required": true,
+    "negative_control": [
+      [
+        "K02_C_QRS_PR",
+        "K03_C_QRS_PR_PERMUTED"
+      ],
+      [
+        "V02_C_QRS_PR",
+        "V03_C_QRS_PR_PERMUTED"
+      ],
+      [
+        "T02_AB_QRS_PR",
+        "T01_AB_ECG_CONTROL"
+      ]
+    ],
+    "primary_experimental": [
+      "V02_C_QRS_PR",
+      "R01_V4_N08"
+    ],
+    "primary_reference": [
+      "V02_C_QRS_PR",
+      "R00_K03"
+    ],
+    "primary_specificity": [
+      "V02_C_QRS_PR",
+      "V01_C_ECG_CONTROL"
+    ],
+    "secondary": [
+      [
+        "K02_C_QRS_PR",
+        "R00_K03"
+      ],
+      [
+        "K02_C_QRS_PR",
+        "K01_C_ECG_CONTROL"
+      ],
+      [
+        "T02_AB_QRS_PR",
+        "R00_K03"
+      ],
+      [
+        "T02_AB_QRS_PR",
+        "T01_AB_ECG_CONTROL"
+      ]
+    ]
+  },
+  "criteria": {
+    "clinical_recovery_qualification": {
+      "T02_note": "T02 lacks dedicated training permutation control, secondary mechanism-only unless separately validated",
+      "clean_delta_vs_matched_ecg_control_min": 0.001,
+      "clean_delta_vs_matched_parent_min": 0.0015,
+      "complete_qrs_pr_absence_E03_delta_vs_parent_min": -0.003,
+      "genuine_minus_training_permutation_min": 0.001,
+      "mean_frozen_delta_vs_parent_min": -0.001,
+      "mean_schedule_delta_vs_parent_min": -0.001,
+      "nonnegative_folds_min": 9,
+      "positive_repeat_means_min": 2,
+      "worst_frozen_delta_vs_parent_min": -0.002,
+      "worst_schedule_delta_vs_parent_min": -0.003
+    },
+    "if_no_pass_close_bounded_branch": true,
+    "no_automatic_promotion": true,
+    "registry_specialist_research_route": {
+      "all_temporal_and_scientific_integrity_checks_pass": true,
+      "applies_to": [
+        "V02_C_QRS_PR",
+        "K02_C_QRS_PR"
+      ],
+      "clean_delta_vs_matched_ecg_control_min": 0.002,
+      "clean_registry_delta_vs_k03_min": 0.006,
+      "clinical_information_recovery_qualification_pass": true,
+      "complete_qrs_pr_absence_E03_delta_vs_k03_min": -0.003,
+      "conditional_algebra_note": "registry delta +0.006 would algebraically correspond to +0.003 combined if trial predictions remain unchanged; conditional illustration only; no actual combined improvement claimed",
+      "mean_frozen_delta_vs_k03_min": 0.003,
+      "mean_schedule_delta_vs_k03_min": 0.001,
+      "negative_control_gain_vs_matched_ecg_control_below": 0.002,
+      "positive_repeat_means_vs_k03_min": 2,
+      "strict_positive_folds_vs_k03_min": 10,
+      "strict_positive_folds_vs_matched_control_min": 9,
+      "worst_frozen_delta_vs_k03_min": -0.002,
+      "worst_schedule_delta_vs_k03_min": -0.003
+    },
+    "status_vocabulary": [
+      "M24A_REGISTRY_SPECIALIST_RESEARCH_ROUTE_PASSED",
+      "M24A_QRS_PR_CLINICAL_INFORMATION_PROMISING",
+      "M24A_NONLINEAR_SECONDARY_SIGNAL_ONLY",
+      "M24A_NEGATIVE_SCREENING_RESULT",
+      "M24A_INSUFFICIENT_ECG_SUPPORT",
+      "M24A_TEMPORAL_INTEGRITY_BLOCKED",
+      "M24A_BLOCKED"
+    ]
+  },
+  "date": "2026-12-28",
+  "expected_deliverables": [
+    "configs/m24a_registry_ecg_recovery.json",
+    "reports/m24a_reference_reconstruction.json",
+    "reports/m24a_ecg_coverage_audit.json",
+    "reports/m24a_ecg_feature_manifest.json",
+    "reports/m24a_feature_qualification.json",
+    "reports/m24a_matched_control_assessment.json",
+    "reports/m24a_temporal_verification.json",
+    "reports/m24a_projection_integrity.json",
+    "reports/m24a_negative_controls.json",
+    "reports/m24a_cv_results.json",
+    "reports/m24a_paired_comparisons.json",
+    "reports/m24a_robustness_results.json",
+    "reports/m24a_schedule_results.json",
+    "reports/m24a_component_analysis.json",
+    "reports/m24a_complementarity.json",
+    "reports/m24a_pair_margin_analysis.json",
+    "reports/m24a_candidate_comparison.csv",
+    "reports/m24a_decision_assessment.json",
+    "reports/m24a_runtime_resources.json",
+    "reports/m24a_protected_evidence_audit.json",
+    "reports/M24A_registry_ecg_information_recovery.md"
+  ],
+  "feature_blocks": {
+    "F_M24A_ECG_CONTROL_V1": {
+      "expected_control_columns": [
+        "control_qtcftime_baseline_ms",
+        "control_qtcftime_latest_ms",
+        "control_qtcftime_change_ms",
+        "control_egheartrat_baseline_bpm",
+        "control_egheartrat_latest_bpm",
+        "control_egheartrat_change_bpm"
+      ],
+      "expected_selected_source_set": "FALLBACK_QTCFTIME_EGHEARTRAT",
+      "fallback_source_order": [
+        "QTCFTIME",
+        "EGHEARTRAT"
+      ],
+      "matching": "match active feature count, temporal definitions, aggregation, preprocessing, missingness handling, support requirements; report remaining coverage/redundancy differences",
+      "preferred_source_order": [
+        "QTINTERV",
+        "RRINTERV"
+      ],
+      "rule": "if preferred QTINTERV/RRINTERV summaries duplicate active accepted M5/M7 ECG features, use fallback QTCFTIME then EGHEARTRAT; avoid exact duplicates/deterministic copies whenever possible; use closest defensible control and explicitly classify limitation; if comparability inadequate retain descriptive results and prohibit QRS/PR-specific benefit claim"
+    },
+    "F_M24A_QRS_PR_CLINICAL_V1": {
+      "columns": [
+        "qrs_baseline_ms",
+        "qrs_latest_ms",
+        "qrs_change_ms",
+        "pr_baseline_ms",
+        "pr_latest_ms",
+        "pr_change_ms"
+      ],
+      "forbidden_columns_or_predictors": [
+        "observation counts",
+        "visit counts",
+        "first or last observation day",
+        "timing gaps",
+        "missingness indicators for new features",
+        "treatment monitoring frequency",
+        "USUBJID",
+        "row ordering",
+        "STUDYTYPE",
+        "post-Day-99 information"
+      ],
+      "preprocessing": "outer-training-only median imputation and mean/population-SD standardization; no missingness indicators"
+    },
+    "known_documented_control_limitation": "All viable non-QRS/PR documented ECG baseline/latest/change summaries are already active M5/M7 ECG features; selected fallback control duplicates active ECG predictors and cannot provide independent biological specificity contrast. Interpret specificity cautiously; retain descriptive QRS/PR-specificity evidence with explicit limitation."
+  },
+  "implementation_version": "m24a-registry-ecg-recovery-v1",
+  "master_seed": 20261228,
+  "milestone": "M24A",
+  "negative_control": {
+    "single_training_permutation_is_diagnostic_not_definitive": true,
+    "training_permutation_rule": "within each outer-training partition jointly permute patient rows of eligible QRS/PR block preserving internal column relationships; fit preprocessing and model on permuted training block; evaluate on original unpermuted validation features; same permutation for corresponding K and V negative-control models within fold; no mixing train/validation; record permutation fingerprints",
+    "training_permutation_seed": 24101,
+    "validation_permutation_rule": "for genuine QRS/PR candidates, 20 predeclared deterministic validation-patient permutations within each outer-validation fold; fitted preprocessing/models/normalization references/outcomes frozen; descriptive only; not used for feature selection",
+    "validation_permutation_seeds": [
+      24101,
+      24102,
+      24103,
+      24104,
+      24105,
+      24106,
+      24107,
+      24108,
+      24109,
+      24110,
+      24111,
+      24112,
+      24113,
+      24114,
+      24115,
+      24116,
+      24117,
+      24118,
+      24119,
+      24120
+    ]
+  },
+  "pair_margin_protocol": {
+    "definition": "historical K03 A0/B0 normalized step-ECDF margin per comparable pair with K03 training-reference StepECDF; same bins for every candidate; descriptive only; no margin-dependent predictor/routing/weighting",
+    "historical_bins": [
+      [
+        0.0,
+        0.025,
+        "[0,0.025)"
+      ],
+      [
+        0.025,
+        0.05,
+        "[0.025,0.05)"
+      ],
+      [
+        0.05,
+        0.1,
+        "[0.05,0.10)"
+      ],
+      [
+        0.1,
+        0.2,
+        "[0.10,0.20)"
+      ],
+      [
+        0.2,
+        1.0,
+        "[0.20,1.00]"
+      ]
+    ],
+    "low_region_max": 0.1
+  },
+  "projection_regularization_integrity": {
+    "C0_integration": "append standardized new clinical block to accepted transfer preprocessed design; preserve l2=1.0, uniform exact full pairs, max_iter=400",
+    "C7_parity_required": true,
+    "N08_recompute": "each candidate N08 state fitted on its own real outer-training component C raw scores/steps; no validation-derived scaling; no second normalization after ensemble aggregation",
+    "component_C7_original_design": "[X, X B] where B is accepted original projection fitted from original clean outer-training X and Z only",
+    "new_block_integration": "append standardized new clinical columns as independent ordinary-Ridge block with multiplier 1.0 to original C7 design; do not use new ECG columns as projection targets; do not alter original clinical/category projection; fit expanded pairwise model jointly; preserve l2=1.0, uniform exact full pairs, max_iter=400, convergence criteria"
+  },
+  "reference_contract": {
+    "component_definitions": {
+      "A0": "K03 XGBoost survival:AFT compact clinical_baseline+ecog accepted",
+      "B0": "K03 XGBoost survival:Cox compact clinical_baseline+ecog accepted",
+      "B2": "M22 B02_BURDEN documented severe-toxicity/SAE burden XGBoost survival:Cox accepted",
+      "C0": "M21/M21.1 R00 original uniform full-pair linear pairwise ranking on F_SHARED_TRANSFER_V2 accepted",
+      "C7": "M21.1 R07 projected geometry [X, X B] exact M23 implementation accepted"
+    },
+    "expected_references": {
+      "K03_clean_primary": 0.6499275292421289,
+      "K03_mean_frozen_stress": 0.647185483631395,
+      "K03_worst_frozen_stress": 0.6422227588859797,
+      "K03_worst_schedule": 0.6458949201631937,
+      "V0_N08_clean_primary": 0.6512091611449796,
+      "V4_N07_clean_primary": 0.6524739556571552,
+      "V4_N08_clean_primary": 0.6522793713904805,
+      "V4_N08_delta_vs_K03": 0.0023518421483516,
+      "V4_N08_mean_frozen_delta_vs_K03": 0.0028320510328155,
+      "V4_N08_mean_schedule_delta_vs_K03": 0.0026511420042955,
+      "V4_N08_worst_frozen_delta_vs_K03": 0.0042050042067517,
+      "V4_N08_worst_schedule_delta_vs_K03": 0.0038397130277932
+    },
+    "m21_1_checkpoint_root": "artifacts/m21_1/m21_1-acdf9e86ba6ad952",
+    "m21_1_config_path": "configs/m21_1_regularization_decomposition.json",
+    "m21_1_config_sha256": "e9ce7aa5db030d7d75e082df95b9e81e2089999904ebdef83b5bf4b202712259",
+    "m21_1_experiment_fingerprint": "acdf9e86ba6ad952caffdbc5532980f17fb8572c4ef7e5d1ed3730b441064d38",
+    "m23_1a_protected_hashes": {
+      "configs/m23_1a_statistical_temporal_corrections.json": "2858f26acde3e638197c34c10ff3b1af8182fc2034b4d1296316585f7e1da762",
+      "reports/M23_1a_statistical_erratum.md": "3bd8cdbc28d69a3f7fdba3b07beb71ca26d40d5c4481ffafccbc46a10ecf1473",
+      "reports/M23_1a_statistical_temporal_corrections.md": "9976d7dfedc04c01d644cef875f45f967b0f7ea838d64c1a5bf90e4cc9717779",
+      "reports/m23_1a_controlled_selection_optimism.json": "9b1dcc557a790bd21ea2812e18c9908c9bddd9b02adfd37f412fa1bbf43f802d",
+      "reports/m23_1a_corrected_leaderboard_algebra.json": "286c0a1a5446d7c3ee9047f27d24dbda6265a311685556369649e6c582af31b0",
+      "reports/m23_1a_correction_integrity.json": "ae8e63b74364e136cbb09d5f31e36c245d886f7bea889d151ec49a4e2a7c6e28",
+      "reports/m23_1a_joint_leaderboard_simulation.json": "f0ed38f117b5989d6b669dc9667c13ff1556a9cd31e774b9c3ffc3c32ef8b462",
+      "reports/m23_1a_runtime_resources.json": "f7d6da9dbb59feafff79faf1224eb4c5aded1fca572ae50c6e4936de2a8cb814",
+      "reports/m23_1a_temporal_adversarial_verification.json": "dd4c8cad5ce1fb5af8e2aa47693df9c6c6dccaa539b18d2da9abd1864dc141da",
+      "reports/m23_1a_temporal_policy.json": "f6d6d2f9b1457978d6f61b09f71324afe57f165bd9b3b4cdd814d860c3d5fcd3",
+      "reports/m23_1a_temporal_policy_impact.json": "1878e634b13a525baa6503e4d9dcc32f87f9ca73805b698121d3fe30cdda5edb",
+      "scripts/run_m23_1a_audit.py": "d7dca311ebd8684a45d7cd806dc9e5dd5c46d8f5d1c25546ad368fe704e636d8"
+    },
+    "m23_checkpoint_root": "artifacts/m23/m23-bd93c7ed3d7d9e3b",
+    "m23_config_path": "configs/m23_score_normalization_integration.json",
+    "m23_config_sha256": "8e22ad3c095460a2df9a7bfcb311987ddbe81a38aa1d828b939802cde6a8f0eb",
+    "m23_experiment_fingerprint": "bd93c7ed3d7d9e3b21be35b6c14247ac2207a546d04f3e41435d797516d97a16"
+  },
+  "reporting_contract": {
+    "aggregate_only": true,
+    "config_sha_and_fingerprint_in_reports": true,
+    "deterministic_canonical_reports": true,
+    "no_patient_identifiers": true
+  },
+  "resource_policy": {
+    "benchmark_before_full_completion": true,
+    "budget_seconds": 1800,
+    "cpu_only": true,
+    "hard_peak_rss_gib": 10.0,
+    "private_artifacts_root": "artifacts/m24a",
+    "resumable_checksum_verified_checkpoints": true,
+    "target_peak_rss_gib": 2.0,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "scenarios": {
+    "all_42_stress_ids": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING",
+      "E01_QRS_UNAVAILABLE",
+      "E02_PR_UNAVAILABLE",
+      "E03_QRS_PR_UNAVAILABLE",
+      "E04_QRS_PR_BASELINE_ONLY",
+      "E05_QRS_PR_FOLLOWUP_ONLY",
+      "E06_ALL_ECG_UNAVAILABLE"
+    ],
+    "duplicate_and_invariant_policy": "E06 overlaps accepted S05a/S05c/S05d full-ECG-absence semantics and is not counted as independent evidence; E01-E05 are new validation-only ECG stresses; toxicity T01-T06 are prediction-invariant for all candidates due to pre-transform toxicity-only detail inputs and are not independent evidence",
+    "existing_36": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "groups": {
+      "frozen_robustness_13": [
+        "S01",
+        "S02_75pct",
+        "S02_50pct",
+        "S04",
+        "S05a_ecg_absent",
+        "S05b_qol_absent",
+        "S05c_ecg_and_qol_absent",
+        "S05d_longitudinal_absent",
+        "S05e_prior_history_absent",
+        "S03_input_ablation",
+        "K01_S_ECOG_DROPOUT",
+        "K01_S_ECOG_BASELINE_ONLY",
+        "K01_S_ECOG_FOLLOWUP_ONLY"
+      ],
+      "m12c_feature_block_6": [
+        "M12C_S_TOX_DETAIL_UNAVAILABLE",
+        "M12C_S_TOXICITY_ABSENT",
+        "M12C_S_MH_DETAIL_ABSENT",
+        "M12C_S_CM_DETAIL_ABSENT",
+        "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+        "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+      ],
+      "m21_categorical_4": [
+        "M21_S_RECEPTOR_UNKNOWN",
+        "M21_S_METASTATIC_UNKNOWN",
+        "M21_S_THERAPY_UNKNOWN",
+        "M21_S_STAGE_HISTORY_UNKNOWN"
+      ],
+      "m22_toxicity_6": [
+        "T01_CTC_DETAIL_ABSENT",
+        "T02_SAE_DETAIL_ABSENT",
+        "T03_SOC_ONLY",
+        "T04_HLG_ONLY",
+        "T05_RARE_DETAIL_PRUNED",
+        "T06_DETERMINISTIC_DETAIL_THINNING"
+      ],
+      "new_ecg_6": [
+        "E01_QRS_UNAVAILABLE",
+        "E02_PR_UNAVAILABLE",
+        "E03_QRS_PR_UNAVAILABLE",
+        "E04_QRS_PR_BASELINE_ONLY",
+        "E05_QRS_PR_FOLLOWUP_ONLY",
+        "E06_ALL_ECG_UNAVAILABLE"
+      ],
+      "schedule_7": [
+        "SCHED_28D_CADENCE",
+        "SCHED_56D_CADENCE",
+        "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "SCHED_LATE_FOLLOWUP_RETAINED",
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "SCHED_MISSING_LATE_FOLLOWUP",
+        "SCHED_COMPLETE_QOL_DROPOUT"
+      ]
+    },
+    "new_ecg_stress_definitions": {
+      "E01_QRS_UNAVAILABLE": "QRS features completely missing; PR/control and base unchanged",
+      "E02_PR_UNAVAILABLE": "PR features completely missing; QRS/control and base unchanged",
+      "E03_QRS_PR_UNAVAILABLE": "QRS and PR completely missing; control/base unchanged",
+      "E04_QRS_PR_BASELINE_ONLY": "QRS/PR feature computation restricted to ECGDAY<=0 rows only; baseline/latest equal baseline value, change missing; control/base unchanged",
+      "E05_QRS_PR_FOLLOWUP_ONLY": "QRS/PR feature computation restricted to ECGDAY>0 rows only; baseline missing, latest from follow-up, change missing; control/base unchanged",
+      "E06_ALL_ECG_UNAVAILABLE": "all ECG modalities unavailable: base M5 ECG features use accepted S05a_ecg_absent semantics and new QRS/PR/control features all missing"
+    },
+    "new_ecg_stresses": [
+      "E01_QRS_UNAVAILABLE",
+      "E02_PR_UNAVAILABLE",
+      "E03_QRS_PR_UNAVAILABLE",
+      "E04_QRS_PR_BASELINE_ONLY",
+      "E05_QRS_PR_FOLLOWUP_ONLY",
+      "E06_ALL_ECG_UNAVAILABLE"
+    ]
+  },
+  "schema_version": "m24a-registry-ecg-recovery-config-v1",
+  "scope_and_constraints": {
+    "STUDYTYPE_not_predictor": true,
+    "all_15_frozen_outer_folds_required": true,
+    "committed_reports_aggregate_only": true,
+    "confirmation_partition_excluded": true,
+    "cpu_only": true,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_patients": 974,
+    "frozen_development_partition_only": true,
+    "gpu_cuda_torch_tensorflow": false,
+    "kaggle_install_dependencies": [],
+    "new_dependencies": false,
+    "no_acquisition_frequency_predictors": true,
+    "no_automatic_M24B_advance": true,
+    "no_confirmation_patient_level_access_or_scoring": true,
+    "no_external_network_or_data": true,
+    "no_feature_parameter_weight_seed_normalization_search": true,
+    "no_full_data_training_or_refit": true,
+    "no_future_information": true,
+    "no_hidden_test_access": true,
+    "no_identifier_or_row_order_features": true,
+    "no_kaggle_library_modification": true,
+    "no_leaderboard_probing": true,
+    "no_masked_code_identification": true,
+    "no_notebook_generation_or_execution": true,
+    "no_production_routing": true,
+    "no_public_communications_or_forum_disclosure": true,
+    "no_retrospective_qualification_change": true,
+    "no_runtime_installation": true,
+    "no_submission": true,
+    "no_trial_performance_estimation": true,
+    "preserve_adr_057_adr_058": true,
+    "private_patient_level_artifacts_only_under_artifacts_m24a": true,
+    "trial_predictions_not_produced_or_claimed": true
+  },
+  "stage_a_ecg_qualification": {
+    "both_families_fail_status": "M24A_INSUFFICIENT_ECG_SUPPORT",
+    "disable_change_feature_if_support_fails_consistently": true,
+    "expected_active_qrs_pr_features": [
+      "qrs_baseline_ms",
+      "qrs_latest_ms",
+      "qrs_change_ms",
+      "pr_baseline_ms",
+      "pr_latest_ms",
+      "pr_change_ms"
+    ],
+    "independence_gates": {
+      "baseline_or_latest_min_valid_patients_each_outer_fold": 100,
+      "change_min_paired_valid_patients_each_outer_fold": 50,
+      "min_distinct_finite_values_each_active_feature_each_outer_fold": 2,
+      "outcome_access_during_qualification": false,
+      "temporal_eligibility_required": true,
+      "units_verified_or_defensible_numeric_required": true
+    },
+    "measurements": {
+      "PR": {
+        "source_column": "PRINTERV",
+        "unit": "ms"
+      },
+      "QRS": {
+        "source_column": "QRSINTERV",
+        "unit": "ms"
+      },
+      "fallback_control": [
+        [
+          "QTCFTIME",
+          "ms"
+        ],
+        [
+          "EGHEARTRAT",
+          "bpm"
+        ]
+      ],
+      "preferred_control": [
+        [
+          "QTINTERV",
+          "ms"
+        ],
+        [
+          "RRINTERV",
+          "ms"
+        ]
+      ]
+    },
+    "raw_columns": [
+      "USUBJID",
+      "ECGDAY",
+      "QTCFTIME",
+      "QTINTERV",
+      "QTINTERCAT",
+      "QRSINTERV",
+      "PRINTERV",
+      "RRINTERV",
+      "EGHEARTRAT"
+    ],
+    "source_file": "ECG.csv (registry raw development patients only; no trial rows)",
+    "temporal_rules": {
+      "baseline": "latest valid patient-day median measurement ECGDAY<=0 (Day0 included; negative prior days allowed)",
+      "blank_measurement": "ignored for that measurement without fabrication",
+      "blank_or_invalid_day": "explicitly rejected",
+      "change": "latest follow-up measurement day>0 minus baseline only if both valid and distinct days; otherwise missing",
+      "day100_plus": "explicitly rejected",
+      "day99": "accepted",
+      "invalid_non_numeric_measurement": "predeclared treated as invalid/missing excluded from valid measurement count; frequency reported",
+      "latest": "latest valid patient-day median measurement ECGDAY<=99",
+      "same_day_duplicates": "deterministic median of valid finite measurements",
+      "winsorization": "none; extreme observed values retained"
+    }
+  },
+  "starting_checkpoint": "39ebdbdb863335e562fb64989d6ddf15533dd391",
+  "uncertainty_validation": {
+    "disclosures": [
+      "repeated-fold dependence",
+      "accumulated historical development-set reuse",
+      "fixed-OOF bootstrap limitations (no refitting)",
+      "multiple comparisons",
+      "no independent confirmation",
+      "no trial outcome evidence",
+      "no guaranteed combined-score improvement"
+    ],
+    "fold_count": 15,
+    "paired_bootstrap": {
+      "accepted_event_censoring_strata": true,
+      "common_weights_across_all_comparisons_and_repeats": true,
+      "fixed_oof_predictions": true,
+      "metric": "accepted within-fold registry Harrell C-index",
+      "resamples": 2000,
+      "seed": 3201
+    },
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "2858f26acde3e638197c34c10ff3b1af8182fc2034b4d1296316585f7e1da762",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "e44ea24cd041d4f539eabff0b1e20e9b422315124c421c144d59afc9e1ec64ed",
+  "milestone": "M23.1a",
+  "schema_version": "m23-1a-temporal-adversarial-verification-v1",
+  "starting_checkpoint": "39ebdbdb863335e562fb64989d6ddf15533dd391",
+  "status": "PASS",
+  "tests": {
+    "DT02_conservative_exclusion_raw_feature_change": {
+      "changed_feature_count": 1,
+      "passed": true
+    },
+    "DT02_timing_classes": {
+      "counts": {
+        "future_start_rejected": 0,
+        "known_eligible": 1,
+        "known_ongoing": 1,
+        "patients_with_any_row": 1,
+        "temporally_indeterminate": 1,
+        "total_rows": 4,
+        "unknown_end": 0,
+        "unknown_start": 1
+      },
+      "passed": true
+    },
+    "DT03_response_reason_conservative_exclusion": {
+      "changed_feature_names": [
+        "priormed_response_favorable",
+        "priormed_response_progression",
+        "priormed_response_stable",
+        "priormed_reason_progression_induced",
+        "priormed_days_since_latest_known_end",
+        "priorrad_recorded_start_day_count",
+        "priorrad_distinct_location_count",
+        "priorrad_multiple_recorded_locations",
+        "priorrad_setting_adjuvant",
+        "priorrad_setting_neoadjuvant",
+        "priorrad_setting_other",
+        "priorrad_location_1",
+        "priorrad_location_2",
+        "priorrad_location_3",
+        "priorrad_location_4",
+        "priorrad_location_5",
+        "priorrad_location_6",
+        "priorrad_valid_duration_max_days",
+        "priorrad_valid_duration_median_days",
+        "priorrad_days_since_latest_known_end",
+        "priorrad_days_since_earliest_known_start",
+        "priorsurgery_recorded_day_count",
+        "priorsurgery_days_since_latest_surgery",
+        "priorsurgery_residual_no_disease",
+        "priorsurgery_residual_yes_disease",
+        "priorsurgery_residual_not_applicable_98",
+        "priorsurgery_residual_unknown_99"
+      ],
+      "passed": true
+    },
+    "DT04_stageinitday_bounds": {
+      "passed": true,
+      "results": {
+        "-30": "accepted",
+        "0": "accepted",
+        "100": "rejected",
+        "150": "rejected",
+        "50": "accepted",
+        "99": "accepted"
+      }
+    },
+    "DT05_longitudinal_day99_accepted_day100_blank_rejected": {
+      "cases": {
+        "-10": true,
+        "100": false,
+        "99": true,
+        "blank": false
+      },
+      "passed": true
+    },
+    "DT06_documented_observation_window_semantics": {
+      "passed": true,
+      "rule": "CTCCOUNT/SAECOUNT/category counts documented observation-window aggregates without individual timestamps; not independently timestamp-verified; no individual grade/onset inference."
+    },
+    "future_prior_med_rejected": {
+      "error": "DT01 future prior-treatment start rejected: PriorMED.PTMEDSTARTDAY >99 rows=1; entire affected record must be rejected before associated aggregation",
+      "passed": true
+    },
+    "future_prior_rad_rejected": {
+      "error": "DT01 future prior-treatment start rejected: PriorRAD.RADIOSTARTDAY >99 rows=1; entire affected record must be rejected before associated aggregation",
+      "passed": true
+    },
+    "future_prior_sur_rejected": {
+      "error": "DT01 future prior-treatment start rejected: PriorSUR.SURGERYDAY >99 rows=1; entire affected record must be rejected before associated aggregation",
+      "passed": true
+    },
+    "valid_early_unknown_end_class": {
+      "classes": {
+        "future_start_rejected": 0,
+        "known_eligible": 0,
+        "known_ongoing": 0,
+        "patients_with_any_row": 1,
+        "temporally_indeterminate": 0,
+        "total_rows": 1,
+        "unknown_end": 1,
+        "unknown_start": 0
+      },
+      "passed": true
+    }
+  }
+}

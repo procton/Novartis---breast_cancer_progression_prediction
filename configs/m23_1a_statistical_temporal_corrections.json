@@ -1,0 +1,359 @@
+{
+  "accepted_m23_status": "M23_NORMALIZATION_AND_INTEGRATION_PROMISING",
+  "algebra": {
+    "combined_scores": [
+      0.68,
+      0.7,
+      0.72,
+      0.73,
+      0.74,
+      0.76,
+      0.78,
+      0.8,
+      0.82
+    ],
+    "distinguish_unclipped_and_feasible_intersection": true,
+    "formula": "T = 2*S - R; dT/dR = -1; dT/dS = +2",
+    "historical_affected_paths": [
+      "reports/m23_1_leaderboard_algebra.json",
+      "reports/m23_1_leaderboard_plausibility.md",
+      "src/novartis_pfs/m23_1/stage_b.py",
+      "src/novartis_pfs/m23_1/reporting.py"
+    ],
+    "illustrative_rounded_display_not_exact_combined": true,
+    "mandatory_examples": [
+      {
+        "R": 0.66,
+        "S": 0.82
+      },
+      {
+        "S": 0.82,
+        "registry_interval": [
+          0.65,
+          0.67
+        ]
+      },
+      {
+        "R": 0.66,
+        "combined_interval": [
+          0.815,
+          0.825
+        ]
+      },
+      {
+        "R": 0.66,
+        "S": 0.82,
+        "both": true
+      }
+    ],
+    "registry_half_width": 0.01,
+    "registry_scores": [
+      0.6,
+      0.62,
+      0.64,
+      0.66,
+      0.68,
+      0.7,
+      0.72,
+      0.74,
+      0.76
+    ],
+    "rounding_half_width": 0.005
+  },
+  "config_version": "1",
+  "date": "2026-12-28",
+  "expected_deliverables": [
+    "configs/m23_1a_statistical_temporal_corrections.json",
+    "reports/M23_1a_statistical_erratum.md",
+    "reports/m23_1a_corrected_leaderboard_algebra.json",
+    "reports/m23_1a_correction_integrity.json",
+    "reports/m23_1a_joint_leaderboard_simulation.json",
+    "reports/m23_1a_controlled_selection_optimism.json",
+    "reports/m23_1a_temporal_policy.json",
+    "reports/m23_1a_temporal_policy_impact.json",
+    "reports/m23_1a_temporal_adversarial_verification.json",
+    "reports/M23_1a_statistical_temporal_corrections.md",
+    "reports/m23_1a_runtime_resources.json"
+  ],
+  "implementation_version": "m23-1a-statistical-temporal-corrections-v1",
+  "joint_simulation": {
+    "censor_fractions": [
+      0.2,
+      0.4,
+      0.6
+    ],
+    "event_model": "PH exponential T_event = Exp(1)*exp(-beta*Z); beta calibrated to latent uncensored population C target",
+    "informative_censor_hazard_multipliers": [
+      0.5,
+      2.0
+    ],
+    "latent_prognostic": "Z ~ N(0,1)",
+    "mechanisms": [
+      "independent_random_exponential",
+      "administrative_fixed_horizon"
+    ],
+    "no_inference_of_actual_leaderboard_mechanism": true,
+    "primary": {
+      "batch_size": 16,
+      "censor_registry": 0.4,
+      "censor_trial": 0.4,
+      "latent_reference_pairs": 200000,
+      "mechanism": "independent_random_exponential",
+      "n_registry": 180,
+      "n_trial": 121,
+      "observed_population_reference_pairs": 150000,
+      "registry_targets": [
+        0.64,
+        0.66,
+        0.68,
+        0.7
+      ],
+      "replicates": 5000,
+      "seed_base": 20261229,
+      "thresholds": [
+        0.74,
+        0.76,
+        0.78,
+        0.8,
+        0.82
+      ],
+      "trial_targets": [
+        0.7,
+        0.74,
+        0.78,
+        0.82,
+        0.86,
+        0.9
+      ]
+    },
+    "quantile_levels": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.99,
+      0.999
+    ],
+    "sensitivity": {
+      "administrative_replicates": 1000,
+      "extreme_combinations": [
+        {
+          "censor": 0.6,
+          "id": "EXTREME_LOW_SMALL_HIGHCENSOR",
+          "mechanism": "independent_random_exponential",
+          "n_registry": 120,
+          "n_trial": 60
+        },
+        {
+          "censor": 0.2,
+          "id": "EXTREME_HIGH_LARGE_LOWCENSOR",
+          "mechanism": "independent_random_exponential",
+          "n_registry": 250,
+          "n_trial": 150
+        },
+        {
+          "censor": 0.6,
+          "id": "EXTREME_HIGH_SMALL_HIGHCENSOR",
+          "mechanism": "independent_random_exponential",
+          "n_registry": 120,
+          "n_trial": 60
+        },
+        {
+          "censor": 0.6,
+          "id": "EXTREME_LOW_LARGE_ADMIN_HIGHCENSOR",
+          "mechanism": "administrative_fixed_horizon",
+          "n_registry": 250,
+          "n_trial": 150
+        }
+      ],
+      "extreme_replicates": 1000,
+      "informative_replicates": 500,
+      "ofat_replicates": 2000,
+      "registry_sizes": [
+        120,
+        180,
+        250
+      ],
+      "representative_target_pairs": [
+        [
+          0.66,
+          0.74
+        ],
+        [
+          0.66,
+          0.82
+        ],
+        [
+          0.7,
+          0.86
+        ],
+        [
+          0.7,
+          0.9
+        ]
+      ],
+      "seed_base": 20261329,
+      "trial_sizes": [
+        60,
+        90,
+        121,
+        150
+      ]
+    },
+    "thresholds_display_separate": true,
+    "zero_exceedance_policy": "one-sided 95% binomial upper bound 1-0.05^(1/n_valid); never declare impossible"
+  },
+  "master_seed": 20261228,
+  "milestone": "M23.1a",
+  "previous_principal_status": "M23_1_DISTINCT_TRANSFER_HYPOTHESIS_IDENTIFIED",
+  "protected_historical_hashes": {
+    "configs/m23_1_integrity_domain_audit.json": "c1115d3582020f7c74f61cb33ac10569e98217ccadae2ffaaaf927dd492f0e91",
+    "reports/M23_1_leaderboard_temporal_domain_audit.md": "b034147436b5ad88ef9ad7e1bbcd7578fbe5c36030a7253527bf404277d94caa",
+    "reports/m23_1_adversarial_integrity_tests.json": "e397f4077764f7c307fc6e7e6e721b583ca7947f6117bb846e9d88aa17fdad91",
+    "reports/m23_1_architecture_shift_sensitivity.json": "a420893e42e1e6ce510ab2038ba3f6a10eba3effa5ee22e9a5fba4c01249a739",
+    "reports/m23_1_decision_summary.json": "ecbec67aa8ea135b69b76e7bc06799f8ecb7c594001c2eea214c4c6866d9b1ae",
+    "reports/m23_1_defensive_correction_assessment.json": "a6c71b6c9ca7c229088362a7dc75f8704b4b022691934bf323fd2e6567a1d3e3",
+    "reports/m23_1_domain_shift_registry.json": "d418efe0984ee96c96ff156ce864e147e7958be7859b1bbd417a4af3f5725a21",
+    "reports/m23_1_domain_specialization_feasibility.md": "c7a86b3e1da04bf22a015c04696d76e749b43facd5ec4ad35eb0e70dc8fecd5f",
+    "reports/m23_1_empirical_sampling_sensitivity.json": "bc3d11a8addf9cc9333be63068947c731cbcca0a26c894519ad36cfe673c3107",
+    "reports/m23_1_historical_selection_audit.json": "79ccd792a2cc2692d80b4426dcc69592ffb971ecf0b4f7cf21f150bacb80060e",
+    "reports/m23_1_leaderboard_algebra.json": "712fb76f726abf129c8ed1d500026c58db34f0390f76df370f2193f99c4183eb",
+    "reports/m23_1_leaderboard_plausibility.md": "a7fb797f7e5308015f02887118216f2aa292078b5b265d8acd94bcfca407f51f",
+    "reports/m23_1_metric_domain_analysis.json": "19b79a97c709049d4081da1f8e89db12d91f4cd06851dd3faf28b82374bef4ab",
+    "reports/m23_1_modality_transfer_assessment.csv": "d81d455b89e922759f6d908bd80d8f94423b70cefbda2a56518384a1b9f78793",
+    "reports/m23_1_observation_process_audit.md": "9c8f259b69b1093f1fbd068379af6be0f3353911df28a922bebace9937601478",
+    "reports/m23_1_pair_margin_stability.json": "4bc14ac8e84d7e94b9702323f306f684ce6353ff450ae3d06d40a1e40ee759c7",
+    "reports/m23_1_prospective_hypothesis_ranking.json": "71b5040bf23a0e002c78ab8b7d696b2793a183e15f840def119611f358e6230c",
+    "reports/m23_1_protected_evidence_audit.json": "0d561962a551690a98e9876ce21041011763b1c1581b70c53c25c489988fbe36",
+    "reports/m23_1_reference_audit.json": "eff9ce60029ee405c59dedefc17f0f1b4f61e6f8746f1551f0968750eefef72c",
+    "reports/m23_1_rejected_hypothesis_reassessment.csv": "cb6b805a5f2e5558dad90ed2d6b15d873949266f2ab137016cf95f0c33739085",
+    "reports/m23_1_runtime_resources.json": "b2e3a67bc9e401154a97d771f06a3fd4015f0427101ef764f80e939b32ff13cb",
+    "reports/m23_1_selection_optimism.json": "e0fc738780ccc0649b0c32fd47da5b187f87f458ab3dff2a34cc73fa0b6b9038",
+    "reports/m23_1_synthetic_survival_simulation.json": "e589513573f5b73e5dd2eadf32c5e7179fe953a5dde08e32d38428863e2de6ce",
+    "reports/m23_1_temporal_integrity_audit.md": "571b765ea95fbb440804c7b9f62bc4ec2a084286cf5221a0036aeb77ecd02448",
+    "reports/m23_1_temporal_integrity_registry.json": "5de5acda542d4737fc708468cc17fa52be5403f8e4bd81ae04cc9aa34fab4f45",
+    "reports/m23_1_transfer_opportunity_assessment.md": "a67c3d62435d4533fceadf3fbc2650c0709aed4b869cd3ae2ffccb22e93d15a8",
+    "reports/m24_proposed_domain_specialization_protocol.json": "200e59b3819b02ec479342389a813c9677a064562039e52a46f1f31ff3451a90",
+    "src/novartis_pfs/m23_1/reporting.py": "5cda434a567f6c6e7c5481c6654ae848acf9f198cd9fbd71a701cbcaf3c76185",
+    "src/novartis_pfs/m23_1/stage_b.py": "df83c875a3b7f387b6a45a68ea200ce6bda13b2acc091e0114b43e8a8be924f8"
+  },
+  "schema_version": "m23-1a-statistical-temporal-corrections-config-v1",
+  "scope_and_constraints": {
+    "aggregate_only_committed_reports": true,
+    "cpu_only": true,
+    "development_only_all_analyses": true,
+    "frozen_development_n": 974,
+    "gpu_cuda_torch_tensorflow": false,
+    "historical_m23_1_files_preserved_byte_for_byte": true,
+    "kaggle_install_dependencies": [],
+    "never_pool_study_pairs": true,
+    "new_dependencies": false,
+    "no_confirmation_access": true,
+    "no_external_data_or_network": true,
+    "no_full_data_fitting": true,
+    "no_hidden_test_access": true,
+    "no_leaderboard_probing": true,
+    "no_model_refitting": true,
+    "no_notebook_execution_or_generation": true,
+    "no_policy_selection_by_predictive_performance": true,
+    "no_production_correction": true,
+    "no_submission": true,
+    "official_metric_within_study_harrell_c": true
+  },
+  "selection_optimism": {
+    "calibration": {
+      "a_calibrated_once_per_study_target_scenario": true,
+      "calibration_pairs": 300000,
+      "construction": "prediction_j = a*Z + b*(sqrt(rho_error)*shared_noise + sqrt(1-rho_error)*independent_noise_j)",
+      "fixed_b": 1.0,
+      "targets": {
+        "primary": {
+          "registry": 0.66,
+          "trial": 0.74
+        },
+        "secondary": {
+          "registry": 0.68,
+          "trial": 0.8
+        }
+      },
+      "total_corr_formula": "w_signal + (1-w_signal)*rho_error, w_signal=a^2/(a^2+b^2)"
+    },
+    "candidate_counts": [
+      1,
+      3,
+      10,
+      30,
+      100
+    ],
+    "cohort_sizes": {
+      "independent_evaluation": {
+        "registry": 180,
+        "trial": 121
+      },
+      "public_like": {
+        "registry": 180,
+        "trial": 121
+      }
+    },
+    "fallback_feasible_correlation_grid": [
+      0.8,
+      0.9,
+      0.97,
+      0.99
+    ],
+    "feasibility_rule": "if requested rho < max(w_registry,w_trial) record INFEASIBLE_AT_FIXED_MARGINAL_SIGNAL; use separately predeclared fallback grid if any infeasible",
+    "no_leaderboard_strategy_recommendation": true,
+    "outcome_model": {
+      "beta_outcome_log_hazard": 3.0,
+      "censor_fraction": 0.4,
+      "event_model": "PH exponential",
+      "latent": "Z~N(0,1)",
+      "mechanism": "independent_random_exponential"
+    },
+    "preserve_candidate_identity_and_error_mechanism_public_to_eval": true,
+    "replicates_per_correlation": 500,
+    "requested_total_correlations": [
+      0.7,
+      0.9,
+      0.97,
+      0.99
+    ],
+    "seed_base": 20261230,
+    "thresholds": [
+      0.78,
+      0.8,
+      0.82
+    ]
+  },
+  "starting_checkpoint": "39ebdbdb863335e562fb64989d6ddf15533dd391",
+  "temporal_policy": {
+    "DT04_justified_bound": "STAGEINITDAY <=99 (negative allowed); do not declare positive 1-99 invalid absent explicit official prohibition; actual dev all negative",
+    "fitted_state_impact_if_unavailable": "NOT_EVALUATED",
+    "impact_policies": [
+      "A_strict_future_rejection",
+      "B_missing_timing_unknown_start_exclusion",
+      "B_full_conservative_exclusion",
+      "C_response_reason_conservative_exclusion",
+      "D_combined_conservative_sensitivity"
+    ],
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "no_model_refitting": true,
+    "policies": [
+      "DT01",
+      "DT02",
+      "DT03",
+      "DT04",
+      "DT05",
+      "DT06"
+    ],
+    "research_only_no_production_change": true
+  }
+}

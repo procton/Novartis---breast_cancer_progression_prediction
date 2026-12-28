@@ -1,0 +1,108 @@
+{
+  "active_control_features": [
+    "control_qtcftime_baseline_ms",
+    "control_qtcftime_latest_ms",
+    "control_qtcftime_change_ms",
+    "control_egheartrat_baseline_bpm",
+    "control_egheartrat_latest_bpm",
+    "control_egheartrat_change_bpm"
+  ],
+  "active_qrs_pr_features": [
+    "qrs_baseline_ms",
+    "qrs_latest_ms",
+    "qrs_change_ms",
+    "pr_baseline_ms",
+    "pr_latest_ms",
+    "pr_change_ms"
+  ],
+  "actual_development_temporal_audit": {
+    "actual_future_information_contamination_found": false,
+    "blank_ECGDAY_rows": 0,
+    "day99_accepted_by_builder": true,
+    "development_patients": 793,
+    "development_rows": 1984,
+    "gt99_ECGDAY_rows": 0,
+    "max_ECGDAY": 99.0,
+    "min_ECGDAY": -236.0,
+    "nonnumeric_ECGDAY_rows": 0,
+    "qrs_pr_blank_rows": {
+      "PRINTERV": 280,
+      "QRSINTERV": 135
+    },
+    "qrs_pr_non_numeric_nonblank_rows": {
+      "PRINTERV": 0,
+      "QRSINTERV": 0
+    },
+    "same_day_duplicate_groups_pr": 9,
+    "same_day_duplicate_groups_qrs": 11
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "24b464abe2d3074702914785e3f17e29226ae619f8565eafc3165adb9a2c198e",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "b04657b40a23dc29b9128929b340bb284ac94c0be2f958220418fa82a61b5667",
+  "milestone": "M24A",
+  "notes": [
+    "Day99 inclusive accepted; Day100+ explicitly rejected; blank/non-numeric days explicitly rejected.",
+    "Baseline latest valid patient-day <=0 includes Day0; latest <=99; change only from follow-up day>0 with valid baseline on distinct day.",
+    "Same-day duplicates aggregated by deterministic median; blank measurements ignored without fabrication.",
+    "No winsorization; extreme values retained."
+  ],
+  "schema_version": "m24a-temporal-verification-v1",
+  "starting_checkpoint": "39ebdbdb863335e562fb64989d6ddf15533dd391",
+  "status": "PASS",
+  "synthetic_boundary_formula_tests": {
+    "baseline_day0_negative_latest_change_distinct_days": {
+      "passed": true
+    },
+    "baseline_only_change_missing_latest_equals_baseline": {
+      "passed": true
+    },
+    "blank_day_rejected": {
+      "error": "ECGDAY contains blank values; blank day rejected",
+      "passed": true
+    },
+    "blank_measurement_ignored_missing_patient_preserved": {
+      "passed": true
+    },
+    "day100_rejected": {
+      "error": "ECG temporal boundary violation: ECGDAY >99 rejected (Day 100 and later forbidden)",
+      "passed": true
+    },
+    "day150_rejected": {
+      "error": "ECG temporal boundary violation: ECGDAY >99 rejected (Day 100 and later forbidden)",
+      "passed": true
+    },
+    "day99_inclusion_and_baseline_latest_change": {
+      "evidence": {
+        "qrs_baseline": 90.0,
+        "qrs_change": 10.0,
+        "qrs_latest": 100.0
+      },
+      "passed": true
+    },
+    "followup_only_baseline_missing_change_missing": {
+      "passed": true
+    },
+    "future_day_blank_measurement_still_rejected": {
+      "passed": true
+    },
+    "new_ecg_stress_feature_semantics": {
+      "checks": {
+        "E01_qrs_missing_pr_present": true,
+        "E02_pr_missing_qrs_present": true,
+        "E03_both_missing": true,
+        "E04_baseline_only_change_missing": true,
+        "E05_baseline_missing_change_missing": true,
+        "E06_all_new_missing": true
+      },
+      "passed": true
+    },
+    "nonnumeric_day_rejected": {
+      "error": "ECGDAY contains non-numeric/non-finite values",
+      "passed": true
+    },
+    "same_day_duplicate_median": {
+      "passed": true
+    }
+  }
+}

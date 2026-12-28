@@ -1,0 +1,94 @@
+{
+  "active_control_features": [
+    "control_qtcftime_baseline_ms",
+    "control_qtcftime_latest_ms",
+    "control_qtcftime_change_ms",
+    "control_egheartrat_baseline_bpm",
+    "control_egheartrat_latest_bpm",
+    "control_egheartrat_change_bpm"
+  ],
+  "active_qrs_pr_features": [
+    "qrs_baseline_ms",
+    "qrs_latest_ms",
+    "qrs_change_ms",
+    "pr_baseline_ms",
+    "pr_latest_ms",
+    "pr_change_ms"
+  ],
+  "aggregate_only_no_patient_identifiers": true,
+  "block_id_control": "F_M24A_ECG_CONTROL_V1",
+  "block_id_qrs_pr": "F_M24A_QRS_PR_CLINICAL_V1",
+  "config_sha256": "24b464abe2d3074702914785e3f17e29226ae619f8565eafc3165adb9a2c198e",
+  "control_comparability_limitation": "All eligible non-QRS/PR documented ECG baseline/latest/change summaries are already active M5 ECG predictors; the matched control therefore duplicates active ECG information rather than providing an independent biological ECG contrast. Count, temporal definition, aggregation, preprocessing, missingness and support rules are matched. Any QRS/PR-specificity claim is limited and additionally requires training-permutation and fixed-model validation-permutation controls; descriptive control results retained without overclaiming.",
+  "control_definitions": {
+    "control_egheartrat_baseline_bpm": "matched baseline/latest/change definition from EGHEARTRAT field",
+    "control_egheartrat_change_bpm": "matched baseline/latest/change definition from EGHEARTRAT field",
+    "control_egheartrat_latest_bpm": "matched baseline/latest/change definition from EGHEARTRAT field",
+    "control_qtcftime_baseline_ms": "matched baseline/latest/change definition from QTCFTIME field",
+    "control_qtcftime_change_ms": "matched baseline/latest/change definition from QTCFTIME field",
+    "control_qtcftime_latest_ms": "matched baseline/latest/change definition from QTCFTIME field"
+  },
+  "date": "2026-12-28",
+  "definitions": {
+    "pr_baseline_ms": "latest valid patient-day median PRINTERV with ECGDAY <=0 (Day0 included)",
+    "pr_change_ms": "latest follow-up (>0) minus baseline only when both valid and on distinct days; otherwise missing",
+    "pr_latest_ms": "latest valid patient-day median PRINTERV with ECGDAY <=99",
+    "qrs_baseline_ms": "latest valid patient-day median QRSINTERV with ECGDAY <=0 (Day0 included; negative prior days allowed)",
+    "qrs_change_ms": "latest follow-up (>0) minus baseline only when both valid and on distinct days; otherwise missing",
+    "qrs_latest_ms": "latest valid patient-day median QRSINTERV with ECGDAY <=99 (includes baseline if no follow-up)"
+  },
+  "disabled_features": {
+    "PR": [],
+    "QRS": []
+  },
+  "experiment_fingerprint": "b04657b40a23dc29b9128929b340bb284ac94c0be2f958220418fa82a61b5667",
+  "frozen_before_survival_evaluation": true,
+  "integration": {
+    "AB_nonlinear_recovery": "append standardized block to accepted compact clinical_baseline+ecog preprocessor output; accepted XGBoost AFT/Cox params/budget fixed",
+    "C0_clinical_recovery": "append standardized block to accepted transfer preprocessed X design; ordinary l2=1.0 preserved; uniform full-pair objective; max_iter=400",
+    "C7_projected_recovery": "append standardized block to accepted original C7 design [X, X B] as independent ordinary-Ridge block multiplier 1.0; original B computed only from original accepted C7 design; new ECG columns never projection targets; joint pairwise fit"
+  },
+  "matched_control_assessment_summary": {
+    "control_comparability_classification": "CLOSEST_DEFENSIBLE_NON_QRS_PR_ECG_CONTROL_WITH_KNOWN_COLLINEAR_DUPLICATION_OF_ACTIVE_M5_ECG_FEATURES",
+    "limitation": "All eligible non-QRS/PR documented ECG baseline/latest/change summaries are already active M5 ECG predictors; the matched control therefore duplicates active ECG information rather than providing an independent biological ECG contrast. Count, temporal definition, aggregation, preprocessing, missingness and support rules are matched. Any QRS/PR-specificity claim is limited and additionally requires training-permutation and fixed-model validation-permutation controls; descriptive control results retained without overclaiming.",
+    "preferred_has_exact_active_m5_duplicate": true,
+    "selected_source_set": "FALLBACK_QTCFTIME_EGHEARTRAT"
+  },
+  "milestone": "M24A",
+  "not_used": [
+    "observation counts",
+    "visit counts",
+    "first/last observation day",
+    "timing gaps as predictors",
+    "missingness indicators for new features",
+    "treatment monitoring frequency",
+    "USUBJID",
+    "row ordering",
+    "STUDYTYPE",
+    "post-Day-99 information"
+  ],
+  "preprocessing": {
+    "fit_scope": "outer-training only",
+    "missing": "outer-training median imputation",
+    "missingness_indicators": "none",
+    "scaling": "outer-training mean and population SD"
+  },
+  "schema_version": "m24a-ecg-feature-manifest-v1",
+  "selected_control_source_set": "FALLBACK_QTCFTIME_EGHEARTRAT",
+  "source_table": "ECG.csv (registry raw; trial structural missingness not used in M24A)",
+  "status": "PASS",
+  "temporal_validation": {
+    "blank_day_rejected": true,
+    "blank_measurement_ignored": true,
+    "day100_and_later_rejected_explicitly": true,
+    "day99_accepted": true,
+    "no_winsorization": true,
+    "same_day_duplicate_median": true
+  },
+  "units": {
+    "PRINTERV": "milliseconds (ms) ECG interval convention",
+    "QRSINTERV": "milliseconds (ms) ECG interval convention",
+    "control_egheartrat": "bpm",
+    "control_qtcftime": "ms"
+  }
+}

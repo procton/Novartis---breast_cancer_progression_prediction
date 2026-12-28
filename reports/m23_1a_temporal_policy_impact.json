@@ -1,0 +1,1682 @@
+{
+  "STAGEINITDAY_DT04": {
+    "gt99_count": 0,
+    "justified_bound": "<=99",
+    "max_observed": -0.5,
+    "min_observed": -16574.0,
+    "negative_allowed": true,
+    "policy": "DT04_STAGEINITDAY_LE_99",
+    "positive_1_to_99_rejected": false,
+    "positive_1_to_99_semantics": "Not explicitly invalidated by available official schema text; documented bound enforced is <=99 only; actual development values are all negative."
+  },
+  "actual_development_future_information_rows": {
+    "DT01_validation_passed": true,
+    "any_authorized_development_future_start_or_surgery_gt99": false,
+    "tables": {
+      "PriorMED": {
+        "gt99_rejected_rows": 0,
+        "rows": 984,
+        "start_or_surgery_column": "PTMEDSTARTDAY"
+      },
+      "PriorRAD": {
+        "gt99_rejected_rows": 0,
+        "rows": 613,
+        "start_or_surgery_column": "RADIOSTARTDAY"
+      },
+      "PriorSUR": {
+        "gt99_rejected_rows": 0,
+        "rows": 755,
+        "start_or_surgery_column": "SURGERYDAY"
+      }
+    }
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "2858f26acde3e638197c34c10ff3b1af8182fc2034b4d1296316585f7e1da762",
+  "date": "2026-12-28",
+  "development_scope": {
+    "dev_n": 974,
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210"
+  },
+  "encoded_and_prediction_impact_status": "NOT_EVALUATED_NO_FITTED_TRANSFORMER_MODEL_STATES_AVAILABLE_AND_NO_REFIT_AUTHORIZED",
+  "experiment_fingerprint": "e44ea24cd041d4f539eabff0b1e20e9b422315124c421c144d59afc9e1ec64ed",
+  "interpretation": "Actual authorized development prior rows contain zero future >99 dates, so strict DT01 has zero raw feature impact. Blank-timing rows and response/reason timing ambiguity produce raw transfer feature changes under conservative sensitivities; encoded/prediction/rank/concordance impacts are NOT_EVALUATED without refitting. Policies are research-only; no production change.",
+  "milestone": "M23.1a",
+  "policy_impact": {
+    "A_strict_future_rejection": {
+      "compact_feature_impact": {
+        "changed_cell_count": 0,
+        "changed_feature_count": 0,
+        "changed_feature_names": [],
+        "changed_patient_count": 0,
+        "changes_by_feature": {},
+        "feature_count": 30,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      },
+      "metadata": {
+        "DT01": {
+          "policy": "DT01_EXPLICIT_FUTURE_PRIOR_START_REJECTION",
+          "status": "PASS",
+          "tables": {
+            "PriorMED": {
+              "gt99_rejected_rows": 0,
+              "rows": 984,
+              "start_or_surgery_column": "PTMEDSTARTDAY"
+            },
+            "PriorRAD": {
+              "gt99_rejected_rows": 0,
+              "rows": 613,
+              "start_or_surgery_column": "RADIOSTARTDAY"
+            },
+            "PriorSUR": {
+              "gt99_rejected_rows": 0,
+              "rows": 755,
+              "start_or_surgery_column": "SURGERYDAY"
+            }
+          }
+        },
+        "legacy_longitudinal_tables_unchanged": true,
+        "no_imputation_or_fabrication": true,
+        "outcomes_unchanged": true,
+        "policy": "A_future_strict"
+      },
+      "policy_key": "A_future_strict",
+      "transfer_feature_impact": {
+        "changed_cell_count": 0,
+        "changed_feature_count": 0,
+        "changed_feature_names": [],
+        "changed_patient_count": 0,
+        "changes_by_feature": {},
+        "encoded_representation_impact": {
+          "affected_raw_feature_definitions": [],
+          "note": "No fold-local fitted model/transformer artifacts appropriate for transforming modified raw feature matrices were available; no model refitting is authorized under M23.1a. Raw feature changes above are exact aggregate audit evidence; encoded/prediction/rank/concordance impacts are NOT_EVALUATED.",
+          "status": "NOT_EVALUATED_NO_FITTED_TRANSFORMER_STATE_AND_NO_REFIT_AUTHORIZED"
+        },
+        "feature_count": 146,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      }
+    },
+    "B_full_conservative_exclusion": {
+      "compact_feature_impact": {
+        "changed_cell_count": 0,
+        "changed_feature_count": 0,
+        "changed_feature_names": [],
+        "changed_patient_count": 0,
+        "changes_by_feature": {},
+        "feature_count": 30,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      },
+      "metadata": {
+        "DT01": {
+          "policy": "DT01_EXPLICIT_FUTURE_PRIOR_START_REJECTION",
+          "status": "PASS",
+          "tables": {
+            "PriorMED": {
+              "gt99_rejected_rows": 0,
+              "rows": 984,
+              "start_or_surgery_column": "PTMEDSTARTDAY"
+            },
+            "PriorRAD": {
+              "gt99_rejected_rows": 0,
+              "rows": 613,
+              "start_or_surgery_column": "RADIOSTARTDAY"
+            },
+            "PriorSUR": {
+              "gt99_rejected_rows": 0,
+              "rows": 755,
+              "start_or_surgery_column": "SURGERYDAY"
+            }
+          }
+        },
+        "legacy_longitudinal_tables_unchanged": true,
+        "no_imputation_or_fabrication": true,
+        "outcomes_unchanged": true,
+        "policy": "B_full_all_unknown_timing_exclusion",
+        "removed_rows_unknown_timing_policy": {
+          "PriorMED": 53,
+          "PriorRAD": 38,
+          "PriorSUR": 5
+        }
+      },
+      "policy_key": "B_full_all_unknown_timing_exclusion",
+      "transfer_feature_impact": {
+        "changed_cell_count": 708,
+        "changed_feature_count": 35,
+        "changed_feature_names": [
+          "priormed_class_1",
+          "priormed_class_2",
+          "priormed_class_3",
+          "priormed_class_4",
+          "priormed_class_5",
+          "priormed_class_6",
+          "priormed_recorded_class_count",
+          "priormed_setting_adjuvant",
+          "priormed_setting_neoadjuvant",
+          "priormed_setting_other",
+          "priormed_response_favorable",
+          "priormed_response_progression",
+          "priormed_response_stable",
+          "priormed_reason_progression_induced",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_latest_known_end",
+          "priormed_days_since_earliest_known_start",
+          "priorrad_recorded_start_day_count",
+          "priorrad_distinct_location_count",
+          "priorrad_multiple_recorded_locations",
+          "priorrad_setting_adjuvant",
+          "priorrad_setting_neoadjuvant",
+          "priorrad_setting_other",
+          "priorrad_location_1",
+          "priorrad_location_2",
+          "priorrad_location_3",
+          "priorrad_location_4",
+          "priorrad_location_5",
+          "priorrad_location_6",
+          "priorrad_days_since_latest_known_end",
+          "priorrad_days_since_earliest_known_start",
+          "priorsurgery_residual_no_disease",
+          "priorsurgery_residual_yes_disease",
+          "priorsurgery_residual_not_applicable_98",
+          "priorsurgery_residual_unknown_99"
+        ],
+        "changed_patient_count": 68,
+        "changes_by_feature": {
+          "priormed_class_1": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 25
+          },
+          "priormed_class_2": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 33
+          },
+          "priormed_class_3": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 25
+          },
+          "priormed_class_4": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 26
+          },
+          "priormed_class_5": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 25
+          },
+          "priormed_class_6": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 23
+          },
+          "priormed_days_since_earliest_known_start": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1327.5",
+              "1359.0",
+              "1593.0",
+              "1852.0",
+              "2328.0",
+              "2404.0",
+              "3252.0",
+              "3631.0"
+            ],
+            "changed_rows": 13
+          },
+          "priormed_days_since_latest_known_end": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "30.0",
+              "4.0",
+              "4798.5",
+              "5271.5",
+              "8.0"
+            ],
+            "changed_rows": 5
+          },
+          "priormed_reason_progression_induced": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 10
+          },
+          "priormed_recorded_class_count": {
+            "after_values": [
+              "1.0",
+              "2.0",
+              "nan"
+            ],
+            "before_values": [
+              "1.0",
+              "2.0",
+              "3.0"
+            ],
+            "changed_rows": 41
+          },
+          "priormed_response_favorable": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 6
+          },
+          "priormed_response_progression": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 6
+          },
+          "priormed_response_stable": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 6
+          },
+          "priormed_setting_adjuvant": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priormed_setting_neoadjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 18
+          },
+          "priormed_setting_other": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 20
+          },
+          "priormed_valid_duration_median_days": {
+            "after_values": [
+              "631.5"
+            ],
+            "before_values": [
+              "1096.0"
+            ],
+            "changed_rows": 1
+          },
+          "priorrad_days_since_earliest_known_start": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1426.0",
+              "1593.0",
+              "1956.0",
+              "2.0",
+              "23.0",
+              "2598.0",
+              "3252.0",
+              "35.0"
+            ],
+            "changed_rows": 17
+          },
+          "priorrad_days_since_latest_known_end": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1503.5",
+              "605.0"
+            ],
+            "changed_rows": 2
+          },
+          "priorrad_distinct_location_count": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1.0",
+              "2.0"
+            ],
+            "changed_rows": 34
+          },
+          "priorrad_location_1": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 34
+          },
+          "priorrad_location_2": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 34
+          },
+          "priorrad_location_3": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 34
+          },
+          "priorrad_location_4": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 34
+          },
+          "priorrad_location_5": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 34
+          },
+          "priorrad_location_6": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 34
+          },
+          "priorrad_multiple_recorded_locations": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 34
+          },
+          "priorrad_recorded_start_day_count": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1.0"
+            ],
+            "changed_rows": 17
+          },
+          "priorrad_setting_adjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 27
+          },
+          "priorrad_setting_neoadjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 27
+          },
+          "priorrad_setting_other": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 28
+          },
+          "priorsurgery_residual_no_disease": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_not_applicable_98": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_unknown_99": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_yes_disease": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 4
+          }
+        },
+        "encoded_representation_impact": {
+          "affected_raw_feature_definitions": [
+            "priormed_class_1",
+            "priormed_class_2",
+            "priormed_class_3",
+            "priormed_class_4",
+            "priormed_class_5",
+            "priormed_class_6",
+            "priormed_recorded_class_count",
+            "priormed_setting_adjuvant",
+            "priormed_setting_neoadjuvant",
+            "priormed_setting_other",
+            "priormed_response_favorable",
+            "priormed_response_progression",
+            "priormed_response_stable",
+            "priormed_reason_progression_induced",
+            "priormed_valid_duration_median_days",
+            "priormed_days_since_latest_known_end",
+            "priormed_days_since_earliest_known_start",
+            "priorrad_recorded_start_day_count",
+            "priorrad_distinct_location_count",
+            "priorrad_multiple_recorded_locations",
+            "priorrad_setting_adjuvant",
+            "priorrad_setting_neoadjuvant",
+            "priorrad_setting_other",
+            "priorrad_location_1",
+            "priorrad_location_2",
+            "priorrad_location_3",
+            "priorrad_location_4",
+            "priorrad_location_5",
+            "priorrad_location_6",
+            "priorrad_days_since_latest_known_end",
+            "priorrad_days_since_earliest_known_start",
+            "priorsurgery_residual_no_disease",
+            "priorsurgery_residual_yes_disease",
+            "priorsurgery_residual_not_applicable_98",
+            "priorsurgery_residual_unknown_99"
+          ],
+          "note": "No fold-local fitted model/transformer artifacts appropriate for transforming modified raw feature matrices were available; no model refitting is authorized under M23.1a. Raw feature changes above are exact aggregate audit evidence; encoded/prediction/rank/concordance impacts are NOT_EVALUATED.",
+          "status": "NOT_EVALUATED_NO_FITTED_TRANSFORMER_STATE_AND_NO_REFIT_AUTHORIZED"
+        },
+        "feature_count": 146,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      }
+    },
+    "B_missing_timing_unknown_start_exclusion": {
+      "compact_feature_impact": {
+        "changed_cell_count": 0,
+        "changed_feature_count": 0,
+        "changed_feature_names": [],
+        "changed_patient_count": 0,
+        "changes_by_feature": {},
+        "feature_count": 30,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      },
+      "metadata": {
+        "DT01": {
+          "policy": "DT01_EXPLICIT_FUTURE_PRIOR_START_REJECTION",
+          "status": "PASS",
+          "tables": {
+            "PriorMED": {
+              "gt99_rejected_rows": 0,
+              "rows": 984,
+              "start_or_surgery_column": "PTMEDSTARTDAY"
+            },
+            "PriorRAD": {
+              "gt99_rejected_rows": 0,
+              "rows": 613,
+              "start_or_surgery_column": "RADIOSTARTDAY"
+            },
+            "PriorSUR": {
+              "gt99_rejected_rows": 0,
+              "rows": 755,
+              "start_or_surgery_column": "SURGERYDAY"
+            }
+          }
+        },
+        "legacy_longitudinal_tables_unchanged": true,
+        "no_imputation_or_fabrication": true,
+        "outcomes_unchanged": true,
+        "policy": "B_unknown_start_exclusion",
+        "removed_rows_unknown_timing_policy": {
+          "PriorMED": 24,
+          "PriorRAD": 22,
+          "PriorSUR": 5
+        }
+      },
+      "policy_key": "B_unknown_start_exclusion",
+      "transfer_feature_impact": {
+        "changed_cell_count": 348,
+        "changed_feature_count": 34,
+        "changed_feature_names": [
+          "priormed_class_1",
+          "priormed_class_2",
+          "priormed_class_3",
+          "priormed_class_4",
+          "priormed_class_5",
+          "priormed_class_6",
+          "priormed_recorded_class_count",
+          "priormed_setting_adjuvant",
+          "priormed_setting_neoadjuvant",
+          "priormed_setting_other",
+          "priormed_response_favorable",
+          "priormed_response_progression",
+          "priormed_response_stable",
+          "priormed_reason_progression_induced",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_latest_known_end",
+          "priorrad_recorded_start_day_count",
+          "priorrad_distinct_location_count",
+          "priorrad_multiple_recorded_locations",
+          "priorrad_setting_adjuvant",
+          "priorrad_setting_neoadjuvant",
+          "priorrad_setting_other",
+          "priorrad_location_1",
+          "priorrad_location_2",
+          "priorrad_location_3",
+          "priorrad_location_4",
+          "priorrad_location_5",
+          "priorrad_location_6",
+          "priorrad_days_since_latest_known_end",
+          "priorrad_days_since_earliest_known_start",
+          "priorsurgery_residual_no_disease",
+          "priorsurgery_residual_yes_disease",
+          "priorsurgery_residual_not_applicable_98",
+          "priorsurgery_residual_unknown_99"
+        ],
+        "changed_patient_count": 34,
+        "changes_by_feature": {
+          "priormed_class_1": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 10
+          },
+          "priormed_class_2": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 14
+          },
+          "priormed_class_3": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 12
+          },
+          "priormed_class_4": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 11
+          },
+          "priormed_class_5": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 11
+          },
+          "priormed_class_6": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 10
+          },
+          "priormed_days_since_latest_known_end": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "30.0",
+              "4.0",
+              "4798.5",
+              "5271.5",
+              "8.0"
+            ],
+            "changed_rows": 5
+          },
+          "priormed_reason_progression_induced": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 5
+          },
+          "priormed_recorded_class_count": {
+            "after_values": [
+              "1.0",
+              "2.0",
+              "nan"
+            ],
+            "before_values": [
+              "1.0",
+              "2.0",
+              "3.0"
+            ],
+            "changed_rows": 18
+          },
+          "priormed_response_favorable": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1.0"
+            ],
+            "changed_rows": 3
+          },
+          "priormed_response_progression": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 3
+          },
+          "priormed_response_stable": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 3
+          },
+          "priormed_setting_adjuvant": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 9
+          },
+          "priormed_setting_neoadjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 8
+          },
+          "priormed_setting_other": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 8
+          },
+          "priormed_valid_duration_median_days": {
+            "after_values": [
+              "631.5"
+            ],
+            "before_values": [
+              "1096.0"
+            ],
+            "changed_rows": 1
+          },
+          "priorrad_days_since_earliest_known_start": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1426.0",
+              "560.0"
+            ],
+            "changed_rows": 2
+          },
+          "priorrad_days_since_latest_known_end": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1503.5",
+              "605.0"
+            ],
+            "changed_rows": 2
+          },
+          "priorrad_distinct_location_count": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1.0",
+              "2.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_1": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_2": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_3": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_4": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_5": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_6": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_multiple_recorded_locations": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_recorded_start_day_count": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1.0"
+            ],
+            "changed_rows": 2
+          },
+          "priorrad_setting_adjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 14
+          },
+          "priorrad_setting_neoadjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 14
+          },
+          "priorrad_setting_other": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 15
+          },
+          "priorsurgery_residual_no_disease": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_not_applicable_98": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_unknown_99": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_yes_disease": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 4
+          }
+        },
+        "encoded_representation_impact": {
+          "affected_raw_feature_definitions": [
+            "priormed_class_1",
+            "priormed_class_2",
+            "priormed_class_3",
+            "priormed_class_4",
+            "priormed_class_5",
+            "priormed_class_6",
+            "priormed_recorded_class_count",
+            "priormed_setting_adjuvant",
+            "priormed_setting_neoadjuvant",
+            "priormed_setting_other",
+            "priormed_response_favorable",
+            "priormed_response_progression",
+            "priormed_response_stable",
+            "priormed_reason_progression_induced",
+            "priormed_valid_duration_median_days",
+            "priormed_days_since_latest_known_end",
+            "priorrad_recorded_start_day_count",
+            "priorrad_distinct_location_count",
+            "priorrad_multiple_recorded_locations",
+            "priorrad_setting_adjuvant",
+            "priorrad_setting_neoadjuvant",
+            "priorrad_setting_other",
+            "priorrad_location_1",
+            "priorrad_location_2",
+            "priorrad_location_3",
+            "priorrad_location_4",
+            "priorrad_location_5",
+            "priorrad_location_6",
+            "priorrad_days_since_latest_known_end",
+            "priorrad_days_since_earliest_known_start",
+            "priorsurgery_residual_no_disease",
+            "priorsurgery_residual_yes_disease",
+            "priorsurgery_residual_not_applicable_98",
+            "priorsurgery_residual_unknown_99"
+          ],
+          "note": "No fold-local fitted model/transformer artifacts appropriate for transforming modified raw feature matrices were available; no model refitting is authorized under M23.1a. Raw feature changes above are exact aggregate audit evidence; encoded/prediction/rank/concordance impacts are NOT_EVALUATED.",
+          "status": "NOT_EVALUATED_NO_FITTED_TRANSFORMER_STATE_AND_NO_REFIT_AUTHORIZED"
+        },
+        "feature_count": 146,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      }
+    },
+    "C_response_reason_conservative_exclusion": {
+      "compact_feature_impact": {
+        "changed_cell_count": 0,
+        "changed_feature_count": 0,
+        "changed_feature_names": [],
+        "changed_patient_count": 0,
+        "changes_by_feature": {},
+        "feature_count": 30,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      },
+      "metadata": {
+        "DT01": {
+          "policy": "DT01_EXPLICIT_FUTURE_PRIOR_START_REJECTION",
+          "status": "PASS",
+          "tables": {
+            "PriorMED": {
+              "gt99_rejected_rows": 0,
+              "rows": 984,
+              "start_or_surgery_column": "PTMEDSTARTDAY"
+            },
+            "PriorRAD": {
+              "gt99_rejected_rows": 0,
+              "rows": 613,
+              "start_or_surgery_column": "RADIOSTARTDAY"
+            },
+            "PriorSUR": {
+              "gt99_rejected_rows": 0,
+              "rows": 755,
+              "start_or_surgery_column": "SURGERYDAY"
+            }
+          }
+        },
+        "PriorMED_PTMEDBRESP_PTMEDREAS_blanked_all_rows": 984,
+        "legacy_longitudinal_tables_unchanged": true,
+        "no_imputation_or_fabrication": true,
+        "outcomes_unchanged": true,
+        "policy": "C_response_reason_exclusion"
+      },
+      "policy_key": "C_response_reason_exclusion",
+      "transfer_feature_impact": {
+        "changed_cell_count": 1078,
+        "changed_feature_count": 4,
+        "changed_feature_names": [
+          "priormed_response_favorable",
+          "priormed_response_progression",
+          "priormed_response_stable",
+          "priormed_reason_progression_induced"
+        ],
+        "changed_patient_count": 434,
+        "changes_by_feature": {
+          "priormed_reason_progression_induced": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 412
+          },
+          "priormed_response_favorable": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 222
+          },
+          "priormed_response_progression": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 222
+          },
+          "priormed_response_stable": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 222
+          }
+        },
+        "encoded_representation_impact": {
+          "affected_raw_feature_definitions": [
+            "priormed_response_favorable",
+            "priormed_response_progression",
+            "priormed_response_stable",
+            "priormed_reason_progression_induced"
+          ],
+          "note": "No fold-local fitted model/transformer artifacts appropriate for transforming modified raw feature matrices were available; no model refitting is authorized under M23.1a. Raw feature changes above are exact aggregate audit evidence; encoded/prediction/rank/concordance impacts are NOT_EVALUATED.",
+          "status": "NOT_EVALUATED_NO_FITTED_TRANSFORMER_STATE_AND_NO_REFIT_AUTHORIZED"
+        },
+        "feature_count": 146,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      }
+    },
+    "D_combined_conservative_sensitivity": {
+      "compact_feature_impact": {
+        "changed_cell_count": 0,
+        "changed_feature_count": 0,
+        "changed_feature_names": [],
+        "changed_patient_count": 0,
+        "changes_by_feature": {},
+        "feature_count": 30,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      },
+      "metadata": {
+        "DT01": {
+          "policy": "DT01_EXPLICIT_FUTURE_PRIOR_START_REJECTION",
+          "status": "PASS",
+          "tables": {
+            "PriorMED": {
+              "gt99_rejected_rows": 0,
+              "rows": 984,
+              "start_or_surgery_column": "PTMEDSTARTDAY"
+            },
+            "PriorRAD": {
+              "gt99_rejected_rows": 0,
+              "rows": 613,
+              "start_or_surgery_column": "RADIOSTARTDAY"
+            },
+            "PriorSUR": {
+              "gt99_rejected_rows": 0,
+              "rows": 755,
+              "start_or_surgery_column": "SURGERYDAY"
+            }
+          }
+        },
+        "PriorMED_PTMEDBRESP_PTMEDREAS_blanked_all_rows": 960,
+        "legacy_longitudinal_tables_unchanged": true,
+        "no_imputation_or_fabrication": true,
+        "outcomes_unchanged": true,
+        "policy": "D_combined_conservative",
+        "removed_rows_unknown_timing_policy": {
+          "PriorMED": 24,
+          "PriorRAD": 22,
+          "PriorSUR": 5
+        }
+      },
+      "policy_key": "D_combined_conservative",
+      "transfer_feature_impact": {
+        "changed_cell_count": 1412,
+        "changed_feature_count": 34,
+        "changed_feature_names": [
+          "priormed_class_1",
+          "priormed_class_2",
+          "priormed_class_3",
+          "priormed_class_4",
+          "priormed_class_5",
+          "priormed_class_6",
+          "priormed_recorded_class_count",
+          "priormed_setting_adjuvant",
+          "priormed_setting_neoadjuvant",
+          "priormed_setting_other",
+          "priormed_response_favorable",
+          "priormed_response_progression",
+          "priormed_response_stable",
+          "priormed_reason_progression_induced",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_latest_known_end",
+          "priorrad_recorded_start_day_count",
+          "priorrad_distinct_location_count",
+          "priorrad_multiple_recorded_locations",
+          "priorrad_setting_adjuvant",
+          "priorrad_setting_neoadjuvant",
+          "priorrad_setting_other",
+          "priorrad_location_1",
+          "priorrad_location_2",
+          "priorrad_location_3",
+          "priorrad_location_4",
+          "priorrad_location_5",
+          "priorrad_location_6",
+          "priorrad_days_since_latest_known_end",
+          "priorrad_days_since_earliest_known_start",
+          "priorsurgery_residual_no_disease",
+          "priorsurgery_residual_yes_disease",
+          "priorsurgery_residual_not_applicable_98",
+          "priorsurgery_residual_unknown_99"
+        ],
+        "changed_patient_count": 451,
+        "changes_by_feature": {
+          "priormed_class_1": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 10
+          },
+          "priormed_class_2": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 14
+          },
+          "priormed_class_3": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 12
+          },
+          "priormed_class_4": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 11
+          },
+          "priormed_class_5": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 11
+          },
+          "priormed_class_6": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 10
+          },
+          "priormed_days_since_latest_known_end": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "30.0",
+              "4.0",
+              "4798.5",
+              "5271.5",
+              "8.0"
+            ],
+            "changed_rows": 5
+          },
+          "priormed_reason_progression_induced": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 412
+          },
+          "priormed_recorded_class_count": {
+            "after_values": [
+              "1.0",
+              "2.0",
+              "nan"
+            ],
+            "before_values": [
+              "1.0",
+              "2.0",
+              "3.0"
+            ],
+            "changed_rows": 18
+          },
+          "priormed_response_favorable": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 222
+          },
+          "priormed_response_progression": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 222
+          },
+          "priormed_response_stable": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 222
+          },
+          "priormed_setting_adjuvant": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 9
+          },
+          "priormed_setting_neoadjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 8
+          },
+          "priormed_setting_other": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 8
+          },
+          "priormed_valid_duration_median_days": {
+            "after_values": [
+              "631.5"
+            ],
+            "before_values": [
+              "1096.0"
+            ],
+            "changed_rows": 1
+          },
+          "priorrad_days_since_earliest_known_start": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1426.0",
+              "560.0"
+            ],
+            "changed_rows": 2
+          },
+          "priorrad_days_since_latest_known_end": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1503.5",
+              "605.0"
+            ],
+            "changed_rows": 2
+          },
+          "priorrad_distinct_location_count": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1.0",
+              "2.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_1": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_2": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_3": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_4": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_5": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_location_6": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_multiple_recorded_locations": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 19
+          },
+          "priorrad_recorded_start_day_count": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "1.0"
+            ],
+            "changed_rows": 2
+          },
+          "priorrad_setting_adjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 14
+          },
+          "priorrad_setting_neoadjuvant": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 14
+          },
+          "priorrad_setting_other": {
+            "after_values": [
+              "0.0",
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 15
+          },
+          "priorsurgery_residual_no_disease": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_not_applicable_98": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_unknown_99": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0",
+              "1.0"
+            ],
+            "changed_rows": 4
+          },
+          "priorsurgery_residual_yes_disease": {
+            "after_values": [
+              "nan"
+            ],
+            "before_values": [
+              "0.0"
+            ],
+            "changed_rows": 4
+          }
+        },
+        "encoded_representation_impact": {
+          "affected_raw_feature_definitions": [
+            "priormed_class_1",
+            "priormed_class_2",
+            "priormed_class_3",
+            "priormed_class_4",
+            "priormed_class_5",
+            "priormed_class_6",
+            "priormed_recorded_class_count",
+            "priormed_setting_adjuvant",
+            "priormed_setting_neoadjuvant",
+            "priormed_setting_other",
+            "priormed_response_favorable",
+            "priormed_response_progression",
+            "priormed_response_stable",
+            "priormed_reason_progression_induced",
+            "priormed_valid_duration_median_days",
+            "priormed_days_since_latest_known_end",
+            "priorrad_recorded_start_day_count",
+            "priorrad_distinct_location_count",
+            "priorrad_multiple_recorded_locations",
+            "priorrad_setting_adjuvant",
+            "priorrad_setting_neoadjuvant",
+            "priorrad_setting_other",
+            "priorrad_location_1",
+            "priorrad_location_2",
+            "priorrad_location_3",
+            "priorrad_location_4",
+            "priorrad_location_5",
+            "priorrad_location_6",
+            "priorrad_days_since_latest_known_end",
+            "priorrad_days_since_earliest_known_start",
+            "priorsurgery_residual_no_disease",
+            "priorsurgery_residual_yes_disease",
+            "priorsurgery_residual_not_applicable_98",
+            "priorsurgery_residual_unknown_99"
+          ],
+          "note": "No fold-local fitted model/transformer artifacts appropriate for transforming modified raw feature matrices were available; no model refitting is authorized under M23.1a. Raw feature changes above are exact aggregate audit evidence; encoded/prediction/rank/concordance impacts are NOT_EVALUATED.",
+          "status": "NOT_EVALUATED_NO_FITTED_TRANSFORMER_STATE_AND_NO_REFIT_AUTHORIZED"
+        },
+        "feature_count": 146,
+        "prediction_rank_concordance_impact": "NOT_EVALUATED_NO_REFITTING_AUTHORIZED"
+      }
+    }
+  },
+  "prior_timing_classification_counts": {
+    "PriorMED": {
+      "future_start_rejected": 0,
+      "known_eligible": 931,
+      "known_ongoing": 0,
+      "patients_with_any_row": 519,
+      "temporally_indeterminate": 6,
+      "total_rows": 984,
+      "unknown_end": 29,
+      "unknown_start": 18
+    },
+    "PriorRAD": {
+      "future_start_rejected": 0,
+      "known_eligible": 575,
+      "known_ongoing": 0,
+      "patients_with_any_row": 498,
+      "temporally_indeterminate": 2,
+      "total_rows": 613,
+      "unknown_end": 16,
+      "unknown_start": 20
+    },
+    "PriorSUR": {
+      "future_start_rejected": 0,
+      "known_eligible": 750,
+      "known_ongoing": 0,
+      "patients_with_any_row": 607,
+      "temporally_indeterminate": 0,
+      "total_rows": 755,
+      "unknown_end": 0,
+      "unknown_start": 5
+    }
+  },
+  "schema_version": "m23-1a-temporal-policy-impact-v1",
+  "starting_checkpoint": "39ebdbdb863335e562fb64989d6ddf15533dd391",
+  "status": "PASS_WITH_DOCUMENTED_AMBIGUITY"
+}

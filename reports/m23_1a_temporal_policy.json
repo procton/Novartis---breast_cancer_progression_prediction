@@ -1,0 +1,49 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "2858f26acde3e638197c34c10ff3b1af8182fc2034b4d1296316585f7e1da762",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "e44ea24cd041d4f539eabff0b1e20e9b422315124c421c144d59afc9e1ec64ed",
+  "milestone": "M23.1a",
+  "model_refitting_done": false,
+  "policies": [
+    {
+      "id": "DT01",
+      "name": "Explicit future treatment start rejection",
+      "research_only_not_production": true,
+      "rule": "If PriorMED/RAD/SUR start/surgery day >99, reject entire affected row with explicit TemporalPolicyError before associated aggregation; never merely mask date."
+    },
+    {
+      "id": "DT02",
+      "name": "Missing prior-treatment timing classifications",
+      "research_only_not_production": true,
+      "rule": "Classify rows as known eligible prior treatment, known ongoing (start<=99,end>99), unknown start, unknown end, or temporally indeterminate; never convert unknown timing to confirmed absence or future treatment. Conservative exclusion sensitivity excludes unknown start/indeterminate (B) and optionally unknown end (B_full)."
+    },
+    {
+      "id": "DT03",
+      "name": "Response and discontinuation reason availability",
+      "research_only_not_production": true,
+      "rule": "Assess PTMEDBRESP/PTMEDREAS independently of treatment class; conservative sensitivity representation blanks response/reason values rather than asserting Day-99 temporal availability without timing justification."
+    },
+    {
+      "id": "DT04",
+      "name": "STAGEINITDAY bound",
+      "research_only_not_production": true,
+      "rule": "Enforce strongest justified bound from official data dictionary/repository documentation: value <=99 (negative allowed). Positive 1-99 are not declared invalid because official schema text does not explicitly prohibit them; reject >99 as future. Actual development all negative."
+    },
+    {
+      "id": "DT05",
+      "name": "Longitudinal preservation",
+      "research_only_not_production": true,
+      "rule": "Preserve accepted Day-99 inclusion, Day-100 rejection and blank-day rejection; accepted implementations unchanged."
+    },
+    {
+      "id": "DT06",
+      "name": "Documented observation-window aggregates",
+      "research_only_not_production": true,
+      "rule": "Preserve M12A.1 corrected CTCAE Grade >=3 semantics; label CTC/SAE/MH/CM aggregates as organizer-documented observation-window evidence without individual timestamps, not independently timestamp-verified."
+    }
+  ],
+  "production_code_modified": false,
+  "schema_version": "m23-1a-temporal-policy-v1",
+  "starting_checkpoint": "39ebdbdb863335e562fb64989d6ddf15533dd391"
+}
