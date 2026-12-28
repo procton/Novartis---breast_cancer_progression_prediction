@@ -1,0 +1,156 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "check_count": 28,
+  "checks": [
+    {
+      "check": "exact_historical_midrank_ecdf_reproduction",
+      "detail": "step ECDF exact midrank with duplicates and boundaries",
+      "passed": true
+    },
+    {
+      "check": "duplicate_knot_handling",
+      "detail": "duplicate-knot midrank probabilities exact",
+      "passed": true
+    },
+    {
+      "check": "sorted_and_unsorted_references",
+      "detail": "sorted/unsorted reference gives bit-identical step and continuous transforms",
+      "passed": true
+    },
+    {
+      "check": "exact_reference_knot_interpolation",
+      "detail": "continuous ECDF reproduces exact training midrank values at every unique knot",
+      "passed": true
+    },
+    {
+      "check": "monotonic_interpolation_between_knots",
+      "detail": "continuous ECDF monotone on line, interior strictly increasing",
+      "passed": true
+    },
+    {
+      "check": "lower_and_upper_tail_continuity",
+      "detail": "lower/upper exponential tails match formulas and join knots continuously; tail_scale=2.000000",
+      "passed": true
+    },
+    {
+      "check": "extreme_finite_scores_and_numerical_saturation",
+      "detail": "extreme finite queries yield finite bounded values; bounding saturation reported, not jittered",
+      "passed": true
+    },
+    {
+      "check": "degenerate_reference_failure",
+      "detail": "Continuous ECDF fails explicitly for constant reference",
+      "passed": true
+    },
+    {
+      "check": "gaussian_quantile_finiteness",
+      "detail": "Gaussian quantile epsilon formula exact, extreme finite inputs yield finite z",
+      "passed": true
+    },
+    {
+      "check": "standard_zscore_training_moments",
+      "detail": "standard Z-score training mean 0 and population SD 1; degenerate sigma fails",
+      "passed": true
+    },
+    {
+      "check": "robust_zscore_quantile_conventions",
+      "detail": "robust Z-score uses locked linear quantile IQR/sigma constant; degenerate fails (Degenerate or invalid robust Z-score scaling: scale=0.0)",
+      "passed": true
+    },
+    {
+      "check": "variance_matched_raw_c_moments",
+      "detail": "N08/N09 reproduce requested training-reference mean and population SD to tolerance",
+      "passed": true
+    },
+    {
+      "check": "raw_c_geometry_scale_factorial_and_surrogate",
+      "detail": "N07 raw-C surrogate exact; N09 formula and C location-shift invariance of ranking verified",
+      "passed": true
+    },
+    {
+      "check": "affine_location_invariance_of_ensemble_rankings",
+      "detail": "affine location shifts of reference+query preserve ensemble ordering for N00/N01/N04/N07/N09",
+      "passed": true
+    },
+    {
+      "check": "positive_global_scaling_invariance",
+      "detail": "N00/N01/N04/N05/N06/N08 component transforms invariant to positive scaling of reference+query",
+      "passed": true
+    },
+    {
+      "check": "equal_nominal_aggregation_weights",
+      "detail": "equal one-third arithmetic aggregation exact",
+      "passed": true
+    },
+    {
+      "check": "strict_training_only_fit",
+      "detail": "query mutation never alters fitted state; training/reference-only fit invariant",
+      "passed": true
+    },
+    {
+      "check": "validation_outcome_mutation_invariance",
+      "detail": "outcome mutation cannot affect normalization state/predictions (no outcome input used)",
+      "passed": true
+    },
+    {
+      "check": "query_patient_id_invariance",
+      "detail": "query patient-ID invariance: no ID enters fit or transform; outputs align by position",
+      "passed": true
+    },
+    {
+      "check": "query_row_order_invariance_and_batch_composition",
+      "detail": "row-order and batch-composition invariance exact",
+      "passed": true
+    },
+    {
+      "check": "empty_and_single_patient_query_handling",
+      "detail": "all ten normalizations support empty (shape 0) and single-patient queries",
+      "passed": true
+    },
+    {
+      "check": "fitted_state_immutability_and_serialization_reload",
+      "detail": "all normalization states immutable under transform, JSON-serializable and reload parity exact",
+      "passed": true
+    },
+    {
+      "check": "non_finite_input_rejection",
+      "detail": "non-finite refs, empty refs, and non-finite queries fail explicitly",
+      "passed": true
+    },
+    {
+      "check": "strict_monotone_standalone_ordering_preservation",
+      "detail": "continuous interpolation strictly preserves standalone ordering within numerical limits and preserves raw ties",
+      "passed": true
+    },
+    {
+      "check": "existing_ties_vs_step_ties_vs_saturation",
+      "detail": "raw_ties=1, step_ties=2, continuous_ties=1 (extreme-tail finite precision saturation); no jitter applied",
+      "passed": true
+    },
+    {
+      "check": "gaussian_clipping_ties",
+      "detail": "Gaussian extreme-tail clipping is explicit and produces finite boundary z with boundary ties reported",
+      "passed": true
+    },
+    {
+      "check": "crossfit_reference_coverage",
+      "detail": "synthetic inner-fold coverage one-to-one, disjoint, complete; invalid overlap rejected",
+      "passed": true
+    },
+    {
+      "check": "training_only_reference_isolation",
+      "detail": "standard/continuous transforms use training reference parameters only; query rows cannot update fit",
+      "passed": true
+    }
+  ],
+  "config_sha256": "8e22ad3c095460a2df9a7bfcb311987ddbe81a38aa1d828b939802cde6a8f0eb",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "bd93c7ed3d7d9e3b21be35b6c14247ac2207a546d04f3e41435d797516d97a16",
+  "failed_checks": [],
+  "failed_count": 0,
+  "milestone": "M23",
+  "passed_count": 28,
+  "schema_version": "m23-mathematical-verification-v1",
+  "synthetic_only_no_survival_data": true
+}

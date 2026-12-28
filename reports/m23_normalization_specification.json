@@ -1,0 +1,3885 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "architectures": {
+    "V0_REFERENCE": {
+      "architecture_id": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "label": "reference original components",
+      "normalizations": [
+        "N00_historical_step_ecdf",
+        "N01_continuous_training_reference_ecdf",
+        "N02_crossfit_step_ecdf",
+        "N03_crossfit_continuous_ecdf",
+        "N04_gaussian_quantile",
+        "N05_standard_z_score",
+        "N06_robust_z_score",
+        "N07_raw_c_surrogate",
+        "N08_variance_matched_raw_c",
+        "N09_variance_matched_ecdf_c"
+      ]
+    },
+    "V1_BURDEN": {
+      "architecture_id": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "label": "B2 burden replacing B0",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    },
+    "V2_PROJECTED": {
+      "architecture_id": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "label": "C7 projected geometry replacing C0",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    },
+    "V3_CLINICAL": {
+      "architecture_id": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "label": "C8 clinical-block Ridge replacing C0",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    },
+    "V4_BURDEN_PROJECTED": {
+      "architecture_id": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "label": "B2 plus C7",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    },
+    "V5_BURDEN_CLINICAL": {
+      "architecture_id": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "label": "B2 plus C8",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    }
+  },
+  "candidate_panel": {
+    "canonical_configuration_ids": [
+      "V0_N00",
+      "V0_N01",
+      "V0_N02",
+      "V0_N03",
+      "V0_N04",
+      "V0_N05",
+      "V0_N06",
+      "V0_N07",
+      "V0_N08",
+      "V0_N09",
+      "V1_N00",
+      "V1_N07",
+      "V1_N08",
+      "V2_N00",
+      "V2_N07",
+      "V2_N08",
+      "V3_N00",
+      "V3_N07",
+      "V3_N08",
+      "V4_N00",
+      "V4_N07",
+      "V4_N08",
+      "V5_N00",
+      "V5_N07",
+      "V5_N08"
+    ],
+    "expected_C7_original_m21_1_not_m21_2": true,
+    "expected_C8_original_m21_1_not_m21_2": true,
+    "expected_b2_component_primary": 0.6445624799384678,
+    "m23a_extends_original_m19r_h4_with_separately_identified_architect_authorized_geometry_hypotheses": true,
+    "m23a_panel": [
+      "V0_N00",
+      "V0_N01",
+      "V0_N02",
+      "V0_N03",
+      "V0_N04",
+      "V0_N05",
+      "V0_N06",
+      "V0_N07",
+      "V0_N08",
+      "V0_N09"
+    ],
+    "m23b_locked_before_any_m23a_performance_results": true,
+    "m23b_panel": [
+      "V0_N00",
+      "V0_N07",
+      "V0_N08",
+      "V1_N00",
+      "V1_N07",
+      "V1_N08",
+      "V2_N00",
+      "V2_N07",
+      "V2_N08",
+      "V3_N00",
+      "V3_N07",
+      "V3_N08",
+      "V4_N00",
+      "V4_N07",
+      "V4_N08",
+      "V5_N00",
+      "V5_N07",
+      "V5_N08"
+    ],
+    "unique_configuration_count": 25
+  },
+  "comparison_protocol": {
+    "all_additional_comparisons_secondary_exploratory": true,
+    "all_nonreference_candidates_compared_to_V0_N00": true,
+    "m23a_distribution_normalization_pairs": [
+      [
+        "V0_N04",
+        "V0_N00"
+      ],
+      [
+        "V0_N04",
+        "V0_N01"
+      ],
+      [
+        "V0_N05",
+        "V0_N00"
+      ],
+      [
+        "V0_N06",
+        "V0_N00"
+      ],
+      [
+        "V0_N06",
+        "V0_N05"
+      ]
+    ],
+    "m23a_geometry_scale_factorial": {
+      "interaction": {
+        "formula": "(V0_N07 - V0_N08) - (V0_N09 - V0_N00)",
+        "name": "I_geometry_scale",
+        "neg_a": "V0_N08",
+        "neg_b": "V0_N09",
+        "pos": "V0_N07",
+        "pos_add": "V0_N00"
+      },
+      "raw_geometry_effect_at_ecdf_scale": [
+        "V0_N08",
+        "V0_N00"
+      ],
+      "raw_geometry_effect_at_raw_scale": [
+        "V0_N07",
+        "V0_N09"
+      ],
+      "scale_effect_with_ecdf_geometry": [
+        "V0_N09",
+        "V0_N00"
+      ],
+      "scale_effect_with_raw_geometry": [
+        "V0_N07",
+        "V0_N08"
+      ]
+    },
+    "m23a_geometry_scale_pairs": [
+      [
+        "V0_N07",
+        "V0_N00"
+      ],
+      [
+        "V0_N08",
+        "V0_N00"
+      ],
+      [
+        "V0_N09",
+        "V0_N00"
+      ],
+      [
+        "V0_N07",
+        "V0_N08"
+      ],
+      [
+        "V0_N07",
+        "V0_N09"
+      ],
+      [
+        "V0_N08",
+        "V0_N09"
+      ]
+    ],
+    "m23a_h4_factorial": {
+      "interaction": {
+        "formula": "(V0_N03 - V0_N02) - (V0_N01 - V0_N00)",
+        "name": "I_reference_interpolation",
+        "negative_a": "V0_N02",
+        "negative_b": "V0_N01",
+        "positive": "V0_N03",
+        "positive_add": "V0_N00"
+      },
+      "pairs": [
+        [
+          "V0_N01",
+          "V0_N00"
+        ],
+        [
+          "V0_N03",
+          "V0_N02"
+        ],
+        [
+          "V0_N02",
+          "V0_N00"
+        ],
+        [
+          "V0_N03",
+          "V0_N01"
+        ],
+        [
+          "V0_N03",
+          "V0_N00"
+        ]
+      ]
+    },
+    "m23b_factorial_contrasts": {
+      "B2_effect_with_original_C": [
+        [
+          "V1",
+          "V0"
+        ],
+        [
+          "V4",
+          "V2"
+        ],
+        [
+          "V5",
+          "V3"
+        ]
+      ],
+      "C7_effect_with_burden_B": [
+        [
+          "V4",
+          "V1"
+        ]
+      ],
+      "C7_effect_with_original_B": [
+        [
+          "V2",
+          "V0"
+        ]
+      ],
+      "C8_effect_with_burden_B": [
+        [
+          "V5",
+          "V1"
+        ]
+      ],
+      "C8_effect_with_original_B": [
+        [
+          "V3",
+          "V0"
+        ]
+      ],
+      "architecture_normalization_contrasts": [
+        "N07 - N00",
+        "N08 - N00",
+        "N07 - N08"
+      ],
+      "interactions": {
+        "I_B2_C7": {
+          "formula": "V4 - V2 - V1 + V0",
+          "neg_a": "V2",
+          "neg_b": "V1",
+          "normalizations": [
+            "N00",
+            "N07",
+            "N08"
+          ],
+          "pos": "V4",
+          "pos_add": "V0"
+        },
+        "I_B2_C8": {
+          "formula": "V5 - V3 - V1 + V0",
+          "neg_a": "V3",
+          "neg_b": "V1",
+          "normalizations": [
+            "N00",
+            "N07",
+            "N08"
+          ],
+          "pos": "V5",
+          "pos_add": "V0"
+        }
+      },
+      "joint_replacement_versus_reference": [
+        [
+          "V4",
+          "V0"
+        ],
+        [
+          "V5",
+          "V0"
+        ]
+      ],
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ],
+      "projected_geometry_versus_clinical_ridge": [
+        [
+          "V2",
+          "V3"
+        ],
+        [
+          "V4",
+          "V5"
+        ]
+      ]
+    },
+    "previously_observed_diagnostics_disclosure": [
+      "V0_N07 is a historical M21.2 surrogate diagnostic and not an independent discovery",
+      "V2_N07 and V3_N07 correspond to previously observed M21.1/M22 surrogate-like diagnostics and are not independent discoveries"
+    ],
+    "primary_deployment_contrast": [
+      "V4_N08",
+      "V0_N00"
+    ],
+    "primary_scientific_contrasts": [
+      [
+        "V0_N01",
+        "V0_N00"
+      ],
+      [
+        "V0_N08",
+        "V0_N00"
+      ],
+      [
+        "V0_N07",
+        "V0_N09"
+      ],
+      [
+        "V4_N00",
+        "V0_N00"
+      ]
+    ],
+    "secondary_deployment_contrast": [
+      "V5_N08",
+      "V0_N00"
+    ]
+  },
+  "config_sha256": "8e22ad3c095460a2df9a7bfcb311987ddbe81a38aa1d828b939802cde6a8f0eb",
+  "configuration_descriptors": {
+    "V0_N00": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V0_N01": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N01",
+      "normalization_definition_id": "N01_CONTINUOUS_TRAINING_REFERENCE_ECDF"
+    },
+    "V0_N02": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N02",
+      "normalization_definition_id": "N02_CROSSFIT_STEP_ECDF"
+    },
+    "V0_N03": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N03",
+      "normalization_definition_id": "N03_CROSSFIT_CONTINUOUS_ECDF"
+    },
+    "V0_N04": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N04",
+      "normalization_definition_id": "N04_GAUSSIAN_QUANTILE"
+    },
+    "V0_N05": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N05",
+      "normalization_definition_id": "N05_STANDARD_Z_SCORE"
+    },
+    "V0_N06": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N06",
+      "normalization_definition_id": "N06_ROBUST_Z_SCORE"
+    },
+    "V0_N07": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V0_N08": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V0_N09": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N09",
+      "normalization_definition_id": "N09_VARIANCE_MATCHED_ECDF_C"
+    },
+    "V1_N00": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V1_N07": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V1_N08": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V2_N00": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V2_N07": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V2_N08": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V3_N00": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V3_N07": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V3_N08": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V4_N00": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V4_N07": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V4_N08": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V5_N00": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V5_N07": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V5_N08": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    }
+  },
+  "date": "2026-12-28",
+  "decision_rules": {
+    "automatic_promotion": false,
+    "component_integration_qualification": {
+      "applies_to": [
+        "V4_N00",
+        "V4_N07",
+        "V4_N08",
+        "V5_N00",
+        "V5_N07",
+        "V5_N08"
+      ],
+      "clean_primary_delta_vs_matched_V0_min": 0.001,
+      "complete_toxicity_absence_delta_min": -0.003,
+      "factorial_interaction_reported_separately": true,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "positive_clean_delta_vs_both_single_component_replacement_architectures_required": true,
+      "reference_same_normalization": "corresponding V0_Nxx",
+      "single_component_replacement_architectures": {
+        "V4": [
+          "V2",
+          "V1"
+        ],
+        "V5": [
+          "V3",
+          "V1"
+        ]
+      },
+      "worst_frozen_score_delta_min": -0.002
+    },
+    "crossfit_reference_qualification": {
+      "clean_delta_vs_matched_insample_min": 0.0,
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "mismatch_metric": "two-sample Kolmogorov-Smirnov statistic between reference raw scores and clean validation raw scores per fold, averaged over 15 folds per component",
+      "no_material_schedule_or_frozen_regression": true,
+      "required_components_with_lower_mean_ks_than_insample": 2,
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_schedule_score_delta_min": -0.002
+    },
+    "ensemble_route_a": {
+      "applies_to_all_nonreference_candidates": true,
+      "clean_primary_delta_min": 0.003,
+      "complete_toxicity_absence_delta_min": -0.003,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "reference": "V0_N00",
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002,
+      "worst_toxicity_specific_stress_score_delta_min": -0.003
+    },
+    "ensemble_route_b": {
+      "applies_to_all_nonreference_candidates": true,
+      "clean_primary_delta_min": -0.001,
+      "complete_toxicity_absence_delta_min": -0.003,
+      "mean_frozen_score_delta_min": 0.0,
+      "mean_schedule_score_delta_min": -0.001,
+      "reference": "V0_N00",
+      "worst_frozen_score_improvement_min": 0.005,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002,
+      "worst_toxicity_specific_stress_score_delta_min": -0.003
+    },
+    "execution_completeness_statuses": [
+      "COMPLETE",
+      "PARTIAL_RESUMABLE_BUDGET_STOP",
+      "BLOCKED_OR_FAILED"
+    ],
+    "frozen_before_survival_evaluation": true,
+    "h4_interpolation_technical_qualification": {
+      "allowance_requires_corresponding_robustness_improvement": true,
+      "clean_concordance_regression_allowance": -0.001,
+      "maintains_finite_predictions": true,
+      "preserves_original_raw_ordering_within_documented_numerical_precision": true,
+      "reduces_newly_introduced_comparable_pair_ties": true,
+      "technical_qualification_alone_does_not_establish_predictive_improvement": true
+    },
+    "no_incomplete_campaign_definitive_negative": true,
+    "no_registry_specific_routing": true,
+    "no_status_constitutes_automatic_promotion": true,
+    "no_threshold_relaxation_after_results": true,
+    "normalization_mechanism_qualification": {
+      "applies_to": [
+        "V0_N01",
+        "V0_N02",
+        "V0_N03",
+        "V0_N04",
+        "V0_N05",
+        "V0_N06",
+        "V0_N07",
+        "V0_N08",
+        "V0_N09"
+      ],
+      "clean_primary_delta_min": 0.001,
+      "do_not_claim_independent_confirmation_for_V0_N07": true,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "reference": "V0_N00",
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002
+    },
+    "principal_status_precedence": [
+      "M23_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M23_NORMALIZATION_AND_INTEGRATION_PROMISING",
+      "M23_NORMALIZATION_MECHANISM_PROMISING",
+      "M23_COMPONENT_INTEGRATION_PROMISING",
+      "M23_TECHNICAL_NORMALIZATION_REPAIR_ONLY",
+      "M23_NEGATIVE_SCREENING_RESULT",
+      "M23_BLOCKED_INTEGRITY_OR_NUMERICAL_FAILURE"
+    ],
+    "principal_statuses": [
+      "M23_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M23_NORMALIZATION_AND_INTEGRATION_PROMISING",
+      "M23_NORMALIZATION_MECHANISM_PROMISING",
+      "M23_COMPONENT_INTEGRATION_PROMISING",
+      "M23_TECHNICAL_NORMALIZATION_REPAIR_ONLY",
+      "M23_NEGATIVE_SCREENING_RESULT",
+      "M23_BLOCKED_INTEGRITY_OR_NUMERICAL_FAILURE"
+    ],
+    "worst_score_gate_definition": "candidate minimum scenario score in group minus reference minimum scenario score in the same group; minimum scenario-specific paired delta reported separately"
+  },
+  "experiment_fingerprint": "bd93c7ed3d7d9e3b21be35b6c14247ac2207a546d04f3e41435d797516d97a16",
+  "milestone": "M23",
+  "no_continuous_ecdf_modification_to_deployed_k03_or_k04_1a": true,
+  "no_tail_scale_or_quantile_method_search": true,
+  "no_validation_derived_parameters": true,
+  "normalization_definitions": {
+    "N00_HISTORICAL_STEP_ECDF": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "expected_reproduction": "exact historical K03",
+      "fit_scope": "own clean outer-training raw predictions only",
+      "formula": "F_T(x)=(count(T<x)+0.5*count(T==x))/len(T)",
+      "method": "step_ecdf_midrank",
+      "reference": "T_in",
+      "tails": "step boundaries"
+    },
+    "N01_CONTINUOUS_TRAINING_REFERENCE_ECDF": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "constant_reference": "fail explicitly",
+      "interior": "piecewise linear interpolation between consecutive knots; exact y_k at knots",
+      "jitter": false,
+      "knots": "sorted unique x_0<...<x_{K-1}; y_k exact midrank ECDF at x_k",
+      "lower_tail": "x<x_0: F_cont(x)=y_0*exp((x-x_0)/s)",
+      "method": "continuous_monotone_interpolation",
+      "reference": "T_in",
+      "tail_scale": "s = median of positive adjacent unique-knot spacings",
+      "tail_scale_search": false,
+      "upper_tail": "x>x_last: F_cont(x)=y_last+(1-y_last)*(1-exp(-(x-x_last)/s))"
+    },
+    "N02_CROSSFIT_STEP_ECDF": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "formula": "F_Tcf(x)=(count(T_cf<x)+0.5*count(T_cf==x))/len(T_cf)",
+      "method": "step_ecdf_midrank",
+      "query": "outer-validation raw scores from full outer-training-fitted model",
+      "reference": "T_cf raw cross-fitted inner-validation predictions one per outer-training patient",
+      "validation_reference_alignment": false
+    },
+    "N03_CROSSFIT_CONTINUOUS_ECDF": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "formula": "same N01 continuous interpolator and tails with all knots and tail scale derived only from T_cf",
+      "method": "continuous_monotone_interpolation",
+      "reference": "T_cf raw cross-fitted predictions"
+    },
+    "N04_GAUSSIAN_QUANTILE": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "epsilon": "epsilon = 0.5/(n_train+1) where n_train=len(T_in)",
+      "method": "gaussian_quantile",
+      "report_clipping_rate_and_ties": true,
+      "u": "u=F_cont,Tin(raw) using N01 continuous training-reference ECDF",
+      "winsorization_search": false,
+      "z": "scipy.special.ndtri(clip(u, epsilon, 1-epsilon))"
+    },
+    "N05_STANDARD_Z_SCORE": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "clipping": false,
+      "invalid_or_degenerate_sigma": "fail explicitly",
+      "method": "standard_z_score",
+      "mu": "mean(T_in)",
+      "note": "sensitive to positive-skew Cox risks and negative AFT risk conversions",
+      "sigma": "population_std(T_in, ddof=0)",
+      "winsorization": false,
+      "z": "(raw-mu)/sigma"
+    },
+    "N06_ROBUST_Z_SCORE": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "center": "median(T_in)",
+      "invalid_or_degenerate_scale": "fail explicitly",
+      "iqr_definition": "Q75-Q25 using numpy.quantile method=linear",
+      "method": "robust_z_score",
+      "quantile_method": "numpy linear explicitly locked",
+      "scale": "IQR(T_in)/1.3489795003921634",
+      "scale_constant_search": false,
+      "z": "(raw-center)/scale"
+    },
+    "N07_RAW_C_SURROGATE": {
+      "A": "z_A=F_A_step(a)",
+      "B": "z_B=F_B_step(b)",
+      "C": "z_C=c_raw (unchanged raw component-C linear ranking risk)",
+      "C_clipping": false,
+      "C_fitted_scaling": false,
+      "aggregation": "S=(F_A(a)+F_B(b)+c_raw)/3",
+      "expected_target": 0.6512145457912127,
+      "historical_undivided_surrogate": "S_undivided=F_A(a)+F_B(b)+c_raw also computed for parity; division by 3 preserves ranking",
+      "method": "historical_raw_c_surrogate"
+    },
+    "N08_VARIANCE_MATCHED_RAW_C": {
+      "A_B": "unchanged training-reference step ECDF for A and B",
+      "C_definitions": "c_tr=raw component-C training predictions; u_tr=F_C_step(c_tr); mu_c=mean(c_tr); sd_c=population_std(c_tr,ddof=0); mu_u=mean(u_tr); sd_u=population_std(u_tr,ddof=0)",
+      "C_transform": "c_matched(x)=mu_u+(c_raw(x)-mu_c)*sd_u/sd_c",
+      "aggregation": "S=(F_A(a)+F_B(b)+c_matched)/3",
+      "matching_scope": "training-only moments; validate numerical mean and population standard deviation match to (mu_u,sd_u) on training reference",
+      "method": "variance_matched_raw_c",
+      "validation_moments_used": false
+    },
+    "N09_VARIANCE_MATCHED_ECDF_C": {
+      "A_B": "unchanged training-reference step ECDF for A and B",
+      "C_definitions": "same outer-training-only moments as N08",
+      "C_transform": "c_raw_scale(x)=mu_c+(F_C_step(c_raw(x))-mu_u)*sd_c/sd_u",
+      "aggregation": "S=(F_A(a)+F_B(b)+c_raw_scale)/3",
+      "matching_scope": "training-only moments; validate numerical mean and population standard deviation match to (mu_c,sd_c) on training reference",
+      "method": "variance_matched_ecdf_c",
+      "validation_moments_used": false
+    },
+    "factorial_geometry_scale_2x2": {
+      "ECDF_geometry_ECDF_scale": "N00",
+      "ECDF_geometry_raw_scale": "N09",
+      "location_matching_note": "a constant shift of component C does not change within-fold ranking",
+      "raw_geometry_ECDF_scale": "N08",
+      "raw_geometry_raw_scale": "N07"
+    }
+  },
+  "normalization_ids": [
+    "N00",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "schema_version": "m23-normalization-specification-v1",
+  "state_summary": {
+    "V0_N00": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N00",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N00",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "3d21da5dd49194787f7b17b48aecb6c83f3fe46dc94c7cf09c51e55b861d0cd1",
+        "2027:1": "661644923b68eea739b92c1a0c2927ffad24bbfdc4cf1b3dc209503317df5ebe",
+        "2027:2": "8d559b81f376988e077a2c3ab98ed42a270b381e19f1883a23ffb64a007724bd",
+        "2027:3": "46909e4de18e07f8ddb00b8106b661ecdcf1af889d0833f5e581eba73ff20c83",
+        "2027:4": "a7eb1c456cc32f237f111493a9fe6279a0dcecd8c03a8d894b008fb40e9c9558",
+        "2028:0": "c5ecc9ef515eb6c4dfc5df7ab61f8b5f1e0605f066be5868f193e45fa932ad1c",
+        "2028:1": "4b12fea44fb8ac52d5c35afca8085184f7820d2bd0922f9e809e9790d3a198e3",
+        "2028:2": "578a6922c6558346e4d0bd38e25c98db5523f158a97cfa43e06e8b811adef49b",
+        "2028:3": "297264ddefcbd996365f11f2223da0c5846d4d9feee2508a71b4cb1677fd6029",
+        "2028:4": "879c4ad6993cd12ab641e13f31fc9c7ae5e4c9c96de9638368ef50c18b29e619",
+        "2029:0": "c17fc30dc37d33c04152efd3f721ca49891b6304a9b63c0056cbc6fa99b99fea",
+        "2029:1": "a36a41ee4b0d8031a40a440f1f8eae54ae3e95e0abb6e746189c630f57858b01",
+        "2029:2": "ace532376ea8e045eb9a450e3a1a4b82a92ceb3d38723077a3f5fab3044ccfc7",
+        "2029:3": "f2b3cd9d51459907e529f75e5ee2d39013de05c2ce53854d5dcb76f175407ca2",
+        "2029:4": "2c81f62754f2919dfc44a72fb0bea0fc97ed42a75a03f1bc1ee5dd9fa09177bc"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "StepECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N01": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N01",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N01",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "ca887ad6d1e3729c5f9cebf1c95959b55d2911e4879c3292428c89079fbbb16e",
+        "2027:1": "941be1681d778a67931f578af4a5becc08cd99c75e432b83c2521883b32f8bf2",
+        "2027:2": "f37110caa28e5f3d74e660814b580dd81a83bb2d25dae99dd0f353875874f1bb",
+        "2027:3": "b407947016eb8a0f3c3933a24a90da93111e49ccd727c4ec246aa629cc86d593",
+        "2027:4": "3a0cc1a12b79a067de6048291f2db3f9adaf4c9339faed37c8eed7c69fe03f90",
+        "2028:0": "4a38f11a494a895aa747235c7f456e533446cc642b66c8dd031b092925443a32",
+        "2028:1": "f306f0e048513ea8501c72e98ef62611a004b184964af46c2173460cc0098021",
+        "2028:2": "6bec84be939eef2b68604957d9fbf97ad7e970042175477249e3cf7471172857",
+        "2028:3": "e6e20c3abe927317ad524842d9c2f1131a7d12e462a431d7a46ec45159435d51",
+        "2028:4": "978db6036df47ddb55982d543ae0df7e073ea722638ede0e38080a479838e392",
+        "2029:0": "3b42987c798ee194eacae18f63eb7127480f30533bb1491f5b9e68eafe4feb49",
+        "2029:1": "ef6b5541b493cf09b0d3c2c504e5ff0005a70fd42fa5a0a90e3a77b34de4cdd3",
+        "2029:2": "9a79724a4ffb183172854dea8a0629c888c540ce31a0b3a5d757c1e89dad56a8",
+        "2029:3": "1a42ecf47ef487df06b893c0a4a2d0eaa34fea982b00da594c599d0d5e968160",
+        "2029:4": "b4e8aebd8b58ef5789b4fcae570d7a9c798131655b9e6378e67006b1f6ba9af3"
+      },
+      "transform_kinds": {
+        "A": "ContinuousECDF",
+        "B": "ContinuousECDF",
+        "C": "ContinuousECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N02": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N02",
+      "crossfit_reference": true,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N02",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "b8ce31e160397469c153e1c8c092626155b72732aaed63b344004fd52a188e68",
+        "2027:1": "ddfa0f73a2db6bdb3c31e63cd2b1b054fe2fd2dda0a45bf0fd6655909bc03416",
+        "2027:2": "2c2927889bd372996737c40ee670a7878bce968c9245813a85e7ce6f4ea7800c",
+        "2027:3": "e5153bddc42abab21f3b23ba5561093e562a2195dee1231c3a622041121c4938",
+        "2027:4": "9bfa9b6eb6af4e1a0be2b8136790517fbdc12f2e5470a0c2e4679e6bfa87f2e4",
+        "2028:0": "1e381ff64ad93bea883da9974f5d1fc6691619d6e58ef8aa913c6c749d2eb86f",
+        "2028:1": "491ce23a5470e99ba8969108e806dfc4db9ddfdea8b371d39fbb1498689195f4",
+        "2028:2": "c1a9630873b6f650131c848f55bb75a0fddfc888751e6ee67ffa7e3b98f6af7f",
+        "2028:3": "521c37c48f0ea48b8649872cc604cc0860be87373e28960c9be6d17333e33411",
+        "2028:4": "ea6b2899e2adb37634662dc248b2438a16ada7fb5648c8895e44971a0f43ca3a",
+        "2029:0": "8ffd497953d66dca130bad0aaec0d13ea44c17289048d2e5bd96d62e6a84f6d3",
+        "2029:1": "51ed0311d4eb96b2784444af9bde7bf837f4817b6ca115146975eccca191b549",
+        "2029:2": "79f2996e1dd3895663ab0f09db8571d0cad7265650d79a719d41e5680ce90a4c",
+        "2029:3": "eeadcff9b978602701846d4acb4f9b499729291fe288c1a971fc27808b609ed7",
+        "2029:4": "477ec56fdc9ecdff710e7bb63467254cdc13426e22a2ed8cefb9f0115e941e5b"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "StepECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N03": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N03",
+      "crossfit_reference": true,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N03",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "4012d2171f30f86780df6cce60e51944cc92a1b47f7700ae6ed5c1812b3a99a5",
+        "2027:1": "39aa02433903c14bbe73706ac67526f6c8a1ff1b269e7c3f7e037b36adfc3fbd",
+        "2027:2": "9f7d69b26d8a0d1906bb32832d9ef65d464c863b701fd8ec654befb07003ae48",
+        "2027:3": "d62f5cee569a19f10ec1a3332369a16a75211b9883e5f019fae4452c5458a052",
+        "2027:4": "de988f64b23d15d96626b92fbfc1346cfe7d9097557df368e4269896320d96d8",
+        "2028:0": "c1e54b4c5aebda63369a50b10fae0c3c0b9283f67df411b36f76eac4e567c8c9",
+        "2028:1": "ecccecbd865ec06cea4176aaf3998a7aaf622be8bd39c837845969ac82efeb76",
+        "2028:2": "7aa4e67778241c0ad6279ae8d701b3dc7d17b64143196bf5b897fc1281a3cfb6",
+        "2028:3": "aede0e762726288e01c90682d6a55b53ba9420391371a8f40d5a70c579948f38",
+        "2028:4": "9a1a4225b581a0ec13c3da78e1a3171ef2bbb3119068eb17558d6024e71c1d38",
+        "2029:0": "eae2e3809c8aba860e0b0a278a14687b5a8c524957d6bfca0e037b9fd965d5fe",
+        "2029:1": "312c199332332fa384ae3f7e0b9dbd5191fd217ee4d7072e843f7a82f223fd3b",
+        "2029:2": "1e3994a07213d12da16a101bce899906da57b961359d9d3e991cd2f3137752e1",
+        "2029:3": "423eee7f3d927a4685c7e171822773104350fca2e7bf6bac7c90eae880d0ad0f",
+        "2029:4": "feda5d7226282edcb7da2822c2a935294360f0d66200ac5f77621248a39cbfb9"
+      },
+      "transform_kinds": {
+        "A": "ContinuousECDF",
+        "B": "ContinuousECDF",
+        "C": "ContinuousECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N04": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N04",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N04",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "0e07678bc724ae25a4a5676cd952e0e4ab4dcb2da0978791a578e11782cd9d5e",
+        "2027:1": "3c60ad5f268f5e3c5ed5f16fe77bb4732730af3cf0662152e43b36eb02bad2f4",
+        "2027:2": "4c49d11beca0d783bf7709ec06e191793a4206e96c8abd101f628b4f665b3046",
+        "2027:3": "3e10382b9b248edf9a3831f608505ebff72472b02456adb4b037ccb2be8ed62b",
+        "2027:4": "de81c05e7904963dd55a53bb12fd5b136c8ce4a1dee1414a2b7f170cac04f961",
+        "2028:0": "4497e598ef61b808626cfcf18d2d96ca596895d2a7ca3bbf551396e39a2a49a4",
+        "2028:1": "61e7cce43e74665d8e955f42e6704417c529bcb4c112ae3779b86b2ec6da3caa",
+        "2028:2": "4d42ae74747a92457d4e4ba0ec6aa6a9774ca57309f35c9863221a98964c86e7",
+        "2028:3": "13a9540133b06841a7f7fa9c8d5337db55522cec96cdf65fe7499179f47e0497",
+        "2028:4": "94fa86db2fa8e558cc9a0e8a5e9100f74a8c161b87dca1ca01d27d5e1c0169f9",
+        "2029:0": "4a64db1e45c2a71e6aad50fbc9b2f896b8e729bf5efb9519b4643a1eb3ad9a05",
+        "2029:1": "9fe712a4b8de2a24528e91b98b60c9f4b618a99ab4a4f58968d33af54799b833",
+        "2029:2": "a29a3181c5f79013448f2a0f49c16c942602292f0b74bf5a755462fdf9394fe6",
+        "2029:3": "31558c947ef9aee896e11d3c47c40b450fcdfb9bfc2ed7b5bb9ebedcd39ceefa",
+        "2029:4": "5bb19d3f72e024a6980b6c8cbef8e15d019b07da4d50b007e5f7629599cf1a19"
+      },
+      "transform_kinds": {
+        "A": "GaussianQuantile",
+        "B": "GaussianQuantile",
+        "C": "GaussianQuantile"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N05": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N05",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N05",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "39765bc24ce8a80e432391b27634f8c2fe65a882c49b1f77449e139957f6d3df",
+        "2027:1": "0e4eb514fc609c8c2ad3943ce0f750edba6cd5b85febf67273c4fdccd8eec737",
+        "2027:2": "05efb24479bfb7d4fb342238c41de9869e4763e7ece5261847e9d916611affa7",
+        "2027:3": "ae7c13b978f1599227114597df2c7e3e113e5c24ad6b185f05527f26cbae8cc0",
+        "2027:4": "163bc52416a912502ec0951e16f9bbd4ee3424835a1ae73e2700cfe2894be3a2",
+        "2028:0": "8d5459a01bc187b84fdcec5769396b75be40cf1ced4e91418804533fcdfe818c",
+        "2028:1": "f5b51707809656139b5016ee9888014d6a9990f27415564703ebbeae333e489e",
+        "2028:2": "ef026c9db731752ac39a873ae9eae8eccd32c9e2fb64f71911501b4f37f29ab0",
+        "2028:3": "7ad84a3f5922dbc9c8c5220fa43ee8fb178a1fae6b0c696a83cdf127f732a225",
+        "2028:4": "01730d43f5a57e0d3bfd84bab471347ac1ba0cfe767dd67ee0961e694cfef8cc",
+        "2029:0": "9cdad3619ac13c4c3874fd4b5632cf2236cdc27c9c754d6ab751957acc5a6d5e",
+        "2029:1": "102e48a190ca99c73ed347b64d752970ca77830a9fed48f9da9bae46d9e694e6",
+        "2029:2": "a27b837e140fb381d607faa7b20b5151a9f3617db4204162710e8fbe7d6f5ebe",
+        "2029:3": "11822c4102c77d51fb6323bd1b5377dfad0c97be7908ac28f0fa0216b21c6c6a",
+        "2029:4": "df06cfc3f4ee1497255b966f6c194bde19d7cfb3fbaaff115b2f91a11d9d5d69"
+      },
+      "transform_kinds": {
+        "A": "StandardZScore",
+        "B": "StandardZScore",
+        "C": "StandardZScore"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N06": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N06",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N06",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "7c1edc003c51f73405367a59fd1fc771b17d4c8b30b23eb6bfe9b024ebd564a0",
+        "2027:1": "4062c023b36fe898ff5d0e8f1df2f4ad4093da71c558383ba884482df6cc9c5c",
+        "2027:2": "a4848278a26d91cb0e3334845eed39503da1481097aaae943cd991789217e264",
+        "2027:3": "c21a001cf252599a23dfd55fec22c6cf11f143e02292462e0498be2bfed4a1e4",
+        "2027:4": "0537eee69f4bf43444b009ef45207394cb85ff4963eb42ee52517c80ca01507b",
+        "2028:0": "1d06afc92632b1f6d7c3abb1db3725c59b9e98b9ef7057849a6b5ca339c37471",
+        "2028:1": "5a76779575144baabfb0dd337a69a58544c26862854a03df4eccb91d062367ea",
+        "2028:2": "20c57efe93b8612c117130ac7c421496adcacc4104306317d14fc875780a5fe8",
+        "2028:3": "aeabba5a06bae31ff97d8cd725cc4543cac705e3a9f42db087a077c0900f1920",
+        "2028:4": "4c57cb335949898a13fd8d92acf37bf2528f8ba9cc0229e1454008fc36bcda65",
+        "2029:0": "2b6af35fbe0f2348ad19a935844ff6a1888aaff08160bbe17720ff2a1ec8667c",
+        "2029:1": "4a1df54c9f16fc1c6f62e22c4f4b6f5dd9c9a1881d2a4bad98759b9c2ae929ca",
+        "2029:2": "a38cd7e64efc471934909211872172fb9905f5e5b5a9d61ad3a0bdaa1fca91e5",
+        "2029:3": "4814e0885944019c72df574872f8079bc734e82bec24a0953023d531171aa88f",
+        "2029:4": "3cd976af57e793912f7b5f5427c4d3c0d77224d7222ab0256c40023d7fde8c36"
+      },
+      "transform_kinds": {
+        "A": "RobustZScore",
+        "B": "RobustZScore",
+        "C": "RobustZScore"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N07": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N07",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N07",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "f814bb76b9fb83c54cb5a50135e74f6ff6fe0ff3f436582b764d1295921b3ccb",
+        "2027:1": "14dc7e13b8a42e89aa6c4671355417cffeb23a241441b9b130b0658be1367628",
+        "2027:2": "29205cde2561989e8e3553c45d4f3f38eb935b615d9806f73c569a6b41d6b3da",
+        "2027:3": "57d58ce54d8043cb622800e3c33a76a6a7a1f3f3c5a58a78a50ed795e154dbf7",
+        "2027:4": "212279d7c12b141cd0fd6353cdfdedb583add556d8c0a477bc38ab817f6916db",
+        "2028:0": "649158e7d3f24a40672603685acb1092fde907e09edf1568e207600c897cd9a7",
+        "2028:1": "4f505cd600a1df809dfbbc890f937de95c1e83720d678437bf22032720e88d20",
+        "2028:2": "8fed09c68983f7564b200a24ba6625ce83bace4099d21cf2b7155f2919f39150",
+        "2028:3": "48c6fa2724c4660033d112484e50175216e361b5d9881064082b0dee6bd02993",
+        "2028:4": "bde9223ef36a252121a361e899cf4f88dbcd9437e2615154766d6090ffcb30c5",
+        "2029:0": "19a0623a43e56144d5057788def5008bdd6e68cab2ed2de3a4b45621e85d2699",
+        "2029:1": "ede31fbd1579c137e45d8c68744bd855a206e5f0ba7c18b97cd5d1813e66a467",
+        "2029:2": "65399f2ab07e88703e6f06edb7ced552be38c620db47f2adafe6135f8bd28c6a",
+        "2029:3": "a2d7ffefb871ab7a74027dbe125b1cb78f4b1996c4fb6fe0a8d9f6e69330b29d",
+        "2029:4": "3d973f2f32890a9ac5a185abbdf6ea0bac9dcad6adae587cf8712dbbe183ffb1"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "IdentityRaw"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N08": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N08",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {
+        "mean_abs_error_max": 0.0,
+        "sd_abs_error_max": 5.551115123125783e-17
+      },
+      "normalization": "N08",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "eb13e6e379b43dd28eee59cd1093b24b6b8299a6c77cee68cedb19c66d5bfafb",
+        "2027:1": "b2af19228c02fb9b9aa3a0a810a35f46dc4e55b7ca0bf83207258833420d95cf",
+        "2027:2": "9bc5aa81cf4ffdd5b4d29f221ebc8aef29e812e95b1f63dd4ba38e0ec60c60b1",
+        "2027:3": "779c8063f778ab90eebeaf19fad6d54e80ba6ad75c8a9771820fb9e6ff1f194b",
+        "2027:4": "91e7acd703496add600ca35bbd11313a7b78ecaec2f21a7747814dd4aed88149",
+        "2028:0": "721b52ff96a4c90fc54f24ae998ba09e032a7acceed460076fc69ab0dbf06172",
+        "2028:1": "7f47169ebaf8cced4840702def0265f5075cf35d6ed1252c6aae17aef3549f28",
+        "2028:2": "07602600c386430115124788b45d5d8bf4048532ae77e32df13f25ef51923398",
+        "2028:3": "452f81f6a636c982b859a7845d9b1789f4394f9ab9cf33c009262e6440fdd53e",
+        "2028:4": "b5ce1f0eeca1f3dd88af49305b5716c84783240770195a44d43e9934c3dbe952",
+        "2029:0": "59e950d774a10f4f8b48260adf75b1f598481d94efd427df1fd8d6d75d290aa6",
+        "2029:1": "c84485145e95999fa610ec91dea190088cb672eb42d57bd3c59ace4588702ebe",
+        "2029:2": "e05a359895027774b3e5a1a8407e290e403a89a12523a7fae2531c9b9f1be81f",
+        "2029:3": "831869e15fd8842f506a8eb63138e257899b0311f4726a06cffb88b3e324c97f",
+        "2029:4": "943f88f5644a348c1556fcad381e210e1d7c2834424c14fba35dc5368acb81d1"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "MomentAffine"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V0_N09": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "configuration_id": "V0_N09",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {
+        "mean_abs_error_max": 1.703667045460598e-17,
+        "sd_abs_error_max": 5.551115123125783e-17
+      },
+      "normalization": "N09",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "71f459e33cfb4f500e79b9145137436ed8d6c591c17d1dfcc06661da6b5465eb",
+        "2027:1": "8b6b467b3dc2aeb5753d4d5126306d2f9e1be8278088eab83fd68411e7627b1b",
+        "2027:2": "44d0a3669730d2a238e7dc9deb4216defa85b06712be73cfbc859c018d0b15c2",
+        "2027:3": "1ef792f857643f0784c704a29dba1bb5b43111452b471f710863cbb14fe389ef",
+        "2027:4": "ffc44f9616df7e27e77972509df5d9a81d5d4aec561fbfc6a73e98c99adaa0b5",
+        "2028:0": "f579353afb700d87f309b3a74a4bcbb44fd2be6cea07ec9a10341f0422078498",
+        "2028:1": "4ffee6179684cad50082f1bda49f59b65c56b569d7765a237e5220f08d0164f1",
+        "2028:2": "5fb6261871ad5207abdf2b76f08af8c9297ceae19205b41b87feaeb20712f523",
+        "2028:3": "551e5d66604ea9b9f5951a2f6defa7054af865300f02577e49bc0e7f345066ed",
+        "2028:4": "057186c809f7a62ad7964a3ff1a19adfdb1857d263dd874d000606babab195a3",
+        "2029:0": "49885d5bbb31956cfd935c9e7adc3bf2adecda31448da180673291c0b2175174",
+        "2029:1": "58b6a907e3be1156abc6f9a47a788a97609b535324dd63eccf2bb2d99b11aa7a",
+        "2029:2": "4a8deef07985f9e83624bf93e6b5c69dc9e3173a89dd69061872db314d9f1a02",
+        "2029:3": "f763419360f79e3c5f345a932d36876e09501409051d42169a3d5b942317447e",
+        "2029:4": "95158cc8fb029a9d288d6deab4d001ea939895488e2e25951c135c6e4e6d645b"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "MomentAffine"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V1_N00": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "configuration_id": "V1_N00",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N00",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "0f3b4eec3244283c4afbce582cff878bb4aa4bbaaa5ffdf4e1366c8911775717",
+        "2027:1": "7a89bec612f5884e58a5186ad63d28d25969b61dc1526cc1d3d346e660251e76",
+        "2027:2": "84aff2c22beb09f3e41a06236fc0a57531aed9bd0180aa63922dfbf53ed19c45",
+        "2027:3": "849c47bdc0a5eae93b86d9e8c5b22c0c2cee1848dcd88f2f8015f317b017d256",
+        "2027:4": "8fe3c641e8410533fa731e2a7b222ccc26e2ebfe97982653a92c776e06dc12e6",
+        "2028:0": "ff70f6a12e460f5ad29a266b5eb2e2441077f3e056d78f35f012877438fdc84d",
+        "2028:1": "70036c6e1a0b4bdef31415d9e29fc91383f31dc9baac2d1658bf2e53556a175e",
+        "2028:2": "a6031438d49aaf390fabd61b461aa5bd8104720be778a8033a0b66e4f332a975",
+        "2028:3": "628e9fd8d543cb22518f63665fb1048380c8069d3e350621df88067122b221db",
+        "2028:4": "f22e303d787f058539bf427f404de84767a138ddbf1026b53a348272e720198e",
+        "2029:0": "038fe4add94eb6c07ae83eb710f8b8616b67a290a056d2fc08f1550d64e57dc9",
+        "2029:1": "ba55b75102fbe05a24e39c9a7ba5cfe6eb89a2cb3cb3eb1b3659a94367adef17",
+        "2029:2": "16e2d6049b2c1a5190f4ea37dd77c17e3ae463439cec46b9ba03d09cd91cf003",
+        "2029:3": "b14da6148d0cb2356404b17ff221373a8169c4d6f504a9c83403f269a38e3e8a",
+        "2029:4": "e815c5426aafc397802d6c729e76a504d309b154e6e3971b22d56f04cfdf4418"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "StepECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V1_N07": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "configuration_id": "V1_N07",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N07",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "e96819126d498e4970bdbd80b550c3e3664a5932b8f79f82ae30686c56982527",
+        "2027:1": "fbeb6745fa1fe98b5e4160f45a924e71ee9a5719918a222bf5e0e8698356f027",
+        "2027:2": "ec6320e0e23a1271525d419b444883c10753297caff761ff348c1179c4e6b990",
+        "2027:3": "9c8dc7e53d2a4f22ea62424891761657a767dc37702549ef66b7a21867977be0",
+        "2027:4": "83dbe429ade820bcae68b52836846676413991508bd58908325806640a447db7",
+        "2028:0": "c7f002a74085449feed71eeae342205f99d67f79b251411baa7f5be0fcf4f562",
+        "2028:1": "037761da45b8c4e733841351326529667e5cc8c1037545489461395992b0c362",
+        "2028:2": "db72344230f33730af43c8cb7def0b48cf8b26fda04dac9f8ee54bcb3dcdd389",
+        "2028:3": "d7fe5eafa2f0dfd3944c709ddf61344823bc9401d35c9711fc6ea184a65f816c",
+        "2028:4": "767dadbca21f59533d1c6dacac0e65a38f56418d155a6b59b7bbfc63a87d7f0a",
+        "2029:0": "5b0af961eb46728dea8cc22c9f8723a60b7dd27a9c46c5ba16960a426426547c",
+        "2029:1": "bba9ecb4a45e5aa666202fe566131d2932177fd9b2dd533d42f02964242aa5df",
+        "2029:2": "dcf63359031a0b3e0075e94048651aaa91f11e0b40e5b9219ff9b387d3878892",
+        "2029:3": "d8853cde3d02acf23e881bdc5153460cd12b56f7cf2ab3b0da91c2ab36642151",
+        "2029:4": "482e7db6c066e99c40df99e67557de70f82189fd3e83efa55a945cc7a76b4195"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "IdentityRaw"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V1_N08": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "configuration_id": "V1_N08",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {
+        "mean_abs_error_max": 0.0,
+        "sd_abs_error_max": 5.551115123125783e-17
+      },
+      "normalization": "N08",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "02fd548a368dc6f31290414d952247c3d6c8c7dfffba02898cf2bc74a67e3bf3",
+        "2027:1": "95254d49fa67cb3db4544cb121c104d94b4cddbd6e00400701083eb895febd5d",
+        "2027:2": "9e7eb07af4d22762b6e2d5f57a86fdf4cd888b68e57bd872e967546ecbf313f4",
+        "2027:3": "e95959c671aba0744fbe97a4b3ac8b7d3796f28059523969b66f3f1cd88fc8f3",
+        "2027:4": "017a4794b68662f90a30f2eaa40321817c6f3eb386f40720993ffad8bef430f9",
+        "2028:0": "eca7699a6312544e4495a0e86bde084bb5e45d50e2cf06fc9e45fd9fe87b50fe",
+        "2028:1": "3d2d074f96ec204d857e75940a22d5866839c698f04684df19b2745c11f53aee",
+        "2028:2": "01ea6b430cab25749d7b1619b60fd95df2f3a78f59ccda3ed58a378b16836ec9",
+        "2028:3": "96229de1da621508502411b03271f88375b395c5e0caa88dec54f01a663ef184",
+        "2028:4": "817b14f68a9876bd0aaf3bd254fd445140016d69fc67737a759bb1c2c4b099dc",
+        "2029:0": "4ef58d0ed3712d0334bd84d85b70540b313c25c9cc034fa5c81575c148f08271",
+        "2029:1": "606d8397c055c8bc6fe5bd3c945f9a21dd8a97352044abb8a2a36c6e534437f8",
+        "2029:2": "205ab8d1c059724c2b72f150597d90c1b626b7a3a8affd76b85f852aed2163c6",
+        "2029:3": "536292b79b2eb9d2905abb0b682e5fe641b1e37acd347d88ac38f7fd8b3bca4a",
+        "2029:4": "a9add8e2b22e29313178c788e0cd52d522466e1d0a43959bb0fbe6f5a9d5bcd1"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "MomentAffine"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V2_N00": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "configuration_id": "V2_N00",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N00",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "eee3b79e83d6d5551d7308a070f6a89e9fbe206cd77710b68500c2f4049d175d",
+        "2027:1": "cee5cf1e2e38dcd5e8ec32683310fd97af8f183d8e8066b7cee3b0f58a8f9846",
+        "2027:2": "fd543cd832b86a100a2d8c84e69f508ceb8d79ceef69bba97ac2dc63fb5de8e4",
+        "2027:3": "c187913157f7e2092a7877f48194a7af87fa4c0eebe44471f6b34b4b4f593a37",
+        "2027:4": "0081ff6842875ee8aa6333ee7bdb91461b6c6faa51bd2d4fd5750dc6c0657527",
+        "2028:0": "cbd4407b586fe3b4054110bf1578e6285d4254b2ae8439828a4d3ca374eedc24",
+        "2028:1": "6abfcadbd003e8633d789f43995354974c9f71e28d76c869d6907061bf2c4584",
+        "2028:2": "0e42fe1f279fc388b1214e5fa53e68eb7ce6536ff4761be20b95eedd27be3b0c",
+        "2028:3": "e08b1eccc00af0601281c0c107fcd0cae185c280e6ee1279e796a7b4814176bf",
+        "2028:4": "0291d21b5d39080dc803f1bcebc807932531ee3a24241edfce9ec0dd652a2a97",
+        "2029:0": "685ebc326a83eae324a118a77f4f033423b9441f92d58463279ace747cb55d8a",
+        "2029:1": "4c9e7037c7f85ba019016474aef9395de25d8fddef22b86e73f25ebcca4074a7",
+        "2029:2": "80f89e817e74fb0b698893bb248f2c367b55c3f0f707f20e38b00e4ed32f3e06",
+        "2029:3": "5e26ea6ccaff440708b8cfb730f4b1f374e5fc9542ced8fd4b3fd8470c41f7d8",
+        "2029:4": "3570629cb2ff77fe69a64fed4779759945ef95b00e5fc200783c3ca3f8061eef"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "StepECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V2_N07": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "configuration_id": "V2_N07",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N07",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "330496a876788b08a1a3bd0ccd7fe80b0a956220b3d9c77f4a35ecb6a6f5a29d",
+        "2027:1": "a3979152920523e4f5679badd24302645677bcb53cead0acebf939bb7deb9827",
+        "2027:2": "22206c29d89618096b3b30b0136a27c5d3a7c8509e91267a8b7ab30317f011e9",
+        "2027:3": "ddb8012e712dee97512300ebb2f8d245d533801828e57485c02211eff0ed535a",
+        "2027:4": "13f68ed3ec4adb525fcef6e6ce1d879f7591eeed47e3efe7b9873e9701ebf13b",
+        "2028:0": "21061a3442b6a31c97905a791bdd653aa011fcdbc0eff441fa5c7f18d653267f",
+        "2028:1": "adfde5a597ce496c263ae5866a2e9c7a7b8a0602d2b404d7e8a2955f78b32301",
+        "2028:2": "45979120ab77a45fda7f425a59c5a15d81f1416bb0fb614743a1066ed790eee9",
+        "2028:3": "6df9d9d16c3f7f2fe0aa9cbf989f0c42814f36ac7ee07c9ddbc7670274228c3a",
+        "2028:4": "7883afa22b6b8ea9051c57169cb2433087d6929fe6a012c8d8bf1dc5f58d54a0",
+        "2029:0": "05c7cf51b24a14ae2e0a3f1bd762d80e8717127ceecc2b9e4d89d1d66492a2ab",
+        "2029:1": "e8060a55bf1dddc99bc8c036255af7d5bb5cd44d36132db242a62860b14ecae1",
+        "2029:2": "584a649f8556fc98561ad061fec23470b27038863f2caa76f79b6819bd47594c",
+        "2029:3": "628bcbb691e9abd5d67da05f930edbc4c454063496270f30e7c9997e221b4fd8",
+        "2029:4": "27f94e2ca3baa39f5e28ef5d37a7c042ebc098f14c67972ab407f5e5818698a2"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "IdentityRaw"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V2_N08": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "configuration_id": "V2_N08",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {
+        "mean_abs_error_max": 0.0,
+        "sd_abs_error_max": 5.551115123125783e-17
+      },
+      "normalization": "N08",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "25addff14ba2b98f54aac9b6738e7747e4d9b2f941191d82b40f47714501d673",
+        "2027:1": "b125aed5f6a7c689803c971ba57bb183612b82d43ed53e7abfbfe0c43d962bdc",
+        "2027:2": "858f0d06eef7611d7cb1914e79fb9adeeb5000604d8fdf7beeadd5e8fc0cdc9e",
+        "2027:3": "0021d94170ff06dbe1b102291f78c880aa4cbdfa98e15e4e66ce3206f6930e17",
+        "2027:4": "4ac2ab4389cfb2285dec0c3b677708c9bff1c5d48cf3b106bdce79f7fcf2e929",
+        "2028:0": "ceea0b4dbdaeb86b0635ffc4d39d752c28ad9bed050d02fa62c054b56de2970c",
+        "2028:1": "87d30c10dc952471dff080da82ed42793f47f395f2e3b3dbe77e8cc39df919b0",
+        "2028:2": "44d18025faef1e9b7023bba252d99f6c6b8162b7294999bdddf898a2c9bdbe3e",
+        "2028:3": "9baccab0432d4d3a3c977467784a83ff18b95cbd2ed4ebca4c1dd4277fb5034a",
+        "2028:4": "98eecf0b588e3a2e9d26efe2c6c3f75a47ee716e749a736d1caacc80c577a051",
+        "2029:0": "f6322c9ebf34ceb42881457789170cb41f1f5d06d9453993e561ca5b6a8e3c09",
+        "2029:1": "bcf1718edfd7271516e154cb12692b5940e3604327970c4c65ae471e0d14faaa",
+        "2029:2": "753e2c7e24e2e18e9976cfc34670adea09cfafefee3dec786809e3dc16dc969e",
+        "2029:3": "d395d15c842e644069f4c4176da83fd276444d41da6907100d2e453af4a3e2f1",
+        "2029:4": "e2adbfdfa8404bed27a9d0aeaeed7d9e2332b8e952fb044ab213e26caf8abdcb"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "MomentAffine"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V3_N00": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "configuration_id": "V3_N00",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N00",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "f6397e675152b61a2e8e69113fc461c66e94e1971379635710ba7558e6ec0cc4",
+        "2027:1": "d9864ab0b5ca531b53a958883a453a2f9ea0462200244e0ebe3ac8ff47fcbe92",
+        "2027:2": "7f2c5e337ae64e52603f6509b5be4760812bcf4970882bad8b27e45322b58895",
+        "2027:3": "1a2531629fed4fb960444d67e73e7308776111f1997f66e0eecd8d5c074bafa5",
+        "2027:4": "d83b7548a84bf5d6a1c9f2fcfb6d7d5f7d04ca53b372349dd3e21e9a7a073d5e",
+        "2028:0": "b81ae859f738ab414d27036d57e94a37cddfb549ef7b7f7df7f45039ae373735",
+        "2028:1": "1456794508e039a963496ccb5f10a03ae3d7e73ac7cc6f76847f52afd518f2b4",
+        "2028:2": "bdb41c7d0e3726a2caf0c6d7a61e662ddc06c29fde4cd343f7435d1f4ed0401f",
+        "2028:3": "647248d05d659acaed01ae3a9a68a60c4124f0f225e8e2ea3e68cb42916f1fb5",
+        "2028:4": "0b2b7d6b742c503ea712d323ffc7a773c503ad7caa0be23486daed0b92bb723c",
+        "2029:0": "71c206a2c05a2cca9fef3482293397e4b9f384cb3de7e1e568a489f3b926dc76",
+        "2029:1": "d1bd3b450a4bde5b11c3c1805a17061c6a92cde06c7e163353179eb69ada9368",
+        "2029:2": "a31e8224e17a20f7f8c4fd7acc1f52b4030fd558bbd2c666ab45423a868df66d",
+        "2029:3": "373e0d41d668599bd9fc68606289b3322a2205ff98e47e46def880cc392eef2b",
+        "2029:4": "71f2dd611ab9d1749f77229bb00a9a1619fed0c07dd6e2a61b14f459c476df2e"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "StepECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V3_N07": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "configuration_id": "V3_N07",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N07",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "abfa1e15aaa6958b4e4cfe9422e42cd2e6e2a56c1b406a2612d606cfc1c90884",
+        "2027:1": "ca92b554be7bcc2dfac15199f8bb75fc4335b56e8b6ae2104c12284e53075bc1",
+        "2027:2": "b5499a3a165b65b49f995e011312d7433caa4f4d97c36d49e69702036d9e4983",
+        "2027:3": "0087af11127bbe42232e34820683387d6aa37243aa590dbaa756a8d752fcf527",
+        "2027:4": "6d4cc1889f27e7297059524875d180e0eae62795df1514f4c13b093bb675a666",
+        "2028:0": "d343bf40bbaabe1567e2a251caa1c8469627be5354e1cb0a949bbd4295b54719",
+        "2028:1": "29c7cbe752a71abc5ad35c71efce9918b18cdb9e034e7959a11bee72a89459cd",
+        "2028:2": "ff53f87ee7d1e08eade8285ad85f3e9001d9c4316cf9d5f4d838177c5e69be5a",
+        "2028:3": "a19de2cf870f6b2f1d47c7939824232995fc85302371c5ad7473ad7f235a73b1",
+        "2028:4": "43c2dd65fa88a140125fe61347e3141d35bfc1bb5730e989d4bf461c415d4dae",
+        "2029:0": "8c0344aa372f6634bcf6d3b51feb80740fb673594058a10d6c5c5812b2efbfdc",
+        "2029:1": "59165738cbcc0c1c48d3662aa5c5991510bf6227ce18d5b5b4963595f94069d2",
+        "2029:2": "ec47cb7d459e6e4c65f1e347fa9bac457b44f0ec796b73b52e1fb641d486a1dc",
+        "2029:3": "5b7b0c708006b35a119b6bf3bec5680ad15a4b9f3bdf2bfe4d4f2bd6766ced62",
+        "2029:4": "217f2aacb9883d52225bc8ce141d5c496e51659418030f330053f74e568fe1f8"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "IdentityRaw"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V3_N08": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "configuration_id": "V3_N08",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {
+        "mean_abs_error_max": 5.551115123125783e-17,
+        "sd_abs_error_max": 5.551115123125783e-17
+      },
+      "normalization": "N08",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "9fc210666502d02976cfae9926ad409cf24d8b539201782a52a126cb348698fa",
+        "2027:1": "2e7465966e1f43a91eabe6a3e34143a5363ad8656e87a1137288fbe0003492b4",
+        "2027:2": "0c15560c0cd7da441b1a5038435a7652e5e659751d85e6a6d74b856b1894688f",
+        "2027:3": "22272abc4ff0f783198d55e9b8aaf8745e2100b9edb52c8dc6b89e6a8a43f75f",
+        "2027:4": "fb21df3076394b220c755b9d3d146066ee29205b88216aa4a2fcd9d9bb353011",
+        "2028:0": "ada9102e1bdeeb5a01619ddf49650d800251fa3d8fa223109714d4051367ee68",
+        "2028:1": "72ff01399c0bda2816849b69cdc715d26dacca9b9c3df2775318610592bb428f",
+        "2028:2": "d4b190e72dec769c908d5f0e558cbaf7f212a6d504c415985b8f286db91e1a2b",
+        "2028:3": "2ac6b56761934ba770bebd7688e3cb45d894a993fc41fc26e2a2314113221366",
+        "2028:4": "4bd4bff0bc49831b4fb4c632dfc3889a49c8d73e70fe653c14ea6ad067e1e65b",
+        "2029:0": "4fd3f35382cf541c4c80af6e5406131367dd894d6873b983b7d8f260e49600d3",
+        "2029:1": "0d57fbcaaac1edd71284d874c944eea2a0284fc8cef0e06124eed5eb855d442b",
+        "2029:2": "a4b636d56285e6c4ba73acc3a59184eceee8ad2dfaca88cadab476140cc75966",
+        "2029:3": "b000cd36df576fd107ed1e6a25bb8c3b3d76fe9bf1631b680b672c9d638b7be7",
+        "2029:4": "c2a5f23b02cb5f7a716e920267fcf6cd5f8a09cd69a1b05be9d10dbdfc340e73"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "MomentAffine"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V4_N00": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "configuration_id": "V4_N00",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N00",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "cf858c504ecded3b146cde0570f4e0af9bc01ee86daf6b5db2c8ba90f798759f",
+        "2027:1": "0725162ce0ff64f2b2412374dc6da2e55ca904e65a51742edb11c7f4fe8e2d3c",
+        "2027:2": "b63d0f6e90a16e760f067adb0a280dd9c8caac2b5807adafda655974ccf2cefb",
+        "2027:3": "06ecbeac543b03a0b54ee09a5485ec3bc951435d2372192dafd6378c32e2781c",
+        "2027:4": "b4570fb614c4de0f544db26b104ac10f3ceda25b02d3876ee7bb79ddbec9ebd4",
+        "2028:0": "1c866d50e44cf0a0cabad1c835ab06d88d9beb3f44c8d394c24e6e60171c040b",
+        "2028:1": "347ddec23d6dc3dd86cdc6d16fd1b67e852fb6cbaf803ce6393bc535fd025078",
+        "2028:2": "3d32e06ed1c5e83ff0953cb4e865afdf6f4529b5d15a0fd48956cb4d3610a982",
+        "2028:3": "b1c0d32b2e09a63d91ae774896dc724c585edf0c5068f4f1eff2fa3f4d46b76d",
+        "2028:4": "3012e35543ad8830c5ce156c0293583866c3b487bc4017b2266be8fce260ad45",
+        "2029:0": "dc1cafe818428309bff498d47eb2a88cc205b6d0d5826b6904f0d5644e73493b",
+        "2029:1": "108e805d416149bc888d0fac657ba9358d3ed9efe07736186a5b9dbb41242224",
+        "2029:2": "4f4cb7534c365731ef564cce9bf647e7fc4120026e5e5b6796535dc4dea88686",
+        "2029:3": "3c673d7ee2992061687b36fd0d9b47ea40a1d28fe88d5aad8ff5290a95f364bd",
+        "2029:4": "ee611fc519f77bf3f626c8f4d442fcb80abccfba03098ec028420797a4356467"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "StepECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V4_N07": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "configuration_id": "V4_N07",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N07",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "08560a082eac3b8be55f032c95cda36ae6518b439cd649a5ee4137bdb6f73c75",
+        "2027:1": "4a0fc0a143b2083badf3aa8a1c3e9ea0d3835d14520e0465318189398399f1ea",
+        "2027:2": "7e44838283404eb4ac9fc5a067240a517873d58b9ef61c100bb4199db671d7dc",
+        "2027:3": "fcf5465a9aed2f65427308adb7a4fd0d80378ba56c7a7dff57bd9ba6bef027fb",
+        "2027:4": "fbfcd98e644764f9f9435c5e0ea5be188063c9dd3ab44242d3322f3e36f74fc9",
+        "2028:0": "2d7380412cfd7536de0ef443b22d43245324bcaac2cffbe70e85291bd66d52f4",
+        "2028:1": "c44e9e90174c7ef16148aa6165dd4764b1168285e50630fab46a129c4529fd49",
+        "2028:2": "021929812122b59c15c0e40a31e77c5ce426d8043083ed6d887aa7e4aa5be679",
+        "2028:3": "8c37360eb2d7ef77dbc50f405d5f2047194eb4a21adb16bb864f73e107345201",
+        "2028:4": "0f5f5827684150a2defa8112d43c904d2ee7e759a4f37560ee9eb92b4411c7b7",
+        "2029:0": "ea3af36eaff45373825e6fa697a9e00b5e41acc61fff38a1ff08d12bb0af2856",
+        "2029:1": "c37fd24f31007f4d2cc288965d0580731d2336686651c375a1be95fd886a7229",
+        "2029:2": "e7fe271bb54d9401184eadaccd4584b247be7e400f90bac114a45ce3cbcf80e3",
+        "2029:3": "0a2e7a0cdba844b40eb0875c3ac657a19505344877419501194e05d4c7a59ef3",
+        "2029:4": "6036006d5d276a603f3ca0808313e0bd14ba1fbc6dce64dca9736ba19f70d03c"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "IdentityRaw"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V4_N08": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "configuration_id": "V4_N08",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {
+        "mean_abs_error_max": 0.0,
+        "sd_abs_error_max": 5.551115123125783e-17
+      },
+      "normalization": "N08",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "6fc5fae6959d227da3d2a0b32ed677aba735b3513ee438aab2de15f79d6ec169",
+        "2027:1": "1e79e51660b7bbeaac8753f6d68fdaecfecb489884c4c48b76859daa9888ce12",
+        "2027:2": "cce1de9ff9b7a3eb047a286e21f1a439a78de119086dda4df13d62509fb3d77a",
+        "2027:3": "ed3d673d85750035ded8033625d7c8c81f52ea58e3bfb66ff288ad8cb37fe5b0",
+        "2027:4": "d682263af7f55e7fcd4418be562d65186035e475f68fb94ac046ce79246b80ce",
+        "2028:0": "7aea677e699b28eded6cac7befc120be7cd0ff6a2f1b599452dee756cfaadb8e",
+        "2028:1": "f2bd3b63e80e5561a2fd9aaa91b99840361ca1a68a81dd6111c441af71e3dd82",
+        "2028:2": "90acdc3e95813817c51564f8144f9fed7a89eb4ca2bbabb89728b2c487a7622a",
+        "2028:3": "853f4c47c1359170a3a1db47827b28f1a4b8c1f577d6489aaa616baf88e9c18d",
+        "2028:4": "b9dfa1de6566b82ab2345d07b3ceff191521b131d051e5a6659ac4190c29635e",
+        "2029:0": "507f2f4b1a13fc859e9af027569744222737e917acfeda5aaaf49e9fe00221f6",
+        "2029:1": "2232a967552f035f47316b198e7be781837dff15bf5db4f9e4170b382fdd0615",
+        "2029:2": "41d01efd19390f125b82f5eff4563a3aaaf8627a13f5c8e066c262edeb0341fc",
+        "2029:3": "f0908d5931bad1901626732ab864698e9683272bf7f88c3fee0dddb61bf1182a",
+        "2029:4": "6a7fe5a00037c6c2f8745b266fdede96594bb1da2e4f15990d3c1591ab7550a2"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "MomentAffine"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V5_N00": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "configuration_id": "V5_N00",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N00",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "860795419c5a8e7156fa839478d5b5cd68f4ed6ca604ae14580f2f4e3e3c188a",
+        "2027:1": "9d26ea8bd79962fa07b097d1e5630091fb2b0742b5c11aa4a27ecea82971ba75",
+        "2027:2": "d55de06d374954d6a190bcd07d50fcd0a524e2a65ed8a6d0eda214f3ff8678ff",
+        "2027:3": "20f4f1c7640dd2c62feddc08a6ab5364464930324f6041966ba6c2b750d90c94",
+        "2027:4": "3cfc5b01116476766248b9b182056a75bdf2eba309547b2baa3393f726a1bd4d",
+        "2028:0": "7887af9eed1e2cbea4abc781bcf63f09413e4ded8ebc7dea46feac36764fc881",
+        "2028:1": "fc400cba08aa7250bddb98eb58fa779c586f829f7ce166b3e4817a7b37f07fe0",
+        "2028:2": "d5be7430aca7b59989e6b7e5b806542bb71bc65b25fe223435b0f3bb93ef900f",
+        "2028:3": "838a5edb922b2a456ba8bad95a6ada960b58f533fe024bdb7987e6a156c3ea8a",
+        "2028:4": "6de8070f2e78fb9abb1a1d0a74d0ce296c8294e5e90ec0100064446133cea829",
+        "2029:0": "3fbebed3911eb9f3240ee2d5d577708171dd486a332effb678a7a280750bc144",
+        "2029:1": "ed8858bb59c32169c007854c3c01cc6e9a7c5df687b66dfa10aee530f1fd89a4",
+        "2029:2": "ced0f0704896bfbcb6c2705bb5ddd118c9318041992d9cdf93c0019913afa7bb",
+        "2029:3": "129d72e6a23223e4e24382e0d6bd5da2a469981f8243dd56247616278daa69c9",
+        "2029:4": "4562196599a25761d07537f965bf85de01824b3a5bc6b2ed6fa82749347bf57c"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "StepECDF"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V5_N07": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "configuration_id": "V5_N07",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {},
+      "normalization": "N07",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "4a88fadc8486af19f4b6b43d9552491d746a112ffb4ca5861dd0d937bf29697a",
+        "2027:1": "97c6c689c38cbbeb64a3d334071473ea8fe148cebe51988f5b87d26a92b6f7e1",
+        "2027:2": "3be06359d3743db9c042967a21b552053c71552e6f01b45c9ae223f456ff8e02",
+        "2027:3": "7afb6bd5ad4204d684e2cdb10b8817db0aa6d2dee872d0c1ab5f5ef0b3ea86cb",
+        "2027:4": "40676e09eed57d466e5dd6375d300aac042c521cbe432c8e9ca206f0f0891e0c",
+        "2028:0": "2db415c8020899484e13897e607173ba4a784be1f044d54093adfab10be6c871",
+        "2028:1": "75bd9c479b541f4d8d51a858197371026671fb1e73a82d4c401ccbb78a05b176",
+        "2028:2": "01919d87c178b65ce39dd55d5887edb3f14816e7a3dce33304366c636916879c",
+        "2028:3": "68f1e522883df97be2b8a92b9c626dd1918263bbc56aa4a5c073441489e35a41",
+        "2028:4": "46705f9834999e554f862d0236ed80463e1346bfca2190b2eb45d1592afabd8f",
+        "2029:0": "ded608efd1f67374ac1496daa4c0268c0d0ccdf547181da8daa9b095f3374c8f",
+        "2029:1": "b71b9c0f67205117b5b524c0087b1a746c3a86b0194b2be13a9ed8e5836a6e67",
+        "2029:2": "a8305b1577f1e0156f614a7e11cfc84b45e91ecfe7ec1b3e99dc0d0e4ff0b289",
+        "2029:3": "1755595e09a6d2404fc788516dbd05d8c69fdf32d19f2f4ed3039ed18c6bd668",
+        "2029:4": "6d8402f89f82ceb401631e4479442ae22ac1d03c3aebbc629d80bc9b92cbcd0a"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "IdentityRaw"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    },
+    "V5_N08": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "configuration_id": "V5_N08",
+      "crossfit_reference": false,
+      "fold_state_fingerprint_count": 15,
+      "moment_matching_diagnostics_max_errors": {
+        "mean_abs_error_max": 5.551115123125783e-17,
+        "sd_abs_error_max": 5.551115123125783e-17
+      },
+      "normalization": "N08",
+      "reference_sizes_by_fold": {
+        "2027:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2027:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2027:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2027:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2027:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2028:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2028:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2028:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2028:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:0": {
+          "A": 774,
+          "B": 774,
+          "C": 774
+        },
+        "2029:1": {
+          "A": 778,
+          "B": 778,
+          "C": 778
+        },
+        "2029:2": {
+          "A": 780,
+          "B": 780,
+          "C": 780
+        },
+        "2029:3": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        },
+        "2029:4": {
+          "A": 782,
+          "B": 782,
+          "C": 782
+        }
+      },
+      "state_fingerprints_by_fold": {
+        "2027:0": "eb3ade199f733b7e9b24f66ca0322df448a050ef734a946985824589abd7b478",
+        "2027:1": "acf4f65384b91646439aefa91e630369779bdeb730d2206d0fab6b57442b729e",
+        "2027:2": "60708e4f78f7266281480492a1d13b958801b2594869ab95b14c67ce286f18b7",
+        "2027:3": "305e74d918c8c80b1cbe90f4da98f71dcaabd572cc93e166c2fcb513b7e2dfd5",
+        "2027:4": "b5c764fb49aa4bdecb43930200ca58482d1e3b38e4485f81f3dc3ca0f65f7a9b",
+        "2028:0": "1461352c4bbf764288726f782d0654db0651c743acad8febbe4e5014d91ab44c",
+        "2028:1": "6afee18674c647e7e54d2d3189c10937edc060d9ad3e692f0373854fffe7ee0d",
+        "2028:2": "969efd013d6109cbf1473a688811bfe29de51f1f2e226cfa8bf6547b05a97a77",
+        "2028:3": "356e19a3ba8f992c781b4f39f714c0986544a5f434ce391d4dbfc1907886d123",
+        "2028:4": "4decf97051a4363e0915050f66f504074edc71dfa4fa53d1a06059feda313091",
+        "2029:0": "4f4fc7dac279c4778d89dd1898d1c0004370ca79544dfbc8ac14be6311f12931",
+        "2029:1": "f23efe5964d2798a1d85dbe6ea91381a01c8a55e462af130cbf3a6d55270a43f",
+        "2029:2": "a1dfd6150139c5c55f8d8da59c7365eba43a023ddaf06501944ba26c3f984c73",
+        "2029:3": "f9a485e2039fa75a0eef2a2b669ee671cdbe8129e09a82c666cc3453479a5aa1",
+        "2029:4": "9361a192f649d903f4b667fb78f1cb4be57c70045e96cc3352cc0afef62ea62c"
+      },
+      "transform_kinds": {
+        "A": "StepECDF",
+        "B": "StepECDF",
+        "C": "MomentAffine"
+      },
+      "unique_state_fingerprints_across_folds": 15
+    }
+  },
+  "status": "PASS",
+  "training_only_state_fit_verified": true
+}

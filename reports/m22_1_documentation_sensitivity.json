@@ -1,0 +1,1293 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "comparator_roles_verified": true,
+  "config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+  "date": "2026-12-27",
+  "diagnostic_documentation_only_models": {
+    "D01_minus_B00": 0.002014071965833808,
+    "D01_standalone_primary": 0.6431564540576015,
+    "E00_K03_primary": 0.6499275292421289,
+    "ED01_ensemble_primary": 0.650341961310782,
+    "ED01_minus_E00": 0.00041443206865310334
+  },
+  "documentation_strata": {
+    "definitions": {
+      "documented_zero_no_positive_detail": "both totals documented finite ==0 and no positive detail cell in any of four views",
+      "positive_complete_detail": "at least one positive total or positive detail; for every family with positive total both SOC and HLG views fully observed (all schema slots finite) and at least one positive retained detail cell in that family",
+      "positive_incomplete_detail": "remaining observed-total patients with positive burden/detail but missing, partial, zero retained positive detail or source inconsistency",
+      "unknown_or_missing_total": "either CTCCOUNT or SAECOUNT missing in raw main"
+    },
+    "nonoverlapping_exhaustive": true,
+    "patient_counts": {
+      "documented_zero_no_positive_detail": 628,
+      "positive_complete_detail": 305,
+      "positive_incomplete_detail": 41,
+      "unknown_or_missing_total": 0
+    },
+    "total_development_patients": 974
+  },
+  "experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+  "m22_1_correction": {
+    "canonical_homogeneous_fields": [
+      "standalone_diagnostic_minus_standalone_candidate",
+      "ensemble_diagnostic_minus_ensemble_candidate"
+    ],
+    "correction_scope": "explicit comparator-role attribution and homogeneous field naming only; all scientific metrics, warning flags, conditions and decisions unchanged",
+    "correction_version": "m22-1-comparator-erratum-v1",
+    "heterogeneous_cross_panel_fields_explicitly_labeled": true,
+    "historical_m22_config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+    "historical_m22_decision_sha256": "78c59dd34a6686ff99e3a29fa6bd99134a8e876450bd64a5ab1e136c1f8ffbc0",
+    "historical_m22_experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+    "historical_report_preserved_byte_unchanged": true,
+    "historical_report_sha256": "4ea1a2154e415842b28764f4b3d0ae1b9315b2a04eb135346ffc70b257d13135"
+  },
+  "milestone": "M22",
+  "no_model_selection_or_routing_by_documentation_state": true,
+  "per_candidate": {
+    "B02_BURDEN": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.0034200978467001653,
+      "clean_primary": 0.6445624799384678,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": 0.0,
+        "clean_primary": 0.6445624799384678,
+        "complete_detail_absence_primary": 0.6445624799384678,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": 0.0,
+        "own_reference_relative_delta_reduction": 0.0
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B02_BURDEN",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": false,
+        "corresponding_ensemble_candidate": "E02",
+        "corresponding_standalone_candidate": "B02_BURDEN",
+        "ensemble_candidate_primary": 0.6503941641502174,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": -5.2202839435411263e-05,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.00577948137231421,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.007237710092615979
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.007237710092615979
+        },
+        "homogeneous_candidate_primary": 0.6445624799384678,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": -0.0014060258808663573,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6445624799384678,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": -0.0014060258808663573,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.40912730184147317,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 255.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 2863.0,
+        "cross_state_recovered": 3118.5,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 4808.5,
+        "total_net_equivalent_pair_change_vs_reference": 624.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 5433.0,
+        "within_documentation_state_net_equivalent_pair_change": 369.0
+      },
+      "documentation_specialization_warning": false,
+      "ensemble_diagnostic_minus_ensemble_candidate": -5.2202839435411263e-05,
+      "model_id": "B02_BURDEN",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": -0.0014060258808663573,
+      "warning_conditions_triggered": []
+    },
+    "B03_BURDEN_BREADTH": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.0005099365494976027,
+      "clean_primary": 0.6416523186412653,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0008725251823513691,
+        "clean_primary": 0.6416523186412653,
+        "complete_detail_absence_primary": 0.6425248438236166,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0008725251823513691,
+        "own_reference_relative_delta_reduction": -0.0008725251823513691
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B03_BURDEN_BREADTH",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E03",
+        "corresponding_standalone_candidate": "B03_BURDEN_BREADTH",
+        "ensemble_candidate_primary": 0.6500193674487982,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.0003225938619838553,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.008689642669516773,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006862913391196712
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.006862913391196712
+        },
+        "homogeneous_candidate_primary": 0.6416523186412653,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": 0.0015041354163362053,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6416523186412653,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0015041354163362053,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": null,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": -161.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 3153.5,
+        "cross_state_recovered": 2992.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 5247.0,
+        "total_net_equivalent_pair_change_vs_reference": 89.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 5336.5,
+        "within_documentation_state_net_equivalent_pair_change": 251.0
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.0003225938619838553,
+      "model_id": "B03_BURDEN_BREADTH",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0015041354163362053,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "B04_PREVALENCE_POOL": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.0011108727406800023,
+      "clean_primary": 0.6422532548324477,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0023756911901189337,
+        "clean_primary": 0.6422532548324477,
+        "complete_detail_absence_primary": 0.6446289460225666,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0023756911901189337,
+        "own_reference_relative_delta_reduction": -0.0023756911901189337
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B04_PREVALENCE_POOL",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E04",
+        "corresponding_standalone_candidate": "B04_PREVALENCE_POOL",
+        "ensemble_candidate_primary": 0.6501664820808771,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.00017547922990490683,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.008088706478334373,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.007010028023275661
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.007010028023275661
+        },
+        "homogeneous_candidate_primary": 0.6422532548324477,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": 0.0009031992251538057,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6422532548324477,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0009031992251538057,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": null,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": -98.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 3329.0,
+        "cross_state_recovered": 3230.5,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 5494.0,
+        "total_net_equivalent_pair_change_vs_reference": 209.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 5703.0,
+        "within_documentation_state_net_equivalent_pair_change": 307.5
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.00017547922990490683,
+      "model_id": "B04_PREVALENCE_POOL",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0009031992251538057,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "B05_COMPOSITION": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.0002446637818491748,
+      "clean_primary": 0.6413870458736168,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0026270686516349784,
+        "clean_primary": 0.6413870458736168,
+        "complete_detail_absence_primary": 0.6440141145252518,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0026270686516349784,
+        "own_reference_relative_delta_reduction": -0.0026270686516349784
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B05_COMPOSITION",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E05",
+        "corresponding_standalone_candidate": "B05_COMPOSITION",
+        "ensemble_candidate_primary": 0.6502198874942019,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.00012207381658013716,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.0089549154371652,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.00706343343660043
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.00706343343660043
+        },
+        "homogeneous_candidate_primary": 0.6413870458736168,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": 0.0017694081839846332,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6413870458736168,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0017694081839846332,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": null,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": -215.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 3603.5,
+        "cross_state_recovered": 3388.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 5911.0,
+        "total_net_equivalent_pair_change_vs_reference": 43.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 5954.0,
+        "within_documentation_state_net_equivalent_pair_change": 258.5
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.00012207381658013716,
+      "model_id": "B05_COMPOSITION",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0017694081839846332,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "B06_TF_NORMALIZED": {
+      "apparent_positive_clean_improvement": false,
+      "clean_delta_vs_reference": -0.00022836523612335125,
+      "clean_primary": 0.6409140168556443,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0023701667409549154,
+        "clean_primary": 0.6409140168556443,
+        "complete_detail_absence_primary": 0.6432841835965992,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0023701667409549154,
+        "own_reference_relative_delta_reduction": -0.0023701667409549154
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B06_TF_NORMALIZED",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E06",
+        "corresponding_standalone_candidate": "B06_TF_NORMALIZED",
+        "ensemble_candidate_primary": 0.6495857169728344,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.0007562443379476314,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.009427944455137727,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006429262915232936
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.006429262915232936
+        },
+        "homogeneous_candidate_primary": 0.6409140168556443,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": 0.0022424372019571592,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6409140168556443,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0022424372019571592,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": null,
+        "condition_1_positive_net_denominator_eligible": false,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": -305.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 3610.0,
+        "cross_state_recovered": 3304.5,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 5889.5,
+        "total_net_equivalent_pair_change_vs_reference": -40.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 5849.0,
+        "within_documentation_state_net_equivalent_pair_change": 265.0
+      },
+      "documentation_specialization_warning": false,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.0007562443379476314,
+      "model_id": "B06_TF_NORMALIZED",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0022424372019571592,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "B07_TFIDF": {
+      "apparent_positive_clean_improvement": false,
+      "clean_delta_vs_reference": -0.0004913962008959993,
+      "clean_primary": 0.6406509858908717,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.002458146352125823,
+        "clean_primary": 0.6406509858908717,
+        "complete_detail_absence_primary": 0.6431091322429975,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.002458146352125823,
+        "own_reference_relative_delta_reduction": -0.002458146352125823
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B07_TFIDF",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E07",
+        "corresponding_standalone_candidate": "B07_TFIDF",
+        "ensemble_candidate_primary": 0.6496827965525401,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.0006591647582419036,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.009690975419910375,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006526342494938664
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.006526342494938664
+        },
+        "homogeneous_candidate_primary": 0.6406509858908717,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": 0.0025054681667298073,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6406509858908717,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0025054681667298073,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": null,
+        "condition_1_positive_net_denominator_eligible": false,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": -329.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 3662.5,
+        "cross_state_recovered": 3333.5,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 5967.0,
+        "total_net_equivalent_pair_change_vs_reference": -88.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 5879.0,
+        "within_documentation_state_net_equivalent_pair_change": 241.0
+      },
+      "documentation_specialization_warning": false,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.0006591647582419036,
+      "model_id": "B07_TFIDF",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0025054681667298073,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "B08_SHRUNK_COMPOSITION": {
+      "apparent_positive_clean_improvement": false,
+      "clean_delta_vs_reference": -0.0008092592461289572,
+      "clean_primary": 0.6403331228456387,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.002652567233215386,
+        "clean_primary": 0.6403331228456387,
+        "complete_detail_absence_primary": 0.6429856900788541,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.002652567233215386,
+        "own_reference_relative_delta_reduction": -0.002652567233215386
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B08_SHRUNK_COMPOSITION",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E08",
+        "corresponding_standalone_candidate": "B08_SHRUNK_COMPOSITION",
+        "ensemble_candidate_primary": 0.6499443835024521,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.00039757780832994083,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.010008838465143333,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006787929444850627
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.006787929444850627
+        },
+        "homogeneous_candidate_primary": 0.6403331228456387,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": 0.002823331211962765,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6403331228456387,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.002823331211962765,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": null,
+        "condition_1_positive_net_denominator_eligible": false,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": -345.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 3929.0,
+        "cross_state_recovered": 3584.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 6300.5,
+        "total_net_equivalent_pair_change_vs_reference": -152.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 6148.0,
+        "within_documentation_state_net_equivalent_pair_change": 192.5
+      },
+      "documentation_specialization_warning": false,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.00039757780832994083,
+      "model_id": "B08_SHRUNK_COMPOSITION",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": 0.002823331211962765,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "B09_SET_SVD2": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.00032865227367806504,
+      "clean_primary": 0.6414710343654457,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0022363798470644847,
+        "clean_primary": 0.6414710343654457,
+        "complete_detail_absence_primary": 0.6437074142125102,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0022363798470644847,
+        "own_reference_relative_delta_reduction": -0.0022363798470644847
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B09_SET_SVD2",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E09",
+        "corresponding_standalone_candidate": "B09_SET_SVD2",
+        "ensemble_candidate_primary": 0.6498915397588826,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.0004504215518994492,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.00887092694533631,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006735085701281118
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.006735085701281118
+        },
+        "homogeneous_candidate_primary": 0.6414710343654457,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": 0.001685419692155743,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6414710343654457,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.001685419692155743,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": null,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": -213.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4072.0,
+        "cross_state_recovered": 3859.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 6572.5,
+        "total_net_equivalent_pair_change_vs_reference": 62.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 6634.5,
+        "within_documentation_state_net_equivalent_pair_change": 275.0
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.0004504215518994492,
+      "model_id": "B09_SET_SVD2",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": 0.001685419692155743,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "B10_CONDITIONAL_BURDEN": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.00046488244580811244,
+      "clean_primary": 0.6416072645375758,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": 0.0,
+        "clean_primary": 0.6416072645375758,
+        "complete_detail_absence_primary": 0.6416072645375758,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": 0.0,
+        "own_reference_relative_delta_reduction": 0.0
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "B10_CONDITIONAL_BURDEN",
+        "candidate_kind": "standalone",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E10",
+        "corresponding_standalone_candidate": "B10_CONDITIONAL_BURDEN",
+        "ensemble_candidate_primary": 0.6506964596669965,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": -0.0003544983562144832,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.008734696773206263,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.007540005609395051
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.007540005609395051
+        },
+        "homogeneous_candidate_primary": 0.6416072645375758,
+        "homogeneous_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "homogeneous_diagnostic_minus_candidate": 0.0015491895200256955,
+        "homogeneous_diagnostic_primary": 0.6431564540576015,
+        "standalone_candidate_primary": 0.6416072645375758,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0015491895200256955,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": null,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": -2.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4774.5,
+        "cross_state_recovered": 4772.5,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8524.5,
+        "total_net_equivalent_pair_change_vs_reference": 81.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 8605.5,
+        "within_documentation_state_net_equivalent_pair_change": 83.0
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": -0.0003544983562144832,
+      "model_id": "B10_CONDITIONAL_BURDEN",
+      "primary_reference": "B00_ORIGINAL",
+      "reference_clean_primary": 0.6411423820917677,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0015491895200256955,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E02": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.0004666349080885146,
+      "clean_primary": 0.6503941641502174,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": 0.0,
+        "clean_primary": 0.6503941641502174,
+        "complete_detail_absence_primary": 0.6503941641502174,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": 0.0,
+        "own_reference_relative_delta_reduction": 0.0
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E02",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E02",
+        "corresponding_standalone_candidate": "B02_BURDEN",
+        "ensemble_candidate_primary": 0.6503941641502174,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": -5.2202839435411263e-05,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.00577948137231421,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.007237710092615979
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -5.2202839435411263e-05
+        },
+        "homogeneous_candidate_primary": 0.6503941641502174,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": -5.2202839435411263e-05,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6445624799384678,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": -0.0014060258808663573,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.3616959064327485,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 618.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4239.5,
+        "cross_state_recovered": 4858.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8483.0,
+        "total_net_equivalent_pair_change_vs_reference": 1710.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 10193.0,
+        "within_documentation_state_net_equivalent_pair_change": 1091.5
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": -5.2202839435411263e-05,
+      "model_id": "E02",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": -0.0014060258808663573,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E03": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 9.183820666924802e-05,
+      "clean_primary": 0.6500193674487982,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -8.053154454279454e-05,
+        "clean_primary": 0.6500193674487982,
+        "complete_detail_absence_primary": 0.650099898993341,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -8.053154454279454e-05,
+        "own_reference_relative_delta_reduction": -8.053154454279454e-05
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E03",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E03",
+        "corresponding_standalone_candidate": "B03_BURDEN_BREADTH",
+        "ensemble_candidate_primary": 0.6500193674487982,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.0003225938619838553,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.008689642669516773,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006862913391196712
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": 0.0003225938619838553
+        },
+        "homogeneous_candidate_primary": 0.6500193674487982,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": 0.0003225938619838553,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6416523186412653,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0015041354163362053,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.33801098230628435,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 554.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4315.5,
+        "cross_state_recovered": 4869.5,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8575.0,
+        "total_net_equivalent_pair_change_vs_reference": 1639.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 10214.0,
+        "within_documentation_state_net_equivalent_pair_change": 1085.0
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.0003225938619838553,
+      "model_id": "E03",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0015041354163362053,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E04": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.0002389528387481965,
+      "clean_primary": 0.6501664820808771,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.000817091949406934,
+        "clean_primary": 0.6501664820808771,
+        "complete_detail_absence_primary": 0.6509835740302841,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.000817091949406934,
+        "own_reference_relative_delta_reduction": -0.000817091949406934
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E04",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E04",
+        "corresponding_standalone_candidate": "B04_PREVALENCE_POOL",
+        "ensemble_candidate_primary": 0.6501664820808771,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.00017547922990490683,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.008088706478334373,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.007010028023275661
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": 0.00017547922990490683
+        },
+        "homogeneous_candidate_primary": 0.6501664820808771,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": 0.00017547922990490683,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6422532548324477,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0009031992251538057,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.32365269461077845,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 540.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4313.5,
+        "cross_state_recovered": 4854.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8557.0,
+        "total_net_equivalent_pair_change_vs_reference": 1670.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 10227.0,
+        "within_documentation_state_net_equivalent_pair_change": 1129.5
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.00017547922990490683,
+      "model_id": "E04",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0009031992251538057,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E05": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.0002923582520729662,
+      "clean_primary": 0.6502198874942019,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0006188559477031674,
+        "clean_primary": 0.6502198874942019,
+        "complete_detail_absence_primary": 0.6508387434419051,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0006188559477031674,
+        "own_reference_relative_delta_reduction": -0.0006188559477031674
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E05",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E05",
+        "corresponding_standalone_candidate": "B05_COMPOSITION",
+        "ensemble_candidate_primary": 0.6502198874942019,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.00012207381658013716,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.0089549154371652,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.00706343343660043
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": 0.00012207381658013716
+        },
+        "homogeneous_candidate_primary": 0.6502198874942019,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": 0.00012207381658013716,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6413870458736168,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0017694081839846332,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.3417683834474546,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 574.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4334.0,
+        "cross_state_recovered": 4908.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8633.5,
+        "total_net_equivalent_pair_change_vs_reference": 1679.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 10313.0,
+        "within_documentation_state_net_equivalent_pair_change": 1105.5
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.00012207381658013716,
+      "model_id": "E05",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0017694081839846332,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E06": {
+      "apparent_positive_clean_improvement": false,
+      "clean_delta_vs_reference": -0.000341812269294528,
+      "clean_primary": 0.6495857169728344,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0010849408748172529,
+        "clean_primary": 0.6495857169728344,
+        "complete_detail_absence_primary": 0.6506706578476517,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0010849408748172529,
+        "own_reference_relative_delta_reduction": -0.0010849408748172529
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E06",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E06",
+        "corresponding_standalone_candidate": "B06_TF_NORMALIZED",
+        "ensemble_candidate_primary": 0.6495857169728344,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.0007562443379476314,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.009427944455137727,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006429262915232936
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": 0.0007562443379476314
+        },
+        "homogeneous_candidate_primary": 0.6495857169728344,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": 0.0007562443379476314,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6409140168556443,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0022424372019571592,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.2980492484809722,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 466.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4392.5,
+        "cross_state_recovered": 4858.5,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8665.0,
+        "total_net_equivalent_pair_change_vs_reference": 1563.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 10228.5,
+        "within_documentation_state_net_equivalent_pair_change": 1097.5
+      },
+      "documentation_specialization_warning": false,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.0007562443379476314,
+      "model_id": "E06",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0022424372019571592,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E07": {
+      "apparent_positive_clean_improvement": false,
+      "clean_delta_vs_reference": -0.00024473268958880023,
+      "clean_primary": 0.6496827965525401,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0010662956681788405,
+        "clean_primary": 0.6496827965525401,
+        "complete_detail_absence_primary": 0.650749092220719,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0010662956681788405,
+        "own_reference_relative_delta_reduction": -0.0010662956681788405
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E07",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E07",
+        "corresponding_standalone_candidate": "B07_TFIDF",
+        "ensemble_candidate_primary": 0.6496827965525401,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.0006591647582419036,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.009690975419910375,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006526342494938664
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": 0.0006591647582419036
+        },
+        "homogeneous_candidate_primary": 0.6496827965525401,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": 0.0006591647582419036,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6406509858908717,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0025054681667298073,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.2816945937401201,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 445.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4410.5,
+        "cross_state_recovered": 4856.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8666.5,
+        "total_net_equivalent_pair_change_vs_reference": 1581.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 10248.0,
+        "within_documentation_state_net_equivalent_pair_change": 1136.0
+      },
+      "documentation_specialization_warning": false,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.0006591647582419036,
+      "model_id": "E07",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0025054681667298073,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E08": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 1.6854260323162507e-05,
+      "clean_primary": 0.6499443835024521,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0006412790662434498,
+        "clean_primary": 0.6499443835024521,
+        "complete_detail_absence_primary": 0.6505856625686955,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0006412790662434498,
+        "own_reference_relative_delta_reduction": -0.0006412790662434498
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E08",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E08",
+        "corresponding_standalone_candidate": "B08_SHRUNK_COMPOSITION",
+        "ensemble_candidate_primary": 0.6499443835024521,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.00039757780832994083,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.010008838465143333,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006787929444850627
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": 0.00039757780832994083
+        },
+        "homogeneous_candidate_primary": 0.6499443835024521,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": 0.00039757780832994083,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6403331228456387,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.002823331211962765,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.31867117809904644,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 518.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4423.0,
+        "cross_state_recovered": 4941.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8742.5,
+        "total_net_equivalent_pair_change_vs_reference": 1625.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 10368.0,
+        "within_documentation_state_net_equivalent_pair_change": 1107.5
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.00039757780832994083,
+      "model_id": "E08",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": 0.002823331211962765,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E09": {
+      "apparent_positive_clean_improvement": false,
+      "clean_delta_vs_reference": -3.598948324634588e-05,
+      "clean_primary": 0.6498915397588826,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": -0.0006592503228235458,
+        "clean_primary": 0.6498915397588826,
+        "complete_detail_absence_primary": 0.6505507900817061,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": -0.0006592503228235458,
+        "own_reference_relative_delta_reduction": -0.0006592503228235458
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E09",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E09",
+        "corresponding_standalone_candidate": "B09_SET_SVD2",
+        "ensemble_candidate_primary": 0.6498915397588826,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": 0.0004504215518994492,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.00887092694533631,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.006735085701281118
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": 0.0004504215518994492
+        },
+        "homogeneous_candidate_primary": 0.6498915397588826,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": 0.0004504215518994492,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6414710343654457,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.001685419692155743,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.3172690763052209,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 513.5,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4409.5,
+        "cross_state_recovered": 4923.0,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8708.5,
+        "total_net_equivalent_pair_change_vs_reference": 1618.5,
+        "total_pair_instances": 183536,
+        "total_recovered": 10327.0,
+        "within_documentation_state_net_equivalent_pair_change": 1105.0
+      },
+      "documentation_specialization_warning": false,
+      "ensemble_diagnostic_minus_ensemble_candidate": 0.0004504215518994492,
+      "model_id": "E09",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": 0.001685419692155743,
+      "warning_conditions_triggered": [
+        3
+      ]
+    },
+    "E10": {
+      "apparent_positive_clean_improvement": true,
+      "clean_delta_vs_reference": 0.0007689304248675866,
+      "clean_primary": 0.6506964596669965,
+      "detail_removal": {
+        "candidate_score_drop_under_detail_removal": 0.0,
+        "clean_primary": 0.6506964596669965,
+        "complete_detail_absence_primary": 0.6506964596669965,
+        "condition_2_triggered_gt_0.005": false,
+        "k03_relative_delta_reduction": 0.0,
+        "own_reference_relative_delta_reduction": 0.0
+      },
+      "diagnostic_documentation_only_comparison": {
+        "candidate_id": "E10",
+        "candidate_kind": "ensemble",
+        "condition_3_semantics": "homogeneous standalone D01 vs candidate standalone B for standalone rows; homogeneous ensemble ED01 vs candidate ensemble E for ensemble rows",
+        "condition_3_triggered_within_0.0005": true,
+        "corresponding_ensemble_candidate": "E10",
+        "corresponding_standalone_candidate": "B10_CONDITIONAL_BURDEN",
+        "ensemble_candidate_primary": 0.6506964596669965,
+        "ensemble_diagnostic_comparator": "ED01",
+        "ensemble_diagnostic_minus_ensemble_candidate": -0.0003544983562144832,
+        "ensemble_diagnostic_primary": 0.650341961310782,
+        "heterogeneous_descriptive_cross_panel_comparisons": {
+          "ensemble_diagnostic_minus_standalone_candidate": 0.008734696773206263,
+          "label": "HETEROGENEOUS_DESCRIPTIVE_CROSS_PANEL_COMPARISON_NOT_A_HOMOGENEOUS_WARNING_COMPARATOR",
+          "standalone_diagnostic_minus_ensemble_candidate": -0.007540005609395051
+        },
+        "historical_m22_field_preserved_for_audit": {
+          "exact_code_path_match": true,
+          "field_name": "diagnostic_minus_ensemble_primary",
+          "historical_code_semantics": "diagnostic_primary - corresponding_ensemble_primary; heterogeneous descriptive cross-panel comparison for standalone candidates, homogeneous ensemble comparison for ensemble candidates",
+          "historical_condition_3_triggered_unchanged": true,
+          "historical_value": -0.0003544983562144832
+        },
+        "homogeneous_candidate_primary": 0.6506964596669965,
+        "homogeneous_diagnostic_comparator": "ED01",
+        "homogeneous_diagnostic_minus_candidate": -0.0003544983562144832,
+        "homogeneous_diagnostic_primary": 0.650341961310782,
+        "standalone_candidate_primary": 0.6416072645375758,
+        "standalone_diagnostic_comparator": "D01_DOCUMENTATION_ONLY",
+        "standalone_diagnostic_minus_standalone_candidate": 0.0015491895200256955,
+        "standalone_diagnostic_primary": 0.6431564540576015
+      },
+      "documentation_pair_decomposition": {
+        "condition_1_cross_share_of_positive_net": 0.3633786848072562,
+        "condition_1_positive_net_denominator_eligible": true,
+        "condition_1_triggered_gt_0.75": false,
+        "cross_documentation_state_net_equivalent_pair_change": 641.0,
+        "cross_documentation_state_pair_count": 88076,
+        "cross_state_lost": 4524.5,
+        "cross_state_recovered": 5165.5,
+        "note": "ratio reported only for positive net gain; null for zero or negative net gain",
+        "total_lost": 8994.0,
+        "total_net_equivalent_pair_change_vs_reference": 1764.0,
+        "total_pair_instances": 183536,
+        "total_recovered": 10758.0,
+        "within_documentation_state_net_equivalent_pair_change": 1123.0
+      },
+      "documentation_specialization_warning": true,
+      "ensemble_diagnostic_minus_ensemble_candidate": -0.0003544983562144832,
+      "model_id": "E10",
+      "primary_reference": "E00",
+      "reference_clean_primary": 0.6499275292421289,
+      "standalone_diagnostic_minus_standalone_candidate": 0.0015491895200256955,
+      "warning_conditions_triggered": [
+        3
+      ]
+    }
+  },
+  "schema_version": "m22-1-documentation-comparator-correction-v1",
+  "scientific_results_and_decisions_unchanged": true,
+  "warning_label": "M22_DOCUMENTATION_SPECIALIZATION_WARNING",
+  "warning_logic_used_homogeneous_comparators": true,
+  "warning_requires_apparent_positive_clean_improvement": true
+}

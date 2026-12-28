@@ -1,0 +1,1511 @@
+{
+  "accepted_previous_status": "M22_TOXICITY_REPRESENTATION_PROMISING",
+  "architectures": {
+    "V0_REFERENCE": {
+      "architecture_id": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "label": "reference original components",
+      "normalizations": [
+        "N00_historical_step_ecdf",
+        "N01_continuous_training_reference_ecdf",
+        "N02_crossfit_step_ecdf",
+        "N03_crossfit_continuous_ecdf",
+        "N04_gaussian_quantile",
+        "N05_standard_z_score",
+        "N06_robust_z_score",
+        "N07_raw_c_surrogate",
+        "N08_variance_matched_raw_c",
+        "N09_variance_matched_ecdf_c"
+      ]
+    },
+    "V1_BURDEN": {
+      "architecture_id": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "label": "B2 burden replacing B0",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    },
+    "V2_PROJECTED": {
+      "architecture_id": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "label": "C7 projected geometry replacing C0",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    },
+    "V3_CLINICAL": {
+      "architecture_id": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "label": "C8 clinical-block Ridge replacing C0",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    },
+    "V4_BURDEN_PROJECTED": {
+      "architecture_id": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "label": "B2 plus C7",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    },
+    "V5_BURDEN_CLINICAL": {
+      "architecture_id": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "label": "B2 plus C8",
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ]
+    }
+  },
+  "candidate_panel": {
+    "canonical_configuration_ids": [
+      "V0_N00",
+      "V0_N01",
+      "V0_N02",
+      "V0_N03",
+      "V0_N04",
+      "V0_N05",
+      "V0_N06",
+      "V0_N07",
+      "V0_N08",
+      "V0_N09",
+      "V1_N00",
+      "V1_N07",
+      "V1_N08",
+      "V2_N00",
+      "V2_N07",
+      "V2_N08",
+      "V3_N00",
+      "V3_N07",
+      "V3_N08",
+      "V4_N00",
+      "V4_N07",
+      "V4_N08",
+      "V5_N00",
+      "V5_N07",
+      "V5_N08"
+    ],
+    "expected_C7_original_m21_1_not_m21_2": true,
+    "expected_C8_original_m21_1_not_m21_2": true,
+    "expected_b2_component_primary": 0.6445624799384678,
+    "m23a_extends_original_m19r_h4_with_separately_identified_architect_authorized_geometry_hypotheses": true,
+    "m23a_panel": [
+      "V0_N00",
+      "V0_N01",
+      "V0_N02",
+      "V0_N03",
+      "V0_N04",
+      "V0_N05",
+      "V0_N06",
+      "V0_N07",
+      "V0_N08",
+      "V0_N09"
+    ],
+    "m23b_locked_before_any_m23a_performance_results": true,
+    "m23b_panel": [
+      "V0_N00",
+      "V0_N07",
+      "V0_N08",
+      "V1_N00",
+      "V1_N07",
+      "V1_N08",
+      "V2_N00",
+      "V2_N07",
+      "V2_N08",
+      "V3_N00",
+      "V3_N07",
+      "V3_N08",
+      "V4_N00",
+      "V4_N07",
+      "V4_N08",
+      "V5_N00",
+      "V5_N07",
+      "V5_N08"
+    ],
+    "unique_configuration_count": 25
+  },
+  "comparison_protocol": {
+    "all_additional_comparisons_secondary_exploratory": true,
+    "all_nonreference_candidates_compared_to_V0_N00": true,
+    "m23a_distribution_normalization_pairs": [
+      [
+        "V0_N04",
+        "V0_N00"
+      ],
+      [
+        "V0_N04",
+        "V0_N01"
+      ],
+      [
+        "V0_N05",
+        "V0_N00"
+      ],
+      [
+        "V0_N06",
+        "V0_N00"
+      ],
+      [
+        "V0_N06",
+        "V0_N05"
+      ]
+    ],
+    "m23a_geometry_scale_factorial": {
+      "interaction": {
+        "formula": "(V0_N07 - V0_N08) - (V0_N09 - V0_N00)",
+        "name": "I_geometry_scale",
+        "neg_a": "V0_N08",
+        "neg_b": "V0_N09",
+        "pos": "V0_N07",
+        "pos_add": "V0_N00"
+      },
+      "raw_geometry_effect_at_ecdf_scale": [
+        "V0_N08",
+        "V0_N00"
+      ],
+      "raw_geometry_effect_at_raw_scale": [
+        "V0_N07",
+        "V0_N09"
+      ],
+      "scale_effect_with_ecdf_geometry": [
+        "V0_N09",
+        "V0_N00"
+      ],
+      "scale_effect_with_raw_geometry": [
+        "V0_N07",
+        "V0_N08"
+      ]
+    },
+    "m23a_geometry_scale_pairs": [
+      [
+        "V0_N07",
+        "V0_N00"
+      ],
+      [
+        "V0_N08",
+        "V0_N00"
+      ],
+      [
+        "V0_N09",
+        "V0_N00"
+      ],
+      [
+        "V0_N07",
+        "V0_N08"
+      ],
+      [
+        "V0_N07",
+        "V0_N09"
+      ],
+      [
+        "V0_N08",
+        "V0_N09"
+      ]
+    ],
+    "m23a_h4_factorial": {
+      "interaction": {
+        "formula": "(V0_N03 - V0_N02) - (V0_N01 - V0_N00)",
+        "name": "I_reference_interpolation",
+        "negative_a": "V0_N02",
+        "negative_b": "V0_N01",
+        "positive": "V0_N03",
+        "positive_add": "V0_N00"
+      },
+      "pairs": [
+        [
+          "V0_N01",
+          "V0_N00"
+        ],
+        [
+          "V0_N03",
+          "V0_N02"
+        ],
+        [
+          "V0_N02",
+          "V0_N00"
+        ],
+        [
+          "V0_N03",
+          "V0_N01"
+        ],
+        [
+          "V0_N03",
+          "V0_N00"
+        ]
+      ]
+    },
+    "m23b_factorial_contrasts": {
+      "B2_effect_with_original_C": [
+        [
+          "V1",
+          "V0"
+        ],
+        [
+          "V4",
+          "V2"
+        ],
+        [
+          "V5",
+          "V3"
+        ]
+      ],
+      "C7_effect_with_burden_B": [
+        [
+          "V4",
+          "V1"
+        ]
+      ],
+      "C7_effect_with_original_B": [
+        [
+          "V2",
+          "V0"
+        ]
+      ],
+      "C8_effect_with_burden_B": [
+        [
+          "V5",
+          "V1"
+        ]
+      ],
+      "C8_effect_with_original_B": [
+        [
+          "V3",
+          "V0"
+        ]
+      ],
+      "architecture_normalization_contrasts": [
+        "N07 - N00",
+        "N08 - N00",
+        "N07 - N08"
+      ],
+      "interactions": {
+        "I_B2_C7": {
+          "formula": "V4 - V2 - V1 + V0",
+          "neg_a": "V2",
+          "neg_b": "V1",
+          "normalizations": [
+            "N00",
+            "N07",
+            "N08"
+          ],
+          "pos": "V4",
+          "pos_add": "V0"
+        },
+        "I_B2_C8": {
+          "formula": "V5 - V3 - V1 + V0",
+          "neg_a": "V3",
+          "neg_b": "V1",
+          "normalizations": [
+            "N00",
+            "N07",
+            "N08"
+          ],
+          "pos": "V5",
+          "pos_add": "V0"
+        }
+      },
+      "joint_replacement_versus_reference": [
+        [
+          "V4",
+          "V0"
+        ],
+        [
+          "V5",
+          "V0"
+        ]
+      ],
+      "normalizations": [
+        "N00",
+        "N07",
+        "N08"
+      ],
+      "projected_geometry_versus_clinical_ridge": [
+        [
+          "V2",
+          "V3"
+        ],
+        [
+          "V4",
+          "V5"
+        ]
+      ]
+    },
+    "previously_observed_diagnostics_disclosure": [
+      "V0_N07 is a historical M21.2 surrogate diagnostic and not an independent discovery",
+      "V2_N07 and V3_N07 correspond to previously observed M21.1/M22 surrogate-like diagnostics and are not independent discoveries"
+    ],
+    "primary_deployment_contrast": [
+      "V4_N08",
+      "V0_N00"
+    ],
+    "primary_scientific_contrasts": [
+      [
+        "V0_N01",
+        "V0_N00"
+      ],
+      [
+        "V0_N08",
+        "V0_N00"
+      ],
+      [
+        "V0_N07",
+        "V0_N09"
+      ],
+      [
+        "V4_N00",
+        "V0_N00"
+      ]
+    ],
+    "secondary_deployment_contrast": [
+      "V5_N08",
+      "V0_N00"
+    ]
+  },
+  "component_definitions": {
+    "A0": {
+      "authoritative_definition": "K03_COMPONENT_A_PARAMS in deployment.k03_pipeline; refit per fold via m14b.k03.fit_component_a on compact clinical_baseline+ecog 30 raw features; training-reference raw scores verified against M7 checkpoint",
+      "component_id": "A0",
+      "raw_score_semantics": "accepted raw AFT risk conversion; higher means higher progression risk",
+      "source": "accepted K03 XGBoost survival:AFT ECOG component A",
+      "training_reference_source": "M7 checkpoint training_reference_scores"
+    },
+    "B0": {
+      "authoritative_definition": "K03_COMPONENT_B_PARAMS; M7/M21 verified raw predictions and training references",
+      "component_id": "B0",
+      "raw_score_semantics": "hazard-ratio risk; higher means higher progression risk",
+      "source": "accepted K03 XGBoost survival:Cox ECOG component B",
+      "training_reference_source": "M7 M7_XGBCOX_ECOG_CLEAN training_reference_scores"
+    },
+    "B2": {
+      "authoritative_definition": "exact M22 B02_BURDEN factory/preprocessor/model definition with compact clinical_baseline+ecog plus 8 documented toxicity burden features; deterministic outer-fold refit; training-reference raw scores used for normalization",
+      "component_id": "B2",
+      "raw_score_semantics": "hazard-ratio risk; higher means higher progression risk",
+      "source": "M22 B02_BURDEN XGBoost survival:Cox",
+      "training_reference_source": "deterministic M22 B02 fold refit"
+    },
+    "C0": {
+      "authoritative_definition": "M21/M21.1 R00_ORIGINAL original full-pair uniform softplus pairwise ranking l2=1.0 max_iter=400 on accepted F_SHARED_TRANSFER_V2 transfer encoded features",
+      "component_id": "C0",
+      "raw_score_semantics": "linear ranking risk score; higher means higher progression risk",
+      "source": "accepted K03 original uniform pairwise linear ranking component C",
+      "training_reference_source": "M21.1 checkpoint training_raw R00_ORIGINAL"
+    },
+    "C7": {
+      "authoritative_definition": "M21.1 R07 projected geometry [X, X B] with accepted full-pair uniform objective l2=1.0 max_iter=400; NOT an M21.2 within-inner-group control",
+      "component_id": "C7",
+      "raw_score_semantics": "linear ranking risk score; higher means higher progression risk",
+      "source": "M21.1 R07_PROJECTED_GEOMETRY_ONLY original M21.1 full-pair version",
+      "training_reference_source": "M21.1 checkpoint training_raw R07_PROJECTED_GEOMETRY_ONLY"
+    },
+    "C8": {
+      "authoritative_definition": "M21.1 R08 original X with fixed diagonal lambda_clinical=0.5 for direct permitted baseline clinical columns and lambda_other=1.0 otherwise; accepted full-pair objective; NOT an M21.2 control",
+      "component_id": "C8",
+      "raw_score_semantics": "linear ranking risk score; higher means higher progression risk",
+      "source": "M21.1 R08_CLINICAL_BLOCK_RIDGE original M21.1 full-pair version",
+      "training_reference_source": "M21.1 checkpoint training_raw R08_CLINICAL_BLOCK_RIDGE"
+    },
+    "excluded_components": {
+      "M21_2_complementary_rankers": "explicitly excluded; R07/R08 are original M21.1 full-pair rankers"
+    },
+    "nominal_component_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ]
+  },
+  "config_version": "1",
+  "configuration_descriptors": {
+    "V0_N00": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V0_N01": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N01",
+      "normalization_definition_id": "N01_CONTINUOUS_TRAINING_REFERENCE_ECDF"
+    },
+    "V0_N02": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N02",
+      "normalization_definition_id": "N02_CROSSFIT_STEP_ECDF"
+    },
+    "V0_N03": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N03",
+      "normalization_definition_id": "N03_CROSSFIT_CONTINUOUS_ECDF"
+    },
+    "V0_N04": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N04",
+      "normalization_definition_id": "N04_GAUSSIAN_QUANTILE"
+    },
+    "V0_N05": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N05",
+      "normalization_definition_id": "N05_STANDARD_Z_SCORE"
+    },
+    "V0_N06": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N06",
+      "normalization_definition_id": "N06_ROBUST_Z_SCORE"
+    },
+    "V0_N07": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V0_N08": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V0_N09": {
+      "architecture": "V0",
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N09",
+      "normalization_definition_id": "N09_VARIANCE_MATCHED_ECDF_C"
+    },
+    "V1_N00": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V1_N07": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V1_N08": {
+      "architecture": "V1",
+      "components": [
+        "A0",
+        "B2",
+        "C0"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V2_N00": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V2_N07": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V2_N08": {
+      "architecture": "V2",
+      "components": [
+        "A0",
+        "B0",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V3_N00": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V3_N07": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V3_N08": {
+      "architecture": "V3",
+      "components": [
+        "A0",
+        "B0",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V4_N00": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V4_N07": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V4_N08": {
+      "architecture": "V4",
+      "components": [
+        "A0",
+        "B2",
+        "C7"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    },
+    "V5_N00": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N00",
+      "normalization_definition_id": "N00_HISTORICAL_STEP_ECDF"
+    },
+    "V5_N07": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N07",
+      "normalization_definition_id": "N07_RAW_C_SURROGATE"
+    },
+    "V5_N08": {
+      "architecture": "V5",
+      "components": [
+        "A0",
+        "B2",
+        "C8"
+      ],
+      "nominal_component_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "normalization": "N08",
+      "normalization_definition_id": "N08_VARIANCE_MATCHED_RAW_C"
+    }
+  },
+  "date": "2026-12-28",
+  "decision_rules": {
+    "automatic_promotion": false,
+    "component_integration_qualification": {
+      "applies_to": [
+        "V4_N00",
+        "V4_N07",
+        "V4_N08",
+        "V5_N00",
+        "V5_N07",
+        "V5_N08"
+      ],
+      "clean_primary_delta_vs_matched_V0_min": 0.001,
+      "complete_toxicity_absence_delta_min": -0.003,
+      "factorial_interaction_reported_separately": true,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "positive_clean_delta_vs_both_single_component_replacement_architectures_required": true,
+      "reference_same_normalization": "corresponding V0_Nxx",
+      "single_component_replacement_architectures": {
+        "V4": [
+          "V2",
+          "V1"
+        ],
+        "V5": [
+          "V3",
+          "V1"
+        ]
+      },
+      "worst_frozen_score_delta_min": -0.002
+    },
+    "crossfit_reference_qualification": {
+      "clean_delta_vs_matched_insample_min": 0.0,
+      "components": [
+        "A0",
+        "B0",
+        "C0"
+      ],
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "mismatch_metric": "two-sample Kolmogorov-Smirnov statistic between reference raw scores and clean validation raw scores per fold, averaged over 15 folds per component",
+      "no_material_schedule_or_frozen_regression": true,
+      "required_components_with_lower_mean_ks_than_insample": 2,
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_schedule_score_delta_min": -0.002
+    },
+    "ensemble_route_a": {
+      "applies_to_all_nonreference_candidates": true,
+      "clean_primary_delta_min": 0.003,
+      "complete_toxicity_absence_delta_min": -0.003,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "reference": "V0_N00",
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002,
+      "worst_toxicity_specific_stress_score_delta_min": -0.003
+    },
+    "ensemble_route_b": {
+      "applies_to_all_nonreference_candidates": true,
+      "clean_primary_delta_min": -0.001,
+      "complete_toxicity_absence_delta_min": -0.003,
+      "mean_frozen_score_delta_min": 0.0,
+      "mean_schedule_score_delta_min": -0.001,
+      "reference": "V0_N00",
+      "worst_frozen_score_improvement_min": 0.005,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002,
+      "worst_toxicity_specific_stress_score_delta_min": -0.003
+    },
+    "execution_completeness_statuses": [
+      "COMPLETE",
+      "PARTIAL_RESUMABLE_BUDGET_STOP",
+      "BLOCKED_OR_FAILED"
+    ],
+    "frozen_before_survival_evaluation": true,
+    "h4_interpolation_technical_qualification": {
+      "allowance_requires_corresponding_robustness_improvement": true,
+      "clean_concordance_regression_allowance": -0.001,
+      "maintains_finite_predictions": true,
+      "preserves_original_raw_ordering_within_documented_numerical_precision": true,
+      "reduces_newly_introduced_comparable_pair_ties": true,
+      "technical_qualification_alone_does_not_establish_predictive_improvement": true
+    },
+    "no_incomplete_campaign_definitive_negative": true,
+    "no_registry_specific_routing": true,
+    "no_status_constitutes_automatic_promotion": true,
+    "no_threshold_relaxation_after_results": true,
+    "normalization_mechanism_qualification": {
+      "applies_to": [
+        "V0_N01",
+        "V0_N02",
+        "V0_N03",
+        "V0_N04",
+        "V0_N05",
+        "V0_N06",
+        "V0_N07",
+        "V0_N08",
+        "V0_N09"
+      ],
+      "clean_primary_delta_min": 0.001,
+      "do_not_claim_independent_confirmation_for_V0_N07": true,
+      "mean_frozen_score_delta_min": -0.001,
+      "mean_schedule_score_delta_min": -0.001,
+      "minimum_nonnegative_folds": 9,
+      "minimum_positive_repeat_deltas": 2,
+      "reference": "V0_N00",
+      "worst_frozen_score_delta_min": -0.002,
+      "worst_m21_stress_score_delta_min": -0.005,
+      "worst_schedule_score_delta_min": -0.002
+    },
+    "principal_status_precedence": [
+      "M23_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M23_NORMALIZATION_AND_INTEGRATION_PROMISING",
+      "M23_NORMALIZATION_MECHANISM_PROMISING",
+      "M23_COMPONENT_INTEGRATION_PROMISING",
+      "M23_TECHNICAL_NORMALIZATION_REPAIR_ONLY",
+      "M23_NEGATIVE_SCREENING_RESULT",
+      "M23_BLOCKED_INTEGRITY_OR_NUMERICAL_FAILURE"
+    ],
+    "principal_statuses": [
+      "M23_ENSEMBLE_RESEARCH_ROUTE_PASSED",
+      "M23_NORMALIZATION_AND_INTEGRATION_PROMISING",
+      "M23_NORMALIZATION_MECHANISM_PROMISING",
+      "M23_COMPONENT_INTEGRATION_PROMISING",
+      "M23_TECHNICAL_NORMALIZATION_REPAIR_ONLY",
+      "M23_NEGATIVE_SCREENING_RESULT",
+      "M23_BLOCKED_INTEGRITY_OR_NUMERICAL_FAILURE"
+    ],
+    "worst_score_gate_definition": "candidate minimum scenario score in group minus reference minimum scenario score in the same group; minimum scenario-specific paired delta reported separately"
+  },
+  "diagnostic_protocol": {
+    "ab_margin_bins": [
+      [
+        0.0,
+        0.025,
+        "[0,0.025)"
+      ],
+      [
+        0.025,
+        0.05,
+        "[0.025,0.05)"
+      ],
+      [
+        0.05,
+        0.1,
+        "[0.05,0.10)"
+      ],
+      [
+        0.1,
+        0.2,
+        "[0.10,0.20)"
+      ],
+      [
+        0.2,
+        1.0,
+        "[0.20,1.00]"
+      ]
+    ],
+    "bootstrap": {
+      "chunk_size": 100,
+      "common_weights_all_models_and_repeats": true,
+      "fixed_oof": true,
+      "frequencies_not_posterior_probabilities": true,
+      "patient_level_paired": true,
+      "resamples": 2000,
+      "seed": 3201,
+      "stratification": "event status x five frozen observed-time strata within development partition"
+    },
+    "component_influence_decomposition": "within each fold z_j is the transformed component contribution used in S=(z_A+z_B+z_C) (equal nominal coefficients); S_total_unscaled=z_A+z_B+z_C; share_j=Cov(z_j,S_total_unscaled)/Var(S_total_unscaled); shares sum to one within numerical tolerance and may be negative; covariance attribution descriptive not causal",
+    "extreme_tail_reference_percentiles": {
+      "high": 0.99,
+      "low": 0.01
+    },
+    "leave_one_component_out": "descriptive arithmetic removal of one transformed component from unweighted sum; no retraining",
+    "margin_bin_assignment_reference": "historical normalized A0/B0 average score |A0_i-A0_j+B0_i-B0_j|/2 fixed across all normalization comparisons",
+    "pair_strata": [
+      "all",
+      "event_event",
+      "event_censor",
+      "short_observed_gap_le_365",
+      "long_observed_gap_gt_365",
+      "within_initial_stage_iv",
+      "within_initial_stage_below_iv",
+      "cross_initial_stage_supported",
+      "initial_stage_unclassified"
+    ],
+    "quantiles": [
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.99
+    ]
+  },
+  "expected_deliverables": [
+    "configs/m23_score_normalization_integration.json",
+    "reports/m23_reference_reconstruction.json",
+    "reports/m23_score_distribution_audit.json",
+    "reports/m23_normalization_specification.json",
+    "reports/m23_crossfit_integrity.json",
+    "reports/m23_reference_distribution_mismatch.json",
+    "reports/m23_mathematical_verification.json",
+    "reports/m23a_normalization_cv_results.json",
+    "reports/m23b_component_integration_results.json",
+    "reports/m23_factorial_interactions.json",
+    "reports/m23_candidate_comparison.csv",
+    "reports/m23_matched_comparisons.json",
+    "reports/m23_score_geometry_diagnostics.json",
+    "reports/m23_component_influence.json",
+    "reports/m23_pair_tie_diagnostics.json",
+    "reports/m23_ab_margin_decomposition.json",
+    "reports/m23_complementarity.json",
+    "reports/m23_targeted_pair_results.json",
+    "reports/m23_paired_comparisons.json",
+    "reports/m23_robustness_results.json",
+    "reports/m23_schedule_results.json",
+    "reports/m23_toxicity_sensitivity.json",
+    "reports/m23_decision_assessment.json",
+    "reports/m23_runtime_resources.json",
+    "reports/m23_protected_evidence_audit.json",
+    "reports/M23_score_normalization_and_integration.md"
+  ],
+  "implementation_version": "m23-score-normalization-integration-v1",
+  "milestone": "M23",
+  "normalization_definitions": {
+    "N00_HISTORICAL_STEP_ECDF": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "expected_reproduction": "exact historical K03",
+      "fit_scope": "own clean outer-training raw predictions only",
+      "formula": "F_T(x)=(count(T<x)+0.5*count(T==x))/len(T)",
+      "method": "step_ecdf_midrank",
+      "reference": "T_in",
+      "tails": "step boundaries"
+    },
+    "N01_CONTINUOUS_TRAINING_REFERENCE_ECDF": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "constant_reference": "fail explicitly",
+      "interior": "piecewise linear interpolation between consecutive knots; exact y_k at knots",
+      "jitter": false,
+      "knots": "sorted unique x_0<...<x_{K-1}; y_k exact midrank ECDF at x_k",
+      "lower_tail": "x<x_0: F_cont(x)=y_0*exp((x-x_0)/s)",
+      "method": "continuous_monotone_interpolation",
+      "reference": "T_in",
+      "tail_scale": "s = median of positive adjacent unique-knot spacings",
+      "tail_scale_search": false,
+      "upper_tail": "x>x_last: F_cont(x)=y_last+(1-y_last)*(1-exp(-(x-x_last)/s))"
+    },
+    "N02_CROSSFIT_STEP_ECDF": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "formula": "F_Tcf(x)=(count(T_cf<x)+0.5*count(T_cf==x))/len(T_cf)",
+      "method": "step_ecdf_midrank",
+      "query": "outer-validation raw scores from full outer-training-fitted model",
+      "reference": "T_cf raw cross-fitted inner-validation predictions one per outer-training patient",
+      "validation_reference_alignment": false
+    },
+    "N03_CROSSFIT_CONTINUOUS_ECDF": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "formula": "same N01 continuous interpolator and tails with all knots and tail scale derived only from T_cf",
+      "method": "continuous_monotone_interpolation",
+      "reference": "T_cf raw cross-fitted predictions"
+    },
+    "N04_GAUSSIAN_QUANTILE": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "epsilon": "epsilon = 0.5/(n_train+1) where n_train=len(T_in)",
+      "method": "gaussian_quantile",
+      "report_clipping_rate_and_ties": true,
+      "u": "u=F_cont,Tin(raw) using N01 continuous training-reference ECDF",
+      "winsorization_search": false,
+      "z": "scipy.special.ndtri(clip(u, epsilon, 1-epsilon))"
+    },
+    "N05_STANDARD_Z_SCORE": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "clipping": false,
+      "invalid_or_degenerate_sigma": "fail explicitly",
+      "method": "standard_z_score",
+      "mu": "mean(T_in)",
+      "note": "sensitive to positive-skew Cox risks and negative AFT risk conversions",
+      "sigma": "population_std(T_in, ddof=0)",
+      "winsorization": false,
+      "z": "(raw-mu)/sigma"
+    },
+    "N06_ROBUST_Z_SCORE": {
+      "aggregation": "(z_A+z_B+z_C)/3",
+      "center": "median(T_in)",
+      "invalid_or_degenerate_scale": "fail explicitly",
+      "iqr_definition": "Q75-Q25 using numpy.quantile method=linear",
+      "method": "robust_z_score",
+      "quantile_method": "numpy linear explicitly locked",
+      "scale": "IQR(T_in)/1.3489795003921634",
+      "scale_constant_search": false,
+      "z": "(raw-center)/scale"
+    },
+    "N07_RAW_C_SURROGATE": {
+      "A": "z_A=F_A_step(a)",
+      "B": "z_B=F_B_step(b)",
+      "C": "z_C=c_raw (unchanged raw component-C linear ranking risk)",
+      "C_clipping": false,
+      "C_fitted_scaling": false,
+      "aggregation": "S=(F_A(a)+F_B(b)+c_raw)/3",
+      "expected_target": 0.6512145457912127,
+      "historical_undivided_surrogate": "S_undivided=F_A(a)+F_B(b)+c_raw also computed for parity; division by 3 preserves ranking",
+      "method": "historical_raw_c_surrogate"
+    },
+    "N08_VARIANCE_MATCHED_RAW_C": {
+      "A_B": "unchanged training-reference step ECDF for A and B",
+      "C_definitions": "c_tr=raw component-C training predictions; u_tr=F_C_step(c_tr); mu_c=mean(c_tr); sd_c=population_std(c_tr,ddof=0); mu_u=mean(u_tr); sd_u=population_std(u_tr,ddof=0)",
+      "C_transform": "c_matched(x)=mu_u+(c_raw(x)-mu_c)*sd_u/sd_c",
+      "aggregation": "S=(F_A(a)+F_B(b)+c_matched)/3",
+      "matching_scope": "training-only moments; validate numerical mean and population standard deviation match to (mu_u,sd_u) on training reference",
+      "method": "variance_matched_raw_c",
+      "validation_moments_used": false
+    },
+    "N09_VARIANCE_MATCHED_ECDF_C": {
+      "A_B": "unchanged training-reference step ECDF for A and B",
+      "C_definitions": "same outer-training-only moments as N08",
+      "C_transform": "c_raw_scale(x)=mu_c+(F_C_step(c_raw(x))-mu_u)*sd_c/sd_u",
+      "aggregation": "S=(F_A(a)+F_B(b)+c_raw_scale)/3",
+      "matching_scope": "training-only moments; validate numerical mean and population standard deviation match to (mu_c,sd_c) on training reference",
+      "method": "variance_matched_ecdf_c",
+      "validation_moments_used": false
+    },
+    "factorial_geometry_scale_2x2": {
+      "ECDF_geometry_ECDF_scale": "N00",
+      "ECDF_geometry_raw_scale": "N09",
+      "location_matching_note": "a constant shift of component C does not change within-fold ranking",
+      "raw_geometry_ECDF_scale": "N08",
+      "raw_geometry_raw_scale": "N07"
+    }
+  },
+  "normalization_short_ids": [
+    "N00",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "numerical_tolerances": {
+    "bootstrap_valid_replicates_required": 2000,
+    "invariant_prediction_tol": 1e-12,
+    "model_fingerprint_parity_exact": true,
+    "moment_matching_tol": 1e-10,
+    "monotonicity_tol": 1e-12,
+    "reference_component_parity_tol": 1e-12,
+    "reference_prediction_max_abs_tol": 1e-09,
+    "reference_score_primary_tol": 1e-12,
+    "strict_ordering_eps": 1e-12,
+    "synthetic_check_tol": 1e-09
+  },
+  "protected_historical_evidence": {
+    "local_m18d_third_party_notebook_hash": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "m22_1_correction_sha256": {
+      "reports/M22_1_documentation_comparator_erratum.md": "654a7c4c4a35af7b508263e1f5f784b64d8612747941d25233945edd5847f882",
+      "reports/m22_1_comparator_integrity.json": "29ff1f2259013145b6eaac371ee65ceee65634332eba3c0e444f5979a3db0cde",
+      "reports/m22_1_documentation_sensitivity.json": "3171f677a2a14f6f68b80e313f7b276ce7c02a7b7837fb3769c6d803158a92c6",
+      "reports/m22_1_scientific_payload_comparison.json": "aacbaec1bfc2987519d762d8cce62b567951367ec674036f9e4f655ca257d7ac"
+    },
+    "m22_config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+    "m22_experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+    "m22_implementation_combined_sha256": "28cd4a04bfda3f8036197dba556243427bfd7fc598b7257347331603fa93086c",
+    "m22_implementation_files_sha256": {
+      "scripts/run_m22_campaign.py": "6fe94bfd011e21b5867ac3a90915403ec5fd3195ba06992d77f3c4c1411aba6c",
+      "src/novartis_pfs/m22/__init__.py": "108fff3407ad11c7ec59bd7e4f57b06a8e037d5b2257205be10a081429892d81",
+      "src/novartis_pfs/m22/analysis.py": "f1b69d95285bfdfc83ce7d630888ca46341b710ee4823c4082267f7670e3a6eb",
+      "src/novartis_pfs/m22/audit.py": "7fee664baf139e2a7952aa20606c566ac964c9ffe32fb337d277ebec94a10706",
+      "src/novartis_pfs/m22/conditional.py": "ccb1eefd5b4121a4141837c21013b33626bdb538f56ade8fc64a97f101859c1d",
+      "src/novartis_pfs/m22/config.py": "e7db8740ead105c4602d8d52114bf1098d4710ec1c9d4a9433e18e2fff454f75",
+      "src/novartis_pfs/m22/context.py": "42aa8ea60f03e19f18fef1606d4406c73552ce9ce61871f62c9af8fe7d88b84e",
+      "src/novartis_pfs/m22/features.py": "291d6226a9e8ca7ccc20e067bd1813db73f2af346c9cf8bac69323ed49ff0483",
+      "src/novartis_pfs/m22/folds.py": "88f0af5af46297c43333fab2ff272ddfd0dd94712a489790087e18625d6ef7b1",
+      "src/novartis_pfs/m22/pair_diagnostics.py": "7e2c27221344260a1341e3a36763fab2b941cca6ae1798c351bb7202992e45e8",
+      "src/novartis_pfs/m22/protected.py": "afc3ec49ee82f30225cee03f6b9cb78a3f1a59e7932c890771c0d6fc11fda0e6",
+      "src/novartis_pfs/m22/reference.py": "5e86440a7d095eb137ec6a861369f2443d2269a7293d2884900d50cf34608ba8",
+      "src/novartis_pfs/m22/reporting.py": "e420a40b77698b066c7e5f483e10671dca848d93dc457d010e4e3b35f55e3a3c",
+      "src/novartis_pfs/m22/representation_diagnostics.py": "cb129cdefd957ee09144a963db5f58abe09dce070851dc1bc6a305232e7327f1",
+      "src/novartis_pfs/m22/runner.py": "d578c7c82beacd387ad206e90db2774166e987f5aac8476a26ff53827ebaadc0",
+      "src/novartis_pfs/m22/scoring.py": "00e8d291a446453a9351bb81f6672e284129c4a49a3697575b4d4f461c5d646f",
+      "src/novartis_pfs/m22/store.py": "9ad96fd71ad9ae2ef993e4b4afee12e1c32c9d3dbcfab63aaace1b478f7f5f83",
+      "src/novartis_pfs/m22/toxicity.py": "17fe722dda9e32298b09d4a6e8e7cffbc7584a5ab513ca0c9b3f605e96be0777",
+      "src/novartis_pfs/m22/verification.py": "6ff2bbcdd07572372f0f460265eb52df00bbf4edddec0a67a236bf6263d034c5"
+    },
+    "m22_report_and_artifact_sha256": {
+      "configs/m22_prevalence_aware_toxicity.json": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+      "reports/M22_prevalence_aware_toxicity.md": "7a972d819cc220497fa559cef75a6197736b5d9952963e65ed1a2a284559496a",
+      "reports/m22_ac_complementarity.json": "bbebdad961d2410f6e5940645eaeb6f66b0a531fdd89c5dd6b974b409e79f408",
+      "reports/m22_ac_margin_decomposition.json": "9104f5d460baae445a3b39992f90ec92e6eb155ad2e35c7ae68f198cc50b4955",
+      "reports/m22_candidate_comparison.csv": "d09dfeb9196e807062eabbb3f7eec73144c166651a6129f6acf6e30c1dc357ca",
+      "reports/m22_clinical_domain_diagnostics.json": "336b2963b1238d444b8d1b824bc24e8d2a19df751f6ce10da00bf4b3609b7f66",
+      "reports/m22_component_cv_results.json": "ef57c5247495b456e4c4dfa7d792e393ec6c59f8918f89ac4475d240ea71aea7",
+      "reports/m22_composition_shrinkage.json": "9998acdd7887ca40806d7170afd9f4b57d528dc6f17f1e733102fdfc7187a6e5",
+      "reports/m22_conditional_burden_diagnostics.json": "a18da2ca8947ad8b64ea2b715b0df0fec2598172daa1c918e2439a08be57a7fe",
+      "reports/m22_decision_assessment.json": "78c59dd34a6686ff99e3a29fa6bd99134a8e876450bd64a5ab1e136c1f8ffbc0",
+      "reports/m22_documentation_sensitivity.json": "4ea1a2154e415842b28764f4b3d0ae1b9315b2a04eb135346ffc70b257d13135",
+      "reports/m22_ensemble_cv_results.json": "3208d8abb4f7183df414d974d4cae3c7e2e49acacaea619b9442742c9b100072",
+      "reports/m22_feature_manifest.json": "14d5f5b0339ff43df20eb5e4f01d6e6c5a4ec4aa7a184af6c9a5b12dcd4dbf99",
+      "reports/m22_matched_comparisons.json": "b0ffb6cce950953143256c5781e621723b05252433bf0ae2e1e9fc118294bc97",
+      "reports/m22_novelty_assessment.json": "037410967ecd79899ac3d225de2f7f3e95285d2d0c38a5a565548c72fe23ff20",
+      "reports/m22_paired_comparisons.json": "8b6c20103d95230be2815a758339d2d317d3a1bd4d6db3dededb78ebb65b8213",
+      "reports/m22_pooling_diagnostics.json": "7ef1b1eb775d3adb308db71786a2d94aacaf257d73b83d599da0d50c7813af16",
+      "reports/m22_positive_support_audit.json": "113b5feef3330503e472b7245163a1b9dc6c3d80229f8f1d7eb73e6db63211b2",
+      "reports/m22_protected_evidence_audit.json": "9c86c2dbe8a4fd974a26a2fe4bdd5c8497e7f379c57f440bec0ae74be5929320",
+      "reports/m22_reference_reconstruction.json": "c692bf32159fbcaa06eb386ad2da5ca351a6f456aa638e50ad82f6debea90eef",
+      "reports/m22_representation_specification.json": "b117fb27a10b4d4427916585a5ff198010041c0104f181011ca58e0cc823d6c9",
+      "reports/m22_representation_verification.json": "3a547dcfcaab85dce54bd59ec4188acb8122740d91b4ca4f298d9b4e59b22b19",
+      "reports/m22_robustness_results.json": "03dafc62bd364a52e59f626ce80d73c328fa4cb2abe5e2e5669edcdab847594a",
+      "reports/m22_runtime_resources.json": "d0088c5a3dd018f3155adf0f24225c7b00e1af25837184e0c56b6d99b11152bd",
+      "reports/m22_schedule_results.json": "cd17bbf8577d1d2edd1c9e661cd07e27d1a97649d3dc4c63d7c4df0491b75f34",
+      "reports/m22_svd_diagnostics.json": "af3f7bcc01f869d51a11f0cae570e548a4c0d32cc376c5c098b36845a35d473d",
+      "reports/m22_targeted_pair_results.json": "74b26b2679d7eae90dec970dd4ebfc111c5b7470c14251506620eb154242acce",
+      "reports/m22_tfidf_diagnostics.json": "7ecfcf174c6dc4548a90054a034bba5fff57a2ca102dc4995492fc2e80f3d420",
+      "reports/m22_toxicity_information_audit.json": "e30c10164dbf87b039e052b9f323c2356f82d78855377042d1fd581bdbf2ef28",
+      "reports/m22_toxicity_robustness.json": "24be489cd69ca10b1a2d2b26b99e7a0f2565e372b9cac4c4a9c2419c68538a13"
+    },
+    "no_root_submission_csv": true,
+    "private_artifact_contents_parsed": false,
+    "private_m9_4b_artifacts_expected_hash_only": 4,
+    "raw_csv_files_expected": 19,
+    "reverify_prior_m21_2_protected_chain_through_m22_verifier": true,
+    "third_party_notebook_unchanged": true
+  },
+  "reference_contract": {
+    "expected_reference_targets": {
+      "A0_raw_clean_primary": 0.6428660292542433,
+      "A0_step_ecdf_normalized_clean_primary": 0.6428796863725658,
+      "B0_norm_clean_primary": 0.6411423820917677,
+      "B0_raw_clean_primary": 0.641138171062209,
+      "B2_norm_clean_primary": 0.6445624799384678,
+      "B2_raw_clean_primary": 0.6445278266836715,
+      "C0_norm_clean_primary": 0.6299027104698656,
+      "C0_raw_clean_primary": 0.6298508369705311,
+      "C7_norm_clean_primary": 0.6371644923797627,
+      "C7_raw_clean_primary": 0.637168646237323,
+      "C8_norm_clean_primary": 0.634953430559309,
+      "C8_raw_clean_primary": 0.634927207685862,
+      "V0_N00": 0.6499275292421289,
+      "V0_N07": 0.6512145457912127,
+      "V1_N00": 0.6503941641502174,
+      "V2_N00": 0.6498779949978543,
+      "V3_N00": 0.6497536777440635
+    },
+    "m19_inner_crossfit_config_sha256": "cacde515eed9012fef18b4c4e7d9804b5f2a8b84f4d17b2b3000ab09c66853ab",
+    "m19_inner_crossfit_fingerprint": "00df68384f362e2feaa018667aaa2f9a2eb263090f039d1f272ec4b3066bbb58",
+    "m19_inner_crossfit_root": "artifacts/m19/m19-00df68384f362e2f",
+    "m21_1_checkpoint_root": "artifacts/m21_1/m21_1-acdf9e86ba6ad952",
+    "m21_1_config_path": "configs/m21_1_regularization_decomposition.json",
+    "m21_1_config_sha256": "e9ce7aa5db030d7d75e082df95b9e81e2089999904ebdef83b5bf4b202712259",
+    "m21_1_experiment_fingerprint": "acdf9e86ba6ad952caffdbc5532980f17fb8572c4ef7e5d1ed3730b441064d38",
+    "m21_checkpoint_root": "artifacts/m21/m21-99d691517abb7aed",
+    "m21_config_path": "configs/m21_anonymous_phenotype_learning.json",
+    "m21_config_sha256": "3de769e135401355dfd6a63c2677ee9b9c6f7f0ceffb988dc9757b60aeb0c96a",
+    "m21_experiment_fingerprint": "99d691517abb7aed30a0b9e2fc0f1b32dad546b32e7679fe71d8174d5dad6da0",
+    "m22_checkpoint_root": "artifacts/m22/m22-8a8d245c069c39cc",
+    "m22_config_path": "configs/m22_prevalence_aware_toxicity.json",
+    "m22_config_sha256": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+    "m22_experiment_fingerprint": "8a8d245c069c39cc44e57ffb5903f66d8607155108ab7a9fa3d3e7baa2389fe8",
+    "m22_implementation_combined_sha256": "28cd4a04bfda3f8036197dba556243427bfd7fc598b7257347331603fa93086c",
+    "m7_checkpoint_root": "artifacts/m7/m7-33d263d3d59c027d",
+    "m7_component_a_candidate": "REF_K02_AFT_ECOG_CLEAN",
+    "m7_component_b_candidate": "M7_XGBCOX_ECOG_CLEAN",
+    "m7_experiment_fingerprint": "33d263d3d59c027dbdb6e7a5fbdfab517ceeae0d5851f2de7a85a1807dbe2fb5"
+  },
+  "reporting_contract": {
+    "aggregate_only": true,
+    "all_technical_documentation_english": true,
+    "deterministic_report_regeneration_required": true,
+    "every_report_records_config_sha_and_fingerprint": true,
+    "no_patient_identifiers": true,
+    "no_patient_level_arrays_in_committed_reports": true
+  },
+  "resource_policy": {
+    "checkpoint_schema": "m23-fold-checkpoint-v1",
+    "cpu_only": true,
+    "do_not_silently_remove_candidates_folds_stresses_or_bootstrap_replicates": true,
+    "estimate_remaining_runtime": true,
+    "experiment_manifest_schema": "m23-experiment-manifest-v1",
+    "hard_peak_rss_gib": 10.0,
+    "initial_campaign_wall_budget_seconds": 3600,
+    "measure_first_complete_physical_fold": true,
+    "persist_incremental_progress": true,
+    "preferred_peak_rss_gib": 2.0,
+    "private_checkpoint_root": "artifacts/m23",
+    "resumable": true,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "scenario_protocol": {
+    "all_36": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "clean_fitted_states_reused": true,
+    "complete_detail_absence_scenario": "M12C_S_TOX_DETAIL_UNAVAILABLE",
+    "complete_toxicity_absence_scenario": "M12C_S_TOXICITY_ABSENT",
+    "expected_invariant_scenarios_for_compact_and_transfer_components": [
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "invariance_verified_from_actual_predictions": true,
+    "invariant_scenarios_not_counted_as_independent_evidence": true,
+    "m12c_feature_block_6": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "m21_representation_4": [
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN"
+    ],
+    "no_normalization_against_stressed_query": true,
+    "no_reference_refit_under_stress": true,
+    "outcomes_and_membership_unchanged": true,
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "toxicity_specific_6": [
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "validation_only_perturbations": true
+  },
+  "schema_version": "m23-score-normalization-integration-config-v1",
+  "scope_and_constraints": {
+    "all_15_frozen_outer_folds_directly_evaluated": true,
+    "all_technical_documentation_english": true,
+    "allowed_packages_only_stdlib_numpy_pandas_scipy_xgboost": true,
+    "committed_reports_aggregate_only_no_patient_identifiers": true,
+    "confirmation_partition_access_prohibited_and_consumed": true,
+    "cpu_only": true,
+    "development_censored": 459,
+    "development_events": 515,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_patients": 974,
+    "frozen_m3_development_partition_only": true,
+    "gpu_or_cuda": false,
+    "inner_folds_per_outer_training": 3,
+    "kaggle_install_dependencies": [],
+    "m21_2_complementary_rankers_excluded": true,
+    "m23b_does_not_use_e10_conditional_burden_or_detail_category_models": true,
+    "native_runtime_registry_unchanged": true,
+    "new_dependencies_installed": false,
+    "no_adaptive_candidate_expansion": true,
+    "no_automatic_promotion": true,
+    "no_confirmation_rescoring": true,
+    "no_ecdf_modification_to_k03_or_k04_1a": true,
+    "no_external_datasets_or_pretrained_models": true,
+    "no_full_1146_diagnostic_or_refit": true,
+    "no_hidden_test_access": true,
+    "no_kaggle_execution": true,
+    "no_kaggle_notebook_generation": true,
+    "no_leaderboard_optimization": true,
+    "no_m21_1_m21_2_combination": true,
+    "no_masked_identity_inference": true,
+    "no_modification_to_k03_or_k04_1a": true,
+    "no_network_downloads": true,
+    "no_new_clinical_data_sources": true,
+    "no_new_clinical_features": true,
+    "no_new_model_families": true,
+    "no_optimization_of_ensemble_weights": true,
+    "no_public_communications": true,
+    "no_public_notebook_execution": true,
+    "no_query_cohort_rank_normalization": true,
+    "no_regularization_strength_search": true,
+    "no_retrospective_decision_rule_changes": true,
+    "no_seed_search": true,
+    "no_single_repeat_terminal_screening": true,
+    "no_submission": true,
+    "no_target_encoding": true,
+    "no_temperature_search": true,
+    "no_test_dependent_centering_or_scaling": true,
+    "no_transductive_preprocessing": true,
+    "no_transform_selection_after_observing_outcomes": true,
+    "no_validation_derived_normalization": true,
+    "no_xgboost_hyperparameter_changes": true,
+    "outer_folds_per_repeat": 5,
+    "outer_folds_total": 15,
+    "patient_level_artifacts_only_in_ignored_artifacts_m23": true,
+    "preserve_adr_057_adr_058_adr_075": true,
+    "preserve_hash_locked_readme_architecture_validation": true,
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "torch_or_tensorflow": false
+  },
+  "starting_checkpoint": "0fd0dab0ac24758335c3985ec518d99b6fab1c76",
+  "title": "Score Normalization, Distribution Geometry and Ensemble Integration",
+  "validation": {
+    "confirmation_partition_size": 172,
+    "development_partition_size": 974,
+    "frozen_partition_contract": "accepted M3 frozen event-status x observed-time stratified splits; no re-splitting",
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d"
+  }
+}
