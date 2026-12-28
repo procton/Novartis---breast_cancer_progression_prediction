@@ -1,0 +1,425 @@
+{
+  "actual_authorized_development_contamination_established": false,
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "c1115d3582020f7c74f61cb33ac10569e98217ccadae2ffaaaf927dd492f0e91",
+  "date": "2026-12-28",
+  "documentation_ambiguity_established": true,
+  "experiment_fingerprint": "484bb7b07e39eaea925fd92917dc2e43b8878b82d50cdd758e6d9191d3e364d6",
+  "milestone": "M23.1",
+  "proposed_defensive_correction": {
+    "adb_notes": "Defensive correction must be separately authorized, versioned, tested, and should assess actual development feature changes before any deployment model use; this audit does not alter K03/K04.1a code or notebooks.",
+    "implemented_in_M23_1": false,
+    "must_not_change_historical_evidence": true,
+    "production_code_modified": false,
+    "proposed_version_id": "m23_1_defensive_temporal_policy_v1",
+    "rules": [
+      {
+        "affects_actual_dev_rows": 0,
+        "id": "DT01_prior_future_start_rejection",
+        "priority": "HIGH_DEFENSIVE",
+        "rule": "For PriorMED/RAD/SUR, if start/surgery day >99, reject or quarantine the entire row before class/setting/response/reason/location/residual aggregation; never only mask date fields."
+      },
+      {
+        "affects_actual_dev_rows": {
+          "PriorMED": 18,
+          "PriorRAD": 20,
+          "PriorSUR": 5
+        },
+        "id": "DT02_blank_prior_timing_policy",
+        "priority": "MEDIUM_DOCUMENTATION",
+        "rule": "Define explicit documented policy for prior rows with blank start/surgery day: either exclude row from baseline prior summaries or expose distinct timing-unknown feature without treating it as confirmed pre-landmark exposure; keep missingness semantics explicit."
+      },
+      {
+        "affects_actual_dev_rows": {
+          "reason_without_valid_end_PriorMED": 13,
+          "response_without_valid_end_PriorMED": 7
+        },
+        "id": "DT03_response_reason_availability",
+        "priority": "MEDIUM_DOCUMENTATION",
+        "rule": "Do not assert prior response/discontinuation reason as Day-99 baseline information without documented timing justification; if retained, label as temporally ambiguous and evaluate versioned policy separately."
+      },
+      {
+        "affects_actual_dev_rows": 0,
+        "id": "DT04_stageinitday_bound",
+        "priority": "MEDIUM_DEFENSIVE",
+        "rule": "Validate STAGEINITDAY <=0 (or documented <=99 prior-day bound) and reject/drop future positive values rather than converting to negative elapsed days."
+      },
+      {
+        "affects_actual_dev_rows": 0,
+        "id": "DT05_longitudinal_preserved",
+        "priority": "PRESERVE",
+        "rule": "Preserve existing strict Day <=99 and blank-day rejection in M4/M5 longitudinal aggregation; no relaxation."
+      },
+      {
+        "affects_actual_dev_rows": "all documented aggregates",
+        "id": "DT06_aggregate_documentation",
+        "priority": "DOCUMENTATION",
+        "rule": "Label main aggregate counts as organizer-documented observation-window evidence without row-level onset timestamps; never claim independent timestamp verification."
+      }
+    ]
+  },
+  "real_development_feature_impact_of_blank_timing_policy": {
+    "blank_rows_removed": {
+      "PriorMED": 18,
+      "PriorRAD": 20,
+      "PriorSUR": 5
+    },
+    "compact_features_affected": {
+      "changed_cell_count": 0,
+      "changed_feature_count": 0,
+      "changed_feature_names": [],
+      "changed_patient_count": 0,
+      "changes": {},
+      "feature_count": 30
+    },
+    "definition": "drop rows whose prior start/surgery day is blank from PriorMED/PriorRAD/PriorSUR before M5 feature build; no future >99 rows exist in authorized development data so this isolates blank-timing documentation dependence",
+    "interpretation": "documentation/timing ambiguity in authorized development data; blank timing rows contribute prior category/setting/response/reason/location/residual features. Not evidence of future information use because no authorized row has day >99.",
+    "transfer_features_affected": {
+      "changed_cell_count": 317,
+      "changed_feature_count": 30,
+      "changed_feature_names": [
+        "priormed_class_1",
+        "priormed_class_2",
+        "priormed_class_3",
+        "priormed_class_4",
+        "priormed_class_5",
+        "priormed_class_6",
+        "priormed_recorded_class_count",
+        "priormed_setting_adjuvant",
+        "priormed_setting_neoadjuvant",
+        "priormed_setting_other",
+        "priormed_response_favorable",
+        "priormed_response_progression",
+        "priormed_response_stable",
+        "priormed_reason_progression_induced",
+        "priormed_days_since_latest_known_end",
+        "priorrad_distinct_location_count",
+        "priorrad_multiple_recorded_locations",
+        "priorrad_setting_adjuvant",
+        "priorrad_setting_neoadjuvant",
+        "priorrad_setting_other",
+        "priorrad_location_1",
+        "priorrad_location_2",
+        "priorrad_location_3",
+        "priorrad_location_4",
+        "priorrad_location_5",
+        "priorrad_location_6",
+        "priorsurgery_residual_no_disease",
+        "priorsurgery_residual_yes_disease",
+        "priorsurgery_residual_not_applicable_98",
+        "priorsurgery_residual_unknown_99"
+      ],
+      "changed_patient_count": 30,
+      "changes": {
+        "priormed_class_1": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 10
+        },
+        "priormed_class_2": {
+          "after_values": [
+            "0.0",
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 13
+        },
+        "priormed_class_3": {
+          "after_values": [
+            "0.0",
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 12
+        },
+        "priormed_class_4": {
+          "after_values": [
+            "0.0",
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 11
+        },
+        "priormed_class_5": {
+          "after_values": [
+            "0.0",
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 11
+        },
+        "priormed_class_6": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 10
+        },
+        "priormed_days_since_latest_known_end": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "30.0",
+            "4.0",
+            "4798.5",
+            "5271.5",
+            "8.0"
+          ],
+          "changed_rows": 5
+        },
+        "priormed_reason_progression_induced": {
+          "after_values": [
+            "0.0",
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 5
+        },
+        "priormed_recorded_class_count": {
+          "after_values": [
+            "1.0",
+            "2.0",
+            "nan"
+          ],
+          "before_values": [
+            "1.0",
+            "2.0",
+            "3.0"
+          ],
+          "changed_rows": 17
+        },
+        "priormed_response_favorable": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "1.0"
+          ],
+          "changed_rows": 3
+        },
+        "priormed_response_progression": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 3
+        },
+        "priormed_response_stable": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 3
+        },
+        "priormed_setting_adjuvant": {
+          "after_values": [
+            "0.0",
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 9
+        },
+        "priormed_setting_neoadjuvant": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 8
+        },
+        "priormed_setting_other": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 8
+        },
+        "priorrad_distinct_location_count": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "1.0",
+            "2.0"
+          ],
+          "changed_rows": 17
+        },
+        "priorrad_location_1": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 17
+        },
+        "priorrad_location_2": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 17
+        },
+        "priorrad_location_3": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 17
+        },
+        "priorrad_location_4": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 17
+        },
+        "priorrad_location_5": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 17
+        },
+        "priorrad_location_6": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 17
+        },
+        "priorrad_multiple_recorded_locations": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 17
+        },
+        "priorrad_setting_adjuvant": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 12
+        },
+        "priorrad_setting_neoadjuvant": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 12
+        },
+        "priorrad_setting_other": {
+          "after_values": [
+            "0.0",
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 13
+        },
+        "priorsurgery_residual_no_disease": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 4
+        },
+        "priorsurgery_residual_not_applicable_98": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 4
+        },
+        "priorsurgery_residual_unknown_99": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0",
+            "1.0"
+          ],
+          "changed_rows": 4
+        },
+        "priorsurgery_residual_yes_disease": {
+          "after_values": [
+            "nan"
+          ],
+          "before_values": [
+            "0.0"
+          ],
+          "changed_rows": 4
+        }
+      },
+      "feature_count": 146
+    }
+  },
+  "recommendation": "Do not promote a temporal correction to principal status solely from synthetic vulnerability or blank-timing documentation ambiguity; schedule separately versioned defensive validation before any registry-specialist or new feature expansion.",
+  "schema_version": "m23-1-defensive-correction-assessment-v1",
+  "status": "SEPARATELY_VERSIONED_DEFENSIVE_CORRECTION_RECOMMENDED_NO_PRODUCTION_CHANGE",
+  "synthetic_vulnerability_established": true
+}

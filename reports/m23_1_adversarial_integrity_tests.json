@@ -1,0 +1,227 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "c1115d3582020f7c74f61cb33ac10569e98217ccadae2ffaaaf927dd492f0e91",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "484bb7b07e39eaea925fd92917dc2e43b8878b82d50cdd758e6d9191d3e364d6",
+  "milestone": "M23.1",
+  "schema_version": "m23-1-adversarial-integrity-tests-v1",
+  "scope": {
+    "no_exploit_construction_or_use_for_rankings": true,
+    "no_patient_data": true,
+    "synthetic_fixtures_only": true,
+    "tests": {
+      "ECG_day100_rejection": {
+        "error": "ECGDAY contains values >99",
+        "passed": true
+      },
+      "QS1_day100_rejection": {
+        "error": "QSDAY contains values >99",
+        "passed": true
+      },
+      "QS2_day100_rejection": {
+        "error": "QSDAY contains values >99",
+        "passed": true
+      },
+      "VS_day100_rejection": {
+        "error": "VSTESTDAY contains values >99",
+        "passed": true
+      },
+      "all_modalities_day99_inclusion": {
+        "passed": true
+      },
+      "arbitrary_identifier_relabel_invariance": {
+        "passed": true
+      },
+      "blank_day_rejection": {
+        "error": "ECOGDAY contains blank values",
+        "expected": "fail-closed rejection",
+        "passed": true
+      },
+      "blank_timing_rows_contribute_features": {
+        "changed_features": [
+          "priormed_valid_duration_max_days",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_earliest_known_start",
+          "priorrad_recorded_start_day_count",
+          "priorrad_valid_duration_max_days",
+          "priorrad_valid_duration_median_days",
+          "priorrad_days_since_earliest_known_start",
+          "priorsurgery_recorded_day_count",
+          "priorsurgery_days_since_latest_surgery"
+        ],
+        "documentation_ambiguity_observed": true,
+        "scientific_interpretation": "timing-unknown rows still contribute category/location/setting/response/reason/residual features; not proven future data, but availability by Day 99 unverifiable"
+      },
+      "conflicting_duplicate_setting_ambiguous": {
+        "note": "conflicting setting in same candidate-key group yields unavailable NaN; row-order invariant",
+        "passed": true
+      },
+      "day100_rejection": {
+        "error": "ECOGDAY contains values >99",
+        "expected": "fail-closed rejection",
+        "passed": true
+      },
+      "day99_inclusion": {
+        "evidence": "ECOG day 99 accepted and used",
+        "passed": true
+      },
+      "day_gt99_followup_rejection": {
+        "error": "ECOGDAY contains values >99",
+        "expected": "fail-closed rejection",
+        "passed": true
+      },
+      "future_only_prior_row_partial_masking": {
+        "class_count_value": 1.0,
+        "days_since_earliest_start_is_nan": true,
+        "duration_value_is_nan": true,
+        "scientific_interpretation": "date-derived features correctly masked; category/setting/response/reason features still populated -> synthetic vulnerability",
+        "synthetic_vulnerability_identified": true
+      },
+      "future_rad_start_populated_location": {
+        "changed_features": [
+          "priorrad_recorded_start_day_count",
+          "priorrad_location_2",
+          "priorrad_location_3",
+          "priorrad_valid_duration_max_days",
+          "priorrad_valid_duration_median_days",
+          "priorrad_days_since_earliest_known_start"
+        ],
+        "description": "future-start row contributes category/setting/response/reason/location/residual after day masking; only temporal fields masked",
+        "invariance_expected_for_information_unavailable_by_day99": true,
+        "invariance_observed": false,
+        "severity": "synthetic_implementation_vulnerability_no_authorized_dev_future_rows_observed",
+        "synthetic_vulnerability_identified": true
+      },
+      "future_start_populated_class": {
+        "changed_features": [
+          "priormed_class_1",
+          "priormed_class_2",
+          "priormed_valid_duration_max_days",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_earliest_known_start"
+        ],
+        "description": "future-start row contributes category/setting/response/reason/location/residual after day masking; only temporal fields masked",
+        "invariance_expected_for_information_unavailable_by_day99": true,
+        "invariance_observed": false,
+        "severity": "synthetic_implementation_vulnerability_no_authorized_dev_future_rows_observed",
+        "synthetic_vulnerability_identified": true
+      },
+      "future_start_populated_reason": {
+        "changed_features": [
+          "priormed_valid_duration_max_days",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_earliest_known_start"
+        ],
+        "description": "future-start row contributes category/setting/response/reason/location/residual after day masking; only temporal fields masked",
+        "invariance_expected_for_information_unavailable_by_day99": true,
+        "invariance_observed": false,
+        "severity": "synthetic_implementation_vulnerability_no_authorized_dev_future_rows_observed",
+        "synthetic_vulnerability_identified": true
+      },
+      "future_start_populated_response": {
+        "changed_features": [
+          "priormed_response_favorable",
+          "priormed_response_progression",
+          "priormed_valid_duration_max_days",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_earliest_known_start"
+        ],
+        "description": "future-start row contributes category/setting/response/reason/location/residual after day masking; only temporal fields masked",
+        "invariance_expected_for_information_unavailable_by_day99": true,
+        "invariance_observed": false,
+        "severity": "synthetic_implementation_vulnerability_no_authorized_dev_future_rows_observed",
+        "synthetic_vulnerability_identified": true
+      },
+      "future_start_populated_setting": {
+        "changed_features": [
+          "priormed_setting_adjuvant",
+          "priormed_setting_other",
+          "priormed_valid_duration_max_days",
+          "priormed_valid_duration_median_days",
+          "priormed_days_since_earliest_known_start"
+        ],
+        "description": "future-start row contributes category/setting/response/reason/location/residual after day masking; only temporal fields masked",
+        "invariance_expected_for_information_unavailable_by_day99": true,
+        "invariance_observed": false,
+        "severity": "synthetic_implementation_vulnerability_no_authorized_dev_future_rows_observed",
+        "synthetic_vulnerability_identified": true
+      },
+      "future_surgery_day_populated_residual": {
+        "changed_features": [
+          "priorsurgery_recorded_day_count",
+          "priorsurgery_days_since_latest_surgery",
+          "priorsurgery_residual_no_disease",
+          "priorsurgery_residual_yes_disease"
+        ],
+        "description": "future-start row contributes category/setting/response/reason/location/residual after day masking; only temporal fields masked",
+        "invariance_expected_for_information_unavailable_by_day99": true,
+        "invariance_observed": false,
+        "severity": "synthetic_implementation_vulnerability_no_authorized_dev_future_rows_observed",
+        "synthetic_vulnerability_identified": true
+      },
+      "mixed_missing_modalities_preserves_patients": {
+        "passed": true
+      },
+      "response_changes_without_valid_end": {
+        "documentation_ambiguity": true,
+        "invariance_expected": false,
+        "note": "PTMEDBRESP has no response date; official data dictionary does not establish whether response can occur after Day 99 while prior treatment started early",
+        "response_progression_changed": true
+      },
+      "stageinitday_future_value_not_rejected": {
+        "changed_features": [
+          "time_since_initial_diagnosis_days"
+        ],
+        "evidence": "STAGEINITDAY=150 accepted -> time_since_initial_diagnosis_days=-150; no <=0/<=99 validation in accepted baseline factory; actual dev all negative",
+        "invariance_expected_for_future_info": true,
+        "rejection_expected": true,
+        "rejection_observed": false,
+        "synthetic_vulnerability_identified": true
+      },
+      "summary": {
+        "any_invariance_or_rejection_failure": true,
+        "documentation_ambiguities": [
+          "response_changes_without_valid_end",
+          "blank_timing_rows_contribute_features"
+        ],
+        "synthetic_fixture_only_no_patient_data": true,
+        "synthetic_vulnerabilities": [
+          "future_start_populated_class",
+          "future_start_populated_setting",
+          "future_start_populated_response",
+          "future_start_populated_reason",
+          "future_rad_start_populated_location",
+          "future_surgery_day_populated_residual",
+          "future_only_prior_row_partial_masking",
+          "stageinitday_future_value_not_rejected"
+        ]
+      },
+      "supplementary_row_order_invariance": {
+        "passed": true
+      },
+      "valid_early_start_masked_late_end": {
+        "evidence": "class preserved; end >99 masked, duration/recency NaN; no extrapolation",
+        "passed": true
+      }
+    }
+  },
+  "status": "PASS_WITH_SYNTHETIC_VULNERABILITIES",
+  "summary": {
+    "any_invariance_or_rejection_failure": true,
+    "documentation_ambiguities": [
+      "response_changes_without_valid_end",
+      "blank_timing_rows_contribute_features"
+    ],
+    "synthetic_fixture_only_no_patient_data": true,
+    "synthetic_vulnerabilities": [
+      "future_start_populated_class",
+      "future_start_populated_setting",
+      "future_start_populated_response",
+      "future_start_populated_reason",
+      "future_rad_start_populated_location",
+      "future_surgery_day_populated_residual",
+      "future_only_prior_row_partial_masking",
+      "stageinitday_future_value_not_rejected"
+    ]
+  }
+}

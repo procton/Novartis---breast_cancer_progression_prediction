@@ -1,0 +1,165 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "candidate_panel_locked_max_6_rows": [
+    {
+      "description": "K03 unchanged shared three-family ensemble reference",
+      "id": "H5_REF_K03"
+    },
+    {
+      "description": "Component C on F_SHARED_TRANSFER_V2 plus matched extra ECG-derived non-QRS/PR features (e.g., QTcF/QT/RR/heart-rate baseline/latest/change/summaries, fixed list) to control for extra ECG feature count but without QRS/PR",
+      "id": "H5_CTRL_ECG_EXTRA"
+    },
+    {
+      "description": "Component C replaced by same ranker with F_SHARED_TRANSFER_V2 + 6 QRS/PR features; A/B unchanged",
+      "id": "H5_C_QRS_PR"
+    },
+    {
+      "description": "Same as H5_C_QRS_PR but using predeclared fixed variance-matched raw-C normalization N08 style for that registry branch comparison? If chosen, fixed; slightly increases rows; optional only if normalization explicitly predeclared before runs",
+      "id": "H5_C_QRS_PR_N08"
+    },
+    {
+      "description": "Components A and B expanded with same 6 QRS/PR features (using accepted AFT/Cox fixed params), component C unchanged; matched control A/B with extra ECG non-QRS/PR features",
+      "id": "H5_AB_QRS_PR"
+    },
+    {
+      "description": "Negative control: QRS/PR feature values jointly permuted across registry patients within each outer training fold? Use deterministic patient-level permutation in validation only? For fair negative control, fit model on permuted QRS/PR training feature matrix (permutation fit only in outer-training, fixed seed), test on same permutation mapping or independent feature corruption; predeclare exactly. Must not improve consistently.",
+      "id": "H5_CTRL_QRS_PR_PERMUTED"
+    }
+  ],
+  "config_sha256": "c1115d3582020f7c74f61cb33ac10569e98217ccadae2ffaaaf927dd492f0e91",
+  "date": "2026-12-28",
+  "estimated_runtime": "~120\u2013400 seconds CPU-only wall for full 15-fold narrow panel (3 base components reuse + 2-3 new ranker/XGB variants + matched controls + 30-ish stresses), peak RSS ~0.5\u20131.2 GiB, below 2 GiB target; predeclared budget 1800 s. No GPU/new packages.",
+  "estimator_family": {
+    "component_A": "accepted K03 XGBoost survival:AFT fixed params (unchanged if not explicitly varied)",
+    "component_B": "accepted K03 XGBoost survival:Cox fixed params (unchanged if not explicitly varied)",
+    "component_C_matched_control": "same estimator with F_SHARED_TRANSFER_V2 only (exact K03) and a same-count matched extra ECG feature control without QRS/PR (see controls)",
+    "component_C_primary": "accepted M21/M21.1/M23 pairwise linear ranking estimator (uniform full-pair objective, l2=1.0, max_iter=400, fixed preprocessing) with feature matrix F_SHARED_TRANSFER_V2 + versioned QRS/PR block",
+    "ensemble_rule": "exact accepted K03 equal 1/3 average of independently normalized components using same accepted component normalizations (N00 step ECDF for K03-compatible or predeclared N08 variance-matched raw C; choose one normalization family predeclared fixed per comparison, not tuned); trial branch uses exact accepted K03 arithmetic unchanged",
+    "no_new_model_family_search": true
+  },
+  "exact_feature_blocks": {
+    "feature_space_for_specialist": "Registry branch: F_SHARED_TRANSFER_V2 + m24_qrs_pr_clinical_v1 (6 fixed features) for component C variants; components A/B remain compact clinical_baseline+ecog 30 raw features unchanged in all main H5 candidates (isolates registry-only ECG addition; no broad feature expansion).",
+    "new_qrs_pr_block": {
+      "features": [
+        "qrs_baseline_ms: latest valid patient-day median QRSINTERV with ECGDAY <=0 (Day 0 included; negative days prior history)",
+        "qrs_latest_ms: latest valid patient-day median QRSINTERV with ECGDAY <=99",
+        "qrs_change_ms: qrs_latest_ms - qrs_baseline_ms only if both endpoints on distinct valid days (no imputation/extrapolation)",
+        "pr_baseline_ms: latest valid patient-day median PRINTERV with ECGDAY <=0",
+        "pr_latest_ms: latest valid patient-day median PRINTERV with ECGDAY <=99",
+        "pr_change_ms: pr_latest_ms - pr_baseline_ms only if both endpoints on distinct valid days"
+      ],
+      "preprocessing": "fold-local training-only median imputation and missingness handling consistent with accepted clinical_value_focused policy; no validation/test statistics; optional fixed structure only",
+      "source_columns": [
+        "USUBJID",
+        "ECGDAY",
+        "QRSINTERV",
+        "PRINTERV"
+      ],
+      "source_table": "ECG.csv raw registry only",
+      "temporal_rules": [
+        "valid numeric finite values only; Day 99 included; Day 100+ and blank ECGDAY reject loudly consistent with accepted M4/M5 strict validation",
+        "same-day continuous measurements median aggregated (duplicate/conflict deterministic, row-order invariant)",
+        "no counts, day distribution, record presence, missingness indicators, other acquisition proxies",
+        "no masked identity inference"
+      ],
+      "trial_availability": "STRUCTURALLY ABSENT \u2014 never used by trial fallback branch",
+      "version_id": "m24_qrs_pr_clinical_v1"
+    },
+    "shared_reference_blocks": {
+      "component_A": "accepted K03 compact clinical_baseline+ecog XGBoost AFT (unchanged)",
+      "component_B": "accepted K03 compact clinical_baseline+ecog XGBoost Cox (unchanged)",
+      "component_C": "accepted K03 F_SHARED_TRANSFER_V2 pairwise linear ranker (control unchanged)"
+    }
+  },
+  "experiment_fingerprint": "484bb7b07e39eaea925fd92917dc2e43b8878b82d50cdd758e6d9191d3e364d6",
+  "explicit_authorization_requirements": [
+    "Separate Owner authorization for M24 execution (not granted by M23.1).",
+    "Explicit Architect/Owner routing compliance decision for study-specific deterministic routing with unchanged trial fallback BEFORE implementation.",
+    "Separate authorization for any new notebook or deployment after research success; no automatic notebook, submission, confirmation access, full-data refit or promotion.",
+    "If routing is not authorized, no M24 execution; await a compliant shared-model hypothesis."
+  ],
+  "frozen_validation_protocol": {
+    "evaluation_granularity": "All 15 frozen outer folds and per-repeat 2027/2028/2029 means; no single repeat conclusions; paired patient bootstrap B=2000 seed=3201 fixed OOF common weights only if candidates are predeclared.",
+    "no_trial_score_claim": "No trial C-index or official combined score measured or claimed; all results registry-only development evidence.",
+    "partition": "Frozen 974-patient development partition only (M3 frozen folds; 15 outer folds; 3 anti-leakage inner folds if tuning; no confirmation or hidden-test access). Confirmation partition 172 is consumed and included in K04 training; must not reopen.",
+    "primary_local_endpoint": "Registry development clean C-index delta vs K03. Since trial predictions forced identical, official combined-score contribution delta = 0.5 * registry delta. Predeclared primary success threshold: registry clean delta >= +0.006 (equiv combined +0.003 if trial identical), >=10/15 outer folds positive, >=2/3 repeat means positive.",
+    "robustness_scenarios": "All existing 13 frozen robustness + 7 schedule + 6 M12C feature-block + 4 M21 categorical + 6 M22 toxicity + 4 M23.1 predeclared synthetic combos evaluated validation-only with clean-fitted states; plus new QRS/PR specific stresses predeclared: QRS absent, PR absent, QRS+PR absent, QRS/PR Day100 future-row rejection test, QRS/PR missing timing blank-day row fixture. Invariant scenarios not counted independent.",
+    "secondary_endpoints": [
+      "matched-control incremental delta (H5_C_QRS_PR - H5_CTRL_ECG_EXTRA) >= +0.002 with >=9/15 folds positive",
+      "worst frozen robustness registry delta vs K03 >= -0.002; mean frozen >= +0.003",
+      "worst schedule delta >= -0.003; mean schedule >= +0.001",
+      "complete QRS/PR absence stress delta vs K03 >= -0.003 with graceful fallback",
+      "negative control permuted QRS/PR should show no comparable gain (<0.002 over matched control)"
+    ]
+  },
+  "hypothesis_id": "H5_QRS_PR_REGISTRY_SPECIALIST_UNCHANGED_TRIAL_FALLBACK",
+  "if_top_hypothesis_not_authorized": "No alternative M24 hypothesis is currently qualified: ranks 2-5 are either already tested/promising inside M23 or negative/weak. Would require a new independently justified compliant mechanism; do not reopen closed branches or search broadly.",
+  "matched_controls": [
+    "H5_REF_K03 exact unchanged K03 reference.",
+    "H5_CTRL_ECG_EXTRA: same extra contribution count but uses existing shared ECG features (QTcF/QT/QT category/RR/heart rate) rather than QRS/PR; tests whether gain is specific to QRS/PR rather than simply extra ECG capacity.",
+    "H5_AB_QRS_PR matched control H5_AB_ECG_EXTRA: A/B expanded with extra non-QRS/PR ECG features only.",
+    "H5_CTRL_QRS_PR_PERMUTED: deterministic within-outer-training patient-level permutation of QRS/PR feature rows at fit stage (and similarly applied to validation features by fixed permutation map? Requires exact predeclaration; simplest: fit on QRS/PR values randomly permuted across training patients, evaluate on unpermuted validation; if signal genuinely QRS/PR, permuted model loses gain).",
+    "Trial fallback parity control: synthetic fixture with trial rows and missing QRS/PR must route to exact K03/K04.1a pipeline and produce max abs diff 0.0 vs reference."
+  ],
+  "milestone": "M24-proposed",
+  "no_execution_in_M23_1": true,
+  "qualification_criteria": {
+    "if_thresholds_not_met": "Stop; negative result; do not search extra QRS/PR features, weights, hyperparameters, normalization, or substitute other modalities.",
+    "no_automatic_promotion": true,
+    "pass_all_required": [
+      "Routing compliance approval present before execution and recorded in protocol config.",
+      "Exact trial fallback parity on synthetic fixtures: max abs prediction diff 0.0 vs accepted K03/K04.1a architecture.",
+      "Primary registry clean delta vs K03 >= +0.006 on frozen 15-fold primary; >=10/15 folds positive; >=2/3 repeat means positive.",
+      "Matched control incremental clean delta QRS/PR minus ECG-extra >= +0.002; >=9/15 positive folds; matches permutation control no gain.",
+      "Worst frozen robustness delta vs K03 >= -0.002 and mean frozen >= +0.003; worst schedule >= -0.003 and mean schedule >= +0.001.",
+      "Complete QRS/PR absence delta >= -0.003; no catastrophic fallback regression; all synthetic temporal/boundary tests pass.",
+      "All patient-level artifacts private/ignored; reports aggregate-only; deterministic reproducible run; CPU-only runtime/memory within targets."
+    ]
+  },
+  "required_implementation_work": [
+    "New versioned QRS/PR clinical feature block `m24_qrs_pr_clinical_v1` in a separately versioned module (do not alter historical M4/M5 features or notebooks).",
+    "Extend extraction/loading to raw ECG columns QRSINTERV/PRINTERV with strict Day <=99/blank rejection and temporal tests.",
+    "New versioned M24 feature sources and component C ranker wrapper using accepted objective; matched ECG-extra control and permuted negative control definitions frozen in new config.",
+    "Trial-fallback routing adapter only after explicit routing compliance approval; acceptance parity tests vs accepted K03 local pipeline on synthetic trial fixtures (no notebook changes in research unless separately authorized).",
+    "Frozen 15-fold runner with resumable private ignored checkpoints, aggregate-only reports, deterministic regeneration, protected-evidence checks and exhaustive temporal/adversarial tests.",
+    "New configs/m24_proposed... locked with hashes before execution; ADR and documentation updates only after Architect review."
+  ],
+  "required_negative_controls": [
+    "H5_REF_K03 unchanged reference",
+    "H5_CTRL_ECG_EXTRA same extra ECG capacity without QRS/PR",
+    "permuted QRS/PR negative control fit on scrambled training feature rows",
+    "trial-row routing fallback exact K03 prediction identity max abs diff 0.0",
+    "STUDYTYPE excluded from predictor matrices and feature columns explicitly regression-tested",
+    "boundary fixtures: Day 99 accepted, Day 100+ rejected, blank day rejected, blank QRS/PR measurement ignored, same-day median duplicate, row-order random shuffle invariant, arbitrary ID relabel invariant, mixed missing modalities preserve patients",
+    "no inference of masked code identities/acquisition counts"
+  ],
+  "requires_separate_owner_and_architect_authorization": true,
+  "routing_precondition": {
+    "description": "Before any implementation or execution, Owner and Architect must explicitly authorize deterministic STUDYTYPE routing for the registry-only specialist with exact unchanged trial fallback, or document a compliant alternative. If not approved, stop without coding or executing M24.",
+    "mandatory_gate": "ROUTING_COMPLIANCE_APPROVAL",
+    "official_documentation_status": "Available repository documentation does not explicitly settle study-specific routing permission; project governance defines STUDYTYPE as routing/diagnostic metadata; direct predictive use prohibited. Routing is mathematically compatible, not automatically permitted.",
+    "prohibited": [
+      "direct STUDYTYPE as predictive feature",
+      "trial-specific supervised fitting without trial labels",
+      "changes to trial fallback model",
+      "hidden/confirmation access",
+      "leaderboard probing/tuning",
+      "full-data refit without separate authorization"
+    ],
+    "unchanged_trial_fallback_requirement": "Trial branch predictions must be byte-identical to accepted K03/K04.1a architecture for any authorized K04.1a-equivalent input; local parity max abs diff 0.0 required on representative/synthetic trial fixtures and malformed/missing-modality smoke fixtures."
+  },
+  "schema_version": "m24-proposed-domain-specialization-protocol-v1",
+  "scientific_hypothesis": "Registry raw ECG contains documented QRS interval and PR interval clinical measurements; trial structurally lacks these. A versioned registry-only specialist can improve within-registry ranking (and therefore 0.5*\u0394registry combined score if trial predictions are unchanged) without degrading trial branch. This tests whether registry-only clinical information was unnecessarily suppressed by shared-transfer acquisition constraints.",
+  "short_name": "H5 registry-only QRS/PR specialist with unchanged trial fallback",
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "stop_conditions": [
+    "Routing compliance approval absent/declined -> STOP M24 before implementation/execution.",
+    "Trial fallback parity fails -> STOP, no execution beyond parity test, candidate invalid.",
+    "Primary clean delta < +0.006 or <10/15 positive folds or <2/3 positive repeats -> STOP negative; no extra search.",
+    "Matched control incremental fails (< +0.002 or permutation control similar gain) -> STOP; signal not specific to QRS/PR.",
+    "Worst frozen robustness < -0.002 or mean frozen < +0.003 or worst schedule < -0.003 or mean schedule < +0.001 -> STOP negative.",
+    "Complete QRS/PR absence delta < -0.003 or catastrophic fallback -> STOP; routing fallback unsafe.",
+    "Any leakage/confirmation access/trial-label access/full-data refit without authorization -> STOP invalid and escalate.",
+    "Runtime budget exceeded (3600 s) or peak RSS > 10 GiB or any GPU/CUDA/new dependency -> STOP and escalate."
+  ]
+}

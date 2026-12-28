@@ -1,0 +1,643 @@
+{
+  "accepted_previous_status": "M23_NORMALIZATION_AND_INTEGRATION_PROMISING",
+  "config_version": "1",
+  "date": "2026-12-28",
+  "decision_status_vocabulary": {
+    "evidence_statuses": [
+      "PASS",
+      "PASS_WITH_FINDINGS",
+      "UNSUPPORTED_OR_UNIDENTIFIED",
+      "FAIL",
+      "NOT_EVALUATED"
+    ],
+    "principal": [
+      "M23_1_DISTINCT_TRANSFER_HYPOTHESIS_IDENTIFIED",
+      "M23_1_TEMPORAL_CORRECTION_REQUIRED",
+      "M23_1_AUDIT_COMPLETE_NO_DISTINCT_HYPOTHESIS",
+      "M23_1_BLOCKED"
+    ]
+  },
+  "expected_deliverables": [
+    "configs/m23_1_integrity_domain_audit.json",
+    "reports/m23_1_reference_audit.json",
+    "reports/m23_1_leaderboard_algebra.json",
+    "reports/m23_1_empirical_sampling_sensitivity.json",
+    "reports/m23_1_synthetic_survival_simulation.json",
+    "reports/m23_1_selection_optimism.json",
+    "reports/m23_1_leaderboard_plausibility.md",
+    "reports/m23_1_temporal_integrity_registry.json",
+    "reports/m23_1_temporal_integrity_audit.md",
+    "reports/m23_1_adversarial_integrity_tests.json",
+    "reports/m23_1_defensive_correction_assessment.json",
+    "reports/m23_1_domain_shift_registry.json",
+    "reports/m23_1_modality_transfer_assessment.csv",
+    "reports/m23_1_observation_process_audit.md",
+    "reports/m23_1_historical_selection_audit.json",
+    "reports/m23_1_rejected_hypothesis_reassessment.csv",
+    "reports/m23_1_transfer_opportunity_assessment.md",
+    "reports/m23_1_architecture_shift_sensitivity.json",
+    "reports/m23_1_pair_margin_stability.json",
+    "reports/m23_1_metric_domain_analysis.json",
+    "reports/m23_1_domain_specialization_feasibility.md",
+    "reports/m24_proposed_domain_specialization_protocol.json",
+    "reports/m23_1_runtime_resources.json",
+    "reports/m23_1_protected_evidence_audit.json",
+    "reports/M23_1_leaderboard_temporal_domain_audit.md"
+  ],
+  "implementation_version": "m23-1-integrity-domain-audit-v1",
+  "master_seed": 20261228,
+  "milestone": "M23.1",
+  "reference_contract": {
+    "expected_pair_margin": {
+      "V4_N08_vs_K03_net_equivalent_pairs_approx": 425.0,
+      "low_AB_margin_V4_N08_vs_K03_net_approx": 331.5,
+      "low_AB_margin_lt_0_10_pair_instances": 35111,
+      "total_comparable_pairs_15fold": 183536
+    },
+    "expected_references": {
+      "K03_V0_N00": 0.6499275292421289,
+      "V0_N07": 0.6512145457912127,
+      "V0_N08": 0.6512091611449796,
+      "V1_N08": 0.651930000882775,
+      "V4_N07": 0.6524739556571552,
+      "V4_N08": 0.6522793713904805,
+      "V5_N08": 0.652003182073047
+    },
+    "m22_1_corrected_reports_sha256": {
+      "reports/M22_1_documentation_comparator_erratum.md": "654a7c4c4a35af7b508263e1f5f784b64d8612747941d25233945edd5847f882",
+      "reports/m22_1_comparator_integrity.json": "29ff1f2259013145b6eaac371ee65ceee65634332eba3c0e444f5979a3db0cde",
+      "reports/m22_1_documentation_sensitivity.json": "3171f677a2a14f6f68b80e313f7b276ce7c02a7b7837fb3769c6d803158a92c6",
+      "reports/m22_1_scientific_payload_comparison.json": "aacbaec1bfc2987519d762d8cce62b567951367ec674036f9e4f655ca257d7ac"
+    },
+    "m23_ab_margin_report_path": "reports/m23_ab_margin_decomposition.json",
+    "m23_ab_margin_report_sha256": "082292334c72fe311b138e3aa4cf3677b229582b425d9872f934bc9001a4f44f",
+    "m23_candidate_comparison_path": "reports/m23_candidate_comparison.csv",
+    "m23_candidate_comparison_sha256": "29bf8c6700311ab72d7c5c465d8e24432ec66aefa2053f418cf51544f2d8593e",
+    "m23_checkpoint_root": "artifacts/m23/m23-bd93c7ed3d7d9e3b",
+    "m23_config_path": "configs/m23_score_normalization_integration.json",
+    "m23_config_sha256": "8e22ad3c095460a2df9a7bfcb311987ddbe81a38aa1d828b939802cde6a8f0eb",
+    "m23_decision_report_path": "reports/m23_decision_assessment.json",
+    "m23_decision_report_sha256": "672856eccbb58f2922c066c9706d1ebb6e6184b5f8e610fb6fcc915694a1029f",
+    "m23_experiment_fingerprint": "bd93c7ed3d7d9e3b21be35b6c14247ac2207a546d04f3e41435d797516d97a16",
+    "m23_reference_report_path": "reports/m23_reference_reconstruction.json",
+    "m23_reference_report_sha256": "374a24ef582b7d4d4dfafcfeddc7b8beaf2c581cd6af6dd664a3ee8787c0f97a",
+    "m23_robustness_report_path": "reports/m23_robustness_results.json",
+    "m23_robustness_report_sha256": "b5b3a88976e6f37fba982acca53c5e9ca4794481081d3c6808e2ba70e081ca51",
+    "m23_runtime_report_hashes_sha256": {
+      "configs/m23_score_normalization_integration.json": "8e22ad3c095460a2df9a7bfcb311987ddbe81a38aa1d828b939802cde6a8f0eb",
+      "reports/M23_score_normalization_and_integration.md": "a0ee820b8f69eb213402ff4bc4bf2ae6d5bae55e2ee20b5507f5b8b974e033c4",
+      "reports/m23_ab_margin_decomposition.json": "082292334c72fe311b138e3aa4cf3677b229582b425d9872f934bc9001a4f44f",
+      "reports/m23_candidate_comparison.csv": "29bf8c6700311ab72d7c5c465d8e24432ec66aefa2053f418cf51544f2d8593e",
+      "reports/m23_complementarity.json": "3fa608ea446c08008808473ebf13786d672c60914c17e1580d463659911c32c9",
+      "reports/m23_component_influence.json": "7f3d88c123e46c67711a30f0f85a6799440caf222362556938a396e47e64dd41",
+      "reports/m23_config_freeze.json": "ab3086192f4af75308b72b3999114b5e7b41dcad2571e82e498f7977418b7516",
+      "reports/m23_crossfit_integrity.json": "2010e0edeea1ebee5caa4e4fe4b907c3168fe8b820fb52d866e0244b79f00353",
+      "reports/m23_decision_assessment.json": "672856eccbb58f2922c066c9706d1ebb6e6184b5f8e610fb6fcc915694a1029f",
+      "reports/m23_factorial_interactions.json": "a3b9cecbbc6a4693138c1292934d8d36dd50f5c7dd38379a84478f6d661e5d88",
+      "reports/m23_matched_comparisons.json": "3bff2f7f6272ba70545ec50515bfcbf6c48a48a5923dde55d9fb3805950487fb",
+      "reports/m23_mathematical_verification.json": "f74771951abc97895d66d0d1136e1e3cffb15a22467c050a108fb5ccd7f7d502",
+      "reports/m23_normalization_specification.json": "8babcc1e843e008b1ca0c17d07e6f3bd4a8f5ce59290edebb54e9fca6614ba41",
+      "reports/m23_pair_tie_diagnostics.json": "e29351691260e5480fbbae1460199e16bac1e437b086ac4225f1cfe373a28eae",
+      "reports/m23_paired_comparisons.json": "997d81ed3c5fdf23c9850536578130d56b35ee6f83a5c32f733e945cfdacdac4",
+      "reports/m23_protected_evidence_audit.json": "577b424aac4d12c59d7585de081567631dacb8b19757148b2c1a5d2bb17162e0",
+      "reports/m23_reference_distribution_mismatch.json": "520c7cd23c53b95d4837c811c950424c6aa093a01237e3538075b74c6a573bd9",
+      "reports/m23_reference_reconstruction.json": "374a24ef582b7d4d4dfafcfeddc7b8beaf2c581cd6af6dd664a3ee8787c0f97a",
+      "reports/m23_robustness_results.json": "b5b3a88976e6f37fba982acca53c5e9ca4794481081d3c6808e2ba70e081ca51",
+      "reports/m23_schedule_results.json": "6ae62b53f449e3f7e8403c3ecdd30c8041f72c46d4bf80f3b57f572d75c9064d",
+      "reports/m23_score_distribution_audit.json": "a45f3a10b0f955525721005036c4660ec6708fe97c76372bfc6e95b26f4e992e",
+      "reports/m23_score_geometry_diagnostics.json": "e9375ecdf76d6ee63c8837472f8dcbbaa773bea375ad8cbbf77e18db5fdd1239",
+      "reports/m23_targeted_pair_results.json": "752bbf16a21e5c56b69efd9564519206b290b9f05a5177c6b033f0e0561f6d1f",
+      "reports/m23_toxicity_sensitivity.json": "4ede4e84609cc45a196878fc04e1c00b376374fd84a04d676e627afd76604bca",
+      "reports/m23a_normalization_cv_results.json": "7797faa48f63b9c346e60ab4447c04af2867a2a35e37a41114cc7ad43ca89dea",
+      "reports/m23b_component_integration_results.json": "06e46025a80bb9041002e946a6e33b1681b72051dfb659bd7c0d56bd754a8622"
+    },
+    "m23_runtime_report_path": "reports/m23_runtime_resources.json",
+    "m23_runtime_report_sha256": "b78574e32e1ed87c02780d0b33bf3f953e504f56b447ef5083fbffe5533ebd0a",
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "reference_configurations": [
+      "V0_N00",
+      "V0_N07",
+      "V0_N08",
+      "V1_N08",
+      "V4_N07",
+      "V4_N08",
+      "V5_N08"
+    ],
+    "stage_f_configurations": [
+      "V0_N00",
+      "V0_N08",
+      "V1_N08",
+      "V4_N07",
+      "V4_N08",
+      "V5_N08"
+    ]
+  },
+  "reporting_contract": {
+    "aggregate_only": true,
+    "all_technical_documentation_english": true,
+    "deterministic_report_regeneration_required": true,
+    "every_report_records_config_sha_and_fingerprint": true,
+    "no_patient_identifiers": true,
+    "no_patient_level_arrays": true
+  },
+  "resource_policy": {
+    "cpu_only": true,
+    "deterministic_seeds": true,
+    "hard_peak_rss_gib": 10.0,
+    "initial_wall_budget_seconds": 3600,
+    "measure_runtime_and_memory": true,
+    "preferred_peak_rss_gib": 2.0,
+    "private_artifacts_root": "artifacts/m23_1",
+    "resumable_checkpoints": true,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "schema_version": "m23-1-integrity-domain-audit-config-v1",
+  "scope_and_constraints": {
+    "all_15_folds_used": true,
+    "all_committed_reports_aggregate_only": true,
+    "allowed_packages_only_stdlib_numpy_pandas_scipy_xgboost": true,
+    "confirmation_partition_excluded": true,
+    "cpu_only": true,
+    "development_censored": 459,
+    "development_events": 515,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "development_partition_patients": 974,
+    "gpu_or_cuda": false,
+    "kaggle_install_dependencies": [],
+    "no_candidate_promotion": true,
+    "no_changes_to_historical_evidence": true,
+    "no_duplicate_or_invariant_stresses_counted_as_independent": true,
+    "no_external_communications_or_public_forum_posting": true,
+    "no_external_dataset_or_model_acquisition": true,
+    "no_full_data_refitting": true,
+    "no_hidden_outcome_reconstruction_or_leaderboard_exploitation": true,
+    "no_hidden_test_access": true,
+    "no_historical_confirmation_access_or_rescoring": true,
+    "no_hyperparameter_search": true,
+    "no_identifiers_row_position_file_order_serialization_or_future_information_as_predictive_features": true,
+    "no_kaggle_api_submission_or_leaderboard_probing": true,
+    "no_kaggle_notebook_generation_or_execution": true,
+    "no_masked_clinical_code_identity_inference": true,
+    "no_new_predictive_survival_model_training": true,
+    "no_new_third_party_dependencies": true,
+    "no_patient_or_study_reidentification": true,
+    "no_raw_csv_modification": true,
+    "no_reopening_m9_4b_confirmation_partition": true,
+    "no_runtime_installation_or_package_replacement": true,
+    "no_single_repeat_scientific_conclusion": true,
+    "patient_level_artifacts_private_ignored_only": true,
+    "preserve_hash_locked_readme_architecture_validation": true,
+    "preserve_kaggle_native_runtime_first_policy": true,
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "repeated_outer_folds_total": 15,
+    "torch_or_tensorflow": false
+  },
+  "stage_b_metric_and_simulation": {
+    "algebra": {
+      "combined_scores": [
+        0.68,
+        0.7,
+        0.72,
+        0.73,
+        0.74,
+        0.76,
+        0.78,
+        0.8,
+        0.82
+      ],
+      "note": "trial implied by C_trial=2*C_combined-C_registry; feasibility means algebraically in [0,1], not empirical proof",
+      "plausible_bounds": [
+        0.0,
+        1.0
+      ],
+      "published_rounding_half_width": 0.005,
+      "registry_scores": [
+        0.6,
+        0.62,
+        0.64,
+        0.66,
+        0.68,
+        0.7,
+        0.72,
+        0.74,
+        0.76
+      ]
+    },
+    "empirical_sampling": {
+      "bootstrap_thresholds": [
+        0.65,
+        0.7,
+        0.72,
+        0.74,
+        0.76,
+        0.78,
+        0.8
+      ],
+      "fold_dependence_reporting": "per-fold and per-repeat means/sd; between-fold vs within-fold variance components",
+      "fold_selection": "one uniformly sampled frozen outer fold per replicate; deterministic fold assignment via seeded RNG, no cross-fold score pooling",
+      "invalid_replicate_policy": "skip replicate only if comparable-pair denominator zero; report invalid count; never fabricate score",
+      "models": [
+        "V0_N00",
+        "V4_N08"
+      ],
+      "monte_carlo_uncertainty": "mean SE=sd/sqrt(valid); exceedance-frequency binomial SE sqrt(p(1-p)/valid); zero-exceedance report exact one-sided 95% upper bound 1-0.05^(1/valid)",
+      "n_replicates": 5000,
+      "sampling_modes": [
+        "without_replacement",
+        "bootstrap_with_replacement"
+      ],
+      "sizes": [
+        60,
+        90,
+        121,
+        150,
+        180
+      ],
+      "stratification_definition": "accepted M3 cell = event status x five frozen observed-time bins; within-fold proportional allocation by largest remainder with at least one per non-empty cell; within-cell sampling without/with replacement",
+      "stratifications": [
+        "stratified_event_time_bin",
+        "unstratified"
+      ]
+    },
+    "official_metric_description": "0.5*registry_C_index + 0.5*trial_C_index; within-study Harrell concordance with lifelines.utils.concordance_index(PROGRESSDAY,-prediction,PROGRESS); public 35% private 65%",
+    "selection_optimism": {
+      "candidate_counts": [
+        1,
+        3,
+        10,
+        30,
+        100
+      ],
+      "monte_carlo_uncertainty": "mean SE and zero-exceedance one-sided 95% upper bound",
+      "n_independent_evaluation": 200,
+      "n_public_like": 200,
+      "n_replicates_per_correlation": 2000,
+      "no_leaderboard_probing_or_strategy_recommendation": true,
+      "outcome_model": "shared latent theta~N(0,1); binary outcome Y~Bernoulli(sigmoid(signal*theta)), signal=1.0; candidate predictions P_k=signal*theta+sqrt(signal^2*(1-rho)/rho)*E_k with independent E_k~N(0,1); realised off-diagonal correlation reported",
+      "prediction_correlations": [
+        0.7,
+        0.9,
+        0.97,
+        0.99
+      ],
+      "score": "AUC-equivalent binary concordance/C-index within each sample; independent evaluation patients newly generated and independent of public sample",
+      "thresholds": [
+        0.7,
+        0.74,
+        0.78,
+        0.8,
+        0.82
+      ]
+    },
+    "synthetic_survival": {
+      "batch_size_for_pairwise_cindex": 10,
+      "censoring_fractions": [
+        0.2,
+        0.4,
+        0.6
+      ],
+      "censoring_mechanisms": [
+        "independent_random_exponential",
+        "administrative_fixed_horizon"
+      ],
+      "event_model": "proportional hazards exponential: T_event ~ Exp(lambda0*exp(beta*Z)), lambda0=1",
+      "focused_high_resolution": {
+        "censoring_fractions": [
+          0.2,
+          0.4,
+          0.6
+        ],
+        "mechanisms": [
+          "independent_random_exponential"
+        ],
+        "replicates_per_cell": 2000,
+        "sample_sizes": [
+          121,
+          250
+        ],
+        "targets": [
+          0.78,
+          0.82
+        ]
+      },
+      "informative_censoring_sensitivity": {
+        "censor_hazard_multipliers": [
+          0.5,
+          2.0
+        ],
+        "definition": "censor hazard gamma(Z)=gamma0*exp(phi*Z) with phi=log(multiplier); marginal censoring fraction calibrated to target; descriptive bounded sensitivity only",
+        "replicates_per_cell": 500,
+        "sample_sizes": [
+          90,
+          121
+        ],
+        "target_censoring_fraction": 0.4,
+        "targets": [
+          0.74,
+          0.82
+        ]
+      },
+      "latent_prognostic_distribution": "Z ~ N(0,1)",
+      "ph_coefficient_report_targets": [
+        0.7,
+        0.78,
+        0.82,
+        0.9
+      ],
+      "population_discrimination_definition": "uncensored PH population C-index = E[logistic(beta*|D|)] for D=Z_i-Z_j ~ N(0,2), calibrated by numerical integration; separate from finite-sample Harrell C under censoring",
+      "primary_replicates_per_cell": 200,
+      "reference_validation_sample_pairs": 500000,
+      "reference_validation_seed_offset": 1000003,
+      "sample_sizes": {
+        "registry": [
+          120,
+          180,
+          250
+        ],
+        "trial": [
+          60,
+          90,
+          121,
+          150
+        ]
+      },
+      "target_population_discrimination": [
+        0.6,
+        0.65,
+        0.7,
+        0.74,
+        0.78,
+        0.82,
+        0.86,
+        0.9
+      ],
+      "thresholds_for_exceedance": [
+        0.6,
+        0.66,
+        0.7,
+        0.74,
+        0.78,
+        0.8,
+        0.82,
+        0.84,
+        0.86,
+        0.9
+      ]
+    },
+    "thresholds_for_exceedance": [
+      0.6,
+      0.65,
+      0.7,
+      0.72,
+      0.74,
+      0.76,
+      0.78,
+      0.8,
+      0.82
+    ]
+  },
+  "stage_c_temporal": {
+    "actual_dev_blank_start_counts_expected": {
+      "prior_med_blank_start_rows": 18,
+      "prior_rad_blank_start_rows": 20,
+      "prior_sur_blank_day_rows": 5
+    },
+    "classifications": [
+      "TEMPORALLY_VERIFIED",
+      "DOCUMENTED_OBSERVATION_WINDOW",
+      "TEMPORALLY_AMBIGUOUS",
+      "DOCUMENTATION_PROCESS_DEPENDENT",
+      "REQUIRES_DEFENSIVE_VALIDATION",
+      "PROHIBITED_FUTURE_INFORMATION",
+      "NOT_APPLICABLE"
+    ],
+    "feature_paths": [
+      "K03/K04 compact clinical_baseline+ecog",
+      "K03/K04/M21.1/M23 component C F_SHARED_TRANSFER_V2",
+      "M22/M23 B2_BURDEN toxicity burden",
+      "M21.1 C0/C7/C8 and M23 component C0/C7/C8",
+      "K01/K02/K03/K04.1a generated notebook source parity via accepted provenance/report"
+    ],
+    "synthetic_fixtures": {
+      "include_blank_dates_with_fields": true,
+      "include_conflicting_duplicates": true,
+      "include_day100_records": true,
+      "include_day99_records": true,
+      "include_future_response": true,
+      "include_future_start_populated_class": true,
+      "include_missing_days": true,
+      "include_mixed_missing_modalities": true,
+      "include_relabeled_ids": true,
+      "include_reordered_rows": true,
+      "include_valid_early_masked_end": true
+    },
+    "synthetic_seed": 20261228,
+    "tables_audited": [
+      "main train.csv",
+      "ECOG.csv",
+      "VS.csv",
+      "ECG.csv",
+      "QS1.csv",
+      "QS2.csv",
+      "PriorMED.csv",
+      "PriorRAD.csv",
+      "PriorSUR.csv"
+    ]
+  },
+  "stage_d_domain": {
+    "modalities": [
+      "clinical_baseline",
+      "ecog",
+      "weight_and_vitals",
+      "ecg",
+      "quality_of_life",
+      "prior_therapy_history",
+      "early_severe_toxicity_ctc",
+      "serious_adverse_events",
+      "treatment_management_and_concomitant_history"
+    ],
+    "required_fields": [
+      "modality",
+      "clinical_meaning",
+      "registry_observation_process",
+      "trial_observation_process",
+      "expected_shift_direction_or_uncertainty",
+      "prohibited_or_restricted_use",
+      "transfer_classification",
+      "temporal_status",
+      "evidence",
+      "recommendation"
+    ],
+    "transfer_classes": [
+      "SHARED_CLINICAL_CORE",
+      "SHARED_BUT_DISTRIBUTION_SHIFTED",
+      "PROTOCOL_DEPENDENT_CLINICAL_INFORMATION",
+      "REGISTRY_DOCUMENTATION_DEPENDENT",
+      "TRIAL_SPECIFIC_HYPOTHESIS_UNVERIFIED",
+      "TEMPORALLY_UNCERTAIN",
+      "PROHIBITED_TECHNICAL_ARTIFACT"
+    ]
+  },
+  "stage_e_historical": {
+    "aggregate_reports_only": true,
+    "families_required": [
+      "M5",
+      "M6",
+      "M7",
+      "M8A",
+      "M8B",
+      "M8C",
+      "M9",
+      "M12B",
+      "M12C",
+      "M13",
+      "M14B",
+      "M15",
+      "M16",
+      "M16.1",
+      "M16.2",
+      "M18",
+      "M19",
+      "M19R",
+      "M20",
+      "M21",
+      "M21.1",
+      "M21.2",
+      "M22",
+      "M22.1",
+      "M23"
+    ],
+    "no_retraining_historical_candidates": true,
+    "reassessment_classes": [
+      "REJECTED_FOR_REGISTRY_AND_TRANSFER_EVIDENCE",
+      "REJECTED_FOR_REGISTRY_ONLY",
+      "TRANSFER_HYPOTHESIS_UNRESOLVED",
+      "TECHNICALLY_OR_SCIENTIFICALLY_INVALID",
+      "REDUNDANT_WITH_ACCEPTED_RESEARCH",
+      "POTENTIALLY_DISTINCT_FUTURE_HYPOTHESIS"
+    ]
+  },
+  "stage_f_architecture_shift": {
+    "configurations": [
+      "V0_N00",
+      "V0_N08",
+      "V1_N08",
+      "V4_N07",
+      "V4_N08",
+      "V5_N08"
+    ],
+    "groups": {
+      "all_36": 36,
+      "frozen_robustness_13": 13,
+      "m12c_feature_block_6": 6,
+      "m21_representation_4": 4,
+      "schedule_7": 7,
+      "toxicity_specific_6": 6
+    },
+    "no_retrospective_threshold_change": true,
+    "pair_margin_bins": [
+      [
+        0.0,
+        0.025,
+        "[0,0.025)"
+      ],
+      [
+        0.025,
+        0.05,
+        "[0.025,0.05)"
+      ],
+      [
+        0.05,
+        0.1,
+        "[0.05,0.10)"
+      ],
+      [
+        0.1,
+        0.2,
+        "[0.10,0.20)"
+      ],
+      [
+        0.2,
+        1.0,
+        "[0.20,1.00]"
+      ]
+    ],
+    "pair_margin_primary_low_region_max": 0.1,
+    "predeclared_component_composed_synthetic_combinations": [
+      {
+        "A_B_scenario": "K01_S_ECOG_DROPOUT",
+        "C_scenario": "S05e_prior_history_absent",
+        "id": "COMBO_ECOG_DROPOUT_PRIOR_ABSENT",
+        "interpretation": "component-composed partial-modality perturbation; A/B use clean-fitted predictions under ECOG dropout, C uses clean-fitted predictions under prior-history absence; not a coherent raw-data scenario"
+      },
+      {
+        "A_B_scenario": "K01_S_ECOG_BASELINE_ONLY",
+        "C_scenario": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "id": "COMBO_ECOG_BASELINE_ONLY_PRIOR_UNAVAILABLE",
+        "interpretation": "component-composed partial-modality perturbation; descriptive only"
+      },
+      {
+        "A_B_scenario": "K01_S_ECOG_DROPOUT",
+        "C_scenario": "S05d_longitudinal_absent",
+        "id": "COMBO_ECOG_DROPOUT_LONGITUDINAL_ABSENT",
+        "interpretation": "component-composed partial-modality perturbation; descriptive only"
+      },
+      {
+        "A_B_scenario": "S05d_longitudinal_absent",
+        "C_scenario": "S05e_prior_history_absent",
+        "id": "COMBO_LONGITUDINAL_ABSENT_PRIOR_ABSENT",
+        "interpretation": "component-composed partial-modality perturbation; descriptive only"
+      }
+    ]
+  },
+  "stage_g_metric_domain": {
+    "metric_tests": {
+      "monotone_transforms": [
+        "exp",
+        "affine_positive",
+        "cube",
+        "rank_power"
+      ],
+      "n_patients": 80,
+      "n_resamples": 200,
+      "seed": 20261228,
+      "studies": [
+        2
+      ]
+    },
+    "no_production_routing_implementation": true,
+    "prospective_architectures": [
+      "A_SHARED_CLINICAL_REFERENCE_BOTH_STUDIES",
+      "B_REGISTRY_SPECIALIST_UNCHANGED_TRIAL_FALLBACK",
+      "C_TRIAL_ORIENTED_REDUCED_CLINICAL_REPRESENTATION",
+      "D_ROBUST_FALLBACK_WHEN_MODALITIES_ABSENT"
+    ],
+    "routing_compliance_status": "NOT_AUTHORIZED_IN_M23_1",
+    "studytpe_roles": {
+      "deterministic_routing_variable": "ARITHMETICALLY_COMPATIBLE_BUT_REQUIRES_SEPARATE_ARCHITECT_OWNER_COMPLIANCE_APPROVAL",
+      "direct_predictive_feature": "PROHIBITED_NO_TRIAL_LABELS_CONSTANT_IN_TRAINING",
+      "evaluation_grouping_variable": "DOCUMENTED_OFFICIAL_SCORING_GROUP"
+    }
+  },
+  "stage_h_m24": {
+    "max_ranked_hypotheses": 5,
+    "must_remain_proposed": true,
+    "no_automatic_execution": true,
+    "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED"
+  },
+  "starting_checkpoint": "7b0ae82c69712d1b7cfcd008cb157b996186e8df",
+  "title": "Leaderboard Plausibility, Temporal Integrity and Domain-Shift Audit"
+}

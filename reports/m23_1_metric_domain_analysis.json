@@ -1,0 +1,236 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "compliance_conclusion": "Independent within-study prediction is mathematically compatible with official metric, but routing permission is not explicitly settled by available documentation and remains under project governance. M23.1 does not implement routing or authorize trial-specific supervised training. Only separately approved M24 H5 protocol should consider registry-only QRS/PR specialist with exact unchanged trial fallback.",
+  "config_sha256": "c1115d3582020f7c74f61cb33ac10569e98217ccadae2ffaaaf927dd492f0e91",
+  "date": "2026-12-28",
+  "experiment_fingerprint": "484bb7b07e39eaea925fd92917dc2e43b8878b82d50cdd758e6d9191d3e364d6",
+  "milestone": "M23.1",
+  "schema_version": "m23-1-metric-domain-analysis-v1",
+  "scope": {
+    "metric_mathematics": {
+      "common_cross_study_risk_calibration_required": false,
+      "independent_within_study_rank": true,
+      "interpretation": "Official metric decomposes into two independent within-study concordance terms. Any strictly increasing monotone transformation applied separately within each study leaves both C-indices and combined score unchanged. There is no cross-study patient comparison, no requirement that scores be on same absolute scale or calibrated probabilities across studies. This does not by itself establish governance permission for data-driven study-specific routing.",
+      "no_cross_study_comparisons_required": 4532,
+      "official_formula": "Score = 0.5*C_registry + 0.5*C_trial",
+      "strictly_increasing_study_specific_transform_invariance": true,
+      "within_study_cindex": "lifelines.utils.concordance_index(PROGRESSDAY, -prediction, PROGRESS) computed separately per STUDYTYPE"
+    },
+    "metric_verification": {
+      "all_checks_passed": true,
+      "checks": {
+        "edge_case_lifelines_oracle_project_agree": true,
+        "event_censor_equal_time_included": true,
+        "event_event_equal_time_excluded": true,
+        "no_common_cross_study_calibration_required": true,
+        "official_metric_is_equal_average_of_two_within_study_cindices": true,
+        "pooled_metric_differs_from_official_equal_average": true,
+        "project_pair_count_matches_oracle": true,
+        "randomized_lifelines_oracle_project_agree_1e-14": true,
+        "risk_tie_half_weight": true,
+        "strictly_increasing_study_specific_transformation_invariance": true,
+        "within_study_monotone_transform_invariance": true
+      },
+      "details": {
+        "edge_case": {
+          "event_censor_equal_time_included": true,
+          "event_event_equal_time_excluded": true,
+          "lifelines_c_index": 0.5277777777777778,
+          "oracle_c_index": 0.5277777777777778,
+          "oracle_event_censor_pairs": 9,
+          "oracle_event_event_pairs": 9,
+          "oracle_pairs": 18,
+          "oracle_tied_pairs": 1,
+          "project_fold_c_index": 0.5277777777777778,
+          "risk_ties_half_weight": true
+        },
+        "edge_case_pair_counts": {
+          "pair_count_by_oracle": 18,
+          "pair_count_by_project_metric": 18
+        },
+        "randomized_checks": [
+          {
+            "lifelines": 0.539543057996485,
+            "max_abs_diff": 0.0,
+            "oracle": 0.539543057996485,
+            "pairs": 1707,
+            "project": 0.539543057996485,
+            "seed": 0
+          },
+          {
+            "lifelines": 0.5052410901467506,
+            "max_abs_diff": 0.0,
+            "oracle": 0.5052410901467506,
+            "pairs": 1431,
+            "project": 0.5052410901467506,
+            "seed": 1
+          },
+          {
+            "lifelines": 0.4547169811320755,
+            "max_abs_diff": 0.0,
+            "oracle": 0.4547169811320755,
+            "pairs": 1060,
+            "project": 0.4547169811320755,
+            "seed": 2
+          },
+          {
+            "lifelines": 0.6161137440758294,
+            "max_abs_diff": 0.0,
+            "oracle": 0.6161137440758294,
+            "pairs": 1055,
+            "project": 0.6161137440758294,
+            "seed": 3
+          },
+          {
+            "lifelines": 0.5144586415601883,
+            "max_abs_diff": 0.0,
+            "oracle": 0.5144586415601883,
+            "pairs": 1487,
+            "project": 0.5144586415601883,
+            "seed": 4
+          },
+          {
+            "lifelines": 0.5272606382978723,
+            "max_abs_diff": 0.0,
+            "oracle": 0.5272606382978723,
+            "pairs": 1504,
+            "project": 0.5272606382978723,
+            "seed": 5
+          },
+          {
+            "lifelines": 0.5974603174603175,
+            "max_abs_diff": 0.0,
+            "oracle": 0.5974603174603175,
+            "pairs": 1575,
+            "project": 0.5974603174603175,
+            "seed": 6
+          },
+          {
+            "lifelines": 0.4439901880621423,
+            "max_abs_diff": 0.0,
+            "oracle": 0.4439901880621423,
+            "pairs": 1223,
+            "project": 0.4439901880621423,
+            "seed": 7
+          }
+        ],
+        "study_metric_checks": {
+          "calibration_common_scale_required": false,
+          "equal_average_within_study": 0.5141052242166891,
+          "monotone_transform_checks": [
+            {
+              "combined_after": 0.5141052242166891,
+              "combined_before": 0.5141052242166891,
+              "preserved": true,
+              "study_a_before_after_abs_diff": 0.0,
+              "study_b_before_after_abs_diff": 0.0,
+              "transform": "exp"
+            },
+            {
+              "combined_after": 0.5141052242166891,
+              "combined_before": 0.5141052242166891,
+              "preserved": true,
+              "study_a_before_after_abs_diff": 0.0,
+              "study_b_before_after_abs_diff": 0.0,
+              "transform": "affine_positive"
+            },
+            {
+              "combined_after": 0.5141052242166891,
+              "combined_before": 0.5141052242166891,
+              "preserved": true,
+              "study_a_before_after_abs_diff": 0.0,
+              "study_b_before_after_abs_diff": 0.0,
+              "transform": "cube"
+            },
+            {
+              "combined_after": 0.5141052242166891,
+              "combined_before": 0.5141052242166891,
+              "preserved": true,
+              "study_a_before_after_abs_diff": 0.0,
+              "study_b_before_after_abs_diff": 0.0,
+              "transform": "rank_power"
+            }
+          ],
+          "no_cross_study_comparison_required_by_official_metric": true,
+          "pooled_cross_study_comparable_ordered_pairs_present": 4532,
+          "pooled_metric_with_opposite_within_study_scales": 0.4975871901732836,
+          "study_a_primary": 0.4759377211606511,
+          "study_b_primary": 0.5522727272727272
+        }
+      },
+      "method_reference": {
+        "official_measure": "lifelines.utils.concordance_index(PROGRESSDAY, -prediction, PROGRESS) separately by STUDYTYPE and averaged 0.5/0.5",
+        "pair_conventions": "observed event anchor; later event requires strictly greater time; later censored requires time >= anchor; tied predictions 0.5; event-event equal times excluded; event-censor equal times included",
+        "project_evaluator": "novartis_pfs.validation.metric.fold_registry_concordance",
+        "risk_direction": "higher prediction means higher progression risk"
+      }
+    },
+    "no_production_routing_implemented": true,
+    "no_studytpe_predictor": true,
+    "official_metric_verified_against_lifelines_project_oracle": true,
+    "prospective_architectures": [
+      {
+        "already_tested": "Yes \u2014 K03/K04.1a, M5-M23 shared spaces; accepted deployment architecture.",
+        "availability_assumptions": "Shared baseline/ECOG/clinical features available in both studies; longitudinal/vitals/QoL partially structurally missing; prior/toxicities documentation-dependent.",
+        "id": "A_SHARED_CLINICAL_REFERENCE_BOTH_STUDIES",
+        "legitimate_training_evidence_exists": true,
+        "main_failure_modes": "Registry-specific documentation intensity and distribution shift; trial performance unknown; structural missing modalities in trial may degrade features.",
+        "potential_benefit": "No routing approval needed; maximum transferability; robust fallback; preserves accepted K03 reference behavior.",
+        "required_validation": "Frozen 974 development 15-fold evaluation / existing accepted evidence; no trial labels locally. Any new feature/model requires authorized M24 protocol.",
+        "scientific_hypothesis": "A single shared clinical model trained on registry development data generalizes to trial on shared clinical quantities; metric's within-study ranking tolerates distribution shift better than calibration-based objectives.",
+        "what_cannot_be_established_locally": "True trial C-index, trial covariate shift magnitudes, trial calibration; no hidden test labels."
+      },
+      {
+        "already_tested": "No dedicated QRS/PR registry-specialist campaign. M15 synthetic routing fixture only; M23.1 source audit confirms QRS/PR excluded from accepted shared M5 ECG columns.",
+        "availability_assumptions": "STUDYTYPE routing approved separately; registry raw ECG contains QRSINTERV/PRINTERV (development aggregate support recorded in M23.1 temporal registry); trial structurally lacks them so unchanged K03/K04.1a prediction path is fallback; routing itself requires no trial labels.",
+        "id": "B_REGISTRY_SPECIALIST_UNCHANGED_TRIAL_FALLBACK",
+        "legitimate_training_evidence_exists": true,
+        "main_failure_modes": "Routing permission/compliance not established; registry-only overfitting; QRS/PR measurement quality/sparsity; any code change risks trial fallback parity; requires model pipeline routing complexity; competition rules may treat study-specific routing unfavorably.",
+        "potential_benefit": "Directly targets underused registry-only clinical measurement; mathematically safe because trial predictions unchanged; can improve only registry half without risking trial degradation.",
+        "required_validation": "Separate Owner/Architect authorization for routing compliance; frozen 974 repeated 15-fold development with matched reduction control (e.g., specialist without QRS/PR vs K03 registry branch); confirm exact byte-identical trial fallback via local pipeline/notebook parity; temporal verification of ECG days <=99 and conflicting ECG rows; robustness across ECG/QoL missingness, schedule stresses; no confirmation access (consumed); no full-data refit until separately authorized.",
+        "scientific_hypothesis": "Registry ECG QRS/PR and richer registry-available clinical information provide genuine within-registry discrimination; improving registry C while leaving trial predictions byte-identical adds 0.5*delta_registry to official score. This is H5 from M19R.",
+        "what_cannot_be_established_locally": "Whether routing is permitted by competition rules beyond current governance uncertainty; no trial impact needed since fallback fixed, but registry gain must be real and robust; true hidden registry gain unknown."
+      },
+      {
+        "already_tested": "Partially \u2014 M14B strict common features (external E10) weak; M18 domain adaptation/robust balanced ranking negative; M23 robustness across shared models.",
+        "availability_assumptions": "Shared core available in trial; longitudinal/prior/toxicity not assumed universally present; no trial labels; train on registry only.",
+        "id": "C_TRIAL_ORIENTED_REDUCED_CLINICAL_REPRESENTATION",
+        "legitimate_training_evidence_exists": true,
+        "main_failure_modes": "Loses recursive registry signal; equal registry/trial weight means registry performance may drop; no direct trial validation; M14B strict 5-feature transfer near chance; M8C/M18 adaptation negative.",
+        "potential_benefit": "Potentially better trial ranking under structural missingness/shift; defensible clinical core.",
+        "required_validation": "Only authorized registry development OOF comparisons; cannot validate trial locally. Would require predeclared reduced model vs shared control and robustness; likely low local falsifiability for trial claim.",
+        "scientific_hypothesis": "A model regularized to rely on shared low-structural-missingness features (age/ECOG/grade/BMI/clinical core) will transfer better to trial than full registry-reliant model, despite lower registry CV maybe.",
+        "what_cannot_be_established_locally": "Trial ranking performance; any trial-only improvement claim unfalsifiable locally; high risk."
+      },
+      {
+        "already_tested": "Yes \u2014 M5-M23 robustness; M23 V4_N08 strongest worst frozen stress; M23 Stage F synthetic combos; no new distinct mechanism identified beyond accepted robustness.",
+        "availability_assumptions": "Registry development contains missingness patterns that proxy trial absence; observed M23 stresses simulate missing modalities; no direct trial outcomes.",
+        "id": "D_ROBUST_FALLBACK_WHEN_MODALITIES_ABSENT",
+        "legitimate_training_evidence_exists": true,
+        "main_failure_modes": "Stressing validation features only is not a complete trial distribution; missingness patterns differ; fallback may reduce clean performance; no validated trial shift distribution.",
+        "potential_benefit": "Protects scoring if trial has heavy structural missingness; existing K03/Late fusion and M23 robustness already strong.",
+        "required_validation": "Frozen development stress suite (existing 36 scenarios), additionally predeclared plausible combinations; no fabricated trial records; cannot establish hidden trial shift.",
+        "scientific_hypothesis": "Deployment-time missing-modality robustness (trial lacking ECG/vitals/QoL/prior/tox anomalies) can be improved through deliberate fallback/calibration without changing training objective.",
+        "what_cannot_be_established_locally": "Actual trial structural missingness pattern and magnitude; hidden test labels."
+      }
+    ],
+    "roles": {
+      "STUDYTYPE_deterministic_routing_variable": {
+        "official_documentation_sufficiency": "INSUFFICIENT_EXPLICIT_ROUTING_PERMISSION_RECORDED_AS_UNCERTAINTY",
+        "reason": "Metric is invariant to strictly increasing study-specific transformations and makes no cross-study comparisons, so separate within-study models are mathematically allowed by the metric. STUDYTYPE is present in test schema and could route deterministically. However available official competition documentation (repository competition spec) does not explicitly state a permission or prohibition for regime-switching; project governance requires separate Architect/Owner approval before production routing. No routing implementation is authorized here.",
+        "status": "MATHEMATICALLY_COMPATIBLE_BUT_NOT_AUTHORIZED_IN_M23_1",
+        "training_label_constraint": "No labeled trial outcomes locally; trial branch cannot be supervised directly on trial data and any trial-oriented branch must train exclusively on authorized registry data."
+      },
+      "STUDYTYPE_direct_predictive_feature": {
+        "reason": "STUDYTYPE is routing/diagnostic metadata, constant (2) in 1,146 labeled training patients; no labeled trial patients exist; using it as predictor cannot learn trial risk and would be identity/technical proxy; project governance forbids.",
+        "status": "PROHIBITED"
+      },
+      "STUDYTYPE_evaluation_grouping_variable": {
+        "reason": "Official metric computes within-STUDYTYPE C-index separately and averages 0.5 registry + 0.5 trial; public/private split stratified by study.",
+        "status": "DOCUMENTED_OFFICIAL_SCORING_GROUP"
+      }
+    },
+    "routing_compliance_status": "NOT_AUTHORIZED_IN_M23_1"
+  },
+  "status": "PASS_WITH_ROUTING_COMPLIANCE_UNCERTAINTY"
+}
