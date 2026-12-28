@@ -1,0 +1,458 @@
+{
+  "audit_reference": {
+    "historical_reference_phase1_path": "reports/m25r/01_independent_first_principles.md",
+    "historical_reference_phase1_sha256": "ec3275fdc918e7b9898c3ba54b19f0bde1d32f1e49e8088fcb741d3a9676d238",
+    "path": "reports/m25r_2_temporal_dependency_audit.json",
+    "sha256": "deff7f351a4560da56443df8bd5e286b45b5cd915c486b57a8d4c62f8e29e64a"
+  },
+  "authorization": {
+    "all_15_outer_folds": true,
+    "commit_and_push_authorized": true,
+    "cpu_only": true,
+    "development_only": true,
+    "no_automatic_promotion": true,
+    "no_change_to_m5_or_k05_behavior_in_place": true,
+    "no_confirmation_access": true,
+    "no_external_data_or_models": true,
+    "no_full_data_refit": true,
+    "no_gpu_cuda_torch_tensorflow": true,
+    "no_hidden_test_access": true,
+    "no_historical_file_modification": true,
+    "no_historical_notebook_modification": true,
+    "no_hyperparameter_or_feature_selection": true,
+    "no_kaggle_execution": true,
+    "no_leaderboard_tuning": true,
+    "no_m26_implementation": true,
+    "no_masked_code_identity_inference": true,
+    "no_new_dependencies": true,
+    "no_production_notebook_generation": true,
+    "no_submission_generation_or_submission": true
+  },
+  "bootstrap": {
+    "frequencies_are_not_posterior_probabilities": true,
+    "method": "patient-level stratified paired resampling with replacement within frozen event-status x observed-time strata; common patient weights across policies and repeats; fixed OOF predictions; no refitting",
+    "one_sided_95_lower_bound": "5th percentile of paired delta bootstrap distribution",
+    "replicates": 2000,
+    "seed": 3201,
+    "two_sided_95_interval": "2.5th and 97.5th percentiles"
+  },
+  "candidate_id": "M25R_2_PRIORMED_TEMPORAL_ELIGIBILITY",
+  "config_version": "1",
+  "date": "2026-12-28",
+  "decision_statuses": {
+    "policy_classifications": [
+      "CONDITIONAL_NONINFERIOR",
+      "INCONCLUSIVE",
+      "MATERIAL_DEGRADATION_SUPPORTED"
+    ],
+    "principal": [
+      "M25R_2_TEMPORAL_CONTRACT_VERIFIED",
+      "M25R_2_TEMPORAL_CONTRACT_UNRESOLVED",
+      "M25R_2_TEMPORAL_CONTRACT_FAILED"
+    ],
+    "principal_rules": {
+      "M25R_2_TEMPORAL_CONTRACT_FAILED": "defensive contract failure, synthetic failure, P0 reference mismatch, P1 preservation failure, integrity violation or incomplete 15-fold panel",
+      "M25R_2_TEMPORAL_CONTRACT_UNRESOLVED": "defensive contract passes but provenance/ambiguity remains unresolved or policy uncertainty leaves material benefit/harm both plausible",
+      "M25R_2_TEMPORAL_CONTRACT_VERIFIED": "P0 reference and all 15 folds complete; P1 passes all defensive tests and preserves valid P0 behavior; P2/P3 complete; no unexplained synthetic failures; contract and provenance status clearly documented"
+    },
+    "separate_policy_classifications_required": [
+      "P2",
+      "P3"
+    ]
+  },
+  "deliverables": [
+    "configs/m25r_2_temporal_integrity.json",
+    "src/novartis_pfs/m25r_2/__init__.py",
+    "src/novartis_pfs/m25r_2/config.py",
+    "src/novartis_pfs/m25r_2/eligibility.py",
+    "src/novartis_pfs/m25r_2/verification.py",
+    "src/novartis_pfs/m25r_2/runner.py",
+    "scripts/run_m25r_2_campaign.py",
+    "tests/test_m25r_2_eligibility.py",
+    "tests/test_m25r_2_adversarial.py",
+    "tests/test_m25r_2_evidence.py",
+    "reports/m25r_2_temporal_dependency_audit.json",
+    "reports/m25r_2_temporal_contract.json",
+    "reports/m25r_2_development_support.json",
+    "reports/m25r_2_synthetic_verification.json",
+    "reports/m25r_2_feature_differences.json",
+    "reports/m25r_2_cv_results.json",
+    "reports/m25r_2_paired_comparisons.json",
+    "reports/m25r_2_robustness_results.json",
+    "reports/m25r_2_noninferiority_assessment.json",
+    "reports/m25r_2_runtime_resources.json",
+    "reports/m25r_2_protected_evidence.json",
+    "reports/m25r_2_candidate_comparison.csv",
+    "reports/M25R_2_K05_temporal_integrity.md"
+  ],
+  "development_partition": {
+    "censored": 459,
+    "confirmation_partition_accessed": false,
+    "events": 515,
+    "expected_patients": 974,
+    "full_1146_training_prohibited": true,
+    "membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "risk_direction": "higher prediction means higher earlier progression risk",
+    "target": "PROGRESSDAY - 99 landmark residual"
+  },
+  "evaluation_protocol": {
+    "all_15_folds_required": true,
+    "fixed_oof_predictions_for_uncertainty": true,
+    "no_pooled_global_oof": true,
+    "no_preliminary_5fold_selection": true,
+    "official_fold_metric": "lifelines concordance_index(PROGRESSDAY, -prediction, PROGRESS) within fold",
+    "paired_comparison_metrics": [
+      "observed_delta_primary",
+      "per_repeat_deltas",
+      "per_fold_deltas",
+      "fold_wins_losses_ties",
+      "paired_bootstrap_2sided_95ci",
+      "paired_bootstrap_1sided_95_lower_bound",
+      "within_fold_spearman_mean_min_max",
+      "within_fold_kendall_tau_b_mean_min_max",
+      "pair_disagreement_count_fraction",
+      "recovered_equivalent_pairs",
+      "lost_equivalent_pairs",
+      "net_equivalent_pairs"
+    ],
+    "per_fold_record_requirements": [
+      "patient_counts",
+      "event_counts",
+      "eligibility_category_counts",
+      "affected_patient_counts",
+      "affected_raw_and_encoded_feature_counts",
+      "missingness_differences",
+      "preprocessing_differences",
+      "component_fingerprints",
+      "training_reference_fingerprints",
+      "component_prediction_differences",
+      "ensemble_prediction_differences",
+      "rank_changes",
+      "comparable_pair_changes",
+      "runtime_and_peak_rss"
+    ],
+    "primary_metric": "accepted M3 registry mean over repeats of per-repeat mean outer-fold Harrell C-index"
+  },
+  "execution_command": "env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python scripts/run_m25r_2_campaign.py",
+  "experimental_arms": [
+    {
+      "arm_id": "P0_HISTORICAL",
+      "definition": "Exact accepted K05 V4_N07 implementation: unchanged historical M5 PriorMED parsing/feature construction, A0/B2/C7 fitting, fold-local preprocessing, training-reference step ECDFs, raw C7 and N07 arithmetic. Unmodified historical code path; future-end linked acceptance retained only as historical baseline behavior for comparison.",
+      "expected_development_primary": 0.6524739556571552,
+      "implementation": "unmodified historical M5/K05 code path",
+      "policy_id": "P0_HISTORICAL",
+      "role": "historical reference and correctness baseline"
+    },
+    {
+      "arm_id": "P1_EXPLICIT_FUTURE_GUARD",
+      "definition": "Explicit future-linked guard only: reject PTMEDSTARTDAY>99 preserving fail-closed policy; reject PriorMED row with PTMEDENDDAY>99 and nonblank PTMEDBRESP or PTMEDREAS before feature construction; permit eligible historical start with explicit future end only when all linked completion fields blank, with future end unavailable to all duration/recency/completion/linked features; preserve historical blank-date treatment and class/setting; no silent row/patient drop.",
+      "expected_on_unaffected_development": "identical features, missingness, preprocessors, models, references, predictions, ranks and metrics to P0 within <=1e-12",
+      "implementation": "versioned eligibility validator applied before unmodified M5 feature construction; model components unchanged but fold-local C7 refitted to verify determinism",
+      "policy_id": "P1_EXPLICIT_FUTURE_GUARD",
+      "role": "correctness arm"
+    },
+    {
+      "arm_id": "P2_CONSERVATIVE_PROVENANCE",
+      "definition": "Retain PTMEDBRESP/PTMEDREAS for rows only where Day-99 eligibility demonstrated by documented completed course: finite PTMEDSTARTDAY, finite PTMEDENDDAY, start <= end <= 99. Otherwise mask linked response/reason before grouping; preserve class/setting/start/end; no blanket deletion; refit affected fold-local pipeline with same architecture/parameters.",
+      "implementation": "versioned prior-med eligibility layer masks linked fields row-wise before unmodified M5 feature aggregation; A0/B2 unchanged, C7 refitted fold-locally",
+      "policy_id": "P2_CONSERVATIVE_PROVENANCE",
+      "role": "conservative provenance sensitivity"
+    },
+    {
+      "arm_id": "P3_COMPLETE_LINKED_EXCLUSION",
+      "definition": "Complete linked-field exclusion control: blank all PTMEDBRESP and PTMEDREAS before grouping and aggregation, preserving class/setting/eligible start/end and unrelated features; eliminate direct and indirect response/reason influence through missingness, support filters, interactions and denominators; fixed 15-fold C7 replay (A0/B2 unchanged).",
+      "implementation": "versioned prior-med eligibility layer blanks both linked fields for all rows; reconcile to M23.1a C_response_reason_exclusion feature transform and replay all 15 folds because no prior fitted state exists",
+      "policy_id": "P3_COMPLETE_LINKED_EXCLUSION",
+      "role": "negative information control"
+    }
+  ],
+  "fixed_components": {
+    "A0": {
+      "family": "xgboost survival:aft",
+      "features": "BASE_COMPACT_COLUMNS 30 raw",
+      "normalization": "training-reference step ECDF midrank",
+      "parameters_source": "accepted K05/K03"
+    },
+    "B2": {
+      "family": "xgboost survival:cox",
+      "features": "compact 30 + 8 documented toxicity burden features",
+      "normalization": "training-reference step ECDF midrank",
+      "parameters_source": "accepted K05/M22 B02"
+    },
+    "C7": {
+      "family": "projected-geometry full-pair Ridge pairwise linear ranking",
+      "features": "F_SHARED_TRANSFER_V2 146 raw",
+      "l2": 1.0,
+      "max_iter": 400,
+      "normalization": "none_raw_c7",
+      "projection": "B = pinv(X) Z; design [X, X B]; no residual categorical directions"
+    },
+    "candidate_architecture": "K05_ENHANCED_THREE_FAMILY_V4_N07 exact accepted M23 V4_N07",
+    "component_order": [
+      "A0",
+      "B2",
+      "C7"
+    ],
+    "ensemble": "(stepECDF_A(a_raw) + stepECDF_B(b_raw) + c7_raw) / 3",
+    "no_clipping": true,
+    "no_hyperparameter_or_weight_search": true,
+    "no_second_normalization": true,
+    "no_studytpe_feature_or_routing": true,
+    "same_preprocessing_for_all_arms": "clinical_value_focused; min_raw_support=5; min_encoded_support=5; constant_tolerance=1e-12; scale=True; no winsorization; fit on outer-training only"
+  },
+  "historical_reference_hashes": {
+    "configs/k05_experimental_calibration.json": "6f1fa38e37175896203fdaad7980d7af8c6eabb3fda83bfd8068131f6ffb6d75",
+    "configs/kaggle_native_runtime_profile_registry.json": "965fd02406cde48d8d0f649c25120c7fdfce83bc36e6099ca1aa2123dde9b049",
+    "configs/m19_asymmetric_residual_survival.json": "cacde515eed9012fef18b4c4e7d9804b5f2a8b84f4d17b2b3000ab09c66853ab",
+    "configs/m22_prevalence_aware_toxicity.json": "79dbd844286daab185febd9c28bd19fb8a173069696a12205c4d0edaecc6d2a4",
+    "configs/m23_1_integrity_domain_audit.json": "c1115d3582020f7c74f61cb33ac10569e98217ccadae2ffaaaf927dd492f0e91",
+    "configs/m23_1a_statistical_temporal_corrections.json": "2858f26acde3e638197c34c10ff3b1af8182fc2034b4d1296316585f7e1da762",
+    "configs/m23_score_normalization_integration.json": "8e22ad3c095460a2df9a7bfcb311987ddbe81a38aa1d828b939802cde6a8f0eb",
+    "configs/release_notebook_inventory.json": "9776ca5d5675b647ab360c4ed9c5a405507270923d226c29e14673720ee8900b",
+    "notebooks/releases/k05_enhanced_three_family_ensemble.ipynb": "d73237c883c1233f4fb5fc80daaff5d958c4dac6c523a28c89cd9c87a5976a45",
+    "reports/M25R_independent_scientific_competitive_audit.md": "ace552090d2849378fbc8ae4117f5ce3d2adc885d359e4e3f0b2f373c5d71dee",
+    "reports/k05_notebook_provenance.json": "382df82908e85e9ff4f85f23923be6f59a3d5d7b73f27d634c36a9aaad734c98",
+    "reports/k05_protected_evidence_audit.json": "893cb755a8e42f8eaa038c0de26b85dcf6bbd6a042ff53a888d4d574800342dc",
+    "reports/k05_release_inventory_audit.json": "47bd0dad70df4a2ff8c6bbe1c9550fda8df4060698f94e184934fa8db48ba6b0",
+    "reports/m25r/01_independent_first_principles.md": "ec3275fdc918e7b9898c3ba54b19f0bde1d32f1e49e8088fcb741d3a9676d238",
+    "reports/m25r/17_findings_register.json": "fde31077e37ec77911fd3c622caa7bdf8c8e9caf2be882d350ddb5261448b8d5",
+    "reports/m25r/20_recommended_next_experiment.md": "a967939725bc69b6f934a52f85e4e72f7793d6bed536bb49d2a0e89ff5a5e9a1",
+    "reports/m25r/21_audit_coverage.json": "e1c4332482d475d903fabee988c3108b75a2564496f7b85e03f71db91cab0cd4",
+    "reports/m25r_2_temporal_dependency_audit.json": "deff7f351a4560da56443df8bd5e286b45b5cd915c486b57a8d4c62f8e29e64a"
+  },
+  "historical_reference_values": {
+    "K03_clean_primary": 0.6499275292421289,
+    "N08_context_clean_primary_expected": 0.6522793713904805,
+    "P0_V4_N07_clean_primary_expected": 0.6524739556571552,
+    "reference_note": "K03 and N08 are reference context only, not additional candidate arms.",
+    "source_reports": {
+      "k05_development_reference_reconstruction": "reports/k05_development_reference_reconstruction.json",
+      "m23_reference_reconstruction": "reports/m23_reference_reconstruction.json",
+      "m24b_reference_reconstruction": "reports/m24b_reference_reconstruction.json"
+    },
+    "target_tolerance_abs": 1e-12
+  },
+  "milestone": "M25R.2",
+  "noninferiority_rule": {
+    "conditional_non_inferior_classification": "CONDITIONAL_NONINFERIOR when one-sided 95% lower bound > -0.003",
+    "criterion": "one-sided 95% lower bound of paired delta (candidate minus P0) strictly greater than -0.003",
+    "inconclusive_classification": "INCONCLUSIVE when lower bound <= -0.003 and two-sided 95% CI upper bound >= -0.003",
+    "material_degradation_classification": "MATERIAL_DEGRADATION_SUPPORTED only when two-sided 95% CI upper bound < -0.003; never inferred merely from failure of non-inferiority or point estimate alone",
+    "noninferiority_never_authorizes_retaining_temporally_prohibited_information": true,
+    "wide_interval_is_inconclusive": true
+  },
+  "practical_clean_risk_budget_delta_c": -0.003,
+  "prohibited_actions": [
+    "reopening 172-patient confirmation partition or reading private confirmation predictions/targets",
+    "full 1,146-patient training/refit",
+    "hidden-test access",
+    "external data or external model acquisition",
+    "GPU/CUDA/Torch/TensorFlow",
+    "new dependencies or runtime installation",
+    "Kaggle execution or submission generation/submission",
+    "production notebook generation or historical notebook modification",
+    "hyperparameter optimization or feature selection based on outcomes",
+    "leaderboard-based tuning/probing",
+    "masked clinical-code identity inference",
+    "M26 implementation",
+    "automatic candidate promotion or production guard implementation",
+    "altering historical M5/K05 behavior in place",
+    "changing raw CSVs, M3 frozen files, M25R artifacts or historical evidence"
+  ],
+  "required_paired_comparisons": [
+    [
+      "P1",
+      "P0"
+    ],
+    [
+      "P2",
+      "P0"
+    ],
+    [
+      "P3",
+      "P0"
+    ],
+    [
+      "P2",
+      "P1"
+    ],
+    [
+      "P3",
+      "P1"
+    ],
+    [
+      "P2",
+      "P3"
+    ]
+  ],
+  "resource_limits": {
+    "blas_openmp_threads": 1,
+    "cpu_only": true,
+    "first_fold_probe_before_full_run": true,
+    "gpu_cuda_torch_tensorflow": false,
+    "kaggle_install_dependencies": [],
+    "new_dependencies": false,
+    "process_tree_rss_target_gib": 2.0,
+    "scientific_campaign_wall_budget_seconds": 2400,
+    "total_training_threads_max": 4
+  },
+  "scenario_protocol": {
+    "dedicated_temporal_4": [
+      "M25R2_T_LINKED_FIELDS_UNAVAILABLE",
+      "M25R2_T_END_DATES_UNAVAILABLE",
+      "M25R2_T_PRIORMED_UNAVAILABLE",
+      "M25R2_T_CLASS_SETTING_COMPLETION_UNAVAILABLE"
+    ],
+    "duplicate_and_invariant_scenario_policy": "detect scenarios with identical validation prediction/feature effects and invariant scenarios from actual outputs; report unique effective scenario count separately and do not count duplicates or invariant no-ops as independent robustness evidence",
+    "frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "no_refit_per_stress": true,
+    "reuse_clean_fitted_models_preprocessors_references": true,
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "temporal_stress_definitions": {
+      "M25R2_T_CLASS_SETTING_COMPLETION_UNAVAILABLE": "validation-only keep class/setting/start, blank PTMEDENDDAY/PTMEDBRESP/PTMEDREAS",
+      "M25R2_T_END_DATES_UNAVAILABLE": "validation-only blank PTMEDENDDAY and apply each policy consistently (P2 therefore masks linked fields)",
+      "M25R2_T_LINKED_FIELDS_UNAVAILABLE": "validation-only blank PTMEDBRESP and PTMEDREAS before policy feature construction",
+      "M25R2_T_PRIORMED_UNAVAILABLE": "validation-only PriorMED table emptied (0 rows), preserving schema columns"
+    },
+    "validation_only_stress": true
+  },
+  "schema_version": "m25r-2-temporal-integrity-config-v1",
+  "starting_checkpoint": "8a6cc39abd6fbcec6bec872ec9a5b0331023e5c6",
+  "stop_conditions": [
+    "starting checkpoint or protected historical file hash mismatch",
+    "M3 membership/fold fingerprint or target count mismatch",
+    "P0 development primary deviation from 0.652473955657 beyond 1e-12 or fold label mismatch",
+    "P1 any feature/missingness/model/reference/prediction change on valid development input beyond <=1e-12",
+    "synthetic/adversarial verification failure before survival fitting or any unexplained synthetic failure",
+    "source-export isolated execution disagreement",
+    "temporal contract untouched inputs unexpectedly altered or forbidden access detected",
+    "campaign wall budget exceeding 2400 seconds excluding regression or process-tree RSS target exceeded",
+    "historical evidence/raw CSV integrity protection failure",
+    "inability to complete all 15 folds for every arm or non-deterministic results"
+  ],
+  "temporal_eligibility_contract": {
+    "ambiguity_policies": {
+      "blank_dates_P1": "preserve accepted historical treatment of blank dates and linked fields; no fabricated completion state",
+      "blank_end_linked_P2": "mask linked response/reason because completed course timing is not established",
+      "blank_start_linked_P2": "mask linked response/reason because completed course timing is not established",
+      "end_before_start_P2": "mask linked response/reason; class/setting preserved; existing finite <=99 date handling unchanged; timing remains indeterminate",
+      "future_end_blank_linked": "allowed as historical start with future end unavailable to all duration/recency/completion features; no completion inferred",
+      "future_end_with_linked_P1": "reject entire input before feature construction",
+      "future_end_with_linked_P2": "mask linked PTMEDBRESP/PTMEDREAS before grouping; preserve class/setting/start/end; end already unavailable to features",
+      "future_end_with_linked_P3": "linked fields removed globally; explicit future start still rejected",
+      "future_start": "reject explicit future treatment start before feature construction under all corrected policies P1/P2/P3; P0 historical guard also rejects future starts",
+      "no_completion_date_inference": true,
+      "no_ongoing_or_completed_inference_from_blank_end": true,
+      "response_reason_only_for_documented_completed_course": "P2 eligibility rule finite_start and finite_end and start <= end <= 99; no alternative timing exception identified in authoritative documentation"
+    },
+    "application_boundary": "before grouping, conflict resolution and feature aggregation; no modification of historical M5/K05 source files",
+    "component_scope": {
+      "A0_compact_clinical_ecog": "PriorMED excluded; features/state must remain identical across arms",
+      "B2_compact_toxicity_ecog": "PriorMED excluded; features/state must remain identical across arms",
+      "C7_transfer": "PriorMED direct response/reason features enter 146 raw space; fold-local preprocessing, projection, ranker must be refitted for changed policies",
+      "N07_ensemble": "final risk = (step_ECDF_A(a_raw) + step_ECDF_B(b_raw) + c7_raw) / 3; no clipping or second normalization"
+    },
+    "eligibility_layer_version": "m25r2-priormed-eligibility-v1",
+    "invalid_input_rule": "non-numeric nonblank or non-finite day values rejected fail-closed before feature construction",
+    "no_fabricated_dates_or_outcomes": true,
+    "no_silent_row_or_patient_drop": true,
+    "no_unknown_state_relabeling": true,
+    "predicates": {
+      "eligible_completed_course": "finite_start and finite_end and start <= end and end <= 99 and start <= 99",
+      "end_before_start": "finite_start and finite_end and end < start",
+      "finite_end": "nonblank PTMEDENDDAY parses finite numeric",
+      "finite_start": "nonblank PTMEDSTARTDAY parses finite numeric",
+      "future_end": "finite_end and end > 99",
+      "future_start": "finite_start and start > 99",
+      "linked_payload_nonblank": "stripped PTMEDBRESP or PTMEDREAS is nonblank"
+    },
+    "strict_validation_required": true
+  },
+  "temporal_field_definitions": {
+    "PriorMED.csv": {
+      "documented_end_mask_rule": "Official competition schema documentation states END/BRESP/REAS masked if end > 99.",
+      "fields": {
+        "PTMEDBRESP": {
+          "missing_policy": "blank unavailable; no response date exists; inferred only as Day-99 linked payload under P2 eligibility rule",
+          "semantics": "documented response 1 CR / 2 PR / 3 stable / 4 progression"
+        },
+        "PTMEDENDDAY": {
+          "missing_policy": "blank unknown; finite <=99 eligible for duration/recency; explicit >99 unavailable and cannot imply ongoing/completed",
+          "units": "days relative to landmark Day 0"
+        },
+        "PTMEDNAM": {
+          "missing_policy": "required documented class; blank invalid in M5 builder",
+          "semantics": "masked prior systemic therapy class 1-6; no identity inference"
+        },
+        "PTMEDREAS": {
+          "missing_policy": "blank unavailable; no reason date exists; inferred only as Day-99 linked payload under P2 eligibility rule",
+          "semantics": "documented discontinuation reason 1 progression-induced / 2 other"
+        },
+        "PTMEDSET": {
+          "missing_policy": "blank/conflict yields unavailable; not inferred",
+          "semantics": "documented setting 1 adjuvant / 2 neoadjuvant / 3 other"
+        },
+        "PTMEDSTARTDAY": {
+          "missing_policy": "blank unknown; finite <=99 eligible; >99 explicit future rejected",
+          "units": "days relative to landmark Day 0; negative prior history allowed"
+        }
+      },
+      "key": [
+        "USUBJID",
+        "PTMEDNAM",
+        "PTMEDSTARTDAY"
+      ]
+    },
+    "related_tables_review_only": {
+      "PriorRAD": [
+        "RADIOSTARTDAY",
+        "RADIOENDDAY",
+        "RADIOSET",
+        "RADIOLOC"
+      ],
+      "PriorSUR": [
+        "SURGERYDAY",
+        "SURGERYRESIDIS"
+      ],
+      "panel_expansion": false
+    }
+  },
+  "validation": {
+    "folds": 15,
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "outer_folds_per_repeat": 5,
+    "repeats": [
+      2027,
+      2028,
+      2029
+    ],
+    "split_source": "accepted frozen M3 partition fingerprints"
+  }
+}

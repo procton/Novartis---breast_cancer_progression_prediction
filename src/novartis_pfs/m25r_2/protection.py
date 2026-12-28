@@ -1,0 +1,215 @@
+"""Protected historical evidence and repository integrity verification for M25R.2."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from .config import (
+    M23_CONFIG_SHA256,
+    M23_FINGERPRINT,
+    M25R_PHASE1_PATH,
+    M25R_PHASE1_SHA256,
+    M25R2_STARTING_CHECKPOINT,
+    M3_CONFIG_PATH,
+    M3_CONFIG_SHA256,
+    M3_FOLD_MANIFEST_PATH,
+    M3_FOLD_MANIFEST_SHA256,
+    M3_ROBUSTNESS_PROTOCOL_PATH,
+    M3_ROBUSTNESS_PROTOCOL_SHA256,
+    K05_CONFIG_PATH,
+    K05_CONFIG_SHA256,
+    K05_SCIENTIFIC_DEFINITION_SHA256,
+    EXPECTED_DELIVERABLES,
+    sha256_file,
+    sha256_text,
+)
+
+ALLOWED_CURRENT_DOCS = {
+    "AGENTS.md",
+    "docs/STATUS.md",
+    "docs/EXPERIMENTS.md",
+    "docs/DECISIONS.md",
+    "docs/ROADMAP.md",
+}
+EXPECTED_M9_4B_PRIVATE_HASHES = {
+    "artifacts/m9_4/confirmation_execution/confirmation_access_marker.json": "27c31c785ffbc4928997690a3df1186871c01c4fe5cd86de9da60443735b2f04",
+    "artifacts/m9_4/confirmation_execution/evaluation_receipt.json": "05c7f0688fb7578269df9a69a511192b0d39d270d5768b6891bb3b26594d15e7",
+    "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions_manifest.json": "cd06a191a7ef0ecc62674f1007453c469c46ad50291b3af879c6a1b935b9bcdf",
+    "artifacts/m9_4/confirmation_execution/predictions/confirmation_predictions.npz": "d492752164c82f5aa6188912ebb81d5090b4032cdca58cc86c37944a2d3f7f93",
+}
+EXPECTED_RELEASE_NOTEBOOK_PATH = "notebooks/releases/k05_enhanced_three_family_ensemble.ipynb"
+EXPECTED_RELEASE_NOTEBOOK_SHA256 = "d73237c883c1233f4fb5fc80daaff5d958c4dac6c523a28c89cd9c87a5976a45"
+EXPECTED_RELEASE_NOTEBOOK_SIZE = 608894
+EXPECTED_K05_PROVENANCE_SHA256 = "382df82908e85e9ff4f85f23923be6f59a3d5d7b73f27d634c36a9aaad734c98"
+PROHIBITED_NEW_SUFFIXES = (".ipynb", ".xlsx", ".joblib", ".pkl", ".parquet", ".feather", ".csv")
+
+
+def _git(root: Path, args: list[str]) -> str:
+    proc = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=True)
+    return proc.stdout
+
+
+def _starting_tree(root: Path) -> list[str]:
+    out = _git(root, ["ls-tree", "-r", "--name-only", M25R2_STARTING_CHECKPOINT])
+    return [line for line in out.splitlines() if line]
+
+
+def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_deliverables: bool = True) -> dict[str, Any]:
+    root = Path(repo_root).resolve()
+    starting = _starting_tree(root)
+    starting_set = set(starting)
+    raw_diff = [x for x in _git(root, ["diff", "--name-only", M25R2_STARTING_CHECKPOINT, "--", "."]).splitlines() if x]
+    changed = [x for x in raw_diff if x in starting_set]
+    added_new_tracked = sorted(x for x in raw_diff if x not in starting_set)
+    deleted = [x for x in _git(root, ["diff", "--name-only", "--diff-filter=D", M25R2_STARTING_CHECKPOINT, "--", "."]).splitlines() if x]
+    unauthorized_changes = sorted(x for x in changed if x not in ALLOWED_CURRENT_DOCS)
+    allowed_changes = sorted(x for x in changed if x in ALLOWED_CURRENT_DOCS)
+    # Untracked or newly-tracked paths expected only from M25R.2 deliverables/modules/tests/current docs;
+    # prohibit data/notebooks/binaries/submission and any unexpected newly-added path.
+    untracked = [x for x in _git(root, ["ls-files", "--others", "--exclude-standard"]).splitlines() if x]
+    allowed_new_csv = {rel for rel in EXPECTED_DELIVERABLES if rel.endswith(".csv")}
+    allowed_new_roots = (
+        "src/novartis_pfs/m25r_2/",
+        "tests/test_m25r_2_",
+        "reports/m25r_2_",
+        "reports/M25R_2_",
+    )
+    allowed_new_exact = set(EXPECTED_DELIVERABLES) | set(ALLOWED_CURRENT_DOCS) | {
+        "configs/m25r_2_temporal_integrity.json",
+        "scripts/run_m25r_2_campaign.py",
+    }
+    def _is_authorized_new(rel: str) -> bool:
+        return rel in allowed_new_exact or any(rel.startswith(pref) for pref in allowed_new_roots)
+    new_candidates = sorted(set(untracked) | set(added_new_tracked))
+    untracked_prohibited = sorted(
+        x for x in new_candidates
+        if not _is_authorized_new(x)
+        or x.startswith("data/")
+        or x.startswith("notebooks/")
+        or (x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv)
+        or x == "submission.csv"
+        or x.startswith("artifacts/")
+    )
+    untracked = [x for x in untracked]
+    raw_csvs = sorted(x for x in starting if x.startswith("data/") and x.endswith(".csv"))
+    raw_current_ok = all((root / x).is_file() for x in raw_csvs)
+    raw_hashes = {x: sha256_file(root / x) for x in raw_csvs} if raw_current_ok else {}
+    # Explicit checkpoints/hashes.
+    explicit_hashes = {
+        K05_CONFIG_PATH: (K05_CONFIG_SHA256, sha256_file(root / K05_CONFIG_PATH)),
+        M3_CONFIG_PATH: (M3_CONFIG_SHA256, sha256_file(root / M3_CONFIG_PATH)),
+        M3_FOLD_MANIFEST_PATH: (M3_FOLD_MANIFEST_SHA256, sha256_file(root / M3_FOLD_MANIFEST_PATH)),
+        M3_ROBUSTNESS_PROTOCOL_PATH: (M3_ROBUSTNESS_PROTOCOL_SHA256, sha256_file(root / M3_ROBUSTNESS_PROTOCOL_PATH)),
+        "configs/m23_score_normalization_integration.json": (M23_CONFIG_SHA256, sha256_file(root / "configs/m23_score_normalization_integration.json")),
+        EXPECTED_RELEASE_NOTEBOOK_PATH: (EXPECTED_RELEASE_NOTEBOOK_SHA256, sha256_file(root / EXPECTED_RELEASE_NOTEBOOK_PATH)),
+        "reports/k05_notebook_provenance.json": (EXPECTED_K05_PROVENANCE_SHA256, sha256_file(root / "reports/k05_notebook_provenance.json")),
+        M25R_PHASE1_PATH: (M25R_PHASE1_SHA256, sha256_file(root / M25R_PHASE1_PATH)),
+    }
+    explicit_checks = {k: {"expected_sha256": e, "actual_sha256": a, "match": bool(e == a)} for k, (e, a) in explicit_hashes.items()}
+    # M25R artifacts unchanged and count.
+    m25r_paths = sorted(x for x in starting if x.startswith("reports/m25r/") or x.startswith("reports/M25R_"))
+    m25r_changed = [x for x in changed if x.startswith("reports/m25r/") or x.startswith("reports/M25R_")]
+    m25r_phase1_sha = sha256_file(root / M25R_PHASE1_PATH)
+    # 19 raw CSVs unchanged (checked via git diff no data/ changes and actual file presence).
+    raw_sha_ok = all(v == sha256_file(root / k) for k, v in raw_hashes.items()) if raw_hashes else False
+    # K01-K04/K05 config/notebook/provenance receipts and historical M23-M25 evidence tracked files checked via git diff.
+    historical_prefixes = ("configs/", "notebooks/", "reports/", "src/", "scripts/", "data/", "tests/", "kaggle_datasets/")
+    historical_files = [x for x in starting if x.startswith(historical_prefixes) or x in {"README.md", "docs/ARCHITECTURE.md", "docs/VALIDATION.md", ".gitignore", "pyproject.toml"}]
+    historical_changed = [x for x in changed if x in set(historical_files)]
+    # Private M9.4B artifacts verified hash-only (no content parsed); M23 private checkpoint metadata.
+    private_ok = 0
+    private_hashes = {}
+    for rel, expected in sorted(EXPECTED_M9_4B_PRIVATE_HASHES.items()):
+        p = root / rel
+        actual = sha256_file(p) if p.is_file() else None
+        private_hashes[rel] = actual
+        if actual == expected:
+            private_ok += 1
+    m23_files = sorted((root / "artifacts/m23").glob("m23-*/fold_*.json"))
+    m23_meta_ok = len(m23_files) == 15
+    m23_metadata_hashes = []
+    for p in m23_files:
+        try:
+            payload = json.loads(p.read_text(encoding="utf-8"))
+            if payload.get("config_sha256") != "8e22ad3c095460a2df9a7bfcb311987ddbe81a38aa1d828b939802cde6a8f0eb" or payload.get("experiment_fingerprint") != M23_FINGERPRINT:
+                m23_meta_ok = False
+        except Exception:
+            m23_meta_ok = False
+        m23_metadata_hashes.append(sha256_file(p))
+    third_party = root / "other/day-99-a-second-opinion-beyond-0-73.ipynb"
+    third_party_sha = sha256_file(third_party) if third_party.is_file() else None
+    third_party_ok = third_party_sha == "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076"
+    new_deliverables_ok = True
+    missing_deliverables = []
+    if include_new_deliverables:
+        for rel in EXPECTED_DELIVERABLES:
+            if rel == "reports/m25r_2_protected_evidence.json":
+                continue
+            if not (root / rel).is_file():
+                missing_deliverables.append(rel)
+        new_deliverables_ok = not missing_deliverables
+    no_root_submission = not (root / "submission.csv").exists()
+    protected_tracked_count = len(historical_files)
+    status_ok = bool(
+        not unauthorized_changes
+        and not deleted
+        and not untracked_prohibited
+        and raw_current_ok
+        and raw_sha_ok
+        and all(v["match"] for v in explicit_checks.values())
+        and not m25r_changed
+        and m25r_phase1_sha == M25R_PHASE1_SHA256
+        and not historical_changed
+        and private_ok == 4
+        and m23_meta_ok
+        and third_party_ok
+        and no_root_submission
+        and new_deliverables_ok
+    )
+    return {
+        "schema_version": "m25r-2-protected-evidence-v1",
+        "milestone": "M25R.2",
+        "date": "2026-12-28",
+        "status": "PASS" if status_ok else "FAIL",
+        "starting_checkpoint": M25R2_STARTING_CHECKPOINT,
+        "aggregate_only_no_patient_identifiers": True,
+        "historical_tracked_files_verified": protected_tracked_count,
+        "changed_tracked_files": changed,
+        "allowed_current_doc_changes": allowed_changes,
+        "unauthorized_tracked_changes": unauthorized_changes,
+        "deleted_tracked_files": deleted,
+        "untracked_new_files": untracked,
+        "added_new_tracked_files": added_new_tracked,
+        "new_files_not_in_starting_checkpoint": new_candidates,
+        "prohibited_untracked_files": untracked_prohibited,
+        "raw_csv_files_verified": len(raw_csvs) if raw_current_ok else 0,
+        "raw_csv_hashes_sha256_aggregate": sha256_text("\n".join(f"{k}:{raw_hashes[k]}" for k in sorted(raw_hashes))) if raw_hashes else None,
+        "m3_frozen_files_verified": 3 if all(explicit_checks[k]["match"] for k in (M3_CONFIG_PATH, M3_FOLD_MANIFEST_PATH, M3_ROBUSTNESS_PROTOCOL_PATH)) else 0,
+        "explicit_protected_hashes": explicit_checks,
+        "k05_scientific_definition_sha256": K05_SCIENTIFIC_DEFINITION_SHA256,
+        "release_notebook_path": EXPECTED_RELEASE_NOTEBOOK_PATH,
+        "release_notebook_size_bytes": (root / EXPECTED_RELEASE_NOTEBOOK_PATH).stat().st_size if (root / EXPECTED_RELEASE_NOTEBOOK_PATH).is_file() else None,
+        "m25r_artifacts_tracked_count": len(m25r_paths),
+        "m25r_artifacts_changed": sorted(m25r_changed),
+        "m25r_phase1_sha256": m25r_phase1_sha,
+        "m25r_phase1_matches_required_hash": bool(m25r_phase1_sha == M25R_PHASE1_SHA256),
+        "historical_evidence_prefixes_changed": sorted(historical_changed),
+        "historical_tracked_files_unchanged_count": protected_tracked_count - len(set(historical_changed) & set(historical_files)),
+        "private_m9_4b_artifacts_verified_hash_only": private_ok,
+        "private_m9_4b_hashes": private_hashes,
+        "private_m9_4b_contents_parsed": False,
+        "m23_private_checkpoints_verified_metadata_only": len(m23_files) if m23_meta_ok else 0,
+        "m23_private_checkpoints_aggregate_sha256": sha256_text("\n".join(sorted(m23_metadata_hashes))) if m23_metadata_hashes else None,
+        "third_party_notebook_present": third_party.is_file(),
+        "third_party_notebook_sha256": third_party_sha,
+        "third_party_notebook_unchanged": bool(third_party_ok),
+        "no_root_submission_csv": no_root_submission,
+        "no_new_notebook_untracked": not any(x.endswith(".ipynb") for x in new_candidates),
+        "no_new_raw_or_binary_assets_untracked": not any((x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv) for x in new_candidates),
+        "m25r2_deliverables_present_excluding_self_report": bool(new_deliverables_ok),
+        "missing_m25r2_deliverables_excluding_self_report": missing_deliverables,
+        "all_checks_passed": bool(status_ok),
+    }

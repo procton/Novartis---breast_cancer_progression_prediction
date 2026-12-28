@@ -1,0 +1,237 @@
+{
+  "absent_vs_present_empty_supplementary_diagnostics": {
+    "compact_structural_features_identical_for_absent_vs_empty": true,
+    "diagnostics_absent": {
+      "absent": [
+        "ECG",
+        "PriorMED",
+        "PriorRAD",
+        "PriorSUR",
+        "QS1",
+        "QS2",
+        "VS"
+      ],
+      "present_empty_count": 1,
+      "present_empty_tables": [
+        "ECOG"
+      ]
+    },
+    "diagnostics_empty": {
+      "absent": [],
+      "present_empty_count": 8,
+      "present_empty_tables": [
+        "ECG",
+        "ECOG",
+        "PriorMED",
+        "PriorRAD",
+        "PriorSUR",
+        "QS1",
+        "QS2",
+        "VS"
+      ]
+    },
+    "empty_present_distinguished_from_absent": true,
+    "passed": true,
+    "structural_features_identical_for_absent_vs_empty": true
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "cross_runtime_synthetic_parity": {
+    "a_q_max_abs_diff": 0.0,
+    "b_q_max_abs_diff": 0.0,
+    "c_q_max_abs_diff": 0.0,
+    "final_normalized_ensemble_max_abs_diff": 0.0,
+    "final_normalized_ensemble_spearman": 0.9999999999999999,
+    "parity_pass": true,
+    "profile1_scipy1181_xgboost350": {
+      "all_finite": true,
+      "n": 24,
+      "profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1181-xgboost350-cpu-v1",
+      "status": "RAN",
+      "versions": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "xgboost": "3.5.0"
+      }
+    },
+    "profile2_scipy1163_xgboost341": {
+      "all_finite": true,
+      "n": 24,
+      "profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1163-xgboost341-cpu-v1",
+      "status": "RAN",
+      "versions": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3",
+        "xgboost": "3.4.1"
+      }
+    },
+    "scope_note": "Small synthetic fixture exercising same authoritative A0/B2/C7 fitting and N07 arithmetic under both independently validated local native runtime profiles; no package installation; no competition patient data.",
+    "status": "PASS",
+    "thresholds": {
+      "max_abs": 0.002,
+      "spearman_min": 0.999
+    }
+  },
+  "date": "2026-12-28",
+  "day_99_boundary_validation": {
+    "all_boundary_checks_passed": true,
+    "blank_date_behavior": true,
+    "day_boundary_grid": {
+      "cases": 72,
+      "day_values_covered": [
+        "-1",
+        "0",
+        "1",
+        "98",
+        "99",
+        "100"
+      ],
+      "failure_count": 0,
+      "failures": [],
+      "passed": true
+    },
+    "end_before_start_P2_masks_linked_preserves_class": true,
+    "future_end_all_linked_blank_permitted": true,
+    "future_end_with_both_P1_rejected": true,
+    "future_end_with_reason_only_P1_rejected": true,
+    "future_end_with_response_only": {
+      "P1_rejected": true,
+      "P2_masks_and_preserves_nondependent": true,
+      "P3_masks": true
+    },
+    "invalid_numeric_and_nonfinite_rejected": {
+      "cases": 48,
+      "failures": [],
+      "passed": true
+    }
+  },
+  "failure_count": 0,
+  "full_development_clean_feature_preservation": {
+    "P1_equals_P0_transfer_frame_exact_all_rows": true,
+    "P2_vs_P0_raw_transfer_diff_summary": {
+      "changed_cell_count": 28,
+      "changed_feature_count": 4,
+      "changed_feature_names": [
+        "priormed_response_favorable",
+        "priormed_response_progression",
+        "priormed_response_stable",
+        "priormed_reason_progression_induced"
+      ]
+    },
+    "P3_vs_P0_raw_transfer_diff_summary": {
+      "changed_cell_count": 1078,
+      "changed_feature_count": 4,
+      "changed_feature_names": [
+        "priormed_response_favorable",
+        "priormed_response_progression",
+        "priormed_response_stable",
+        "priormed_reason_progression_induced"
+      ]
+    },
+    "context_compact_equal": true,
+    "context_p1_p0_frames_equal": true,
+    "context_supplied": true
+  },
+  "isolated_source_export_execution": {
+    "direct_vs_exported_equal": true,
+    "dynamic_source_execution_calls": [],
+    "exported_execution_status": "PASS",
+    "exported_source_sha256": "91a0db57821bf26a63123c232d10d163ad8244f8d62662f1b3610352fa84781b",
+    "isolated_python_flags": [
+      "-I"
+    ],
+    "passed": true,
+    "repository_imports_in_exported_source": [],
+    "repository_source_sha256": "91a0db57821bf26a63123c232d10d163ad8244f8d62662f1b3610352fa84781b",
+    "source_path": "src/novartis_pfs/m25r_2/eligibility.py",
+    "stderr_tail": ""
+  },
+  "metamorphic_properties": {
+    "A_P2_P3_excluded_post_landmark_mutation_invariant": true,
+    "B_P1_P2_P3_future_start_rejected_before_features": {
+      "failures": [],
+      "passed": true
+    },
+    "B_P1_future_end_with_linked_rejected_before_features": true,
+    "C_ineligible_row_does_not_override_eligible": true,
+    "D_patient_level_independence": true,
+    "E_P3_predictions_invariant_to_linked_field_mutation": true,
+    "F_P1_preserves_P0_on_valid_unaffected": true,
+    "G_preprocessing_training_only_state_unchanged": true,
+    "H_outcomes_do_not_influence_eligibility_or_features": true,
+    "H_prior_table_extra_outcome_columns_ignored": true,
+    "K_lower_level_validation_cannot_be_bypassed": true,
+    "all_metamorphic_checks_passed": true,
+    "batch_composition_invariance": true,
+    "compatible_duplicate_preserved": true,
+    "conflicting_duplicate_becomes_unavailable": true,
+    "empty_priormed_consistent_all_policies": true,
+    "extreme_c7_no_clipping_regression": {
+      "clipped_values": [
+        0.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "explicit_unbounded_arithmetic": [
+        -333333.1666666667,
+        333333.75,
+        166667.0,
+        -166666.41666666666
+      ],
+      "passed": true,
+      "raw_values": [
+        -333333.1666666667,
+        333333.75,
+        166667.0,
+        -166666.41666666666
+      ]
+    },
+    "future_end_unavailable_to_duration_recency_features": true,
+    "multiple_treatments_and_overlapping_patients": true,
+    "row_order_reversed_and_shuffled_invariance": true
+  },
+  "milestone": "M25R.2",
+  "no_clipping_extreme_c7": {
+    "clipped_values": [
+      0.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    "explicit_unbounded_arithmetic": [
+      -333333.1666666667,
+      333333.75,
+      166667.0,
+      -166666.41666666666
+    ],
+    "passed": true,
+    "raw_values": [
+      -333333.1666666667,
+      333333.75,
+      166667.0,
+      -166666.41666666666
+    ]
+  },
+  "schema_version": "m25r-2-synthetic-verification-v1",
+  "starting_checkpoint": "8a6cc39abd6fbcec6bec872ec9a5b0331023e5c6",
+  "status": "PASS",
+  "synthetic_fixture_inventory": [
+    "Day -1/0/1/98/99/100 boundary grid",
+    "explicit future starts and ends",
+    "blank starts, blank ends, both blank, end before start",
+    "invalid numeric and non-finite date values",
+    "future end with response only, reason only, both, all blank",
+    "conflicting and compatible duplicate records",
+    "multiple treatments same patient and multiple patients overlapping codes",
+    "empty PriorMED and absent supplementary table",
+    "shuffled/reversed input rows and arbitrary batch composition",
+    "post-landmark mutation invariance for P2/P3; P3 prediction invariance",
+    "P1 preservation of P0 behavior",
+    "training-only preprocessing and outcome-independence checks",
+    "source-export isolated execution; strict validation bypass prevention",
+    "extreme valid C7 no-clipping arithmetic"
+  ]
+}
