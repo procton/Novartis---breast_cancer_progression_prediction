@@ -21,12 +21,12 @@ import pandas as pd
 from novartis_pfs.deployment.k01_parity import write_synthetic_inference_fixture
 from novartis_pfs.deployment.k03_parity import _copy_fixture_variant
 from novartis_pfs.deployment.k03_pipeline import sha256_file
+from novartis_pfs.m25.release_inventory import K05_RELEASE_NOTEBOOK_PATH
 from novartis_pfs.deployment.k05_pipeline import (
     K05_CANDIDATE_ID,
     K05_CROSS_TOLERANCE_MAX_ABS_ENSEMBLE,
     K05_CROSS_TOLERANCE_SPEARMAN_MIN,
     K05_DEFAULT_COMPETITION_DATA_ROOT,
-    K05_NOTEBOOK_PATH,
     K05_SAME_RUNTIME_TOLERANCE,
     K05_SCIENTIFIC_DEFINITION_SHA256,
     K05_STARTING_CHECKPOINT,
@@ -723,7 +723,7 @@ def run_k05_parity(repo_root: str | Path, *, run_notebook_fixtures: bool = True,
             shutil.rmtree(parity_root)
         parity_root.mkdir(parents=True, exist_ok=True)
         manifest = build_k05_fixtures(root, fixture_root)
-    notebook_path = root / K05_NOTEBOOK_PATH
+    notebook_path = root / K05_RELEASE_NOTEBOOK_PATH
     provenance_path = root / "reports/k05_notebook_provenance.json"
     config_path = root / "configs/k05_experimental_calibration.json"
     config_sha = sha256_file(config_path)
@@ -910,7 +910,7 @@ def run_k05_parity(repo_root: str | Path, *, run_notebook_fixtures: bool = True,
         "candidate_id": K05_CANDIDATE_ID,
         "config_sha256": config_sha,
         "scientific_definition_sha256": K05_SCIENTIFIC_DEFINITION_SHA256,
-        "notebook_path": K05_NOTEBOOK_PATH,
+        "notebook_path": K05_RELEASE_NOTEBOOK_PATH,
         "same_runtime_tolerance_abs": K05_SAME_RUNTIME_TOLERANCE,
         "execution_mode": "clean independent Python process per fixture; notebook worker imports only stdlib and executes plain notebook cells without local project imports",
         "environment_results": local_notebook_parity,
@@ -1364,7 +1364,7 @@ def run_k05_parity(repo_root: str | Path, *, run_notebook_fixtures: bool = True,
 Status: **PASS** · Candidate `{K05_CANDIDATE_ID}` · Date {REPORT_DATE}
 
 ## Summary
-- Notebook: `{K05_NOTEBOOK_PATH}` ({notebook_path.stat().st_size:,} bytes; limit 900,000; preferred 750,000).
+- Notebook: `{K05_RELEASE_NOTEBOOK_PATH}` ({notebook_path.stat().st_size:,} bytes; limit 900,000; preferred 750,000).
 - Required third-party runtime dependencies (direct imports): `{", ".join(third_party)}`.
 - Standard-library imports are explicitly exported from authoritative definitions; no runtime package installation, wheelhouse, offline package overlay or network access is present.
 - Kaggle **Install dependencies** must remain **completely empty**.

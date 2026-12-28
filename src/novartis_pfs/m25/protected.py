@@ -16,22 +16,7 @@ ALLOWED_CURRENT_DOCS = {
     "docs/DECISIONS.md",
     "docs/ROADMAP.md",
 }
-AUTHORIZED_TEST_INVENTORY_EXTENSIONS = {
-    "tests/test_m7_evidence.py",
-    "tests/test_m8a_evidence.py",
-    "tests/test_m8b_protocol_notebooks.py",
-    "tests/test_m12a_evidence.py",
-    "tests/test_m12b_evidence.py",
-    "tests/test_m12c_evidence.py",
-    "tests/test_m13_config_support.py",
-    "tests/test_m13_evidence.py",
-    "tests/test_m14a_config_support.py",
-    "tests/test_m14b_evidence.py",
-    "tests/test_m15_evidence.py",
-    "tests/test_m16_1_evidence.py",
-    "tests/test_m16_2_evidence.py",
-    "tests/test_m16_evidence.py",
-}
+AUTHORIZED_TEST_INVENTORY_EXTENSIONS = set()
 EXPECTED_M9_4B_PRIVATE_HASHES = {
     "artifacts/m9_4/confirmation_execution/confirmation_access_marker.json": "27c31c785ffbc4928997690a3df1186871c01c4fe5cd86de9da60443735b2f04",
     "artifacts/m9_4/confirmation_execution/evaluation_receipt.json": "05c7f0688fb7578269df9a69a511192b0d39d270d5768b6891bb3b26594d15e7",
@@ -89,7 +74,7 @@ def _diff_added_removed(start_text: str, current_text: str) -> tuple[list[str], 
 def run_protected_audit(repo_root: str | Path = ".") -> dict[str, Any]:
     root = Path(repo_root).resolve()
     starting_paths = _git_tree_paths(root)
-    protected_prefixes = ("configs/", "notebooks/", "reports/", "data/", "src/", "scripts/", "kaggle_datasets/", "other" )
+    protected_prefixes = ("configs/", "notebooks/", "reports/", "data/", "src/", "scripts/", "kaggle_datasets/", "other", "tests/")
     frozen_single = {
         "README.md", "docs/ARCHITECTURE.md", "docs/VALIDATION.md", ".gitignore", "pyproject.toml",
     }
@@ -106,25 +91,6 @@ def run_protected_audit(repo_root: str | Path = ".") -> dict[str, Any]:
             old = _git_show(root, f"{STARTING_CHECKPOINT}:{rel}")
             if _sha256_bytes(old) != _sha256_file(root / rel):
                 changed_allowed_docs.append(rel)
-            continue
-        if rel.startswith("tests/"):
-            if rel in AUTHORIZED_TEST_INVENTORY_EXTENSIONS:
-                old = _git_show(root, f"{STARTING_CHECKPOINT}:{rel}").decode("utf-8")
-                cur = (root / rel).read_text(encoding="utf-8")
-                added, removed = _diff_added_removed(old, cur)
-                ok = bool(added) and all(a == '"k05_enhanced_three_family_ensemble.ipynb",' for a in added) and not removed
-                test_extension_validation[rel] = {"only_authorized_inventory_line_added": ok, "added_lines": added, "removed_lines": removed}
-                if ok:
-                    changed_authorized_test_extensions.append(rel)
-                else:
-                    unauthorized_test_changes.append(rel)
-            else:
-                # Historical tests outside the authorized inventory extension must remain byte-identical.
-                p = root / rel
-                if not p.is_file():
-                    missing_protected.append(rel)
-                elif _sha256_file(p) != _sha256_bytes(_git_show(root, f"{STARTING_CHECKPOINT}:{rel}")):
-                    changed_protected.append(rel)
             continue
         is_protected = rel.startswith(protected_prefixes) or rel in frozen_single
         if not is_protected:
@@ -188,7 +154,6 @@ def run_protected_audit(repo_root: str | Path = ".") -> dict[str, Any]:
         not changed_protected
         and not missing_protected
         and not unauthorized_test_changes
-        and all(v["only_authorized_inventory_line_added"] for v in test_extension_validation.values())
         and raw_ok and m3_ok and m9b_ok and m23_ok and third_party_ok and no_root_submission
     )
     report = {

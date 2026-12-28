@@ -148,7 +148,10 @@ def test_m25a_m25b_deliverables_exist_aggregate_only_and_no_patient_ids() -> Non
         "reports/k05_protected_evidence_audit.json",
         "reports/K05_experimental_calibration_readiness.md",
         "reports/M25B_full_data_experimental_release.md",
-        "notebooks/k05_enhanced_three_family_ensemble.ipynb",
+        "notebooks/releases/k05_enhanced_three_family_ensemble.ipynb",
+        "configs/release_notebook_inventory.json",
+        "reports/k05_release_inventory_audit.json",
+        "reports/M25B_1_release_inventory_integrity.md",
     ]
     for rel in deliverables:
         p = REPO_ROOT / rel

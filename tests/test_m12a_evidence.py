@@ -347,7 +347,6 @@ def test_m12a_markdown_report_docs_and_decision() -> None:
         "k04_1_native_runtime_ensemble.ipynb",
         "k04_1a_native_runtime_ensemble.ipynb",
         "k04_full_data_three_family_ensemble.ipynb",
-        "k05_enhanced_three_family_ensemble.ipynb",
     ]
     assert not (REPO_ROOT / "submission.csv").exists()
 

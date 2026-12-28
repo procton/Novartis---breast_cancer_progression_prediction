@@ -3,7 +3,7 @@
 Status: **PASS** · Candidate `K05_ENHANCED_THREE_FAMILY_V4_N07` · Date 2026-12-28
 
 ## Summary
-- Notebook: `notebooks/k05_enhanced_three_family_ensemble.ipynb` (608,894 bytes; limit 900,000; preferred 750,000).
+- Notebook: `notebooks/releases/k05_enhanced_three_family_ensemble.ipynb` (608,894 bytes; limit 900,000; preferred 750,000).
 - Required third-party runtime dependencies (direct imports): `numpy, pandas, scipy, xgboost`.
 - Standard-library imports are explicitly exported from authoritative definitions; no runtime package installation, wheelhouse, offline package overlay or network access is present.
 - Kaggle **Install dependencies** must remain **completely empty**.

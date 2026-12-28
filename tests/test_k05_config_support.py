@@ -23,6 +23,7 @@ from novartis_pfs.deployment.k05_pipeline import (
     load_k05_config,
 )
 from novartis_pfs.m25.config import K05_CONFIG_PATH
+from novartis_pfs.m25.release_inventory import K05_RELEASE_NOTEBOOK_PATH, LEGACY_K05_EMBEDDED_NOTEBOOK_PATH
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = REPO_ROOT / K05_CONFIG_PATH
@@ -97,7 +98,10 @@ def test_k05_config_lock_hashes_and_scientific_contract() -> None:
     assert cfg["deployment"]["kaggle_install_dependencies"] == []
     assert cfg["deployment"]["default_kaggle_competition_data_root"] == "/kaggle/input/competitions/novartis-breastcancer"
     assert cfg["deployment"]["submission_path"] == "/kaggle/working/submission.csv"
-    assert cfg["deployment"]["notebook_path"] == "notebooks/k05_enhanced_three_family_ensemble.ipynb"
+    # The locked embedded config keeps the legacy deployment.notebook_path field for exact byte identity;
+    # the externally governed release destination is notebooks/releases/.
+    assert cfg["deployment"]["notebook_path"] == LEGACY_K05_EMBEDDED_NOTEBOOK_PATH == "notebooks/k05_enhanced_three_family_ensemble.ipynb"
+    assert K05_RELEASE_NOTEBOOK_PATH == "notebooks/releases/k05_enhanced_three_family_ensemble.ipynb"
     assert cfg["deployment"]["max_notebook_size_bytes"] == 900000
     assert cfg["deployment"]["preferred_notebook_size_bytes"] == 750000
     assert cfg["deployment"]["env_overrides"] == [

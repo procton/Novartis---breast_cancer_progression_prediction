@@ -211,7 +211,8 @@ def test_k05_runtime_resources_dependency_protected_and_readiness_reports() -> N
     assert prot["third_party_notebook_unchanged"] is True
     assert prot["repository_root_submission_csv_absent"] is True
     assert prot["hash_locked_readme_architecture_validation_unchanged"] is True
-    assert all(v["only_authorized_inventory_line_added"] for v in prot["authorized_test_inventory_extension_validation"].values())
+    assert prot["authorized_test_inventory_extension_files"] == []
+    assert prot["authorized_test_inventory_extension_validation"] == {}
     gen = _load("k05_notebook_generation.json")
     assert gen["status"] == "PASS"
     assert gen["deterministic_regeneration_byte_identical"] is True

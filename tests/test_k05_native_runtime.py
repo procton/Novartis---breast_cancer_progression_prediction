@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from novartis_pfs.m25.release_inventory import K05_RELEASE_NOTEBOOK_PATH
 from novartis_pfs.deployment.k05_pipeline import (
     K05_RUNTIME_FAILURE_ACTION,
     K05RuntimeProfileError,
@@ -19,7 +20,7 @@ from novartis_pfs.deployment.k05_pipeline import (
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = REPO_ROOT / "configs/k05_experimental_calibration.json"
-NOTEBOOK_PATH = REPO_ROOT / "notebooks/k05_enhanced_three_family_ensemble.ipynb"
+NOTEBOOK_PATH = REPO_ROOT / K05_RELEASE_NOTEBOOK_PATH
 WORKER_PATH = REPO_ROOT / "src/novartis_pfs/deployment/k05_notebook_worker.py"
 OLD_NATIVE_PYTHON = REPO_ROOT / "experiments/local/k04_1/venv_kaggle_native/bin/python"
 NEW_NATIVE_PYTHON = REPO_ROOT / "experiments/local/k04_1a/venv_kaggle_native_341/bin/python"

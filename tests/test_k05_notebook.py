@@ -8,14 +8,18 @@ from pathlib import Path
 
 from novartis_pfs.deployment.k03_pipeline import sha256_file
 from novartis_pfs.deployment.k05_notebook import (
-    K05_NOTEBOOK_PATH,
     build_k05_notebook,
     validate_readable_notebook_cells,
+)
+from novartis_pfs.m25.release_inventory import (
+    K05_RELEASE_NOTEBOOK_PATH,
+    K05_EXPECTED_NOTEBOOK_SHA256,
+    K05_EXPECTED_NOTEBOOK_SIZE_BYTES,
 )
 from novartis_pfs.deployment.k05_pipeline import K05_MAX_NOTEBOOK_SIZE_BYTES, K05_PREFERRED_NOTEBOOK_SIZE_BYTES, load_k05_config
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_PATH = REPO_ROOT / K05_NOTEBOOK_PATH
+NOTEBOOK_PATH = REPO_ROOT / K05_RELEASE_NOTEBOOK_PATH
 PROVENANCE_PATH = REPO_ROOT / "reports/k05_notebook_provenance.json"
 CONFIG_PATH = REPO_ROOT / "configs/k05_experimental_calibration.json"
 
@@ -69,9 +73,10 @@ def test_k05_notebook_provenance_verifies_repository_sources_and_deterministic_r
     assert prov["status"] if "status" in prov else True
     assert prov["schema_version"] == "k05-notebook-provenance-v1"
     assert prov["starting_repository_commit"] == "a78784740e5b55786fe879f0346c4324b0296b56"
-    assert prov["notebook_path"] == K05_NOTEBOOK_PATH
+    assert prov["notebook_path"] == K05_RELEASE_NOTEBOOK_PATH
     assert prov["notebook_sha256"] == sha256_file(NOTEBOOK_PATH)
-    assert prov["notebook_size_bytes"] == NOTEBOOK_PATH.stat().st_size == 608894
+    assert prov["notebook_size_bytes"] == NOTEBOOK_PATH.stat().st_size == K05_EXPECTED_NOTEBOOK_SIZE_BYTES == 608894
+    assert prov["notebook_sha256"] == K05_EXPECTED_NOTEBOOK_SHA256
     assert prov["notebook_size_within_limit"] is True and prov["notebook_size_below_preferred"] is True
     assert prov["cell_counts"] == {"total": 62, "markdown": 17, "code": 45}
     assert len(prov["notebook_sections"]) == 15
@@ -111,7 +116,7 @@ def test_k05_notebook_contains_no_patient_identifiers_or_local_paths() -> None:
             for row in csv.DictReader(fh):
                 ids.add(str(row["USUBJID"]))
     assert len(ids) == 1152
-    for rel in (K05_NOTEBOOK_PATH, "reports/k05_notebook_provenance.json", "reports/k05_notebook_generation.json"):
+    for rel in (K05_RELEASE_NOTEBOOK_PATH, "reports/k05_notebook_provenance.json", "reports/k05_notebook_generation.json"):
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")
         tokens = set(re.findall(r"(?<![0-9a-fA-F])[0-9a-f]{16}(?![0-9a-fA-F])", text))
         assert sorted(tokens & ids) == [], rel

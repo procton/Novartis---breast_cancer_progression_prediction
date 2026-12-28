@@ -277,7 +277,6 @@ def test_committed_research_notebooks_policy_provenance_and_deterministic_regene
         "k04_1_native_runtime_ensemble.ipynb",
         "k04_1a_native_runtime_ensemble.ipynb",
         "k04_full_data_three_family_ensemble.ipynb",
-        "k05_enhanced_three_family_ensemble.ipynb",
     ]
     notebook_cases = (
         (PREFLIGHT_NB, PREFLIGHT_PROV, PREFLIGHT_SECTIONS, "preflight"),

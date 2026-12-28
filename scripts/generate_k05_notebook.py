@@ -19,9 +19,13 @@ if str(ROOT / "src") not in sys.path:
 
 from novartis_pfs.deployment.k03_pipeline import sha256_bytes, sha256_file
 from novartis_pfs.deployment.k05_notebook import (
-    K05_NOTEBOOK_PATH,
     build_k05_notebook,
     validate_readable_notebook_cells,
+)
+from novartis_pfs.m25.release_inventory import (
+    K05_EXPECTED_NOTEBOOK_SHA256,
+    K05_EXPECTED_NOTEBOOK_SIZE_BYTES,
+    K05_RELEASE_NOTEBOOK_PATH,
 )
 from novartis_pfs.deployment.k05_pipeline import K05_SCIENTIFIC_DEFINITION_SHA256, load_k05_config
 
@@ -91,7 +95,7 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(args.repo_root).resolve()
     t0 = time.perf_counter()
-    notebook_path = root / K05_NOTEBOOK_PATH
+    notebook_path = root / K05_RELEASE_NOTEBOOK_PATH
     provenance_path = root / "reports/k05_notebook_provenance.json"
     config_path = root / "configs/k05_experimental_calibration.json"
     config, config_sha = load_k05_config(config_path)
@@ -114,7 +118,7 @@ def main() -> int:
         tmp_base = None
     with tempfile.TemporaryDirectory(prefix="k05_notebook_regen_", dir=str(tmp_base) if tmp_base else None) as td:
         temp_root = Path(td)
-        temp_nb = temp_root / K05_NOTEBOOK_PATH
+        temp_nb = temp_root / K05_RELEASE_NOTEBOOK_PATH
         temp_prov = temp_root / "reports/k05_notebook_provenance.json"
         build_k05_notebook(
             repo_root=root,
@@ -128,11 +132,13 @@ def main() -> int:
         regen_sha = sha256_bytes(second_bytes)
     if not deterministic:
         raise RuntimeError("K05 notebook deterministic regeneration mismatch")
+    if provenance["notebook_sha256"] != K05_EXPECTED_NOTEBOOK_SHA256 or provenance["notebook_size_bytes"] != K05_EXPECTED_NOTEBOOK_SIZE_BYTES or sha256_file(notebook_path) != K05_EXPECTED_NOTEBOOK_SHA256 or notebook_path.stat().st_size != K05_EXPECTED_NOTEBOOK_SIZE_BYTES:
+        raise RuntimeError("Regenerated K05 notebook bytes/hash/size differ from accepted immutable identity")
     report = {
         "schema_version": "k05-notebook-generation-v1",
         "date": "2026-12-28",
         "status": "PASS",
-        "notebook_path": K05_NOTEBOOK_PATH,
+        "notebook_path": K05_RELEASE_NOTEBOOK_PATH,
         "notebook_sha256": provenance["notebook_sha256"],
         "notebook_size_bytes": provenance["notebook_size_bytes"],
         "notebook_size_limit_bytes": provenance["notebook_size_limit_bytes"],
