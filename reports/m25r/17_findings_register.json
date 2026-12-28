@@ -1,0 +1,149 @@
+{
+  "scope": "Independent M25R audit of Git f0c1e6a59553e3d3ca5849cbfcc116968c54c190 with 974-patient development-only diagnostics",
+  "severity_counts": {"CRITICAL": 0, "HIGH": 5, "MEDIUM": 7, "LOW": 1, "OBSERVATION": 2},
+  "findings": [
+    {
+      "id": "M25R-01",
+      "severity": "HIGH",
+      "evidence_level": "VERIFIED_BY_DIAGNOSTIC",
+      "claim": "K05's explicit-future-time guard does not enforce associated prior-medication response or discontinuation eligibility for an explicitly post-landmark completion.",
+      "sources": ["src/novartis_pfs/deployment/k05_pipeline.py:305", "src/novartis_pfs/features/m5_factory.py:1749", "src/novartis_pfs/features/m5_factory.py:2120", "configs/k05_experimental_calibration.json:470", "reports/m25r/08_independent_numerical_checks.json", "reports/m23_1_temporal_integrity_audit.md:42"],
+      "supporting_evidence": "A synthetic explicit-future-end history with nonblank linked fields passes the validator and changes both derived summaries in the accepted C7 input family. An explicit future start is rejected.",
+      "counterevidence": "No explicit future-end row in the audited development subset. The organizer's described masking should suppress such payloads. Blank times can be legitimate. Hidden incidence and score effect are unknown.",
+      "consequence": "The release's fail-closed claim is broader than implementation, with a possible material ranking or temporal-eligibility issue if the boundary is violated.",
+      "recommended_correction_or_experiment": "Version an as-of guard, clarify blank and linked-field policies, and test fixed P0–P3 as specified in report 20.",
+      "estimated_effort": "About one focused implementation/review cycle and a bounded CPU replay.",
+      "existing_scientific_evidence_validity": "Development comparisons remain interpretable as executed on reviewed data. Their validity under unresolved endpoint provenance is conditional."
+    },
+    {
+      "id": "M25R-02",
+      "severity": "HIGH",
+      "evidence_level": "VERIFIED_IN_CODE",
+      "claim": "The live M17A historical allowlist rejects the sole current K05 release notebook despite exact K05 byte/provenance parity.",
+      "sources": ["src/novartis_pfs/m17a/runner.py:147", "configs/release_notebook_inventory.json", "reports/M25B_1_release_inventory_integrity.md:23", "reports/m25r/08_independent_numerical_checks.json"],
+      "supporting_evidence": "Independent AST extraction of the allowlist against Git-tracked paths identifies exactly one unexpected notebook. The historical full run recorded two related test failures.",
+      "counterevidence": "This affects repo-level integrity regression. The K05 generated source and native profile probes passed, and the historical parity report shows the same model behavior.",
+      "consequence": "M25B.1 remains blocked on current full-regression integrity, not a model or runtime failure.",
+      "recommended_correction_or_experiment": "Version a historical snapshot check and a current release-inventory check under Owner-approved engineering scope, without rewriting historical evidence.",
+      "estimated_effort": "One bounded engineering cycle plus full authorized regression verification.",
+      "existing_scientific_evidence_validity": "No scientific numbers invalidated by the tracked-path conflict."
+    },
+    {
+      "id": "M25R-03",
+      "severity": "HIGH",
+      "evidence_level": "VERIFIED_IN_DATA",
+      "claim": "The scientific estimator cannot identify trial transport or the combined metric from registry data.",
+      "sources": ["docs/VALIDATION.md:18", "src/novartis_pfs/validation/metric.py:386", "reports/m25r/phase1_aggregate_diagnostics.json", "reports/m25r/05_validation_audit.md"],
+      "supporting_evidence": "All 974 audited outcome-bearing encounters belong to the registry; the evaluator apportions half of the official metric to trial. Prespecified stresses change registry inputs and preserve registry outcomes.",
+      "counterevidence": "The project consistently labels most local results as registry-only. Documented clinical mechanisms justify bounded transfer hypotheses and no leakage was identified in the checked validation path.",
+      "consequence": "Fine-grained registry optimization can leave the most consequential transfer risk unresolved. Domain routing and failure explanations are unidentified without independent evidence.",
+      "recommended_correction_or_experiment": "Maintain separate evidence for clean ranking and explicitly hypothetical transfer scenarios. Require genuinely compatible new evidence for trial claims.",
+      "estimated_effort": "Short reporting/governance change; genuine target evidence may be unavailable.",
+      "existing_scientific_evidence_validity": "Registry estimates retain their local interpretation. They cannot substantiate target-domain effects."
+    },
+    {
+      "id": "M25R-04",
+      "severity": "HIGH",
+      "evidence_level": "VERIFIED_BY_DIAGNOSTIC",
+      "claim": "Effect sizes driving several late-stage decisions are near or below the conditional resolution of repeatedly reused development folds.",
+      "sources": ["src/novartis_pfs/modeling/bootstrap.py:78", "reports/M20_prospective_validation_governance.md:21", "reports/m23_paired_comparisons.json", "reports/m25r/06_statistical_power_assessment.json"],
+      "supporting_evidence": "N07 over N08 is +0.000195 with an interval spanning zero and seven fold losses. Fixed-OOF conditional 80%-power differences are about 0.00323 versus N08 and 0.00496 versus K03. Both exclude model refitting and project-wide selection.",
+      "counterevidence": "Fold pairing and patient-level resampling improve precision; many negative results are much larger than these particular uncertainties. The project already increased cheap panels to 15 folds.",
+      "consequence": "Small apparent improvements and near-tied negative decisions are unreliable if interpreted as decisive. More repetitions on the same subjects do not recover independent confirmation.",
+      "recommended_correction_or_experiment": "Lock panels and contrast-specific practical margins; report indeterminate outcomes and refitting/selection limitations. Keep broad hypotheses open only when a distinct mechanism is specified.",
+      "estimated_effort": "One protocol update; bounded panel sizing rather than expansion of every campaign.",
+      "existing_scientific_evidence_validity": "Paired evidence remains informative for locked comparisons, conditional on model selection and folds."
+    },
+    {
+      "id": "M25R-05",
+      "severity": "HIGH",
+      "evidence_level": "VERIFIED_BY_DIAGNOSTIC",
+      "claim": "Startup truncation can hide binding operational policy because AGENTS.md mixes mandatory rules and milestone archives.",
+      "sources": ["AGENTS.md:139", "AGENTS.md:159", "AGENTS.md:226", "AGENTS.md:378", "reports/m25r/phase2_inventory.json", "reports/m25r/11_governance_audit.md"],
+      "supporting_evidence": "Startup omitted 77.5% of the snapshot. Permanent native-runtime, confidentiality and release-directory instructions appear after the cutoff, alongside extensive result history. Current line/byte index covers the entire file.",
+      "counterevidence": "Core data and role constraints appear in the opening sections, and full-file review can recover the omitted policies.",
+      "consequence": "An automated agent can miss active access restrictions or misread superseded instructions. Large historical sections also expose outcomes before independent reasoning.",
+      "recommended_correction_or_experiment": "Compact the root operational contract, pin scoped policy links and move history into decision and evidence files with a size/precedence check.",
+      "estimated_effort": "One governance review cycle and a small CI validation.",
+      "existing_scientific_evidence_validity": "Historical result artifacts remain valid in their original scope; the startup delivery mechanism needs redesign."
+    },
+    {
+      "id": "M25R-06",
+      "severity": "MEDIUM",
+      "evidence_level": "SUPPORTED_BY_HISTORICAL_REPORT",
+      "claim": "M16's measurement reconstruction stop gate did not test the underlying joint trajectory prognostic hypothesis.",
+      "sources": ["reports/M16_joint_longitudinal_health_state.md", "reports/M16_1_independent_eb_survival_screening.md", "reports/m25r/15_missed_opportunities.md"],
+      "recommended_correction_or_experiment": "If authorized, test one partially pooled survival-directed value-trajectory mechanism with equal-capacity and shuffled-time controls."
+    },
+    {
+      "id": "M25R-07",
+      "severity": "MEDIUM",
+      "evidence_level": "VERIFIED_BY_DIAGNOSTIC",
+      "claim": "N07's time-bin margins over N08 have opposite signs, and train-reference ECDFs can lose pair ordering within plateaus.",
+      "sources": ["src/novartis_pfs/m23/normalization.py:72", "reports/m25r/06_statistical_power_assessment.json", "reports/m25r/08_independent_numerical_checks.json"],
+      "recommended_correction_or_experiment": "Treat normalization as rank-geometry choice and support time-specific pair-reference sensitivity before any new tuning."
+    },
+    {
+      "id": "M25R-08",
+      "severity": "MEDIUM",
+      "evidence_level": "SUPPORTED_BY_HISTORICAL_REPORT",
+      "claim": "Raw scenario count overstates independent robustness evidence, and several historical scenario interventions reward models that ignore affected data.",
+      "sources": ["reports/M24B_1_scenario_duplication_erratum.md", "reports/M24B_distributionally_robust_survival_learning.md"],
+      "recommended_correction_or_experiment": "Deduplicate by mechanism, declare training overlap and report clean health-value retention separately from omission tolerance."
+    },
+    {
+      "id": "M25R-09",
+      "severity": "MEDIUM",
+      "evidence_level": "VERIFIED_IN_CODE",
+      "claim": "K05 maps missing or empty supplementary files to the same structural empty input without preserving that distinction to the feature source.",
+      "sources": ["src/novartis_pfs/deployment/k05_pipeline.py:809", "reports/m25r/09_production_notebook_audit.md"],
+      "recommended_correction_or_experiment": "Record aggregate availability and missing-file reason while retaining supported empty-modality inference."
+    },
+    {
+      "id": "M25R-10",
+      "severity": "MEDIUM",
+      "evidence_level": "UNVERIFIED",
+      "claim": "Exact death and competing-event handling is not resolved by the accessible competition documentation or binary label.",
+      "sources": ["docs/COMPETITION.md:5", "reports/m25r/01_independent_first_principles.md", "reports/m25r/14_external_references.json"],
+      "recommended_correction_or_experiment": "Clarify using the original official packet when obtainable. Keep composite-PFS transfer eligibility separate in the meantime."
+    },
+    {
+      "id": "M25R-11",
+      "severity": "MEDIUM",
+      "evidence_level": "VERIFIED_IN_CODE",
+      "claim": "The public notebook's final branch relies on public-score-derived weights, cohort-relative inputs and unsupported masked-code semantics.",
+      "sources": ["other/day-99-a-second-opinion-beyond-0-73.ipynb", "reports/m25r/12_public_notebook_review.md"],
+      "recommended_correction_or_experiment": "Keep it reference-only, and evaluate only independently specified, temporally eligible value and estimator ideas. Exact public results and official eligibility of all branches are unverified."
+    },
+    {
+      "id": "M25R-12",
+      "severity": "MEDIUM",
+      "evidence_level": "SUPPORTED_BY_HISTORICAL_REPORT",
+      "claim": "M21.2's cross-fitted complementarity panel cannot reject full-support residual modeling in general.",
+      "sources": ["reports/M21_2_explicit_complementarity_survival_ranking.md:34", "reports/m25r/07_model_mathematics_audit.md"],
+      "recommended_correction_or_experiment": "Retain the negative decision for offset models and do not spend a new panel unless it uses a genuinely different mechanism."
+    },
+    {
+      "id": "M25R-13",
+      "severity": "LOW",
+      "evidence_level": "VERIFIED_IN_CODE",
+      "claim": "A K05 pipeline test's no-clipping check is tautological due to an unconditional shortcut. Separate extreme-C7 parity checks provide real evidence.",
+      "sources": ["tests/test_k05_pipeline.py:94", "src/novartis_pfs/deployment/k05_parity.py:977"],
+      "recommended_correction_or_experiment": "In future live tests keep an assertion with extreme finite risks and explicitly compare to the unbounded arithmetic; preserve the historical test snapshot."
+    },
+    {
+      "id": "M25R-14",
+      "severity": "OBSERVATION",
+      "evidence_level": "VERIFIED_BY_DIAGNOSTIC",
+      "claim": "The reviewed official metric, core pair/AFT math and K05 notebook closure pass the bounded correctness checks.",
+      "sources": ["reports/m25r/08_independent_numerical_checks.json", "reports/m25r/16_independent_diagnostics.md"]
+    },
+    {
+      "id": "M25R-15",
+      "severity": "OBSERVATION",
+      "evidence_level": "VERIFIED_BY_DIAGNOSTIC",
+      "claim": "The effect of C7's appended projection coordinates is expressible as anisotropic regularization of the original linear feature space.",
+      "sources": ["src/novartis_pfs/m21_1/math_core.py:785", "reports/m25r/07_model_mathematics_audit.md", "reports/m25r/08_independent_numerical_checks.json"]
+    }
+  ]
+}
