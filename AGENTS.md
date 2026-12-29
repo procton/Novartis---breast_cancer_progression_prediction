@@ -28,7 +28,11 @@ data-access scope take precedence. Do not expand scope or start a new scientific
 ## 3. Authorization and milestone boundaries
 Work only inside the explicit milestone authorization. Any unlisted capability, scientific
 direction, data acquisition, release action or resource expansion requires new explicit
-Owner authorization after Architect review. At present no M26 work is authorized.
+Owner authorization after Architect review. New scientific milestones, confirmation access,
+full-data production refits, notebook generation, Kaggle execution and submissions require
+the applicable Owner authorization after Architect review. Current milestone status and
+authorization boundaries are recorded in docs/STATUS.md; never hardcode future milestone
+numbers or stale milestone-specific authorization statements into this permanent contract.
 
 ## 4. Authoritative documentation index
 - Operational contract and precedence: this file.

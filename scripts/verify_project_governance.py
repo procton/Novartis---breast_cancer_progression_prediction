@@ -34,6 +34,7 @@ from novartis_pfs.governance.inventory import (  # noqa: E402
     build_startup_readiness_report,
     generate_all_reports,
 )
+from novartis_pfs.governance.m26x_artifacts import verify_m26x_artifacts  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -45,6 +46,7 @@ def run_checks(repo_root: Path) -> dict:
     budget = simulate_instruction_budget(repo_root)
     startup = build_startup_readiness_report(repo_root)
     protected = build_protected_evidence_report(repo_root)
+    m26x_artifacts = verify_m26x_artifacts(repo_root)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -78,6 +80,8 @@ def run_checks(repo_root: Path) -> dict:
         failures.append("startup_readiness")
     if protected.get("status") != "PASS":
         failures.append("protected_evidence")
+    if m26x_artifacts.get("status") != "PASS" or not m26x_artifacts.get("all_checks_passed"):
+        failures.append("m26x_authorized_artifacts")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -110,6 +114,12 @@ def run_checks(repo_root: Path) -> dict:
             "raw_csvs_verified": protected["raw_csv_files_verified"],
             "private_m9_4b_hashes_verified": protected["private_m9_4b_artifacts_verified_hash_only"],
             "legacy_m25b1_inventory_compatible": legacy_ok,
+            "m26x_authorized_artifacts_status": m26x_artifacts["status"],
+            "m26x_authorized_artifacts_verified": m26x_artifacts["verified_count"],
+            "m26x_authorized_artifacts_registered": m26x_artifacts["registered_count"],
+            "m26x_authorized_manifest_sha256": m26x_artifacts["manifest_sha256"],
+            "m26x_frozen_phase1_sha256": m26x_artifacts["frozen_phase1_sha256"],
+            "m26x_principal_report_sha256": m26x_artifacts["principal_report_sha256"],
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

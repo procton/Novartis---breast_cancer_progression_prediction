@@ -1,0 +1,1170 @@
+{
+ "lrt_vs_deltaC_power": {
+  "calibration": {
+   "baseline_population_C_n4000": 0.6391697968441448,
+   "censor_exp_scale": 2300.0,
+   "censoring_fraction": 0.29474999999999996,
+   "sig_s": 0.52
+  },
+  "peak_rss_kib": 521444,
+  "runtime_seconds": 403.9787440309883,
+  "scenarios": {
+   "gamma=0.0": {
+    "B": 60,
+    "LRT_power_alpha05": 0.058333333333333334,
+    "apparent_deltaC_bootstrap_CI_excludes_0_power": 0.016666666666666666,
+    "apparent_deltaC_point_ge_0.001_rate": 0.125,
+    "mean_apparent_deltaC": 0.0003910906657777935,
+    "n_sims": 120,
+    "population_deltaC_mean_of_3_reps_n4000": 0.0
+   },
+   "gamma=0.08": {
+    "B": 60,
+    "LRT_power_alpha05": 0.5416666666666666,
+    "apparent_deltaC_bootstrap_CI_excludes_0_power": 0.10833333333333334,
+    "apparent_deltaC_point_ge_0.001_rate": 0.5583333333333333,
+    "mean_apparent_deltaC": 0.002068944207025188,
+    "n_sims": 120,
+    "population_deltaC_mean_of_3_reps_n4000": 0.002646679842831623
+   },
+   "gamma=0.14": {
+    "B": 60,
+    "LRT_power_alpha05": 0.975,
+    "apparent_deltaC_bootstrap_CI_excludes_0_power": 0.3416666666666667,
+    "apparent_deltaC_point_ge_0.001_rate": 0.9166666666666666,
+    "mean_apparent_deltaC": 0.0053730203187798385,
+    "n_sims": 120,
+    "population_deltaC_mean_of_3_reps_n4000": 0.0067723374893453965
+   },
+   "gamma=0.2": {
+    "B": 60,
+    "LRT_power_alpha05": 1.0,
+    "apparent_deltaC_bootstrap_CI_excludes_0_power": 0.6916666666666667,
+    "apparent_deltaC_point_ge_0.001_rate": 0.9833333333333333,
+    "mean_apparent_deltaC": 0.011248652977248762,
+    "n_sims": 120,
+    "population_deltaC_mean_of_3_reps_n4000": 0.012375222879852857
+   }
+  }
+ },
+ "note": "Synthetic data only. Independent scalar oracles (no M26 imports) and simulation studies. Aggregate-only.",
+ "oracle_checks": {
+  "all_passed": true,
+  "censoring_reversal_example": {
+   "D_latent": 0.18255711606642927,
+   "D_observed_weighted": -0.19039863913533783,
+   "censoring_rate_per_day": 0.0022803324264565237,
+   "lam_i": [
+    6.173863471134233e-05,
+    0.0011168070446941944,
+    0.003303252640740037
+   ],
+   "lam_j": [
+    0.0018538085432376495,
+    8.802326929871422e-05,
+    5.860001895700006e-05
+   ],
+   "margin": 0.18255711606642927
+  },
+  "checks": [
+   {
+    "check": "exposure_event_accounting_vs_project",
+    "max_abs_error": 0.0,
+    "n_trials": 4009,
+    "oracle_event_allocation_errors": 0,
+    "oracle_exposure_sum_error": 0.0,
+    "passed": true,
+    "seed": 11,
+    "tolerance": 1e-12
+   },
+   {
+    "check": "direct_loglik_vs_exposure_form",
+    "max_abs_error": 1.7053025658242404e-13,
+    "n_trials": 6,
+    "passed": true,
+    "seed": 21,
+    "tolerance": 1e-09
+   },
+   {
+    "check": "gradient_central_FD_vs_project_analytic_scaleaware",
+    "max_abs_error": 1.725441236402305e-09,
+    "max_abs_grad_diff": 2.4267837461788844e-09,
+    "max_abs_objective_diff_vs_project": 2.6645352591003757e-15,
+    "n_trials": 6,
+    "passed": true,
+    "seed": 21,
+    "tolerance": 1e-06
+   },
+   {
+    "check": "directional_curvature_FD_vs_analytic_Hessian_rel",
+    "convex_at_all_tested_points": true,
+    "max_abs_error": 8.553913495677385e-08,
+    "min_eigenvalue_of_penalised_Hessian_over_random_points": 0.1465478505234075,
+    "n_trials": 30,
+    "passed": true,
+    "seed": 21,
+    "tolerance": 0.0001
+   },
+   {
+    "check": "unconstrained_beta_plus_gamma_k_is_nonidentifiable (invariance under (beta+c, gamma-c))",
+    "interpretation": "objective is exactly invariant along a null direction => zero-sum constraint is necessary",
+    "max_abs_error": 0.0,
+    "n_trials": 1,
+    "passed": true,
+    "seed": 22,
+    "tolerance": 1e-12
+   },
+   {
+    "check": "pair_integral_closed_form_vs_scipy_quad",
+    "max_abs_error": 2.220446049250313e-16,
+    "n_trials": 300,
+    "passed": true,
+    "seed": 31,
+    "tolerance": 1e-10
+   },
+   {
+    "check": "pair_integral_project_vs_oracle_closed_form",
+    "max_abs_error": 1.1102230246251565e-16,
+    "n_trials": 300,
+    "passed": true,
+    "seed": 31,
+    "tolerance": 1e-12
+   },
+   {
+    "check": "pair_antisymmetry",
+    "max_abs_error": 0.0,
+    "n_trials": 300,
+    "passed": true,
+    "seed": 31,
+    "tolerance": 1e-15
+   },
+   {
+    "check": "pair_self_comparison_zero",
+    "max_abs_error": 0.0,
+    "n_trials": 300,
+    "passed": true,
+    "seed": 31,
+    "tolerance": 1e-15
+   },
+   {
+    "check": "pair_bound_|D|<=1",
+    "max_abs_error": 0.0,
+    "n_trials": 300,
+    "passed": true,
+    "seed": 31,
+    "tolerance": 0.0
+   },
+   {
+    "check": "PH_identity_D=tanh(dLP/2)_vs_quad",
+    "max_abs_error": 2.220446049250313e-16,
+    "n_trials": 200,
+    "passed": true,
+    "seed": 41,
+    "tolerance": 1e-09
+   },
+   {
+    "check": "PH_finite_cumulative_hazard_shrunken_identity",
+    "formula": "(r_i-r_j)/(r_i+r_j) * (1-exp(-(r_i+r_j) L)),  L=Lambda_0(inf)<inf",
+    "max_abs_error": 2.220446049250313e-16,
+    "n_trials": 200,
+    "passed": true,
+    "seed": 41,
+    "tolerance": 1e-09
+   },
+   {
+    "check": "finite_Lambda_unresolved_mass_identity",
+    "max_abs_error": 2.220446049250313e-16,
+    "n_trials": 200,
+    "passed": true,
+    "seed": 41,
+    "tolerance": 1e-09
+   },
+   {
+    "check": "finite_horizon_mass_conservation P(i<j,<=H)+P(j<i,<=H)+S_iS_j(H)=1",
+    "max_abs_error": 2.220446049250313e-16,
+    "n_trials": 200,
+    "passed": true,
+    "seed": 42,
+    "tolerance": 1e-10
+   },
+   {
+    "check": "finite_horizon_closed_form_vs_quad",
+    "max_abs_error": 2.220446049250313e-16,
+    "n_trials": 200,
+    "passed": true,
+    "seed": 42,
+    "tolerance": 1e-10
+   },
+   {
+    "check": "reference_average_equals_1_minus_2_E_Fbar(T_i)",
+    "max_abs_error": 4.440892098500626e-16,
+    "n_trials": 20,
+    "passed": true,
+    "seed": 43,
+    "tolerance": 1e-09
+   },
+   {
+    "check": "censoring_weighted_preference_identity W_ij-W_ji = int S_iS_jG_iG_j(h_i-h_j)",
+    "max_abs_error": 2.220446049250313e-16,
+    "n_trials": 100,
+    "passed": true,
+    "seed": 51,
+    "tolerance": 1e-10
+   },
+   {
+    "check": "PH_with_covariate_dependent_censoring_never_flips_sign",
+    "flips": 0,
+    "max_abs_error": 0.0,
+    "n_trials": 100,
+    "note": "G_i G_j is symmetric in (i,j) so it multiplies both orientations identically",
+    "passed": true,
+    "seed": 51,
+    "tolerance": 0.0
+   },
+   {
+    "MC_mean_comparable_pairs": 5110.633333333333,
+    "MC_standard_error": 41.372955539750386,
+    "check": "integer_day_comparable_pair_probability_left_limit_convention",
+    "max_abs_error": 0.2096161359938038,
+    "n_trials": 60,
+    "own_counting_vs_lifelines_C_abs_diff": 0.0,
+    "passed": true,
+    "predicted_left_limit_convention_G(t-)": 5119.305772408219,
+    "predicted_naive_G(t)_convention": 4920.293372811584,
+    "seed": 61,
+    "tolerance": "|z|<3.5 and |C_own-C_lifelines|<1e-12",
+    "z_left_limit": -0.2096161359938038,
+    "z_naive": 4.600588912215227
+   },
+   {
+    "cases": {
+     "equal_hazards": {
+      "oracle_closed": 0.0,
+      "project": 0.0,
+      "quad": 0.0
+     },
+     "huge_hazard_underflow_S": {
+      "oracle_closed": 0.999600079984003,
+      "project": 0.999600079984003,
+      "quad": NaN
+     },
+     "tiny_hazard_1e-300": {
+      "oracle_closed": -1.0,
+      "project": -1.0,
+      "quad": NaN
+     },
+     "zero_hazards_everywhere": {
+      "oracle_closed": 0.0,
+      "project": 0.0,
+      "quad": NaN
+     },
+     "zero_last_interval_both": {
+      "oracle_closed": -0.11998414265416779,
+      "project": -0.1199841426541678,
+      "quad": NaN
+     }
+    },
+    "check": "numerical_stability_extreme_hazards",
+    "max_abs_error": 1.3877787807814457e-17,
+    "n_trials": 5,
+    "passed": true,
+    "seed": null,
+    "tolerance": 1e-10
+   }
+  ],
+  "command": "OMP_NUM_THREADS=4 .venv/bin/python reports/m26x/diagnostics/oracle_checks.py",
+  "contrast_basis_derived_here": [
+   [
+    0.7071067811865475,
+    0.4082482904638631
+   ],
+   [
+    -0.7071067811865475,
+    0.4082482904638631
+   ],
+   [
+    0.0,
+    -0.8164965809277261
+   ]
+  ],
+  "data_used": "synthetic only",
+  "numpy": "2.5.5",
+  "peak_rss_kib": 142788,
+  "runtime_seconds": 19.527293394028675,
+  "script": "reports/m26x/diagnostics/oracle_checks.py"
+ },
+ "penalty_and_power_simulations": {
+  "count_representation": {
+   "lambda_beta=0.1": {
+    "count_common_coefficient_in_B": 0.014338471954112605,
+    "kendall_tau_of_PH_linear_predictors": 0.9900000000000001,
+    "max_abs_log_hazard_difference_A_vs_B": 0.01088060957552539,
+    "objective_A_minus_B_unpenalised_part": 1.861977948047766e-05
+   },
+   "lambda_beta=1e-08": {
+    "count_common_coefficient_in_B": 0.015427413786085009,
+    "kendall_tau_of_PH_linear_predictors": 1.0,
+    "max_abs_log_hazard_difference_A_vs_B": 4.406378835142277e-07,
+    "objective_A_minus_B_unpenalised_part": 2.3860913245243864e-12
+   },
+   "missing_constituents_MCAR_3pct": {
+    "fraction_patients_with_any_missing_slot": 0.1475,
+    "fraction_with_count_imputed_differently_projectrule_vs_slotwise": 0.09625,
+    "mean_abs_count_error_project_rule_vs_truth_in_missing_rows": 0.6610169491525424,
+    "mean_abs_count_error_slotwise_vs_truth_in_missing_rows": 0.09322033898305085,
+    "note": "In the 974-patient development population no METALOC slot is blank (see 04_data_information_coverage.md), so this branch is inactive in M26 but would silently degrade the time-axis if triggered."
+   }
+  },
+  "lambda_beta": 0.1,
+  "n_sims": 100,
+  "n_test": 2500,
+  "n_train": 779,
+  "p": 12,
+  "peak_rss_kib": 266324,
+  "runtime_seconds": 401.12053363904124,
+  "scenarios": {
+   "s=0.0": {
+    "LRT_power_alpha_0.05_df4_unpenalised": 0.07,
+    "by_lambda_gamma": {
+     "0.0": {
+      "dC_se": 5.9809100703884965e-05,
+      "dC_tv_pair_minus_ph_mean": -2.7841359931125574e-05,
+      "fraction_dC_ge_0.001": 0.03,
+      "fraction_dC_gt_0": 0.47,
+      "gamma_norm_ratio_est_over_true": null,
+      "gamma_regression_slope_on_truth": null,
+      "shrink_factors_from_information": null
+     },
+     "0.05": {
+      "dC_se": 4.4099351734982976e-05,
+      "dC_tv_pair_minus_ph_mean": -4.791918273727714e-07,
+      "fraction_dC_ge_0.001": 0.01,
+      "fraction_dC_gt_0": 0.51,
+      "gamma_norm_ratio_est_over_true": null,
+      "gamma_regression_slope_on_truth": null,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 2.9738517007411245,
+       "eigs_data_info_per_patient": [
+        0.12044465473960704,
+        0.13697924126837505,
+        0.1563710787882311,
+        0.17410814810181283
+       ],
+       "shrink_factors": [
+        0.7066496448575265,
+        0.7325906359399864,
+        0.7577179889081852,
+        0.7768934310354263
+       ]
+      }
+     },
+     "0.5": {
+      "dC_se": 1.3502287741119667e-05,
+      "dC_tv_pair_minus_ph_mean": 1.0940885761359098e-05,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.56,
+      "gamma_norm_ratio_est_over_true": null,
+      "gamma_regression_slope_on_truth": null,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.905686447087747,
+       "eigs_data_info_per_patient": [
+        0.12044465473960704,
+        0.13697924126837505,
+        0.1563710787882311,
+        0.17410814810181283
+       ],
+       "shrink_factors": [
+        0.19412634764362047,
+        0.21504506331417844,
+        0.2382357843628909,
+        0.25827925176705724
+       ]
+      }
+     },
+     "5.0": {
+      "dC_se": 2.4069233522513737e-06,
+      "dC_tv_pair_minus_ph_mean": 2.1672124343619094e-06,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.52,
+      "gamma_norm_ratio_est_over_true": null,
+      "gamma_regression_slope_on_truth": null,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.11416331864683633,
+       "eigs_data_info_per_patient": [
+        0.12044465473960704,
+        0.13697924126837505,
+        0.1563710787882311,
+        0.17410814810181283
+       ],
+       "shrink_factors": [
+        0.023522303796042508,
+        0.02666532894817644,
+        0.03032580014101292,
+        0.033649885761604464
+       ]
+      }
+     }
+    },
+    "early_to_late_hazard_ratio_per_SD_axis": 1.0,
+    "mean_LRT_statistic": 4.426708172742602,
+    "mean_PH_heldout_C": 0.6385819300413883,
+    "mean_data_information_eigs_per_patient_theta_block": [
+     0.12044465473960704,
+     0.13697924126837505,
+     0.1563710787882311,
+     0.17410814810181283
+    ],
+    "mean_event_fraction": 0.4394223363286265,
+    "oracle_PHprojection_minus_fittedPH_heldout_dC_estimation_error": {
+     "mean": 0.0076676067809017855,
+     "se": 0.00046680027308695644
+    },
+    "oracle_true_hazard_pair_minus_PH_heldout_dC": {
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "true_gamma_profile": "(+s, 0, -s) on both axes"
+   },
+   "s=0.05": {
+    "LRT_power_alpha_0.05_df4_unpenalised": 0.1,
+    "by_lambda_gamma": {
+     "0.0": {
+      "dC_se": 9.175321096198014e-05,
+      "dC_tv_pair_minus_ph_mean": -0.00034858030019418117,
+      "fraction_dC_ge_0.001": 0.05,
+      "fraction_dC_gt_0": 0.37,
+      "gamma_norm_ratio_est_over_true": 2.0417954587666385,
+      "gamma_regression_slope_on_truth": 1.0160657402422286,
+      "shrink_factors_from_information": null
+     },
+     "0.05": {
+      "dC_se": 6.630901651148203e-05,
+      "dC_tv_pair_minus_ph_mean": -0.00021791090505215326,
+      "fraction_dC_ge_0.001": 0.03,
+      "fraction_dC_gt_0": 0.39,
+      "gamma_norm_ratio_est_over_true": 1.5041884264061958,
+      "gamma_regression_slope_on_truth": 0.7661167913526995,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 2.9729595466222305,
+       "eigs_data_info_per_patient": [
+        0.1201882723141367,
+        0.1372912889771306,
+        0.15547997844284023,
+        0.17426388500145457
+       ],
+       "shrink_factors": [
+        0.7062077232459999,
+        0.7330361690975105,
+        0.756667290025491,
+        0.7770483642532292
+       ]
+      }
+     },
+     "0.5": {
+      "dC_se": 1.9850616597899883e-05,
+      "dC_tv_pair_minus_ph_mean": -4.9496702238176485e-05,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.43,
+      "gamma_norm_ratio_est_over_true": 0.4519522759358256,
+      "gamma_regression_slope_on_truth": 0.2396847384564122,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.9048733819684593,
+       "eigs_data_info_per_patient": [
+        0.1201882723141367,
+        0.1372912889771306,
+        0.15547997844284023,
+        0.17426388500145457
+       ],
+       "shrink_factors": [
+        0.19379320390189372,
+        0.21542941407136879,
+        0.23720019459968683,
+        0.2584505693955099
+       ]
+      }
+     },
+     "5.0": {
+      "dC_se": 2.7701220749210698e-06,
+      "dC_tv_pair_minus_ph_mean": -4.987114785786062e-06,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.38,
+      "gamma_norm_ratio_est_over_true": 0.056753224877063815,
+      "gamma_regression_slope_on_truth": 0.03050934134311688,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.11403502756812883,
+       "eigs_data_info_per_patient": [
+        0.1201882723141367,
+        0.1372912889771306,
+        0.15547997844284023,
+        0.17426388500145457
+       ],
+       "shrink_factors": [
+        0.02347340877366137,
+        0.026724450932286193,
+        0.030158196539015823,
+        0.03367897132316544
+       ]
+      }
+     }
+    },
+    "early_to_late_hazard_ratio_per_SD_axis": 1.1051709180756477,
+    "mean_LRT_statistic": 5.0936882658879075,
+    "mean_PH_heldout_C": 0.6419343059649522,
+    "mean_data_information_eigs_per_patient_theta_block": [
+     0.1201882723141367,
+     0.1372912889771306,
+     0.15547997844284023,
+     0.17426388500145457
+    ],
+    "mean_event_fraction": 0.4393966623876765,
+    "oracle_PHprojection_minus_fittedPH_heldout_dC_estimation_error": {
+     "mean": 0.007976252158622377,
+     "se": 0.0004623410322561144
+    },
+    "oracle_true_hazard_pair_minus_PH_heldout_dC": {
+     "mean": -3.323884003185729e-05,
+     "se": 1.6281915467171205e-05
+    },
+    "true_gamma_profile": "(+s, 0, -s) on both axes"
+   },
+   "s=0.1": {
+    "LRT_power_alpha_0.05_df4_unpenalised": 0.43,
+    "by_lambda_gamma": {
+     "0.0": {
+      "dC_se": 0.00012995854237437393,
+      "dC_tv_pair_minus_ph_mean": -0.0007638324414395792,
+      "fraction_dC_ge_0.001": 0.01,
+      "fraction_dC_gt_0": 0.28,
+      "gamma_norm_ratio_est_over_true": 1.3640302232182422,
+      "gamma_regression_slope_on_truth": 0.9681196066792955,
+      "shrink_factors_from_information": null
+     },
+     "0.05": {
+      "dC_se": 9.241334121552976e-05,
+      "dC_tv_pair_minus_ph_mean": -0.0005075196257886439,
+      "fraction_dC_ge_0.001": 0.01,
+      "fraction_dC_gt_0": 0.29,
+      "gamma_norm_ratio_est_over_true": 1.0118417398422423,
+      "gamma_regression_slope_on_truth": 0.7294654736779361,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 2.982274376397507,
+       "eigs_data_info_per_patient": [
+        0.1219764776730816,
+        0.13788937539584617,
+        0.15797827525393754,
+        0.17679395755192556
+       ],
+       "shrink_factors": [
+        0.7092625649942231,
+        0.7338859640431517,
+        0.7595902748065828,
+        0.779535572553549
+       ]
+      }
+     },
+     "0.5": {
+      "dC_se": 2.5636099210452143e-05,
+      "dC_tv_pair_minus_ph_mean": -0.0001187328500105278,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.32,
+      "gamma_norm_ratio_est_over_true": 0.308018170693201,
+      "gamma_regression_slope_on_truth": 0.22798770997162016,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.9135953172986196,
+       "eigs_data_info_per_patient": [
+        0.1219764776730816,
+        0.13788937539584617,
+        0.15797827525393754,
+        0.17679395755192556
+       ],
+       "shrink_factors": [
+        0.19611107823468835,
+        0.21616502910128904,
+        0.24009649132103641,
+        0.26122271864160584
+       ]
+      }
+     },
+     "5.0": {
+      "dC_se": 3.432903884532212e-06,
+      "dC_tv_pair_minus_ph_mean": -1.0731154836702839e-05,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.37,
+      "gamma_norm_ratio_est_over_true": 0.038855303623506095,
+      "gamma_regression_slope_on_truth": 0.029006216217851367,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.11543127460207109,
+       "eigs_data_info_per_patient": [
+        0.1219764776730816,
+        0.13788937539584617,
+        0.15797827525393754,
+        0.17679395755192556
+       ],
+       "shrink_factors": [
+        0.023814337727785823,
+        0.02683774704378927,
+        0.030627945063642196,
+        0.0341512447668538
+       ]
+      }
+     }
+    },
+    "early_to_late_hazard_ratio_per_SD_axis": 1.2214027581601699,
+    "mean_LRT_statistic": 9.225310899574648,
+    "mean_PH_heldout_C": 0.6426148187122622,
+    "mean_data_information_eigs_per_patient_theta_block": [
+     0.1219764776730816,
+     0.13788937539584617,
+     0.15797827525393754,
+     0.17679395755192556
+    ],
+    "mean_event_fraction": 0.4432220795892169,
+    "oracle_PHprojection_minus_fittedPH_heldout_dC_estimation_error": {
+     "mean": 0.007181992581259974,
+     "se": 0.0004916789046651822
+    },
+    "oracle_true_hazard_pair_minus_PH_heldout_dC": {
+     "mean": -9.612114786044291e-05,
+     "se": 3.2974839622758614e-05
+    },
+    "true_gamma_profile": "(+s, 0, -s) on both axes"
+   },
+   "s=0.2": {
+    "LRT_power_alpha_0.05_df4_unpenalised": 0.98,
+    "by_lambda_gamma": {
+     "0.0": {
+      "dC_se": 0.00017470777879772032,
+      "dC_tv_pair_minus_ph_mean": -0.00196296294174755,
+      "fraction_dC_ge_0.001": 0.05,
+      "fraction_dC_gt_0": 0.14,
+      "gamma_norm_ratio_est_over_true": 1.1118894891500275,
+      "gamma_regression_slope_on_truth": 1.024660191023325,
+      "shrink_factors_from_information": null
+     },
+     "0.05": {
+      "dC_se": 0.0001234361907456089,
+      "dC_tv_pair_minus_ph_mean": -0.0012232641136518296,
+      "fraction_dC_ge_0.001": 0.03,
+      "fraction_dC_gt_0": 0.17,
+      "gamma_norm_ratio_est_over_true": 0.8304554208629519,
+      "gamma_regression_slope_on_truth": 0.769508909922907,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 2.989929577187453,
+       "eigs_data_info_per_patient": [
+        0.11894565040271096,
+        0.1365001948331509,
+        0.16348634985955993,
+        0.18605614985671626
+       ],
+       "shrink_factors": [
+        0.7040468347020689,
+        0.7319037653299418,
+        0.7657929884843127,
+        0.7881859886711298
+       ]
+      }
+     },
+     "0.5": {
+      "dC_se": 3.6900052772545817e-05,
+      "dC_tv_pair_minus_ph_mean": -0.00028799290363256124,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.22,
+      "gamma_norm_ratio_est_over_true": 0.2569393641097228,
+      "gamma_regression_slope_on_truth": 0.2398612920371892,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.9242305877755999,
+       "eigs_data_info_per_patient": [
+        0.11894565040271096,
+        0.1365001948331509,
+        0.16348634985955993,
+        0.18605614985671626
+       ],
+       "shrink_factors": [
+        0.1921746284594134,
+        0.2144542860178266,
+        0.2464049937035857,
+        0.27119667959477417
+       ]
+      }
+     },
+     "5.0": {
+      "dC_se": 5.094038035699517e-06,
+      "dC_tv_pair_minus_ph_mean": -3.580785143947773e-05,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.24,
+      "gamma_norm_ratio_est_over_true": 0.03263460430561257,
+      "gamma_regression_slope_on_truth": 0.030521620312160012,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.11734915000031693,
+       "eigs_data_info_per_patient": [
+        0.11894565040271096,
+        0.1365001948331509,
+        0.16348634985955993,
+        0.18605614985671626
+       ],
+       "shrink_factors": [
+        0.023236357352876644,
+        0.026574552643930122,
+        0.03166200872478467,
+        0.0358762312787255
+       ]
+      }
+     }
+    },
+    "early_to_late_hazard_ratio_per_SD_axis": 1.4918246976412703,
+    "mean_LRT_statistic": 23.964273900669117,
+    "mean_PH_heldout_C": 0.6491389563424628,
+    "mean_data_information_eigs_per_patient_theta_block": [
+     0.11894565040271096,
+     0.1365001948331509,
+     0.16348634985955993,
+     0.18605614985671626
+    ],
+    "mean_event_fraction": 0.44645699614890894,
+    "oracle_PHprojection_minus_fittedPH_heldout_dC_estimation_error": {
+     "mean": 0.005345720826437079,
+     "se": 0.00048077198823765166
+    },
+    "oracle_true_hazard_pair_minus_PH_heldout_dC": {
+     "mean": 0.0001261219678713632,
+     "se": 8.40437900874722e-05
+    },
+    "true_gamma_profile": "(+s, 0, -s) on both axes"
+   },
+   "s=0.3": {
+    "LRT_power_alpha_0.05_df4_unpenalised": 1.0,
+    "by_lambda_gamma": {
+     "0.0": {
+      "dC_se": 0.00029789864156068674,
+      "dC_tv_pair_minus_ph_mean": -0.003020873103887809,
+      "fraction_dC_ge_0.001": 0.07,
+      "fraction_dC_gt_0": 0.19,
+      "gamma_norm_ratio_est_over_true": 1.0864694710290228,
+      "gamma_regression_slope_on_truth": 1.0466629528764202,
+      "shrink_factors_from_information": null
+     },
+     "0.05": {
+      "dC_se": 0.00021575489821529784,
+      "dC_tv_pair_minus_ph_mean": -0.001752237512232072,
+      "fraction_dC_ge_0.001": 0.07,
+      "fraction_dC_gt_0": 0.26,
+      "gamma_norm_ratio_est_over_true": 0.8140417101971589,
+      "gamma_regression_slope_on_truth": 0.7859124070179194,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 3.0090598851649384,
+       "eigs_data_info_per_patient": [
+        0.11871719182914325,
+        0.1381353485976068,
+        0.16796042312502002,
+        0.20072629655639107
+       ],
+       "shrink_factors": [
+        0.7036460869344361,
+        0.7342338886726573,
+        0.7706005554443227,
+        0.8005793541135225
+       ]
+      }
+     },
+     "0.5": {
+      "dC_se": 7.003696507024336e-05,
+      "dC_tv_pair_minus_ph_mean": -0.00042547943388419163,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.3,
+      "gamma_norm_ratio_est_over_true": 0.25268517189122475,
+      "gamma_regression_slope_on_truth": 0.24442044999618623,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.9462507990764213,
+       "eigs_data_info_per_patient": [
+        0.11871719182914325,
+        0.1381353485976068,
+        0.16796042312502002,
+        0.20072629655639107
+       ],
+       "shrink_factors": [
+        0.19187634253086447,
+        0.21646716312014194,
+        0.2514526569392022,
+        0.28645463648621267
+       ]
+      }
+     },
+     "5.0": {
+      "dC_se": 9.57163287833616e-06,
+      "dC_tv_pair_minus_ph_mean": -5.501614583603876e-05,
+      "fraction_dC_ge_0.001": 0.0,
+      "fraction_dC_gt_0": 0.29,
+      "gamma_norm_ratio_est_over_true": 0.03209126887590582,
+      "gamma_regression_slope_on_truth": 0.03104346531829794,
+      "shrink_factors_from_information": {
+       "effective_df_of_4": 0.121173247649121,
+       "eigs_data_info_per_patient": [
+        0.11871719182914325,
+        0.1381353485976068,
+        0.16796042312502002,
+        0.20072629655639107
+       ],
+       "shrink_factors": [
+        0.02319276244029422,
+        0.02688433434033792,
+        0.032500330763650824,
+        0.038595820104838044
+       ]
+      }
+     }
+    },
+    "early_to_late_hazard_ratio_per_SD_axis": 1.8221188003905089,
+    "mean_LRT_statistic": 50.98710861538102,
+    "mean_PH_heldout_C": 0.6536618574787003,
+    "mean_data_information_eigs_per_patient_theta_block": [
+     0.11871719182914325,
+     0.1381353485976068,
+     0.16796042312502002,
+     0.20072629655639107
+    ],
+    "mean_event_fraction": 0.4522978177150192,
+    "oracle_PHprojection_minus_fittedPH_heldout_dC_estimation_error": {
+     "mean": 0.0028137544602424435,
+     "se": 0.0006910563015672837
+    },
+    "oracle_true_hazard_pair_minus_PH_heldout_dC": {
+     "mean": 0.001733275784679962,
+     "se": 0.00014923233695238752
+    },
+    "true_gamma_profile": "(+s, 0, -s) on both axes"
+   }
+  }
+ },
+ "preference_cycle_example": {
+  "D_matrix": [
+   [
+    0.0,
+    -0.1615,
+    0.1342
+   ],
+   [
+    0.1615,
+    0.0,
+    -0.1272
+   ],
+   [
+    -0.1342,
+    0.1272,
+    0.0
+   ]
+  ],
+  "borda_expected_C_latent": 0.48334456937052056,
+  "borda_scores": [
+   -0.0091,
+   0.01142,
+   -0.00232
+  ],
+  "every_ordering_expected_C": {
+   "ABC": 0.47425,
+   "ACB": 0.51666,
+   "BAC": 0.52808,
+   "BCA": 0.48334,
+   "CAB": 0.47192,
+   "CBA": 0.52575
+  },
+  "hazards_per_day_rows_A_B_C_cols_I1_I2_I3": [
+   [
+    8.77e-05,
+    5.18e-05,
+    0.0068815
+   ],
+   [
+    0.0001264,
+    0.0023408,
+    0.0001748
+   ],
+   [
+    0.0015045,
+    0.0002199,
+    0.0007266
+   ]
+  ],
+  "min_abs_cycle_edge": 0.12722413172649688,
+  "optimal_expected_C_latent": 0.5280774384394278
+ },
+ "scalarization_simulations": {
+  "Q1_exhaustive_small_populations": {
+   "PH|rho=0.0": {
+    "borda_D_fraction_optimal": 1.0,
+    "borda_D_max_gap": 0.0,
+    "borda_D_mean_gap": 0.0,
+    "borda_Wdiff_fraction_optimal": 1.0,
+    "borda_Wdiff_max_gap": 0.0,
+    "borda_Wdiff_mean_gap": 0.0,
+    "fraction_populations_with_preference_cycle": 0.0,
+    "m": 7,
+    "neg_rmst_fraction_optimal": 1.0,
+    "neg_rmst_max_gap": 0.0,
+    "neg_rmst_mean_gap": 0.0,
+    "ph_lp_proxy_fraction_optimal": 1.0,
+    "ph_lp_proxy_max_gap": 0.0,
+    "ph_lp_proxy_mean_gap": 0.0,
+    "pops": 600
+   },
+   "PH|rho=0.0012": {
+    "borda_D_fraction_optimal": 1.0,
+    "borda_D_max_gap": 0.0,
+    "borda_D_mean_gap": 0.0,
+    "borda_Wdiff_fraction_optimal": 1.0,
+    "borda_Wdiff_max_gap": 0.0,
+    "borda_Wdiff_mean_gap": 0.0,
+    "fraction_populations_with_preference_cycle": 0.0,
+    "m": 7,
+    "neg_rmst_fraction_optimal": 1.0,
+    "neg_rmst_max_gap": 0.0,
+    "neg_rmst_mean_gap": 0.0,
+    "ph_lp_proxy_fraction_optimal": 1.0,
+    "ph_lp_proxy_max_gap": 0.0,
+    "ph_lp_proxy_mean_gap": 0.0,
+    "pops": 600
+   },
+   "mild_nonPH|rho=0.0": {
+    "borda_D_fraction_optimal": 0.8766666666666667,
+    "borda_D_max_gap": 0.0012731743719661681,
+    "borda_D_mean_gap": 4.35489193279585e-05,
+    "borda_Wdiff_fraction_optimal": 0.8766666666666667,
+    "borda_Wdiff_max_gap": 0.0012731743719661681,
+    "borda_Wdiff_mean_gap": 4.35489193279585e-05,
+    "fraction_populations_with_preference_cycle": 0.0,
+    "m": 7,
+    "neg_rmst_fraction_optimal": 0.29833333333333334,
+    "neg_rmst_max_gap": 0.0274131403879998,
+    "neg_rmst_mean_gap": 0.002978841458291873,
+    "ph_lp_proxy_fraction_optimal": 0.6316666666666667,
+    "ph_lp_proxy_max_gap": 0.0071667099322588745,
+    "ph_lp_proxy_mean_gap": 0.0004881316529234514,
+    "pops": 600
+   },
+   "mild_nonPH|rho=0.0012": {
+    "borda_D_fraction_optimal": 0.3383333333333333,
+    "borda_D_max_gap": 0.024955001631654428,
+    "borda_D_mean_gap": 0.00229582991016313,
+    "borda_Wdiff_fraction_optimal": 0.9466666666666667,
+    "borda_Wdiff_max_gap": 0.00034259146266124585,
+    "borda_Wdiff_mean_gap": 4.5711989914633726e-06,
+    "fraction_populations_with_preference_cycle": 0.0,
+    "m": 7,
+    "neg_rmst_fraction_optimal": 0.815,
+    "neg_rmst_max_gap": 0.0015028787682792588,
+    "neg_rmst_mean_gap": 6.716434960642744e-05,
+    "ph_lp_proxy_fraction_optimal": 0.35,
+    "ph_lp_proxy_max_gap": 0.021421487809299533,
+    "ph_lp_proxy_mean_gap": 0.0020307873713821295,
+    "pops": 600
+   },
+   "strong_nonPH|rho=0.0": {
+    "borda_D_fraction_optimal": 0.575,
+    "borda_D_max_gap": 0.007608155895523772,
+    "borda_D_mean_gap": 0.000603843014212494,
+    "borda_Wdiff_fraction_optimal": 0.575,
+    "borda_Wdiff_max_gap": 0.007608155895523772,
+    "borda_Wdiff_mean_gap": 0.000603843014212494,
+    "fraction_populations_with_preference_cycle": 0.02,
+    "m": 7,
+    "neg_rmst_fraction_optimal": 0.01,
+    "neg_rmst_max_gap": 0.1708080197880691,
+    "neg_rmst_mean_gap": 0.031124672210864592,
+    "ph_lp_proxy_fraction_optimal": 0.11,
+    "ph_lp_proxy_max_gap": 0.05952765514700742,
+    "ph_lp_proxy_mean_gap": 0.007949953880648272,
+    "pops": 600
+   },
+   "strong_nonPH|rho=0.0012": {
+    "borda_D_fraction_optimal": 0.025,
+    "borda_D_max_gap": 0.1350537892528586,
+    "borda_D_mean_gap": 0.023327765223302526,
+    "borda_Wdiff_fraction_optimal": 0.8616666666666667,
+    "borda_Wdiff_max_gap": 0.004943307567098265,
+    "borda_Wdiff_mean_gap": 6.479623612978157e-05,
+    "fraction_populations_with_preference_cycle": 0.0,
+    "m": 7,
+    "neg_rmst_fraction_optimal": 0.4766666666666667,
+    "neg_rmst_max_gap": 0.02137089616800858,
+    "neg_rmst_mean_gap": 0.0011214497944642661,
+    "ph_lp_proxy_fraction_optimal": 0.018333333333333333,
+    "ph_lp_proxy_max_gap": 0.2519548397109078,
+    "ph_lp_proxy_mean_gap": 0.033232614041359694,
+    "pops": 600
+   }
+  },
+  "Q2_headroom_n300": {
+   "s_tv=0.0": {
+    "C_latent_PH_projection": 0.6501164037224566,
+    "C_latent_borda_latent_D": 0.6501164037224566,
+    "C_obs_PH_projection": 0.6550800330459984,
+    "C_obs_borda_latent_D": 0.6550800330459984,
+    "C_obs_borda_observed_W": 0.6550800330459984,
+    "C_obs_local_search_opt": 0.6550800330459984,
+    "early_to_late_HR_ratio_per_SD": 1.0,
+    "gain_borda_D_over_PH_latent": 0.0,
+    "gain_borda_D_over_PH_obs": 0.0,
+    "gain_borda_W_over_PH_obs": 0.0,
+    "gain_local_search_over_PH_obs": 0.0
+   },
+   "s_tv=0.05": {
+    "C_latent_PH_projection": 0.652683847626601,
+    "C_latent_borda_latent_D": 0.6527430103549298,
+    "C_obs_PH_projection": 0.6580120502999878,
+    "C_obs_borda_latent_D": 0.6580003049613969,
+    "C_obs_borda_observed_W": 0.6582396698313897,
+    "C_obs_local_search_opt": 0.6582423720567117,
+    "early_to_late_HR_ratio_per_SD": 1.1051709180756477,
+    "gain_borda_D_over_PH_latent": 5.916272832873215e-05,
+    "gain_borda_D_over_PH_obs": -1.174533859082949e-05,
+    "gain_borda_W_over_PH_obs": 0.0002276195314019347,
+    "gain_local_search_over_PH_obs": 0.00023032175672388355
+   },
+   "s_tv=0.1": {
+    "C_latent_PH_projection": 0.6522952344605781,
+    "C_latent_borda_latent_D": 0.6525475959035768,
+    "C_obs_PH_projection": 0.6593126867540368,
+    "C_obs_borda_latent_D": 0.6592716524181922,
+    "C_obs_borda_observed_W": 0.6603348191136763,
+    "C_obs_local_search_opt": 0.6603461873699009,
+    "early_to_late_HR_ratio_per_SD": 1.2214027581601699,
+    "gain_borda_D_over_PH_latent": 0.000252361442998672,
+    "gain_borda_D_over_PH_obs": -4.1034335844569725e-05,
+    "gain_borda_W_over_PH_obs": 0.0010221323596395493,
+    "gain_local_search_over_PH_obs": 0.001033500615864158
+   },
+   "s_tv=0.2": {
+    "C_latent_PH_projection": 0.6520102259687478,
+    "C_latent_borda_latent_D": 0.6530542842646697,
+    "C_obs_PH_projection": 0.6568054984690676,
+    "C_obs_borda_latent_D": 0.6569726659820405,
+    "C_obs_borda_observed_W": 0.6608131026739162,
+    "C_obs_local_search_opt": 0.6608601582583161,
+    "early_to_late_HR_ratio_per_SD": 1.4918246976412703,
+    "gain_borda_D_over_PH_latent": 0.0010440582959219125,
+    "gain_borda_D_over_PH_obs": 0.0001671675129729655,
+    "gain_borda_W_over_PH_obs": 0.0040076042048486915,
+    "gain_local_search_over_PH_obs": 0.004054659789248571
+   },
+   "s_tv=0.3": {
+    "C_latent_PH_projection": 0.6507315427778696,
+    "C_latent_borda_latent_D": 0.6530344146489294,
+    "C_obs_PH_projection": 0.6621388490914988,
+    "C_obs_borda_latent_D": 0.6637729059102764,
+    "C_obs_borda_observed_W": 0.6714775950683056,
+    "C_obs_local_search_opt": 0.6715634942737027,
+    "early_to_late_HR_ratio_per_SD": 1.8221188003905089,
+    "gain_borda_D_over_PH_latent": 0.0023028718710598195,
+    "gain_borda_D_over_PH_obs": 0.0016340568187775961,
+    "gain_borda_W_over_PH_obs": 0.00933874597680684,
+    "gain_local_search_over_PH_obs": 0.009424645182203872
+   },
+   "s_tv=0.5": {
+    "C_latent_PH_projection": 0.6430321765144451,
+    "C_latent_borda_latent_D": 0.6495710039783047,
+    "C_obs_PH_projection": 0.6297976961121011,
+    "C_obs_borda_latent_D": 0.6423173647171804,
+    "C_obs_borda_observed_W": 0.659215240579894,
+    "C_obs_local_search_opt": 0.6594374010108482,
+    "early_to_late_HR_ratio_per_SD": 2.718281828459045,
+    "gain_borda_D_over_PH_latent": 0.006538827463859587,
+    "gain_borda_D_over_PH_obs": 0.012519668605079248,
+    "gain_borda_W_over_PH_obs": 0.029417544467792878,
+    "gain_local_search_over_PH_obs": 0.02963970489874712
+   }
+  },
+  "Q3_reference_dependence": {
+   "s_tv=0.0": {
+    "kendall_tau_vs_unshifted_reference": {
+     "0.5": 1.0,
+     "1.0": 1.0
+    }
+   },
+   "s_tv=0.3": {
+    "kendall_tau_vs_unshifted_reference": {
+     "0.5": 0.9828316610925306,
+     "1.0": 0.9557636566332219
+    }
+   }
+  },
+  "Q4_minimal_counterexamples": {
+   "m=3": {
+    "borda_expected_C": 0.5984448529540661,
+    "borda_scores": [
+     -0.11691,
+     -0.11677,
+     0.23368
+    ],
+    "censoring_rate": 0.0,
+    "cyclic_tournament": false,
+    "gap_expected_C": 0.0367916758411273,
+    "hazards_per_day": [
+     [
+      0.0002692,
+      0.0007038,
+      0.0012208
+     ],
+     [
+      0.0012603,
+      0.0003571,
+      0.0003355
+     ],
+     [
+      0.0004156,
+      0.0045112,
+      0.0001798
+     ]
+    ],
+    "m": 3,
+    "optimal_expected_C": 0.6352365287951934
+   },
+   "m=4": {
+    "borda_expected_C": 0.6176115732155885,
+    "borda_scores": [
+     -0.12084,
+     -0.13642,
+     -0.12954,
+     0.3868
+    ],
+    "censoring_rate": 0.0,
+    "cyclic_tournament": false,
+    "gap_expected_C": 0.022640845531213483,
+    "hazards_per_day": [
+     [
+      0.0009876,
+      0.000709,
+      0.0001255
+     ],
+     [
+      0.0004781,
+      0.0001846,
+      0.000461
+     ],
+     [
+      0.0006964,
+      8.66e-05,
+      0.0004102
+     ],
+     [
+      0.0006828,
+      0.0026675,
+      0.001845
+     ]
+    ],
+    "m": 4,
+    "optimal_expected_C": 0.6402524187468019
+   }
+  },
+  "command": "OMP_NUM_THREADS=4 .venv/bin/python reports/m26x/diagnostics/scalarization_sims.py <out.json>",
+  "data_used": "synthetic only",
+  "peak_rss_kib": 131880,
+  "runtime_seconds": 15.373686517006718,
+  "script": "reports/m26x/diagnostics/scalarization_sims.py",
+  "seeds": {
+   "counterexamples": 72,
+   "q1": 71,
+   "q2": 73,
+   "q3": 74
+  }
+ },
+ "schema": "m26x-independent-numerical-verification-v1"
+}

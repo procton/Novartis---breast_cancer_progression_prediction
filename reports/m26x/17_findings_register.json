@@ -1,0 +1,417 @@
+{
+ "schema": "m26x-findings-register-v1",
+ "starting_checkpoint": "1e619bcdaa8fe322e160eb54a17885f44cfcbf02",
+ "phase1_frozen_sha256": "a6e0097019c578a5f1c9556b900215019c0cea08afdf69e0c4b94797a59781ca",
+ "severity_scale": [
+  "CRITICAL",
+  "HIGH",
+  "MEDIUM",
+  "LOW",
+  "OBSERVATION"
+ ],
+ "findings": [
+  {
+   "id": "F-01",
+   "severity": "OBSERVATION",
+   "evidence_classification": "VERIFIED_BY_DERIVATION",
+   "exact_claim": "The M26 piecewise-exponential likelihood, zero-sum interaction parameterisation, pair functional (infinite and finite horizon), PH tanh identity and reference-average identity are mathematically correct and the objective is strictly convex.",
+   "source_references": [
+    "reports/m26x/05_m26_mathematical_derivation.md",
+    "reports/m26x/diagnostics/oracle_checks.py",
+    "reports/m26_mathematical_specification.md"
+   ],
+   "supporting_evidence": "Independent derivation frozen before reading history (Phase I SHA a6e0097019c578a5f1c9556b900215019c0cea08afdf69e0c4b94797a59781ca); 20/20 independent scalar oracle checks pass (errors 0 to 1.7e-9; PH/identity checks at 2.2e-16).",
+   "counterevidence": "None found.",
+   "scientific_consequences": "M26's negative outcome is not attributable to a mathematical error.",
+   "recommended_action": "None required.",
+   "remaining_uncertainty": "Oracle used synthetic inputs; real-data numerical edge cases not exhaustively enumerated."
+  },
+  {
+   "id": "F-02",
+   "severity": "OBSERVATION",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "The M26 implementation (exposure accounting, gradient, Hessian, pair integrals, normalisation) agrees with an independent loop-based oracle containing no M26 imports.",
+   "source_references": [
+    "reports/m26x/diagnostics/oracle_checks.py",
+    "src/novartis_pfs/m26/{hazards,exposure,pairwise,normalization}.py"
+   ],
+   "supporting_evidence": "Exposure accounting 4,009 cases error 0; loglik 1.7e-13; gradient 1.7e-9; curvature 8.6e-8; pair integral 1.1e-16; extreme hazards 1.4e-17.",
+   "counterevidence": "runner.py (2,350 lines), reference.py, config.py, store.py were not read line by line.",
+   "scientific_consequences": "No implementation defect in the mathematical core.",
+   "recommended_action": "None.",
+   "remaining_uncertainty": "Unread modules checked only via their outputs (see 18_audit_coverage.json)."
+  },
+  {
+   "id": "F-03",
+   "severity": "MEDIUM",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "M26 scores patients by the latent pair preference D_ij = P(Ti<Tj)-P(Tj<Ti), whereas the official metric weighs pairs by W_ij = integral f_i G_i S_j G_j; under crossing hazards with censoring the Borda average of D is suboptimal and can have the opposite sign of the observed-pair preference.",
+   "source_references": [
+    "reports/m26x/07_scalar_ranking_optimality.md",
+    "reports/m26x/08_censoring_and_metric_alignment.md",
+    "reports/m26x/diagnostics/scalarization_sims.py",
+    "reports/m26x/diagnostics/cycle_example.py"
+   ],
+   "supporting_evidence": "Exhaustive m=7 (600 populations/regime): latent-D Borda optimal in 33.8% (mild non-PH + censoring) and 2.5% (strong) vs 94.7% / 86.2% for censoring-weighted Borda; realisable counterexamples (m=3 loss 0.0368; 3-cycle 0.483 vs 0.528); censoring reversal example D_latent +0.183 vs D_observed -0.190.",
+   "counterevidence": "Under PH every scalarisation is exactly optimal; at registry-like effect sizes the achievable gain is <=0.004 (F-05).",
+   "scientific_consequences": "The scalarisation, not the mathematics, is the weak link; a corrected functional would gain little at realistic effect sizes.",
+   "recommended_action": "Do not pursue objective engineering further without block-level evidence of non-linear structure (F-05).",
+   "remaining_uncertainty": "Magnitude in a real population unknown; simulations use 1-3 axes and piecewise-exponential hazards."
+  },
+  {
+   "id": "F-04",
+   "severity": "HIGH",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "M26's negative result carries little evidential weight against time-varying effects: with lambda_gamma=0.5 at n=779 about 75% of an interaction signal is removed, and held-out DeltaC (TV-PH) was negative at every penalty and every effect size (HR ratio up to 1.8 per SD).",
+   "source_references": [
+    "reports/m26x/06_regularization_and_model_capacity.md",
+    "reports/m26x/diagnostics/penalty_power_sims.py"
+   ],
+   "supporting_evidence": "Recovery slope 0.23-0.24 at lambda_gamma=0.5 (information-theory prediction); unpenalised 4-df LRT power 0.43 at HR ratio 1.22 and 0.98 at 1.49; held-out DeltaC -0.0003 (s=0.2) at the M26 penalty, -0.0020 unpenalised; oracle headroom 0.0001-0.0017.",
+   "counterevidence": "The simulated truth is a two-axis early/late profile that may differ from real structure; real hazards may not be of this form.",
+   "scientific_consequences": "'No evidence of improvement' was widely read as 'improvement impossible' for this branch (Q12).",
+   "recommended_action": "Record M26 as INCONCLUSIVE with BELOW_RESOLUTION; suspend the branch because headroom is small, not because it was refuted.",
+   "remaining_uncertainty": "Real-data time-varying structure was not estimated; power depends on assumed profile."
+  },
+  {
+   "id": "F-05",
+   "severity": "MEDIUM",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "The project overinvested in objective-function engineering: the attainable gain from a perfectly specified, perfectly estimated censoring-aware scalarisation at plausible non-proportionality (HR ratio 1.2-1.5 per SD) is about 0.001-0.004, below the validation resolution.",
+   "source_references": [
+    "reports/m26x/07_scalar_ranking_optimality.md",
+    "reports/m26x/03_historical_experiment_reassessment.csv"
+   ],
+   "supporting_evidence": "n=300 synthetic headroom 0.00102 (HR ratio 1.22), 0.00401 (1.49), 0.00934 (1.82); M19-M21 and M26 standalone gains vanished in the ensemble (ledger D).",
+   "counterevidence": "Strong non-proportional structure (HR ratio >=1.8) could give 0.01+; not observed in M26 diagnostics.",
+   "scientific_consequences": "Opportunity cost of several milestones.",
+   "recommended_action": "Adopt suspension of objective engineering as a decision.",
+   "remaining_uncertainty": "Real non-proportionality unknown."
+  },
+  {
+   "id": "F-06",
+   "severity": "MEDIUM",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "The 28-check M26 verification suite verifies that the specified quantity is computed correctly but contains no test of statistical capacity, scalarisation optimality, the censoring-weighted functional, penalty sensitivity, or count-axis representation equivalence.",
+   "source_references": [
+    "src/novartis_pfs/m26/verification.py",
+    "reports/m26_numerical_verification.json",
+    "reports/m26x/10_implementation_and_test_review.md"
+   ],
+   "supporting_evidence": "Check list 01-28 reviewed; none addresses these.",
+   "counterevidence": "Those omissions were not requirements of the M26 specification.",
+   "scientific_consequences": "Passing tests were read as supporting the negative conclusion.",
+   "recommended_action": "Add capacity/power and scalarisation-optimality oracles to any future objective milestone.",
+   "remaining_uncertainty": "Only selected tests read."
+  },
+  {
+   "id": "F-07",
+   "severity": "HIGH",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "The decision statistic used for information blocks (DeltaC with gates +0.001/4-of-5 folds/+0.005 worst stress) has low power at n=974: 11% at a true DeltaC +0.0026 and 34% at +0.0068, versus 54% and 97.5% for a nested Cox likelihood-ratio test of the added block given the baseline score.",
+   "source_references": [
+    "reports/m26x/11_statistical_and_validation_assessment.md",
+    "reports/m26x/diagnostics/lrt_vs_deltac_power.py",
+    "reports/m26x/13_public_methodology_and_literature.md"
+   ],
+   "supporting_evidence": "120 synthetic cohorts per row; type-I 0.058 (LRT) vs 0.017 (DeltaC interval); P(apparent DeltaC>=+0.001 | null)=0.125; literature (Cook 2007; Demler 2012; Pepe 2013) states DeltaAUC tests are insensitive/invalid for nested models.",
+   "counterevidence": "Simulation censoring 29% vs development 47%; B=60 bootstrap; apparent (not cross-validated) DeltaC; independent marker.",
+   "scientific_consequences": "Many 'negative' or 'inconclusive' information results (M12C prior sequence, M16.1, M24A, M21) are better described as 'untested at adequate power'.",
+   "recommended_action": "Replace the decision statistic by a likelihood-based block test with DeltaC as effect size only (recommended experiment).",
+   "remaining_uncertainty": "Real-data power depends on block correlation with the baseline score."
+  },
+  {
+   "id": "F-08",
+   "severity": "MEDIUM",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "M26's censoring-sensitivity diagnostic reweights reference patients by 1/G(tau_j) (outcome-dependent weights; ESS 5.7%, max weight ~265) and leaves the pair preference unchanged; it does not test the pair-weight functional G_iG_j that governs observed concordance.",
+   "source_references": [
+    "src/novartis_pfs/m26/diagnostics.py",
+    "reports/m26_censoring_sensitivity.json",
+    "reports/m26x/08_censoring_and_metric_alignment.md"
+   ],
+   "supporting_evidence": "Derivation: reference reweighting cannot move a pair sign; (II) in report 05.",
+   "counterevidence": "Reported diagnostics are correctly labelled in their own text.",
+   "scientific_consequences": "Statements about censoring robustness of the scalarisation are unsupported.",
+   "recommended_action": "Do not cite the M26 censoring diagnostic as evidence of censoring robustness.",
+   "remaining_uncertainty": "Exact weights in the run were taken from reported summary fields."
+  },
+  {
+   "id": "F-09",
+   "severity": "LOW",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "metastatic_site_count is the sum of six METALOC flag columns, NaN if any flag is missing; it enters the time axis without an explicit count main effect, so the representation differs from a hierarchical count term under ridge and partial missingness. Inactive in development (0 blank flags).",
+   "source_references": [
+    "reports/m26x/06_regularization_and_model_capacity.md"
+   ],
+   "supporting_evidence": "Representation simulation: log-hazard difference 0.011 at lambda_beta=0.1; with 3% MCAR missing flags 14.8% of patients affected, mean count error 0.66 vs 0.09 slot-wise.",
+   "counterevidence": "Zero impact on development results.",
+   "scientific_consequences": "Silent degradation on a population with partially missing flags (not assessed).",
+   "recommended_action": "Explicit count main effect and slot-wise count in any future use.",
+   "remaining_uncertainty": "Hidden populations not examined."
+  },
+  {
+   "id": "F-10",
+   "severity": "MEDIUM",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "Documented metastatic status/flags are a common-cause dependency: removing them at validation time costs 0.027-0.032 mean fold C in every component (A0, B0, B2, C7), an order of magnitude more than any other block.",
+   "source_references": [
+    "reports/m26x/12_domain_shift_and_competitive_strategy.md",
+    "reports/m26x/diagnostics/scenario_reliance.py"
+   ],
+   "supporting_evidence": "Existing validation-only arrays: M21_S_METASTATIC_UNKNOWN deltas -0.0283/-0.0300/-0.0320/-0.0270.",
+   "counterevidence": "Ablation of a trained model measures reliance, not information content or test-population availability.",
+   "scientific_consequences": "A coding or distribution shift in this block would degrade all components together; ensembling does not diversify it.",
+   "recommended_action": "Document as a known common-cause dependency; keep block-removal stresses in any release.",
+   "remaining_uncertainty": "Whether the block is coded identically elsewhere is unknowable locally."
+  },
+  {
+   "id": "F-11",
+   "severity": "MEDIUM",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "The registry gives no support for the idea that richer longitudinal schedules increase the payoff of the 146-feature rank member: the K03-minus-A0 increment is +0.027/+0.006/+0.006/+0.010 across completeness strata 0-1/2/3/4 (no monotone trend; highest-minus-lowest -0.017, CI [-0.054,+0.013]); discrimination itself rises from 0.54 to 0.68 with completeness.",
+   "source_references": [
+    "reports/m26x/12_domain_shift_and_competitive_strategy.md",
+    "reports/m26x/14_exploratory_diagnostics.json"
+   ],
+   "supporting_evidence": "F5 within-stratum pairs, patient-cluster bootstrap B=1000.",
+   "counterevidence": "Strata are not randomised; within-stratum restriction of range; wide CIs.",
+   "scientific_consequences": "Weakens the premise of a joint longitudinal trajectory milestone (M27 as proposed).",
+   "recommended_action": "Do not prioritise M27 trajectory on registry grounds; re-test the premise with a likelihood-based block screen.",
+   "remaining_uncertainty": "Trial schedules may differ; not testable locally."
+  },
+  {
+   "id": "F-12",
+   "severity": "MEDIUM",
+   "evidence_classification": "PLAUSIBLE_NOT_VERIFIED",
+   "exact_claim": "Adding columns to a locked-hyperparameter depth-2 XGB-AFT carries an apparent cost even for pure noise (6 permuted columns -0.0059, CI [-0.0140,+0.0021]); this ('feature-addition tax') would make tree-level information-injection tests unable to separate no information from dilution.",
+   "source_references": [
+    "reports/m26x/11_statistical_and_validation_assessment.md",
+    "reports/m26x/diagnostics/prior_panel_diag.py"
+   ],
+   "supporting_evidence": "DS1 true panel -0.0034; DS2 permuted -0.0059; DS3 18 aggregates -0.0101; M9.2 16-seed averaging -0.0006 suggests seed noise is not the cause.",
+   "counterevidence": "Single control, single seed; CI includes zero; permuted panel preserves missingness pattern which could interact with splits.",
+   "scientific_consequences": "Offers a mechanism for the history of 'locked-tree injection' negatives.",
+   "recommended_action": "Test with seed-bagged, dimension-matched controls only if a block passes BIRS.",
+   "remaining_uncertainty": "One pilot; no seed replication (3-specification budget)."
+  },
+  {
+   "id": "F-13",
+   "severity": "OBSERVATION",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "Replacing Harrell C by Uno IPCW C (tau=1095) or by truncated Harrell C does not change any M26 conclusion (ensemble delta vs REF_K05_P3 -0.0022/-0.0027/-0.0028; standalone -0.0241/-0.0275/-0.0283).",
+   "source_references": [
+    "reports/m26x/08_censoring_and_metric_alignment.md"
+   ],
+   "supporting_evidence": "F3 on existing out-of-fold predictions.",
+   "counterevidence": "Uno diagnostic uses the validation fold's own censoring KM.",
+   "scientific_consequences": "M26's negative result is not an artefact of Harrell's censoring dependence.",
+   "recommended_action": "None.",
+   "remaining_uncertainty": "None material."
+  },
+  {
+   "id": "F-14",
+   "severity": "OBSERVATION",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "Official pair mass: 42.9% event/event (C~0.61), 45.0% event vs censored beyond day 1095 (C~0.69), 12.1% event vs earlier-censored (C~0.68); earlier-event times 200-730 d carry 56.6% of pairs.",
+   "source_references": [
+    "reports/m26x/08_censoring_and_metric_alignment.md"
+   ],
+   "supporting_evidence": "306,938 comparable pair instances pooled over 15 folds.",
+   "counterevidence": "Registry-specific; a trial's pair mix is unknown.",
+   "scientific_consequences": "Claims about early/late structure must be tested within these bins.",
+   "recommended_action": "Report pair-class and time-bin C in future evidence.",
+   "remaining_uncertainty": "Transfer of pair mix unknown."
+  },
+  {
+   "id": "F-15",
+   "severity": "MEDIUM",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "Several information tests (M12C prior sequence, M16/M16.1, M24A, M21) were weak or surrogate (no width-matched control, locked hyperparameters, surrogate gates, 2-feature compression) yet were recorded as negative or closed.",
+   "source_references": [
+    "reports/m26x/03_historical_experiment_reassessment.csv",
+    "artifacts/m26x/ledger_C.md (private)"
+   ],
+   "supporting_evidence": "Ledgers A-E: 34 of 87 entries INCONCLUSIVE; 30 CONDITIONAL and 8 YES reopen.",
+   "counterevidence": "Some entries (M12B augmentation, M16.2 kernel/multiview) were adequately rejected.",
+   "scientific_consequences": "Open hypotheses were closed prematurely.",
+   "recommended_action": "Re-test reopenable blocks with the likelihood screen.",
+   "remaining_uncertainty": "Ledger classifications are delegated reviews; spot-checked only."
+  },
+  {
+   "id": "F-16",
+   "severity": "LOW",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "AGENTS.md section 3 states that no M26 work is authorized although M26 is committed (stale text).",
+   "source_references": [
+    "AGENTS.md section 3",
+    "git log 1e619bc"
+   ],
+   "supporting_evidence": "Governance text vs history.",
+   "counterevidence": "Not a scientific issue.",
+   "scientific_consequences": "Documentation conflict.",
+   "recommended_action": "Architect to refresh in a governance milestone (not done here; governance documents are protected).",
+   "remaining_uncertainty": "None."
+  },
+  {
+   "id": "F-17",
+   "severity": "LOW",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "verification.py contains harmless dead constructs in the oracle path (a no-op 'for _ in [0]: pass' loop and a conditional 'if False else 0.0' expression).",
+   "source_references": [
+    "src/novartis_pfs/m26/verification.py"
+   ],
+   "supporting_evidence": "Source lines read.",
+   "counterevidence": "No effect on any result.",
+   "scientific_consequences": "Hygiene.",
+   "recommended_action": "Clean up when the module is next touched.",
+   "remaining_uncertainty": "None."
+  },
+  {
+   "id": "F-18",
+   "severity": "OBSERVATION",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "M26_PH_PAIR and M26_PH_RISK are identical rankings (bit-identical C 0.6281689) and should not count as independent candidates.",
+   "source_references": [
+    "reports/m26_candidate_comparison.csv"
+   ],
+   "supporting_evidence": "Monotone transform under PH.",
+   "counterevidence": "None.",
+   "scientific_consequences": "Panel multiplicity slightly overstated.",
+   "recommended_action": "Count them once.",
+   "remaining_uncertainty": "None."
+  },
+  {
+   "id": "F-19",
+   "severity": "OBSERVATION",
+   "evidence_classification": "SUPPORTED_BY_LITERATURE",
+   "exact_claim": "DeltaAUC/DeltaC tests are insensitive to added markers and are not valid as tests for nested models; the standard recommendation is to test the new marker's coefficient (likelihood-ratio/Wald).",
+   "source_references": [
+    "reports/m26x/13_public_methodology_and_literature.md (Cook 2007; Demler et al. 2012; Pepe et al. 2013; Pencina et al. 2008)"
+   ],
+   "supporting_evidence": "Crossref-verified DOIs 10.1161/circulationaha.106.672402, 10.1002/sim.5328, 10.1002/sim.5727, 10.1002/sim.2929.",
+   "counterevidence": "Papers are on binary/AUC settings; extension to censored C follows the same logic and is shown by simulation here.",
+   "scientific_consequences": "Basis for F-07.",
+   "recommended_action": "See F-07.",
+   "remaining_uncertainty": "Direct censored-C theory not retrieved."
+  },
+  {
+   "id": "F-20",
+   "severity": "MEDIUM",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "Project-recorded K05 items remain open: the temporal guard passes reject_gt=None for PriorMED end columns while linked response/reason are still aggregated (M25R-01), and tests/test_k05_pipeline.py:94 contains an 'or True' tautology (M25R-13).",
+   "source_references": [
+    "artifacts/m26x/ledger_E.md (private)",
+    "src/novartis_pfs/deployment/k05_pipeline.py:333",
+    "tests/test_k05_pipeline.py:94"
+   ],
+   "supporting_evidence": "Ledger E source read and the project's own M25R findings list.",
+   "counterevidence": "Development data contains zero explicit post-Day-99 PriorMED rows (M23.1/M25R.2).",
+   "scientific_consequences": "Latent risk for populations with future-dated prior rows.",
+   "recommended_action": "Use P1 as minimum and P2 as preferred guard before any future release (AGENTS section 8).",
+   "remaining_uncertainty": "Not independently re-read by this reviewer."
+  },
+  {
+   "id": "F-21",
+   "severity": "LOW",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "The deployed full-data C7 design differs from the validated development C7 in three encoded columns (dropped priormed_recorded_class_count and vs_pulse_pressure_latest; added stage_initial_baseline_gap__missing).",
+   "source_references": [
+    "artifacts/m26x/ledger_E.md (private)"
+   ],
+   "supporting_evidence": "Configuration/K05 report as read by ledger E.",
+   "counterevidence": "Project documented it.",
+   "scientific_consequences": "Validated design is not exactly the deployed design.",
+   "recommended_action": "None here (no refit authorised).",
+   "remaining_uncertainty": "Magnitude unmeasured."
+  },
+  {
+   "id": "F-22",
+   "severity": "MEDIUM",
+   "evidence_classification": "PLAUSIBLE_NOT_VERIFIED",
+   "exact_claim": "The K02->K03 public jump (about +0.04) versus local +0.007 is unexplained; registry evidence does not attribute it to schedule richness (F-11); the rank member's registry reliance is on prior-history (-0.0124), longitudinal (-0.005), ECG (-0.0014) and QoL (-0.0007).",
+   "source_references": [
+    "reports/m26x/12_domain_shift_and_competitive_strategy.md"
+   ],
+   "supporting_evidence": "Reliance arrays; public values are Owner-reported and supplementary.",
+   "counterevidence": "Public subset noise, selection, different population composition can each explain it.",
+   "scientific_consequences": "Cannot be used to justify any specific investment.",
+   "recommended_action": "No leaderboard probing; no action.",
+   "remaining_uncertainty": "Unresolvable locally."
+  },
+  {
+   "id": "F-23",
+   "severity": "OBSERVATION",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "A pre-declared 6-feature prior-therapy interval panel injected into the depth-2 XGB-AFT gave no net benefit: -0.0034 versus reference, +0.0025 versus its dimension-matched permuted control (CI [-0.0098,+0.0135]); ensemble level -0.0012 (CI [-0.0052,+0.0024]); pilot rule not met.",
+   "source_references": [
+    "reports/m26x/14_exploratory_diagnostics.json",
+    "reports/m26x/14b_diagnostic_registration_amendment.json"
+   ],
+   "supporting_evidence": "Registered before any model result; reference reproduced to 0.0 difference; K03 reconstruction 0.0.",
+   "counterevidence": "Underpowered at component level (MDE ~0.015); the strongest univariate non-baseline signal (C 0.592, n=500).",
+   "scientific_consequences": "Prior-recency information is largely absorbed by baseline covariates or lost to dilution at tree level.",
+   "recommended_action": "Use the likelihood-based screen instead of \u0394C for this block.",
+   "remaining_uncertainty": "Pilot only; does not show absence."
+  },
+  {
+   "id": "F-24",
+   "severity": "OBSERVATION",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "The diagnostic registration was amended before any model result existed (v1 depth-ladder specifications replaced by prior-panel specifications) and a post-hoc free analysis (F8) was added after F1-F6 had been seen; both are disclosed and hash-recorded.",
+   "source_references": [
+    "reports/m26x/14a_diagnostic_registration.json",
+    "reports/m26x/14b_diagnostic_registration_amendment.json",
+    "reports/m26x/14c_diagnostic_registration_amendment2.json"
+   ],
+   "supporting_evidence": "SHA-256 recorded in artifacts/m26x/registration_*.txt.",
+   "counterevidence": "Plan change was not outcome-driven for the replaced specifications but was informed by F6.",
+   "scientific_consequences": "Residual analyst degrees of freedom.",
+   "recommended_action": "Treat F8 as exploratory.",
+   "remaining_uncertainty": "None."
+  },
+  {
+   "id": "F-25",
+   "severity": "OBSERVATION",
+   "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+   "exact_claim": "Between-stratum minus within-stratum pair concordance for REF_K05_P3 is modest: therapy signature +0.021, age +0.012, stage +0.029 (CI [0.005,0.052]), grade +0.007, LOC +0.002.",
+   "source_references": [
+    "reports/m26x/14_exploratory_diagnostics.json"
+   ],
+   "supporting_evidence": "F8 on existing out-of-fold predictions.",
+   "counterevidence": "CIs wide for all except stage.",
+   "scientific_consequences": "Composition effects carry at most ~0.01-0.03 of the registry C.",
+   "recommended_action": "None.",
+   "remaining_uncertainty": "Registry-only."
+  },
+  {
+   "id": "F-26",
+   "severity": "LOW",
+   "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+   "exact_claim": "A ledger inconsistency in the historical review: M8C.4 '7 of 8 matched pairs negative' versus listed deltas with two positives.",
+   "source_references": [
+    "reports/m26x/03_historical_experiment_reassessment.csv (M8C.4 row)"
+   ],
+   "supporting_evidence": "Ledger B text vs its own list.",
+   "counterevidence": "Immaterial to conclusions.",
+   "scientific_consequences": "None.",
+   "recommended_action": "Reader caution.",
+   "remaining_uncertainty": "Not re-derived from the M8C.4 report."
+  },
+  {
+   "id": "F-27",
+   "severity": "OBSERVATION",
+   "evidence_classification": "UNRESOLVED",
+   "exact_claim": "Registry-to-trial transportability cannot be assessed with any local data: all conclusions are registry evidence only.",
+   "source_references": [
+    "AGENTS.md section 10",
+    "reports/m26x/12_domain_shift_and_competitive_strategy.md"
+   ],
+   "supporting_evidence": "No trial outcomes exist locally; public score algebra shows headroom lives in the trial half.",
+   "counterevidence": "None.",
+   "scientific_consequences": "Largest uncertainty; limits value of any registry gain below ~0.007.",
+   "recommended_action": "Prefer designs whose conclusions are conditional and honestly bounded.",
+   "remaining_uncertainty": "Irreducible locally."
+  }
+ ]
+}

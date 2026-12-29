@@ -1,0 +1,25 @@
+{
+ "F8_within_between_domain_decomposition": {
+  "interpretation_rule": "Descriptive. No acceptance threshold. Not a trial estimate.",
+  "models": [
+   "REF_K03",
+   "REF_K05_P3",
+   "M23_A0 (K02)",
+   "M23_C7",
+   "M26_ENS_TV_PAIR"
+  ],
+  "outputs": "per stratifier: between-pair share, C_within, C_between (pooled over folds, comparable pairs), patient-cluster bootstrap 95% CI (B=1000, seed 20261229) for C_within, C_between and C_between - C_within; plus REF_K05_P3 within-stratum minus M26_ENS_TV_PAIR within-stratum.",
+  "question": "How much of the registry Harrell C is carried by comparable pairs that straddle coarse baseline strata (between-stratum pairs) versus pairs inside a stratum? A trial is one homogeneous design population, so within-stratum ranking is the registry proxy for within-study ranking; between-stratum pair C is a registry-composition effect.",
+  "stratifiers_fixed_in_advance": [
+   "THERAPY signature = (THERAPY1,THERAPY2,THERAPY3,THERAPY4) tuple, tuples with <40 patients merged into 'other'",
+   "AGEGROUP (1-5)",
+   "STAGEINIT (blank and any level with <40 patients merged into 'other')",
+   "HISTGRAD (1,2,3, other incl. blank/4/99)",
+   "LOC (0,1,blank->other)"
+  ]
+ },
+ "amends": "14a (270c32b4...) and 14b (af23f990...), both immutable",
+ "disclosure": "F8 is POST-HOC relative to F1-F6 and DS1-DS3 (those results were seen first: pilot negative; metastatic-unknown and prior-history reliance). F8 uses existing OOF predictions only (no fitting). The variable list below is fixed before F8 is computed.",
+ "registered_utc": "2026-12-29T08:52:25Z",
+ "schema": "m26x-diagnostic-registration-amendment-v2"
+}

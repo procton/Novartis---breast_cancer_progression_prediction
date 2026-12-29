@@ -1,0 +1,33 @@
+{
+ "budget": "CPU <=3600 s, <=4 threads, RSS target 2 GiB.",
+ "free_existing_oof_analyses_no_new_fitting": {
+  "F1_reproduction": "Recompute per-fold Harrell C for REF_K03, REF_K05_P3, M26_TV_PAIR, M26_ENS_TV_PAIR from artifacts/m26 OOF arrays (aligned by sorted validation IDs) and compare to reported clean primary; tolerance 1e-9.",
+  "F2_pair_class_decomposition": "For each comparable pair (earlier event i, later j) classify (a) event-event, (b) event vs later-censored with censor time > 1095 d, (c) event vs later-censored with censor time <= 1095 d; and by earlier-event-time bin (<200, 200-365, 365-730, 730-1095, >=1095 d). Report pair share, concordance by class for REF_K03, REF_K05_P3, M26_TV_PAIR, M26_ENS_TV_PAIR and paired differences vs REF_K05_P3 with a patient-cluster bootstrap (B=1000, seed 20261229) pooled over the 15 folds.",
+  "F3_ipcw": "Uno-type IPCW C truncated at tau=1095 d (censoring KM from each validation fold; weights 1/G(t_i-)^2) and Harrell C truncated to earlier-event times <= 1095 d, for the same four candidates; report whether the ranking of candidates changes.",
+  "F4_components": "From artifacts/m23 raw clean validation predictions: per-fold C of components A0, B0, B2, C0, C7, C8; of K02-like A0 alone; of K03 (V0_N00 clean array). Mean over 15 folds and paired K03 - A0 increment with patient-cluster bootstrap.",
+  "F5_schedule_completeness_dose_response": "Completeness index per patient = number of modalities among {ECOG, VS, ECG, QoL(QS1 or QS2)} having >=1 record with day in (0,99]. Strata 0-1, 2, 3, 4 (merge any stratum with <60 patients into its neighbour, merge rule fixed before data are read: merge downward). Within-stratum pairs only (both members in stratum, same validation fold). Report C(A0), C(K03) and increment K03 - A0 per stratum with patient-cluster bootstrap; report Spearman sign of increment vs index (descriptive). Prior expectation recorded: increment non-decreasing in completeness with probability ~0.35 (weak clue from K02->K03 public vs local mismatch).",
+  "F6_ablation_reliance": "From M23 raw stress arrays: per-fold C of A0, C7 and K03(V0_N00-clean vs stress via scenario_scores if available) under S05d_longitudinal_absent, S05b_qol_absent, S05a_ecg_absent; descriptive reliance of each component on longitudinal blocks."
+ },
+ "matched_reference": "REF_K02 A0 clean primary 0.642866029254 (existing frozen evidence), recomputed here by the same code path as DS1-DS3 (depth 2, no change) is NOT counted as a new specification; it is a reproduction control that must equal 0.642866029254 within 1e-9 or the diagnostics stop.",
+ "new_model_specifications_max_three": {
+  "DS1_XGB_AFT_STUMPS": {
+   "change": "max_depth=1",
+   "hypothesis": "If depth-1 ~ depth-2 (A0 clean 0.6429 K02) the tree-over-linear gain is additive nonlinearity/thresholds (no interactions needed); if depth-1 is materially lower (< A0 - 0.006) interactions or capacity matter. Prior: depth-1 within 0.006 of depth-2 with probability ~0.5."
+  },
+  "DS2_XGB_AFT_DEPTH3": {
+   "change": "max_depth=3",
+   "hypothesis": "Depth-3 does not exceed depth-2 by more than 0.003 (higher-order interactions add no resolvable signal at n~780 training). Prior probability ~0.7."
+  },
+  "DS3_XGB_AFT_PERMUTED_OUTCOME": {
+   "change": "training (time,event) pairs permuted jointly among outer-training patients, permutation seed = 20261229 + 100*repeat_index + outer_fold; evaluation on true validation outcomes",
+   "hypothesis": "Mean fold C = 0.50 within +-0.01 (negative control for harness, fold alignment and metric); records null fold SD for noise-floor calibration."
+  },
+  "common": "Fold-isolated: compact 30 raw columns from clinical_baseline+ecog blocks built by project function build_compact_frame; preprocessor make_compact_preprocessor fitted on outer-training rows only; model = fit_xgboost_aft_model with project constant K03_COMPONENT_A_PARAMS except the single declared change; offset 99 d; per-fold C via project fold_registry_concordance; all 15 folds; no tuning; no early stopping; nthread<=2."
+ },
+ "note": "Written and hashed BEFORE any comparative outcome of the registered analyses below was computed. Descriptive; no acceptance threshold; no promotion; nothing here is a trial or combined score.",
+ "population": "frozen 974 development patients (515 events/459 censored); 15 frozen outer folds (seeds 2027/2028/2029 x 5); confirmation partition not read (loader returns membership IDs only; never used).",
+ "registered_utc": "2026-12-29T08:44:32Z",
+ "schema": "m26x-diagnostic-registration-v1",
+ "stop_rules": "Technical failure; reproduction control mismatch; resource exhaustion (CPU>3600 s or RSS>3 GiB). No stopping on favorable/unfavorable results.",
+ "uncertainty": "Patient-cluster bootstrap over the 974 development patients: patient weights ~ multinomial; pair weight = w_i*w_j; per-fold C = weighted concordant / weighted comparable; mean over folds. B=1000, seed 20261229. Frequencies are descriptive, not posterior probabilities."
+}

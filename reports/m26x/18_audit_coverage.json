@@ -1,0 +1,121 @@
+{
+ "schema": "m26x-audit-coverage-v1",
+ "phases": {
+  "I_first_principles": {
+   "status": "COMPLETE_FROZEN",
+   "file": "01_independent_first_principles.md",
+   "sha256": "a6e0097019c578a5f1c9556b900215019c0cea08afdf69e0c4b94797a59781ca",
+   "deviation": "STATUS.md lines 1-32 were read after the freeze, not before (AGENTS.md section 5.2 asks for it at startup); disclosed in the Phase I report section 0."
+  },
+  "II_research_program": {
+   "status": "COMPLETE",
+   "method": "five read-only ledger agents (A-E) + spot verification",
+   "outputs": [
+    "02",
+    "03"
+   ]
+  },
+  "III_M26_math": {
+   "status": "COMPLETE",
+   "outputs": [
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+   ]
+  },
+  "IV_information_audit": {
+   "status": "COMPLETE",
+   "outputs": [
+    "04",
+    "14"
+   ]
+  },
+  "V_domain_shift": {
+   "status": "COMPLETE",
+   "outputs": [
+    "12"
+   ]
+  },
+  "VI_literature": {
+   "status": "COMPLETE",
+   "verified": "34 of 36 first-pass records VERIFIED (including arXiv/book records); 1 PARTIAL (JMLR, no DOI); 1 UNRETRIEVED (Raykar et al. NIPS 2007); plus 6 incremental-value records verified by the reviewer via Crossref",
+   "third_party_notebook": "parsed as JSON text only; not executed; no code reused"
+  },
+  "VII_diagnostics": {
+   "status": "COMPLETE",
+   "new_model_specifications": 3,
+   "budget": "see 14_exploratory_diagnostics.json"
+  },
+  "VIII_Architect_challenge": {
+   "status": "COMPLETE",
+   "outputs": [
+    "15"
+   ]
+  },
+  "IX_research_design": {
+   "status": "COMPLETE",
+   "outputs": [
+    "16",
+    "RECOMMENDED_NEXT_EXPERIMENT.md"
+   ]
+  }
+ },
+ "files_read_in_full": [
+  "AGENTS.md",
+  "docs/PROJECT_MAP.md",
+  "docs/COMPETITION.md",
+  "docs/DATA_SCHEMA.md",
+  "reports/m26_mathematical_specification.md",
+  "reports/M26_time_dependent_integrated_pairwise_ranking.md",
+  "src/novartis_pfs/m26/{hazards,exposure,pairwise,normalization}.py"
+ ],
+ "files_read_partially": [
+  "docs/VALIDATION.md (sections 1-4)",
+  "docs/GOVERNANCE.md (sections 3-9)",
+  "docs/STATUS.md (lines 1-32 plus grep)",
+  "docs/ROADMAP.md (grep/short excerpts)",
+  "src/novartis_pfs/m26/diagnostics.py (lines 199-307)",
+  "src/novartis_pfs/m26/verification.py (harness, checks 1,14,15)",
+  "src/novartis_pfs/m26/reference.py (lines 1-300)",
+  "tests/test_m26_mathematical.py (selected)",
+  "reports/m26_*.json and csv (summaries)"
+ ],
+ "not_read_line_by_line": [
+  "src/novartis_pfs/m26/runner.py (2,350 lines)",
+  "src/novartis_pfs/m26/config.py",
+  "src/novartis_pfs/m26/store.py",
+  "tests/test_m26_evidence.py",
+  "tests/test_m26_isolation.py",
+  "docs/EXPERIMENTS.md and docs/DECISIONS.md (covered through ledgers)",
+  "reports/m25r/*, reports/m23*/m24*/m21* etc. (covered through ledgers; selected files and grep spot checks)"
+ ],
+ "process_deviations": [
+  "Ledger A subagent used python3/awk on three committed aggregate report files (no patient-level data; nothing trained).",
+  "Ledger D subagent used python3 to parse committed aggregate JSON and compute fold-delta SDs (no data loaded or trained).",
+  "Literature subagent used curl and python3 (system) for Crossref/arXiv/OpenAlex generic bibliographic queries only; no repository or project details sent.",
+  "Reviewer used python3 -I to parse the third-party notebook as JSON text (not executed).",
+  "The project loader load_development_base reads the whole train.csv into memory and keeps only the 974 development rows; it also returns confirmation membership IDs that were never used, stored or inspected for outcomes.",
+  "Diagnostic registration was amended once before any model result existed and a post-hoc free analysis (F8) was added after seeing F1-F6; both hash-recorded."
+ ],
+ "prohibited_actions_not_performed": [
+  "confirmation partition access/inspection/rescoring",
+  "hidden-test access",
+  "re-identification/linkage",
+  "masked-code identity inference",
+  "leaderboard probing",
+  "GPU use",
+  "dependency installation",
+  "full 1,146-patient refit",
+  "modification of historical implementations, tests, reports, configs, governance documents or registries",
+  "production notebook generation, Kaggle execution, submission"
+ ],
+ "unresolved_limits": [
+  "registry-to-trial transportability untestable locally",
+  "real-data time-varying structure not estimated",
+  "Ledger classifications were delegated and only spot-checked",
+  "power simulations use stylised hazards and 29% censoring"
+ ]
+}

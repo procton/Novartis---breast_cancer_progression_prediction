@@ -1,6 +1,6 @@
-# Current project state (M26) — current status summary
+# Current project state (M26X.1) — current status summary
 
-**Governance-Version:** `m25r3-1` | **Latest engineering milestone:** M25R.3 governance refactoring and regression recovery | **Latest scientific milestone:** M26 — Time-Dependent Integrated Pairwise Survival Ranking (completed locally; principal status **`M26_NEGATIVE_OR_INCONCLUSIVE_RESULT`**; awaiting Architect review).
+**Governance-Version:** `m25r3-1` | **Latest engineering milestone:** M26X.1 preservation and private publication of the independent M26X audit | **Latest scientific milestone:** M26 — Time-Dependent Integrated Pairwise Survival Ranking (completed locally; principal status **`M26_NEGATIVE_OR_INCONCLUSIVE_RESULT`**; awaiting Architect review).
 
 | Item | Current authoritative state |
 |---|---|
@@ -13,18 +13,24 @@
 | Latest experimental calibration | **K05** `V4_N07` development clean primary `0.652473955657` (N08 historical context `0.652279371390`); Owner-reported public leaderboard `0.70` is supplementary external evidence only; K05 is current experimental calibration, **not automatically promoted** |
 | M25R.2 outcomes | P0 `0.652473955657`, P1 `0.652473955657`, P2 `0.652239190734`, P3 `0.652184005916`; P2/P3 conditionally non-inferior only; no automatic deployment or retrospective K05 change |
 | M26 outcomes | Locked 11-row panel all 15 folds; REF_K03/REF_K05_P3 exact reconstruction PASS; 28/28 synthetic numerical checks PASS; interval support PASS (min events I1/I2/I3 = 133/126/150); standalone M26 PH/TV scores `0.6278–0.6282`; primary candidate `M26_ENS_TV_PAIR` clean `0.649974906060` vs REF_K05_P3 `-0.002209099856` (bootstrap 95% CI `[-0.004915828084,+0.000708646139]`, 2000/2000 valid); Route A/B failed; finite-horizon pair vs RMST `-0.000256736841` and TV pair vs PH pair `-0.000048632064`, mechanistic thresholds failed; PH identity max error `9.16e-16`; declared 30 / unique-effective 23 scenarios (actual classification; locked route frozen/schedule sets match); no promotion |
+| M26X independent review | Completed by Claude Code as independent external scientific review from starting checkpoint `1e619bcdaa8fe322e160eb54a17885f44cfcbf02`; 37 original audit artifacts preserved at `reports/M26X_independent_grand_challenge_review.md` and `reports/m26x/**` (principal review SHA-256 `284a08f6805f499a8407f6d7c003a8b4c2dc28725138dbdde00efde6340059ae`; frozen Phase I SHA-256 `a6e0097019c578a5f1c9556b900215019c0cea08afdf69e0c4b94797a59781ca`; recommended BIRS proposal SHA-256 `11716046e25e32ca08282a7214836ec1577afb312ecbbeb87929e25ab814ce7a`); Claude's principal status `M26X_COMPLETE_MATERIAL_CORRECTION_REQUIRED`; scientific recommendations pending Architect review and not adopted or certified by the Executor |
+| M26X.1 engineering publication | Engineering-only preservation/publication migration authorized: exact-path manifest `docs/governance/m26x_authorized_artifacts.json` (SHA-256 `6fa6b505889d59c0b64b5c01d340196b7c796f3b36bbb7605585bb6bb4a29f88`) verifies 37/37 registered M26X files byte-for-byte; governance migration updates exact allowlist logic, ADR-095, and publication record `docs/governance/M26X_1_publication_record.md`; no scientific research, model training, new patient-data diagnostics or changes to Claude's findings authorized or performed |
 | Principal scientific uncertainty | **Registry-to-trial transportability**; only registry outcomes exist locally; combined/trial performance cannot be identified locally |
 | Current CPU-only policy | Current Owner authorization is CPU-only; no GPU/CUDA/Torch/TensorFlow, dependency installation, external data acquisition, hidden-test/confirmation access, full-data research refit, notebook generation/execution or Kaggle submission |
-| Current regression status | M25R.3 final local suite: **908 passed, 0 failed, 0 skipped**. Post-M26 final local suite: **926 passed, 0 failed, 0 skipped** in 343.25 s (CPU-only; max RSS 432,688 KiB); dedicated governance verification PASS (`verify_project_governance.py --json`); M26 protected-evidence report PASS |
-| Next proposed milestone | None authorized; M26 complete locally and awaiting independent Architect review and Owner authorization; no M27 advancement, candidate-panel expansion or automatic promotion |
-| Authorization status | M25R.2 and M25R.3 accepted; M26 bounded CPU-only research campaign executed locally under explicit Owner authorization; **no M27, production release, notebook/Kaggle execution or submission authorized** |
+| Current regression status | M25R.3 final local suite: **908 passed, 0 failed, 0 skipped**. Post-M26 local suite: **926 passed, 0 failed, 0 skipped** in 343.25 s. M26X.1 final local suite: **930 passed, 0 failed, 0 skipped, 0 deselected** in 328.90 s (GNU wall 5:29.40; max RSS 435,132 KiB; CPU-only); both previously failing governance checks pass with all 37 original M26X artifacts present; dedicated governance verification PASS; evidence `docs/governance/M26X_1_publication_record.md` |
+| Next proposed milestone | None authorized; M26X scientific recommendations (including BIRS) pending Architect review; no BIRS, M27, additional scientific work, candidate-panel expansion or automatic promotion is authorized or started |
+| Authorization status | M25R.2 and M25R.3 accepted; M26 bounded CPU-only research campaign executed locally under explicit Owner authorization; M26X.1 narrow engineering publication authorized; **no BIRS, M27, additional scientific work, production release, notebook/Kaggle execution or submission authorized** |
 
 Current authoritative documents: compact contract `AGENTS.md`; detailed governance
 `docs/GOVERNANCE.md`; navigation/reading paths `docs/PROJECT_MAP.md`; live notebook
 inventory `configs/notebook_release_registry.json`; historical instructions archive
-`docs/governance/archive/AGENTS_pre_M25R_3.md` (not active). M26 report:
-`reports/M26_time_dependent_integrated_pairwise_ranking.md`. Historical entries below are
-preserved unchanged for provenance.
+`docs/governance/archive/AGENTS_pre_M25R_3.md` (not active); M26X exact authorized-artifact
+manifest `docs/governance/m26x_authorized_artifacts.json`; M26X.1 publication record
+`docs/governance/M26X_1_publication_record.md`. M26 report:
+`reports/M26_time_dependent_integrated_pairwise_ranking.md`; M26X principal review:
+`reports/M26X_independent_grand_challenge_review.md` (Claude Code independent review; not
+certified by Executor; recommendations pending Architect review). Historical entries below
+are preserved unchanged for provenance.
 
 ---
 

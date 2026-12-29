@@ -13,6 +13,7 @@ from novartis_pfs.governance.historical_inventory import (
     load_migration_registry,
     sha256_bytes,
 )
+from novartis_pfs.governance.m26x_artifacts import verify_m26x_artifacts
 
 from .config import (
     M23_CONFIG_SHA256,
@@ -119,6 +120,10 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
     added_new_tracked = sorted(x for x in raw_diff if x not in starting_set)
     deleted = [x for x in _git(root, ["diff", "--name-only", "--diff-filter=D", M25R2_STARTING_CHECKPOINT, "--", "."]).splitlines() if x]
     migration_entries = _load_migration_entries(root)
+    m26x_result = verify_m26x_artifacts(root)
+    m26x_ok = bool(m26x_result.get("status") == "PASS" and m26x_result.get("all_checks_passed") is True)
+    m26x_registered_paths = set(m26x_result.get("registered_paths", [])) if m26x_ok else set()
+    m26x_csv_paths = set(m26x_result.get("registered_csv_paths", [])) if m26x_ok else set()
     allowed_changes = []
     migration_authorized_changes = []
     unauthorized_changes = []
@@ -144,6 +149,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         {rel for rel in EXPECTED_DELIVERABLES if rel.endswith(".csv")}
         | set(M25R3_ALLOWED_NEW_CSV)
         | set(M26_ALLOWED_NEW_CSV)
+        | set(m26x_csv_paths)
     )
     allowed_new_roots = (
         "src/novartis_pfs/m25r_2/",
@@ -158,6 +164,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(ALLOWED_CURRENT_DOCS)
         | set(M25R3_AUTHORIZED_NEW_EXACT)
         | set(M26_AUTHORIZED_NEW_EXACT)
+        | set(m26x_registered_paths)
         | {
             "configs/m25r_2_temporal_integrity.json",
             "scripts/run_m25r_2_campaign.py",
@@ -253,6 +260,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         and third_party_ok
         and no_root_submission
         and new_deliverables_ok
+        and m26x_ok
     )
     return {
         "schema_version": "m25r-2-protected-evidence-v1",
@@ -297,5 +305,10 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         "no_new_raw_or_binary_assets_untracked": not any((x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv) for x in new_candidates),
         "m25r2_deliverables_present_excluding_self_report": bool(new_deliverables_ok),
         "missing_m25r2_deliverables_excluding_self_report": missing_deliverables,
+        "m26x_authorized_artifacts_status": m26x_result.get("status"),
+        "m26x_authorized_artifacts_verified_count": int(m26x_result.get("verified_count", 0)),
+        "m26x_authorized_artifacts_registered_count": int(m26x_result.get("registered_count", 0)),
+        "m26x_authorized_artifacts_manifest_sha256": m26x_result.get("manifest_sha256"),
+        "m26x_authorized_artifacts_exact_paths_only": True,
         "all_checks_passed": bool(status_ok),
     }

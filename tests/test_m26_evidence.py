@@ -336,7 +336,8 @@ def test_documentation_current_state_and_adr_updates() -> None:
     assert "M26 note (2026-12-29)" in roadmap
     agents = (ROOT / "AGENTS.md").read_bytes()
     assert 12000 <= len(agents) <= 20000
-    assert len(agents) == 17815
+    assert b"At present no M26 work is authorized" not in agents
+    assert b"docs/STATUS.md" in agents
     md = (REPORTS / "M26_time_dependent_integrated_pairwise_ranking.md").read_text(encoding="utf-8")
     assert "M26_NEGATIVE_OR_INCONCLUSIVE_RESULT" in md
     assert "Route A" in md and "Route B" in md
