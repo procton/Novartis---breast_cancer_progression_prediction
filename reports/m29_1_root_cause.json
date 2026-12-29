@@ -1,0 +1,181 @@
+{
+  "affected_scientific_outputs": {
+    "affected_candidate_rows": [
+      "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+      "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+      "T03_TREATMENT_STRATIFIED_COX",
+      "T04_WITHIN_TREATMENT_RANKING",
+      "T05_TEACHER_NEUTRAL_ENSEMBLE",
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+      "CTRL_UNSTRATIFIED_NEUTRAL_COX",
+      "T02_C7_NEUTRAL_COMPONENT"
+    ],
+    "affected_output_classes": [
+      "all non-clean candidate scenario predictions",
+      "scenario primaries for non-clean states",
+      "frozen/schedule/heldout/all-44 group robustness summaries",
+      "transfer-proxy mean/worst results and historical M29 routes A/B robustness-dependent qualification",
+      "bootstrap transfer-proxy intervals",
+      "route A/B/C decision conditions depending on robustness/transfer-proxy/frozen/schedule metrics"
+    ],
+    "affected_reports": [
+      "reports/m29_robustness_results.json",
+      "reports/m29_paired_comparisons.json",
+      "reports/m29_candidate_comparison.csv",
+      "reports/m29_decision.json",
+      "reports/M29_treatment_conditional_survival.md"
+    ],
+    "disposition": "Historical M29 robustness-dependent results and qualification are formally superseded by M29.1 corrected reports; original files are retained unchanged for provenance.",
+    "original_m29_files_preserved_byte_for_byte": true,
+    "unaffected_outputs": [
+      "clean reference and clean 15-fold candidate rankings (clean path explicitly used clean frames)",
+      "M29A treatment lineage/support/novelty/reference verification/pair decomposition/treatment sensitivity",
+      "M29 leave-one-regime-out results (clean-only path)",
+      "M29 clean within/cross treatment concordance and pair decomposition",
+      "M29 numerical verification and runtime report"
+    ]
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "config_file_sha256": "cd49f49606dd6c1d6f6ffb2d491148e7986426400f9aa535dc2fdf620483a6da",
+  "confirmed_source_defect": true,
+  "correction_version_namespace": "M29.1 (configs/m29_1_stress_integrity_correction.json, reports/m29_1_*, src/novartis_pfs/m29_1/, artifacts/m29_1/)",
+  "corroborating_historical_evidence": {
+    "historical_evidence_reports": [
+      "reports/m29_robustness_results.json",
+      "reports/m29_cv_results.json",
+      "reports/m29_paired_comparisons.json",
+      "reports/m29_candidate_comparison.csv",
+      "reports/m29_decision.json",
+      "reports/M29_treatment_conditional_survival.md"
+    ],
+    "historical_m29_noop_counts_out_of_45": {
+      "CTRL_UNSTRATIFIED_NEUTRAL_COX": 45,
+      "REF_K05_P3": 13,
+      "T01_DIRECT_BASELINE_THERAPY_ABLATION": 44,
+      "T02_COMPLETE_BASELINE_THERAPY_ABLATION": 44,
+      "T03_TREATMENT_STRATIFIED_COX": 45,
+      "T04_WITHIN_TREATMENT_RANKING": 44,
+      "T05_TEACHER_NEUTRAL_ENSEMBLE": 12,
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": 44
+    },
+    "historical_transfer_proxy_equals_clean_and_deltas": {
+      "CTRL_UNSTRATIFIED_NEUTRAL_COX": {
+        "clean_primary": 0.6282020972316698,
+        "historical_mean_schedule_delta": -0.022432420964925117,
+        "historical_noop_count": 45,
+        "historical_transfer_equals_clean": true,
+        "historical_transfer_mean_delta_vs_REF": -0.020221472814400815,
+        "historical_transfer_proxy_mean_primary": 0.6282020972316698,
+        "historical_worst_frozen_delta": -0.01719244130324682
+      },
+      "REF_K05_P3": {
+        "clean_primary": 0.6521840059161509,
+        "historical_mean_schedule_delta": 0.0,
+        "historical_noop_count": 13,
+        "historical_transfer_equals_clean": false,
+        "historical_transfer_mean_delta_vs_REF": 0.0,
+        "historical_transfer_proxy_mean_primary": 0.6484235700460705,
+        "historical_worst_frozen_delta": 0.0
+      },
+      "T01_DIRECT_BASELINE_THERAPY_ABLATION": {
+        "clean_primary": 0.6537173949343037,
+        "historical_mean_schedule_delta": 0.0030828767377088268,
+        "historical_noop_count": 44,
+        "historical_transfer_equals_clean": true,
+        "historical_transfer_mean_delta_vs_REF": 0.0052938248882331285,
+        "historical_transfer_proxy_mean_primary": 0.6537173949343037,
+        "historical_worst_frozen_delta": 0.008322856399387124
+      },
+      "T02_COMPLETE_BASELINE_THERAPY_ABLATION": {
+        "clean_primary": 0.6537023243669238,
+        "historical_mean_schedule_delta": 0.0030678061703289,
+        "historical_noop_count": 44,
+        "historical_transfer_equals_clean": true,
+        "historical_transfer_mean_delta_vs_REF": 0.005278754320853202,
+        "historical_transfer_proxy_mean_primary": 0.6537023243669238,
+        "historical_worst_frozen_delta": 0.008307785832007197
+      },
+      "T03_TREATMENT_STRATIFIED_COX": {
+        "clean_primary": 0.6279165145950717,
+        "historical_mean_schedule_delta": -0.022718003601523176,
+        "historical_noop_count": 45,
+        "historical_transfer_equals_clean": true,
+        "historical_transfer_mean_delta_vs_REF": -0.020507055450998873,
+        "historical_transfer_proxy_mean_primary": 0.6279165145950717,
+        "historical_worst_frozen_delta": -0.017478023939844878
+      },
+      "T04_WITHIN_TREATMENT_RANKING": {
+        "clean_primary": 0.6335356628417689,
+        "historical_mean_schedule_delta": -0.017098855354825995,
+        "historical_noop_count": 44,
+        "historical_transfer_equals_clean": true,
+        "historical_transfer_mean_delta_vs_REF": -0.014887907204301692,
+        "historical_transfer_proxy_mean_primary": 0.6335356628417689,
+        "historical_worst_frozen_delta": -0.011858875693147697
+      },
+      "T05_TEACHER_NEUTRAL_ENSEMBLE": {
+        "clean_primary": 0.6533025888920739,
+        "historical_mean_schedule_delta": 0.0023875862171907386,
+        "historical_noop_count": 12,
+        "historical_transfer_equals_clean": false,
+        "historical_transfer_mean_delta_vs_REF": 0.004024631672881279,
+        "historical_transfer_proxy_mean_primary": 0.6524482017189519,
+        "historical_worst_frozen_delta": 0.005962607841519585
+      },
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": {
+        "clean_primary": 0.6469180118641075,
+        "historical_mean_schedule_delta": -0.003716506332487403,
+        "historical_noop_count": 44,
+        "historical_transfer_equals_clean": true,
+        "historical_transfer_mean_delta_vs_REF": -0.0015055581819631014,
+        "historical_transfer_proxy_mean_primary": 0.6469180118641075,
+        "historical_worst_frozen_delta": 0.0015234733291908942
+      }
+    },
+    "observed_confirmation": "Candidate transfer-proxy means for T01,T02,T03,T04,T06 equal their clean C-indices to 1e-12; candidate no-op counts are 44/45 or 45/45 versus REF 13/45."
+  },
+  "date": "2026-12-29",
+  "defect_location": "src/novartis_pfs/m29/fold.py::_predict_bundle and compute_fold main scenario loop",
+  "defect_mechanism": [
+    "compute_fold main loop iterates sid in STRESS_STATES and supplies stressed REF prediction.",
+    "_predict_bundle checks `if compact_df is None`, `if transfer_df is None`, `if raw_main_df is None` and silently resolves each from context.frames['clean'].",
+    "scenario_tag=sid only changed S03 ablation behavior; it did not reconstruct or transmit stressed compact/transfer/raw_main inputs.",
+    "As a result T01/T02/T03/T04/T06/CTRL predictions were identical across almost all 45 states; T05 changed only through the stressed REF component; REF used correct scenario predictions."
+  ],
+  "experiment_fingerprint": "e83fc8a06bc5cab35b6746b8883d1c61a86502cc00bdc803dabf53666cb5d4c5",
+  "implementation_combined_sha256": "06d710407cab26718bda457fcfed795c9606895b548a160f3ae478934553fc80",
+  "implementation_version": "m29-1-stress-integrity-correction-v1",
+  "milestone": "M29.1",
+  "no_threshold_change": true,
+  "not_a_scientific_parameter_defect": true,
+  "original_m29_config_file_sha256": "8a13de225847b15404646e2ed57b8949b25dd0c59ad4a65b4a66f5f5592145ef",
+  "root_cause": "The main clean/stress scenario loop called _predict_bundle with only scenario_tag=sid and ref_raw_pred. _predict_bundle defaulted compact_df, transfer_df and raw_main_df to slices of context.frames['clean'] whenever explicit frames were omitted. REF predictions came from outer_ref_payload computed with actual scenario frames, while all new candidate components were inferred from clean validation features.",
+  "schema_version": "m29-1-root-cause-v1",
+  "source_line_references": {
+    "clean = context.frames[\"clean\"]": [
+      72,
+      146
+    ],
+    "compact_df = slice_frame_by_ids(clean[\"compact\"]": [
+      148
+    ],
+    "def _predict_bundle(": [
+      134
+    ],
+    "out = _predict_bundle(": [
+      287,
+      313,
+      414
+    ],
+    "raw_main_df = slice_frame_by_ids(clean[\"raw_main\"]": [
+      152
+    ],
+    "scenario_tag=sid,": [
+      289
+    ],
+    "transfer_df = slice_frame_by_ids(clean[\"transfer_p3\"]": [
+      150
+    ]
+  },
+  "starting_checkpoint": "c7392b5525eeea46ab7555bbeec50033df55fd8e"
+}

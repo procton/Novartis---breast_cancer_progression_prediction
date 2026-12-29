@@ -1,0 +1,897 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "config_file_sha256": "cd49f49606dd6c1d6f6ffb2d491148e7986426400f9aa535dc2fdf620483a6da",
+  "date": "2026-12-29",
+  "experiment_fingerprint": "e83fc8a06bc5cab35b6746b8883d1c61a86502cc00bdc803dabf53666cb5d4c5",
+  "fail_closed_interface_probes": {
+    "all_probes_passed": true,
+    "probes": {
+      "column_schema_mismatch_rejected": true,
+      "explicit_override_without_permission_rejected": true,
+      "missing_explicit_required_view_rejected": true,
+      "non_clean_explicit_override_rejected": true,
+      "row_count_mismatch_rejected": true,
+      "stress_frames_sliced_exactly": true,
+      "stress_provenance_is_context_frames_sid": true,
+      "unknown_scenario_rejected": true
+    }
+  },
+  "failures": [],
+  "folds_checked": 15,
+  "historical_vs_corrected_noop_counts": {
+    "corrected_m29_1": {
+      "CTRL_UNSTRATIFIED_NEUTRAL_COX": 25,
+      "REF_K05_P3": 13,
+      "T01_DIRECT_BASELINE_THERAPY_ABLATION": 12,
+      "T02_COMPLETE_BASELINE_THERAPY_ABLATION": 13,
+      "T03_TREATMENT_STRATIFIED_COX": 25,
+      "T04_WITHIN_TREATMENT_RANKING": 14,
+      "T05_TEACHER_NEUTRAL_ENSEMBLE": 12,
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": 13
+    },
+    "historical_m29": {
+      "CTRL_UNSTRATIFIED_NEUTRAL_COX": 45,
+      "REF_K05_P3": 13,
+      "T01_DIRECT_BASELINE_THERAPY_ABLATION": 44,
+      "T02_COMPLETE_BASELINE_THERAPY_ABLATION": 44,
+      "T03_TREATMENT_STRATIFIED_COX": 45,
+      "T04_WITHIN_TREATMENT_RANKING": 44,
+      "T05_TEACHER_NEUTRAL_ENSEMBLE": 12,
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": 44
+    }
+  },
+  "historical_vs_corrected_transfer_equals_clean": {
+    "corrected_m29_1": {
+      "CTRL_UNSTRATIFIED_NEUTRAL_COX": false,
+      "REF_K05_P3": false,
+      "T01_DIRECT_BASELINE_THERAPY_ABLATION": false,
+      "T02_COMPLETE_BASELINE_THERAPY_ABLATION": false,
+      "T03_TREATMENT_STRATIFIED_COX": false,
+      "T04_WITHIN_TREATMENT_RANKING": false,
+      "T05_TEACHER_NEUTRAL_ENSEMBLE": false,
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": false
+    },
+    "historical_m29": {
+      "CTRL_UNSTRATIFIED_NEUTRAL_COX": true,
+      "REF_K05_P3": false,
+      "T01_DIRECT_BASELINE_THERAPY_ABLATION": true,
+      "T02_COMPLETE_BASELINE_THERAPY_ABLATION": true,
+      "T03_TREATMENT_STRATIFIED_COX": true,
+      "T04_WITHIN_TREATMENT_RANKING": true,
+      "T05_TEACHER_NEUTRAL_ENSEMBLE": false,
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": true
+    }
+  },
+  "implementation_combined_sha256": "06d710407cab26718bda457fcfed795c9606895b548a160f3ae478934553fc80",
+  "implementation_version": "m29-1-stress-integrity-correction-v1",
+  "milestone": "M29.1",
+  "original_m29_config_file_sha256": "8a13de225847b15404646e2ed57b8949b25dd0c59ad4a65b4a66f5f5592145ef",
+  "preprocessing_and_dispatch_audit": {
+    "M22_T05_SCENARIO_rare_toxicity_handling": "Corrected M29.1 dispatch blanks outer-training-fitted rare toxicity slots for T05_RARE_DETAIL_PRUNED before B2 toxicity parsing, matching M29 REF and accepted M22/M23 semantics; direct oracle verifies.",
+    "S03_input_ablation": "Applied to compact neutral/T03/CTRL via pre_compact, B2 via pre_b2, and C7 via pre_transfer on explicit scenario inputs; REF preserves accepted B2 ablation semantics.",
+    "genuine_representation_noops_preserved": true,
+    "no_clean_fallback_for_non_clean": true,
+    "projection_and_query_transformation_use_explicit_scenario_views": true,
+    "scenario_frames_explicit_for_all_components": true,
+    "training_fitted_categorical_representation_used": true,
+    "treatment_neutral_transformations_after_scenario_resolution": true
+  },
+  "scenario_provenance": {
+    "HO01_HISTORICAL_TIMING_UNCERTAINTY": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[HO01_HISTORICAL_TIMING_UNCERTAINTY]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "HO02_COMBINED_TEMPORAL_UNCERTAINTY": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[HO02_COMBINED_TEMPORAL_UNCERTAINTY]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "HO03_EARLY_OBSERVATION_CONCENTRATION": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[HO03_EARLY_OBSERVATION_CONCENTRATION]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "HO04_LATE_OBSERVATION_CONCENTRATION": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[HO04_LATE_OBSERVATION_CONCENTRATION]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "HO06_SPARSE_FOLLOWUP_COMBINATION": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[HO06_SPARSE_FOLLOWUP_COMBINATION]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "HO07_TOXICITY_LONGITUDINAL_REDUCTION": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[HO07_TOXICITY_LONGITUDINAL_REDUCTION]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "HO08_EARLY_HISTORY_MODALITY_DISRUPTION": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[HO08_EARLY_HISTORY_MODALITY_DISRUPTION]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "K01_S_ECOG_BASELINE_ONLY": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[K01_S_ECOG_BASELINE_ONLY]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "K01_S_ECOG_DROPOUT": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[K01_S_ECOG_DROPOUT]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "K01_S_ECOG_FOLLOWUP_ONLY": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[K01_S_ECOG_FOLLOWUP_ONLY]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "M12C_S_CM_DETAIL_ABSENT": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M12C_S_CM_DETAIL_ABSENT]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "M12C_S_MH_DETAIL_ABSENT": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M12C_S_MH_DETAIL_ABSENT]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "M12C_S_PRIOR_MODALITIES_UNAVAILABLE": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M12C_S_PRIOR_MODALITIES_UNAVAILABLE]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "M12C_S_PRIOR_SEQUENCE_DEGRADED": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M12C_S_PRIOR_SEQUENCE_DEGRADED]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "M12C_S_TOXICITY_ABSENT": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M12C_S_TOXICITY_ABSENT]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "M12C_S_TOX_DETAIL_UNAVAILABLE": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M12C_S_TOX_DETAIL_UNAVAILABLE]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "M21_S_METASTATIC_UNKNOWN": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M21_S_METASTATIC_UNKNOWN]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "M21_S_RECEPTOR_UNKNOWN": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M21_S_RECEPTOR_UNKNOWN]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "M21_S_STAGE_HISTORY_UNKNOWN": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M21_S_STAGE_HISTORY_UNKNOWN]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "M21_S_THERAPY_UNKNOWN": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[M21_S_THERAPY_UNKNOWN]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "S01": {
+      "all_views_noop_in_all_folds": true,
+      "any_feature_view_changed_in_any_fold": false,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S01]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "S02_50pct": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S02_50pct]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "S02_75pct": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S02_75pct]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "S03_input_ablation": {
+      "all_views_noop_in_all_folds": true,
+      "any_feature_view_changed_in_any_fold": false,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S03_input_ablation]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "S04": {
+      "all_views_noop_in_all_folds": true,
+      "any_feature_view_changed_in_any_fold": false,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S04]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "S05a_ecg_absent": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S05a_ecg_absent]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "S05b_qol_absent": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S05b_qol_absent]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "S05c_ecg_and_qol_absent": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S05c_ecg_and_qol_absent]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "S05d_longitudinal_absent": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S05d_longitudinal_absent]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "S05e_prior_history_absent": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[S05e_prior_history_absent]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "SCHED_28D_CADENCE": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[SCHED_28D_CADENCE]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "SCHED_56D_CADENCE": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[SCHED_56D_CADENCE]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "SCHED_COMPLETE_QOL_DROPOUT": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[SCHED_COMPLETE_QOL_DROPOUT]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "SCHED_EARLY_FOLLOWUP_RETAINED": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[SCHED_EARLY_FOLLOWUP_RETAINED]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "SCHED_LATE_FOLLOWUP_RETAINED": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[SCHED_LATE_FOLLOWUP_RETAINED]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "SCHED_MISSING_LATE_FOLLOWUP": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[SCHED_MISSING_LATE_FOLLOWUP]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 15,
+        "raw_main": 0,
+        "transfer_p3": 15
+      },
+      "provenance_all_folds_match": true
+    },
+    "T01_CTC_DETAIL_ABSENT": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[T01_CTC_DETAIL_ABSENT]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "T02_SAE_DETAIL_ABSENT": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[T02_SAE_DETAIL_ABSENT]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "T03_SOC_ONLY": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[T03_SOC_ONLY]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "T04_HLG_ONLY": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[T04_HLG_ONLY]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "T05_RARE_DETAIL_PRUNED": {
+      "all_views_noop_in_all_folds": true,
+      "any_feature_view_changed_in_any_fold": false,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[T05_RARE_DETAIL_PRUNED]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "T06_DETERMINISTIC_DETAIL_THINNING": {
+      "all_views_noop_in_all_folds": false,
+      "any_feature_view_changed_in_any_fold": true,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[T06_DETERMINISTIC_DETAIL_THINNING]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 15,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    },
+    "clean": {
+      "all_views_noop_in_all_folds": true,
+      "any_feature_view_changed_in_any_fold": false,
+      "distinct_fingerprints_across_folds": {
+        "categorical": 15,
+        "compact": 15,
+        "raw_main": 15,
+        "transfer_p3": 15
+      },
+      "expected_provenance": "context.frames[clean]",
+      "folds_feature_view_changed_vs_clean": {
+        "categorical": 0,
+        "compact": 0,
+        "raw_main": 0,
+        "transfer_p3": 0
+      },
+      "provenance_all_folds_match": true
+    }
+  },
+  "schema_version": "m29-1-scenario-dispatch-verification-v1",
+  "starting_checkpoint": "c7392b5525eeea46ab7555bbeec50033df55fd8e",
+  "states_checked_per_fold": 45,
+  "status": "PASS",
+  "total_scenario_fold_provenance_records_checked": 675
+}

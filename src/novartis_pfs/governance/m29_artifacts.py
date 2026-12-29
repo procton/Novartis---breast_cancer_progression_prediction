@@ -106,7 +106,7 @@ def verify_m29_deliverables(repo_root: str | Path = ".", *, require_complete: bo
     reports = root / "reports"
     if reports.is_dir():
         for p in sorted(reports.iterdir()):
-            if p.name.startswith("m29_") or p.name.startswith("M29_"):
+            if (p.name.startswith("m29_") and not p.name.startswith("m29_1_")) or (p.name.startswith("M29_") and not p.name.startswith("M29_1_")):
                 rel = p.relative_to(root).as_posix()
                 if rel not in M29_AUTHORIZED_REPORT_PATHS:
                     unexpected.append(rel)
@@ -124,11 +124,12 @@ def verify_m29_deliverables(repo_root: str | Path = ".", *, require_complete: bo
             if "__pycache__" in p.parts or p.is_dir():
                 continue
             rel = p.relative_to(root).as_posix()
+            is_m29_1 = rel.startswith(("reports/m29_1_", "reports/M29_1_"))
             if p.is_symlink():
-                if rel.startswith(("reports/m29_", "reports/M29_")) or rel in M29_AUTHORIZED_EXACT:
+                if (rel.startswith(("reports/m29_", "reports/M29_")) and not is_m29_1) or rel in M29_AUTHORIZED_EXACT:
                     failures.append(f"symlink_rejected:{rel}")
                 continue
-            if rel.startswith(("reports/m29_", "reports/M29_")) or rel in M29_AUTHORIZED_EXACT or rel.startswith("tests/test_m29_") or rel.startswith("src/novartis_pfs/m29/"):
+            if (rel.startswith(("reports/m29_", "reports/M29_")) and not is_m29_1) or rel in M29_AUTHORIZED_EXACT or rel.startswith("tests/test_m29_") or rel.startswith("src/novartis_pfs/m29/"):
                 if rel.lower().endswith(PROHIBITED_SUFFIXES) and rel not in M29_ALLOWED_NEW_CSV:
                     failures.append(f"prohibited_suffix:{rel}")
     privacy_hits: list[str] = []

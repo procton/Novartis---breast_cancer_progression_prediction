@@ -1,0 +1,232 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_file_sha256": "cd49f49606dd6c1d6f6ffb2d491148e7986426400f9aa535dc2fdf620483a6da",
+  "date": "2026-12-29",
+  "experiment_fingerprint": "e83fc8a06bc5cab35b6746b8883d1c61a86502cc00bdc803dabf53666cb5d4c5",
+  "findings": {
+    "M27B": {
+      "assessment": "M27B ECOG stress predictions use contrast_frames[sid] explicitly in runner and reference stress predictions are generated for each ECOG stress scenario from stressed ECOG table frames. No default clean candidate frame fallback for stress prediction. Historical M27B evidence remains untouched; no rerun required.",
+      "evidence": [
+        "src/novartis_pfs/m27b/reference.py stores stress_preds[sid][key] from per-scenario prediction",
+        "src/novartis_pfs/m27b/runner.py reindexes context.contrast_frames[sid] for stress diagnostics"
+      ],
+      "same_defect_pattern_found": false
+    },
+    "M28": {
+      "assessment": "M28 main scenario loop explicitly slices context.frames[sid]['compact']; teacher reference resolves context.frames[scenario] and outer payload supplies scenario-specific stressed teacher predictions. No clean fallback for candidate stress inputs. Historical M28 reports and configs remain untouched; no rerun required.",
+      "evidence": [
+        "src/novartis_pfs/m28/fold.py uses context.frames[sid]['compact'] and teacher scenario predictions for each sid",
+        "src/novartis_pfs/m28/reference.py uses context.frames[scenario] and explicit scenario frames",
+        "src/novartis_pfs/m28/students.py transform_compact receives stressed compact frame and applies S03 ablation explicitly"
+      ],
+      "same_defect_pattern_found": false
+    },
+    "M29_1": {
+      "assessment": "M29.1 main scenario loop resolves context.frames[sid] explicitly and calls fail-closed predict_bundle_explicit; no _predict_bundle call remains.",
+      "evidence": [
+        "src/novartis_pfs/m29_1/fold.py",
+        "src/novartis_pfs/m29_1/dispatch.py"
+      ],
+      "same_defect_pattern_found": false
+    },
+    "M29_original": {
+      "assessment": "Confirmed source defect in committed M29 src/novartis_pfs/m29/fold.py::_predict_bundle defaulting candidate frames to clean; corrected in versioned M29.1 namespace without modifying historical source or reports.",
+      "evidence": [
+        "src/novartis_pfs/m29/fold.py lines in root cause report; M29.1 dispatch fail-closed and fold explicit scenario resolution"
+      ],
+      "same_defect_pattern_found": true
+    },
+    "shared_M24B_M23_M25R2_helpers": {
+      "assessment": "Shared scenario construction builds per-scenario frames/sources explicitly; M23 folds use subset_compact(sid, val_ids) and subset_raw_main(sid, val_ids); M24B context returns raw transfer/compact per scenario; M25R2 context builds compact/transfer frames by scenario/policy. No equivalent silent clean fallback identified.",
+      "evidence": [
+        "src/novartis_pfs/m23/folds.py scenario loops index subset_compact/subset_raw_main by sid",
+        "src/novartis_pfs/m24b/context.py raw_*_for_m23_scenario dispatch by sid",
+        "src/novartis_pfs/m25r_2/context.py builds policy transfer and compact frames explicitly"
+      ],
+      "same_defect_pattern_found": false
+    }
+  },
+  "historical_m28_m27b_evidence_modified": false,
+  "implementation_combined_sha256": "06d710407cab26718bda457fcfed795c9606895b548a160f3ae478934553fc80",
+  "implementation_version": "m29-1-stress-integrity-correction-v1",
+  "milestone": "M29.1",
+  "original_m29_config_file_sha256": "8a13de225847b15404646e2ed57b8949b25dd0c59ad4a65b4a66f5f5592145ef",
+  "other_affected_historical_milestone_identified": false,
+  "schema_version": "m29-1-retrospective-scope-v1",
+  "scope": "Narrow static audit of historical M28/M27B and shared scenario-dispatch helpers for same clean-fallback pattern; no historical campaign rerun or evidence rewrite.",
+  "separate_architect_review_recommended_if_new_equivalent_evidence_appears": true,
+  "starting_checkpoint": "c7392b5525eeea46ab7555bbeec50033df55fd8e",
+  "static_source_audits": {
+    "M23_folds": {
+      "line_hits": {
+        "subset_compact\\(sid, val_ids\\)": [
+          285,
+          560
+        ],
+        "subset_raw_main\\(sid, val_ids\\)": [
+          536
+        ]
+      },
+      "path": "src/novartis_pfs/m23/folds.py"
+    },
+    "M24B_context": {
+      "line_hits": {
+        "raw_compact_for_m23_scenario": [
+          111
+        ],
+        "raw_transfer_for_m23_scenario": [
+          104
+        ]
+      },
+      "path": "src/novartis_pfs/m24b/context.py"
+    },
+    "M24B_folds": {
+      "line_hits": {
+        "S03_input_ablation": [
+          295
+        ],
+        "ablate_acquisition_inputs": [
+          296
+        ]
+      },
+      "path": "src/novartis_pfs/m24b/folds.py"
+    },
+    "M25R2_context": {
+      "line_hits": {
+        "build_compact_frame": [
+          269,
+          298,
+          301
+        ],
+        "build_policy_transfer_frame": [
+          335,
+          344,
+          393,
+          450
+        ]
+      },
+      "path": "src/novartis_pfs/m25r_2/context.py"
+    },
+    "M27B_reference": {
+      "line_hits": {
+        "contrast_frames\\[sid\\]": [
+          183,
+          206
+        ],
+        "frames\\[sid\\]": [
+          178,
+          183,
+          206
+        ],
+        "stress_preds\\[sid\\]\\[key\\] = p": [
+          594
+        ]
+      },
+      "path": "src/novartis_pfs/m27b/reference.py"
+    },
+    "M27B_runner": {
+      "line_hits": {
+        "contrast_frames\\[sid\\]": [
+          1549,
+          1630,
+          1631,
+          1632,
+          1633,
+          1634,
+          1635,
+          1636,
+          1644
+        ],
+        "stress_preds": []
+      },
+      "path": "src/novartis_pfs/m27b/runner.py"
+    },
+    "M28_fold": {
+      "line_hits": {
+        "context\\.frames\\[sid\\]": [
+          179
+        ],
+        "outer_teacher_preds\\[sid\\]": [
+          176
+        ],
+        "slice_frame_by_ids\\(context\\.frames\\[sid\\]": [
+          179
+        ]
+      },
+      "path": "src/novartis_pfs/m28/fold.py"
+    },
+    "M28_reference": {
+      "line_hits": {
+        "f = context\\.frames\\[sid\\]": [
+          129
+        ],
+        "frame = context\\.frames\\[scenario\\]": [
+          78
+        ]
+      },
+      "path": "src/novartis_pfs/m28/reference.py"
+    },
+    "M28_students": {
+      "line_hits": {
+        "def transform_compact": [
+          95
+        ],
+        "scenario == \\\"S03_input_ablation\\\"": [
+          98
+        ]
+      },
+      "path": "src/novartis_pfs/m28/students.py"
+    },
+    "M29_1_dispatch": {
+      "line_hits": {
+        "def predict_bundle_explicit": [
+          151
+        ],
+        "def resolve_scenario_inputs": [
+          79
+        ],
+        "missing_keys": [
+          97,
+          98,
+          99,
+          106,
+          107,
+          108
+        ],
+        "resolve_scenario_inputs\\(context, sid": []
+      },
+      "path": "src/novartis_pfs/m29_1/dispatch.py"
+    },
+    "M29_1_fold": {
+      "line_hits": {
+        "_predict_bundle\\(": [],
+        "predict_bundle_explicit\\(": [
+          217,
+          259,
+          371
+        ],
+        "resolve_scenario_inputs\\(context, sid, val_ids\\)": [
+          216
+        ]
+      },
+      "path": "src/novartis_pfs/m29_1/fold.py"
+    },
+    "M29_original_fold": {
+      "line_hits": {
+        "clean = context\\.frames\\[\\\"clean\\\"\\]": [
+          72,
+          146
+        ],
+        "def _predict_bundle": [
+          134
+        ],
+        "out = _predict_bundle\\(": [
+          287,
+          313,
+          414
+        ]
+      },
+      "path": "src/novartis_pfs/m29/fold.py"
+    }
+  }
+}
