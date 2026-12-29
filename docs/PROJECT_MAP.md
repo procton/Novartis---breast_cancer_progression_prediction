@@ -23,21 +23,21 @@ controls. Historical archives are provenance only, never active instructions.
 | Deployment pipelines | `src/novartis_pfs/deployment/k01_pipeline.py`, `k02_pipeline.py`, `k03_pipeline.py`, `k04_pipeline.py`, `k04_1_pipeline.py`, `k04_1a_pipeline.py`, `k05_pipeline.py`; accepted production references K03/K04.1a and experimental K05 |
 | Notebook generation | `src/novartis_pfs/deployment/k0*_notebook.py`, `k0*_source_export.py`, `scripts/generate_k0*_notebook.py`, `notebooks/` (historical), `notebooks/research/`, `notebooks/releases/` |
 | Runtime compatibility | `configs/kaggle_native_runtime_profile_registry.json`, `configs/k04_1_kaggle_native_runtime.json`, `configs/k04_1a_kaggle_native_runtime.json`, `reports/k04_1*_native_runtime_profile.json`, `reports/k04_1*_cross_environment_parity.json` |
-| Evidence reports | `reports/` (authoritative aggregate-only milestone reports, JSON evidence, CSV comparisons); historical evidence immutable; `reports/M25R_3_governance_and_regression_recovery.md` is the current engineering report; M27A reports are `reports/M27A_statistical_engine_and_calibration.md` and `reports/m27a_proposed_m27b_protocol.md` (design only); M27A.R review is `reports/M27AR_independent_statistical_review.md`; M27B completed evidence is `reports/M27B_ecog_incremental_risk_correction.md` and `reports/m27b_*` |
+| Evidence reports | `reports/` (authoritative aggregate-only milestone reports, JSON evidence, CSV comparisons); historical evidence immutable; `reports/M25R_3_governance_and_regression_recovery.md` is the current engineering report; M27A reports are `reports/M27A_statistical_engine_and_calibration.md` and `reports/m27a_proposed_m27b_protocol.md` (design only); M27A.R review is `reports/M27AR_independent_statistical_review.md`; M27B completed evidence is `reports/M27B_ecog_incremental_risk_correction.md` and `reports/m27b_*`; M28 completed evidence is `reports/M28_knowledge_distillation_survival.md` and `reports/m28_*` |
 | Release inventory | **Current:** `configs/notebook_release_registry.json` validated by `src/novartis_pfs/governance/release_registry.py` and `scripts/verify_project_governance.py`. **Historical M25B.1:** `configs/release_notebook_inventory.json`, `src/novartis_pfs/m25/release_inventory.py`, `reports/k05_release_inventory_audit.json` (preserved unchanged) |
 | Current governance and instructions | Root `AGENTS.md`, `docs/GOVERNANCE.md`, `docs/PROJECT_MAP.md`, `docs/STATUS.md` current-state block, `configs/m25r_3_historical_migration.json`, `src/novartis_pfs/governance/` |
 | Historical governance archive | `docs/governance/archive/AGENTS_pre_M25R_3.md` (byte-identical pre-M25R.3 archive, historical only), `docs/governance/archive/INDEX.md`, `docs/governance/archive/archive_metadata.json` |
 | Security and submission constraints | `docs/SECURITY.md`, `docs/SUBMISSIONS.md`, `docs/COMPETITION.md`, root `AGENTS.md` sections 11–12/20 |
-| Decisions and details | `docs/DECISIONS.md` (ADR-001 through ADR-098), `docs/EXPERIMENTS.md`, `docs/ARCHITECTURE.md` |
+| Decisions and details | `docs/DECISIONS.md` (ADR-001 through ADR-099), `docs/EXPERIMENTS.md`, `docs/ARCHITECTURE.md` |
 
 ## Current-state first links
 
-1. `docs/STATUS.md` — **Current project state (M27B)** block at the top.
+1. `docs/STATUS.md` — **Current project state (M28)** block at the top.
 2. `configs/notebook_release_registry.json` — live notebook inventory.
 3. `configs/m25r_3_historical_migration.json` — explicit historical verification migration ledger.
 4. `reports/m25r_3_governance_inventory.json` / `reports/m25r_3_governance_traceability.csv` — rule inventory and destinations.
 5. `reports/M25R_3_governance_and_regression_recovery.md` — M25R.3 engineering completion report.
-6. `reports/M27A_statistical_engine_and_calibration.md` — M27A synthetic statistical engine/calibration report; `reports/m27a_proposed_m27b_protocol.md` — design-only future protocol; `reports/M27B_ecog_incremental_risk_correction.md` and `reports/m27b_*` — completed M27B exploratory comparison pending review.
+6. `reports/M27A_statistical_engine_and_calibration.md` — M27A synthetic statistical engine/calibration report; `reports/m27a_proposed_m27b_protocol.md` — design-only future protocol; `reports/M27B_ecog_incremental_risk_correction.md` and `reports/m27b_*` — completed M27B exploratory comparison pending review; `reports/M28_knowledge_distillation_survival.md` and `reports/m28_*` — completed M28 knowledge-distillation comparison pending review.
 
 ## Targeted reading paths
 

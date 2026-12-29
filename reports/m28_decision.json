@@ -1,0 +1,554 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "automatic_promotion": false,
+  "config_file_sha256": "bbbd446066f2d3843976496ba20c2be5eeca9c5c5459a56fcbd1a28b33daee10",
+  "controls_diagnostic_only": [
+    "CTRL_COMPACT_SUPERVISED",
+    "CTRL_CONVENTIONAL_ENSEMBLE"
+  ],
+  "date": "2026-12-29",
+  "diagnostic_control_findings": {
+    "CTRL_COMPACT_SUPERVISED": {
+      "clean_delta_vs_ref": -0.014002621599222387,
+      "clean_primary": 0.6381813843169285,
+      "diagnostic_improvement_signal": false,
+      "materially_outperforms_all_eligible_clean": false,
+      "materially_outperforms_all_eligible_transfer_proxy": false,
+      "mean_transfer_proxy_delta_vs_ref": -0.01191975183620296,
+      "mean_transfer_proxy_primary": 0.6365038182098677,
+      "meets_route_a_thresholds_except_matched_control": false,
+      "meets_route_b_thresholds_except_matched_control": false
+    },
+    "CTRL_CONVENTIONAL_ENSEMBLE": {
+      "clean_delta_vs_ref": -0.004327147375381646,
+      "clean_primary": 0.6478568585407692,
+      "diagnostic_improvement_signal": false,
+      "materially_outperforms_all_eligible_clean": false,
+      "materially_outperforms_all_eligible_transfer_proxy": false,
+      "mean_transfer_proxy_delta_vs_ref": -0.003412729195085687,
+      "mean_transfer_proxy_primary": 0.6450108408509849,
+      "meets_route_a_thresholds_except_matched_control": false,
+      "meets_route_b_thresholds_except_matched_control": false
+    }
+  },
+  "diagnostic_control_material_improvement_signal_any": false,
+  "eligible_candidates": [
+    "M28_D1_PURE_DISTILLATION",
+    "M28_D2_HYBRID_STUDENT",
+    "M28_D3_TEACHER_DISTILLED",
+    "M28_D4_TEACHER_HYBRID"
+  ],
+  "experiment_fingerprint": "c2971dd673b5950ea9781016ab8316a17e488a090835638a20a50a6fab632269",
+  "final_scientific_status": "M28_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
+  "implementation_combined_sha256": "94f9be623da990965dc20ba51a8439049e8d579e9b28e71f8ca3489c772b75cf",
+  "implementation_version": "m28-knowledge-distillation-survival-v1",
+  "integrity_failures": [],
+  "integrity_ok": true,
+  "interpretation": "Exploratory competitive-priority research thresholds; intervals crossing zero do not automatically invalidate; no release or promotion authorized; stop after M28 for Architect review and Owner decision.",
+  "milestone": "M28",
+  "no_k06_notebook_or_release_generated": true,
+  "normalized_teacher_diagnostic_not_selectable": true,
+  "practical_deployment_implications": {
+    "candidate_requirements": {
+      "M28_D1_PURE_DISTILLATION": {
+        "feature_blocks_required_at_inference": [
+          "clinical_baseline",
+          "ecog (compact 30 raw only)"
+        ],
+        "longitudinal_modalities": "ECOG compact longitudinal summaries only; no ECG/QoL/vital-signs/toxicity/prior-history feature dependence",
+        "requires_ECDF_references": [
+          "D training-reference ECDF"
+        ],
+        "student_models_required": [
+          "D pure distillation XGBoost reg:squarederror"
+        ],
+        "teacher_required_at_inference": false
+      },
+      "M28_D2_HYBRID_STUDENT": {
+        "feature_blocks_required_at_inference": [
+          "clinical_baseline",
+          "ecog (compact 30 raw only)"
+        ],
+        "longitudinal_modalities": "ECOG compact longitudinal summaries only",
+        "requires_ECDF_references": [
+          "S training-reference ECDF",
+          "D training-reference ECDF"
+        ],
+        "student_models_required": [
+          "S supervised compact XGBoost survival:cox",
+          "D pure distillation XGBoost reg:squarederror"
+        ],
+        "teacher_required_at_inference": false
+      },
+      "M28_D3_TEACHER_DISTILLED": {
+        "feature_blocks_required_at_inference": [
+          "REF_K05_P3 teacher full P3 feature contract",
+          "student compact 30"
+        ],
+        "longitudinal_modalities": "Teacher depends on compact ECOG plus prior-history/toxicity/transfer modalities and categorical baseline; student D compact only",
+        "requires_ECDF_references": [
+          "T teacher ECDF",
+          "D training-reference ECDF",
+          "teacher component step ECDF references"
+        ],
+        "student_models_required": [
+          "D pure distillation XGBoost reg:squarederror",
+          "REF_K05_P3 teacher complete pipeline"
+        ],
+        "teacher_required_at_inference": true
+      },
+      "M28_D4_TEACHER_HYBRID": {
+        "feature_blocks_required_at_inference": [
+          "REF_K05_P3 teacher full P3 feature contract",
+          "student compact 30"
+        ],
+        "longitudinal_modalities": "Teacher depends on extended modalities; S/D depend on compact ECOG only",
+        "requires_ECDF_references": [
+          "T",
+          "S",
+          "D",
+          "teacher component step ECDF references"
+        ],
+        "student_models_required": [
+          "S supervised compact Cox",
+          "D pure distillation regression",
+          "REF_K05_P3 teacher complete pipeline"
+        ],
+        "teacher_required_at_inference": true
+      }
+    },
+    "cpu_training_and_inference": "Fixed compact XGBoost models: max_depth=2, 150 rounds, nthread=1; CPU-only; inference on 974 patients is sub-second per model; training tens of seconds per fold including nested teacher. Teacher inference requires complete K05_P3 pipeline (3 components + projection) and ECDF references.",
+    "expected_notebook_source_complexity": "Compact-only D1/D2 deployment would require modest student source plus compact feature factory/preprocessing/ECDF (~small notebook); D3/D4 require embedding full REF_K05_P3 teacher source/provenance and are materially more complex. No K06 notebook generated in M28.",
+    "kaggle_native_runtime_compatibility": "Uses standard-library/NumPy/pandas/SciPy/XGBoost CPU APIs already present or permitted via Kaggle Native Runtime First registry; leave native base libraries untouched and Kaggle Install dependencies empty where native XGBoost is sufficient (verify against runtime registry before release)."
+  },
+  "qualified_candidates_any_route": [],
+  "route_a_qualified_ranked_by_clean_primary": [],
+  "route_b_qualified_ranked_by_mean_transfer_proxy": [],
+  "route_results": {
+    "M28_D1_PURE_DISTILLATION": {
+      "clean_comparable_pair_ranking_disagreement_vs_ref": 0.1286375313974011,
+      "clean_delta_vs_matched_control": -0.0080522071884912,
+      "clean_delta_vs_ref": -0.022054828787713587,
+      "clean_primary": 0.6301291771284373,
+      "matched_control": "CTRL_COMPACT_SUPERVISED",
+      "mean_schedule_delta_vs_ref": -0.02239469584589891,
+      "mean_transfer_proxy_delta_vs_matched_control": -0.008902666524887068,
+      "mean_transfer_proxy_delta_vs_ref": -0.020822418361090028,
+      "mean_transfer_proxy_primary": 0.6276011516849805,
+      "repeat_clean_deltas_vs_matched_control": {
+        "2027": -0.0045348799013337215,
+        "2028": -0.009757165705422843,
+        "2029": -0.009864575958717259
+      },
+      "repeat_clean_deltas_vs_ref": {
+        "2027": -0.021486438026791843,
+        "2028": -0.02207136922396713,
+        "2029": -0.02260667911238201
+      },
+      "route_a_conditions": {
+        "clean_delta_vs_ref_min": {
+          "observed": -0.022054828787713587,
+          "passed": false,
+          "threshold": 0.001
+        },
+        "mean_schedule_delta_vs_ref_min": {
+          "observed": -0.02239469584589891,
+          "passed": false,
+          "threshold": -0.002
+        },
+        "mean_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.020822418361090028,
+          "passed": false,
+          "threshold": -0.001
+        },
+        "positive_clean_delta_vs_matched_control": {
+          "observed": -0.0080522071884912,
+          "passed": false,
+          "threshold": ">0"
+        },
+        "positive_clean_repeat_deltas_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 2
+        },
+        "worst_frozen_delta_vs_ref_min": {
+          "observed": -0.0211066103912817,
+          "passed": false,
+          "threshold": -0.003
+        }
+      },
+      "route_a_passed": false,
+      "route_b_conditions": {
+        "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+          "observed": 0.1286375313974011,
+          "passed": true,
+          "threshold": 0.02
+        },
+        "clean_delta_vs_ref_min": {
+          "observed": -0.022054828787713587,
+          "passed": false,
+          "threshold": -0.003
+        },
+        "mean_schedule_delta_vs_ref_min": {
+          "observed": -0.02239469584589891,
+          "passed": false,
+          "threshold": -0.002
+        },
+        "mean_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.020822418361090028,
+          "passed": false,
+          "threshold": 0.003
+        },
+        "positive_mean_transfer_proxy_delta_vs_matched_control": {
+          "observed": -0.008902666524887068,
+          "passed": false,
+          "threshold": ">0"
+        },
+        "positive_mean_transfer_proxy_repeat_deltas_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 2
+        },
+        "positive_transfer_proxy_scenario_delta_count_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 5
+        },
+        "worst_frozen_delta_vs_ref_min": {
+          "observed": -0.0211066103912817,
+          "passed": false,
+          "threshold": -0.003
+        },
+        "worst_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.0211066103912817,
+          "passed": false,
+          "threshold": -0.001
+        }
+      },
+      "route_b_passed": false,
+      "worst_frozen_delta_vs_ref": -0.0211066103912817,
+      "worst_transfer_proxy_delta_vs_ref": -0.0211066103912817,
+      "worst_transfer_proxy_primary": 0.6242879281436349
+    },
+    "M28_D2_HYBRID_STUDENT": {
+      "clean_comparable_pair_ranking_disagreement_vs_ref": 0.10781082685322124,
+      "clean_delta_vs_matched_control": -0.0013594483471820462,
+      "clean_delta_vs_ref": -0.015362069946404433,
+      "clean_primary": 0.6368219359697465,
+      "matched_control": "CTRL_COMPACT_SUPERVISED",
+      "mean_schedule_delta_vs_ref": -0.015450246169884043,
+      "mean_transfer_proxy_delta_vs_matched_control": -0.0018029810963502008,
+      "mean_transfer_proxy_delta_vs_ref": -0.013722732932553161,
+      "mean_transfer_proxy_primary": 0.6347008371135174,
+      "repeat_clean_deltas_vs_matched_control": {
+        "2027": 5.722971223043327e-05,
+        "2028": -0.0019843568735199435,
+        "2029": -0.0021512178802567394
+      },
+      "repeat_clean_deltas_vs_ref": {
+        "2027": -0.01689432841322769,
+        "2028": -0.01429856039206423,
+        "2029": -0.014893321033921492
+      },
+      "route_a_conditions": {
+        "clean_delta_vs_ref_min": {
+          "observed": -0.015362069946404433,
+          "passed": false,
+          "threshold": 0.001
+        },
+        "mean_schedule_delta_vs_ref_min": {
+          "observed": -0.015450246169884043,
+          "passed": false,
+          "threshold": -0.002
+        },
+        "mean_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.013722732932553161,
+          "passed": false,
+          "threshold": -0.001
+        },
+        "positive_clean_delta_vs_matched_control": {
+          "observed": -0.0013594483471820462,
+          "passed": false,
+          "threshold": ">0"
+        },
+        "positive_clean_repeat_deltas_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 2
+        },
+        "worst_frozen_delta_vs_ref_min": {
+          "observed": -0.013696309739779533,
+          "passed": false,
+          "threshold": -0.003
+        }
+      },
+      "route_a_passed": false,
+      "route_b_conditions": {
+        "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+          "observed": 0.10781082685322124,
+          "passed": true,
+          "threshold": 0.02
+        },
+        "clean_delta_vs_ref_min": {
+          "observed": -0.015362069946404433,
+          "passed": false,
+          "threshold": -0.003
+        },
+        "mean_schedule_delta_vs_ref_min": {
+          "observed": -0.015450246169884043,
+          "passed": false,
+          "threshold": -0.002
+        },
+        "mean_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.013722732932553161,
+          "passed": false,
+          "threshold": 0.003
+        },
+        "positive_mean_transfer_proxy_delta_vs_matched_control": {
+          "observed": -0.0018029810963502008,
+          "passed": false,
+          "threshold": ">0"
+        },
+        "positive_mean_transfer_proxy_repeat_deltas_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 2
+        },
+        "positive_transfer_proxy_scenario_delta_count_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 5
+        },
+        "worst_frozen_delta_vs_ref_min": {
+          "observed": -0.013696309739779533,
+          "passed": false,
+          "threshold": -0.003
+        },
+        "worst_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.013363091654161163,
+          "passed": false,
+          "threshold": -0.001
+        }
+      },
+      "route_b_passed": false,
+      "worst_frozen_delta_vs_ref": -0.013696309739779533,
+      "worst_transfer_proxy_delta_vs_ref": -0.013363091654161163,
+      "worst_transfer_proxy_primary": 0.6320314468807554
+    },
+    "M28_D3_TEACHER_DISTILLED": {
+      "clean_comparable_pair_ranking_disagreement_vs_ref": 0.06358954318525543,
+      "clean_delta_vs_matched_control": -0.0032362894924691243,
+      "clean_delta_vs_ref": -0.00756343686785077,
+      "clean_primary": 0.6446205690483001,
+      "matched_control": "CTRL_CONVENTIONAL_ENSEMBLE",
+      "mean_schedule_delta_vs_ref": -0.007700213598699086,
+      "mean_transfer_proxy_delta_vs_matched_control": -0.0038772497714448656,
+      "mean_transfer_proxy_delta_vs_ref": -0.0072899789665305526,
+      "mean_transfer_proxy_primary": 0.64113359107954,
+      "repeat_clean_deltas_vs_matched_control": {
+        "2027": -0.0017258488562453822,
+        "2028": -0.003805924161820018,
+        "2029": -0.00417709545934164
+      },
+      "repeat_clean_deltas_vs_ref": {
+        "2027": -0.007505176231294319,
+        "2028": -0.007516872868757574,
+        "2029": -0.007668261503500418
+      },
+      "route_a_conditions": {
+        "clean_delta_vs_ref_min": {
+          "observed": -0.00756343686785077,
+          "passed": false,
+          "threshold": 0.001
+        },
+        "mean_schedule_delta_vs_ref_min": {
+          "observed": -0.007700213598699086,
+          "passed": false,
+          "threshold": -0.002
+        },
+        "mean_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.0072899789665305526,
+          "passed": false,
+          "threshold": -0.001
+        },
+        "positive_clean_delta_vs_matched_control": {
+          "observed": -0.0032362894924691243,
+          "passed": false,
+          "threshold": ">0"
+        },
+        "positive_clean_repeat_deltas_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 2
+        },
+        "worst_frozen_delta_vs_ref_min": {
+          "observed": -0.008700497402154062,
+          "passed": false,
+          "threshold": -0.003
+        }
+      },
+      "route_a_passed": false,
+      "route_b_conditions": {
+        "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+          "observed": 0.06358954318525543,
+          "passed": true,
+          "threshold": 0.02
+        },
+        "clean_delta_vs_ref_min": {
+          "observed": -0.00756343686785077,
+          "passed": false,
+          "threshold": -0.003
+        },
+        "mean_schedule_delta_vs_ref_min": {
+          "observed": -0.007700213598699086,
+          "passed": false,
+          "threshold": -0.002
+        },
+        "mean_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.0072899789665305526,
+          "passed": false,
+          "threshold": 0.003
+        },
+        "positive_mean_transfer_proxy_delta_vs_matched_control": {
+          "observed": -0.0038772497714448656,
+          "passed": false,
+          "threshold": ">0"
+        },
+        "positive_mean_transfer_proxy_repeat_deltas_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 2
+        },
+        "positive_transfer_proxy_scenario_delta_count_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 5
+        },
+        "worst_frozen_delta_vs_ref_min": {
+          "observed": -0.008700497402154062,
+          "passed": false,
+          "threshold": -0.003
+        },
+        "worst_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.008700497402154062,
+          "passed": false,
+          "threshold": -0.001
+        }
+      },
+      "route_b_passed": false,
+      "worst_frozen_delta_vs_ref": -0.008700497402154062,
+      "worst_transfer_proxy_delta_vs_ref": -0.008700497402154062,
+      "worst_transfer_proxy_primary": 0.6366940411327625
+    },
+    "M28_D4_TEACHER_HYBRID": {
+      "clean_comparable_pair_ranking_disagreement_vs_ref": 0.053353266379255325,
+      "clean_delta_vs_matched_control": -0.0008521292977016204,
+      "clean_delta_vs_ref": -0.005179276673083266,
+      "clean_primary": 0.6470047292430676,
+      "matched_control": "CTRL_CONVENTIONAL_ENSEMBLE",
+      "mean_schedule_delta_vs_ref": -0.005101811466007173,
+      "mean_transfer_proxy_delta_vs_matched_control": -0.0008028886038528305,
+      "mean_transfer_proxy_delta_vs_ref": -0.004215617798938517,
+      "mean_transfer_proxy_primary": 0.644207952247132,
+      "repeat_clean_deltas_vs_matched_control": {
+        "2027": 0.00032988803604172556,
+        "2028": -0.001502878600854518,
+        "2029": -0.0013833973282918466
+      },
+      "repeat_clean_deltas_vs_ref": {
+        "2027": -0.0054494393390072116,
+        "2028": -0.005213827307792074,
+        "2029": -0.004874563372450624
+      },
+      "route_a_conditions": {
+        "clean_delta_vs_ref_min": {
+          "observed": -0.005179276673083266,
+          "passed": false,
+          "threshold": 0.001
+        },
+        "mean_schedule_delta_vs_ref_min": {
+          "observed": -0.005101811466007173,
+          "passed": false,
+          "threshold": -0.002
+        },
+        "mean_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.004215617798938517,
+          "passed": false,
+          "threshold": -0.001
+        },
+        "positive_clean_delta_vs_matched_control": {
+          "observed": -0.0008521292977016204,
+          "passed": false,
+          "threshold": ">0"
+        },
+        "positive_clean_repeat_deltas_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 2
+        },
+        "worst_frozen_delta_vs_ref_min": {
+          "observed": -0.004380653750408747,
+          "passed": false,
+          "threshold": -0.003
+        }
+      },
+      "route_a_passed": false,
+      "route_b_conditions": {
+        "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+          "observed": 0.053353266379255325,
+          "passed": true,
+          "threshold": 0.02
+        },
+        "clean_delta_vs_ref_min": {
+          "observed": -0.005179276673083266,
+          "passed": false,
+          "threshold": -0.003
+        },
+        "mean_schedule_delta_vs_ref_min": {
+          "observed": -0.005101811466007173,
+          "passed": false,
+          "threshold": -0.002
+        },
+        "mean_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.004215617798938517,
+          "passed": false,
+          "threshold": 0.003
+        },
+        "positive_mean_transfer_proxy_delta_vs_matched_control": {
+          "observed": -0.0008028886038528305,
+          "passed": false,
+          "threshold": ">0"
+        },
+        "positive_mean_transfer_proxy_repeat_deltas_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 2
+        },
+        "positive_transfer_proxy_scenario_delta_count_min": {
+          "observed": 0,
+          "passed": false,
+          "threshold": 5
+        },
+        "worst_frozen_delta_vs_ref_min": {
+          "observed": -0.004380653750408747,
+          "passed": false,
+          "threshold": -0.003
+        },
+        "worst_transfer_proxy_delta_vs_ref_min": {
+          "observed": -0.004380653750408747,
+          "passed": false,
+          "threshold": -0.001
+        }
+      },
+      "route_b_passed": false,
+      "worst_frozen_delta_vs_ref": -0.004380653750408747,
+      "worst_transfer_proxy_delta_vs_ref": -0.004380653750408747,
+      "worst_transfer_proxy_primary": 0.6410138847845078
+    }
+  },
+  "schema_version": "m28-decision-v1",
+  "starting_checkpoint": "5f3321ca55b418a396e32f2ebc1107d14a4458e9",
+  "technical_failure_separately_recorded": false,
+  "threshold_relaxation_after_evaluation": false,
+  "valid_failed_qualification_not_proof_hypothesis_false": true
+}

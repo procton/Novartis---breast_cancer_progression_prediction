@@ -1,0 +1,160 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_file_sha256": "bbbd446066f2d3843976496ba20c2be5eeca9c5c5459a56fcbd1a28b33daee10",
+  "date": "2026-12-29",
+  "direct_previous_crossfitted_teacher_compact_student_implementation_found": false,
+  "direct_previous_knowledge_distillation_implementation_found": false,
+  "distinctions": {
+    "consistency_regularization_vs_distillation": "M24B consistency regularizes outputs across augmented views of one model; M28 fits a distinct compact student against cross-fitted teacher predictions and evaluates fixed matched-control attribution and transfer robustness.",
+    "domain_adaptation_vs_distillation": "Domain adaptation reweights/adapts using observed domain/covariate structure; M28 uses no study labels, no STUDYTYPE predictor, no routing and no target cohort adaptation.",
+    "ecog_correction_vs_distillation": "M27B adds one ECOG contrast to the full teacher score via a second-stage Cox model; M28 does not modify REF_K05_P3 and does not search features, instead compressing teacher-predictable information into a compact student.",
+    "representation_learning_vs_distillation": "M21 learns auxiliary unsupervised representations; M28 uses a fixed accepted M5 compact representation and a teacher-target regression objective, isolating soft-target distillation from representation learning.",
+    "residual_learning_vs_distillation": "Residual survival learning adds a learned residual correction on rich features; M28 restricts the student input space to the locked compact 30-feature contract and imposes no teacher-exclusive feature access.",
+    "stacking_vs_distillation": "Stacking learns combination weights over multiple component predictions for the same rich model population; distillation trains one compact representation student to regress a teacher risk score and pairs it with matched compact-supervised and conventional-ensemble controls."
+  },
+  "experiment_fingerprint": "c2971dd673b5950ea9781016ab8316a17e488a090835638a20a50a6fab632269",
+  "implementation_combined_sha256": "94f9be623da990965dc20ba51a8439049e8d579e9b28e71f8ca3489c772b75cf",
+  "implementation_version": "m28-knowledge-distillation-survival-v1",
+  "milestone": "M28",
+  "novelty_classification": "NOVEL_COMPETITIVE_HYPOTHESIS_WITH_ADJACENT_METHODS",
+  "outcomes_used": false,
+  "panel_change_after_exploratory_performance": false,
+  "prior_work_overlap_audit": {
+    "M15_cross_fitted_concordance_stacking": {
+      "classification": "ADJACENT_NOT_KNOWLEDGE_DISTILLATION",
+      "overlap_with_m28": "Uses cross-fitted component predictions, but targets final ensemble combination weights rather than distilling a teacher score into a compact supervised-survival or regression student.",
+      "what_it_is": "Learned top-level stacking and conditional weights over cross-fitted component predictions/views; not a compact student predicting a teacher's continuous risk score and not evaluated for transfer-proxy robustness of a compact representation."
+    },
+    "M18_domain_adaptation": {
+      "classification": "MOTIVATION_OVERLAP_ONLY",
+      "overlap_with_m28": "Shares robustness/transfer motivation but does not use a teacher soft target, teacher score regression, or privileged-information distillation into a compact student.",
+      "what_it_is": "Covariate-shift weighting, environment-balanced ranking and strategic adaptation audits; models adapt weights/environments directly from features/outcomes."
+    },
+    "M19_asymmetric_and_residual_survival_learning": {
+      "classification": "ADJACENT_NOT_KNOWLEDGE_DISTILLATION",
+      "overlap_with_m28": "Uses existing reference scores/features as offsets/covariates, not cross-fitted teacher-to-compact-student score imitation or teacher soft-target regression.",
+      "what_it_is": "Residual survival correction and feature-block replacement/append tests on accepted ensemble components, plus asymmetric pair objectives."
+    },
+    "M21_anonymous_phenotype_representation_learning": {
+      "classification": "REPRESENTATION_COMPRESSION_ONLY",
+      "overlap_with_m28": "Compression of categorical features into a compact representation, but no teacher-student objective, soft target, or cross-fitted teacher score imitation.",
+      "what_it_is": "Unsupervised/auxiliary categorical pattern representations (MCA/NMF/LCA/masked encoder) appended/replacing clinical features with matched controls."
+    },
+    "M22_prevalence_aware_toxicity": {
+      "classification": "TEACHER_COMPONENT_UPSTREAM_ONLY",
+      "overlap_with_m28": "Teacher uses M22 B02 toxicity burden, but M22 does not distill teacher scores into compact students or evaluate robustness of a compact student.",
+      "what_it_is": "Toxicity feature representation and prevalence-aware pooling evaluated in the full K05 reference architecture."
+    },
+    "M24B_distributionally_robust_survival_learning": {
+      "classification": "SHARED_STRESS_FRAMEWORK_ONLY",
+      "overlap_with_m28": "Uses the accepted 44-scenario stress framework, and multi-view consistency is regularization of one learner; it is not knowledge distillation from privileged teacher predictions and does not train a compact 30-feature student on cross-fitted teacher targets.",
+      "what_it_is": "Group DRO, multi-view consistency regularization and pair-difficulty weighting for full-feature/transfer rankers across 44 scenarios."
+    },
+    "M27B_ecog_incremental_risk_correction": {
+      "classification": "METHOD_CONTEXT_ONLY_NOT_OVERLAP",
+      "overlap_with_m28": "Uses REF_K05_P3 as comparator and strict nested cross-fitting, but operates on the full teacher score plus one ECOG feature; it is not compact-student knowledge distillation, has no teacher soft-target regression or compact 30-feature student, and does not test transfer-proxy routes A/B.",
+      "what_it_is": "One bounded second-stage Cox risk correction adding a prespecified two-window ECOG change contrast to REF_K05_P3."
+    },
+    "Other_historical_reference": {
+      "classification": "NO_DIRECT_IMPLEMENTATION_OVERLAP",
+      "overlap_with_m28": "No teacher-student distillation or compact-student soft-target transfer campaign found in reviewed reports, configs, source or notebooks.",
+      "what_it_is": "M26/M27A/M27A.R reference reconstruction, synthetic BIRS/statistical audit and single ECOG follow-up; K01-K05 deployment/calibration releases."
+    }
+  },
+  "schema_version": "m28-novelty-audit-v1",
+  "scientific_hypothesis_fixed_before_evaluation": true,
+  "search_report": {
+    "only_lexical_hit_note": "A static methodology audit term 'student_test_routing_metadata_usage' in M18D refers to test-row routing metadata, not teacher-student knowledge distillation; M15/M19/M21/M24B/M27B are the closest methodological neighbors and are distinguished above.",
+    "prior_m28_distillation_campaign_found": false,
+    "reviewed_locations": [
+      "reports/",
+      "docs/",
+      "configs/",
+      "src/novartis_pfs/"
+    ],
+    "terms": [
+      "knowledge distillation",
+      "teacher-student",
+      "teacher student",
+      "learning using privileged information",
+      "cross-fitted teacher imitation",
+      "survival-score regression",
+      "soft-target learning",
+      "soft target",
+      "model compression",
+      "compact representation transfer"
+    ]
+  },
+  "starting_checkpoint": "5f3321ca55b418a396e32f2ebc1107d14a4458e9",
+  "teacher_information_scope": {
+    "prohibited_feature_verification": {
+      "USUBJID_STUDYTYPE_PROGRESS_PROGRESSDAY_absent": true,
+      "no_acquisition_proxy_introduced": true,
+      "no_masked_identity_inference": true,
+      "no_study_metadata_or_routing": true
+    },
+    "shared_compact_30_raw_features": [
+      "age_group",
+      "menopausal_status",
+      "ethnicity",
+      "stage_initial",
+      "stage_baseline",
+      "time_since_initial_diagnosis_days",
+      "metastatic_indicator",
+      "locoregional_indicator",
+      "metastatic_location_slot_1",
+      "metastatic_location_slot_2",
+      "metastatic_location_slot_3",
+      "metastatic_location_slot_4",
+      "metastatic_location_slot_5",
+      "metastatic_location_slot_6",
+      "receptor_status_slot_1",
+      "receptor_status_slot_2",
+      "receptor_status_slot_3",
+      "histologic_grade_ordinal",
+      "histologic_grade_unknown",
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy",
+      "ecog_baseline",
+      "ecog_latest",
+      "ecog_change",
+      "ecog_best",
+      "ecog_worst",
+      "ecog_improved",
+      "ecog_worsened"
+    ],
+    "shared_feature_count": 30,
+    "student_uses_only_compact_30": true,
+    "teacher_exclusive_categories": [
+      "toxicity_burden",
+      "prior_treatment",
+      "vital_signs",
+      "ecg",
+      "qol",
+      "other_teacher_exclusive"
+    ],
+    "teacher_exclusive_category_counts": {
+      "ecg": 14,
+      "other_teacher_exclusive": 4,
+      "prior_treatment": 40,
+      "qol": 25,
+      "toxicity": 101,
+      "vital_signs": 33
+    },
+    "teacher_exclusive_toxicity_raw_columns_used_by_b2_count": 101,
+    "teacher_exclusive_transfer_only_by_block_counts": {
+      "clinical_enhancements": 4,
+      "ecg": 14,
+      "prior_med": 18,
+      "prior_rad": 16,
+      "prior_sur": 6,
+      "qs1": 15,
+      "qs2": 10,
+      "vitals": 33
+    },
+    "teacher_exclusive_transfer_only_count": 116,
+    "teacher_uses_information_outside_compact_exact": true
+  }
+}

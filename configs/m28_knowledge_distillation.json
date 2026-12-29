@@ -1,0 +1,919 @@
+{
+  "accepted_previous_milestone": {
+    "M27B_config_sha256": "6b3416a5e01ce9988eaa29ad3fbc4fae33b3df02e2977a9949d28364dc16a1e0",
+    "M27B_status": "M27B_COMPETITIVE_PRIORITY_NOT_SUPPORTED"
+  },
+  "architect_decisions": {
+    "formal_birs_remains_discontinued": true,
+    "further_dedicated_ecog_correction_research_suspended": true,
+    "k05_remains_immutable": true,
+    "leaderboard_scores_never_enter_fitting_optimization_selection_or_parameter_estimation": true,
+    "m27b_accepted_completed_negative_competitive_priority_result": true,
+    "m28_separately_authorized_competitive_research_campaign": true,
+    "no_automatic_release_or_promotion_authorized": true,
+    "no_trial_performance_claim_authorized": true,
+    "ref_k05_p3_authoritative_research_comparator": true
+  },
+  "artifact_schemas": {
+    "aggregate_only_no_patient_identifiers": true,
+    "execution_entry_point": "scripts/run_m28_campaign.py",
+    "implementation_root": "src/novartis_pfs/m28/",
+    "private_patient_level_data_only_under": "ignored artifacts/m28/",
+    "required_reports": [
+      "reports/m28_novelty_audit.json",
+      "reports/m28_reference_verification.json",
+      "reports/m28_teacher_crossfit.json",
+      "reports/m28_feature_contract.json",
+      "reports/m28_student_fidelity.json",
+      "reports/m28_numerical_verification.json",
+      "reports/m28_cv_results.json",
+      "reports/m28_paired_comparisons.json",
+      "reports/m28_robustness_results.json",
+      "reports/m28_transfer_proxy_results.json",
+      "reports/m28_complementarity.json",
+      "reports/m28_candidate_comparison.csv",
+      "reports/m28_runtime_resources.json",
+      "reports/m28_decision.json",
+      "reports/M28_knowledge_distillation_survival.md",
+      "reports/m28_protected_evidence.json"
+    ],
+    "schemas": {
+      "m28_complementarity": "m28-complementarity-v1",
+      "m28_cv_results": "m28-cv-results-v1",
+      "m28_decision": "m28-decision-v1",
+      "m28_feature_contract": "m28-feature-contract-v1",
+      "m28_novelty_audit": "m28-novelty-audit-v1",
+      "m28_numerical_verification": "m28-numerical-verification-v1",
+      "m28_paired_comparisons": "m28-paired-comparisons-v1",
+      "m28_reference_verification": "m28-reference-verification-v1",
+      "m28_robustness_results": "m28-robustness-results-v1",
+      "m28_runtime_resources": "m28-runtime-resources-v1",
+      "m28_student_fidelity": "m28-student-fidelity-v1",
+      "m28_teacher_crossfit": "m28-teacher-crossfit-v1",
+      "m28_transfer_proxy_results": "m28-transfer-proxy-results-v1"
+    }
+  },
+  "authorization": {
+    "aggregate_only_committed_reports": true,
+    "all_15_outer_folds_required": true,
+    "commit_and_push_authorized": true,
+    "cpu_only": true,
+    "existing_three_inner_folds_per_outer_fold_required": true,
+    "frozen_m3_development_partition_only": true,
+    "no_acquisition_process_predictors": true,
+    "no_adaptive_candidate_expansion": true,
+    "no_alternative_teacher_searches": true,
+    "no_automatic_promotion": true,
+    "no_confirmation_access": true,
+    "no_confirmation_rescoring": true,
+    "no_environment_changes": true,
+    "no_external_patient_data": true,
+    "no_external_pretrained_models": true,
+    "no_feature_searches": true,
+    "no_full_data_1146_refit": true,
+    "no_gpu_cuda_torch_tensorflow": true,
+    "no_hidden_test_access": true,
+    "no_hyperparameter_searches": true,
+    "no_k06_notebook_generation": true,
+    "no_kaggle_execution": true,
+    "no_leaderboard_probing_or_tuning": true,
+    "no_m29_advancement": true,
+    "no_masked_category_identity_inference": true,
+    "no_network_acquisition": true,
+    "no_new_dependencies": true,
+    "no_notebook_generation_or_execution": true,
+    "no_study_dependent_routing": true,
+    "no_studytpe_predictor": true,
+    "no_submission_generation_or_submission": true,
+    "no_weight_searches": true,
+    "owner_authorized_m28": true,
+    "preserve_kaggle_native_runtime_first_adr_057_adr_058": true,
+    "private_patient_level_artifacts_ignored_only": true
+  },
+  "bootstrap": {
+    "chunk_size": 100,
+    "common_patient_weights": true,
+    "fixed_oof_no_refit": true,
+    "frequencies_not_posterior_probabilities": true,
+    "intervals_percentiles": {
+      "90": [
+        5.0,
+        95.0
+      ],
+      "95": [
+        2.5,
+        97.5
+      ]
+    },
+    "mean_transfer_proxy_bootstrap": "recompute each model's equal-weight mean across the locked eight transfer-proxy scenario primaries within every bootstrap replicate before taking candidate-minus-reference difference",
+    "method": "accepted M3 paired patient-level resampling with replacement stratified by event status x five observed-time strata within frozen development; common patient weights across all candidates, comparisons, folds and repeats; fixed OOF predictions only; no refitting; self-pairs excluded; tied-time conventions preserved; weighted comparable-pair denominators recomputed",
+    "no_significance_or_formal_discovery_claim": true,
+    "replicates": 2000,
+    "required_interval_comparisons": {
+      "diagnostic_intervals": [
+        "M28_D1_PURE_DISTILLATION vs M28_D2_HYBRID_STUDENT clean",
+        "M28_D3_TEACHER_DISTILLED vs M28_D4_TEACHER_HYBRID clean",
+        "NORMALIZED_TEACHER_DIAGNOSTIC vs REF_K05_P3 clean"
+      ],
+      "for_each_eligible_student": [
+        "clean delta vs REF_K05_P3",
+        "clean delta vs matched control",
+        "mean transfer-proxy delta vs REF_K05_P3",
+        "mean transfer-proxy delta vs matched control",
+        "worst transfer-proxy delta vs REF_K05_P3"
+      ]
+    },
+    "seed": 3201,
+    "valid_replicate_policy": "replicate valid only if every frozen outer fold has positive weighted comparable-pair denominator for every required model/scenario pair; invalid/skipped replicates counted; zero valid replicates hard failure",
+    "worst_transfer_proxy_bootstrap": "recompute each model's minimum across the locked eight transfer-proxy scenario primaries within every bootstrap replicate before taking candidate-minus-reference difference"
+  },
+  "candidate_id": "M28_KNOWLEDGE_DISTILLATION_SURVIVAL",
+  "compact_student_feature_space": {
+    "authoritative_factory": "src/novartis_pfs/features/m5_factory.py build_m5_feature_dataset(blocks=['clinical_baseline','ecog'], acquisition_restricted=True)",
+    "blocks": [
+      "clinical_baseline",
+      "ecog"
+    ],
+    "preprocessing": {
+      "categorical_encoding": "one-hot deterministic; missing/unseen explicit per clinical_value_focused",
+      "constant_tolerance": 1e-12,
+      "fit_scope": "respective outer-training clean partition only",
+      "min_encoded_support": 5,
+      "min_raw_support": 5,
+      "no_acquisition_proxies": true,
+      "no_missingness_indicator_beyond_accepted_contract": true,
+      "numeric_imputation": "training median",
+      "policy": "clinical_value_focused",
+      "reused_authoritative_module": "src/novartis_pfs/m19/features.py make_compact_preprocessor",
+      "scaling": "training population mean/std ddof=0",
+      "winsorization": null
+    },
+    "raw_feature_columns": [
+      "age_group",
+      "menopausal_status",
+      "ethnicity",
+      "stage_initial",
+      "stage_baseline",
+      "time_since_initial_diagnosis_days",
+      "metastatic_indicator",
+      "locoregional_indicator",
+      "metastatic_location_slot_1",
+      "metastatic_location_slot_2",
+      "metastatic_location_slot_3",
+      "metastatic_location_slot_4",
+      "metastatic_location_slot_5",
+      "metastatic_location_slot_6",
+      "receptor_status_slot_1",
+      "receptor_status_slot_2",
+      "receptor_status_slot_3",
+      "histologic_grade_ordinal",
+      "histologic_grade_unknown",
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy",
+      "ecog_baseline",
+      "ecog_latest",
+      "ecog_change",
+      "ecog_best",
+      "ecog_worst",
+      "ecog_improved",
+      "ecog_worsened"
+    ],
+    "raw_feature_count": 30,
+    "student_allowed_input_scope": "exact compact 30 raw columns only; no toxicity, detailed PriorMED, PriorRAD/PriorSUR outside compact, ECG, QoL, vital signs or extended longitudinal features",
+    "student_input_validator": "strict exact column-list check; rejects any teacher-exclusive/prohibited column before preprocessing/modeling",
+    "teacher_exclusive_categories_excluded_from_student": [
+      "toxicity_burden",
+      "detailed_prior_medication_representation",
+      "prior_radiotherapy_surgery_outside_compact",
+      "ecg",
+      "qol",
+      "vital_signs",
+      "extended_longitudinal_features"
+    ]
+  },
+  "comparison_protocol": {
+    "additional_comparisons": [
+      [
+        "M28_D1_PURE_DISTILLATION",
+        "M28_D2_HYBRID_STUDENT"
+      ],
+      [
+        "M28_D3_TEACHER_DISTILLED",
+        "M28_D4_TEACHER_HYBRID"
+      ],
+      [
+        "NORMALIZED_TEACHER_DIAGNOSTIC",
+        "REF_K05_P3"
+      ]
+    ],
+    "all_four_students_vs_ref": [
+      [
+        "M28_D1_PURE_DISTILLATION",
+        "REF_K05_P3"
+      ],
+      [
+        "M28_D2_HYBRID_STUDENT",
+        "REF_K05_P3"
+      ],
+      [
+        "M28_D3_TEACHER_DISTILLED",
+        "REF_K05_P3"
+      ],
+      [
+        "M28_D4_TEACHER_HYBRID",
+        "REF_K05_P3"
+      ]
+    ],
+    "diagnostic_controls_not_eligible": [
+      "CTRL_COMPACT_SUPERVISED",
+      "CTRL_CONVENTIONAL_ENSEMBLE",
+      "NORMALIZED_TEACHER_DIAGNOSTIC"
+    ],
+    "primary_matched_comparisons": [
+      [
+        "M28_D1_PURE_DISTILLATION",
+        "CTRL_COMPACT_SUPERVISED"
+      ],
+      [
+        "M28_D2_HYBRID_STUDENT",
+        "CTRL_COMPACT_SUPERVISED"
+      ],
+      [
+        "M28_D3_TEACHER_DISTILLED",
+        "CTRL_CONVENTIONAL_ENSEMBLE"
+      ],
+      [
+        "M28_D4_TEACHER_HYBRID",
+        "CTRL_CONVENTIONAL_ENSEMBLE"
+      ]
+    ]
+  },
+  "config_version": "1",
+  "date": "2026-12-29",
+  "decision_rules": {
+    "controls_diagnostic_only_not_eligible": true,
+    "diagnostic_improvement_only_condition": "no eligible candidate passes Route A or Route B AND at least one diagnostic control (CTRL_COMPACT_SUPERVISED or CTRL_CONVENTIONAL_ENSEMBLE) has clean primary >= max eligible clean primary + 0.001 OR transfer-proxy mean primary >= max eligible transfer-proxy mean + 0.003 OR meets all Route A route threshold values except matched-control clause OR meets all Route B route threshold values except matched-control clause; report control findings separately, never promote silently",
+    "eligible_candidates": [
+      "M28_D1_PURE_DISTILLATION",
+      "M28_D2_HYBRID_STUDENT",
+      "M28_D3_TEACHER_DISTILLED",
+      "M28_D4_TEACHER_HYBRID"
+    ],
+    "final_status_selection": {
+      "exactly_one_eligible_candidate_and_passes_route_a": "M28_CLEAN_COMPETITIVE_CANDIDATE_IDENTIFIED",
+      "exactly_one_eligible_candidate_passes_route_b_only": "M28_TRANSFER_ROBUST_CANDIDATE_IDENTIFIED",
+      "multiple_distinct_eligible_candidates_qualifying_any_route": "M28_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
+      "no_eligible_qualifies_and_diagnostic_improvement_only_condition": "M28_DIAGNOSTIC_IMPROVEMENT_ONLY",
+      "no_eligible_qualifies_and_no_diagnostic_condition": "M28_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
+      "technical_or_integrity_failure": "M28_INCOMPLETE_TECHNICAL_OR_INTEGRITY_FAILURE"
+    },
+    "final_statuses": [
+      "M28_CLEAN_COMPETITIVE_CANDIDATE_IDENTIFIED",
+      "M28_TRANSFER_ROBUST_CANDIDATE_IDENTIFIED",
+      "M28_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
+      "M28_DIAGNOSTIC_IMPROVEMENT_ONLY",
+      "M28_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
+      "M28_INCOMPLETE_TECHNICAL_OR_INTEGRITY_FAILURE"
+    ],
+    "interpretation": "Exploratory competitive-priority research threshold rules; valid failed qualification is not proof that the scientific hypothesis is false. Bootstrap intervals crossing zero disclosed but do not automatically invalidate qualification. No release or promotion authorized.",
+    "matched_control_definition": "per-candidate mapping locked in matched_control_map; route control delta uses candidate primary minus its locked matched control primary on clean or mean transfer-proxy",
+    "normalized_teacher_diagnostic_not_selectable": true,
+    "route_a_clean_predictive_improvement": {
+      "clean_delta_vs_ref_min": 0.001,
+      "mean_schedule_delta_vs_ref_min": -0.002,
+      "mean_transfer_proxy_delta_vs_ref_min": -0.001,
+      "positive_clean_delta_vs_matched_control": true,
+      "positive_clean_repeat_deltas_min": 2,
+      "worst_frozen_delta_vs_ref_min": -0.003
+    },
+    "route_b_transfer_robustness_opportunity": {
+      "clean_comparable_pair_ranking_disagreement_vs_ref_min": 0.02,
+      "clean_delta_vs_ref_min": -0.003,
+      "mean_schedule_delta_vs_ref_min": -0.002,
+      "mean_transfer_proxy_delta_vs_ref_min": 0.003,
+      "positive_mean_transfer_proxy_delta_vs_matched_control": true,
+      "positive_mean_transfer_proxy_repeat_deltas_min": 2,
+      "positive_transfer_proxy_scenario_delta_count_min": 5,
+      "worst_frozen_delta_vs_ref_min": -0.003,
+      "worst_transfer_proxy_delta_vs_ref_min": -0.001
+    },
+    "route_summary_requirements": {
+      "no_automatic_promotion_or_blending": true,
+      "no_threshold_relaxation_after_evaluation": true,
+      "report_every_qualified_candidate": true,
+      "route_a_rank_by": "clean primary C-index descending deterministic candidate_id tie-break",
+      "route_b_rank_by": "mean transfer-proxy primary C-index descending deterministic candidate_id tie-break"
+    }
+  },
+  "description": "Locked seven-row exploratory competitive research campaign evaluating conservative cross-fitted teacher-score knowledge distillation from authoritative REF_K05_P3 into the accepted compact 30-feature student representation, with fixed capacity, fixed post-training equal-weight combinations, matched controls, 44-scenario robustness and transfer-proxy diagnostics, and locked competitive qualification routes. Configuration locked before candidate performance evaluation.",
+  "development_partition": {
+    "confirmation_accessed": false,
+    "confirmation_partition_patients": 172,
+    "expected_patients": 974,
+    "forbidden_predictors": [
+      "USUBJID",
+      "STUDYTYPE",
+      "PROGRESS",
+      "PROGRESSDAY",
+      "row_order",
+      "split_membership",
+      "file_path",
+      "study_metadata",
+      "observation_counts_as_features",
+      "missingness_indicator_beyond_accepted_contract",
+      "acquisition_frequency"
+    ],
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "observed_events": 515,
+    "right_censored": 459
+  },
+  "ensemble_arithmetic": {
+    "CTRL_CONVENTIONAL_ENSEMBLE": "0.50*T + 0.50*S",
+    "M28_D1_PURE_DISTILLATION": "D",
+    "M28_D2_HYBRID_STUDENT": "0.50*S + 0.50*D",
+    "M28_D3_TEACHER_DISTILLED": "0.50*T + 0.50*D",
+    "M28_D4_TEACHER_HYBRID": "0.50*T + 0.25*S + 0.25*D",
+    "components_normalized_first": true,
+    "weights_fixed_no_optimization": true
+  },
+  "execution_command": "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/run_m28_campaign.py",
+  "fidelity_protocol": {
+    "additional_descriptive_pairs": [
+      "T vs S",
+      "T vs M28_D2_HYBRID_STUDENT",
+      "T vs M28_D3_TEACHER_DISTILLED",
+      "T vs M28_D4_TEACHER_HYBRID"
+    ],
+    "comparable_pair_disagreement": "fraction of outer-validation comparable pairs where sign(T_i-T_j) != sign(D_i-D_j), plus concordance on disagreement pairs and performance on teacher/student disagreement pairs",
+    "descriptive_only": true,
+    "explained_variance": "1 - mean((T-D)^2) / mean((T - mean_train_T)^2) with outer-training mean of normalized teacher",
+    "metrics": [
+      "pearson",
+      "spearman",
+      "kendall_tau_b",
+      "standardized_rmse",
+      "standardized_mae",
+      "explained_variance",
+      "risk_quartile_agreement",
+      "highest_risk_quartile_overlap",
+      "lowest_risk_quartile_overlap",
+      "comparable_pair_disagreement"
+    ],
+    "missing_modality_differences": "recompute T vs D fidelity on all locked transfer-proxy scenarios using clean-fitted states; summarize per scenario and mean/worst",
+    "primary_pair": "normalized teacher T versus normalized pure distillation student D on untouched outer-validation patients",
+    "risk_quartiles": "training-defined: quartile cutoffs from outer-training normalized scores; assign validation scores to four risk quartiles; highest risk quartile score >= q75 cutoff; lowest <= q25 cutoff; report exact quartile agreement and within-one-quartile agreement; overlap primary = Jaccard of validation patients assigned same extreme quartile by both models, also report overlap/teacher-quartile-size",
+    "standardized_rmse_mae_denominator": "outer-training standard deviation of normalized teacher reference predictions; differences between normalized scores on validation; no validation-derived scaling",
+    "teacher_fidelity_cannot_independently_qualify_candidate": true
+  },
+  "matched_control_map": {
+    "M28_D1_PURE_DISTILLATION": "CTRL_COMPACT_SUPERVISED",
+    "M28_D2_HYBRID_STUDENT": "CTRL_COMPACT_SUPERVISED",
+    "M28_D3_TEACHER_DISTILLED": "CTRL_CONVENTIONAL_ENSEMBLE",
+    "M28_D4_TEACHER_HYBRID": "CTRL_CONVENTIONAL_ENSEMBLE"
+  },
+  "milestone": "M28",
+  "normalized_teacher_diagnostic": {
+    "definition": "training-reference ECDF normalized teacher T standalone diagnostic",
+    "id": "NORMALIZED_TEACHER_DIAGNOSTIC",
+    "role": "diagnostic_only_not_an_eighth_selectable_row",
+    "selectable": false
+  },
+  "panel": [
+    {
+      "definition": "original unmodified REF_K05_P3 teacher risk score",
+      "eligible_research_candidate": false,
+      "id": "REF_K05_P3",
+      "matched_control": null,
+      "role": "authoritative_unmodified_teacher_reference",
+      "row": 1,
+      "weights": {
+        "REF_K05_P3": 1.0
+      }
+    },
+    {
+      "definition": "training-reference normalized supervised compact XGBoost survival:cox control",
+      "eligible_research_candidate": false,
+      "id": "CTRL_COMPACT_SUPERVISED",
+      "matched_control": null,
+      "role": "diagnostic_supervised_compact_control",
+      "row": 2,
+      "weights": {
+        "S": 1.0
+      }
+    },
+    {
+      "definition": "0.50*T + 0.50*S",
+      "eligible_research_candidate": false,
+      "id": "CTRL_CONVENTIONAL_ENSEMBLE",
+      "matched_control": null,
+      "role": "diagnostic_conventional_teacher_plus_student_ensemble_control",
+      "row": 3,
+      "weights": {
+        "S": 0.5,
+        "T": 0.5
+      }
+    },
+    {
+      "definition": "pure distillation student D",
+      "eligible_research_candidate": true,
+      "id": "M28_D1_PURE_DISTILLATION",
+      "matched_control": "CTRL_COMPACT_SUPERVISED",
+      "role": "eligible_research_candidate",
+      "row": 4,
+      "weights": {
+        "D": 1.0
+      }
+    },
+    {
+      "definition": "0.50*S + 0.50*D fixed post-training two-head hybrid",
+      "eligible_research_candidate": true,
+      "id": "M28_D2_HYBRID_STUDENT",
+      "matched_control": "CTRL_COMPACT_SUPERVISED",
+      "role": "eligible_research_candidate",
+      "row": 5,
+      "weights": {
+        "D": 0.5,
+        "S": 0.5
+      }
+    },
+    {
+      "definition": "0.50*T + 0.50*D",
+      "eligible_research_candidate": true,
+      "id": "M28_D3_TEACHER_DISTILLED",
+      "matched_control": "CTRL_CONVENTIONAL_ENSEMBLE",
+      "role": "eligible_research_candidate",
+      "row": 6,
+      "weights": {
+        "D": 0.5,
+        "T": 0.5
+      }
+    },
+    {
+      "definition": "0.50*T + 0.25*S + 0.25*D",
+      "eligible_research_candidate": true,
+      "id": "M28_D4_TEACHER_HYBRID",
+      "matched_control": "CTRL_CONVENTIONAL_ENSEMBLE",
+      "role": "eligible_research_candidate",
+      "row": 7,
+      "weights": {
+        "D": 0.25,
+        "S": 0.25,
+        "T": 0.5
+      }
+    }
+  ],
+  "panel_ids": [
+    "REF_K05_P3",
+    "CTRL_COMPACT_SUPERVISED",
+    "CTRL_CONVENTIONAL_ENSEMBLE",
+    "M28_D1_PURE_DISTILLATION",
+    "M28_D2_HYBRID_STUDENT",
+    "M28_D3_TEACHER_DISTILLED",
+    "M28_D4_TEACHER_HYBRID"
+  ],
+  "primary_metric": {
+    "definition": "mean within each repeat of the five outer-fold Harrell C-indices, then equal-weight mean across all three repeats",
+    "fold_metric": "authoritative lifelines-compatible Harrell C-index per outer validation fold; higher prediction means greater progression risk",
+    "fold_win_tie_tolerance": 1e-12,
+    "no_pooled_cross_fold_concordance_as_primary": true
+  },
+  "pseudo_domain_protocol": {
+    "adequacy_rule": {
+      "censored_min": 15,
+      "comparable_pairs_min": 100,
+      "events_min": 20,
+      "n_patients_min": 50
+    },
+    "definition_scope": "reuse accepted M8C clinical pseudo-domains/definitions exactly outcome-independently; class-specific subgroups descriptive only; no subgroup selection, domain-specific model fitting or routing",
+    "metric": "assemble repeat OOF clean predictions and compute within-domain C-index per repeat for each panel row; report eligible-domain means, worst domains, candidate deltas vs REF and matched control, inadequate domains listed descriptive-only",
+    "source_config": "configs/m8c_clinical_domain_generalization.json",
+    "source_config_sha256": "20886b311dfe62b133ba1c9b075977c17364bfdab70ea7235d7e62010ff0c17a"
+  },
+  "resource_limits": {
+    "campaign_wall_budget_seconds": 3600,
+    "cpu_only": true,
+    "hard_peak_rss_ceiling_gib": 10.0,
+    "max_workers": 4,
+    "no_gpu": true,
+    "private_artifacts_root": "artifacts/m28",
+    "probe_policy": "one complete outer-fold resource/integrity probe before full 15 folds; probe must not select or eliminate candidates based on scores",
+    "resumable_validated_checkpoints": true,
+    "target_peak_rss_gib": 2.0,
+    "thread_settings": {
+      "MKL_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    }
+  },
+  "robustness_protocol": {
+    "all44_feature_frames_recomputed_from_stressed_validation_inputs_only": true,
+    "all_45_evaluated_states": [
+      "clean",
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING",
+      "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+      "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+      "HO03_EARLY_OBSERVATION_CONCENTRATION",
+      "HO04_LATE_OBSERVATION_CONCENTRATION",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ],
+    "clean_fitted_state_reused_all_stresses": true,
+    "duplicate_effective_sensitivity": "descriptive summaries excluding one duplicate effective label from each duplicate pair: M12C_S_PRIOR_MODALITIES_UNAVAILABLE (=S05e_prior_history_absent) and SCHED_COMPLETE_QOL_DROPOUT (=S05b_qol_absent); locked eight-scenario transfer proxy unchanged",
+    "frozen_mean_delta_vs_ref": "mean over frozen 13 scenarios of matched candidate minus REF scenario primary",
+    "frozen_worst_delta_vs_ref": "minimum frozen-13 candidate scenario primary minus minimum frozen-13 REF scenario primary (scenario minima recomputed per bootstrap replicate for intervals)",
+    "no_independent_observation_or_trial_performance_claim": true,
+    "no_refit_under_stress": true,
+    "representation_no_op_definition": "scenario whose predictions exactly equal clean predictions across all folds for a panel row; report per-row and all-row no-op scenario lists",
+    "s03_input_ablation_semantics": "accepted M25R2 semantics: teacher B2 encoded validation matrix ablated with pre_b2.ablate_acquisition_inputs; student compact encoded validation matrix ablated with pre_compact.ablate_acquisition_inputs (expected no acquisition-sensitive compact columns); no other component ablation",
+    "scenario_primary_definition": "mean over three repeats of within-repeat mean of five outer-fold Harrell C-index values for that scenario",
+    "schedule_mean_delta_vs_ref": "mean over schedule 7 scenarios of matched candidate minus REF scenario primary",
+    "schedule_worst_delta_vs_ref": "minimum schedule-7 candidate scenario primary minus minimum schedule-7 REF scenario primary",
+    "strict_exact_invariance_requirement": "for every scenario where compact input frames are exactly equal to clean (genuinely unused teacher-exclusive modality), D1 and D2 predictions must equal clean predictions exactly; any violation is implementation failure",
+    "transfer_proxy_primary": "equal-weight mean of the eight locked transfer-proxy scenario primaries",
+    "transfer_proxy_worst": "minimum of the eight locked transfer-proxy scenario primaries"
+  },
+  "scenario_groups": {
+    "all_44_stresses": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING",
+      "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+      "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+      "HO03_EARLY_OBSERVATION_CONCENTRATION",
+      "HO04_LATE_OBSERVATION_CONCENTRATION",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ],
+    "duplicate_effective_exclusions": [
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "frozen_robustness_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "historical_36": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "m12c_feature_block_6": [
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+    ],
+    "m21_representation_4": [
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN"
+    ],
+    "m22_toxicity_6": [
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING"
+    ],
+    "m24b_heldout_shift_8": [
+      "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+      "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+      "HO03_EARLY_OBSERVATION_CONCENTRATION",
+      "HO04_LATE_OBSERVATION_CONCENTRATION",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ],
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "transfer_proxy_primary_8": [
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "M12C_S_TOXICITY_ABSENT",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ]
+  },
+  "schema_version": "m28-knowledge-distillation-config-v1",
+  "score_normalization": {
+    "apply_scope": "same frozen reference applied to clean and all 44 stressed validation predictions",
+    "fit_scope": "for every model T/S/D independently fit on real outer-training predictions from its final outer-training fitted model on clean outer-training features; freeze before validation inference",
+    "formula": "F(r) = (count(ref < r) + 0.5*count(ref == r)) / n_ref",
+    "method": "training-reference empirical midrank ECDF",
+    "no_reference_renormalization_of_REF_K05_P3_primary_comparator": true,
+    "no_validation_or_test_normalization": true,
+    "normalized_teacher_diagnostic": "T standalone ECDF-normalized teacher reported as diagnostic only, not an eighth selectable row",
+    "raw_reference_score_primary": "original REF_K05_P3 raw risk score used as primary comparator and REF panel row",
+    "stepwise_ecdf_caution": "stepwise ECDF ties are not silently treated as exact rank parity; report tie fractions, rank preservation and normalization-induced C-index changes"
+  },
+  "split_contract": {
+    "inner_fold_source": "existing frozen M3 outer fold inner_folds from verified M3 bundle",
+    "inner_folds_per_outer": 3,
+    "inner_seed_derivation": "int.from_bytes(sha256(f'{repeat_seed}:inner:{outer_fold_index}').digest()[:4], 'big')",
+    "no_outer_validation_outcomes_for_training_calibration_standardization_or_selection": true,
+    "no_pooled_global_teacher_oof_outside_current_outer_training": true,
+    "no_self_target_exposure": true,
+    "one_to_one_inner_oof_teacher_alignment_required": true,
+    "outer_folds_per_repeat": 5,
+    "outer_folds_total": 15,
+    "outer_repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "strict_nested_teacher_cross_fitting": true,
+    "student_fit_scope": "outer-training partition only, clean features only; cross-fitted inner teacher targets",
+    "teacher_outer_refit_each_outer_fold": true
+  },
+  "starting_checkpoint": "5f3321ca55b418a396e32f2ebc1107d14a4458e9",
+  "student_estimators": {
+    "fixed_boosting_rounds": 150,
+    "hybrid_supervision_note": "D2 is explicitly a fixed post-training equal-weight combination of normalized S and D; no jointly trained neural/multi-objective model and no custom Hessian combination.",
+    "no_early_stopping": true,
+    "no_parameter_optimization": true,
+    "pure_distillation_student": {
+      "id": "D",
+      "library": "xgboost",
+      "no_synthetic_rows": true,
+      "no_target_clipping": true,
+      "objective": "reg:squarederror",
+      "panel_id": "M28_D1_PURE_DISTILLATION",
+      "prediction_direction": "higher predicted standardized teacher risk = greater progression risk",
+      "training_features": "compact 30 raw -> same outer-training compact preprocessor",
+      "training_target": "outer-training standardized cross-fitted teacher raw risk target"
+    },
+    "shared_capacity_common_params": {
+      "colsample_bytree": 1.0,
+      "device": "cpu",
+      "eta": 0.03,
+      "max_depth": 2,
+      "min_child_weight": 5,
+      "nthread": 1,
+      "num_boost_round": 150,
+      "reg_alpha": 0.0,
+      "reg_lambda": 5.0,
+      "seed": 2801,
+      "subsample": 1.0,
+      "tree_method": "hist"
+    },
+    "supervised_compact_control": {
+      "id": "S",
+      "label_convention": "positive label = observed event time; negative label = right-censored time (accepted signed_xgboost_survival_labels in src/novartis_pfs/modeling/models.py)",
+      "library": "xgboost",
+      "objective": "survival:cox",
+      "panel_id": "CTRL_COMPACT_SUPERVISED",
+      "prediction_direction": "positive hazard ratio exp(margin); higher = greater progression risk",
+      "training_features": "compact 30 raw -> training-only clinical_value_focused compact preprocessor",
+      "training_labels": "real accepted PROGRESS/PROGRESSDAY survival labels on outer-training patients"
+    }
+  },
+  "teacher_contract": {
+    "aggregation": "N07 arithmetic mean (A_norm + B2_norm + raw_C7) / 3.0",
+    "clean_primary_absolute_tolerance": 1e-10,
+    "component_a0": {
+      "model": "fit_xgboost_aft_model",
+      "normalization": "TrainingReferenceECDF fit on outer-training raw predictions only",
+      "offset_days": 99.0,
+      "params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 5.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      }
+    },
+    "component_b2": {
+      "candidate": "B02",
+      "model": "fit_xgboost_cox_model",
+      "normalization": "TrainingReferenceECDF fit on outer-training raw predictions only",
+      "params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "toxicity_factory": {
+        "alpha": 2.0,
+        "min_positive_support": 10,
+        "svd_rank": 2
+      }
+    },
+    "component_c7": {
+      "feature_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+      "model": "fit_pairwise_ranking_linear",
+      "normalization": "raw C7 score, no ECDF",
+      "params": {
+        "l2": 1.0,
+        "max_iter": 400
+      },
+      "projection_near_thresholds": [
+        0.95,
+        0.999,
+        0.9999
+      ],
+      "projection_rank_abs_tol": 1e-10,
+      "projection_rank_rel_tol": 1e-10,
+      "rare_support_min": 20,
+      "transfer_raw_columns": 146
+    },
+    "definition": "authoritative unmodified REF_K05_P3: A0 K03/K02 AFT XGBoost compact 30 with training-reference step ECDF; B2 M22 B02_BURDEN Cox compact plus toxicity burden with training-reference step ECDF; C7 M21.1 R07 projected-geometry linear ranking on P3 F_SHARED_TRANSFER_V2 (146 raw) raw score; N07 arithmetic mean (A_norm+B2_norm+C7_raw)/3; P3 complete linked-field PriorMED exclusion; accepted Day-99 temporal validators",
+    "expected_clean_primary": 0.6521840059161509,
+    "fold_score_absolute_tolerance": 1e-09,
+    "id": "REF_K05_P3",
+    "m25r2_config_path": "configs/m25r_2_temporal_integrity.json",
+    "m25r2_config_sha256": "1ea63ed1f6e1bec6bbec8451c33d75f496709995e5d4f265b1b258de004ddf69",
+    "m27b_config_path": "configs/m27b_ecog_incremental_risk.json",
+    "m27b_config_sha256": "6b3416a5e01ce9988eaa29ad3fbc4fae33b3df02e2977a9949d28364dc16a1e0",
+    "m27b_inner_crossfit_fingerprints_source": "ignored artifacts/m27b/m27b-7ce4b8ed0a932dbd/fold_*.json if available; validated checksum/identity; optional cache verification only",
+    "m27b_outer_reference_fold_scores_source": "reports/m27b_reference_verification.json",
+    "m27b_reference_verification_expected_primary": 0.6521840059161509,
+    "prediction_absolute_tolerance": 1e-09,
+    "reuse_rule": "Reuse M27B verified reference component definitions/fit implementation and validate exact clean outer fold scores and inner OOF fingerprints where available; never reuse incompatible membership/preprocessing/normalization/features/source definitions.",
+    "stress_semantics": "Use accepted 44-scenario M24B stress feature frames/sources; S03_input_ablation applies accepted pre_b2.ablate_acquisition_inputs to B2 encoded validation only (A0/C7 unchanged per accepted M25R2 semantics); clean-fitted teacher state reused for all scenarios; never refit under stress."
+  },
+  "teacher_target_contract": {
+    "fit_scope": "three frozen inner folds within each outer-training partition; every outer-training patient receives exactly one inner cross-fitted teacher prediction",
+    "inner_context_note": "inner teacher training size smaller than outer teacher refitting context; document distributions and location/scale differences",
+    "prohibited": [
+      "in-sample teacher predictions as student labels",
+      "outer-validation outcomes",
+      "globally pooled OOF teachers outside current outer training",
+      "test-cohort normalization",
+      "validation-rank normalization"
+    ],
+    "student_soft_target_transformation": "standardize cross-fitted teacher raw risk targets within each outer-training partition using outer-training-only mean and positive population SD ddof=0; no clipping; no synthetic rows",
+    "target": "actual final N07 REF_K05_P3 raw risk score prediction on inner-validation patients from complete teacher fitted independently on each inner-training partition"
+  },
+  "title": "Knowledge Distillation for Cross-Study Survival Prediction",
+  "verification": {
+    "mandatory_checks_required_before_real_candidate_evaluation": true,
+    "synthetic_checks": {
+      "complete_teacher_exclusive_modality_loss": "when privileged modality values are absent/zero, teacher changes while compact D1/D2 predictions are exactly unchanged",
+      "exact_expected_ensemble_arithmetic": "normalized components combined exactly with locked weights; max abs arithmetic error <=1e-15",
+      "limited_recoverability_of_independent_privileged_information": "teacher risk includes independent privileged component unknown to student; compact student cannot access privileged columns and recovers limited fraction of privileged variation",
+      "no_access_to_teacher_exclusive_columns_by_student_models": "student feature validator and fitted model feature names contain only accepted compact columns; injected teacher-exclusive/prohibited column is rejected loudly",
+      "no_accidental_use_of_validation_outcomes": "mutating outer-validation outcomes does not alter fitted student/teacher states or validation predictions",
+      "recover_teacher_signal_determined_by_compact_features": "teacher risk determined by compact features; student trained on cross-fitted/deterministic teacher targets recovers positive rank correlation and improvement over constant/null control"
+    },
+    "synthetic_rows": 900,
+    "synthetic_seed": 28011
+  }
+}

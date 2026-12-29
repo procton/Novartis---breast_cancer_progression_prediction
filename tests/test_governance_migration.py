@@ -53,6 +53,12 @@ from novartis_pfs.governance.m27b_artifacts import (
     M27B_AUTHORIZED_REPORT_PATHS,
     verify_m27b_deliverables,
 )
+from novartis_pfs.governance.m28_artifacts import (
+    M28_AUTHORIZED_EXACT,
+    M28_AUTHORIZED_NEW_PREFIXES,
+    M28_AUTHORIZED_REPORT_PATHS,
+    verify_m28_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -175,7 +181,11 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
     committed = json.loads((ROOT / "reports/m25r_3_governance_inventory.json").read_text(encoding="utf-8"))
     historical_classes = {row["rule_id"]: row["classification"] for row in committed["entries"]}
     live_classes = {row["rule_id"]: row["classification"] for row in entries}
-    extension = {"ADR-097": "HISTORICAL_MILESTONE", "ADR-098": "HISTORICAL_MILESTONE"}
+    extension = {
+        "ADR-097": "HISTORICAL_MILESTONE",
+        "ADR-098": "HISTORICAL_MILESTONE",
+        "ADR-099": "HISTORICAL_MILESTONE",
+    }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
     historical_live = [row for row in entries if row["rule_id"] in historical_classes]
@@ -246,6 +256,9 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     m27b_check = verify_m27b_deliverables(ROOT, require_complete=True)
     assert m27b_check["status"] == "PASS" and m27b_check["all_checks_passed"] is True
     assert m27b_check["verified_report_count"] == len(M27B_AUTHORIZED_REPORT_PATHS)
+    m28_check = verify_m28_deliverables(ROOT, require_complete=True)
+    assert m28_check["status"] == "PASS" and m28_check["all_checks_passed"] is True
+    assert m28_check["verified_report_count"] == len(M28_AUTHORIZED_REPORT_PATHS)
     baseline = MIGRATION_STARTING_CHECKPOINT
     diff = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--name-only", baseline, "--", "."],
@@ -268,6 +281,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "scripts/run_m26_campaign.py",
         "configs/m27b_ecog_incremental_risk.json",
         "scripts/run_m27b_campaign.py",
+        "configs/m28_knowledge_distillation.json",
+        "scripts/run_m28_campaign.py",
     }
     allowed_prefixes = (
         "docs/governance/", "src/novartis_pfs/governance/", "tests/test_governance_",
@@ -275,6 +290,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "reports/m25r_3_", "reports/M25R_3_",
         "src/novartis_pfs/m26/", "tests/test_m26_", "reports/m26_", "reports/M26_",
         "src/novartis_pfs/m27b/", "tests/test_m27b_", "reports/m27b_", "reports/M27B_",
+        "src/novartis_pfs/m28/", "tests/test_m28_", "reports/m28_", "reports/M28_",
     )
     unauthorized = []
     for rel in changed:
@@ -288,6 +304,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M27A_AUTHORIZED_NEW_PREFIXES)
             or rel in M27B_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M27B_AUTHORIZED_NEW_PREFIXES)
+            or rel in M28_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M28_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
@@ -307,6 +325,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert payload["summary"]["registered_notebooks"] == 12
     assert payload["summary"]["onboarding_questions_answered"] == 20
     assert payload["summary"]["m27b_deliverables_status"] == "PASS"
+    assert payload["summary"]["m28_deliverables_status"] == "PASS"
 
 
 def test_m27ar_artifact_registration_rejects_unknown_mutated_and_symlinked_paths(tmp_path: Path) -> None:

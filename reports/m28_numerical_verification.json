@@ -1,0 +1,142 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "check_count": 9,
+  "checks": {
+    "01_student_feature_contract_exclusivity": {
+      "checks": {
+        "allowed_encoded_columns_accepted": true,
+        "prohibited_identifier_column_rejected": true,
+        "teacher_exclusive_encoded_column_rejected": true,
+        "teacher_exclusive_raw_column_rejected": true
+      },
+      "name": "student_feature_contract_exclusivity",
+      "passed": true,
+      "status": "PASS"
+    },
+    "02_ecdf_correctness_ties_order": {
+      "checks": {
+        "batch_composition_invariant": true,
+        "distinct_raw_query_order_preserved_strictly": true,
+        "duplicate_query_ties_preserved": true,
+        "midrank_formula_exact": true,
+        "monotone_nondecreasing": true,
+        "nonfinite_rejected": true,
+        "range_unit_interval": true,
+        "reference_fingerprint_unsorted_differs_when_order_changes": true,
+        "reference_row_order_invariant": true,
+        "reference_sorted_fingerprint_same": true
+      },
+      "name": "ecdf_correctness_ties_order",
+      "passed": true,
+      "status": "PASS"
+    },
+    "03_ensemble_arithmetic": {
+      "checks": {
+        "D1_exact": true,
+        "D2_05S05D_exact": true,
+        "D3_05T05D_exact": true,
+        "D4_05T025S025D_exact": true,
+        "S_exact": true,
+        "ensemble_05T05S_exact": true,
+        "exact_control_names": true,
+        "normalized_teacher_diagnostic_exact": true,
+        "ref_unchanged": true,
+        "weights_sum_to_one_per_ensemble": true
+      },
+      "name": "ensemble_arithmetic",
+      "passed": true,
+      "status": "PASS"
+    },
+    "04_cox_label_semantics_direction": {
+      "checks": {
+        "censored_negative_time": true,
+        "cox_fixed_rounds_no_early_stopping": true,
+        "cox_objective_recorded": true,
+        "event_positive_time": true,
+        "positive_finite_hazard_predictions": true,
+        "risk_direction_positive_concordance": true
+      },
+      "name": "cox_label_semantics_direction",
+      "passed": true,
+      "status": "PASS",
+      "synthetic_training_c_index": 0.7479342615841132
+    },
+    "05_teacher_targets_synthetic_recovery": {
+      "checks": {
+        "compact_student_exact_invariant_under_exclusive_modality_loss": true,
+        "privileged_correlation_limited_abs_below_0_25": true,
+        "recovery_pearson_above_0_4": true,
+        "recovery_spearman_above_0_4": true,
+        "student_fixed_rounds_no_early_stopping": true,
+        "student_objective_reg_squarederror": true,
+        "target_no_clipping_flag": true,
+        "target_standardization_mean_zero_sd_one": true,
+        "teacher_changes_under_exclusive_modality_loss": true
+      },
+      "compact_recovery_pearson": 0.972458179638862,
+      "compact_recovery_spearman": 0.9770328457129803,
+      "name": "teacher_targets_synthetic_recovery",
+      "passed": true,
+      "privileged_recovery_pearson": 0.03288911756566773,
+      "status": "PASS"
+    },
+    "06_determinism_row_batch_validation_isolation": {
+      "checks": {
+        "batch_composition_invariant": true,
+        "prediction_row_order_invariant": true,
+        "pure_fit_deterministic": true,
+        "pure_prediction_row_order_invariant": true,
+        "supervised_fit_deterministic": true,
+        "validation_outcome_mutation_no_effect": true
+      },
+      "name": "determinism_row_batch_validation_isolation",
+      "passed": true,
+      "status": "PASS"
+    },
+    "07_clean_reuse_missing_modality_invariance": {
+      "checks": {
+        "clean_fitted_state_reused_no_refit": true,
+        "prediction_exact_invariant_under_non_compact_change": true
+      },
+      "name": "clean_reuse_missing_modality_invariance",
+      "passed": true,
+      "status": "PASS"
+    },
+    "08_checkpoint_tamper_config_guard": {
+      "checks": {
+        "checkpoint_roundtrip": true,
+        "checkpoint_tamper_detected": true,
+        "config_mutation_rejected": true,
+        "reference_cache_tamper_detected": true
+      },
+      "name": "checkpoint_tamper_config_guard",
+      "passed": true,
+      "status": "PASS"
+    },
+    "09_preprocessor_row_batch_contract": {
+      "checks": {
+        "encoded_finite": true,
+        "no_prohibited_columns_in_encoded_schema": true,
+        "preprocessor_batch_invariant": true,
+        "preprocessor_row_order_invariant": true,
+        "raw_compact_columns_exact": true
+      },
+      "name": "preprocessor_row_batch_contract",
+      "passed": true,
+      "status": "PASS"
+    }
+  },
+  "config_file_sha256": "bbbd446066f2d3843976496ba20c2be5eeca9c5c5459a56fcbd1a28b33daee10",
+  "date": "2026-12-29",
+  "experiment_fingerprint": "c2971dd673b5950ea9781016ab8316a17e488a090835638a20a50a6fab632269",
+  "failed_checks": [],
+  "implementation_combined_sha256": "94f9be623da990965dc20ba51a8439049e8d579e9b28e71f8ca3489c772b75cf",
+  "implementation_version": "m28-knowledge-distillation-survival-v1",
+  "milestone": "M28",
+  "note": "Synthetic implementation diagnostics only; no hidden trial patients or inferential null calibration claimed.",
+  "schema_version": "m28-numerical-verification-v1",
+  "starting_checkpoint": "5f3321ca55b418a396e32f2ebc1107d14a4458e9",
+  "status": "PASS",
+  "wall_seconds": 0.15174114500405267
+}
