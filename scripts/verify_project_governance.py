@@ -37,6 +37,7 @@ from novartis_pfs.governance.inventory import (  # noqa: E402
 from novartis_pfs.governance.m26x_artifacts import verify_m26x_artifacts  # noqa: E402
 from novartis_pfs.governance.m27a_artifacts import verify_m27a_deliverables  # noqa: E402
 from novartis_pfs.governance.m27ar_artifacts import verify_m27ar_artifacts  # noqa: E402
+from novartis_pfs.governance.m27b_artifacts import verify_m27b_deliverables  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -51,6 +52,7 @@ def run_checks(repo_root: Path) -> dict:
     m26x_artifacts = verify_m26x_artifacts(repo_root)
     m27a_deliverables = verify_m27a_deliverables(repo_root, require_complete=True)
     m27ar_artifacts = verify_m27ar_artifacts(repo_root)
+    m27b_deliverables = verify_m27b_deliverables(repo_root, require_complete=True)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -90,6 +92,10 @@ def run_checks(repo_root: Path) -> dict:
         failures.append("m27a_deliverables")
     if m27ar_artifacts["status"] != "PASS":
         failures.extend(m27ar_artifacts["failures"])
+    if m27b_deliverables.get("status") != "PASS" or not m27b_deliverables.get("all_checks_passed"):
+        failures.extend(m27b_deliverables.get("failures", []))
+        if not m27b_deliverables.get("failures"):
+            failures.append("m27b_deliverables")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -136,6 +142,10 @@ def run_checks(repo_root: Path) -> dict:
             "m27a_verified_count": m27a_deliverables["verified_count"],
             "m27a_registered_exact_count": m27a_deliverables["registered_exact_count"],
             "m27a_verified_report_count": m27a_deliverables["verified_report_count"],
+            "m27b_deliverables_status": m27b_deliverables["status"],
+            "m27b_verified_count": m27b_deliverables["verified_count"],
+            "m27b_registered_exact_count": m27b_deliverables["registered_exact_count"],
+            "m27b_verified_report_count": m27b_deliverables["verified_report_count"],
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

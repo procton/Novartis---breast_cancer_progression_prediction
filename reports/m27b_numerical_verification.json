@@ -1,0 +1,578 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "check_count": 13,
+  "checks": {
+    "01_window_boundaries_and_missing": {
+      "checks": {
+        "change_orientation_deterioration": true,
+        "change_orientation_improvement": true,
+        "day0_included_early": true,
+        "day100_rejected": true,
+        "day30_included_early_latest": true,
+        "day31_included_late": true,
+        "day99_accepted": true,
+        "day99_included_late_latest": true,
+        "missing_early_endpoint_unavailable_contrast": true,
+        "missing_late_endpoint_unavailable_contrast": true
+      },
+      "name": "window_boundaries_and_missing",
+      "parse_stats": {
+        "conflicting_same_day_groups_unavailable": 0,
+        "identical_duplicate_rows_collapsed": 0,
+        "raw_patients": 3,
+        "raw_rows": 6,
+        "rows_outside_0_99_windows": 0
+      },
+      "passed": true,
+      "status": "PASS"
+    },
+    "02_duplicates_conflicts_impossible": {
+      "checks": {
+        "conflict_stats_counted": true,
+        "conflicting_day_unavailable_falls_back_to_prior_valid_day": true,
+        "conflicting_latest_late_day_unavailable": true,
+        "identical_duplicate_stats_counted": true,
+        "identical_duplicates_collapse_single_observation": true,
+        "impossible_grade_rejected": true,
+        "negative_grade_rejected": true
+      },
+      "name": "duplicates_conflicts_impossible",
+      "passed": true,
+      "status": "PASS"
+    },
+    "03_absent_modality_and_noise": {
+      "checks": {
+        "complete_dropout_no_observations": true,
+        "empty_modality_all_missing": true,
+        "empty_modality_stats_zero": true,
+        "noise_availability_equivalence": true,
+        "noise_depends_on_seed": true,
+        "noise_order_invariant": true,
+        "noise_reproducible": true
+      },
+      "name": "absent_modality_and_noise",
+      "passed": true,
+      "status": "PASS"
+    },
+    "04_standardization_and_invariance": {
+      "checks": {
+        "all_missing_fit_rejected": true,
+        "batch_composition_invariant": true,
+        "clip_after_standardization_observed": true,
+        "clip_bounds_enforced": true,
+        "contrast_row_order_invariance": true,
+        "held_out_mutation_does_not_change_fit": true,
+        "held_out_other_rows_unchanged": true,
+        "missing_maps_to_exact_zero": true,
+        "nonfinite_contrast_rejected": true,
+        "patient_index_alignment": true,
+        "row_order_invariant_transform": true,
+        "training_only_parameters_fixed": true
+      },
+      "name": "standardization_and_invariance",
+      "noise_count": 2,
+      "passed": true,
+      "standardizer": {
+        "clip": [
+          -3.0,
+          3.0
+        ],
+        "fitted_present_count": 6,
+        "median": 0.5,
+        "sd_population_ddof0": 0.9574271077563381
+      },
+      "status": "PASS"
+    },
+    "05_breslow_gradient_ties_oracle": {
+      "checks": {
+        "fixed_eta_ll_equals_oracle": true,
+        "gradient_matches_finite_difference": true,
+        "gradient_matches_independent_oracle": true,
+        "ll_matches_independent_oracle_random_ties": true,
+        "ll_matches_independent_oracle_small_ties": true,
+        "tie_denominator_handled": true
+      },
+      "max_gradient_fd_error": 1.463588716887898e-08,
+      "name": "breslow_gradient_ties_oracle",
+      "passed": true,
+      "status": "PASS"
+    },
+    "06_metrics_and_no_pair": {
+      "checks": {
+        "lifelines_parity": true,
+        "manual_pair_oracle_parity": true,
+        "no_pair_failure_raises": true,
+        "positive_slope_rank_invariance_metric": true
+      },
+      "name": "metrics_and_no_pair",
+      "passed": true,
+      "status": "PASS"
+    },
+    "07_support_and_nonfinite": {
+      "checks": {
+        "constant_values_insufficient": true,
+        "insufficient_observed_count_detected": true,
+        "insufficient_observed_events_detected": true,
+        "insufficient_support_raises": true,
+        "nonfinite_s_rejected": true,
+        "nonfinite_z_rejected": true
+      },
+      "name": "support_and_nonfinite",
+      "passed": true,
+      "status": "PASS",
+      "support_result": {
+        "arm": "M27B_ECOG_CHANGE",
+        "distinct_values": 2,
+        "failure_reasons": [
+          "observed_count_20_lt_75",
+          "observed_events_10_lt_25"
+        ],
+        "median": 0.5,
+        "min_distinct_required": 2,
+        "min_events_required": 25,
+        "min_observed_required": 75,
+        "observed_count": 20,
+        "observed_events": 10,
+        "present_fraction": 0.2,
+        "sd_population_ddof0": 0.5,
+        "supported": false
+      }
+    },
+    "08_kkt_and_bound_contact": {
+      "checks": {
+        "b_upper_bound_contact_detected": true,
+        "g_bound_contact_detected_and_kkt": true,
+        "interior_or_bound_fit_converged": true,
+        "kkt_satisfied_regular": true,
+        "optimizer_success_regular": true
+      },
+      "name": "kkt_and_bound_contact",
+      "passed": true,
+      "regular_fit": {
+        "b": 0.5805793641126765,
+        "bound_contact": {
+          "b_at_lower": false,
+          "b_at_upper": false,
+          "g_at_lower": false,
+          "g_at_upper": false
+        },
+        "converged": true,
+        "g": 0.4112545804482576,
+        "kkt": {
+          "kkt_satisfied": true,
+          "kkt_tolerance": 1e-06,
+          "max_kkt_violation": 1.4643520584146385e-12,
+          "per_parameter": {
+            "b": {
+              "at_lower_bound": false,
+              "at_upper_bound": false,
+              "bound_contact": "both_or_interior",
+              "bounds": [
+                0.001,
+                10.0
+              ],
+              "gradient_of_objective": 1.4643520584146385e-12,
+              "kkt_satisfied": true,
+              "kkt_violation": 1.4643520584146385e-12,
+              "value": 0.5805793641126765
+            },
+            "g": {
+              "at_lower_bound": false,
+              "at_upper_bound": false,
+              "bound_contact": "both_or_interior",
+              "bounds": [
+                -2.0,
+                2.0
+              ],
+              "gradient_of_objective": 3.9374753457721567e-13,
+              "kkt_satisfied": true,
+              "kkt_violation": 3.9374753457721567e-13,
+              "value": 0.4112545804482576
+            }
+          },
+          "projected_gradient_norm": 1.4643520584146385e-12
+        },
+        "objective": -5.565242682451234
+      },
+      "separated_fit": {
+        "b": 10.0,
+        "bound_contact": {
+          "b_at_lower": false,
+          "b_at_upper": true,
+          "g_at_lower": false,
+          "g_at_upper": false
+        },
+        "converged": true,
+        "g": 0.0017948525103653494,
+        "kkt": {
+          "kkt_satisfied": true,
+          "kkt_tolerance": 1e-06,
+          "max_kkt_violation": 5.505063635849461e-15,
+          "per_parameter": {
+            "b": {
+              "at_lower_bound": false,
+              "at_upper_bound": true,
+              "bound_contact": "upper",
+              "bounds": [
+                0.001,
+                10.0
+              ],
+              "gradient_of_objective": 0.07804908748273891,
+              "kkt_satisfied": true,
+              "kkt_violation": 0.0,
+              "value": 10.0
+            },
+            "g": {
+              "at_lower_bound": false,
+              "at_upper_bound": false,
+              "bound_contact": "both_or_interior",
+              "bounds": [
+                -2.0,
+                2.0
+              ],
+              "gradient_of_objective": 5.505063635849461e-15,
+              "kkt_satisfied": true,
+              "kkt_violation": 5.505063635849461e-15,
+              "value": 0.0017948525103653494
+            }
+          },
+          "projected_gradient_norm": 5.505063635849461e-15
+        }
+      },
+      "status": "PASS",
+      "tight_fit": {
+        "b": 0.5114913306675102,
+        "bound_contact": {
+          "b_at_lower": false,
+          "b_at_upper": false,
+          "g_at_lower": false,
+          "g_at_upper": true
+        },
+        "converged": true,
+        "g": 0.01,
+        "kkt": {
+          "kkt_satisfied": true,
+          "kkt_tolerance": 1e-06,
+          "max_kkt_violation": 1.9676568067202775e-16,
+          "per_parameter": {
+            "b": {
+              "at_lower_bound": false,
+              "at_upper_bound": false,
+              "bound_contact": "both_or_interior",
+              "bounds": [
+                0.001,
+                10.0
+              ],
+              "gradient_of_objective": 1.9676568067202775e-16,
+              "kkt_satisfied": true,
+              "kkt_violation": 1.9676568067202775e-16,
+              "value": 0.5114913306675102
+            },
+            "g": {
+              "at_lower_bound": false,
+              "at_upper_bound": true,
+              "bound_contact": "upper",
+              "bounds": [
+                -0.01,
+                0.01
+              ],
+              "gradient_of_objective": 0.44119907887819065,
+              "kkt_satisfied": true,
+              "kkt_violation": 0.0,
+              "value": 0.01
+            }
+          },
+          "projected_gradient_norm": 1.9676568067202775e-16
+        }
+      }
+    },
+    "09_calibration_and_positive_slope": {
+      "checks": {
+        "calibration_converged": true,
+        "calibration_preserves_validation_ranking_and_ties": true,
+        "calibration_slopes_positive_floor": true,
+        "coincident_knot_fallback_single_linear": true,
+        "fallback_preserves_ranking": true,
+        "knots_three_distinct_for_regular_case": true,
+        "positive_g0_preserves_ref_ranking": true,
+        "positive_slope_ranking_invariance": true
+      },
+      "fallback_calibration": {
+        "fallback": true,
+        "fit": {
+          "breslow_loglik": -1647.6463986220087,
+          "converged": true,
+          "kkt": {
+            "gradient_of_objective": [
+              1.863044485542102e-09
+            ],
+            "kkt_satisfied": true,
+            "max_kkt_violation": 1.863044485542102e-09
+          },
+          "objective_loglik_per_event": -5.681539305593134,
+          "optimizer_iterations": 4,
+          "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "optimizer_success": true
+        },
+        "knots": [],
+        "slopes": [
+          0.011005970632398769
+        ]
+      },
+      "name": "calibration_and_positive_slope",
+      "passed": true,
+      "regular_calibration": {
+        "fallback": false,
+        "fit": {
+          "breslow_loglik": -1565.1305979894137,
+          "converged": true,
+          "kkt": {
+            "gradient_of_objective": [
+              -3.5304812713146192e-12,
+              -0.0032243994698162044,
+              3.3105662272850294e-11,
+              5.854148426796298e-11
+            ],
+            "kkt_satisfied": true,
+            "max_kkt_violation": 5.854148426796298e-11
+          },
+          "objective_loglik_per_event": -5.397002062032461,
+          "optimizer_iterations": 19,
+          "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "optimizer_success": true
+        },
+        "knots": [
+          -0.7254944048829481,
+          -0.09978938982882996,
+          0.719903347011422
+        ],
+        "slopes": [
+          0.7878527113601517,
+          0.7878527113601517,
+          0.8478229452634477,
+          0.9051691360364664
+        ]
+      },
+      "status": "PASS"
+    },
+    "10_isolation_and_complete_dropout": {
+      "checks": {
+        "complete_dropout_like_control_same_structure": true,
+        "complete_dropout_ranking_and_ties_exact": true,
+        "fit_signature_rejects_validation_labels_argument": true,
+        "inner_fold_training_isolation_deterministic": true,
+        "outer_validation_label_mutation_does_not_change_calibration": true,
+        "outer_validation_label_mutation_does_not_change_state": true
+      },
+      "name": "isolation_and_complete_dropout",
+      "passed": true,
+      "status": "PASS"
+    },
+    "11_checkpoint_tamper_detection": {
+      "checks": {
+        "identity_mismatch_detected": true,
+        "tampered_checkpoint_detected": true,
+        "valid_checkpoint_roundtrip": true
+      },
+      "name": "checkpoint_tamper_detection",
+      "passed": true,
+      "status": "PASS"
+    },
+    "12_synthetic_pure_noise_recovery": {
+      "change_c_index": 0.7032861150715173,
+      "change_delta_vs_ref": -0.0001310766683529918,
+      "change_fit": {
+        "b": 0.7865067805626291,
+        "bound_contact": {
+          "b_at_lower": false,
+          "b_at_upper": false,
+          "g_at_lower": false,
+          "g_at_upper": false
+        },
+        "converged": true,
+        "g": 0.014036731790079714,
+        "kkt": {
+          "kkt_satisfied": true,
+          "kkt_tolerance": 1e-06,
+          "max_kkt_violation": 2.0955247518477788e-08,
+          "per_parameter": {
+            "b": {
+              "at_lower_bound": false,
+              "at_upper_bound": false,
+              "bound_contact": "both_or_interior",
+              "bounds": [
+                0.001,
+                10.0
+              ],
+              "gradient_of_objective": 2.0955247518477788e-08,
+              "kkt_satisfied": true,
+              "kkt_violation": 2.0955247518477788e-08,
+              "value": 0.7865067805626291
+            },
+            "g": {
+              "at_lower_bound": false,
+              "at_upper_bound": false,
+              "bound_contact": "both_or_interior",
+              "bounds": [
+                -2.0,
+                2.0
+              ],
+              "gradient_of_objective": -2.932253795459236e-09,
+              "kkt_satisfied": true,
+              "kkt_violation": 2.932253795459236e-09,
+              "value": 0.014036731790079714
+            }
+          },
+          "projected_gradient_norm": 2.0955247518477788e-08
+        },
+        "objective": -6.932087065459276,
+        "optimizer_iterations": 6
+      },
+      "criteria": {
+        "abs_g_hat_max": true,
+        "complete_dropout_rank_and_ties_exact": true,
+        "kkt_pass": true,
+        "validation_delta_vs_ref_max": true
+      },
+      "event_fraction_train": 0.65,
+      "event_fraction_validation": 0.6395,
+      "heldout_delta_loglik_per_event_change_vs_g0": -0.000254082312186669,
+      "latest_control_c_index": 0.7032510463137561,
+      "latest_control_delta_vs_ref": -0.0001661454261141504,
+      "latest_fit": {
+        "b": 0.7874431028414858,
+        "converged": true,
+        "g": 0.028881855416594073
+      },
+      "matched_g0_b0": 0.7870156658202683,
+      "name": "synthetic_pure_noise_recovery",
+      "noise_control_c_index": 0.7036345030584555,
+      "noise_control_delta_vs_ref": 0.0002173113185852671,
+      "noise_fit": {
+        "b": 0.7866060504294371,
+        "converged": true,
+        "g": -0.025255125464119926
+      },
+      "passed": true,
+      "reference_c_index": 0.7034171917398703,
+      "seed": 27102,
+      "stage": "pure_noise",
+      "status": "PASS",
+      "stress": {
+        "complete_dropout_delta_vs_ref": 0.0,
+        "complete_dropout_missing_contribution_exact_zero": true,
+        "complete_dropout_rank_and_ties_exact": true,
+        "partial_stress_missing_values_contribution_zero": true,
+        "retained_50pct_delta_vs_ref": -0.00017764337947845377,
+        "retained_75pct_delta_vs_ref": -0.00013222646368948876
+      },
+      "true_b": 0.8,
+      "true_g": 0.0
+    },
+    "13_synthetic_positive_signal_recovery": {
+      "change_c_index": 0.7364832284360463,
+      "change_delta_vs_ref": 0.05466852937364086,
+      "change_fit": {
+        "b": 0.7480264540293635,
+        "bound_contact": {
+          "b_at_lower": false,
+          "b_at_upper": false,
+          "g_at_lower": false,
+          "g_at_upper": false
+        },
+        "converged": true,
+        "g": 0.5166346096303431,
+        "kkt": {
+          "kkt_satisfied": true,
+          "kkt_tolerance": 1e-06,
+          "max_kkt_violation": 3.6384567154029285e-12,
+          "per_parameter": {
+            "b": {
+              "at_lower_bound": false,
+              "at_upper_bound": false,
+              "bound_contact": "both_or_interior",
+              "bounds": [
+                0.001,
+                10.0
+              ],
+              "gradient_of_objective": 3.6384567154029285e-12,
+              "kkt_satisfied": true,
+              "kkt_violation": 3.6384567154029285e-12,
+              "value": 0.7480264540293635
+            },
+            "g": {
+              "at_lower_bound": false,
+              "at_upper_bound": false,
+              "bound_contact": "both_or_interior",
+              "bounds": [
+                -2.0,
+                2.0
+              ],
+              "gradient_of_objective": 1.6771098398926654e-12,
+              "kkt_satisfied": true,
+              "kkt_violation": 1.6771098398926654e-12,
+              "value": 0.5166346096303431
+            }
+          },
+          "projected_gradient_norm": 3.6384567154029285e-12
+        },
+        "objective": -6.858073391575586,
+        "optimizer_iterations": 5
+      },
+      "criteria": {
+        "complete_dropout_rank_and_ties_exact": true,
+        "g_hat_min": true,
+        "g_hat_sign_positive": true,
+        "kkt_pass": true,
+        "latest_control_delta_less_than_change_delta": true,
+        "noise_control_delta_less_than_change_delta": true,
+        "validation_delta_vs_ref_min": true
+      },
+      "event_fraction_train": 0.65,
+      "event_fraction_validation": 0.637,
+      "heldout_delta_loglik_per_event_change_vs_g0": 0.1618309181193277,
+      "latest_control_c_index": 0.6815070643642073,
+      "latest_control_delta_vs_ref": -0.000307634698198167,
+      "latest_fit": {
+        "b": 0.6571615815095332,
+        "converged": true,
+        "g": -0.03567906860413571
+      },
+      "matched_g0_b0": 0.6566402167618285,
+      "name": "synthetic_positive_signal_recovery",
+      "noise_control_c_index": 0.6817640027076463,
+      "noise_control_delta_vs_ref": -5.0696354759183215e-05,
+      "noise_fit": {
+        "b": 0.6572123575156797,
+        "converged": true,
+        "g": -0.02092240165189982
+      },
+      "passed": true,
+      "reference_c_index": 0.6818146990624054,
+      "seed": 27103,
+      "stage": "positive_signal",
+      "status": "PASS",
+      "stress": {
+        "complete_dropout_delta_vs_ref": 0.0,
+        "complete_dropout_missing_contribution_exact_zero": true,
+        "complete_dropout_rank_and_ties_exact": true,
+        "partial_stress_missing_values_contribution_zero": true,
+        "retained_50pct_delta_vs_ref": 0.027059755447697786,
+        "retained_75pct_delta_vs_ref": 0.03995045583512169
+      },
+      "true_b": 0.8,
+      "true_g": 0.6
+    }
+  },
+  "config_canonical_sha256": "7e47204011803447640cfc5e421af4d314db63f979421b399966260484dc2aa3",
+  "config_file_sha256": "6b3416a5e01ce9988eaa29ad3fbc4fae33b3df02e2977a9949d28364dc16a1e0",
+  "date": "2026-12-29",
+  "failed_checks": [],
+  "implementation_version": "m27b-ecog-incremental-risk-v1",
+  "milestone": "M27B",
+  "schema_version": "m27b-numerical-verification-v1",
+  "status": "PASS",
+  "synthetic_recovery_note": "Prelocked implementation diagnostics only; no formal inferential null calibration is claimed.",
+  "wall_seconds": 0.5883895870065317
+}

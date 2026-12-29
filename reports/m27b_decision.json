@@ -1,0 +1,99 @@
+{
+  "accepted_governance_statements": {
+    "formal_real_patient_birs_screening_discontinued": true,
+    "historical_screening_failures_do_not_necessarily_establish_absence_of_predictive_information": true,
+    "k05_remains_immutable": true,
+    "m27ar_disposition": "M27AR_COMPLETE_FORMAL_SCREENING_NOT_RECOMMENDED",
+    "method_d_not_qualified_for_real_patient_information_screening": true,
+    "no_generalized_reopening_of_historical_research_branches": true,
+    "ref_k05_p3_is_authoritative_research_comparator": true
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "all_point_conditions_passed": false,
+  "automatic_promotion": false,
+  "config_file_sha256": "6b3416a5e01ce9988eaa29ad3fbc4fae33b3df02e2977a9949d28364dc16a1e0",
+  "controls_diagnostic_only_not_promotable": true,
+  "date": "2026-12-29",
+  "eligible_candidate": "M27B_ECOG_CHANGE",
+  "eligible_candidate_only": true,
+  "experiment_fingerprint": "7ce4b8ed0a932dbde23b9d7678fd139441bc7175919b3e3ca1b33abdbc50c057",
+  "exploratory_competitive_priority_thresholds_only": true,
+  "failed_point_conditions": [
+    "1_clean_primary_delta_vs_ref_at_least_plus_0_001",
+    "2_nonnegative_clean_repeat_deltas_at_least_two_of_three"
+  ],
+  "failure_not_proof_of_absence_of_ecog_information": true,
+  "final_scientific_status": "M27B_COMPETITIVE_PRIORITY_NOT_SUPPORTED",
+  "implementation_combined_sha256": "63816a71d6a336d944bc8afaaba3c933dfe576d2e269626e3f93de7c5a638114",
+  "implementation_version": "m27b-ecog-incremental-risk-v1",
+  "mandatory_support_integrity_numerical_passed": true,
+  "milestone": "M27B",
+  "no_m28_advancement": true,
+  "no_status_authorizes_promotion": true,
+  "point_conditions": {
+    "1_clean_primary_delta_vs_ref_at_least_plus_0_001": {
+      "observed": -0.000445786388661884,
+      "passed": false,
+      "threshold": 0.001
+    },
+    "2_nonnegative_clean_repeat_deltas_at_least_two_of_three": {
+      "observed": 0,
+      "passed": false,
+      "repeat_mean_deltas": {
+        "2027": -0.00047466749635765025,
+        "2028": -0.00042570569043229865,
+        "2029": -0.0004369859791958586
+      },
+      "threshold": 2
+    },
+    "3_stress_75pct_delta_vs_equally_stressed_ref_at_least_minus_0_002": {
+      "observed": -0.0009377583199770001,
+      "passed": true,
+      "threshold": -0.002
+    },
+    "4_stress_50pct_delta_vs_equally_stressed_ref_at_least_minus_0_002": {
+      "observed": -0.00023010588125671472,
+      "passed": true,
+      "threshold": -0.002
+    },
+    "5_clean_challenger_delta_strictly_exceeds_latest_control_delta": {
+      "difference_candidate_minus_latest_control_delta": 0.0007749421377002408,
+      "observed_challenger_delta": -0.000445786388661884,
+      "observed_latest_control_delta_vs_ref": -0.0012207285263621248,
+      "passed": true
+    },
+    "6_clean_challenger_delta_strictly_exceeds_noise_control_delta": {
+      "difference_candidate_minus_noise_control_delta": 0.0022766121126513994,
+      "observed_challenger_delta": -0.000445786388661884,
+      "observed_noise_control_delta_vs_ref": -0.0027223985013132834,
+      "passed": true
+    },
+    "7_complete_ecog_dropout_preserves_stressed_ref_ranking_and_ties_exactly": {
+      "passed": true,
+      "violation_count": 0
+    },
+    "8_all_mandatory_support_integrity_numerical_checks_pass": {
+      "calibration_rank_preservation": true,
+      "crossfit_integrity": "PASS",
+      "numerical_verification": "PASS",
+      "passed": true,
+      "reference_verification": "PASS",
+      "second_stage_all_converged_kkt": true,
+      "support_all_supported": true
+    }
+  },
+  "schema_version": "m27b-decision-v1",
+  "scientific_comparison_complete": true,
+  "starting_checkpoint": "f7bb112c8dd1964aa1634854a57d0f712cd8da2e",
+  "status_precedence_note": "Uncertainty override yields UNRESOLVED even if point rules pass; technical/integrity failures are recorded separately as incomplete execution and never as successful negative scientific result.",
+  "stop_after_m27b": true,
+  "technical_failure_separately_recorded": false,
+  "uncertainty_override": {
+    "applies": false,
+    "ci_95_high": 0.001075486752810123,
+    "ci_95_low": -0.001993275565608818,
+    "rule": "clean paired 95% bootstrap interval contains both -0.002 and +0.001 (low <= -0.002 and high >= +0.001)",
+    "threshold_high": 0.001,
+    "threshold_low": -0.002
+  }
+}
