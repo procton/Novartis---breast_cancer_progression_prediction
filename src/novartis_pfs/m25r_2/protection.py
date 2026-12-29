@@ -36,6 +36,12 @@ from novartis_pfs.governance.m29_1_artifacts import (
     M29_1_AUTHORIZED_NEW_PREFIXES as M29_1_AUTHORIZED_NEW_PREFIXES,
     M29_1_ALLOWED_NEW_CSV as M29_1_ALLOWED_NEW_CSV,
 )
+from novartis_pfs.governance.k06_artifacts import (
+    K06_AUTHORIZED_EXACT as K06_AUTHORIZED_EXACT,
+    K06_AUTHORIZED_NEW_PREFIXES as K06_AUTHORIZED_NEW_PREFIXES,
+    K06_AUTHORIZED_NOTEBOOK_PATH as K06_AUTHORIZED_NOTEBOOK_PATH,
+    K06_ALLOWED_NEW_CSV as K06_ALLOWED_NEW_CSV,
+)
 
 from .config import (
     M23_CONFIG_SHA256,
@@ -181,6 +187,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(M28_ALLOWED_NEW_CSV)
         | set(M29_ALLOWED_NEW_CSV)
         | set(M29_1_ALLOWED_NEW_CSV)
+        | set(K06_ALLOWED_NEW_CSV)
     )
     allowed_new_roots = (
         "src/novartis_pfs/m25r_2/",
@@ -195,6 +202,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         *M28_AUTHORIZED_NEW_PREFIXES,
         *M29_AUTHORIZED_NEW_PREFIXES,
         *M29_1_AUTHORIZED_NEW_PREFIXES,
+        *K06_AUTHORIZED_NEW_PREFIXES,
     )
     allowed_new_exact = (
         set(EXPECTED_DELIVERABLES)
@@ -207,6 +215,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(M28_AUTHORIZED_EXACT)
         | set(M29_AUTHORIZED_EXACT)
         | set(M29_1_AUTHORIZED_EXACT)
+        | set(K06_AUTHORIZED_EXACT)
         | {M27AR_MANIFEST_PATH, "src/novartis_pfs/governance/m27ar_artifacts.py"}
         | {
             "configs/m25r_2_temporal_integrity.json",
@@ -240,8 +249,8 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         x for x in new_candidates
         if not _is_authorized_new(x)
         or x.startswith("data/")
-        or x.startswith("notebooks/")
-        or (x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv)
+        or (x.startswith("notebooks/") and x != K06_AUTHORIZED_NOTEBOOK_PATH)
+        or (x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv and x != K06_AUTHORIZED_NOTEBOOK_PATH)
         or x == "submission.csv"
         or x.startswith("artifacts/")
     )
@@ -366,8 +375,8 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         "third_party_notebook_sha256": third_party_sha,
         "third_party_notebook_unchanged": bool(third_party_ok),
         "no_root_submission_csv": no_root_submission,
-        "no_new_notebook_untracked": not any(x.endswith(".ipynb") for x in new_candidates),
-        "no_new_raw_or_binary_assets_untracked": not any((x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv) for x in new_candidates),
+        "no_new_notebook_untracked": not any(x.endswith(".ipynb") and x != K06_AUTHORIZED_NOTEBOOK_PATH for x in new_candidates),
+        "no_new_raw_or_binary_assets_untracked": not any((x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv and x != K06_AUTHORIZED_NOTEBOOK_PATH) for x in new_candidates),
         "m25r2_deliverables_present_excluding_self_report": bool(new_deliverables_ok),
         "missing_m25r2_deliverables_excluding_self_report": missing_deliverables,
         "m26x_authorized_artifacts_status": m26x_result.get("status"),

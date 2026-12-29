@@ -214,9 +214,26 @@ def verify_release_inventory(repo_root: str | Path) -> dict[str, Any]:
     release_notebooks = sorted(p.relative_to(root).as_posix() for p in (root_dir / "releases").glob("*.ipynb"))
     historical_ok = root_notebooks == sorted(HISTORICAL_ROOT_NOTEBOOKS)
     research_ok = research_notebooks == sorted(RESEARCH_NOTEBOOKS)
-    releases_ok = sorted(release_notebooks) == sorted(listed_paths)
+    live_release_paths = set(listed_paths)
+    live_registry_path = root / "configs/notebook_release_registry.json"
+    live_registry_extra_paths: list[str] = []
+    if live_registry_path.is_file():
+        try:
+            live_payload = json.loads(live_registry_path.read_text(encoding="utf-8"))
+            for live_entry in live_payload.get("entries", []):
+                rel_live = str(live_entry.get("relative_path", ""))
+                if rel_live.startswith(RELEASE_NOTEBOOK_DIRECTORY + "/") and rel_live.endswith(".ipynb"):
+                    live_release_paths.add(rel_live)
+                    if rel_live not in listed_paths:
+                        live_registry_extra_paths.append(rel_live)
+        except Exception as exc:
+            issues.append(f"live release registry unreadable for future-release compatibility: {type(exc).__name__}")
+    releases_ok = (
+        listed_paths.issubset(set(release_notebooks))
+        and sorted(release_notebooks) == sorted(live_release_paths)
+    )
     duplicate_absent = not (root_dir / "k05_enhanced_three_family_ensemble.ipynb").exists()
-    unexpected = sorted(set(release_notebooks) - listed_paths)
+    unexpected = sorted(set(release_notebooks) - live_release_paths)
     if not historical_ok:
         issues.append("historical root notebook inventory unexpected")
     if not research_ok:
@@ -255,6 +272,7 @@ def verify_release_inventory(repo_root: str | Path) -> dict[str, Any]:
         "research_inventory_exact": bool(research_ok),
         "release_notebook_paths": release_notebooks,
         "release_directory_exact": bool(releases_ok),
+        "live_registry_future_release_notebook_paths": sorted(live_registry_extra_paths),
         "unexpected_release_notebooks": unexpected,
         "legacy_k05_root_duplicate_absent": bool(duplicate_absent),
         "legacy_k05_embedded_path_in_locked_config": LEGACY_K05_EMBEDDED_NOTEBOOK_PATH,

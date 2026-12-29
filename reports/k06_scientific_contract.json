@@ -1,0 +1,282 @@
+{
+  "accepted_research_evidence": {
+    "clean_and_transfer_bootstrap_intervals_include_zero": true,
+    "clean_delta_vs_reference": 0.001518318451,
+    "corrected_mean_schedule_delta": 0.001333350958,
+    "corrected_transfer_proxy_delta": 0.001303301337,
+    "corrected_transfer_proxy_mean": 0.649726871383,
+    "corrected_worst_frozen_delta": 0.001795464077,
+    "evidence_sources": [
+      "reports/m29_1_candidate_comparison.csv",
+      "reports/m29_1_decision.json",
+      "reports/m29_1_clean_parity.json",
+      "reports/m29_1_paired_comparisons.json",
+      "reports/M29_1_stress_inference_integrity_correction.md"
+    ],
+    "reference_candidate": "REF_K05_P3",
+    "reference_clean_primary": 0.6521840059161509,
+    "route_a": "PASS",
+    "route_b": "FAIL",
+    "route_c": "FAIL_INSUFFICIENT_TRANSFER_SUPPORT",
+    "selected_candidate": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+    "selected_clean_primary": 0.6537023243669238,
+    "statistical_superiority_or_trial_performance_claimed": false
+  },
+  "accepted_research_status": "M29_1_CORRECTED_MULTIPLE_CANDIDATES_IDENTIFIED",
+  "aggregate_only_no_patient_identifiers": true,
+  "authorized_difference_from_research": "Complete 1,146-patient labeled registry training population (instead of 974-patient development population) and consequent learned state/preprocessing/support/model/projection/ECDF differences only.",
+  "automatic_promotion": false,
+  "clean_and_transfer_bootstrap_intervals_include_zero": true,
+  "config_canonical_sha256": "175fa788fb9f69d425d06ddf70eeeaff48dc4eba8293850dfc790fb0108e0379",
+  "config_file_sha256": "056a715a5e0f69d9e9790d55ae3017fd58055dc9df94485912f94b8c05019f9b",
+  "date": "2026-12-29",
+  "feature_lineage_status": "PASS",
+  "forbidden_changes_absent": true,
+  "milestone": "K06",
+  "production_routing": false,
+  "reference_reconstruction_abs_diff": 0.0,
+  "reference_reconstruction_primary": 0.6537023243669238,
+  "reference_reconstruction_status": "PASS",
+  "release_identifier": "K06_TREATMENT_NEUTRAL_THREE_FAMILY_ENSEMBLE",
+  "route_a": "PASS",
+  "route_b": "FAIL",
+  "route_c": "FAIL_INSUFFICIENT_TRANSFER_SUPPORT",
+  "schema_version": "k06-scientific-contract-v1",
+  "scientific_contract": {
+    "component_order": [
+      "component_a_aft_neutral",
+      "component_b_xgbcox_burden_neutral",
+      "component_c_projected_pairwise_rank_neutral"
+    ],
+    "components": {
+      "component_a_aft_neutral": {
+        "family": "xgboost_aft",
+        "m23_component_id": "A0",
+        "model_kind": "xgboost_aft",
+        "model_params": {
+          "aft_loss_distribution": "normal",
+          "aft_loss_distribution_scale": 1.0,
+          "colsample_bytree": 0.8,
+          "device": "cpu",
+          "eta": 0.05,
+          "max_depth": 2,
+          "min_child_weight": 5.0,
+          "nthread": 2,
+          "num_boost_round": 100,
+          "reg_alpha": 0.0,
+          "reg_lambda": 1.0,
+          "seed": 0,
+          "subsample": 0.8,
+          "tree_method": "hist",
+          "verbosity": 0
+        },
+        "normalization": "training_reference_step_ecdf_midrank",
+        "raw_feature_count": 26
+      },
+      "component_b_xgbcox_burden_neutral": {
+        "family": "xgboost_cox",
+        "m23_component_id": "B2",
+        "model_kind": "xgboost_cox",
+        "model_params": {
+          "colsample_bytree": 0.8,
+          "device": "cpu",
+          "eta": 0.05,
+          "max_depth": 2,
+          "min_child_weight": 10.0,
+          "nthread": 2,
+          "num_boost_round": 100,
+          "reg_alpha": 0.0,
+          "reg_lambda": 10.0,
+          "seed": 0,
+          "subsample": 0.8,
+          "tree_method": "hist",
+          "verbosity": 0
+        },
+        "normalization": "training_reference_step_ecdf_midrank",
+        "raw_feature_count": 34
+      },
+      "component_c_projected_pairwise_rank_neutral": {
+        "family": "projected_pairwise_ranking",
+        "m23_component_id": "C7",
+        "model_kind": "projected_pairwise_ranking",
+        "model_params": {
+          "ftol": 1e-13,
+          "gtol": 1e-08,
+          "l2": 1.0,
+          "max_iter": 400,
+          "maxls": 50,
+          "objective": "uniform full comparable-pair softplus pairwise logistic ranking + 0.5*l2*||w||^2 on [X, X B]",
+          "pair_construction": "all exact oracle-comparable training pairs; deterministic row-major order",
+          "pair_weighting": "uniform; no sampling and no difficult-pair weighting",
+          "solver": "scipy.optimize.minimize L-BFGS-B jac=True ftol=1e-13 gtol=1e-8 maxls=50 initial weights zero"
+        },
+        "normalization": "none_raw_c7_risk_score_used_directly_in_N07",
+        "raw_feature_count": 141
+      }
+    },
+    "development_reference_contract": {
+      "component_and_prediction_tolerance_abs": 1e-10,
+      "development_censored": 459,
+      "development_events": 515,
+      "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+      "development_partition_size": 974,
+      "expected_t02_clean_primary": 0.6537023243669238,
+      "fold_metric_tolerance_abs": 1e-12,
+      "m3_config_path": "configs/m3_validation.json",
+      "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+      "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+      "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+      "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+      "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+      "oracle_artifacts_root": "artifacts/m29_1/m29_1-e83fc8a06bc5cab3",
+      "oracle_candidate_id": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+      "outer_folds": 15,
+      "primary_tolerance_abs": 1e-10,
+      "repeat_seeds": [
+        2027,
+        2028,
+        2029
+      ],
+      "sentinel_scenarios": [
+        "K01_S_ECOG_DROPOUT",
+        "S05d_longitudinal_absent",
+        "M12C_S_TOXICITY_ABSENT",
+        "S05e_prior_history_absent",
+        "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+        "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+        "T05_RARE_DETAIL_PRUNED",
+        "S03_input_ablation"
+      ]
+    },
+    "normalization": {
+      "clipping": false,
+      "component_a_normalization": "training_reference_step_ecdf_midrank",
+      "component_b_normalization": "training_reference_step_ecdf_midrank",
+      "component_c_normalization": "none_raw_c7_risk_score",
+      "component_weights": {
+        "component_a_aft_neutral": 0.3333333333333333,
+        "component_b_xgbcox_burden_neutral": 0.3333333333333333,
+        "component_c_projected_pairwise_rank_neutral": 0.3333333333333333
+      },
+      "equal_nominal_one_third_weights": true,
+      "formula": "prediction(x) = (F_A_training(a_raw(x)) + F_B_training(b_raw(x)) + c7_raw(x)) / 3",
+      "higher_is_higher_risk": true,
+      "method": "N07_raw_c_surrogate_equal_thirds",
+      "query_dependent_transformation": false,
+      "score_semantics": "ranking score, not probability; finite negative and >1 values permitted and preserved",
+      "second_normalization": false,
+      "step_ecdf_formula": "F(z) = (count(reference < z) + 0.5*count(reference == z)) / n_reference",
+      "validation_or_test_normalization": false
+    },
+    "preprocessing": {
+      "constant_tolerance": 1e-12,
+      "fit_scope": "training_population_only",
+      "min_encoded_support": 5,
+      "min_raw_support": 5,
+      "no_missing_indicator_for_longitudinal": true,
+      "no_validation_or_test_fitting": true,
+      "policy": "clinical_value_focused",
+      "scale": true,
+      "version": "m5-preprocessing-v1",
+      "winsorize_quantiles": null
+    },
+    "temporal_policy": {
+      "blank_or_invalid_required_longitudinal_timestamps_rejected": true,
+      "day_100_plus_longitudinal_rejected": true,
+      "day_99_included": true,
+      "exclude_all_p3_linked_response_reason": true,
+      "explicit_future_priormed_start_gt99_rejected_before_aggregation": true,
+      "explicit_future_priorrad_start_gt99_rejected_before_aggregation": true,
+      "explicit_future_priorsur_surgery_gt99_rejected_before_aggregation": true,
+      "fail_closed_before_feature_construction": true,
+      "historical_k03_k04_source_unmodified": true,
+      "m22_aggregate_counts_documented_window_status_preserved": true,
+      "mask_prior_endpoints_gt99_before_aggregation": true,
+      "masked_prior_end_dates_not_imputed": true,
+      "negative_historical_days_preserved": true,
+      "no_future_response_or_discontinuation_inference": true,
+      "p3_prior_med_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+      "policy_id": "k06_fail_closed_p3_temporal_v1",
+      "reject_explicit_future_prior_starts": true,
+      "stageinitday_gt99_rejected": true,
+      "unknown_prior_timing_accepted_semantics_retained": true
+    },
+    "training_population": {
+      "confirmation_partition_patients_included_in_training": 172,
+      "expected_raw_csv_count_unchanged": 19,
+      "fit_partition": "complete_1146_labeled_registry_training_population",
+      "hist_confirmation_not_independent": true,
+      "min_progressday_gt_days": 99.0,
+      "no_confirmation_rescoring_or_separate_metrics": true,
+      "no_hidden_test_files_used_for_training": true,
+      "no_in_sample_concordance_as_generalization": true,
+      "no_outer_fold_averaging": true,
+      "observed_events": 606,
+      "right_censored_observations": 540,
+      "study_type": "2",
+      "total_labeled_patients": 1146,
+      "training_data_integrity_sha256": {
+        "train.csv": "8fce58d206ac941ffbcfe4f69ad238b66d10d3f4fc79c36039fd457dbf98ef56",
+        "train/ECG.csv": "0193c52418ffa381ff161a1ee263689386eb038ccccdf65a2ce09852b1342772",
+        "train/ECOG.csv": "a20716377bd8ae813aaa6369cc09aa7032bf793400220699e6952c9a9106642e",
+        "train/PriorMED.csv": "425d19dcfef6ef94d63499460e4730479c611e77a4a20db5759b04f06b19022d",
+        "train/PriorRAD.csv": "3da4a3c61bcd38ab2fa4cebeef14728ac3642e27e0dcf5573a5abe53892a4746",
+        "train/PriorSUR.csv": "18cb2bd4e233d0ffe4e315cb0593536d5c65b86c5723374e50e9d20aea20e50b",
+        "train/QS1.csv": "789b95703a738f657231423540a9542b68e79a0b94b74db8663118aceeca083f",
+        "train/QS2.csv": "d2b7b70f413250ce87d7ea21839b1219839b3b7a0777ac28747634559c39a274",
+        "train/VS.csv": "6ac931bf1a38c4134df9349fee93f1d74fb75200600a3037aa03b05702924613"
+      },
+      "training_membership_sha256": "628c7186afa80412528c37b7df4a93dc798d3eb03702c76aaa044646fa1f750f",
+      "verify_training_file_hashes_at_fit": true
+    },
+    "treatment_neutrality": {
+      "all_baseline_therapy_source_columns": [
+        "THERAPY1",
+        "THERAPY2",
+        "THERAPY3",
+        "THERAPY4",
+        "THERAPY5"
+      ],
+      "categorical_family_T_removed": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ],
+      "derived_removed": [
+        "therapy_class_count"
+      ],
+      "direct_removed": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ],
+      "no_studytpe_predictor_or_routing": true,
+      "no_treatment_specific_missingness_interactions_or_projection_geometry": true,
+      "one_model_for_both_studies": true,
+      "p3_linked_excluded": [
+        "priormed_response_favorable",
+        "priormed_response_progression",
+        "priormed_response_stable",
+        "priormed_reason_progression_induced"
+      ],
+      "policy_id": "k06_t02_complete_baseline_therapy_neutrality_v1",
+      "preserved_historical_p3_features": [
+        "priormed_class_*",
+        "priormed_setting_*",
+        "priormed_valid_duration_*",
+        "priormed_days_since_*",
+        "priorrad_*",
+        "priorsurgery_*"
+      ],
+      "treatment_invariance_requires_exact_equality_training_and_inference": true
+    }
+  },
+  "scientific_definition_sha256": "fc5600f320807128cc8d0a45991a327315d431aee09283ef9165f5ec75a7b318",
+  "selected_research_candidate": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+  "statistical_superiority_or_trial_performance_claimed": false,
+  "study_dependent_weights_or_calibration": false,
+  "training_manifest_status": "COMPLETE",
+  "treatment_invariance_status": "PASS"
+}

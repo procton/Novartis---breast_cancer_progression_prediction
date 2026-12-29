@@ -71,6 +71,13 @@ from novartis_pfs.governance.m29_1_artifacts import (
     M29_1_AUTHORIZED_REPORT_PATHS,
     verify_m29_1_deliverables,
 )
+from novartis_pfs.governance.k06_artifacts import (
+    K06_AUTHORIZED_EXACT,
+    K06_AUTHORIZED_NEW_PREFIXES,
+    K06_AUTHORIZED_NOTEBOOK_PATH,
+    K06_AUTHORIZED_REPORT_PATHS,
+    verify_k06_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -92,14 +99,14 @@ def test_migration_ledger_exact_old_new_recovery_and_no_wildcards(tmp_path: Path
     assert payload["wildcard_acceptance"] is False
     assert payload["starting_checkpoint"] == MIGRATION_STARTING_CHECKPOINT
     entries = payload["entries"]
-    assert len(entries) == 22
+    assert len(entries) == 24
     verified = verify_migration_registry(ROOT)
     assert verified["status"] == "PASS" and verified["all_checks_passed"] is True
-    assert verified["entry_count"] == 22
+    assert verified["entry_count"] == 24
     assert verified["counts_by_category"] == {
         "AUTHORIZED_DOCUMENT_UPDATE": 3,
-        "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION": 14,
-        "AUTHORIZED_VERIFICATION_TEST_MIGRATION": 5,
+        "AUTHORIZED_VERIFICATION_SOURCE_MIGRATION": 15,
+        "AUTHORIZED_VERIFICATION_TEST_MIGRATION": 6,
     }
     seen: set[str] = set()
     for entry in entries:
@@ -199,6 +206,7 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
         "ADR-099": "HISTORICAL_MILESTONE",
         "ADR-100": "HISTORICAL_MILESTONE",
         "ADR-101": "HISTORICAL_MILESTONE",
+        "ADR-102": "HISTORICAL_MILESTONE",
     }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
@@ -279,6 +287,9 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     m29_1_check = verify_m29_1_deliverables(ROOT, require_complete=True)
     assert m29_1_check["status"] == "PASS" and m29_1_check["all_checks_passed"] is True
     assert m29_1_check["verified_report_count"] == len(M29_1_AUTHORIZED_REPORT_PATHS)
+    k06_check = verify_k06_deliverables(ROOT, require_complete=True)
+    assert k06_check["status"] == "PASS" and k06_check["all_checks_passed"] is True
+    assert k06_check["verified_report_count"] == len(K06_AUTHORIZED_REPORT_PATHS)
     baseline = MIGRATION_STARTING_CHECKPOINT
     diff = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--name-only", baseline, "--", "."],
@@ -307,6 +318,12 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "scripts/run_m29_campaign.py",
         "configs/m29_1_stress_integrity_correction.json",
         "scripts/run_m29_1_campaign.py",
+        "configs/k06_treatment_neutral_ensemble.json",
+        "scripts/run_k06_refit.py",
+        "scripts/generate_k06_notebook.py",
+        "scripts/verify_k06_parity.py",
+        "scripts/audit_k06_release.py",
+        K06_AUTHORIZED_NOTEBOOK_PATH,
     }
     allowed_prefixes = (
         "docs/governance/", "src/novartis_pfs/governance/", "tests/test_governance_",
@@ -317,6 +334,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "src/novartis_pfs/m28/", "tests/test_m28_", "reports/m28_", "reports/M28_",
         "src/novartis_pfs/m29/", "tests/test_m29_", "reports/m29_", "reports/M29_",
         "src/novartis_pfs/m29_1/", "tests/test_m29_1_", "reports/m29_1_", "reports/M29_1_",
+        "src/novartis_pfs/deployment/k06_", "tests/test_k06_", "reports/k06_", "reports/K06_",
     )
     unauthorized = []
     for rel in changed:
@@ -336,12 +354,16 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M29_AUTHORIZED_NEW_PREFIXES)
             or rel in M29_1_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M29_1_AUTHORIZED_NEW_PREFIXES)
+            or rel in K06_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in K06_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
     assert unauthorized == [], unauthorized
     # No changed raw data, notebooks, artifacts or existing scientific reports/configs.
     for rel in changed:
+        if rel == K06_AUTHORIZED_NOTEBOOK_PATH:
+            continue
         assert not rel.startswith(("data/", "notebooks/", "artifacts/", "kaggle_datasets/")), rel
     # Dedicated governance verification command passes end-to-end.
     proc = subprocess.run(
@@ -351,13 +373,16 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert proc.returncode == 0, proc.stderr[-1000:] + proc.stdout[-1000:]
     payload = json.loads(proc.stdout)
     assert payload["status"] == "PASS" and payload["all_checks_passed"] is True
-    assert payload["summary"]["migration_entries"] == 22
-    assert payload["summary"]["registered_notebooks"] == 12
+    assert payload["summary"]["migration_entries"] == 24
+    assert payload["summary"]["registered_notebooks"] == 13
     assert payload["summary"]["onboarding_questions_answered"] == 20
     assert payload["summary"]["m27b_deliverables_status"] == "PASS"
     assert payload["summary"]["m28_deliverables_status"] == "PASS"
     assert payload["summary"]["m29_deliverables_status"] == "PASS"
     assert payload["summary"]["m29_1_deliverables_status"] == "PASS"
+    assert payload["summary"]["k06_deliverables_status"] == "PASS"
+    assert payload["summary"]["k06_verified_report_count"] == len(K06_AUTHORIZED_REPORT_PATHS)
+    assert payload["summary"]["k06_registry_entry_verified"] is True
 
 
 def test_m27ar_artifact_registration_rejects_unknown_mutated_and_symlinked_paths(tmp_path: Path) -> None:

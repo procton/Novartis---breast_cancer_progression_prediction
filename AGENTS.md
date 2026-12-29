@@ -163,9 +163,11 @@ no runtime pip installation commands; import required third-party libraries dire
 without separate dependency diagnostics/version mismatch warnings. Current release layout:
 historical root notebooks (`notebooks/k01..k04.1a`) are frozen; research notebooks live in
 `notebooks/research/`; new release notebooks use `notebooks/releases/`. This release-directory
-policy was established in M25B.1 (ADR-090). K05 lives at
-`notebooks/releases/k05_enhanced_three_family_ensemble.ipynb` and is the current
-experimental calibration release, not a promoted deployment champion.
+policy was established in M25B.1 (ADR-090). K06 lives at
+`notebooks/releases/k06_treatment_neutral_ensemble.ipynb` and is the current experimental
+competitive release (accepted T02 architecture, not automatically promoted); K05 at
+`notebooks/releases/k05_enhanced_three_family_ensemble.ipynb` is preserved unchanged as an
+immutable historical experimental calibration release. K03/K04.1a remain immutable reference deployment solutions.
 
 ## 16. Historical artifact preservation
 Accepted historical scientific configs, reports, notebooks, raw CSVs, M3 artifacts,

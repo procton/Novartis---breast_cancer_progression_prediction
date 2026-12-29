@@ -41,6 +41,7 @@ from novartis_pfs.governance.m27b_artifacts import verify_m27b_deliverables  # n
 from novartis_pfs.governance.m28_artifacts import verify_m28_deliverables  # noqa: E402
 from novartis_pfs.governance.m29_artifacts import verify_m29_deliverables  # noqa: E402
 from novartis_pfs.governance.m29_1_artifacts import verify_m29_1_deliverables  # noqa: E402
+from novartis_pfs.governance.k06_artifacts import verify_k06_deliverables  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -59,6 +60,7 @@ def run_checks(repo_root: Path) -> dict:
     m28_deliverables = verify_m28_deliverables(repo_root, require_complete=True)
     m29_deliverables = verify_m29_deliverables(repo_root, require_complete=True)
     m29_1_deliverables = verify_m29_1_deliverables(repo_root, require_complete=True)
+    k06_deliverables = verify_k06_deliverables(repo_root, require_complete=True)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -81,6 +83,9 @@ def run_checks(repo_root: Path) -> dict:
         failures.append("migration")
     if registry.get("status") != "PASS" or not registry.get("k05_identity_verified"):
         failures.append("release_registry")
+    k06_registry_entry = registry.get("entries", {}).get("K06_TREATMENT_NEUTRAL_THREE_FAMILY_ENSEMBLE", {})
+    if not (k06_registry_entry.get("pass") is True and k06_registry_entry.get("category") == "CURRENT_CALIBRATION"):
+        failures.append("release_registry_k06")
     if inventory.get("status") != "PASS":
         failures.append("governance_inventory")
     if inventory["classification_counts"].get("AMBIGUOUS_REQUIRES_REVIEW", 0) > 0:
@@ -114,6 +119,10 @@ def run_checks(repo_root: Path) -> dict:
         failures.extend(m29_1_deliverables.get("failures", []))
         if not m29_1_deliverables.get("failures"):
             failures.append("m29_1_deliverables")
+    if k06_deliverables.get("status") != "PASS" or not k06_deliverables.get("all_checks_passed"):
+        failures.extend(k06_deliverables.get("failures", []))
+        if not k06_deliverables.get("failures"):
+            failures.append("k06_deliverables")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -176,6 +185,11 @@ def run_checks(repo_root: Path) -> dict:
             "m29_1_verified_count": m29_1_deliverables["verified_count"],
             "m29_1_registered_exact_count": m29_1_deliverables["registered_exact_count"],
             "m29_1_verified_report_count": m29_1_deliverables["verified_report_count"],
+            "k06_deliverables_status": k06_deliverables["status"],
+            "k06_verified_count": k06_deliverables["verified_count"],
+            "k06_registered_exact_count": k06_deliverables["registered_exact_count"],
+            "k06_verified_report_count": k06_deliverables["verified_report_count"],
+            "k06_registry_entry_verified": bool(k06_registry_entry.get("pass") is True),
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

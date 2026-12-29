@@ -90,7 +90,10 @@ def test_release_notebook_directory_and_inventory_exact() -> None:
         "m8b_gpu_foundation_screening.ipynb", "m8b_gpu_preflight.ipynb",
         "m8b_gpu_stage_c_validation.ipynb", "m8b_gpu_stage_d_robustness.ipynb",
     ]
-    assert sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "notebooks/releases").glob("*.ipynb")) == [K05_RELEASE_NOTEBOOK_PATH]
+    assert sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "notebooks/releases").glob("*.ipynb")) == [
+        K05_RELEASE_NOTEBOOK_PATH,
+        "notebooks/releases/k06_treatment_neutral_ensemble.ipynb",
+    ]
     verification = verify_release_inventory(REPO_ROOT)
     assert verification["status"] == "PASS" and verification["all_checks_passed"] is True
     assert verification["legacy_k05_root_duplicate_absent"] is True
@@ -98,6 +101,7 @@ def test_release_notebook_directory_and_inventory_exact() -> None:
     assert verification["research_inventory_exact"] is True
     assert verification["release_directory_exact"] is True
     assert verification["entries"]["K05_ENHANCED_THREE_FAMILY_V4_N07"]["pass"] is True
+    assert verification["live_registry_future_release_notebook_paths"] == ["notebooks/releases/k06_treatment_neutral_ensemble.ipynb"]
 
 
 def test_release_inventory_mutations_rejected_and_release_policy_documented() -> None:

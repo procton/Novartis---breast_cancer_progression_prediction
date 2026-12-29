@@ -113,8 +113,12 @@ guard); P2 conservative provenance masking of linked response/reason unless fini
 start <= end <= 99 (preferred policy for future release design when linked-field timing is
 inadequate); P3 complete linked exclusion alternative. P2 and P3 were conditional
 non-inferior on development only; no automatic deployment or retrospective K05 change is
-authorized. Residual ambiguity about official as-of semantics for blank dates and linked
-fields remains documented for Architect/Owner review.
+authorized. The separately Owner-authorized K06 T02 production release uses the accepted
+P3 complete linked-field exclusion on the complete 1,146-patient population and rejects
+explicit future starts and future linked ends, masks endpoints >99 before aggregation and
+excludes all four linked response/reason features; P1 remains the minimum mandatory future
+guard for other future release designs. Residual ambiguity about official as-of semantics
+for blank dates and linked fields remains documented for Architect/Owner review.
 
 ## 8. External data acquisition, licensing and confidential competition strategy
 
@@ -183,15 +187,19 @@ overrides are for local verification only. Internet access is prohibited on Kagg
 
 Notebook locations and categories are governed by `configs/notebook_release_registry.json`:
 historical submission notebooks K01–K04.1a under `notebooks/`, research notebooks under
-`notebooks/research/`, the current experimental calibration K05 at
+`notebooks/research/`, the current experimental competitive release K06 at
+`notebooks/releases/k06_treatment_neutral_ensemble.ipynb`, immutable historical
+experimental calibration K05 at
 `notebooks/releases/k05_enhanced_three_family_ensemble.ipynb`, and the untracked
 third-party reference at `other/day-99-a-second-opinion-beyond-0-73.ipynb` as reference
-only (never executed/adopted). K05 is the current experimental calibration, not an
-automatically promoted champion; K03/K04.1a remain immutable reference deployment
-solutions. The legacy `configs/release_notebook_inventory.json` is preserved as M25B.1
-historical evidence; the new registry is the live authoritative inventory and maintains
-compatibility with K05 exact identity (SHA-256
-`d73237c883c1233f4fb5fc80daaff5d958c4dac6c523a28c89cd9c87a5976a45`, 608,894 bytes).
+only (never executed/adopted). K06 is not automatically promoted or clinically validated;
+K05 is preserved as immutable historical experimental calibration; K03/K04.1a remain
+immutable reference deployment solutions. The legacy
+`configs/release_notebook_inventory.json` is preserved as M25B.1 historical evidence; the
+new registry is the live authoritative inventory and maintains compatibility with K05
+exact identity (SHA-256
+`d73237c883c1233f4fb5fc80daaff5d958c4dac6c523a28c89cd9c87a5976a45`, 608,894 bytes) and
+K06 exact identity. Owner manual Kaggle execution is required for all notebook submissions.
 Every tracked notebook must be registered with exact category, version, hash, size,
 configuration/provenance/authorization/runtime evidence where required; duplicates,
 missing files, unexpected/unknown notebooks, relocation, traversal, symlink bypass or
@@ -241,5 +249,7 @@ reference-based for detail and free of historical logs or obsolete operational c
 ## 15. Current state and next proposed work (informational)
 
 See the top block of `docs/STATUS.md` for accepted milestones, metrics, regression status
-and authorization boundaries. M26 — Time-Dependent Integrated Pairwise Survival Ranking is
-proposed only, unexecuted and requires separate Owner authorization after Architect review.
+and authorization boundaries. K06 — Treatment-Neutral T02 Full-Data Production Refit and
+Native Kaggle Experimental Submission is complete locally with status
+`K06_READY_FOR_MANUAL_KAGGLE_EXECUTION` pending Architect review and Owner manual Kaggle
+execution; no M30/K07, automatic promotion, routing or Kaggle submission is authorized.

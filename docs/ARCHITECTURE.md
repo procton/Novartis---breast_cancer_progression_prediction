@@ -14,8 +14,8 @@
 >
 > M12A/M12A.1/M12B/M12C, M19, K04.1/K04.1a and M25B.1 historical architecture entries remain
 > preserved below and in versioned reports; K03/K04.1a are immutable deployment references,
-> K05 is current experimental calibration, and `notebooks/releases/` is the governed release
-> directory (ADR-090).
+> K05 is immutable historical experimental calibration, K06 is the current experimental
+> competitive release, and `notebooks/releases/` is the governed release directory (ADR-090).
 
 ## Local-First, GPU-Enabled Development (mandatory)
 
@@ -335,3 +335,10 @@ M14A (`src/novartis_pfs/m14a/{config,mapping,runner}.py`, `scripts/run_m14a_exte
 - **Endpoint qualification:** E10 is Category A direct landmark survival candidate (plus Category B auxiliary PFS/OS): treatment-start TRTSDT origin, primary 20250530 cutoff, 590 randomized→531 Day-99 landmark→399 documented investigator-progression events (375 in 20240330 sensitivity cutoff), death without progression separate and never recoded. E11/E12 are Category C auxiliary representation/prognostic candidates due missing progression status/censoring ambiguity and absent recurrence/censoring times respectively.
 - **Harmonization:** `mapping.py` maps accepted `F_SHARED_TRANSFER_V2` (146 features, including COMPACT 30) plus 16 selected M12C representatives to E10/E11/E12 in a deterministic 486-row CSV; named metastatic sites/receptors/medications are never mapped to masked competition codes; no post-Day99/outcome-leakage predictors; source treatment/population/endpoint semantics are kept separate.
 - **Proposed M14B:** `reports/m14b_proposed_transfer_protocol.json` is prepared only (`PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED`) with E10 primary documented-progression transfer, shared reduced representation, matched registry-only controls, five proposed experiment options, frozen 974-patient M3 development/15 folds, confirmation 172 untouched, paired bootstrap B=2000 seed=3201 and predeclared gates. No M14B execution occurs.
+
+## K06 treatment-neutral T02 production release architecture (ADR-102)
+
+- **Release identity:** `K06_TREATMENT_NEUTRAL_THREE_FAMILY_ENSEMBLE` implements the exact accepted M29.1 `T02_COMPLETE_BASELINE_THERAPY_ABLATION` architecture on the complete 1,146-patient labeled registry population (606 events / 540 right-censored). One model is used for both study populations; no STUDYTYPE predictor, routing, study-dependent weights, study-specific calibration or hidden-test adaptation.
+- **Components:** A0 treatment-neutral XGBoost `survival:aft` on 26 neutral compact features (accepted fixed K03 parameters, 100 rounds, CPU `hist`); B2 treatment-neutral XGBoost `survival:cox` on 26 neutral compact + 8 documented M22 `B02_BURDEN` toxicity features (accepted fixed Cox parameters, 100 rounds, CPU `hist`); C7 treatment-neutral projected pairwise Ridge ranker on 141 P3 transfer features and 15 categorical fields (RareCategoricalEncoder support 20, training-only scales, pseudoinverse projection `B=pinv(X)Z`, projected design `[X,XB]`, uniform full comparable-pair softplus objective, `l2=1.0`, `max_iter=400`). N07 prediction = `(ECDF_A(a_raw)+ECDF_B(b_raw)+c7_raw)/3`, raw C7 unnormalized, no clipping or second normalization.
+- **Treatment neutrality/P3:** all THERAPY1-5, direct/derived `therapy_class_*`, categorical family T, treatment-specific missingness/interactions and treatment-dependent projection lineage removed; P3 PriorMED excludes all four linked response/reason features and rejects explicit future starts/linked future ends, masking endpoints >99; historical PriorMED/PriorRAD/PriorSUR and legitimate clinical covariates preserved. Mandatory controlled full-refit and inference perturbation invariance checks pass exactly.
+- **Implementation:** versioned `src/novartis_pfs/deployment/k06_{pipeline,source_export,notebook,local_worker,notebook_worker,parity,reference,release}.py`, locked `configs/k06_treatment_neutral_ensemble.json`, scripts `scripts/{run_k06_refit,generate_k06_notebook,verify_k06_parity,audit_k06_release}.py`, deterministic plain-Python notebook `notebooks/releases/k06_treatment_neutral_ensemble.ipynb`, aggregate evidence `reports/k06_*` / `reports/K06_treatment_neutral_release_readiness.md`. Owner manual Kaggle execution only; not automatically promoted or clinically validated.

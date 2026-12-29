@@ -114,14 +114,14 @@ def test_actual_release_registry_passes_all_strict_checks() -> None:
     assert payload["registry_version"] == "1"
     assert payload["policy"]["strict_exact_inventory"] is True
     assert payload["policy"]["wildcard_acceptance"] is False
-    assert len(payload["entries"]) == 12
+    assert len(payload["entries"]) == 13
     verification = verify_release_registry(REPO_ROOT)
     assert verification["status"] == "PASS" and verification["all_checks_passed"] is True
-    assert verification["registered_entry_count"] == 12
-    assert verification["tracked_notebook_count"] == 11
+    assert verification["registered_entry_count"] == 13
+    assert verification["tracked_notebook_count"] == 12
     assert verification["counts_by_category"] == {
         "HISTORICAL_SUBMISSION": 6,
-        "CURRENT_CALIBRATION": 1,
+        "CURRENT_CALIBRATION": 2,
         "RESEARCH": 4,
         "THIRD_PARTY_REFERENCE": 1,
     }
@@ -132,6 +132,11 @@ def test_actual_release_registry_passes_all_strict_checks() -> None:
     assert k05["notebook_sha256"] == "d73237c883c1233f4fb5fc80daaff5d958c4dac6c523a28c89cd9c87a5976a45"
     assert k05["size_bytes"] == 608894
     assert k05["category"] == "CURRENT_CALIBRATION" and k05["tracked"] is True
+    k06 = verification["entries"]["K06_TREATMENT_NEUTRAL_THREE_FAMILY_ENSEMBLE"]
+    assert k06["relative_path"] == "notebooks/releases/k06_treatment_neutral_ensemble.ipynb"
+    assert k06["category"] == "CURRENT_CALIBRATION" and k06["tracked"] is True
+    assert _sha(REPO_ROOT / "notebooks/releases/k06_treatment_neutral_ensemble.ipynb") == k06["notebook_sha256"]
+    assert k06["notebook_sha256"] != k05["notebook_sha256"]
     third = verification["entries"]["THIRD_PARTY_DAY99_REFERENCE_NOTEBOOK"]
     assert third["category"] == "THIRD_PARTY_REFERENCE"
     assert third["notebook_sha256"] == "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076"

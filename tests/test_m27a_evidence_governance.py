@@ -143,7 +143,7 @@ def test_m26x_and_historical_protected_evidence_remain_intact() -> None:
     release = verify_release_registry(ROOT)
     assert release["status"] == "PASS" and release["k05_identity_verified"] is True
     migration = verify_migration_registry(ROOT)
-    assert migration["status"] == "PASS" and migration["entry_count"] == 22
+    assert migration["status"] == "PASS" and migration["entry_count"] == 24
     protected = verify_protected_evidence(ROOT, include_new_deliverables=True)
     assert protected["status"] == "PASS" and protected["all_checks_passed"] is True
     assert protected["raw_csv_files_verified"] == 19
