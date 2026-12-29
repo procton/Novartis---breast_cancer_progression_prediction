@@ -1,0 +1,106 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "complete_removal_of_baseline_therapy_indicators_previously_evaluated": false,
+  "complete_removal_of_direct_and_derived_therapy_representations_previously_evaluated": false,
+  "conclusion": "No prior M1-M28 campaign evaluated complete baseline therapy removal, treatment-stratified Cox, within-treatment ranking, treatment-condition transfer diagnostics, or leave-one-treatment-regime-out validation under these frozen conditions.",
+  "config_file_sha256": "8a13de225847b15404646e2ed57b8949b25dd0c59ad4a65b4a66f5f5592145ef",
+  "date": "2026-12-29",
+  "experiment_fingerprint": "30a739968e8c56b935b7062911e7cb1108716a9e5aad84a72361bec3d4832b0b",
+  "historical_candidates": [
+    {
+      "identity": "clinical pseudo-domain weighting / adaptation",
+      "source": "M18",
+      "treatment_ablation": false,
+      "treatment_stratified": false
+    },
+    {
+      "identity": "pair-stratified ranking by initial stage",
+      "source": "M20",
+      "treatment_ablation": false,
+      "treatment_stratified": false
+    },
+    {
+      "identity": "categorical family T encoding and projected geometry",
+      "source": "M21/M21.1",
+      "treatment_ablation": false,
+      "treatment_stratified": false
+    },
+    {
+      "identity": "44-scenario robustness and robust objectives",
+      "source": "M24B",
+      "treatment_ablation": false,
+      "treatment_stratified": false
+    },
+    {
+      "identity": "compact 30-feature knowledge distillation",
+      "source": "M28",
+      "treatment_ablation": false,
+      "treatment_stratified": false
+    }
+  ],
+  "implementation_combined_sha256": "8267042ee526155a0ce1435071bc4ea55bf5f2498df8d5076cad8425aa7a0a34",
+  "implementation_version": "m29-treatment-conditional-survival-v1",
+  "leave_one_treatment_regime_out_previously_evaluated": false,
+  "milestone": "M29",
+  "novelty_classification": "NOVEL_TREATMENT_TRANSFER_HYPOTHESIS_WITH_ADJACENT_METHODS",
+  "outcomes_used": false,
+  "prior_work_overlap_audit": {
+    "M18_domain_adaptation": {
+      "classification": "CLINICAL_PSEUDO_DOMAIN_OVERLAP_ONLY",
+      "overlap_with_m29": "Uses clinical treatment-class pseudo-domains as descriptive evaluation strata/importance groups; no complete baseline treatment removal, treatment-stratified baseline hazards, within-treatment comparable-pair ranking, or leave-one-treatment-regime-out transfer.",
+      "what_it_is": "Clinical pseudo-domain weights, environment-balanced ranking and strategic adaptation; baseline therapy features are present covariates, not ablated or stratified."
+    },
+    "M20_initial_stage_stratified_ranking": {
+      "classification": "PAIR_STRATIFICATION_METHODOLOGY_ONLY",
+      "overlap_with_m29": "Stratifies comparable pairs by initial stage, not by baseline treatment regime; retains therapy indicators/count and treatment-dependent M21 geometry.",
+      "what_it_is": "Pair-stratified pairwise logistic ranking with global/short-observed/short-event-event/within-initial-stage-supported components."
+    },
+    "M21_categorical_geometry": {
+      "classification": "REPRESENTATION_COMPONENT_ONLY",
+      "overlap_with_m29": "Identifies categorical family T as treatment-dependent geometry; M29 T01 retains it and T02 removes it, which is a new ablation target.",
+      "what_it_is": "Categorical field encoding and tuple/representation geometry including family T from THERAPY1-4; no treatment-neutral ablation or treatment-stratified hazard/ranking model."
+    },
+    "M23_1_modality_transfer_assessment": {
+      "classification": "MOTIVATION_ONLY",
+      "overlap_with_m29": "Motivational modality assessment only; no candidate model or treatment ablation was evaluated.",
+      "what_it_is": "Modality transfer assessment noting baseline therapy indicators are shared clinical core with possible treatment-selection/case-mix shift."
+    },
+    "M24B_observation_process_robustness": {
+      "classification": "SHARED_ROBUSTNESS_FRAMEWORK_ONLY",
+      "overlap_with_m29": "Reuses the locked 44-scenario robustness/transfer-proxy framework; no treatment-block permutation, treatment-neutral ablation, stratified Efron Cox or within-regime ranking.",
+      "what_it_is": "44-scenario feature/observation-process stress evaluation and robust objectives including group DRO and consistency regularization."
+    },
+    "M27B_ECOG_correction": {
+      "classification": "REFERENCE_AND_CROSSFIT_CONTEXT_ONLY",
+      "overlap_with_m29": "Uses REF_K05_P3 and strict nested cross-fitting; does not alter or ablate baseline therapy features or define treatment regimes.",
+      "what_it_is": "Second-stage Cox correction adding a two-window ECOG change contrast to REF_K05_P3."
+    },
+    "M28_compact_knowledge_distillation": {
+      "classification": "ADJACENT_STUDENT_METHOD_NOT_OVERLAP",
+      "overlap_with_m29": "Compact student includes direct therapy indicators but does not remove or stratify them; M29 is a distinct treatment-transfer hypothesis.",
+      "what_it_is": "Compact 30-feature student distillation from cross-fitted REF_K05_P3 teacher scores; closed negative result."
+    }
+  },
+  "schema_version": "m29-novelty-audit-v1",
+  "search_scope": [
+    "docs/",
+    "reports/",
+    "configs/",
+    "src/novartis_pfs/"
+  ],
+  "search_terms": [
+    "complete removal of baseline therapy indicators",
+    "therapy ablation",
+    "treatment-stratified Cox",
+    "within-treatment ranking",
+    "treatment-neutral ensemble",
+    "treatment-condition transfer",
+    "leave-one-treatment-regime-out",
+    "therapy_class_count"
+  ],
+  "starting_checkpoint": "6956e0660b2f495fb458391b8ec719f096624bc4",
+  "treatment_condition_transfer_diagnostics_previously_evaluated": false,
+  "treatment_neutral_ensemble_learning_previously_evaluated": false,
+  "treatment_stratified_cox_previously_evaluated": false,
+  "within_treatment_comparable_pair_ranking_previously_evaluated": false
+}

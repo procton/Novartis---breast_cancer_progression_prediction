@@ -1,0 +1,1351 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "automatic_promotion": false,
+  "candidate_route_ab_eligible": [
+    "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+    "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+    "T03_TREATMENT_STRATIFIED_COX",
+    "T04_WITHIN_TREATMENT_RANKING",
+    "T05_TEACHER_NEUTRAL_ENSEMBLE",
+    "T06_NEUTRAL_CONDITIONAL_ENSEMBLE"
+  ],
+  "candidate_route_c_eligible": [
+    "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+    "T03_TREATMENT_STRATIFIED_COX",
+    "T04_WITHIN_TREATMENT_RANKING",
+    "T06_NEUTRAL_CONDITIONAL_ENSEMBLE"
+  ],
+  "config_file_sha256": "8a13de225847b15404646e2ed57b8949b25dd0c59ad4a65b4a66f5f5592145ef",
+  "control_diagnostic_only": [
+    "CTRL_UNSTRATIFIED_NEUTRAL_COX"
+  ],
+  "date": "2026-12-29",
+  "diagnostic_control_finding": {
+    "clean_primary": 0.6282020972316698,
+    "control_id": "CTRL_UNSTRATIFIED_NEUTRAL_COX",
+    "diagnostic_improvement_only_condition": false,
+    "materially_better_clean_by_0_001": false,
+    "materially_better_transfer_proxy_by_0_003": false,
+    "max_candidate_clean_primary": 0.6537173949343037,
+    "max_candidate_mean_transfer_proxy": 0.6537173949343037,
+    "mean_transfer_proxy_primary": 0.6282020972316698
+  },
+  "experiment_fingerprint": "30a739968e8c56b935b7062911e7cb1108716a9e5aad84a72361bec3d4832b0b",
+  "final_scientific_status": "M29_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
+  "implementation_combined_sha256": "8267042ee526155a0ce1435071bc4ea55bf5f2498df8d5076cad8425aa7a0a34",
+  "implementation_version": "m29-treatment-conditional-survival-v1",
+  "integrity_failures": [],
+  "integrity_ok": true,
+  "interpretation": "Exploratory competitive-priority criteria; intervals spanning zero disclosed but not automatically invalidating; no promotion or clinical/trial claim. Stop after M29 for Architect review and Owner decision.",
+  "matched_attribution_disclosure": {
+    "T03_TREATMENT_STRATIFIED_COX": {
+      "clean_delta": -0.0002855826365980585,
+      "comparator": "CTRL_UNSTRATIFIED_NEUTRAL_COX",
+      "disclosure": "Qualification does not establish treatment-transfer benefit if matched attribution remains negative.",
+      "positive_clean_delta": false,
+      "transfer_mean_delta": {
+        "aggregation": "mean_over_8_scenarios",
+        "bootstrap_ci_90_high": 0.001898437476341491,
+        "bootstrap_ci_90_low": -0.0025171180797740112,
+        "bootstrap_ci_95_high": 0.0023413790095047956,
+        "bootstrap_ci_95_low": -0.0030079460045228353,
+        "bootstrap_mean": -0.00028106546440036695,
+        "bootstrap_probability_positive_not_posterior": 0.42,
+        "bootstrap_sd": 0.0013539435247238122,
+        "candidate": "T03_TREATMENT_STRATIFIED_COX",
+        "comparator": "CTRL_UNSTRATIFIED_NEUTRAL_COX",
+        "comparison_type": "matched_incremental_mean_transfer_delta",
+        "invalid_or_skipped_replicates": 0,
+        "observed": -0.0002855826365980585,
+        "requested_replicates": 2000,
+        "scenario_set": [
+          "S05c_ecg_and_qol_absent",
+          "S05d_longitudinal_absent",
+          "S05e_prior_history_absent",
+          "M12C_S_TOXICITY_ABSENT",
+          "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+          "HO06_SPARSE_FOLLOWUP_COMBINATION",
+          "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+          "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+        ],
+        "valid_replicates": 2000
+      }
+    },
+    "T04_WITHIN_TREATMENT_RANKING": {
+      "clean_delta": -0.00572472904295851,
+      "comparator": "T02_C7_NEUTRAL_COMPONENT",
+      "disclosure": "Qualification does not establish treatment-transfer benefit if matched attribution remains negative.",
+      "positive_clean_delta": false,
+      "transfer_mean_delta": {
+        "aggregation": "mean_over_8_scenarios",
+        "bootstrap_ci_90_high": -0.0008186372116552768,
+        "bootstrap_ci_90_low": -0.011000186320128613,
+        "bootstrap_ci_95_high": 8.192514423831035e-05,
+        "bootstrap_ci_95_low": -0.011913321873177053,
+        "bootstrap_mean": -0.005839690977730694,
+        "bootstrap_probability_positive_not_posterior": 0.0275,
+        "bootstrap_sd": 0.0031153524334620506,
+        "candidate": "T04_WITHIN_TREATMENT_RANKING",
+        "comparator": "T02_C7_NEUTRAL_COMPONENT",
+        "comparison_type": "matched_incremental_mean_transfer_delta",
+        "invalid_or_skipped_replicates": 0,
+        "observed": -0.00572472904295851,
+        "requested_replicates": 2000,
+        "scenario_set": [
+          "S05c_ecg_and_qol_absent",
+          "S05d_longitudinal_absent",
+          "S05e_prior_history_absent",
+          "M12C_S_TOXICITY_ABSENT",
+          "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+          "HO06_SPARSE_FOLLOWUP_COMBINATION",
+          "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+          "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+        ],
+        "valid_replicates": 2000
+      }
+    },
+    "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": {
+      "clean_delta": -0.006784312502816303,
+      "comparator": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+      "disclosure": "Qualification does not establish treatment-transfer benefit if matched attribution remains negative.",
+      "positive_clean_delta": false,
+      "transfer_mean_delta": {
+        "aggregation": "mean_over_8_scenarios",
+        "bootstrap_ci_90_high": -0.0011970482332566543,
+        "bootstrap_ci_90_low": -0.01235868679980075,
+        "bootstrap_ci_95_high": -0.00018658465746773846,
+        "bootstrap_ci_95_low": -0.013326237680587582,
+        "bootstrap_mean": -0.006723479084638555,
+        "bootstrap_probability_positive_not_posterior": 0.022,
+        "bootstrap_sd": 0.003344479372021357,
+        "candidate": "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+        "comparator": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+        "comparison_type": "matched_incremental_mean_transfer_delta",
+        "invalid_or_skipped_replicates": 0,
+        "observed": -0.006784312502816303,
+        "requested_replicates": 2000,
+        "scenario_set": [
+          "S05c_ecg_and_qol_absent",
+          "S05d_longitudinal_absent",
+          "S05e_prior_history_absent",
+          "M12C_S_TOXICITY_ABSENT",
+          "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+          "HO06_SPARSE_FOLLOWUP_COMBINATION",
+          "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+          "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+        ],
+        "valid_replicates": 2000
+      }
+    }
+  },
+  "milestone": "M29",
+  "no_k06_notebook_or_submission": true,
+  "production_routing_implemented": false,
+  "qualified_candidates_any_route": [
+    "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+    "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+    "T05_TEACHER_NEUTRAL_ENSEMBLE"
+  ],
+  "route_a_qualified_ranked_by_clean_primary": [
+    "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+    "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+    "T05_TEACHER_NEUTRAL_ENSEMBLE"
+  ],
+  "route_b_qualified_ranked_by_clean_primary": [
+    "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+    "T02_COMPLETE_BASELINE_THERAPY_ABLATION"
+  ],
+  "route_c_qualified_ranked_by_loro_macro": [],
+  "route_results": {
+    "T01_DIRECT_BASELINE_THERAPY_ABLATION": {
+      "any_route_passed": true,
+      "clean_delta_vs_ref": 0.0015333890181528087,
+      "clean_primary": 0.6537173949343037,
+      "mean_transfer_proxy_delta_vs_ref": 0.0052938248882331285,
+      "route_a": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.03471848304658562,
+        "clean_delta_vs_ref": 0.0015333890181528087,
+        "clean_primary": 0.6537173949343037,
+        "conditions": {
+          "clean_delta_vs_ref_min": {
+            "observed": 0.0015333890181528087,
+            "passed": true,
+            "threshold": 0.001
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": 0.0030828767377088268,
+            "passed": true,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": 0.0052938248882331285,
+            "passed": true,
+            "threshold": -0.001
+          },
+          "positive_clean_repeat_deltas_min": {
+            "observed": 3,
+            "passed": true,
+            "threshold": 2
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.008322856399387124,
+            "passed": true,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": null,
+        "leave_one_regime_out_macro_primary": null,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 0,
+        "mean_schedule_delta_vs_ref": 0.0030828767377088268,
+        "mean_transfer_proxy_delta_vs_ref": 0.0052938248882331285,
+        "passed": true,
+        "positive_transfer_proxy_scenario_count": 8,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": 0.0019760700217441585,
+          "2028": 0.001524419143461353,
+          "2029": 0.0010996778892528036
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.006357425306468628,
+          "2028": 0.005811770692967372,
+          "2029": 0.003712278665263427
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": 0.0008138946901845578,
+          "2028": -0.002209394937210285,
+          "2029": 0.0008742321850612189
+        },
+        "route": "A",
+        "within_treatment_delta_vs_ref": -0.00017375602065483609,
+        "within_treatment_primary": 0.6427580537448816,
+        "worst_frozen_delta_vs_ref": 0.008322856399387124
+      },
+      "route_a_passed": true,
+      "route_b": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.03471848304658562,
+        "clean_delta_vs_ref": 0.0015333890181528087,
+        "clean_primary": 0.6537173949343037,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.03471848304658562,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": 0.0015333890181528087,
+            "passed": true,
+            "threshold": -0.003
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": 0.0030828767377088268,
+            "passed": true,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": 0.0052938248882331285,
+            "passed": true,
+            "threshold": 0.003
+          },
+          "positive_mean_transfer_proxy_repeat_deltas_min": {
+            "observed": 3,
+            "passed": true,
+            "threshold": 2
+          },
+          "positive_transfer_proxy_scenario_delta_count_min": {
+            "observed": 8,
+            "passed": true,
+            "threshold": 5
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.008322856399387124,
+            "passed": true,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": null,
+        "leave_one_regime_out_macro_primary": null,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 0,
+        "mean_schedule_delta_vs_ref": 0.0030828767377088268,
+        "mean_transfer_proxy_delta_vs_ref": 0.0052938248882331285,
+        "passed": true,
+        "positive_transfer_proxy_scenario_count": 8,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": 0.0019760700217441585,
+          "2028": 0.001524419143461353,
+          "2029": 0.0010996778892528036
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.006357425306468628,
+          "2028": 0.005811770692967372,
+          "2029": 0.003712278665263427
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": 0.0008138946901845578,
+          "2028": -0.002209394937210285,
+          "2029": 0.0008742321850612189
+        },
+        "route": "B",
+        "within_treatment_delta_vs_ref": -0.00017375602065483609,
+        "within_treatment_primary": 0.6427580537448816,
+        "worst_frozen_delta_vs_ref": 0.008322856399387124
+      },
+      "route_b_passed": true,
+      "route_c_passed": false
+    },
+    "T02_COMPLETE_BASELINE_THERAPY_ABLATION": {
+      "any_route_passed": true,
+      "clean_delta_vs_ref": 0.001518318450772882,
+      "clean_primary": 0.6537023243669238,
+      "mean_transfer_proxy_delta_vs_ref": 0.005278754320853202,
+      "route_a": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.03256812167824429,
+        "clean_delta_vs_ref": 0.001518318450772882,
+        "clean_primary": 0.6537023243669238,
+        "conditions": {
+          "clean_delta_vs_ref_min": {
+            "observed": 0.001518318450772882,
+            "passed": true,
+            "threshold": 0.001
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": 0.0030678061703289,
+            "passed": true,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": 0.005278754320853202,
+            "passed": true,
+            "threshold": -0.001
+          },
+          "positive_clean_repeat_deltas_min": {
+            "observed": 3,
+            "passed": true,
+            "threshold": 2
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.008307785832007197,
+            "passed": true,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.0038817920964084873,
+        "leave_one_regime_out_macro_primary": 0.6629585790584626,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 2,
+        "mean_schedule_delta_vs_ref": 0.0030678061703289,
+        "mean_transfer_proxy_delta_vs_ref": 0.005278754320853202,
+        "passed": true,
+        "positive_transfer_proxy_scenario_count": 8,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": 0.0014656588644542667,
+          "2028": 0.0017525078303181063,
+          "2029": 0.0013367886575461618
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.005847014149178736,
+          "2028": 0.006039859379824125,
+          "2029": 0.003949389433556785
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": 0.0007623582716096422,
+          "2028": -0.0022888525681926675,
+          "2029": 0.0003554464351821496
+        },
+        "route": "A",
+        "within_treatment_delta_vs_ref": -0.0003903492871335512,
+        "within_treatment_primary": 0.6425414604784029,
+        "worst_frozen_delta_vs_ref": 0.008307785832007197
+      },
+      "route_a_passed": true,
+      "route_b": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.03256812167824429,
+        "clean_delta_vs_ref": 0.001518318450772882,
+        "clean_primary": 0.6537023243669238,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.03256812167824429,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": 0.001518318450772882,
+            "passed": true,
+            "threshold": -0.003
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": 0.0030678061703289,
+            "passed": true,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": 0.005278754320853202,
+            "passed": true,
+            "threshold": 0.003
+          },
+          "positive_mean_transfer_proxy_repeat_deltas_min": {
+            "observed": 3,
+            "passed": true,
+            "threshold": 2
+          },
+          "positive_transfer_proxy_scenario_delta_count_min": {
+            "observed": 8,
+            "passed": true,
+            "threshold": 5
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.008307785832007197,
+            "passed": true,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.0038817920964084873,
+        "leave_one_regime_out_macro_primary": 0.6629585790584626,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 2,
+        "mean_schedule_delta_vs_ref": 0.0030678061703289,
+        "mean_transfer_proxy_delta_vs_ref": 0.005278754320853202,
+        "passed": true,
+        "positive_transfer_proxy_scenario_count": 8,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": 0.0014656588644542667,
+          "2028": 0.0017525078303181063,
+          "2029": 0.0013367886575461618
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.005847014149178736,
+          "2028": 0.006039859379824125,
+          "2029": 0.003949389433556785
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": 0.0007623582716096422,
+          "2028": -0.0022888525681926675,
+          "2029": 0.0003554464351821496
+        },
+        "route": "B",
+        "within_treatment_delta_vs_ref": -0.0003903492871335512,
+        "within_treatment_primary": 0.6425414604784029,
+        "worst_frozen_delta_vs_ref": 0.008307785832007197
+      },
+      "route_b_passed": true,
+      "route_c": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.03256812167824429,
+        "clean_delta_vs_ref": 0.001518318450772882,
+        "clean_primary": 0.6537023243669238,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.03256812167824429,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": 0.001518318450772882,
+            "passed": true,
+            "threshold": -0.005
+          },
+          "exact_treatment_only_inference_invariance": {
+            "observed": true,
+            "passed": true
+          },
+          "leave_one_regime_out_macro_delta_vs_ref_min": {
+            "observed": 0.0038817920964084873,
+            "passed": false,
+            "threshold": 0.005
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": 0.005278754320853202,
+            "passed": true,
+            "threshold": -0.002
+          },
+          "min_adequately_evaluated_target_regimes_across_all_three_repeats": {
+            "observed": 1,
+            "passed": false,
+            "threshold": 2
+          },
+          "positive_leave_one_regime_out_repeat_deltas_min": {
+            "observed": 2,
+            "passed": true,
+            "threshold": 2
+          },
+          "positive_within_treatment_repeat_deltas_min": {
+            "observed": 2,
+            "passed": true,
+            "threshold": 2
+          },
+          "within_treatment_delta_vs_ref_min": {
+            "observed": -0.0003903492871335512,
+            "passed": false,
+            "threshold": 0.002
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.008307785832007197,
+            "passed": true,
+            "threshold": -0.005
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.0038817920964084873,
+        "leave_one_regime_out_macro_primary": 0.6629585790584626,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 2,
+        "mean_schedule_delta_vs_ref": 0.0030678061703289,
+        "mean_transfer_proxy_delta_vs_ref": 0.005278754320853202,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 8,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": 0.0014656588644542667,
+          "2028": 0.0017525078303181063,
+          "2029": 0.0013367886575461618
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.005847014149178736,
+          "2028": 0.006039859379824125,
+          "2029": 0.003949389433556785
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": 0.0007623582716096422,
+          "2028": -0.0022888525681926675,
+          "2029": 0.0003554464351821496
+        },
+        "route": "C",
+        "within_treatment_delta_vs_ref": -0.0003903492871335512,
+        "within_treatment_primary": 0.6425414604784029,
+        "worst_frozen_delta_vs_ref": 0.008307785832007197
+      },
+      "route_c_passed": false
+    },
+    "T03_TREATMENT_STRATIFIED_COX": {
+      "any_route_passed": false,
+      "clean_delta_vs_ref": -0.024267491321079193,
+      "clean_primary": 0.6279165145950717,
+      "mean_transfer_proxy_delta_vs_ref": -0.020507055450998873,
+      "route_a": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T03_TREATMENT_STRATIFIED_COX",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.16656317077026347,
+        "clean_delta_vs_ref": -0.024267491321079193,
+        "clean_primary": 0.6279165145950717,
+        "conditions": {
+          "clean_delta_vs_ref_min": {
+            "observed": -0.024267491321079193,
+            "passed": false,
+            "threshold": 0.001
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": -0.022718003601523176,
+            "passed": false,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.020507055450998873,
+            "passed": false,
+            "threshold": -0.001
+          },
+          "positive_clean_repeat_deltas_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 2
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": -0.017478023939844878,
+            "passed": false,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": -0.0024672264586302894,
+        "leave_one_regime_out_macro_primary": 0.6566095605034238,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 1,
+        "mean_schedule_delta_vs_ref": -0.022718003601523176,
+        "mean_transfer_proxy_delta_vs_ref": -0.020507055450998873,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 0,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.024606264385181986,
+          "2028": -0.026686327192181114,
+          "2029": -0.0215098823858747
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": -0.020224909100457517,
+          "2028": -0.022398975642675095,
+          "2029": -0.018897281609864078
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.02562056286023806,
+          "2028": -0.029244401478128457,
+          "2029": -0.020463831867125748
+        },
+        "route": "A",
+        "within_treatment_delta_vs_ref": -0.02510959873516405,
+        "within_treatment_primary": 0.6178222110303724,
+        "worst_frozen_delta_vs_ref": -0.017478023939844878
+      },
+      "route_a_passed": false,
+      "route_b": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T03_TREATMENT_STRATIFIED_COX",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.16656317077026347,
+        "clean_delta_vs_ref": -0.024267491321079193,
+        "clean_primary": 0.6279165145950717,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.16656317077026347,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": -0.024267491321079193,
+            "passed": false,
+            "threshold": -0.003
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": -0.022718003601523176,
+            "passed": false,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.020507055450998873,
+            "passed": false,
+            "threshold": 0.003
+          },
+          "positive_mean_transfer_proxy_repeat_deltas_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 2
+          },
+          "positive_transfer_proxy_scenario_delta_count_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 5
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": -0.017478023939844878,
+            "passed": false,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": -0.0024672264586302894,
+        "leave_one_regime_out_macro_primary": 0.6566095605034238,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 1,
+        "mean_schedule_delta_vs_ref": -0.022718003601523176,
+        "mean_transfer_proxy_delta_vs_ref": -0.020507055450998873,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 0,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.024606264385181986,
+          "2028": -0.026686327192181114,
+          "2029": -0.0215098823858747
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": -0.020224909100457517,
+          "2028": -0.022398975642675095,
+          "2029": -0.018897281609864078
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.02562056286023806,
+          "2028": -0.029244401478128457,
+          "2029": -0.020463831867125748
+        },
+        "route": "B",
+        "within_treatment_delta_vs_ref": -0.02510959873516405,
+        "within_treatment_primary": 0.6178222110303724,
+        "worst_frozen_delta_vs_ref": -0.017478023939844878
+      },
+      "route_b_passed": false,
+      "route_c": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T03_TREATMENT_STRATIFIED_COX",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.16656317077026347,
+        "clean_delta_vs_ref": -0.024267491321079193,
+        "clean_primary": 0.6279165145950717,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.16656317077026347,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": -0.024267491321079193,
+            "passed": false,
+            "threshold": -0.005
+          },
+          "exact_treatment_only_inference_invariance": {
+            "observed": true,
+            "passed": true
+          },
+          "leave_one_regime_out_macro_delta_vs_ref_min": {
+            "observed": -0.0024672264586302894,
+            "passed": false,
+            "threshold": 0.005
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.020507055450998873,
+            "passed": false,
+            "threshold": -0.002
+          },
+          "min_adequately_evaluated_target_regimes_across_all_three_repeats": {
+            "observed": 1,
+            "passed": false,
+            "threshold": 2
+          },
+          "positive_leave_one_regime_out_repeat_deltas_min": {
+            "observed": 1,
+            "passed": false,
+            "threshold": 2
+          },
+          "positive_within_treatment_repeat_deltas_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 2
+          },
+          "within_treatment_delta_vs_ref_min": {
+            "observed": -0.02510959873516405,
+            "passed": false,
+            "threshold": 0.002
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": -0.017478023939844878,
+            "passed": false,
+            "threshold": -0.005
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": -0.0024672264586302894,
+        "leave_one_regime_out_macro_primary": 0.6566095605034238,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 1,
+        "mean_schedule_delta_vs_ref": -0.022718003601523176,
+        "mean_transfer_proxy_delta_vs_ref": -0.020507055450998873,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 0,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.024606264385181986,
+          "2028": -0.026686327192181114,
+          "2029": -0.0215098823858747
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": -0.020224909100457517,
+          "2028": -0.022398975642675095,
+          "2029": -0.018897281609864078
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.02562056286023806,
+          "2028": -0.029244401478128457,
+          "2029": -0.020463831867125748
+        },
+        "route": "C",
+        "within_treatment_delta_vs_ref": -0.02510959873516405,
+        "within_treatment_primary": 0.6178222110303724,
+        "worst_frozen_delta_vs_ref": -0.017478023939844878
+      },
+      "route_c_passed": false
+    },
+    "T04_WITHIN_TREATMENT_RANKING": {
+      "any_route_passed": false,
+      "clean_delta_vs_ref": -0.018648343074382012,
+      "clean_primary": 0.6335356628417689,
+      "mean_transfer_proxy_delta_vs_ref": -0.014887907204301692,
+      "route_a": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T04_WITHIN_TREATMENT_RANKING",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.14712201028543292,
+        "clean_delta_vs_ref": -0.018648343074382012,
+        "clean_primary": 0.6335356628417689,
+        "conditions": {
+          "clean_delta_vs_ref_min": {
+            "observed": -0.018648343074382012,
+            "passed": false,
+            "threshold": 0.001
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": -0.017098855354825995,
+            "passed": false,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.014887907204301692,
+            "passed": false,
+            "threshold": -0.001
+          },
+          "positive_clean_repeat_deltas_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 2
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": -0.011858875693147697,
+            "passed": false,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.0185871152865541,
+        "leave_one_regime_out_macro_primary": 0.6776639022486082,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 2,
+        "mean_schedule_delta_vs_ref": -0.017098855354825995,
+        "mean_transfer_proxy_delta_vs_ref": -0.014887907204301692,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 0,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.011777440816991502,
+          "2028": -0.020072185956585997,
+          "2029": -0.02409540244956876
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": -0.007396085532267033,
+          "2028": -0.01578483440707998,
+          "2029": -0.021482801673558136
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.019811874467991597,
+          "2028": -0.028279247374409455,
+          "2029": -0.031157804606232076
+        },
+        "route": "A",
+        "within_treatment_delta_vs_ref": -0.026416308816211043,
+        "within_treatment_primary": 0.6165155009493254,
+        "worst_frozen_delta_vs_ref": -0.011858875693147697
+      },
+      "route_a_passed": false,
+      "route_b": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T04_WITHIN_TREATMENT_RANKING",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.14712201028543292,
+        "clean_delta_vs_ref": -0.018648343074382012,
+        "clean_primary": 0.6335356628417689,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.14712201028543292,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": -0.018648343074382012,
+            "passed": false,
+            "threshold": -0.003
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": -0.017098855354825995,
+            "passed": false,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.014887907204301692,
+            "passed": false,
+            "threshold": 0.003
+          },
+          "positive_mean_transfer_proxy_repeat_deltas_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 2
+          },
+          "positive_transfer_proxy_scenario_delta_count_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 5
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": -0.011858875693147697,
+            "passed": false,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.0185871152865541,
+        "leave_one_regime_out_macro_primary": 0.6776639022486082,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 2,
+        "mean_schedule_delta_vs_ref": -0.017098855354825995,
+        "mean_transfer_proxy_delta_vs_ref": -0.014887907204301692,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 0,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.011777440816991502,
+          "2028": -0.020072185956585997,
+          "2029": -0.02409540244956876
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": -0.007396085532267033,
+          "2028": -0.01578483440707998,
+          "2029": -0.021482801673558136
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.019811874467991597,
+          "2028": -0.028279247374409455,
+          "2029": -0.031157804606232076
+        },
+        "route": "B",
+        "within_treatment_delta_vs_ref": -0.026416308816211043,
+        "within_treatment_primary": 0.6165155009493254,
+        "worst_frozen_delta_vs_ref": -0.011858875693147697
+      },
+      "route_b_passed": false,
+      "route_c": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T04_WITHIN_TREATMENT_RANKING",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.14712201028543292,
+        "clean_delta_vs_ref": -0.018648343074382012,
+        "clean_primary": 0.6335356628417689,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.14712201028543292,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": -0.018648343074382012,
+            "passed": false,
+            "threshold": -0.005
+          },
+          "exact_treatment_only_inference_invariance": {
+            "observed": true,
+            "passed": true
+          },
+          "leave_one_regime_out_macro_delta_vs_ref_min": {
+            "observed": 0.0185871152865541,
+            "passed": true,
+            "threshold": 0.005
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.014887907204301692,
+            "passed": false,
+            "threshold": -0.002
+          },
+          "min_adequately_evaluated_target_regimes_across_all_three_repeats": {
+            "observed": 1,
+            "passed": false,
+            "threshold": 2
+          },
+          "positive_leave_one_regime_out_repeat_deltas_min": {
+            "observed": 2,
+            "passed": true,
+            "threshold": 2
+          },
+          "positive_within_treatment_repeat_deltas_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 2
+          },
+          "within_treatment_delta_vs_ref_min": {
+            "observed": -0.026416308816211043,
+            "passed": false,
+            "threshold": 0.002
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": -0.011858875693147697,
+            "passed": false,
+            "threshold": -0.005
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.0185871152865541,
+        "leave_one_regime_out_macro_primary": 0.6776639022486082,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 2,
+        "mean_schedule_delta_vs_ref": -0.017098855354825995,
+        "mean_transfer_proxy_delta_vs_ref": -0.014887907204301692,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 0,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.011777440816991502,
+          "2028": -0.020072185956585997,
+          "2029": -0.02409540244956876
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": -0.007396085532267033,
+          "2028": -0.01578483440707998,
+          "2029": -0.021482801673558136
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.019811874467991597,
+          "2028": -0.028279247374409455,
+          "2029": -0.031157804606232076
+        },
+        "route": "C",
+        "within_treatment_delta_vs_ref": -0.026416308816211043,
+        "within_treatment_primary": 0.6165155009493254,
+        "worst_frozen_delta_vs_ref": -0.011858875693147697
+      },
+      "route_c_passed": false
+    },
+    "T05_TEACHER_NEUTRAL_ENSEMBLE": {
+      "any_route_passed": true,
+      "clean_delta_vs_ref": 0.0011185829759230437,
+      "clean_primary": 0.6533025888920739,
+      "mean_transfer_proxy_delta_vs_ref": 0.004024631672881279,
+      "route_a": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T05_TEACHER_NEUTRAL_ENSEMBLE",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.016765070711657233,
+        "clean_delta_vs_ref": 0.0011185829759230437,
+        "clean_primary": 0.6533025888920739,
+        "conditions": {
+          "clean_delta_vs_ref_min": {
+            "observed": 0.0011185829759230437,
+            "passed": true,
+            "threshold": 0.001
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": 0.0023875862171907386,
+            "passed": true,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": 0.004024631672881279,
+            "passed": true,
+            "threshold": -0.001
+          },
+          "positive_clean_repeat_deltas_min": {
+            "observed": 3,
+            "passed": true,
+            "threshold": 2
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.005962607841519585,
+            "passed": true,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": null,
+        "leave_one_regime_out_macro_primary": null,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 0,
+        "mean_schedule_delta_vs_ref": 0.0023875862171907386,
+        "mean_transfer_proxy_delta_vs_ref": 0.004024631672881279,
+        "passed": true,
+        "positive_transfer_proxy_scenario_count": 8,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": 0.0007022273744516916,
+          "2028": 0.0009663837887485816,
+          "2029": 0.0016871377645686358
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.004207509735312906,
+          "2028": 0.0043179375393041786,
+          "2029": 0.003548447744026767
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": 0.00044016307837968505,
+          "2028": -0.001278901369283325,
+          "2029": 0.0009722751594708479
+        },
+        "route": "A",
+        "within_treatment_delta_vs_ref": 4.4512289522513626e-05,
+        "within_treatment_primary": 0.642976322055059,
+        "worst_frozen_delta_vs_ref": 0.005962607841519585
+      },
+      "route_a_passed": true,
+      "route_b": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T05_TEACHER_NEUTRAL_ENSEMBLE",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.016765070711657233,
+        "clean_delta_vs_ref": 0.0011185829759230437,
+        "clean_primary": 0.6533025888920739,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.016765070711657233,
+            "passed": false,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": 0.0011185829759230437,
+            "passed": true,
+            "threshold": -0.003
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": 0.0023875862171907386,
+            "passed": true,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": 0.004024631672881279,
+            "passed": true,
+            "threshold": 0.003
+          },
+          "positive_mean_transfer_proxy_repeat_deltas_min": {
+            "observed": 3,
+            "passed": true,
+            "threshold": 2
+          },
+          "positive_transfer_proxy_scenario_delta_count_min": {
+            "observed": 8,
+            "passed": true,
+            "threshold": 5
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.005962607841519585,
+            "passed": true,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": null,
+        "leave_one_regime_out_macro_primary": null,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 0,
+        "mean_schedule_delta_vs_ref": 0.0023875862171907386,
+        "mean_transfer_proxy_delta_vs_ref": 0.004024631672881279,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 8,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": 0.0007022273744516916,
+          "2028": 0.0009663837887485816,
+          "2029": 0.0016871377645686358
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.004207509735312906,
+          "2028": 0.0043179375393041786,
+          "2029": 0.003548447744026767
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": 0.00044016307837968505,
+          "2028": -0.001278901369283325,
+          "2029": 0.0009722751594708479
+        },
+        "route": "B",
+        "within_treatment_delta_vs_ref": 4.4512289522513626e-05,
+        "within_treatment_primary": 0.642976322055059,
+        "worst_frozen_delta_vs_ref": 0.005962607841519585
+      },
+      "route_b_passed": false,
+      "route_c_passed": false
+    },
+    "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": {
+      "any_route_passed": false,
+      "clean_delta_vs_ref": -0.005265994052043421,
+      "clean_primary": 0.6469180118641075,
+      "mean_transfer_proxy_delta_vs_ref": -0.0015055581819631014,
+      "route_a": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.07851564273067703,
+        "clean_delta_vs_ref": -0.005265994052043421,
+        "clean_primary": 0.6469180118641075,
+        "conditions": {
+          "clean_delta_vs_ref_min": {
+            "observed": -0.005265994052043421,
+            "passed": false,
+            "threshold": 0.001
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": -0.003716506332487403,
+            "passed": false,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.0015055581819631014,
+            "passed": false,
+            "threshold": -0.001
+          },
+          "positive_clean_repeat_deltas_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 2
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.0015234733291908942,
+            "passed": true,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.020850386760021378,
+        "leave_one_regime_out_macro_primary": 0.6799271737220755,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 3,
+        "mean_schedule_delta_vs_ref": -0.003716506332487403,
+        "mean_transfer_proxy_delta_vs_ref": -0.0015055581819631014,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 2,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.0018456753129377779,
+          "2028": -0.005292129927922495,
+          "2029": -0.008660176915270323
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.002535679971786692,
+          "2028": -0.0010047783784164765,
+          "2029": -0.0060475761392597
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.006927262301598569,
+          "2028": -0.012535495101316907,
+          "2029": -0.013469427518829402
+        },
+        "route": "A",
+        "within_treatment_delta_vs_ref": -0.010977394973914922,
+        "within_treatment_primary": 0.6319544147916215,
+        "worst_frozen_delta_vs_ref": 0.0015234733291908942
+      },
+      "route_a_passed": false,
+      "route_b": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.07851564273067703,
+        "clean_delta_vs_ref": -0.005265994052043421,
+        "clean_primary": 0.6469180118641075,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.07851564273067703,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": -0.005265994052043421,
+            "passed": false,
+            "threshold": -0.003
+          },
+          "mean_schedule_delta_vs_ref_min": {
+            "observed": -0.003716506332487403,
+            "passed": false,
+            "threshold": -0.002
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.0015055581819631014,
+            "passed": false,
+            "threshold": 0.003
+          },
+          "positive_mean_transfer_proxy_repeat_deltas_min": {
+            "observed": 1,
+            "passed": false,
+            "threshold": 2
+          },
+          "positive_transfer_proxy_scenario_delta_count_min": {
+            "observed": 2,
+            "passed": false,
+            "threshold": 5
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.0015234733291908942,
+            "passed": true,
+            "threshold": -0.003
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.020850386760021378,
+        "leave_one_regime_out_macro_primary": 0.6799271737220755,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 3,
+        "mean_schedule_delta_vs_ref": -0.003716506332487403,
+        "mean_transfer_proxy_delta_vs_ref": -0.0015055581819631014,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 2,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.0018456753129377779,
+          "2028": -0.005292129927922495,
+          "2029": -0.008660176915270323
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.002535679971786692,
+          "2028": -0.0010047783784164765,
+          "2029": -0.0060475761392597
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.006927262301598569,
+          "2028": -0.012535495101316907,
+          "2029": -0.013469427518829402
+        },
+        "route": "B",
+        "within_treatment_delta_vs_ref": -0.010977394973914922,
+        "within_treatment_primary": 0.6319544147916215,
+        "worst_frozen_delta_vs_ref": 0.0015234733291908942
+      },
+      "route_b_passed": false,
+      "route_c": {
+        "adequately_evaluated_target_regime_count": 1,
+        "candidate": "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+        "clean_comparable_pair_ranking_disagreement_vs_ref": 0.07851564273067703,
+        "clean_delta_vs_ref": -0.005265994052043421,
+        "clean_primary": 0.6469180118641075,
+        "conditions": {
+          "clean_comparable_pair_ranking_disagreement_vs_ref_min": {
+            "observed": 0.07851564273067703,
+            "passed": true,
+            "threshold": 0.02
+          },
+          "clean_delta_vs_ref_min": {
+            "observed": -0.005265994052043421,
+            "passed": false,
+            "threshold": -0.005
+          },
+          "exact_treatment_only_inference_invariance": {
+            "observed": true,
+            "passed": true
+          },
+          "leave_one_regime_out_macro_delta_vs_ref_min": {
+            "observed": 0.020850386760021378,
+            "passed": true,
+            "threshold": 0.005
+          },
+          "mean_transfer_proxy_delta_vs_ref_min": {
+            "observed": -0.0015055581819631014,
+            "passed": true,
+            "threshold": -0.002
+          },
+          "min_adequately_evaluated_target_regimes_across_all_three_repeats": {
+            "observed": 1,
+            "passed": false,
+            "threshold": 2
+          },
+          "positive_leave_one_regime_out_repeat_deltas_min": {
+            "observed": 3,
+            "passed": true,
+            "threshold": 2
+          },
+          "positive_within_treatment_repeat_deltas_min": {
+            "observed": 0,
+            "passed": false,
+            "threshold": 2
+          },
+          "within_treatment_delta_vs_ref_min": {
+            "observed": -0.010977394973914922,
+            "passed": false,
+            "threshold": 0.002
+          },
+          "worst_frozen_delta_vs_ref_min": {
+            "observed": 0.0015234733291908942,
+            "passed": true,
+            "threshold": -0.005
+          }
+        },
+        "exact_treatment_only_inference_invariance": true,
+        "leave_one_regime_out_macro_delta_vs_ref": 0.020850386760021378,
+        "leave_one_regime_out_macro_primary": 0.6799271737220755,
+        "leave_one_regime_out_positive_repeat_delta_count_vs_ref": 3,
+        "mean_schedule_delta_vs_ref": -0.003716506332487403,
+        "mean_transfer_proxy_delta_vs_ref": -0.0015055581819631014,
+        "passed": false,
+        "positive_transfer_proxy_scenario_count": 2,
+        "repeat_clean_deltas_vs_ref": {
+          "2027": -0.0018456753129377779,
+          "2028": -0.005292129927922495,
+          "2029": -0.008660176915270323
+        },
+        "repeat_mean_transfer_proxy_deltas_vs_ref": {
+          "2027": 0.002535679971786692,
+          "2028": -0.0010047783784164765,
+          "2029": -0.0060475761392597
+        },
+        "repeat_within_treatment_deltas_vs_ref": {
+          "2027": -0.006927262301598569,
+          "2028": -0.012535495101316907,
+          "2029": -0.013469427518829402
+        },
+        "route": "C",
+        "within_treatment_delta_vs_ref": -0.010977394973914922,
+        "within_treatment_primary": 0.6319544147916215,
+        "worst_frozen_delta_vs_ref": 0.0015234733291908942
+      },
+      "route_c_passed": false
+    }
+  },
+  "schema_version": "m29-decision-v1",
+  "starting_checkpoint": "6956e0660b2f495fb458391b8ec719f096624bc4",
+  "threshold_relaxation_after_evaluation": false,
+  "valid_failed_qualification_not_proof_hypothesis_false": true
+}

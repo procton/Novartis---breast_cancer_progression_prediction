@@ -1,0 +1,175 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "check_count": 11,
+  "checks": {
+    "01_config_mutation_guard": {
+      "checks": {
+        "all_44_stress_states": true,
+        "eight_row_panel": true,
+        "file_sha_exact": true,
+        "mutated_config_rejected": true,
+        "no_studytpe_or_routing_authorization": true,
+        "route_c_eligible_exact": true
+      },
+      "name": "config_mutation_guard",
+      "passed": true,
+      "status": "PASS"
+    },
+    "02_treatment_tuple_lineage": {
+      "checks": {
+        "T02_preserves_prior_history": true,
+        "T02_removes_direct_and_derived_only": true,
+        "THERAPY5_excluded_from_tuple_order": true,
+        "all_zero_complete_distinct_from_incomplete": true,
+        "complete_tuple_construction": true,
+        "historical_prior_history_flag": true,
+        "incomplete_tuple_blank": true,
+        "incomplete_tuple_nonbinary": true,
+        "lineage_derived_feature_exact": true,
+        "lineage_direct_features_exact": true,
+        "preserves_multi_treatment_combinations": true
+      },
+      "name": "treatment_tuple_lineage",
+      "passed": true,
+      "status": "PASS"
+    },
+    "03_neutral_removal_invariance": {
+      "checks": {
+        "T01_categorical_retains_family_T": true,
+        "T01_transfer_removes_direct_retains_count": true,
+        "T02_categorical_removes_family_T": true,
+        "T02_neutral_categorical_exact_invariant_to_therapy_change": true,
+        "T02_neutral_compact_exact_invariant_to_therapy_change": true,
+        "T02_neutral_transfer_exact_invariant_to_therapy_change": true,
+        "T02_transfer_removes_direct_and_count": true,
+        "compact_neutral_removes_direct": true,
+        "fixed_neutral_linear_prediction_exact_invariant": true
+      },
+      "name": "neutral_removal_invariance",
+      "passed": true,
+      "status": "PASS"
+    },
+    "04_pair_decomposition_exact": {
+      "checks": {
+        "all_four_categories_present": true,
+        "category_pair_counts_sum_to_total": true,
+        "event_event_and_event_censor_sum_total": true,
+        "overall_concordance_matches_direct": true,
+        "p1_nonzero": true,
+        "p2_nonzero": true,
+        "p3_nonzero": true,
+        "p4_nonzero": true,
+        "reconstruction_error_zero": true
+      },
+      "name": "pair_decomposition_exact",
+      "passed": true,
+      "status": "PASS"
+    },
+    "05_stratified_efron_oracle_cox_parity": {
+      "checks": {
+        "single_stratum_generic_accepts_single_stratum": true,
+        "single_stratum_parity_beta": true,
+        "single_stratum_parity_prediction_up_to_global_constant": true,
+        "stratified_cox_fit_converged": true,
+        "stratified_cox_standard_error_finite": true,
+        "stratified_efron_gradient_matches_independent_oracle": true,
+        "stratified_efron_hessian_matches_independent_finite_difference_oracle": true,
+        "stratified_efron_loglik_matches_independent_oracle": true
+      },
+      "grad_max_diff": 3.552713678800501e-15,
+      "hessian_max_diff": 6.695088927699544e-10,
+      "loglik_abs_diff": 2.842170943040401e-14,
+      "name": "stratified_efron_oracle_cox_parity",
+      "passed": true,
+      "status": "PASS"
+    },
+    "06_within_regime_ranking_gradient_parity": {
+      "checks": {
+        "single_regime_parity_coefficients": true,
+        "single_regime_parity_predictions": true,
+        "within_regime_eligible_pairs_normalized_by_total_eligible": true,
+        "within_regime_fit_converged": true,
+        "within_regime_gradient_matches_finite_difference": true
+      },
+      "gradient_max_abs_diff": 2.142819255368522e-11,
+      "name": "within_regime_ranking_gradient_parity",
+      "passed": true,
+      "status": "PASS"
+    },
+    "07_loro_isolation_support": {
+      "checks": {
+        "minimum_remaining_support_rule_config_present": true,
+        "missing_unsupported_regime_explicitly_detected": true,
+        "target_regime_removed_from_reduced_training": true,
+        "target_validation_adequacy_thresholds_present": true,
+        "validation_ids_disjoint_from_reduced_training": true
+      },
+      "name": "loro_isolation_support",
+      "passed": true,
+      "status": "PASS"
+    },
+    "08_training_only_preprocess_day99_p3": {
+      "checks": {
+        "day99_and_p3_preserved_by_config": true,
+        "no_prior_history_removed_by_T02": true,
+        "preprocessor_batch_invariant": true,
+        "preprocessor_does_not_use_query_statistics": true,
+        "preprocessor_fit_deterministic_training_only": true
+      },
+      "name": "training_only_preprocess_day99_p3",
+      "passed": true,
+      "status": "PASS"
+    },
+    "09_ecdf_ensemble_arithmetic": {
+      "checks": {
+        "T05_exact_050_050": true,
+        "T06_exact_050_050": true,
+        "ecdf_batch_invariant": true,
+        "ecdf_midrank_formula_exact": true,
+        "ecdf_monotone_and_unit_interval": true
+      },
+      "name": "ecdf_ensemble_arithmetic",
+      "passed": true,
+      "status": "PASS"
+    },
+    "10_prediction_batch_determinism_convergence": {
+      "checks": {
+        "stratified_cox_optimization_converged": true,
+        "stratified_cox_prediction_row_order_invariant": true,
+        "treatment_only_cox_converged": true,
+        "treatment_only_cox_finite": true,
+        "within_ranker_optimization_converged": true,
+        "within_ranker_prediction_row_order_invariant": true
+      },
+      "name": "prediction_batch_determinism_convergence",
+      "passed": true,
+      "status": "PASS"
+    },
+    "11_checkpoint_tamper_privacy_confirmation": {
+      "checks": {
+        "aggregate_report_privacy_pattern_accepts_hash": true,
+        "aggregate_report_privacy_pattern_catches_synthetic_id": true,
+        "checkpoint_roundtrip": true,
+        "checkpoint_tamper_detected": true,
+        "no_confirmation_access_config": true,
+        "no_outcome_based_treatment_effect_claims": true
+      },
+      "name": "checkpoint_tamper_privacy_confirmation",
+      "passed": true,
+      "status": "PASS"
+    }
+  },
+  "config_file_sha256": "8a13de225847b15404646e2ed57b8949b25dd0c59ad4a65b4a66f5f5592145ef",
+  "date": "2026-12-29",
+  "experiment_fingerprint": "30a739968e8c56b935b7062911e7cb1108716a9e5aad84a72361bec3d4832b0b",
+  "failed_checks": [],
+  "implementation_combined_sha256": "8267042ee526155a0ce1435071bc4ea55bf5f2498df8d5076cad8425aa7a0a34",
+  "implementation_version": "m29-treatment-conditional-survival-v1",
+  "milestone": "M29",
+  "note": "Synthetic/numerical implementation diagnostics only; no hidden trial patients or inferential null calibration claimed.",
+  "schema_version": "m29-numerical-verification-v1",
+  "starting_checkpoint": "6956e0660b2f495fb458391b8ec719f096624bc4",
+  "status": "PASS",
+  "wall_seconds": 0.054820185992866755
+}

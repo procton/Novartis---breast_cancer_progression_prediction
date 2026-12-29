@@ -1,0 +1,1026 @@
+{
+  "accepted_previous_milestone": "M28_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
+  "architect_decisions": {
+    "compact_knowledge_distillation_research_closed": true,
+    "dedicated_ecog_correction_research_suspended": true,
+    "k05_immutable": true,
+    "leaderboard_scores_never_enter_fitting_optimization_selection_or_parameter_estimation": true,
+    "m28_accepted_completed_negative_competitive_result": true,
+    "m29_separately_authorized_treatment_transfer_hypothesis": true,
+    "no_automatic_promotion_or_production_routing": true,
+    "real_patient_birs_discontinued": true,
+    "ref_k05_p3_authoritative_research_comparator": true
+  },
+  "artifact_schemas": {
+    "aggregate_only_no_patient_identifiers": true,
+    "execution_entry_point": "scripts/run_m29_campaign.py",
+    "implementation_root": "src/novartis_pfs/m29/",
+    "private_patient_level_data_only_under": "ignored artifacts/m29/",
+    "required_reports": [
+      "reports/m29_novelty_audit.json",
+      "reports/m29_treatment_lineage.json",
+      "reports/m29_treatment_support.json",
+      "reports/m29_reference_verification.json",
+      "reports/m29_pair_decomposition.json",
+      "reports/m29_treatment_sensitivity.json",
+      "reports/m29_progression_decision.json",
+      "reports/m29_numerical_verification.json",
+      "reports/m29_cv_results.json",
+      "reports/m29_regime_transfer.json",
+      "reports/m29_robustness_results.json",
+      "reports/m29_paired_comparisons.json",
+      "reports/m29_complementarity.json",
+      "reports/m29_candidate_comparison.csv",
+      "reports/m29_k06_feasibility.json",
+      "reports/m29_runtime_resources.json",
+      "reports/m29_decision.json",
+      "reports/M29_treatment_conditional_survival.md",
+      "reports/m29_protected_evidence.json"
+    ],
+    "schemas": {
+      "m29_complementarity": "m29-complementarity-v1",
+      "m29_cv_results": "m29-cv-results-v1",
+      "m29_decision": "m29-decision-v1",
+      "m29_k06_feasibility": "m29-k06-feasibility-v1",
+      "m29_novelty_audit": "m29-novelty-audit-v1",
+      "m29_numerical_verification": "m29-numerical-verification-v1",
+      "m29_pair_decomposition": "m29-pair-decomposition-v1",
+      "m29_paired_comparisons": "m29-paired-comparisons-v1",
+      "m29_progression_decision": "m29-progression-decision-v1",
+      "m29_protected_evidence": "m29-protected-evidence-v1",
+      "m29_reference_verification": "m29-reference-verification-v1",
+      "m29_regime_transfer": "m29-regime-transfer-v1",
+      "m29_robustness_results": "m29-robustness-results-v1",
+      "m29_runtime_resources": "m29-runtime-resources-v1",
+      "m29_treatment_lineage": "m29-treatment-lineage-v1",
+      "m29_treatment_sensitivity": "m29-treatment-sensitivity-v1",
+      "m29_treatment_support": "m29-treatment-support-v1"
+    }
+  },
+  "authorization": {
+    "aggregate_only_committed_reports": true,
+    "allowed_packages_only_stdlib_numpy_pandas_scipy_xgboost": true,
+    "commit_and_push_authorized": true,
+    "confirmation_partition_unavailable": true,
+    "cpu_only": true,
+    "frozen_m3_development_partition_only": true,
+    "no_adaptive_candidate_expansion": true,
+    "no_automatic_promotion": true,
+    "no_clinical_recommendations": true,
+    "no_deanonymization": true,
+    "no_environment_modifications": true,
+    "no_external_patient_data": true,
+    "no_external_pretrained_models": true,
+    "no_full_data_1146_refit": true,
+    "no_gpu_cuda_torch_tensorflow": true,
+    "no_hidden_test_access": true,
+    "no_hyperparameter_feature_weight_or_seed_search": true,
+    "no_leaderboard_probing_or_tuning": true,
+    "no_masked_category_identity_inference": true,
+    "no_network_acquisition": true,
+    "no_new_dependencies": true,
+    "no_notebook_generation_or_execution": true,
+    "no_production_routing": true,
+    "no_public_communication": true,
+    "no_studytpe_predictor": true,
+    "no_submission_generation_or_submission": true,
+    "no_treatment_effect_estimation": true,
+    "preserve_kaggle_native_runtime_first": true,
+    "private_patient_level_artifacts_ignored_only": true
+  },
+  "bootstrap": {
+    "chunk_size": 100,
+    "frequencies_not_posterior_probabilities": true,
+    "interval_percentiles": {
+      "90": [
+        5.0,
+        95.0
+      ],
+      "95": [
+        2.5,
+        97.5
+      ]
+    },
+    "leave_supported_at_least_one_regime_only_report_unsupported_estimand": true,
+    "method": "accepted paired patient-level fixed-OOF bootstrap stratified by event_status x five observed-time strata; B=2000 seed=3201; common patient weights across all compared models/folds/repeats/scenarios; self-pairs excluded; weighted comparable-pair denominators recomputed; no pair-level resampling",
+    "no_birs": true,
+    "no_retroactive_tuning": true,
+    "replicates": 2000,
+    "required_intervals": [
+      "clean primary vs REF",
+      "within-treatment concordance vs REF",
+      "cross-treatment concordance vs REF",
+      "mean transfer-proxy performance vs REF",
+      "leave-one-regime-out macro where supported",
+      "candidate incremental matched comparisons where defined"
+    ],
+    "seed": 3201
+  },
+  "candidate_id": "M29_TREATMENT_CONDITIONAL_SURVIVAL",
+  "config_version": "1",
+  "date": "2026-12-29",
+  "decision_rules": {
+    "additional_required_comparisons": [
+      [
+        "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+        "REF_K05_P3"
+      ],
+      [
+        "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+        "REF_K05_P3"
+      ],
+      [
+        "T03_TREATMENT_STRATIFIED_COX",
+        "REF_K05_P3"
+      ],
+      [
+        "T04_WITHIN_TREATMENT_RANKING",
+        "REF_K05_P3"
+      ],
+      [
+        "T05_TEACHER_NEUTRAL_ENSEMBLE",
+        "REF_K05_P3"
+      ],
+      [
+        "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+        "REF_K05_P3"
+      ],
+      [
+        "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+        "T01_DIRECT_BASELINE_THERAPY_ABLATION"
+      ],
+      [
+        "T04_WITHIN_TREATMENT_RANKING",
+        "T02_C7_NEUTRAL_COMPONENT"
+      ]
+    ],
+    "diagnostic_improvement_only_condition": "no candidate qualifies Routes A/B/C AND CTRL_UNSTRATIFIED_NEUTRAL_COX clean primary >= max candidate clean primary + 0.001 OR CTRL mean transfer-proxy primary >= max candidate mean transfer-proxy primary + 0.003 OR CTRL meets all Route A/B numeric thresholds excluding eligibility",
+    "final_status_selection": {
+      "exactly_one_candidate_route_a": "M29_CLEAN_COMPETITIVE_CANDIDATE_IDENTIFIED",
+      "exactly_one_candidate_route_b_only": "M29_ROBUSTNESS_CANDIDATE_IDENTIFIED",
+      "exactly_one_candidate_route_c_only": "M29_TREATMENT_TRANSFER_CANDIDATE_IDENTIFIED",
+      "m29a_infeasible": "M29A_STRUCTURAL_INFEASIBILITY",
+      "multiple_distinct_candidates_qualify_any_route": "M29_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
+      "no_candidate_qualifies_and_diagnostic_condition": "M29_DIAGNOSTIC_IMPROVEMENT_ONLY",
+      "no_candidate_qualifies_and_no_diagnostic_condition": "M29_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
+      "partial_campaign_resumable": "M29_PARTIAL_CAMPAIGN_RESUMABLE",
+      "technical_or_integrity_failure": "M29_INCOMPLETE_TECHNICAL_OR_INTEGRITY_FAILURE"
+    },
+    "final_statuses": [
+      "M29A_STRUCTURAL_INFEASIBILITY",
+      "M29_CLEAN_COMPETITIVE_CANDIDATE_IDENTIFIED",
+      "M29_ROBUSTNESS_CANDIDATE_IDENTIFIED",
+      "M29_TREATMENT_TRANSFER_CANDIDATE_IDENTIFIED",
+      "M29_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
+      "M29_DIAGNOSTIC_IMPROVEMENT_ONLY",
+      "M29_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
+      "M29_PARTIAL_CAMPAIGN_RESUMABLE",
+      "M29_INCOMPLETE_TECHNICAL_OR_INTEGRITY_FAILURE"
+    ],
+    "matched_attribution_negative_disclosed_not_automatic_disqualification": true,
+    "matched_attribution_required_comparisons": [
+      [
+        "T03_TREATMENT_STRATIFIED_COX",
+        "CTRL_UNSTRATIFIED_NEUTRAL_COX"
+      ],
+      [
+        "T04_WITHIN_TREATMENT_RANKING",
+        "T02_C7_NEUTRAL_COMPONENT"
+      ],
+      [
+        "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+        "T02_COMPLETE_BASELINE_THERAPY_ABLATION"
+      ]
+    ],
+    "no_automatic_promotion": true,
+    "no_threshold_relaxation_after_evaluation": true,
+    "ranking": {
+      "route_a": "clean primary descending, candidate_id ascending tie-break",
+      "route_b": "mean transfer-proxy primary descending, candidate_id ascending tie-break",
+      "route_c": "leave-one-regime-out macro primary descending, candidate_id ascending tie-break"
+    },
+    "route_a_clean_improvement": {
+      "clean_delta_vs_ref_min": 0.001,
+      "mean_schedule_delta_vs_ref_min": -0.002,
+      "mean_transfer_proxy_delta_vs_ref_min": -0.001,
+      "positive_clean_repeat_deltas_min": 2,
+      "worst_frozen_delta_vs_ref_min": -0.003
+    },
+    "route_b_observation_robustness_opportunity": {
+      "clean_comparable_pair_ranking_disagreement_vs_ref_min": 0.02,
+      "clean_delta_vs_ref_min": -0.003,
+      "mean_schedule_delta_vs_ref_min": -0.002,
+      "mean_transfer_proxy_delta_vs_ref_min": 0.003,
+      "positive_transfer_proxy_repeat_deltas_min": 2,
+      "positive_transfer_proxy_scenario_delta_count_min": 5,
+      "worst_frozen_delta_vs_ref_min": -0.003
+    },
+    "route_c_treatment_transfer_opportunity": {
+      "clean_comparable_pair_ranking_disagreement_vs_ref_min": 0.02,
+      "clean_delta_vs_ref_min": -0.005,
+      "eligible_ids": [
+        "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+        "T03_TREATMENT_STRATIFIED_COX",
+        "T04_WITHIN_TREATMENT_RANKING",
+        "T06_NEUTRAL_CONDITIONAL_ENSEMBLE"
+      ],
+      "exact_treatment_only_inference_invariance": true,
+      "leave_one_regime_out_macro_delta_vs_ref_min": 0.005,
+      "mean_transfer_proxy_delta_vs_ref_min": -0.002,
+      "min_adequately_evaluated_target_regimes_across_all_three_repeats": 2,
+      "positive_leave_one_regime_out_repeat_deltas_min": 2,
+      "positive_within_treatment_repeat_deltas_min": 2,
+      "within_treatment_delta_vs_ref_min": 0.002,
+      "worst_frozen_delta_vs_ref_min": -0.005
+    }
+  },
+  "description": "Locked M29A diagnostic and conditional M29B treatment-conditional survival learning / cross-study specialization campaign. Config locked before any M29 outcome-based diagnostics or candidate evaluation.",
+  "development_partition": {
+    "confirmation_accessed": false,
+    "confirmation_patients": 172,
+    "expected_patients": 974,
+    "forbidden_predictors": [
+      "USUBJID",
+      "STUDYTYPE",
+      "PROGRESS",
+      "PROGRESSDAY",
+      "row_order",
+      "split_membership",
+      "file_path",
+      "study_metadata",
+      "routing_metadata"
+    ],
+    "inner_folds_per_outer_fold": 3,
+    "m3_config_path": "configs/m3_validation.json",
+    "m3_config_sha256": "7b0e2f79eb3ceeebfeaad227ed06817479c293e5b1e790fb7838584951f40502",
+    "m3_fold_manifest_path": "reports/m3_fold_manifest.json",
+    "m3_fold_manifest_sha256": "a6828e4b6e7dd459703a67a914c08bbad2db87dccfc9e49697cecbaac672b210",
+    "m3_robustness_protocol_path": "reports/m3_robustness_protocol.json",
+    "m3_robustness_protocol_sha256": "ecfa32151c4813d6ca585758add7666205b833f9f6e9ae281c9b71b43410ed2d",
+    "membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "observed_events": 515,
+    "outer_folds": 15,
+    "outer_folds_per_repeat": 5,
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "right_censored": 459
+  },
+  "diagnostic_component_ids": [
+    "T02_C7_NEUTRAL_COMPONENT",
+    "TREATMENT_ONLY_COX_DIAGNOSTIC",
+    "REGIME_ONLY_SHRINKAGE_DIAGNOSTIC"
+  ],
+  "estimators": {
+    "CTRL_UNSTRATIFIED_NEUTRAL_COX": {
+      "input": "same T02 treatment-neutral compact encoded feature matrix and preprocessing as T03",
+      "model": "same Efron Ridge Cox solver and penalizer=0.1 objective scaling with one common baseline hazard stratum ALL"
+    },
+    "T03_TREATMENT_STRATIFIED_COX": {
+      "empty_event_stratum_policy": "stratum with zero events contributes zero partial-likelihood information and is documented; accept if at least one event stratum remains",
+      "input": "T02 treatment-neutral compact encoded feature matrix",
+      "model": "shared-coefficient Efron partial likelihood Cox with separate baseline hazard strata per complete regime and INCOMPLETE stratum",
+      "objective_scaling": "standardize features outer-training mean/std ddof=1; penalty 0.5*n*penalizer*||beta_std||^2; Efron ties",
+      "penalizer": 0.1,
+      "prediction": "risk = X_raw @ beta_raw; no stratum intercept or baseline hazard at prediction",
+      "strata": "exact complete four-bit regime code, or INCOMPLETE"
+    },
+    "T04_WITHIN_TREATMENT_RANKING": {
+      "ftol": 1e-13,
+      "gtol": 1e-08,
+      "input": "T02 treatment-neutral C7 projected design matrix [X_neutral, X_neutral @ B]",
+      "l2": 1.0,
+      "max_iter": 400,
+      "maxls": 50,
+      "no_regime_input_or_intercept_at_prediction": true,
+      "objective": "uniform pairwise logistic loss over comparable training pairs where both patients have identical complete treatment regime; plus 0.5*l2*||beta||^2; normalize by total eligible training-pair count",
+      "requires_at_least_one_eligible_pair": true,
+      "single_regime_parity_with_accepted_full_pair_ranking": true,
+      "solver": "L-BFGS-B"
+    },
+    "combinations": {
+      "T05_TEACHER_NEUTRAL_ENSEMBLE": "0.50*ECDF_train_norm(REF_K05_P3_clean_raw) + 0.50*ECDF_train_norm(T02_clean_raw)",
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE": "0.50*ECDF_train_norm(T02_clean_raw) + 0.50*ECDF_train_norm(T04_clean_raw)",
+      "ecdf_implementation": "accepted TrainingReferenceECDF midrank transform fit on outer-training clean final-model predictions; frozen before validation inference and reused unchanged for all scenarios",
+      "normalization_against_validation_or_test_prohibited": true,
+      "require_normalization_only_standalone_diagnostics": true,
+      "weights_fixed_no_optimization": true
+    },
+    "treatment_ablation": {
+      "T01_direct_removed_compact_raw": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ],
+      "T01_removed_categorical_family_T": [],
+      "T01_removed_transfer_raw": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ],
+      "T02_removed_categorical_family_T": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ],
+      "T02_removed_compact_raw": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ],
+      "T02_removed_transfer_raw": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "therapy_class_count"
+      ],
+      "component_a_aft_params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 5.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "component_b_cox_params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 2,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "component_c_rank_params": {
+        "ftol": 1e-13,
+        "gtol": 1e-08,
+        "l2": 1.0,
+        "max_iter": 400,
+        "maxls": 50,
+        "solver": "L-BFGS-B"
+      },
+      "component_ecdf": "accepted TrainingReferenceECDF fit on outer-training raw predictions",
+      "no_early_stopping": true,
+      "offset_days": 99.0,
+      "preprocessing_policy": "clinical_value_focused; min_raw_support=5; min_encoded_support=5; constant_tolerance=1e-12; scale=true; winsorize_quantiles=null; fit on outer-training clean partition only"
+    },
+    "treatment_neutral_c7": {
+      "T02_categorical_encoder_fields": "all accepted categorical fields excluding categorical_family_T (15 fields)",
+      "T02_design": "[encoded_neutral_transfer_141, encoded_neutral_transfer_141 @ B]",
+      "T02_projection_rebuilt_with_remaining_X_and_Z": true,
+      "T02_rare_support_min": 20,
+      "projection_near_thresholds": [
+        0.95,
+        0.999,
+        0.9999
+      ],
+      "projection_rank_abs_tol": 1e-10,
+      "projection_rank_rel_tol": 1e-10
+    }
+  },
+  "execution_command": "env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/run_m29_campaign.py",
+  "k06_prospective_protocol": {
+    "distinguish_original_k05_release_semantics_from_ref_k05_p3_research_comparator": true,
+    "requires_separate_architect_review_and_owner_release_authorization": true,
+    "scope": "design and synthetic score fixture verification only; no production routing, notebook execution, hidden data or submission",
+    "semantics": {
+      "STUDYTYPE==1": "apply qualified treatment-transfer candidate only if separately authorized and qualified",
+      "STUDYTYPE==2": "preserve exact original accepted K05 predictions"
+    },
+    "synthetic_checks": [
+      "correct_population_separation",
+      "exact_registry_branch_identity",
+      "no_cross_study_rank_normalization",
+      "no_dependence_on_study_population_size",
+      "no_dependence_on_test_row_order",
+      "no_cross_patient_leakage",
+      "failure_on_unknown_study_labels"
+    ]
+  },
+  "leave_one_regime_out_protocol": {
+    "candidates": [
+      "REF_K05_P3",
+      "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+      "T03_TREATMENT_STRATIFIED_COX",
+      "T04_WITHIN_TREATMENT_RANKING",
+      "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+      "CTRL_UNSTRATIFIED_NEUTRAL_COX"
+    ],
+    "if_insufficient_report_transfer_route_not_evaluable": true,
+    "never_move_validation_to_training": true,
+    "no_target_outcome_adaptation": true,
+    "quantitative_route_c_requires_at_least_two_adequately_evaluated_target_regimes_with_coverage_all_three_repeats": true,
+    "refit_preprocessing_and_normalization_on_reduced_training_only": true,
+    "report": [
+      "training_and_validation_support",
+      "comparable_pair_counts",
+      "target_regime_prevalence",
+      "per_regime_concordance",
+      "macro_averaged_eligible_regime_concordance",
+      "pair_weighted_sensitivity",
+      "worst_eligible_regime",
+      "repeat_specific_deltas",
+      "prediction_distributions",
+      "failed_or_unsupported_cases"
+    ],
+    "same_eligible_population_across_candidates": true,
+    "target_selection": "for each outer fold and each complete regime, evaluate eligibility from outer training only: >=40 regime patients, >=15 regime events, >=400 remaining patients, >=150 remaining events; validation adequacy >=10 target outer-validation patients and >=10 comparable pairs"
+  },
+  "metrics": {
+    "no_pooled_cross_fold_concordance_as_primary": true,
+    "per_candidate_required": [
+      "all_15_individual_fold_results",
+      "per_repeat_results",
+      "wins_losses_ties",
+      "delta_vs_ref",
+      "delta_vs_matched_comparator",
+      "pearson_and_spearman_score_agreement",
+      "kendall_tau_b",
+      "comparable_pair_disagreement",
+      "strictly_recovered_and_lost_pairs",
+      "tie_adjusted_net_equivalent_pairs",
+      "concordance_on_disagreements",
+      "within_regime_vs_cross_regime_rank_changes"
+    ],
+    "primary": "mean over repeats of mean five outer-fold official Harrell C-index, equal repeat weights",
+    "risk_direction": "higher prediction means earlier progression risk",
+    "secondary": [
+      "within-treatment concordance",
+      "cross-treatment concordance",
+      "leave-one-treatment-regime-out concordance",
+      "mean transfer-proxy concordance",
+      "worst transfer-proxy concordance",
+      "mean and worst frozen robustness",
+      "mean and worst schedule robustness"
+    ]
+  },
+  "milestone": "M29",
+  "novelty_protocol": {
+    "compare_against": [
+      "M18 domain adaptation",
+      "M20 initial-stage-stratified ranking",
+      "M21 categorical geometry",
+      "M24B observation-process robustness",
+      "M28 knowledge distillation",
+      "M27B ECOG correction"
+    ],
+    "historical_candidate_definitions_and_results_required": true,
+    "search_scope": [
+      "docs/",
+      "reports/",
+      "configs/",
+      "src/novartis_pfs/"
+    ],
+    "search_terms": [
+      "complete removal of baseline therapy indicators",
+      "therapy ablation",
+      "treatment-stratified Cox",
+      "within-treatment ranking",
+      "treatment-neutral ensemble",
+      "treatment-condition transfer",
+      "leave-one-treatment-regime-out",
+      "therapy_class_count"
+    ]
+  },
+  "pair_decomposition_protocol": {
+    "categories": {
+      "P1": "both patients complete and identical regime",
+      "P2": "both patients complete and different regimes",
+      "P3": "exactly one patient incomplete",
+      "P4": "both patients incomplete"
+    },
+    "components_to_report": [
+      "A0",
+      "B2",
+      "C7",
+      "REF_K05_P3"
+    ],
+    "descriptive": {
+      "cross_regime_matrix_all_supported": true,
+      "high_risk_top_fraction": 0.2,
+      "within_regime_min_pairs": 10,
+      "within_regime_min_patients": 10
+    },
+    "exact_reconstruction_from_pair_counts_and_contributions_required": true,
+    "no_causal_or_non_transferability_claim_from_cross_minus_within": true,
+    "per_fold_metrics": [
+      "comparable_pair_count",
+      "fraction_of_all_comparable_pairs",
+      "correctly_ranked_pairs",
+      "incorrectly_ranked_pairs",
+      "prediction_ties",
+      "within_category_harrell_concordance",
+      "contribution_to_overall_concordance",
+      "event_event_pair_count",
+      "event_censor_pair_count",
+      "signed_risk_separation"
+    ],
+    "tolerance": 1e-12
+  },
+  "panel": [
+    {
+      "definition": "unmodified REF_K05_P3 risk score",
+      "eligible_route_ab": false,
+      "eligible_route_c": false,
+      "id": "REF_K05_P3",
+      "matched_diagnostic_control": null,
+      "role": "authoritative_unmodified_reference",
+      "row": 1
+    },
+    {
+      "definition": "remove THERAPY1-4 direct indicators from every component; retain derived therapy_class_count and M21 categorical family T",
+      "eligible_route_ab": true,
+      "eligible_route_c": false,
+      "id": "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+      "matched_diagnostic_control": null,
+      "role": "eligible_intervention",
+      "row": 2
+    },
+    {
+      "definition": "complete deterministic removal of THERAPY1-4 direct indicators, count, categorical family T and treatment-dependent projected geometry; rebuild preprocessing/projection training-only; preserve P3 historical prior history",
+      "eligible_route_ab": true,
+      "eligible_route_c": true,
+      "id": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+      "matched_diagnostic_control": "T02_C7_NEUTRAL_COMPONENT",
+      "role": "eligible_intervention",
+      "row": 3
+    },
+    {
+      "definition": "shared-coefficient Efron Ridge Cox on T02 neutral compact encoded features with separate baseline hazards by complete regime (incomplete separate stratum); risk=X*beta only; penalizer=0.1",
+      "eligible_route_ab": true,
+      "eligible_route_c": true,
+      "id": "T03_TREATMENT_STRATIFIED_COX",
+      "matched_diagnostic_control": "CTRL_UNSTRATIFIED_NEUTRAL_COX",
+      "role": "eligible_intervention",
+      "row": 4
+    },
+    {
+      "definition": "T02 neutral C7 projected design; shared-coefficient full-pair logistic ranking restricted to identical-complete-regime training pairs; l2=1.0 max_iter=400; normalize loss by total eligible training-pair count; no regime input at prediction",
+      "eligible_route_ab": true,
+      "eligible_route_c": true,
+      "id": "T04_WITHIN_TREATMENT_RANKING",
+      "matched_diagnostic_control": "T02_C7_NEUTRAL_COMPONENT",
+      "role": "eligible_intervention",
+      "row": 5
+    },
+    {
+      "definition": "0.50 * training-reference ECDF normalized REF_K05_P3 + 0.50 * training-reference ECDF normalized T02",
+      "eligible_route_ab": true,
+      "eligible_route_c": false,
+      "id": "T05_TEACHER_NEUTRAL_ENSEMBLE",
+      "matched_diagnostic_control": null,
+      "role": "eligible_intervention",
+      "row": 6
+    },
+    {
+      "definition": "0.50 * training-reference ECDF normalized T02 + 0.50 * training-reference ECDF normalized T04",
+      "eligible_route_ab": true,
+      "eligible_route_c": true,
+      "id": "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+      "matched_diagnostic_control": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+      "role": "eligible_intervention",
+      "row": 7
+    },
+    {
+      "definition": "same T02 neutral compact features, preprocessing, ridge objective and conventions as T03 with a single common baseline hazard",
+      "eligible_route_ab": false,
+      "eligible_route_c": false,
+      "id": "CTRL_UNSTRATIFIED_NEUTRAL_COX",
+      "matched_diagnostic_control": null,
+      "role": "diagnostic_control_not_eligible",
+      "row": 8
+    }
+  ],
+  "panel_ids": [
+    "REF_K05_P3",
+    "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+    "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+    "T03_TREATMENT_STRATIFIED_COX",
+    "T04_WITHIN_TREATMENT_RANKING",
+    "T05_TEACHER_NEUTRAL_ENSEMBLE",
+    "T06_NEUTRAL_CONDITIONAL_ENSEMBLE",
+    "CTRL_UNSTRATIFIED_NEUTRAL_COX"
+  ],
+  "progression_decision": {
+    "at_least_one_distinct_eligible_intervention_after_novelty": true,
+    "min_adequate_supported_regimes": 2,
+    "min_within_complete_comparable_pair_fraction": 0.2,
+    "no_mandatory_numerical_integrity_privacy_failure": true,
+    "no_required_favorable_teacher_treatment_direction": true,
+    "no_significance_gate": true,
+    "reference_must_pass": true,
+    "reference_must_use_treatment_information": true,
+    "status_if_infeasible": "M29A_STRUCTURAL_INFEASIBILITY",
+    "within_regime_training_pairs_every_outer_fold": true
+  },
+  "reference_contract": {
+    "aggregation": "(step_ECDF_A0(A0_raw)+step_ECDF_B2(B2_raw)+C7_raw)/3",
+    "components": [
+      "A0",
+      "B2",
+      "C7"
+    ],
+    "expected_clean_primary": 0.6521840059161509,
+    "fold_score_abs_tolerance": 1e-09,
+    "must_verify": [
+      "all_15_fold_predictions",
+      "per_fold_c_index",
+      "comparable_pair_counts",
+      "preprocessing_fingerprints",
+      "component_prediction_fingerprints",
+      "reference_consistency_with_M26_M27B_M28"
+    ],
+    "prediction_abs_tolerance": 1e-09,
+    "primary_abs_tolerance": 1e-10,
+    "reference_id": "REF_K05_P3",
+    "reuse_validated_checkpoints_where_appropriate": true,
+    "verified_against": [
+      "reports/m27b_reference_verification.json",
+      "reports/m28_reference_verification.json",
+      "artifacts/m26"
+    ]
+  },
+  "regime_definition": {
+    "THERAPY5_excluded": true,
+    "all_zero_complete_tuple": "0000",
+    "complete_values": {
+      "0": "0",
+      "1": "1",
+      "also_accept_numeric_0_1": true
+    },
+    "encoding": "exact four-character binary code in tuple_order for complete tuples; INCOMPLETE otherwise",
+    "incomplete_distinct_from_0000": true,
+    "incomplete_stratum_label": "INCOMPLETE",
+    "incomplete_when": "any of THERAPY1-4 blank, non-binary, non-finite or missing",
+    "inferred_missing_flags_prohibited": true,
+    "preserve_all_multi_treatment_combinations": true,
+    "privacy_disclosure_minimum_group_size": 10,
+    "tuple_order": [
+      "THERAPY1",
+      "THERAPY2",
+      "THERAPY3",
+      "THERAPY4"
+    ]
+  },
+  "resource_limits": {
+    "campaign_wall_budget_seconds": 5400,
+    "cpu_only": true,
+    "deterministic_resumable_checkpoints": true,
+    "do_not_omit_folds_or_scenarios": true,
+    "first_complete_outer_fold_probe": true,
+    "hard_peak_rss_ceiling_gib": 10.0,
+    "max_workers": 1,
+    "partial_campaign_resumable": true,
+    "private_artifacts_root": "artifacts/m29",
+    "target_peak_rss_gib": 2.0,
+    "thread_settings": {
+      "MKL_NUM_THREADS": 1,
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    }
+  },
+  "robustness_protocol": {
+    "additional_treatment_diagnostics": {
+      "baseline_therapy_unavailable": true,
+      "cannot_drive_qualification": true,
+      "coherent_permutations": 10,
+      "exact_invariance_required_for_T02_T03_T04_T06": true,
+      "recomputed_treatment_derived_fields": true
+    },
+    "all_45_states_evaluated": true,
+    "duplicate_effective_exclusions": [
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "identical_clean_fitted_model_state": true,
+    "outcomes_unchanged": true,
+    "scenario_groups": {
+      "all_44_stresses": [
+        "S01",
+        "S02_75pct",
+        "S02_50pct",
+        "S04",
+        "S05a_ecg_absent",
+        "S05b_qol_absent",
+        "S05c_ecg_and_qol_absent",
+        "S05d_longitudinal_absent",
+        "S05e_prior_history_absent",
+        "S03_input_ablation",
+        "K01_S_ECOG_DROPOUT",
+        "K01_S_ECOG_BASELINE_ONLY",
+        "K01_S_ECOG_FOLLOWUP_ONLY",
+        "M12C_S_TOX_DETAIL_UNAVAILABLE",
+        "M12C_S_TOXICITY_ABSENT",
+        "M12C_S_MH_DETAIL_ABSENT",
+        "M12C_S_CM_DETAIL_ABSENT",
+        "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+        "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "SCHED_28D_CADENCE",
+        "SCHED_56D_CADENCE",
+        "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "SCHED_LATE_FOLLOWUP_RETAINED",
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "SCHED_MISSING_LATE_FOLLOWUP",
+        "SCHED_COMPLETE_QOL_DROPOUT",
+        "M21_S_RECEPTOR_UNKNOWN",
+        "M21_S_METASTATIC_UNKNOWN",
+        "M21_S_THERAPY_UNKNOWN",
+        "M21_S_STAGE_HISTORY_UNKNOWN",
+        "T01_CTC_DETAIL_ABSENT",
+        "T02_SAE_DETAIL_ABSENT",
+        "T03_SOC_ONLY",
+        "T04_HLG_ONLY",
+        "T05_RARE_DETAIL_PRUNED",
+        "T06_DETERMINISTIC_DETAIL_THINNING",
+        "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+        "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+        "HO03_EARLY_OBSERVATION_CONCENTRATION",
+        "HO04_LATE_OBSERVATION_CONCENTRATION",
+        "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+        "HO06_SPARSE_FOLLOWUP_COMBINATION",
+        "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+        "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+      ],
+      "frozen_robustness_13": [
+        "S01",
+        "S02_75pct",
+        "S02_50pct",
+        "S04",
+        "S05a_ecg_absent",
+        "S05b_qol_absent",
+        "S05c_ecg_and_qol_absent",
+        "S05d_longitudinal_absent",
+        "S05e_prior_history_absent",
+        "S03_input_ablation",
+        "K01_S_ECOG_DROPOUT",
+        "K01_S_ECOG_BASELINE_ONLY",
+        "K01_S_ECOG_FOLLOWUP_ONLY"
+      ],
+      "historical_36": [
+        "S01",
+        "S02_75pct",
+        "S02_50pct",
+        "S04",
+        "S05a_ecg_absent",
+        "S05b_qol_absent",
+        "S05c_ecg_and_qol_absent",
+        "S05d_longitudinal_absent",
+        "S05e_prior_history_absent",
+        "S03_input_ablation",
+        "K01_S_ECOG_DROPOUT",
+        "K01_S_ECOG_BASELINE_ONLY",
+        "K01_S_ECOG_FOLLOWUP_ONLY",
+        "M12C_S_TOX_DETAIL_UNAVAILABLE",
+        "M12C_S_TOXICITY_ABSENT",
+        "M12C_S_MH_DETAIL_ABSENT",
+        "M12C_S_CM_DETAIL_ABSENT",
+        "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+        "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+        "SCHED_28D_CADENCE",
+        "SCHED_56D_CADENCE",
+        "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "SCHED_LATE_FOLLOWUP_RETAINED",
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "SCHED_MISSING_LATE_FOLLOWUP",
+        "SCHED_COMPLETE_QOL_DROPOUT",
+        "M21_S_RECEPTOR_UNKNOWN",
+        "M21_S_METASTATIC_UNKNOWN",
+        "M21_S_THERAPY_UNKNOWN",
+        "M21_S_STAGE_HISTORY_UNKNOWN",
+        "T01_CTC_DETAIL_ABSENT",
+        "T02_SAE_DETAIL_ABSENT",
+        "T03_SOC_ONLY",
+        "T04_HLG_ONLY",
+        "T05_RARE_DETAIL_PRUNED",
+        "T06_DETERMINISTIC_DETAIL_THINNING"
+      ],
+      "m12c_feature_block_6": [
+        "M12C_S_TOX_DETAIL_UNAVAILABLE",
+        "M12C_S_TOXICITY_ABSENT",
+        "M12C_S_MH_DETAIL_ABSENT",
+        "M12C_S_CM_DETAIL_ABSENT",
+        "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+        "M12C_S_PRIOR_MODALITIES_UNAVAILABLE"
+      ],
+      "m21_representation_4": [
+        "M21_S_RECEPTOR_UNKNOWN",
+        "M21_S_METASTATIC_UNKNOWN",
+        "M21_S_THERAPY_UNKNOWN",
+        "M21_S_STAGE_HISTORY_UNKNOWN"
+      ],
+      "m22_toxicity_6": [
+        "T01_CTC_DETAIL_ABSENT",
+        "T02_SAE_DETAIL_ABSENT",
+        "T03_SOC_ONLY",
+        "T04_HLG_ONLY",
+        "T05_RARE_DETAIL_PRUNED",
+        "T06_DETERMINISTIC_DETAIL_THINNING"
+      ],
+      "m24b_heldout_shift_8": [
+        "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+        "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+        "HO03_EARLY_OBSERVATION_CONCENTRATION",
+        "HO04_LATE_OBSERVATION_CONCENTRATION",
+        "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+        "HO06_SPARSE_FOLLOWUP_COMBINATION",
+        "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+        "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+      ],
+      "schedule_7": [
+        "SCHED_28D_CADENCE",
+        "SCHED_56D_CADENCE",
+        "SCHED_EARLY_FOLLOWUP_RETAINED",
+        "SCHED_LATE_FOLLOWUP_RETAINED",
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+        "SCHED_MISSING_LATE_FOLLOWUP",
+        "SCHED_COMPLETE_QOL_DROPOUT"
+      ],
+      "transfer_proxy_primary_8": [
+        "S05c_ecg_and_qol_absent",
+        "S05d_longitudinal_absent",
+        "S05e_prior_history_absent",
+        "M12C_S_TOXICITY_ABSENT",
+        "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+        "HO06_SPARSE_FOLLOWUP_COMBINATION",
+        "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+        "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+      ]
+    }
+  },
+  "schema_version": "m29-treatment-conditional-survival-config-v1",
+  "sensitivity_protocol": {
+    "clinically_constrained_permutation": {
+      "baseline_ecog_groups": {
+        "0_or_1": "ecog_baseline <= 1",
+        "2_or_more": "ecog_baseline >= 2",
+        "unavailable": "ecog_baseline missing"
+      },
+      "minimum_distinct_complete_regimes_in_stratum": 2,
+      "minimum_stratum_size": 10,
+      "no_outcome_conditioning": true,
+      "report": [
+        "movable_patient_fraction",
+        "unchanged_stratum_fraction",
+        "overall_concordance_displacement",
+        "mean_absolute_prediction_displacement",
+        "spearman_rank_stability"
+      ],
+      "strata_fields": [
+        "menopausal_status",
+        "metastatic_indicator",
+        "baseline_ecog_group"
+      ],
+      "use_supported_strata_only": true
+    },
+    "coherent_block_permutations": {
+      "algorithm": "for each outer fold key and permutation index i, deterministic numpy PCG64 seed = 2901 + 1000*repeat_seed + 31*outer_fold + i; permute complete four-bit regime tuples among eligible complete-tuple outer-validation patients only; leave incomplete unchanged",
+      "do_not_construct_impossible_tuples": true,
+      "fixed_outer_training_models_and_preprocessing": true,
+      "permutations_per_outer_fold": 10,
+      "recompute_deterministic_treatment_derived_features": true,
+      "report": [
+        "overall_concordance_displacement",
+        "within_regime_ranking_displacement_original_labels",
+        "mean_absolute_prediction_displacement",
+        "spearman_rank_stability",
+        "comparable_pair_disagreement",
+        "component_specific_sensitivity"
+      ],
+      "same_tuple_permutation_across_all_components": true,
+      "seed": 2901
+    },
+    "regime_only_score_diagnostic": {
+      "estimator": "Efron Ridge Cox on outer-training one-hot complete regime indicators with penalizer 0.1, standardized training mean/std ddof=1, all regimes present in training, approximate coefficient standard errors from inverse penalized Hessian",
+      "id": "REGIME_ONLY_SHRINKAGE_DIAGNOSTIC",
+      "no_treatment_effect_claims": true,
+      "outcome_rates_never_from_outer_validation": true,
+      "selectable": false
+    },
+    "treatment_only_diagnostic": {
+      "features": [
+        "THERAPY1",
+        "THERAPY2",
+        "THERAPY3",
+        "THERAPY4"
+      ],
+      "id": "TREATMENT_ONLY_COX_DIAGNOSTIC",
+      "missing_policy": "outer-training median imputation",
+      "model": "numpy_scipy_efron_ridge_cox",
+      "no_treatment_effect_claims": true,
+      "penalizer": 0.1,
+      "selectable": false
+    }
+  },
+  "starting_checkpoint": "6956e0660b2f495fb458391b8ec719f096624bc4",
+  "support_rules": {
+    "adequate_aggregate_support": {
+      "min_development_events": 15,
+      "min_development_patients": 40
+    },
+    "leave_one_regime_out_route_c_min_adequately_evaluated_regimes_across_all_three_repeats": 2,
+    "leave_one_regime_out_training": {
+      "min_regime_events": 15,
+      "min_regime_patients": 40,
+      "min_remaining_events": 150,
+      "min_remaining_patients": 400
+    },
+    "leave_one_regime_out_validation": {
+      "min_comparable_pairs": 10,
+      "min_target_patients": 10
+    },
+    "progression_min_distinct_adequate_regimes": 2,
+    "progression_min_within_complete_comparable_pair_fraction": 0.2,
+    "unsupported_regimes_never_silently_discarded_or_merged": true,
+    "within_regime_training_pairs_required_every_outer_training_fold": true
+  },
+  "treatment_lineage_protocol": {
+    "categorical_family_T_fields": [
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy"
+    ],
+    "categorical_projection_treatment_dependence": true,
+    "components_to_inspect": [
+      "A0",
+      "B2",
+      "C7"
+    ],
+    "derived_features": [
+      "therapy_class_count"
+    ],
+    "direct_compact_features": [
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy"
+    ],
+    "direct_transfer_features": [
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy"
+    ],
+    "interactions_note": "No standalone interaction feature in the accepted compact/F_SHARED_TRANSFER_V2/K05 feature spaces has THERAPY1-5 as a direct source column; therapy_class_count is the pre-existing derived sum.",
+    "lineage_recomputed_from_authoritative_specs": true,
+    "m21_family_T_source_columns": [
+      "THERAPY1",
+      "THERAPY2",
+      "THERAPY3",
+      "THERAPY4"
+    ],
+    "no_unlisted_treatment_dependence_assumed": true
+  },
+  "treatment_semantics": {
+    "THERAPY5_never_imputed_mapped_or_used": true,
+    "documented_binary_values": [
+      "0",
+      "1"
+    ],
+    "documented_meanings": {
+      "THERAPY1": "SERD / Fulvestrant",
+      "THERAPY2": "Non-steroidal aromatase inhibitor",
+      "THERAPY3": "Steroidal aromatase inhibitor",
+      "THERAPY4": "Chemotherapy",
+      "THERAPY5": "GnRH analogue"
+    },
+    "historical_prior_history_preserved_under_p3": true,
+    "historical_prior_history_separate": [
+      "PriorMED",
+      "PriorRAD",
+      "PriorSUR"
+    ],
+    "training_supported_predictors": [
+      "THERAPY1",
+      "THERAPY2",
+      "THERAPY3",
+      "THERAPY4"
+    ],
+    "treatment_effect_or_causal_claims_prohibited": true,
+    "zero_training_support_excluded": [
+      "THERAPY5"
+    ]
+  }
+}

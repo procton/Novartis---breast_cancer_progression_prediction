@@ -1,0 +1,45 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_synthetic_checks_passed": true,
+  "candidate_dependent_deployment_assessment": "Candidate(s) qualifying locked routes: ['T01_DIRECT_BASELINE_THERAPY_ABLATION', 'T02_COMPLETE_BASELINE_THERAPY_ABLATION', 'T05_TEACHER_NEUTRAL_ENSEMBLE']. K06 remains design-only and requires separate Architect review and Owner release authorization; no production dependencies activated.",
+  "config_file_sha256": "8a13de225847b15404646e2ed57b8949b25dd0c59ad4a65b4a66f5f5592145ef",
+  "date": "2026-12-29",
+  "distinguish_original_k05_release_vs_REF_K05_P3": "Original K05 V4_N07 is the immutable experimental calibration release; REF_K05_P3 is the conservative P3 research comparator with clean primary 0.6521840059161509 differing slightly from K05 development 0.652473955657.",
+  "experiment_fingerprint": "30a739968e8c56b935b7062911e7cb1108716a9e5aad84a72361bec3d4832b0b",
+  "implementation_combined_sha256": "8267042ee526155a0ce1435071bc4ea55bf5f2498df8d5076cad8425aa7a0a34",
+  "implementation_version": "m29-treatment-conditional-survival-v1",
+  "kaggle_executed": false,
+  "milestone": "M29",
+  "notebook_generated": false,
+  "production_routing_implemented": false,
+  "qualified_candidates_any_route": [
+    "T01_DIRECT_BASELINE_THERAPY_ABLATION",
+    "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+    "T05_TEACHER_NEUTRAL_ENSEMBLE"
+  ],
+  "remaining_requirements": [
+    "qualified candidate passing locked route and separate Owner release authorization",
+    "explicit production routing architecture approval",
+    "Kaggle native runtime compatibility verification",
+    "temporal contract validation of any release pipeline",
+    "K06 human-readable deterministic notebook generation and manual Kaggle validation by Owner"
+  ],
+  "requires_separate_architect_review_and_owner_release_authorization": true,
+  "schema_version": "m29-k06-feasibility-v1",
+  "semantics": {
+    "STUDYTYPE_1": "apply qualified treatment-transfer candidate only if separately authorized and qualified",
+    "STUDYTYPE_2": "preserve exact original accepted K05 predictions"
+  },
+  "stage": "design_and_synthetic_score_fixture_only_no_production_routing",
+  "starting_checkpoint": "6956e0660b2f495fb458391b8ec719f096624bc4",
+  "submission_generated": false,
+  "synthetic_fixture_checks": {
+    "correct_population_separation": true,
+    "exact_registry_branch_identity": true,
+    "failure_on_unknown_study_labels": true,
+    "no_cross_patient_leakage": true,
+    "no_cross_study_rank_normalization": true,
+    "no_dependence_on_study_population_size": true,
+    "no_dependence_on_test_row_order": true
+  }
+}

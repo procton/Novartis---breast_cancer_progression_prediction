@@ -26,6 +26,11 @@ from novartis_pfs.governance.m28_artifacts import (
     M28_AUTHORIZED_NEW_PREFIXES as M28_AUTHORIZED_NEW_PREFIXES,
     M28_ALLOWED_NEW_CSV as M28_ALLOWED_NEW_CSV,
 )
+from novartis_pfs.governance.m29_artifacts import (
+    M29_AUTHORIZED_EXACT as M29_AUTHORIZED_EXACT,
+    M29_AUTHORIZED_NEW_PREFIXES as M29_AUTHORIZED_NEW_PREFIXES,
+    M29_ALLOWED_NEW_CSV as M29_ALLOWED_NEW_CSV,
+)
 
 from .config import (
     M23_CONFIG_SHA256,
@@ -169,6 +174,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | {"reports/m27a_method_comparison.csv"}
         | set(M27B_ALLOWED_NEW_CSV)
         | set(M28_ALLOWED_NEW_CSV)
+        | set(M29_ALLOWED_NEW_CSV)
     )
     allowed_new_roots = (
         "src/novartis_pfs/m25r_2/",
@@ -181,6 +187,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         "tests/test_m27a_",
         *M27B_AUTHORIZED_NEW_PREFIXES,
         *M28_AUTHORIZED_NEW_PREFIXES,
+        *M29_AUTHORIZED_NEW_PREFIXES,
     )
     allowed_new_exact = (
         set(EXPECTED_DELIVERABLES)
@@ -191,6 +198,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(m27ar_result["registered_paths"])
         | set(M27B_AUTHORIZED_EXACT)
         | set(M28_AUTHORIZED_EXACT)
+        | set(M29_AUTHORIZED_EXACT)
         | {M27AR_MANIFEST_PATH, "src/novartis_pfs/governance/m27ar_artifacts.py"}
         | {
             "configs/m25r_2_temporal_integrity.json",

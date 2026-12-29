@@ -1,0 +1,533 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "authoritative_specs_treatment_features": [
+    {
+      "classification": "direct_baseline_indicator",
+      "construction": "Parse documented THERAPY4 binary (chemotherapy class) 0/1. (exact M4 legacy definition reused.)",
+      "feature_blocks": [
+        "clinical_baseline"
+      ],
+      "feature_name": "therapy_class_chemotherapy",
+      "missingness_handling": "blank -> missing.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY4"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": true,
+      "used_in_transfer_C7": true
+    },
+    {
+      "classification": "derived_treatment_count",
+      "construction": "Sum of binary THERAPY1-4 (THERAPY5 zero-support excluded); NaN if any missing.",
+      "feature_blocks": [
+        "clinical_enhancements"
+      ],
+      "feature_name": "therapy_class_count",
+      "missingness_handling": "NaN if any constituent missing; no blanket zero fill.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY1",
+        "THERAPY2",
+        "THERAPY3",
+        "THERAPY4"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": false,
+      "used_in_transfer_C7": true
+    },
+    {
+      "classification": "direct_baseline_indicator",
+      "construction": "Parse documented THERAPY2 binary (non-steroidal AI class) 0/1. (exact M4 legacy definition reused.)",
+      "feature_blocks": [
+        "clinical_baseline"
+      ],
+      "feature_name": "therapy_class_nsai",
+      "missingness_handling": "blank -> missing.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY2"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": true,
+      "used_in_transfer_C7": true
+    },
+    {
+      "classification": "direct_baseline_indicator",
+      "construction": "Parse documented THERAPY3 binary (steroidal AI class) 0/1. (exact M4 legacy definition reused.)",
+      "feature_blocks": [
+        "clinical_baseline"
+      ],
+      "feature_name": "therapy_class_sai",
+      "missingness_handling": "blank -> missing.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY3"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": true,
+      "used_in_transfer_C7": true
+    },
+    {
+      "classification": "direct_baseline_indicator",
+      "construction": "Parse documented THERAPY1 binary (SERD/Fulvestrant class) 0/1. (exact M4 legacy definition reused.)",
+      "feature_blocks": [
+        "clinical_baseline"
+      ],
+      "feature_name": "therapy_class_serd",
+      "missingness_handling": "blank -> missing; THERAPY5 excluded due zero training support.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY1"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": true,
+      "used_in_transfer_C7": true
+    }
+  ],
+  "categorical_family_T": {
+    "M21_field_family": "T",
+    "fields": [
+      {
+        "documented_unknown": [],
+        "family": "T",
+        "field": "therapy_class_serd",
+        "included_in_T02_neutral_encoder": false,
+        "rare_encoder_t01_categories": [
+          "0",
+          "1"
+        ],
+        "rare_encoder_t01_support_counts": {
+          "0": 776,
+          "1": 198
+        },
+        "source_column": "THERAPY1"
+      },
+      {
+        "documented_unknown": [],
+        "family": "T",
+        "field": "therapy_class_nsai",
+        "included_in_T02_neutral_encoder": false,
+        "rare_encoder_t01_categories": [
+          "0",
+          "1"
+        ],
+        "rare_encoder_t01_support_counts": {
+          "0": 231,
+          "1": 743
+        },
+        "source_column": "THERAPY2"
+      },
+      {
+        "documented_unknown": [],
+        "family": "T",
+        "field": "therapy_class_sai",
+        "included_in_T02_neutral_encoder": false,
+        "rare_encoder_t01_categories": [
+          "0",
+          "1"
+        ],
+        "rare_encoder_t01_support_counts": {
+          "0": 921,
+          "1": 53
+        },
+        "source_column": "THERAPY3"
+      },
+      {
+        "documented_unknown": [],
+        "family": "T",
+        "field": "therapy_class_chemotherapy",
+        "included_in_T02_neutral_encoder": false,
+        "rare_encoder_t01_categories": [
+          "0",
+          "__OTHER_RARE__"
+        ],
+        "rare_encoder_t01_support_counts": {
+          "0": 960,
+          "__OTHER_RARE__": 14
+        },
+        "source_column": "THERAPY4"
+      }
+    ],
+    "present_in_C7_T01_categorical_geometry": true,
+    "projection_geometry_treatment_dependence": "C7 projection B is fitted from transfer X (including direct treatment indicators/count) and categorical Z (including family T fields); projected geometry columns X@B therefore carry indirect treatment dependence in REF and T01, removed/rebuilt neutral in T02.",
+    "rare_category_support_min": 20,
+    "removed_in_T02_categorical_geometry": [
+      "therapy_class_serd",
+      "therapy_class_nsai",
+      "therapy_class_sai",
+      "therapy_class_chemotherapy"
+    ],
+    "tuple_group_T": [
+      "THERAPY1",
+      "THERAPY2",
+      "THERAPY3",
+      "THERAPY4"
+    ]
+  },
+  "component_lineage": {
+    "A0": {
+      "consumes_historical_prior_history": false,
+      "deterministic_indirect_paths": [],
+      "direct_paths": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ],
+      "encoded_treatment_columns": [
+        "therapy_class_chemotherapy",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_serd"
+      ],
+      "preprocessor": "M5ClinicalPreprocessor clinical_value_focused (baseline numeric missing indicators only if training missing; none observed for treatment flags in frozen development)",
+      "raw_space": "compact 30",
+      "raw_treatment_columns": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ]
+    },
+    "B2": {
+      "consumes_historical_prior_history": false,
+      "deterministic_indirect_paths": [],
+      "direct_paths": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy"
+      ],
+      "encoded_treatment_columns": [
+        "therapy_class_chemotherapy",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_serd"
+      ],
+      "raw_space": "compact 30 plus M22 B02 toxicity burden",
+      "toxicity_block_uses_baseline_THERAPY": false
+    },
+    "C7": {
+      "consumes_historical_prior_history": true,
+      "deterministic_indirect_paths": [
+        "therapy_class_count is deterministically derived from THERAPY1-4 and appears in raw transfer frame (may be linear-dependence filtered in fold-local preprocessing)",
+        "categorical family T fields therapy_class_serd/nsai/sai/chemotherapy enter RareCategoricalEncoder -> StandardizedAppendedBlock -> projected geometry B",
+        "training-time projection B is fitted using X containing direct indicators/count and Z containing family T residual categorical columns; query projection X@B carries a fitted indirect treatment-dependent geometry mapping"
+      ],
+      "direct_paths": [
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "therapy_class_count"
+      ],
+      "encoded_treatment_columns": [
+        "therapy_class_chemotherapy",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_serd"
+      ],
+      "raw_space": "F_SHARED_TRANSFER_V2 P3 146 raw plus 19-field categorical rare encoding",
+      "treatment_related_preprocess_drops": {
+        "b2": {},
+        "compact": {},
+        "transfer": {
+          "therapy_class_count": "linearly_dependent_in_training"
+        }
+      }
+    }
+  },
+  "config_file_sha256": "8a13de225847b15404646e2ed57b8949b25dd0c59ad4a65b4a66f5f5592145ef",
+  "date": "2026-12-29",
+  "derived_features": [
+    {
+      "classification": "derived_treatment_count",
+      "construction": "Sum of binary THERAPY1-4 (THERAPY5 zero-support excluded); NaN if any missing.",
+      "feature_blocks": [
+        "clinical_enhancements"
+      ],
+      "feature_name": "therapy_class_count",
+      "missingness_handling": "NaN if any constituent missing; no blanket zero fill.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY1",
+        "THERAPY2",
+        "THERAPY3",
+        "THERAPY4"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": false,
+      "used_in_transfer_C7": true
+    }
+  ],
+  "deterministic_treatment_derived_feature_names": [
+    "therapy_class_serd",
+    "therapy_class_nsai",
+    "therapy_class_sai",
+    "therapy_class_chemotherapy",
+    "therapy_class_count"
+  ],
+  "direct_features": [
+    {
+      "classification": "direct_baseline_indicator",
+      "construction": "Parse documented THERAPY4 binary (chemotherapy class) 0/1. (exact M4 legacy definition reused.)",
+      "feature_blocks": [
+        "clinical_baseline"
+      ],
+      "feature_name": "therapy_class_chemotherapy",
+      "missingness_handling": "blank -> missing.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY4"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": true,
+      "used_in_transfer_C7": true
+    },
+    {
+      "classification": "direct_baseline_indicator",
+      "construction": "Parse documented THERAPY2 binary (non-steroidal AI class) 0/1. (exact M4 legacy definition reused.)",
+      "feature_blocks": [
+        "clinical_baseline"
+      ],
+      "feature_name": "therapy_class_nsai",
+      "missingness_handling": "blank -> missing.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY2"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": true,
+      "used_in_transfer_C7": true
+    },
+    {
+      "classification": "direct_baseline_indicator",
+      "construction": "Parse documented THERAPY3 binary (steroidal AI class) 0/1. (exact M4 legacy definition reused.)",
+      "feature_blocks": [
+        "clinical_baseline"
+      ],
+      "feature_name": "therapy_class_sai",
+      "missingness_handling": "blank -> missing.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY3"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": true,
+      "used_in_transfer_C7": true
+    },
+    {
+      "classification": "direct_baseline_indicator",
+      "construction": "Parse documented THERAPY1 binary (SERD/Fulvestrant class) 0/1. (exact M4 legacy definition reused.)",
+      "feature_blocks": [
+        "clinical_baseline"
+      ],
+      "feature_name": "therapy_class_serd",
+      "missingness_handling": "blank -> missing; THERAPY5 excluded due zero training support.",
+      "raw_kind": "numeric",
+      "source_columns": [
+        "THERAPY1"
+      ],
+      "support_requirements": "Fold-local training support >= min_raw_support; constant/single-value raw features dropped; encoded columns require >= min_encoded_support and non-duplicate linear independence.",
+      "used_in_compact_A0_B2": true,
+      "used_in_transfer_C7": true
+    }
+  ],
+  "experiment_fingerprint": "30a739968e8c56b935b7062911e7cb1108716a9e5aad84a72361bec3d4832b0b",
+  "historical_treatment_information_separate": {
+    "equivalence_to_baseline_THERAPY1_4_asserted": false,
+    "examples": [
+      "priormed_class_1",
+      "priormed_class_2",
+      "priormed_class_3",
+      "priormed_class_4",
+      "priormed_class_5",
+      "priormed_class_6",
+      "priormed_days_since_earliest_known_start",
+      "priormed_days_since_latest_known_end",
+      "priormed_reason_progression_induced",
+      "priormed_recorded_class_count",
+      "priormed_response_favorable",
+      "priormed_response_progression",
+      "priormed_response_stable",
+      "priormed_setting_adjuvant",
+      "priormed_setting_neoadjuvant",
+      "priormed_setting_other",
+      "priormed_valid_duration_max_days",
+      "priormed_valid_duration_median_days",
+      "priorrad_days_since_earliest_known_start",
+      "priorrad_days_since_latest_known_end"
+    ],
+    "preserved_under_T02_and_P3": true,
+    "tables": [
+      "PriorMED",
+      "PriorRAD",
+      "PriorSUR"
+    ],
+    "transfer_prior_feature_count": 40
+  },
+  "implementation_combined_sha256": "8267042ee526155a0ce1435071bc4ea55bf5f2498df8d5076cad8425aa7a0a34",
+  "implementation_version": "m29-treatment-conditional-survival-v1",
+  "interaction_note": "No interaction feature in accepted compact/F_SHARED_TRANSFER_V2/K05 spaces lists THERAPY1-5 as a direct source; therapy_class_count is a deterministic sum.",
+  "interactions_with_THERAPY_source_columns": [],
+  "milestone": "M29",
+  "preprocessing": {
+    "policy": "clinical_value_focused",
+    "scaling": "training mean/std (ddof=0) on retained encoded columns",
+    "support_filtering": {
+      "T01_retains": {
+        "derived_retained": [
+          "therapy_class_count"
+        ],
+        "direct_removed": [
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy"
+        ],
+        "family_T_retained": [
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy"
+        ]
+      },
+      "T02_removes": {
+        "categorical_family_T": [
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy"
+        ],
+        "compact_direct": [
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy"
+        ],
+        "transfer_direct_and_derived": [
+          "therapy_class_serd",
+          "therapy_class_nsai",
+          "therapy_class_sai",
+          "therapy_class_chemotherapy",
+          "therapy_class_count"
+        ]
+      },
+      "THERAPY5_excluded_before_feature_construction_zero_training_support": true,
+      "constant_tolerance": 1e-12,
+      "linear_dependence_filter": "training-only incremental linear-independence filter; dynamic per outer fold",
+      "min_encoded_support": 5,
+      "min_raw_support": 5
+    },
+    "treatment_missingness_handling": {
+      "categorical_missing_category": "__MISSING__",
+      "frozen_training_missing_counts": {
+        "THERAPY1": 0,
+        "THERAPY2": 0,
+        "THERAPY3": 0,
+        "THERAPY4": 0
+      },
+      "median_imputation_fit_training_only": true,
+      "missing_indicator_rule": "baseline numeric missing indicator only when training missing count > 0; none emitted on frozen development",
+      "rare_pool_category": "__OTHER_RARE__",
+      "raw_blank_to_missing": true,
+      "therapy_class_count_nan_if_constituent_missing": true
+    }
+  },
+  "raw_treatment_columns": {
+    "THERAPY1": {
+      "documented_meaning": "SERD / Fulvestrant",
+      "exclusion_reason": null,
+      "included_in_training_predictors": true,
+      "nonzero_training_support_count": 198,
+      "observed_nonmissing_count": 974,
+      "observed_value_counts": {
+        "0": 776,
+        "1": 198
+      }
+    },
+    "THERAPY2": {
+      "documented_meaning": "Non-steroidal aromatase inhibitor",
+      "exclusion_reason": null,
+      "included_in_training_predictors": true,
+      "nonzero_training_support_count": 743,
+      "observed_nonmissing_count": 974,
+      "observed_value_counts": {
+        "0": 231,
+        "1": 743
+      }
+    },
+    "THERAPY3": {
+      "documented_meaning": "Steroidal aromatase inhibitor",
+      "exclusion_reason": null,
+      "included_in_training_predictors": true,
+      "nonzero_training_support_count": 53,
+      "observed_nonmissing_count": 974,
+      "observed_value_counts": {
+        "0": 921,
+        "1": 53
+      }
+    },
+    "THERAPY4": {
+      "documented_meaning": "Chemotherapy",
+      "exclusion_reason": null,
+      "included_in_training_predictors": true,
+      "nonzero_training_support_count": 14,
+      "observed_nonmissing_count": 974,
+      "observed_value_counts": {
+        "0": 960,
+        "1": 14
+      }
+    },
+    "THERAPY5": {
+      "documented_meaning": "GnRH analogue",
+      "exclusion_reason": "zero_training_support_in_frozen_M3_development_partition",
+      "included_in_training_predictors": false,
+      "nonzero_training_support_count": 0,
+      "observed_nonmissing_count": 974,
+      "observed_value_counts": {
+        "0": 974
+      }
+    }
+  },
+  "ref_treatment_paths": [
+    "A0 compact direct indicators",
+    "B2 compact direct indicators",
+    "C7 transfer direct indicators + count + categorical family T projected geometry"
+  ],
+  "schema_version": "m29-treatment-lineage-v1",
+  "starting_checkpoint": "6956e0660b2f495fb458391b8ec719f096624bc4",
+  "treatment_consumed_by_REF_K05_P3": true,
+  "treatment_correlated_clinical_features_separate": {
+    "note": "Demographic, stage, metastatic, receptor, grade, ECOG and longitudinal clinical features are not deterministic functions of THERAPY1-5; they can correlate with treatment assignment through prognosis/selection and are not removed by T01/T02.",
+    "treatment_correlated_not_deterministic_examples": [
+      "age_group",
+      "menopausal_status",
+      "ethnicity",
+      "stage_initial",
+      "stage_baseline",
+      "time_since_initial_diagnosis_days",
+      "metastatic_indicator",
+      "locoregional_indicator",
+      "metastatic_location_slot_1",
+      "metastatic_location_slot_2",
+      "metastatic_location_slot_3",
+      "metastatic_location_slot_4",
+      "metastatic_location_slot_5",
+      "metastatic_location_slot_6",
+      "receptor_status_slot_1",
+      "receptor_status_slot_2",
+      "receptor_status_slot_3",
+      "histologic_grade_ordinal",
+      "histologic_grade_unknown",
+      "ecog_baseline",
+      "ecog_latest",
+      "ecog_change",
+      "ecog_best",
+      "ecog_worst",
+      "ecog_improved",
+      "ecog_worsened"
+    ]
+  }
+}
