@@ -36,6 +36,7 @@ from novartis_pfs.governance.inventory import (  # noqa: E402
 )
 from novartis_pfs.governance.m26x_artifacts import verify_m26x_artifacts  # noqa: E402
 from novartis_pfs.governance.m27a_artifacts import verify_m27a_deliverables  # noqa: E402
+from novartis_pfs.governance.m27ar_artifacts import verify_m27ar_artifacts  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -49,6 +50,7 @@ def run_checks(repo_root: Path) -> dict:
     protected = build_protected_evidence_report(repo_root)
     m26x_artifacts = verify_m26x_artifacts(repo_root)
     m27a_deliverables = verify_m27a_deliverables(repo_root, require_complete=True)
+    m27ar_artifacts = verify_m27ar_artifacts(repo_root)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -86,6 +88,8 @@ def run_checks(repo_root: Path) -> dict:
         failures.append("m26x_authorized_artifacts")
     if m27a_deliverables.get("status") != "PASS" or not m27a_deliverables.get("all_checks_passed"):
         failures.append("m27a_deliverables")
+    if m27ar_artifacts["status"] != "PASS":
+        failures.extend(m27ar_artifacts["failures"])
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -124,6 +128,10 @@ def run_checks(repo_root: Path) -> dict:
             "m26x_authorized_manifest_sha256": m26x_artifacts["manifest_sha256"],
             "m26x_frozen_phase1_sha256": m26x_artifacts["frozen_phase1_sha256"],
             "m26x_principal_report_sha256": m26x_artifacts["principal_report_sha256"],
+            "m27ar_artifact_status": m27ar_artifacts["status"],
+            "m27ar_artifact_count": m27ar_artifacts["verified_count"],
+            "m27ar_manifest_sha256": m27ar_artifacts["manifest_sha256"],
+            "m27ar_frozen_phase1_sha256": m27ar_artifacts["frozen_phase1_sha256"],
             "m27a_deliverables_status": m27a_deliverables["status"],
             "m27a_verified_count": m27a_deliverables["verified_count"],
             "m27a_registered_exact_count": m27a_deliverables["registered_exact_count"],

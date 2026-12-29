@@ -1,0 +1,62 @@
+{
+  "schema": "m27ar-synthetic-v1",
+  "checkpoint": "496c522ad6d00345aba8573ef04e3bc594d9b5ab",
+  "population_size": 974,
+  "scenarios": [
+    {
+      "name": "oracle_ph_null",
+      "seed": 71922,
+      "replicates": 700
+    },
+    {
+      "name": "estimated_independent_null",
+      "seed": 71923,
+      "replicates": 700
+    },
+    {
+      "name": "estimated_one_active",
+      "seed": 71924,
+      "replicates": 500
+    },
+    {
+      "name": "estimated_multiple_weak",
+      "seed": 71925,
+      "replicates": 500
+    },
+    {
+      "name": "estimated_redundant_active",
+      "seed": 71926,
+      "replicates": 500
+    },
+    {
+      "name": "oracle_nonlinear_conditional_null",
+      "seed": 71927,
+      "replicates": 350
+    },
+    {
+      "name": "oracle_nonph_conditional_null",
+      "seed": 71928,
+      "replicates": 350
+    }
+  ],
+  "prediction_methods": [
+    "D: independent unstratified random 487/487 split; train baseline and transforms on first half, fit both Cox models on second half.",
+    "Swap: reuse same split and exchange roles once; p = min(1, 2 * min(p_AB, p_BA)); requires valid constituent p-values for a common null."
+  ],
+  "working_null": "Cox working-model coefficients of one block given a single fitted score, with a split-trained fixed design. Oracle estimand and compressed estimated baseline need separate interpretation.",
+  "dgp": {
+    "baseline": "True U = (0.78 A + 0.42 sin(1.7 B) + 0.35 A B + 0.28(C^2-1))/0.985, independent standard normal A/B/C. Exponential event log-rate 0.69 U plus registered latent signals, except nonlinear case adds 0.35(U^2-1) and non-PH changes the slope from 1.15 to -0.15 at residual time 0.45.",
+    "censor": "Independent exponential clock conditionally on U, with rate 0.88 exp(0.35 U). Y rounded up on a 1/200 grid after generating status, causing ties. Expected events roughly 515 and observed concordance roughly 0.65; both measured, with no post-result retuning.",
+    "estimated_score": "Equal average of two separately standardized training-only predictors of -log(Y): CPU XGBoost histogram boosting with 24 rounds, depth 2, min child weight 24, eta .1, lambda 1; and NumPy ridge with alpha 24, unpenalized intercept, fixed nonlinear features and independent normal nuisance inputs. Fixed ranking surrogate, not a reconstruction of K05 or a correct Cox model by construction.",
+    "blocks": "Dimensions 1,2,2,3,3,4,6,8 after coding. Within-block Gaussian latent correlation 0.45; selected columns coded with correlated missingness, median imputation and a missingness flag using fit-half transforms. The oracle PH null has common correlation strength 0.85 across block first axes. Estimated null and independent active cases have independent first axes between blocks. The redundant-active case shares the generating signal along strongly correlated axes in blocks 1 and 2. Oracle misspecification scenarios embed true U squared or U in blocks 1 and 2, respectively, above all independent perturbations.",
+    "signals": "Log-HR log(1.13) per SD of the first latent axis in the active blocks; indices 1 alone, then 1/3/6/8, then shared axis in 1/2 plus an independent signal in 6. Redundant proxies are marginal predictive signals for their own block tests."
+  },
+  "multiplicity": "Run BH q=.10, Holm alpha=.05, BY q=.10 on each pipeline's same eight split-trained multidimensional LRT inputs. Hypothesis-family labels count only independent inactive blocks as negative in active scenarios. Oracle misspecification scenarios have latent conditional nulls but do not assume working nulls and their rejection rates are sensitivities. Report family-wise FP, FDP mean, TPR mean, marginal rejection with uncertainty where defined.",
+  "comparison": "Pair procedure outcomes by synthetic population. Use Wilson 95% intervals for probabilities and normal Monte Carlo intervals for bounded means/differences. Retain all scheduled denominators with failed block p=1, flag family failures, bound probabilities under arbitrary failed replicate outcomes. Marginal reference .05; historical BH global-null \u2264.075 and FDR \u2264.10 with uncertainty upper .15 displayed as reference, no certification about M27B. Inspect no comparative output before this registry is frozen.",
+  "numerical_checks": "Scalar per-event enumeration versus cumulative grouped-risk computation, finite differences, independent optimization, rank/rescaling/missingness/rare/constant/sparse/zero-event/monotone cases, basis invariance, exact Gaussian TOST operating characteristic and noncentral power root. Synthetic differential against existing M27A only after independent oracles are defined.",
+  "stop": "CPU-only, one statistical worker with BLAS threads=1, target process-tree RSS 2 GiB and ceiling 3 GiB; stop at 3600 seconds cumulative diagnostic wall, structural integrity/numerical failure, out-of-scope access, or more than 5% failed directional families in a completed scenario. Preserve all initially scheduled denominators for started scenarios and disclose unrun scenarios.",
+  "registration_revision": {
+    "initial_sha256": "3baec214bd7f5bd8317caf3d003f93c08f322fe44b3f1491729b193a4f768418",
+    "reason": "First launch stopped on import because scikit-learn was unavailable. No simulation ran and no comparative result existed. Replace only the surrogate implementation with installed XGBoost and NumPy."
+  }
+}

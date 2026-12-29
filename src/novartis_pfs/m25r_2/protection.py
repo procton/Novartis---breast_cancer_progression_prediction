@@ -15,6 +15,7 @@ from novartis_pfs.governance.historical_inventory import (
 )
 from novartis_pfs.governance.m26x_artifacts import verify_m26x_artifacts
 from novartis_pfs.governance.m27a_artifacts import verify_m27a_deliverables
+from novartis_pfs.governance.m27ar_artifacts import MANIFEST_PATH as M27AR_MANIFEST_PATH, verify_m27ar_artifacts
 
 from .config import (
     M23_CONFIG_SHA256,
@@ -142,6 +143,8 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
             migration_authorized_changes.append(x)
         else:
             unauthorized_changes.append(x)
+    m27ar_result = verify_m27ar_artifacts(root)
+    m27ar_ok = m27ar_result["status"] == "PASS"
     allowed_changes = sorted(allowed_changes)
     migration_authorized_changes = sorted(migration_authorized_changes)
     unauthorized_changes = sorted(unauthorized_changes)
@@ -171,6 +174,8 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(M25R3_AUTHORIZED_NEW_EXACT)
         | set(M26_AUTHORIZED_NEW_EXACT)
         | set(m26x_registered_paths)
+        | set(m27ar_result["registered_paths"])
+        | {M27AR_MANIFEST_PATH, "src/novartis_pfs/governance/m27ar_artifacts.py"}
         | {
             "configs/m25r_2_temporal_integrity.json",
             "scripts/run_m25r_2_campaign.py",
@@ -288,6 +293,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         and new_deliverables_ok
         and m26x_ok
         and m27a_ok
+        and m27ar_ok
     )
     return {
         "schema_version": "m25r-2-protected-evidence-v1",
@@ -337,6 +343,9 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         "m26x_authorized_artifacts_registered_count": int(m26x_result.get("registered_count", 0)),
         "m26x_authorized_artifacts_manifest_sha256": m26x_result.get("manifest_sha256"),
         "m26x_authorized_artifacts_exact_paths_only": True,
+        "m27ar_artifact_status": m27ar_result["status"],
+        "m27ar_artifact_verified_count": m27ar_result["verified_count"],
+        "m27ar_artifact_failures": m27ar_result["failures"],
         "m27a_deliverables_status": m27a_result.get("status"),
         "m27a_verified_count": int(m27a_result.get("verified_count", 0)),
         "m27a_registered_exact_count": int(m27a_result.get("registered_exact_count", 0)),

@@ -1,4 +1,6 @@
-# Current project state (M27A) — current status summary
+# Current project state (M27A.R) — current status summary
+
+**Independent audit** — `M27AR_COMPLETE_FORMAL_SCREENING_NOT_RECOMMENDED` is the audit's scientific disposition from checkpoint `496c522ad6d00345aba8573ef04e3bc594d9b5ab`. The review confirms the M27A marginal-versus-family qualification gap and recommends one separately authorized direct competitive comparison. Formal BIRS was not executed. M27B and new patient-level work remain unauthorized. See the [independent review](../reports/M27AR_independent_statistical_review.md), [future specification](../reports/m27ar/RECOMMENDED_NEXT_EXPERIMENT.md) and ADR-097. The table retains preceding milestone evidence.
 
 **Governance-Version:** `m25r3-1` | **Latest engineering milestone:** M27A synthetic Block Information Resolution statistical engine and calibration | **Latest scientific milestone:** M26 — Time-Dependent Integrated Pairwise Survival Ranking (completed locally; principal status **`M26_NEGATIVE_OR_INCONCLUSIVE_RESULT`**; awaiting Architect review).
 

@@ -35,6 +35,12 @@ from novartis_pfs.governance.m26x_artifacts import (
     load_m26x_manifest,
     verify_m26x_artifacts,
 )
+from novartis_pfs.governance.m27ar_artifacts import (
+    ARTIFACT_PATHS as M27AR_PATHS,
+    MANIFEST_PATH as M27AR_MANIFEST_PATH,
+    PHASE_ONE_PATH as M27AR_PHASE_ONE_PATH,
+    verify_m27ar_artifacts,
+)
 from novartis_pfs.governance.m27a_artifacts import (
     M27A_AUTHORIZED_EXACT,
     M27A_AUTHORIZED_NEW_PREFIXES,
@@ -161,11 +167,22 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
     assert inv["all_active_rules_have_existing_destination"] is True
     # Generated report and CSV traceability exist and match schema.
     committed = json.loads((ROOT / "reports/m25r_3_governance_inventory.json").read_text(encoding="utf-8"))
-    assert committed["entry_count"] == inv["entry_count"]
-    assert committed["classification_counts"] == inv["classification_counts"]
+    historical_classes = {row["rule_id"]: row["classification"] for row in committed["entries"]}
+    live_classes = {row["rule_id"]: row["classification"] for row in entries}
+    extension = {"ADR-097": "HISTORICAL_MILESTONE"}
+    assert historical_classes.keys().isdisjoint(extension)
+    assert live_classes == historical_classes | extension
+    historical_live = [row for row in entries if row["rule_id"] in historical_classes]
+    assert committed["entry_count"] == len(historical_live)
+    historical_live_counts = {
+        label: sum(row["classification"] == label for row in historical_live)
+        for label in committed["classification_counts"]
+    }
+    assert committed["classification_counts"] == historical_live_counts
+    assert inv["entry_count"] == committed["entry_count"] + len(extension)
     csv_lines = (ROOT / "reports/m25r_3_governance_traceability.csv").read_text(encoding="utf-8").splitlines()
     assert csv_lines[0] == ",".join(TRACEABILITY_FIELDS)
-    assert len(csv_lines) == inv["entry_count"] + 1
+    assert len(csv_lines) == len(historical_live) + 1
 
 
 def test_startup_readiness_answers_all_20_and_protected_evidence_clean() -> None:
@@ -217,6 +234,9 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     m27a_check = verify_m27a_deliverables(ROOT, require_complete=True)
     assert m27a_check["status"] == "PASS" and m27a_check["all_checks_passed"] is True
     assert m27a_check["verified_report_count"] == len(M27A_AUTHORIZED_REPORT_PATHS)
+    m27ar_check = verify_m27ar_artifacts(ROOT)
+    assert m27ar_check["status"] == "PASS", m27ar_check["failures"]
+    assert set(m27ar_check["registered_paths"]) == M27AR_PATHS
     baseline = MIGRATION_STARTING_CHECKPOINT
     diff = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--name-only", baseline, "--", "."],
@@ -251,6 +271,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or rel in allowed_exact
             or any(rel.startswith(p) for p in allowed_prefixes)
             or rel in m26x_registered
+            or rel in m27ar_check["registered_paths"]
             or rel in M27A_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M27A_AUTHORIZED_NEW_PREFIXES)
         ):
@@ -271,3 +292,25 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert payload["summary"]["migration_entries"] == 22
     assert payload["summary"]["registered_notebooks"] == 12
     assert payload["summary"]["onboarding_questions_answered"] == 20
+
+
+def test_m27ar_artifact_registration_rejects_unknown_mutated_and_symlinked_paths(tmp_path: Path) -> None:
+    for relative in M27AR_PATHS | {M27AR_MANIFEST_PATH}:
+        output = tmp_path / relative
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes((ROOT / relative).read_bytes())
+    assert verify_m27ar_artifacts(tmp_path)["status"] == "PASS"
+
+    for file in ("unexpected.md", "data.csv", "notebook.ipynb", "weights.bin"):
+        rogue = tmp_path / "reports/m27ar" / file
+        rogue.write_text("unregistered", encoding="utf-8")
+        assert verify_m27ar_artifacts(tmp_path)["status"] == "FAIL"
+        rogue.unlink()
+
+    phase_one = tmp_path / M27AR_PHASE_ONE_PATH
+    assert phase_one.is_file()
+    phase_one.write_bytes(phase_one.read_bytes() + b"\n")
+    assert "SHA-256 mismatch" in verify_m27ar_artifacts(tmp_path)["failures"][0]
+    phase_one.unlink()
+    phase_one.symlink_to(ROOT / M27AR_PHASE_ONE_PATH)
+    assert "symlink rejected" in verify_m27ar_artifacts(tmp_path)["failures"][0]

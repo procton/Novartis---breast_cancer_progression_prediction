@@ -1,0 +1,205 @@
+{
+  "schema": "m27ar-findings-v1",
+  "findings": [
+    {
+      "identifier": "AR-01",
+      "severity": "HIGH",
+      "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+      "exact_claim": "The overall calibrated status checks N3 marginal D after the hard gates and does not conjunctively check the preferred-method requirements.",
+      "source_references": [
+        "src/novartis_pfs/m27a/runner.py:1456",
+        "configs/m27a_birs_statistical_engine.json:24"
+      ],
+      "independent_verification": "Traced status branch and report propagation; only n3_methods[D].calibration_decision controls the positive method status.",
+      "counterevidence": "Earlier numerical, resource and protected gates exist; N3 .049 meets the marginal criterion.",
+      "scientific_consequences": "The historical status is too broad for proposed family qualification.",
+      "recommended_correction": "Use marginal-pass wording and overall exploratory disposition under the frozen criteria.",
+      "historical_evidence_implications": "Preserve the historical status label and aggregate evidence as emitted.",
+      "remaining_uncertainty": "Impact on real data is unresolved and untested."
+    },
+    {
+      "identifier": "AR-02",
+      "severity": "HIGH",
+      "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+      "exact_claim": "The M27A family simulation calibrates an oracle full-cohort one-column efficient-score pipeline, not the proposed estimated multidimensional split LRT.",
+      "source_references": [
+        "src/novartis_pfs/m27a/multiplicity.py:96",
+        "src/novartis_pfs/m27a/multiplicity.py:153",
+        "reports/m27a_proposed_m27b_protocol.md:63"
+      ],
+      "independent_verification": "Traced all eight p-value inputs to the cached null and scalar block slices.",
+      "counterevidence": "BH/Holm/BY are actually run on the synthetic oracle family.",
+      "scientific_consequences": "Neither observed family rejection nor conservatism qualifies Method D.",
+      "recommended_correction": "Describe family-specific evidence; if future formal claims are authorized calibrate the actual pipeline and preserve estimand labels.",
+      "historical_evidence_implications": "Do not overwrite existing reports or config.",
+      "remaining_uncertainty": "Real family dependence, marginal tails and censoring are unidentified."
+    },
+    {
+      "identifier": "AR-03",
+      "severity": "HIGH",
+      "evidence_classification": "VERIFIED_BY_DERIVATION",
+      "exact_claim": "BH fails the frozen .075 point FWER bar at .092 while meeting the FDR and upper-uncertainty criteria.",
+      "source_references": [
+        "configs/m27a_birs_statistical_engine.json:36",
+        "reports/m27a_multiple_testing.json"
+      ],
+      "independent_verification": "Global-null FDP equals the indicator of any rejection; 46/500=.092, Wilson [.0697,.1205]. Independent exact uniform nulls can give FWER=.10 for BH .10.",
+      "counterevidence": "Monte Carlo interval includes .075 and .10, and the historical correlated strong-null row is lower.",
+      "scientific_consequences": "Gate failure and evidence of excess true size are distinct judgments.",
+      "recommended_correction": "Keep frozen gate; revise any future protocol prospectively around its intended error target.",
+      "historical_evidence_implications": "Preserve all historical counts and thresholds.",
+      "remaining_uncertainty": "True FWER at .075 remains compatible with original finite replication."
+    },
+    {
+      "identifier": "AR-04",
+      "severity": "HIGH",
+      "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+      "exact_claim": "Cox structural rank includes affine aliases and near-collinear score truncation is scale-dependent.",
+      "source_references": [
+        "src/novartis_pfs/m27a/cox.py:65",
+        "src/novartis_pfs/m27a/cox.py:669",
+        "reports/m27ar/08_independent_numerical_checks.json"
+      ],
+      "independent_verification": "Centered rank 2 vs reported 3; affine duplicate LRT failed; same one-dimensional span rescaled by 1e-7 yielded df 0 instead of 1.",
+      "counterevidence": "Regular full-rank and exact unshifted duplicate examples work.",
+      "scientific_consequences": "Nominal df and estimability can diverge for hierarchy, indicator and spline designs.",
+      "recommended_correction": "Use centered identifiable spans, relative tolerances and explicit invalid-fit outcomes.",
+      "historical_evidence_implications": "Existing successful ordinary numerical checks remain valid.",
+      "remaining_uncertainty": "Frequency with real blocks unmeasured."
+    },
+    {
+      "identifier": "AR-05",
+      "severity": "HIGH",
+      "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+      "exact_claim": "The Cox optimizer can report convergence on monotone likelihood and a rare binary zero-event level.",
+      "source_references": [
+        "src/novartis_pfs/m27a/cox.py:421",
+        "reports/m27ar/08_independent_numerical_checks.json"
+      ],
+      "independent_verification": "Scalar risk enumeration proves strictly improving monotone sequence; M27A reports OK and no separation flag for a complete ordering.",
+      "counterevidence": "No-event and constant-only designs are rejected; regular optimizer agrees with independent root.",
+      "scientific_consequences": "Sparse effects may emit inappropriate Wilks or Wald inference.",
+      "recommended_correction": "Require risk-set contrast and monotone-likelihood checks, suppress classical inference for irregular fits.",
+      "historical_evidence_implications": "Synthetic accepted evidence can be cited within its tested support.",
+      "remaining_uncertainty": "No estimate of actual frequency from this review."
+    },
+    {
+      "identifier": "AR-06",
+      "severity": "HIGH",
+      "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+      "exact_claim": "Method D fits medians, scales and indicators on training but structural rank on the inference design; an injected split can bypass isolation checks.",
+      "source_references": [
+        "src/novartis_pfs/m27a/crossfit.py:204",
+        "src/novartis_pfs/m27a/cox.py:597",
+        "src/novartis_pfs/m27a/simulation.py:504"
+      ],
+      "independent_verification": "Traced method_d_replicate through nested_lrt to fit_cox structural_design on evaluation rows. precomputed_split is assigned unchecked.",
+      "counterevidence": "Default generator gives disjoint sets and preprocess parameters are fit on training.",
+      "scientific_consequences": "The promised exact train-rank claim is false. Existence of overlap in historical runs is not established.",
+      "recommended_correction": "Validate explicit split indices and use train-frozen basis with evaluation estimability checks.",
+      "historical_evidence_implications": "Retain historical empirical calibration for generated splits.",
+      "remaining_uncertainty": "Selection conditional on evaluation covariates is not necessarily invalid under an honest correct conditional model."
+    },
+    {
+      "identifier": "AR-07",
+      "severity": "HIGH",
+      "evidence_classification": "SUPPORTED_BY_LITERATURE",
+      "exact_claim": "Out-of-fold scoring and swapping do not guarantee Wilks inference or a common conditional null.",
+      "source_references": [
+        "src/novartis_pfs/m27a/crossfit.py:105",
+        "reports/m27ar/05_crossfit_and_sample_split_review.md",
+        "reports/m27ar/15_recommended_method_comparison.md"
+      ],
+      "independent_verification": "Two-subject counterexample, nuisance expansion and explicit common-null merging proof.",
+      "counterevidence": "N3 B=.044 and D=.049; a correctly specified independent split supports conventional conditional inference.",
+      "scientific_consequences": "Do not pool repeated scores as fixed independent covariates or infer from two dependent split p-values without a merger.",
+      "recommended_correction": "Use strict nested predictive evaluation; any formal replacement needs score-target and nuisance justification.",
+      "historical_evidence_implications": "No published empirical result changed.",
+      "remaining_uncertainty": "No K05-specific asymptotic stability result."
+    },
+    {
+      "identifier": "AR-08",
+      "severity": "HIGH",
+      "evidence_classification": "VERIFIED_BY_DIAGNOSTIC",
+      "exact_claim": "A rank-matched nonlinear surrogate can show weak tail calibration and predictive-proxy rejections under a latent conditional null.",
+      "source_references": [
+        "reports/m27ar/07_simulation_registration.json",
+        "reports/m27ar/09_independent_calibration_results.json"
+      ],
+      "independent_verification": "Matched 3,600 synthetic populations. Estimated null BH .113/.114; nonlinear latent-null BH .994/1.000, split/swap.",
+      "counterevidence": "Oracle PH controlled marginal behavior and swap increased weak-alternative power.",
+      "scientific_consequences": "Using a stricter family correction cannot recover latent conditional independence.",
+      "recommended_correction": "Keep working-model and latent claims separate and do not screen real data for formal BIRS discovery.",
+      "historical_evidence_implications": "Independent supplementary evidence; original synthetic results unchanged.",
+      "remaining_uncertainty": "Surrogate, stress effect size, ties and finite MC precision limit extrapolation."
+    },
+    {
+      "identifier": "AR-09",
+      "severity": "MEDIUM",
+      "evidence_classification": "VERIFIED_BY_DERIVATION",
+      "exact_claim": "Scalar TOST is valid with calibrated intervals, while the multivariate normal plug-in percentile procedure does not provide general confidence coverage.",
+      "source_references": [
+        "src/novartis_pfs/m27a/equivalence.py:29",
+        "src/novartis_pfs/m27a/equivalence.py:116",
+        "reports/m27a_equivalence_assessment.json"
+      ],
+      "independent_verification": "Two-sided central percentile interval has positive lower bound almost surely at gamma=0 with nonsingular draws. Conditional-covariance estimation is frozen. Half-information unit-SE TOST interval is empty.",
+      "counterevidence": "The selected quadratic norm is invariant under invertible linear recodings for fixed subspaces; the upper bound may be conservative.",
+      "scientific_consequences": "An equivalence claim needs a validated directional bound and target-specific practical margin.",
+      "recommended_correction": "Use a joint confidence-region upper bound only if material exclusion is required.",
+      "historical_evidence_implications": "Historical scalar coverage and empirical exclusion rates remain descriptive.",
+      "remaining_uncertainty": "Upper-tail boundary coverage across real designs remains unresolved."
+    },
+    {
+      "identifier": "AR-10",
+      "severity": "MEDIUM",
+      "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+      "exact_claim": "Method C holds out both predictions and risk-set scoring, but reported mean likelihood is a raw fold contrast and its contribution flag overstates what is persisted.",
+      "source_references": [
+        "src/novartis_pfs/m27a/crossfit.py:261",
+        "src/novartis_pfs/m27a/information.py:182",
+        "reports/m27a_crossfit_calibration.json"
+      ],
+      "independent_verification": "Traced held-out risk sums, per-event values and aggregate fold record with fingerprint but no vector field.",
+      "counterevidence": "All 200 runs completed; paired risk sets and no chi-square conversion are correct.",
+      "scientific_consequences": "Report per-event units and uncertainty that respects risk-set and repeated CV dependence.",
+      "recommended_correction": "Use the C principle to evaluate one competitive candidate with fixed-prediction sensitivity.",
+      "historical_evidence_implications": "Prior Method C metrics remain valid as raw fold contrasts.",
+      "remaining_uncertainty": "Training variability requires a justified refit-aware method."
+    },
+    {
+      "identifier": "AR-11",
+      "severity": "MEDIUM",
+      "evidence_classification": "VERIFIED_BY_SOURCE_REVIEW",
+      "exact_claim": "Claude's LRT versus concordance benchmark compares same-data regression inference to fixed apparent predictions.",
+      "source_references": [
+        "reports/m26x/diagnostics/lrt_vs_deltac_power.py:84",
+        "reports/m26x/11_statistical_and_validation_assessment.md",
+        "reports/m27a_likelihood_vs_concordance.json"
+      ],
+      "independent_verification": "Both fitted predictors are scored on the same simulated subjects and paired bootstrap only resamples scores/outcomes.",
+      "counterevidence": "The synthetic exercise is explicitly labeled apparent in Claude's assessment, and likelihood can be more sensitive to modeled association.",
+      "scientific_consequences": "The observed power ratio cannot qualify out-of-sample risk comparison or prove that ranking utility screening is futile.",
+      "recommended_correction": "Put concordance at the decision endpoint and use likelihood to diagnose fit.",
+      "historical_evidence_implications": "Keep original claims scoped to their simulation.",
+      "remaining_uncertainty": "True attainable gain and transfer support are unknown."
+    },
+    {
+      "identifier": "AR-12",
+      "severity": "MEDIUM",
+      "evidence_classification": "SUPPORTED_BY_LITERATURE",
+      "exact_claim": "Approximate permutation and acquisition or K05 duplication controls cannot establish a conditional null.",
+      "source_references": [
+        "src/novartis_pfs/m27a/permutation.py:54",
+        "reports/m27a_permutation_diagnostics.json",
+        "reports/m26x/RECOMMENDED_NEXT_EXPERIMENT.md:150"
+      ],
+      "independent_verification": "Conditional exchangeability applies only with the correct full-block law and observed outcome independence. Duplicated input can help after score compression.",
+      "counterevidence": "Finite-rank p formula is correct with exchangeability, and known-conditional synthetic diagnostics illustrate valid settings.",
+      "scientific_consequences": "A controls pass neither tests independence nor validates real-data marginal tests.",
+      "recommended_correction": "Use pure synthetic noise for falsification and label availability/redundancy as matched diagnostics.",
+      "historical_evidence_implications": "Historical simulation results remain useful sensitivity evidence.",
+      "remaining_uncertainty": "Real conditional laws and trial acquisition are unknown."
+    }
+  ]
+}
