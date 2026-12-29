@@ -1,0 +1,2361 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_canonical_sha256": "611d59330c9ef80b068d9a5d409498100618e3386d710ac623229e9a053d2e58",
+  "config_file_sha256": "f07879971b20f54dbe9bf4cc6260cdd23331d4e6f76baff2e3f1c405ec0fa46d",
+  "config_path": "configs/m27a_birs_statistical_engine.json",
+  "experiment_fingerprint": "e69ec1d1734c3a13ea21fbf78f4941d7d2a964a55f7d31b80758762e224aac5d",
+  "family_notes": {
+    "N0": "Oracle known true baseline score; independent Gaussian block; Method A classical nested Breslow LRT.",
+    "N1": "Candidate correlated with oracle baseline but no additional hazard effect; conditional null remains valid.",
+    "N2": "Correlated multi-column null blocks with dimensions 1/2/4/8; deterministic structural rank/effective df.",
+    "N3": "Estimated synthetic baseline Cox model from baseline covariates; methods A/B/C/D; candidate true-null independent of baseline and outcome; recovery variant separately classified.",
+    "N4": "Missingness mechanisms with fixed-median oracle synthetic preprocessing and explicit indicators counted in effective df; strict training-only preprocessing is used in Methods C/D.",
+    "N5": "Covariate-dependent censoring depending on included covariates; assumption sensitivity, not automatically a false positive under correctly specified conditional censoring.",
+    "N6": "Time-varying baseline effect under constant-coefficient fitted null; baseline misspecification sensitivity.",
+    "N7": "Nonlinear baseline effect with correlated candidate; linear baseline versus quadratic calibration control.",
+    "N8": "Acquisition-sensitive negative-control stress; four mechanisms distinguished; omitted-information recovery is not a true null relative to intended baseline."
+  },
+  "implementation_combined_sha256": "1b5224a4e7cac62e8b538caccc0570f0e6c95133e7a08e54c6ecf4d7f2233ad9",
+  "implementation_files": {
+    "__init__.py": "062eca714c55d95b57dd52fe7f41557d2be09dce3db85baa0df945c9431785ab",
+    "config.py": "9eb4b623e66d62d9d6876a5b5b2717d46ab95852fb49055b2f4674b311193d08",
+    "cox.py": "ef3cec51d228d7d9fd45a7f2b901535b498092639afaad535066d7bf1fc2c776",
+    "crossfit.py": "ee92f03667ed298cf31741dca5c9f372a96c8761bbef843a6916647b90a76973",
+    "equivalence.py": "dc47529172b8224c63370cbbb6c42523c060853b6ccad0311eae81da197aa76d",
+    "information.py": "fe9a1500def9f57eea60cd25a3c4bf32cf87ab58ed69c8373be3b7f70b89ecab",
+    "multiplicity.py": "c9e8d7d949ab3b1f0a67a50d86a3cc7baf2640185255a7de6d6fcc6ed7f2843f",
+    "permutation.py": "f662e05630b780cee02d054966cad62d54c896a2ed2467f2509f9929588c64bd",
+    "power.py": "81c2e9dae32a5ebfbaa8b5e76c29a91aa7d8a5705ca4dfb3f1dc124bc171fc30",
+    "runner.py": "27e34f46a0a283ada145ebb1e1c17b49cec34eb48b9764e5dd7dc893889735a3",
+    "simulation.py": "8d81e3daf764bdc021cb8613a804b21f9c5323af905c01d02f49afde1bb921fc",
+    "store.py": "b0d10be0dd42dec0a795980e6ad5d5befaddc27a93482950342fe519456904b3",
+    "verification.py": "eb435322047cd0671fd8fc3381d26972336dfce18a80ecba199df9423b628c00"
+  },
+  "implementation_version": "m27a-birs-statistical-engine-v1",
+  "milestone": "M27A",
+  "nominal_alpha": 0.05,
+  "post_lock_exploratory_secondary_anomaly_investigation": {
+    "anomalies": {
+      "N2_block_dim2:A": {
+        "additional_empirical_type_i_error": 0.0525,
+        "additional_mc_se": 0.004987171041783107,
+        "additional_rejections": 105,
+        "additional_replicates": 2000,
+        "additional_valid": 2000,
+        "additional_wilson_95ci": [
+          0.04355496702511128,
+          0.06316079029161008
+        ],
+        "interpretation": "Exploratory fresh-seed follow-up; locked predeclared result and calibration decision remain unchanged. Consistent with Monte Carlo fluctuation in a secondary small-replicate family.",
+        "locked_decision": "FAIL_ANTICONSERVATIVE",
+        "locked_empirical_type_i_error": 0.085,
+        "locked_replicates": 400
+      }
+    },
+    "does_not_change_locked_decisions": true,
+    "exploratory_label": true,
+    "schema_version": "m27a-post-lock-secondary-anomaly-investigation-v1"
+  },
+  "scenarios": {
+    "N0_oracle_gaussian": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6797630329739447,
+          "mean": 0.6508816561217143,
+          "min": 0.621864101121057,
+          "sd": 0.012583760143114962
+        },
+        "censored": {
+          "max": 481.0,
+          "mean": 455.84,
+          "min": 428.0,
+          "sd": 13.592254697256893
+        },
+        "censoring_fraction": {
+          "max": 0.49383983572895274,
+          "mean": 0.46800821355236144,
+          "min": 0.4394250513347022,
+          "sd": 0.013955086958169292
+        },
+        "comparable_pair_count": {
+          "max": 269076.0,
+          "mean": 245986.46,
+          "min": 225475.0,
+          "sd": 8580.962840723501
+        },
+        "event_fraction": {
+          "max": 0.5605749486652978,
+          "mean": 0.5319917864476386,
+          "min": 0.5061601642710473,
+          "sd": 0.013955086958169292
+        },
+        "events": {
+          "max": 546.0,
+          "mean": 518.16,
+          "min": 493.0,
+          "sd": 13.592254697256891
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.06674260567415592,
+          "mean": 0.0239702880591831,
+          "min": 0.0008811132129325756,
+          "sd": 0.01681128976113442
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.2,
+          "min": 3.0,
+          "sd": 0.6998542122237651
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.06674260567415592,
+          "mean": 0.0239702880591831,
+          "min": 0.0008811132129325756,
+          "sd": 0.01681128976113442
+        },
+        "mean_conditional_feature_variance": {
+          "max": 1.1179420509991709,
+          "mean": 1.004210204085479,
+          "min": 0.9268223786134527,
+          "sd": 0.044848344390812395
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.4214417744916821,
+          "mean": 0.36798818034030023,
+          "min": 0.31034482758620685,
+          "sd": 0.029492088860539056
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "PASS_CALIBRATED",
+          "empirical_type_i_error": 0.0545,
+          "failed": 0,
+          "fraction_p_lt_005": 0.0545,
+          "mc_se": 0.005075911248239078,
+          "mean_p_value": 0.5021856678606628,
+          "median_p_value": 0.4971391866613084,
+          "rejections": 109,
+          "valid": 2000,
+          "wilson_95ci": [
+            0.045378356153563185,
+            0.06532973297403316
+          ]
+        }
+      },
+      "scenario": {
+        "description": "Oracle known true baseline linear predictor; independent Gaussian noise block.",
+        "dim": 1,
+        "family": "N0",
+        "id": "N0_oracle_gaussian",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 2000,
+        "score_correlation": 0.0,
+        "within_block_correlation": 0.0
+      }
+    },
+    "N1_correlated_r00": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6743372823601561,
+          "mean": 0.6529251692729252,
+          "min": 0.6145851576883482,
+          "sd": 0.01216405616302951
+        },
+        "censored": {
+          "max": 489.0,
+          "mean": 457.2,
+          "min": 410.0,
+          "sd": 17.631141280618873
+        },
+        "censoring_fraction": {
+          "max": 0.502053388090349,
+          "mean": 0.4694045174537988,
+          "min": 0.42094455852156054,
+          "sd": 0.018101787762442378
+        },
+        "comparable_pair_count": {
+          "max": 273945.0,
+          "mean": 246305.94,
+          "min": 225592.0,
+          "sd": 9557.555230074184
+        },
+        "event_fraction": {
+          "max": 0.5790554414784395,
+          "mean": 0.5305954825462011,
+          "min": 0.49794661190965095,
+          "sd": 0.018101787762442378
+        },
+        "events": {
+          "max": 564.0,
+          "mean": 516.8,
+          "min": 485.0,
+          "sd": 17.63114128061887
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.08037616465243544,
+          "mean": 0.027554882466903307,
+          "min": 0.0002960378238749152,
+          "sd": 0.019954147567196576
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.26,
+          "min": 3.0,
+          "sd": 0.63277813115286
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.08037616465243544,
+          "mean": 0.027554882466903307,
+          "min": 0.0002960378238749152,
+          "sd": 0.019954147567196576
+        },
+        "mean_conditional_feature_variance": {
+          "max": 1.1065228549382404,
+          "mean": 1.006672006098867,
+          "min": 0.9360910964299821,
+          "sd": 0.040037671946070164
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.44789762340036565,
+          "mean": 0.37017563341321413,
+          "min": 0.3004032258064516,
+          "sd": 0.030268291238531538
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "PASS_CALIBRATED",
+          "empirical_type_i_error": 0.04666666666666667,
+          "failed": 0,
+          "fraction_p_lt_005": 0.04666666666666667,
+          "mc_se": 0.008610931897776695,
+          "mean_p_value": 0.490596789878974,
+          "median_p_value": 0.48123502135321683,
+          "rejections": 28,
+          "valid": 600,
+          "wilson_95ci": [
+            0.03248188567095377,
+            0.06661938991480156
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 1,
+        "family": "N1",
+        "id": "N1_correlated_r00",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 600,
+        "score_correlation": 0.0,
+        "within_block_correlation": 0.0
+      }
+    },
+    "N1_correlated_r05": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6894083741682907,
+          "mean": 0.6540402576311948,
+          "min": 0.6276963785325127,
+          "sd": 0.014117701018807506
+        },
+        "censored": {
+          "max": 489.0,
+          "mean": 455.84,
+          "min": 423.0,
+          "sd": 15.67965014186951
+        },
+        "censoring_fraction": {
+          "max": 0.502053388090349,
+          "mean": 0.4680082135523614,
+          "min": 0.4342915811088296,
+          "sd": 0.01609820343107752
+        },
+        "comparable_pair_count": {
+          "max": 266915.0,
+          "mean": 247099.88,
+          "min": 228338.0,
+          "sd": 8565.151098039361
+        },
+        "event_fraction": {
+          "max": 0.5657084188911704,
+          "mean": 0.5319917864476387,
+          "min": 0.49794661190965095,
+          "sd": 0.01609820343107752
+        },
+        "events": {
+          "max": 551.0,
+          "mean": 518.16,
+          "min": 485.0,
+          "sd": 15.67965014186951
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5467775220921933,
+          "mean": 0.502574226720176,
+          "min": 0.46041275060480014,
+          "sd": 0.0220604187141503
+        },
+        "max_event_tie_group": {
+          "max": 5.0,
+          "mean": 4.22,
+          "min": 3.0,
+          "sd": 0.5816935163286381
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5467775220921933,
+          "mean": 0.502574226720176,
+          "min": 0.46041275060480014,
+          "sd": 0.0220604187141503
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8131571003012802,
+          "mean": 0.7432981944507724,
+          "min": 0.6681222538311308,
+          "sd": 0.03046265674100457
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.42418426103646834,
+          "mean": 0.36626748794114194,
+          "min": 0.3099415204678363,
+          "sd": 0.02599369215537165
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.06,
+          "failed": 0,
+          "fraction_p_lt_005": 0.06,
+          "mc_se": 0.009695359714832657,
+          "mean_p_value": 0.47717781814539784,
+          "median_p_value": 0.4679817352096637,
+          "rejections": 36,
+          "valid": 600,
+          "wilson_95ci": [
+            0.04365142875945407,
+            0.08194686813260255
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 1,
+        "family": "N1",
+        "id": "N1_correlated_r05",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 600,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.0
+      }
+    },
+    "N1_correlated_r08": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6809272108871651,
+          "mean": 0.6517174613444005,
+          "min": 0.6220864269625428,
+          "sd": 0.013894681612513284
+        },
+        "censored": {
+          "max": 502.0,
+          "mean": 456.24,
+          "min": 425.0,
+          "sd": 16.21735024532651
+        },
+        "censoring_fraction": {
+          "max": 0.515400410677618,
+          "mean": 0.46841889117043123,
+          "min": 0.43634496919917864,
+          "sd": 0.016650256925386558
+        },
+        "comparable_pair_count": {
+          "max": 271089.0,
+          "mean": 246547.16,
+          "min": 222453.0,
+          "sd": 9524.446599939654
+        },
+        "event_fraction": {
+          "max": 0.5636550308008214,
+          "mean": 0.5315811088295688,
+          "min": 0.48459958932238195,
+          "sd": 0.01665025692538656
+        },
+        "events": {
+          "max": 549.0,
+          "mean": 517.76,
+          "min": 472.0,
+          "sd": 16.21735024532651
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.8289259678655905,
+          "mean": 0.7991089251896539,
+          "min": 0.7683699352854224,
+          "sd": 0.013161328198770226
+        },
+        "max_event_tie_group": {
+          "max": 7.0,
+          "mean": 4.3,
+          "min": 3.0,
+          "sd": 0.6468132241526726
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.8289259678655905,
+          "mean": 0.7991089251896539,
+          "min": 0.7683699352854224,
+          "sd": 0.013161328198770226
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.39539715440797296,
+          "mean": 0.3608658815345698,
+          "min": 0.34021967320918717,
+          "sd": 0.01504619443808663
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.43045112781954886,
+          "mean": 0.3711880333945551,
+          "min": 0.29501915708812265,
+          "sd": 0.0316808915068643
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "PASS_CALIBRATED",
+          "empirical_type_i_error": 0.05,
+          "failed": 0,
+          "fraction_p_lt_005": 0.05,
+          "mc_se": 0.008897565210026092,
+          "mean_p_value": 0.49658228025710666,
+          "median_p_value": 0.4920154830552593,
+          "rejections": 30,
+          "valid": 600,
+          "wilson_95ci": [
+            0.03524526778459468,
+            0.07048026312773596
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 1,
+        "family": "N1",
+        "id": "N1_correlated_r08",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 600,
+        "score_correlation": 0.8,
+        "within_block_correlation": 0.0
+      }
+    },
+    "N2_block_dim1": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6870318708259363,
+          "mean": 0.6546833874144197,
+          "min": 0.6303148778911389,
+          "sd": 0.013771471186218952
+        },
+        "censored": {
+          "max": 514.0,
+          "mean": 455.5,
+          "min": 420.0,
+          "sd": 19.409917515517257
+        },
+        "censoring_fraction": {
+          "max": 0.5277207392197125,
+          "mean": 0.4676591375770021,
+          "min": 0.4312114989733059,
+          "sd": 0.019928046730510525
+        },
+        "comparable_pair_count": {
+          "max": 268030.0,
+          "mean": 246518.52,
+          "min": 223897.0,
+          "sd": 9924.358969151177
+        },
+        "event_fraction": {
+          "max": 0.5687885010266941,
+          "mean": 0.5323408624229979,
+          "min": 0.4722792607802875,
+          "sd": 0.01992804673051053
+        },
+        "events": {
+          "max": 554.0,
+          "mean": 518.5,
+          "min": 460.0,
+          "sd": 19.409917515517257
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5598129471173796,
+          "mean": 0.5050035392485929,
+          "min": 0.4506747298454743,
+          "sd": 0.02533351278236675
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.3,
+          "min": 3.0,
+          "sd": 0.6468132241526726
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5598129471173796,
+          "mean": 0.5050035392485929,
+          "min": 0.4506747298454743,
+          "sd": 0.02533351278236675
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8019175583352159,
+          "mean": 0.73902964797624,
+          "min": 0.6843718227839517,
+          "sd": 0.03295869383261487
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.429097605893186,
+          "mean": 0.36506073339134,
+          "min": 0.3044280442804428,
+          "sd": 0.028608634239099404
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "PASS_CALIBRATED",
+          "empirical_type_i_error": 0.0425,
+          "failed": 0,
+          "fraction_p_lt_005": 0.0425,
+          "mc_se": 0.010086345968684596,
+          "mean_p_value": 0.4894403227914394,
+          "median_p_value": 0.49746637802800997,
+          "rejections": 17,
+          "valid": 400,
+          "wilson_95ci": [
+            0.026701694991131116,
+            0.06700205432475019
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 1,
+        "family": "N2",
+        "id": "N2_block_dim1",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.4
+      }
+    },
+    "N2_block_dim2": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6807919849933117,
+          "mean": 0.6514643202524519,
+          "min": 0.6245116997895358,
+          "sd": 0.013365548582722021
+        },
+        "censored": {
+          "max": 497.0,
+          "mean": 453.22,
+          "min": 412.0,
+          "sd": 15.705569010996824
+        },
+        "censoring_fraction": {
+          "max": 0.5102669404517454,
+          "mean": 0.46531827515400404,
+          "min": 0.4229979466119097,
+          "sd": 0.016124814179668188
+        },
+        "comparable_pair_count": {
+          "max": 271943.0,
+          "mean": 248907.76,
+          "min": 224546.0,
+          "sd": 8878.160711244975
+        },
+        "event_fraction": {
+          "max": 0.5770020533880903,
+          "mean": 0.534681724845996,
+          "min": 0.48973305954825463,
+          "sd": 0.016124814179668188
+        },
+        "events": {
+          "max": 562.0,
+          "mean": 520.78,
+          "min": 477.0,
+          "sd": 15.705569010996824
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5549429680603071,
+          "mean": 0.5099948451313874,
+          "min": 0.4570819982890751,
+          "sd": 0.02081197097580491
+        },
+        "max_event_tie_group": {
+          "max": 5.0,
+          "mean": 4.24,
+          "min": 3.0,
+          "sd": 0.5174505793221381
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5432359651838015,
+          "mean": 0.49996161906924136,
+          "min": 0.45428463189560797,
+          "sd": 0.02124587488097442
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8017012578471985,
+          "mean": 0.7497059518200889,
+          "min": 0.6954134591923166,
+          "sd": 0.02274576916169794
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.41570881226053635,
+          "mean": 0.36565782532836844,
+          "min": 0.3046875,
+          "sd": 0.027068697455065065
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "FAIL_ANTICONSERVATIVE",
+          "empirical_type_i_error": 0.085,
+          "failed": 0,
+          "fraction_p_lt_005": 0.085,
+          "mc_se": 0.013944084767384343,
+          "mean_p_value": 0.49356641073535906,
+          "median_p_value": 0.5013653840108689,
+          "rejections": 34,
+          "valid": 400,
+          "wilson_95ci": [
+            0.0614630200239382,
+            0.11643218427352792
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 2,
+        "family": "N2",
+        "id": "N2_block_dim2",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.4
+      }
+    },
+    "N2_block_dim4": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6857370294448821,
+          "mean": 0.6506695515853254,
+          "min": 0.6146912401194806,
+          "sd": 0.015859448457391324
+        },
+        "censored": {
+          "max": 480.0,
+          "mean": 449.9,
+          "min": 414.0,
+          "sd": 14.977874839037664
+        },
+        "censoring_fraction": {
+          "max": 0.4928131416837782,
+          "mean": 0.4619096509240246,
+          "min": 0.42505133470225875,
+          "sd": 0.015377694906609509
+        },
+        "comparable_pair_count": {
+          "max": 263592.0,
+          "mean": 249144.94,
+          "min": 229942.0,
+          "sd": 8190.170149512108
+        },
+        "event_fraction": {
+          "max": 0.5749486652977412,
+          "mean": 0.5380903490759754,
+          "min": 0.5071868583162218,
+          "sd": 0.015377694906609509
+        },
+        "events": {
+          "max": 560.0,
+          "mean": 524.1,
+          "min": 494.0,
+          "sd": 14.977874839037664
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5765176581471602,
+          "mean": 0.5183759911547172,
+          "min": 0.4835026426764663,
+          "sd": 0.020110110976982877
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.38,
+          "min": 3.0,
+          "sd": 0.6023762469230862
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5400246942793734,
+          "mean": 0.49922681893937976,
+          "min": 0.4650071732355182,
+          "sd": 0.017550169646508646
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8057082649251656,
+          "mean": 0.7493859416685881,
+          "min": 0.7038780454416698,
+          "sd": 0.022810482373160672
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.4325842696629213,
+          "mean": 0.36955120213613796,
+          "min": 0.31384015594541914,
+          "sd": 0.025377058833323134
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "PASS_CALIBRATED",
+          "empirical_type_i_error": 0.0425,
+          "failed": 0,
+          "fraction_p_lt_005": 0.0425,
+          "mc_se": 0.010086345968684596,
+          "mean_p_value": 0.5156864462822213,
+          "median_p_value": 0.5377677884878486,
+          "rejections": 17,
+          "valid": 400,
+          "wilson_95ci": [
+            0.026701694991131116,
+            0.06700205432475019
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 4,
+        "family": "N2",
+        "id": "N2_block_dim4",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.4
+      }
+    },
+    "N2_block_dim8": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6996905113596399,
+          "mean": 0.6552214842742954,
+          "min": 0.6087398098221104,
+          "sd": 0.015519668406759982
+        },
+        "censored": {
+          "max": 486.0,
+          "mean": 456.76,
+          "min": 433.0,
+          "sd": 13.456748553519644
+        },
+        "censoring_fraction": {
+          "max": 0.4989733059548255,
+          "mean": 0.4689527720739219,
+          "min": 0.44455852156057496,
+          "sd": 0.013815963607309701
+        },
+        "comparable_pair_count": {
+          "max": 261664.0,
+          "mean": 246749.1,
+          "min": 228049.0,
+          "sd": 7724.762872656707
+        },
+        "event_fraction": {
+          "max": 0.555441478439425,
+          "mean": 0.5310472279260781,
+          "min": 0.5010266940451745,
+          "sd": 0.013815963607309701
+        },
+        "events": {
+          "max": 541.0,
+          "mean": 517.24,
+          "min": 488.0,
+          "sd": 13.456748553519644
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5570286675293179,
+          "mean": 0.5252573001956189,
+          "min": 0.4718231873473402,
+          "sd": 0.01976840643930708
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.32,
+          "min": 3.0,
+          "sd": 0.6527805519311922
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5325674639004224,
+          "mean": 0.49898727864407566,
+          "min": 0.4556948458626363,
+          "sd": 0.01817860709183124
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.7864447882231026,
+          "mean": 0.7496258991126679,
+          "min": 0.7116502592796577,
+          "sd": 0.016966691788471003
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.43023255813953487,
+          "mean": 0.369434678110593,
+          "min": 0.31707317073170727,
+          "sd": 0.028155221781664522
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.0575,
+          "failed": 0,
+          "fraction_p_lt_005": 0.0575,
+          "mc_se": 0.011639775556255371,
+          "mean_p_value": 0.4962992198637683,
+          "median_p_value": 0.49099731407764097,
+          "rejections": 23,
+          "valid": 400,
+          "wilson_95ci": [
+            0.038617542757733075,
+            0.08480083772811935
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 8,
+        "family": "N2",
+        "id": "N2_block_dim8",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.4
+      }
+    },
+    "N3_estimated_crossfitted_baseline": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6929473958311806,
+          "mean": 0.6544365485688285,
+          "min": 0.6243089830257382,
+          "sd": 0.014010255787149843
+        },
+        "censored": {
+          "max": 474.0,
+          "mean": 452.96,
+          "min": 434.0,
+          "sd": 10.582928108370519
+        },
+        "censoring_fraction": {
+          "max": 0.48665297741273106,
+          "mean": 0.4650513347022586,
+          "min": 0.4455852156057495,
+          "sd": 0.010865429269374251
+        },
+        "comparable_pair_count": {
+          "max": 263221.0,
+          "mean": 248926.2,
+          "min": 223565.0,
+          "sd": 6875.421863123627
+        },
+        "event_fraction": {
+          "max": 0.5544147843942505,
+          "mean": 0.5349486652977413,
+          "min": 0.5133470225872689,
+          "sd": 0.010865429269374251
+        },
+        "events": {
+          "max": 540.0,
+          "mean": 521.04,
+          "min": 500.0,
+          "sd": 10.582928108370517
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.06010035734642659,
+          "mean": 0.023780374197760638,
+          "min": 0.00015834521930894728,
+          "sd": 0.017582470944078145
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.1,
+          "min": 3.0,
+          "sd": 0.6144518047887592
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.06010035734642659,
+          "mean": 0.023780374197760638,
+          "min": 0.00015834521930894728,
+          "sd": 0.017582470944078145
+        },
+        "mean_conditional_feature_variance": {
+          "max": 1.0898709233206465,
+          "mean": 0.9946579103291541,
+          "min": 0.8859979059689589,
+          "sd": 0.043724693373130286
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.4328358208955224,
+          "mean": 0.37267515985635474,
+          "min": 0.30800000000000005,
+          "sd": 0.02588205608258656
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "PASS_CALIBRATED",
+          "empirical_type_i_error": 0.044,
+          "failed": 0,
+          "fraction_p_lt_005": 0.044,
+          "mc_se": 0.006485676526007136,
+          "mean_p_value": 0.49760185162157883,
+          "median_p_value": 0.49567836803513965,
+          "rejections": 44,
+          "valid": 1000,
+          "wilson_95ci": [
+            0.0329382145884185,
+            0.058551789150407776
+          ]
+        },
+        "B": {
+          "calibration_decision": "PASS_CALIBRATED",
+          "empirical_type_i_error": 0.044,
+          "failed": 0,
+          "fraction_p_lt_005": 0.044,
+          "mc_se": 0.006485676526007136,
+          "mean_p_value": 0.49795200786207033,
+          "median_p_value": 0.47625884628855003,
+          "rejections": 44,
+          "valid": 1000,
+          "wilson_95ci": [
+            0.0329382145884185,
+            0.058551789150407776
+          ]
+        },
+        "D": {
+          "calibration_decision": "PASS_CALIBRATED",
+          "empirical_type_i_error": 0.049,
+          "failed": 0,
+          "fraction_p_lt_005": 0.049,
+          "mc_se": 0.006826346021115542,
+          "mean_p_value": 0.49463412063611734,
+          "median_p_value": 0.4925320844552924,
+          "rejections": 49,
+          "valid": 1000,
+          "wilson_95ci": [
+            0.037261034647360615,
+            0.06419070150661013
+          ]
+        }
+      },
+      "scenario": {
+        "description": "Estimated baseline score from synthetic baseline covariates; true-null candidate independent of baseline/outcome; compare oracle, pooled cross-fitted, sample-split and nested cross-fit.",
+        "dim": 1,
+        "family": "N3",
+        "id": "N3_estimated_crossfitted_baseline",
+        "mandatory": true,
+        "methods": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "replicates": 1000,
+        "replicates_method_C": 200,
+        "score_correlation": 0.0,
+        "within_block_correlation": 0.0
+      }
+    },
+    "N3_recovery_candidate": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.7089867688163126,
+          "mean": 0.6859993660550445,
+          "min": 0.6570516782218826,
+          "sd": 0.013212299075494944
+        },
+        "censored": {
+          "max": 493.0,
+          "mean": 455.3,
+          "min": 420.0,
+          "sd": 17.760596147376475
+        },
+        "censoring_fraction": {
+          "max": 0.5061601642710472,
+          "mean": 0.4674537987679671,
+          "min": 0.4312114989733059,
+          "sd": 0.01823469830326126
+        },
+        "comparable_pair_count": {
+          "max": 275497.0,
+          "mean": 257475.24,
+          "min": 238674.0,
+          "sd": 9294.771757437466
+        },
+        "event_fraction": {
+          "max": 0.5687885010266941,
+          "mean": 0.5325462012320329,
+          "min": 0.4938398357289528,
+          "sd": 0.01823469830326126
+        },
+        "events": {
+          "max": 554.0,
+          "mean": 518.7,
+          "min": 481.0,
+          "sd": 17.760596147376475
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.45876472596561424,
+          "mean": 0.3822312529870804,
+          "min": 0.32718218571760393,
+          "sd": 0.028934990060755405
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.52,
+          "min": 3.0,
+          "sd": 0.7068181072487417
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.45876472596561424,
+          "mean": 0.3822312529870804,
+          "min": 0.32718218571760393,
+          "sd": 0.028934990060755405
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.9285274221364612,
+          "mean": 0.8506294372028806,
+          "min": 0.7634154699973028,
+          "sd": 0.036449915112775455
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.4489402697495183,
+          "mean": 0.3997275492823102,
+          "min": 0.35247524752475246,
+          "sd": 0.020992405162363694
+        }
+      },
+      "classification": "recovers_omitted_baseline_information_not_true_null",
+      "methods": {
+        "A_imperfect_oracle_score": {
+          "calibration_decision": "FAIL_ANTICONSERVATIVE",
+          "empirical_type_i_error": 1.0,
+          "failed": 0,
+          "fraction_p_lt_005": 1.0,
+          "mc_se": 0.0,
+          "mean_p_value": 3.617597673394662e-33,
+          "median_p_value": 1.187460825086334e-46,
+          "rejections": 300,
+          "valid": 300,
+          "wilson_95ci": [
+            0.9873570287754538,
+            0.9999999999999998
+          ]
+        },
+        "D_sample_split": {
+          "calibration_decision": "FAIL_ANTICONSERVATIVE",
+          "empirical_type_i_error": 1.0,
+          "failed": 0,
+          "fraction_p_lt_005": 1.0,
+          "mc_se": 0.0,
+          "mean_p_value": 3.7758946222588527e-16,
+          "median_p_value": 9.855481636491457e-24,
+          "rejections": 300,
+          "valid": 300,
+          "wilson_95ci": [
+            0.9873570287754538,
+            0.9999999999999998
+          ]
+        }
+      },
+      "scenario": {
+        "classification": "recovers_omitted_baseline_information_not_true_null",
+        "dim": 1,
+        "family": "N3_recovery",
+        "id": "N3_recovery_candidate",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      }
+    },
+    "N4_missing_mar_severity": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6794272939989388,
+          "mean": 0.6525208239428324,
+          "min": 0.6155594519124619,
+          "sd": 0.013953562819615167
+        },
+        "censored": {
+          "max": 494.0,
+          "mean": 455.26,
+          "min": 422.0,
+          "sd": 17.309676425606103
+        },
+        "censoring_fraction": {
+          "max": 0.5071868583162218,
+          "mean": 0.4674127310061602,
+          "min": 0.43326488706365507,
+          "sd": 0.017771741710067877
+        },
+        "comparable_pair_count": {
+          "max": 266284.0,
+          "mean": 247245.3,
+          "min": 224084.0,
+          "sd": 9993.01158718595
+        },
+        "event_fraction": {
+          "max": 0.5667351129363449,
+          "mean": 0.5325872689938399,
+          "min": 0.4928131416837782,
+          "sd": 0.017771741710067873
+        },
+        "events": {
+          "max": 552.0,
+          "mean": 518.74,
+          "min": 480.0,
+          "sd": 17.309676425606103
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5481079144480882,
+          "mean": 0.49544249906082066,
+          "min": 0.45216162682730704,
+          "sd": 0.02059662281615401
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.22,
+          "min": 3.0,
+          "sd": 0.6157789160643516
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5481079144480882,
+          "mean": 0.49544249906082066,
+          "min": 0.45216162682730704,
+          "sd": 0.02059662281615401
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8287080113090295,
+          "mean": 0.7477439224604561,
+          "min": 0.6504268921449571,
+          "sd": 0.039926520744073275
+        },
+        "missing_fraction": {
+          "max": 0.17248459958932238,
+          "mean": 0.15232032854209449,
+          "min": 0.12012320328542095,
+          "sd": 0.0117789533024311
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.42778793418647165,
+          "mean": 0.3727801386436088,
+          "min": 0.29600000000000004,
+          "sd": 0.02520956131875962
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.025,
+          "failed": 0,
+          "fraction_p_lt_005": 0.025,
+          "mc_se": 0.007806247497997998,
+          "mean_p_value": 0.5133444055025166,
+          "median_p_value": 0.5215747647014756,
+          "rejections": 10,
+          "valid": 400,
+          "wilson_95ci": [
+            0.013635091745936023,
+            0.045401587871645666
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 1,
+        "family": "N4",
+        "id": "N4_missing_mar_severity",
+        "mandatory": true,
+        "method": "A",
+        "missing_mechanism": "mar_severity",
+        "missing_probability_max": 0.35,
+        "replicates": 400,
+        "score_correlation": 0.5
+      }
+    },
+    "N4_missing_mar_treatment": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6834864826146573,
+          "mean": 0.6548351532922889,
+          "min": 0.6164317326626504,
+          "sd": 0.015722124042243654
+        },
+        "censored": {
+          "max": 484.0,
+          "mean": 454.84,
+          "min": 422.0,
+          "sd": 14.175805775607786
+        },
+        "censoring_fraction": {
+          "max": 0.4969199178644764,
+          "mean": 0.4669815195071868,
+          "min": 0.43326488706365507,
+          "sd": 0.014554215375367344
+        },
+        "comparable_pair_count": {
+          "max": 267506.0,
+          "mean": 246644.94,
+          "min": 231960.0,
+          "sd": 8293.262043542163
+        },
+        "event_fraction": {
+          "max": 0.5667351129363449,
+          "mean": 0.5330184804928131,
+          "min": 0.5030800821355236,
+          "sd": 0.014554215375367344
+        },
+        "events": {
+          "max": 552.0,
+          "mean": 519.16,
+          "min": 490.0,
+          "sd": 14.175805775607786
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5634940010845361,
+          "mean": 0.49968424257800825,
+          "min": 0.45162993705273496,
+          "sd": 0.024400889746717867
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.24,
+          "min": 3.0,
+          "sd": 0.656521445318632
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5634940010845361,
+          "mean": 0.49968424257800825,
+          "min": 0.45162993705273496,
+          "sd": 0.024400889746717867
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8159405484301184,
+          "mean": 0.7514384631349281,
+          "min": 0.7021762120578429,
+          "sd": 0.027596396987273432
+        },
+        "missing_fraction": {
+          "max": 0.2166324435318275,
+          "mean": 0.19176591375770025,
+          "min": 0.16427104722792607,
+          "sd": 0.012815500687044122
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.4274353876739563,
+          "mean": 0.3654168316431036,
+          "min": 0.30544747081712065,
+          "sd": 0.025934913847542776
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.0525,
+          "failed": 0,
+          "fraction_p_lt_005": 0.0525,
+          "mc_se": 0.01115165346484547,
+          "mean_p_value": 0.4852628300220688,
+          "median_p_value": 0.45828111137621086,
+          "rejections": 21,
+          "valid": 400,
+          "wilson_95ci": [
+            0.034591528357920405,
+            0.07892197507127496
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 1,
+        "family": "N4",
+        "id": "N4_missing_mar_treatment",
+        "mandatory": true,
+        "method": "A",
+        "missing_mechanism": "mar_treatment",
+        "missing_probability_max": 0.35,
+        "replicates": 400,
+        "score_correlation": 0.5
+      }
+    },
+    "N4_missing_mcar": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6878068789132716,
+          "mean": 0.6522214653687765,
+          "min": 0.6122426649375912,
+          "sd": 0.015093061633628026
+        },
+        "censored": {
+          "max": 483.0,
+          "mean": 453.46,
+          "min": 417.0,
+          "sd": 14.49589667485814
+        },
+        "censoring_fraction": {
+          "max": 0.4958932238193019,
+          "mean": 0.46556468172484594,
+          "min": 0.42813141683778233,
+          "sd": 0.014882850795542232
+        },
+        "comparable_pair_count": {
+          "max": 272509.0,
+          "mean": 247682.44,
+          "min": 224746.0,
+          "sd": 9408.598132711224
+        },
+        "event_fraction": {
+          "max": 0.5718685831622177,
+          "mean": 0.5344353182751541,
+          "min": 0.5041067761806981,
+          "sd": 0.014882850795542234
+        },
+        "events": {
+          "max": 557.0,
+          "mean": 520.54,
+          "min": 491.0,
+          "sd": 14.495896674858141
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5493081618728919,
+          "mean": 0.5008078408932682,
+          "min": 0.4533946614587943,
+          "sd": 0.022090475580113775
+        },
+        "max_event_tie_group": {
+          "max": 5.0,
+          "mean": 4.08,
+          "min": 3.0,
+          "sd": 0.6337449432233953
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5493081618728919,
+          "mean": 0.5008078408932682,
+          "min": 0.4533946614587943,
+          "sd": 0.022090475580113775
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8298422339483197,
+          "mean": 0.7514357862413128,
+          "min": 0.6673182129047911,
+          "sd": 0.0398074518345824
+        },
+        "missing_fraction": {
+          "max": 0.23613963039014374,
+          "mean": 0.19856262833675564,
+          "min": 0.17967145790554415,
+          "sd": 0.011265980856363463
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.4033149171270718,
+          "mean": 0.36508415213163653,
+          "min": 0.31954887218045114,
+          "sd": 0.023210183732751494
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.0625,
+          "failed": 0,
+          "fraction_p_lt_005": 0.0625,
+          "mc_se": 0.012103072956898178,
+          "mean_p_value": 0.5122482429935161,
+          "median_p_value": 0.5323859013395437,
+          "rejections": 25,
+          "valid": 400,
+          "wilson_95ci": [
+            0.04268914141220244,
+            0.09063411613030699
+          ]
+        }
+      },
+      "scenario": {
+        "dim": 1,
+        "family": "N4",
+        "id": "N4_missing_mcar",
+        "mandatory": true,
+        "method": "A",
+        "missing_mechanism": "mcar",
+        "missing_probability": 0.2,
+        "replicates": 400,
+        "score_correlation": 0.5
+      }
+    },
+    "N5_covariate_dependent_censoring": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6747172533990499,
+          "mean": 0.6402559143327952,
+          "min": 0.614617230466557,
+          "sd": 0.012875325492733033
+        },
+        "censored": {
+          "max": 490.0,
+          "mean": 459.12,
+          "min": 432.0,
+          "sd": 14.37917996015526
+        },
+        "censoring_fraction": {
+          "max": 0.5030800821355237,
+          "mean": 0.4713757700205338,
+          "min": 0.44353182751540043,
+          "sd": 0.01476301843958446
+        },
+        "comparable_pair_count": {
+          "max": 234727.0,
+          "mean": 213014.0,
+          "min": 196992.0,
+          "sd": 8427.08527575804
+        },
+        "event_fraction": {
+          "max": 0.5564681724845996,
+          "mean": 0.5286242299794661,
+          "min": 0.49691991786447637,
+          "sd": 0.014763018439584455
+        },
+        "events": {
+          "max": 542.0,
+          "mean": 514.88,
+          "min": 484.0,
+          "sd": 14.37917996015526
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5384960634355559,
+          "mean": 0.49869277882590046,
+          "min": 0.45775063626733486,
+          "sd": 0.019983307228369482
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.1,
+          "min": 3.0,
+          "sd": 0.7071067811865476
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5384960634355559,
+          "mean": 0.49869277882590046,
+          "min": 0.45775063626733486,
+          "sd": 0.019983307228369482
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8086789188249367,
+          "mean": 0.7532871271249242,
+          "min": 0.6831015429768861,
+          "sd": 0.034807203795656175
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.349609375,
+          "mean": 0.2872412010515871,
+          "min": 0.22376237623762374,
+          "sd": 0.027436259977670657
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.06,
+          "failed": 0,
+          "fraction_p_lt_005": 0.06,
+          "mc_se": 0.011874342087037916,
+          "mean_p_value": 0.48183162992201234,
+          "median_p_value": 0.4714162490254276,
+          "rejections": 24,
+          "valid": 400,
+          "wilson_95ci": [
+            0.0406479701137247,
+            0.0877228489004562
+          ]
+        }
+      },
+      "not_automatically_a_false_positive_under_misspecification": true,
+      "scenario": {
+        "censoring_coefficients": {
+          "baseline": 0.7,
+          "block": 0.7
+        },
+        "classification": "assumption_sensitivity",
+        "dim": 1,
+        "family": "N5",
+        "id": "N5_covariate_dependent_censoring",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5
+      },
+      "sensitivity_classification": "assumption_sensitivity"
+    },
+    "N6_nonproportional_baseline": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.7401380688727804,
+          "mean": 0.7129893627548017,
+          "min": 0.6816822335610713,
+          "sd": 0.013551666539926613
+        },
+        "censored": {
+          "max": 464.0,
+          "mean": 433.28,
+          "min": 396.0,
+          "sd": 14.948947133767089
+        },
+        "censoring_fraction": {
+          "max": 0.4763860369609856,
+          "mean": 0.44484599589322377,
+          "min": 0.4065708418891171,
+          "sd": 0.015347995003867635
+        },
+        "comparable_pair_count": {
+          "max": 294097.0,
+          "mean": 274127.18,
+          "min": 255257.0,
+          "sd": 8104.164942541482
+        },
+        "event_fraction": {
+          "max": 0.5934291581108829,
+          "mean": 0.5551540041067762,
+          "min": 0.5236139630390144,
+          "sd": 0.015347995003867637
+        },
+        "events": {
+          "max": 578.0,
+          "mean": 540.72,
+          "min": 510.0,
+          "sd": 14.948947133767089
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.547945443655247,
+          "mean": 0.5014872216165762,
+          "min": 0.45022394398352866,
+          "sd": 0.023315308600057677
+        },
+        "max_event_tie_group": {
+          "max": 8.0,
+          "mean": 5.2,
+          "min": 4.0,
+          "sd": 0.8081220356417685
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.547945443655247,
+          "mean": 0.5014872216165762,
+          "min": 0.45022394398352866,
+          "sd": 0.023315308600057677
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.860677232140741,
+          "mean": 0.7428698797264959,
+          "min": 0.6641835184441957,
+          "sd": 0.03422415951502367
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.5017857142857143,
+          "mean": 0.4365711953855523,
+          "min": 0.3754646840148699,
+          "sd": 0.024501910578415345
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.055,
+          "failed": 0,
+          "fraction_p_lt_005": 0.055,
+          "mc_se": 0.011399013115177999,
+          "mean_p_value": 0.5048445437424772,
+          "median_p_value": 0.4944576037410913,
+          "rejections": 22,
+          "valid": 400,
+          "wilson_95ci": [
+            0.03659849414955069,
+            0.08186744780797321
+          ]
+        }
+      },
+      "not_automatically_a_false_positive_under_misspecification": true,
+      "scenario": {
+        "classification": "baseline_misspecification_sensitivity",
+        "dim": 1,
+        "family": "N6",
+        "id": "N6_nonproportional_baseline",
+        "mandatory": true,
+        "method": "A",
+        "nonph_effect_coefficient": 0.6,
+        "replicates": 400,
+        "score_correlation": 0.5
+      },
+      "sensitivity_classification": "baseline_misspecification_sensitivity"
+    },
+    "N7_nonlinear_baseline": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.678568456096546,
+          "mean": 0.6508881103329953,
+          "min": 0.6203596347114277,
+          "sd": 0.012618027081012872
+        },
+        "censored": {
+          "max": 504.0,
+          "mean": 472.0,
+          "min": 435.0,
+          "sd": 15.429894123196737
+        },
+        "censoring_fraction": {
+          "max": 0.5174537987679672,
+          "mean": 0.48459958932238195,
+          "min": 0.446611909650924,
+          "sd": 0.015841780413959693
+        },
+        "comparable_pair_count": {
+          "max": 268817.0,
+          "mean": 247506.66,
+          "min": 230818.0,
+          "sd": 8415.473718243613
+        },
+        "event_fraction": {
+          "max": 0.553388090349076,
+          "mean": 0.5154004106776181,
+          "min": 0.48254620123203285,
+          "sd": 0.01584178041395969
+        },
+        "events": {
+          "max": 539.0,
+          "mean": 502.0,
+          "min": 470.0,
+          "sd": 15.429894123196737
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.13605239494158336,
+          "mean": 0.03243140068114711,
+          "min": 0.0002603049846238983,
+          "sd": 0.027430548211171205
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.38,
+          "min": 3.0,
+          "sd": 0.752953368748825
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.13605239494158336,
+          "mean": 0.03243140068114711,
+          "min": 0.0002603049846238983,
+          "sd": 0.027430548211171205
+        },
+        "mean_conditional_feature_variance": {
+          "max": 1.1337572124667048,
+          "mean": 1.003141938603483,
+          "min": 0.8896979924065642,
+          "sd": 0.0526316394049286
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.42000000000000004,
+          "mean": 0.36270008105150253,
+          "min": 0.3038229376257545,
+          "sd": 0.028346887046869385
+        }
+      },
+      "methods": {
+        "A_linear_baseline": {
+          "calibration_decision": "FAIL_ANTICONSERVATIVE",
+          "empirical_type_i_error": 1.0,
+          "failed": 0,
+          "fraction_p_lt_005": 1.0,
+          "mc_se": 0.0,
+          "mean_p_value": 5.410172812075882e-05,
+          "median_p_value": 1.3166387741804917e-08,
+          "rejections": 400,
+          "valid": 400,
+          "wilson_95ci": [
+            0.9904877056657034,
+            0.9999999999999999
+          ]
+        },
+        "A_with_quadratic_control": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.0375,
+          "failed": 0,
+          "fraction_p_lt_005": 0.0375,
+          "mc_se": 0.009499177595981664,
+          "mean_p_value": 0.4992111437723966,
+          "median_p_value": 0.49619457974465075,
+          "rejections": 15,
+          "valid": 400,
+          "wilson_95ci": [
+            0.022855029814710867,
+            0.060943842444513396
+          ]
+        }
+      },
+      "scenario": {
+        "classification": "baseline_misspecification_control",
+        "dim": 1,
+        "family": "N7",
+        "id": "N7_nonlinear_baseline",
+        "mandatory": true,
+        "methods": [
+          "A_linear_baseline",
+          "A_with_quadratic_control"
+        ],
+        "nonlinear_coefficient": 0.7,
+        "replicates": 400,
+        "score_correlation": 0.5
+      }
+    },
+    "N8_acq_informative_censoring": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6846284821079662,
+          "mean": 0.6517073912294393,
+          "min": 0.6193302459331583,
+          "sd": 0.013751539990302677
+        },
+        "censored": {
+          "max": 490.0,
+          "mean": 460.88,
+          "min": 431.0,
+          "sd": 15.511207271531388
+        },
+        "censoring_fraction": {
+          "max": 0.5030800821355237,
+          "mean": 0.47318275154004114,
+          "min": 0.4425051334702259,
+          "sd": 0.015925264139149273
+        },
+        "comparable_pair_count": {
+          "max": 241891.0,
+          "mean": 224924.5,
+          "min": 207142.0,
+          "sd": 8897.846252243935
+        },
+        "event_fraction": {
+          "max": 0.5574948665297741,
+          "mean": 0.5268172484599589,
+          "min": 0.49691991786447637,
+          "sd": 0.015925264139149273
+        },
+        "events": {
+          "max": 543.0,
+          "mean": 513.12,
+          "min": 484.0,
+          "sd": 15.511207271531388
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.061552549899575246,
+          "mean": 0.026225734905806312,
+          "min": 0.00047474596412072975,
+          "sd": 0.01619261817198499
+        },
+        "max_event_tie_group": {
+          "max": 6.0,
+          "mean": 4.08,
+          "min": 3.0,
+          "sd": 0.6006798869036754
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.061552549899575246,
+          "mean": 0.026225734905806312,
+          "min": 0.00047474596412072975,
+          "sd": 0.01619261817198499
+        },
+        "mean_conditional_feature_variance": {
+          "max": 1.0774280571268933,
+          "mean": 0.9912016346768812,
+          "min": 0.901338220234002,
+          "sd": 0.03911803008715297
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.38014981273408244,
+          "mean": 0.32427408169804744,
+          "min": 0.2658730158730159,
+          "sd": 0.02497608287077056
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.023333333333333334,
+          "failed": 0,
+          "fraction_p_lt_005": 0.023333333333333334,
+          "mc_se": 0.008715673408461504,
+          "mean_p_value": 0.4835230791291108,
+          "median_p_value": 0.48134642169690245,
+          "rejections": 7,
+          "valid": 300,
+          "wilson_95ci": [
+            0.011347660299125234,
+            0.04737197226827532
+          ]
+        }
+      },
+      "not_automatically_a_false_positive_under_misspecification": true,
+      "scenario": {
+        "classification": "censoring_informative_acquisition",
+        "dim": 1,
+        "family": "N8",
+        "id": "N8_acq_informative_censoring",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      },
+      "sensitivity_classification": "censoring_informative_acquisition"
+    },
+    "N8_acq_pure": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6795242418601825,
+          "mean": 0.6541319992074436,
+          "min": 0.6302263344605108,
+          "sd": 0.012892844719392187
+        },
+        "censored": {
+          "max": 480.0,
+          "mean": 454.34,
+          "min": 420.0,
+          "sd": 13.96001578854145
+        },
+        "censoring_fraction": {
+          "max": 0.4928131416837782,
+          "mean": 0.4664681724845996,
+          "min": 0.4312114989733059,
+          "sd": 0.014332665080638041
+        },
+        "comparable_pair_count": {
+          "max": 265589.0,
+          "mean": 248196.14,
+          "min": 233519.0,
+          "sd": 7781.343535977444
+        },
+        "event_fraction": {
+          "max": 0.5687885010266941,
+          "mean": 0.5335318275154004,
+          "min": 0.5071868583162218,
+          "sd": 0.014332665080638041
+        },
+        "events": {
+          "max": 554.0,
+          "mean": 519.66,
+          "min": 494.0,
+          "sd": 13.960015788541448
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.07857333809354963,
+          "mean": 0.029008527163345423,
+          "min": 0.0007880386514001751,
+          "sd": 0.01909022053995003
+        },
+        "max_event_tie_group": {
+          "max": 7.0,
+          "mean": 4.36,
+          "min": 3.0,
+          "sd": 0.7761758689832072
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.07857333809354963,
+          "mean": 0.029008527163345423,
+          "min": 0.0007880386514001751,
+          "sd": 0.01909022053995003
+        },
+        "mean_conditional_feature_variance": {
+          "max": 1.128707395829224,
+          "mean": 0.9933895156496803,
+          "min": 0.8975237223993947,
+          "sd": 0.045506544364639155
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.4214417744916821,
+          "mean": 0.37483987350290915,
+          "min": 0.31166347992351817,
+          "sd": 0.02311928747967966
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.06666666666666667,
+          "failed": 0,
+          "fraction_p_lt_005": 0.06666666666666667,
+          "mc_se": 0.01440164599646191,
+          "mean_p_value": 0.4806362775137461,
+          "median_p_value": 0.4895912606672749,
+          "rejections": 20,
+          "valid": 300,
+          "wilson_95ci": [
+            0.043567515545158274,
+            0.10072305951611496
+          ]
+        }
+      },
+      "not_automatically_a_false_positive_under_misspecification": true,
+      "scenario": {
+        "classification": "pure_acquisition_nuisance",
+        "dim": 1,
+        "family": "N8",
+        "id": "N8_acq_pure",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      },
+      "sensitivity_classification": "pure_acquisition_nuisance"
+    },
+    "N8_acq_recovers_omitted": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6738638428625708,
+          "mean": 0.6486114933494886,
+          "min": 0.6138365033582767,
+          "sd": 0.01363255082738356
+        },
+        "censored": {
+          "max": 480.0,
+          "mean": 453.74,
+          "min": 416.0,
+          "sd": 13.820732725193135
+        },
+        "censoring_fraction": {
+          "max": 0.4928131416837782,
+          "mean": 0.4658521560574949,
+          "min": 0.4271047227926078,
+          "sd": 0.014189663988904663
+        },
+        "comparable_pair_count": {
+          "max": 264542.0,
+          "mean": 250848.9,
+          "min": 231610.0,
+          "sd": 8076.9416803740305
+        },
+        "event_fraction": {
+          "max": 0.5728952772073922,
+          "mean": 0.5341478439425051,
+          "min": 0.5071868583162218,
+          "sd": 0.014189663988904663
+        },
+        "events": {
+          "max": 558.0,
+          "mean": 520.26,
+          "min": 494.0,
+          "sd": 13.820732725193135
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.09250729516156121,
+          "mean": 0.022801856057698647,
+          "min": 0.000205942777962214,
+          "sd": 0.019720730170451138
+        },
+        "max_event_tie_group": {
+          "max": 7.0,
+          "mean": 4.42,
+          "min": 3.0,
+          "sd": 0.7583548251421143
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.09250729516156121,
+          "mean": 0.022801856057698647,
+          "min": 0.000205942777962214,
+          "sd": 0.019720730170451138
+        },
+        "mean_conditional_feature_variance": {
+          "max": 1.1076804323603011,
+          "mean": 1.0002035752254421,
+          "min": 0.9122288875821644,
+          "sd": 0.04305978103933598
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.44731977818853974,
+          "mean": 0.3738939740552819,
+          "min": 0.2943469785575049,
+          "sd": 0.030435685791327004
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "FAIL_ANTICONSERVATIVE",
+          "empirical_type_i_error": 1.0,
+          "failed": 0,
+          "fraction_p_lt_005": 1.0,
+          "mc_se": 0.0,
+          "mean_p_value": 6.059168265070494e-07,
+          "median_p_value": 2.3540935560124496e-11,
+          "rejections": 300,
+          "valid": 300,
+          "wilson_95ci": [
+            0.9873570287754538,
+            0.9999999999999998
+          ]
+        }
+      },
+      "not_automatically_a_false_positive_under_misspecification": true,
+      "scenario": {
+        "classification": "omitted_clinical_information_recovery",
+        "dim": 1,
+        "family": "N8",
+        "id": "N8_acq_recovers_omitted",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      },
+      "sensitivity_classification": "omitted_clinical_information_recovery"
+    },
+    "N8_acq_severity_correlated": {
+      "achieved_population_summary": {
+        "baseline_concordance": {
+          "max": 0.6782705829884252,
+          "mean": 0.6521076510811913,
+          "min": 0.6123294818604886,
+          "sd": 0.014951310054080895
+        },
+        "censored": {
+          "max": 494.0,
+          "mean": 455.64,
+          "min": 428.0,
+          "sd": 14.587889861533947
+        },
+        "censoring_fraction": {
+          "max": 0.5071868583162218,
+          "mean": 0.46780287474332644,
+          "min": 0.4394250513347022,
+          "sd": 0.014977299652498917
+        },
+        "comparable_pair_count": {
+          "max": 263845.0,
+          "mean": 247010.32,
+          "min": 232534.0,
+          "sd": 8181.747127525729
+        },
+        "event_fraction": {
+          "max": 0.5605749486652978,
+          "mean": 0.5321971252566735,
+          "min": 0.4928131416837782,
+          "sd": 0.01497729965249892
+        },
+        "events": {
+          "max": 546.0,
+          "mean": 518.36,
+          "min": 480.0,
+          "sd": 14.587889861533947
+        },
+        "max_abs_feature_baseline_correlation": {
+          "max": 0.5689765738989765,
+          "mean": 0.5011726424443923,
+          "min": 0.44411807310926704,
+          "sd": 0.023266528123509964
+        },
+        "max_event_tie_group": {
+          "max": 7.0,
+          "mean": 4.26,
+          "min": 3.0,
+          "sd": 0.8283250865328128
+        },
+        "mean_abs_feature_baseline_correlation": {
+          "max": 0.5689765738989765,
+          "mean": 0.5011726424443923,
+          "min": 0.44411807310926704,
+          "sd": 0.023266528123509964
+        },
+        "mean_conditional_feature_variance": {
+          "max": 0.8282732092150865,
+          "mean": 0.7445170848460663,
+          "min": 0.677929672534244,
+          "sd": 0.03127086825239031
+        },
+        "missing_fraction": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "sd": 0.0
+        },
+        "n": {
+          "max": 974.0,
+          "mean": 974.0,
+          "min": 974.0,
+          "sd": 0.0
+        },
+        "n_metric_replicates": 50,
+        "tied_event_rate": {
+          "max": 0.4313346228239845,
+          "mean": 0.372399030552262,
+          "min": 0.3294346978557505,
+          "sd": 0.024303050452151996
+        }
+      },
+      "methods": {
+        "A": {
+          "calibration_decision": "INCONCLUSIVE",
+          "empirical_type_i_error": 0.056666666666666664,
+          "failed": 0,
+          "fraction_p_lt_005": 0.056666666666666664,
+          "mc_se": 0.013348602368232609,
+          "mean_p_value": 0.5008974458594446,
+          "median_p_value": 0.49964319833190857,
+          "rejections": 17,
+          "valid": 300,
+          "wilson_95ci": [
+            0.03567747646328951,
+            0.08886595802247463
+          ]
+        }
+      },
+      "not_automatically_a_false_positive_under_misspecification": true,
+      "scenario": {
+        "classification": "severity_correlated_acquisition",
+        "dim": 1,
+        "family": "N8",
+        "id": "N8_acq_severity_correlated",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      },
+      "sensitivity_classification": "severity_correlated_acquisition"
+    }
+  },
+  "schema_version": "m27a-null-calibration-v1",
+  "starting_checkpoint": "fe16d72224d4de3d791a4016d3ff6baf12f00451",
+  "target_type_i_error_band": [
+    0.035,
+    0.065
+  ],
+  "type_i_decision_rules": {
+    "FAIL_ANTICONSERVATIVE": "point > 0.065 AND 95% Wilson CI lower > 0.05",
+    "FAIL_CONSERVATIVE": "point < 0.035 AND 95% Wilson CI upper < 0.035",
+    "INCONCLUSIVE": "otherwise (including wide Monte Carlo uncertainty or borderline point outside band with interval crossing)",
+    "PASS_CALIBRATED": "point in [0.035,0.065] AND 95% Wilson CI lower >=0.025 AND upper <=0.075"
+  }
+}

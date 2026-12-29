@@ -35,6 +35,12 @@ from novartis_pfs.governance.m26x_artifacts import (
     load_m26x_manifest,
     verify_m26x_artifacts,
 )
+from novartis_pfs.governance.m27a_artifacts import (
+    M27A_AUTHORIZED_EXACT,
+    M27A_AUTHORIZED_NEW_PREFIXES,
+    M27A_AUTHORIZED_REPORT_PATHS,
+    verify_m27a_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -208,6 +214,9 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert len(m26x_registered) == 37
     assert m26x_registered == set(m26x_check["registered_paths"])
     assert (ROOT / M26X_AUTHORIZED_MANIFEST_PATH).is_file()
+    m27a_check = verify_m27a_deliverables(ROOT, require_complete=True)
+    assert m27a_check["status"] == "PASS" and m27a_check["all_checks_passed"] is True
+    assert m27a_check["verified_report_count"] == len(M27A_AUTHORIZED_REPORT_PATHS)
     baseline = MIGRATION_STARTING_CHECKPOINT
     diff = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--name-only", baseline, "--", "."],
@@ -237,7 +246,14 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     )
     unauthorized = []
     for rel in changed:
-        if rel in migrated or rel in allowed_exact or any(rel.startswith(p) for p in allowed_prefixes) or rel in m26x_registered:
+        if (
+            rel in migrated
+            or rel in allowed_exact
+            or any(rel.startswith(p) for p in allowed_prefixes)
+            or rel in m26x_registered
+            or rel in M27A_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M27A_AUTHORIZED_NEW_PREFIXES)
+        ):
             continue
         unauthorized.append(rel)
     assert unauthorized == [], unauthorized

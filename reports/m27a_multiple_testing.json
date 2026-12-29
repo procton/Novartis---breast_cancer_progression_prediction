@@ -1,0 +1,608 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_canonical_sha256": "611d59330c9ef80b068d9a5d409498100618e3386d710ac623229e9a053d2e58",
+  "config_file_sha256": "f07879971b20f54dbe9bf4cc6260cdd23331d4e6f76baff2e3f1c405ec0fa46d",
+  "config_path": "configs/m27a_birs_statistical_engine.json",
+  "dependence_note": "BH depends on independence/PRDS; Holm is arbitrary-dependence conservative; BY is arbitrary-dependence conservative sensitivity. Correlation/redundancy here are simulated and cannot certify real-block dependence.",
+  "experiment_fingerprint": "e69ec1d1734c3a13ea21fbf78f4941d7d2a964a55f7d31b80758762e224aac5d",
+  "family_size": 8,
+  "implementation_combined_sha256": "1b5224a4e7cac62e8b538caccc0570f0e6c95133e7a08e54c6ecf4d7f2233ad9",
+  "implementation_files": {
+    "__init__.py": "062eca714c55d95b57dd52fe7f41557d2be09dce3db85baa0df945c9431785ab",
+    "config.py": "9eb4b623e66d62d9d6876a5b5b2717d46ab95852fb49055b2f4674b311193d08",
+    "cox.py": "ef3cec51d228d7d9fd45a7f2b901535b498092639afaad535066d7bf1fc2c776",
+    "crossfit.py": "ee92f03667ed298cf31741dca5c9f372a96c8761bbef843a6916647b90a76973",
+    "equivalence.py": "dc47529172b8224c63370cbbb6c42523c060853b6ccad0311eae81da197aa76d",
+    "information.py": "fe9a1500def9f57eea60cd25a3c4bf32cf87ab58ed69c8373be3b7f70b89ecab",
+    "multiplicity.py": "c9e8d7d949ab3b1f0a67a50d86a3cc7baf2640185255a7de6d6fcc6ed7f2843f",
+    "permutation.py": "f662e05630b780cee02d054966cad62d54c896a2ed2467f2509f9929588c64bd",
+    "power.py": "81c2e9dae32a5ebfbaa8b5e76c29a91aa7d8a5705ca4dfb3f1dc124bc171fc30",
+    "runner.py": "27e34f46a0a283ada145ebb1e1c17b49cec34eb48b9764e5dd7dc893889735a3",
+    "simulation.py": "8d81e3daf764bdc021cb8613a804b21f9c5323af905c01d02f49afde1bb921fc",
+    "store.py": "b0d10be0dd42dec0a795980e6ad5d5befaddc27a93482950342fe519456904b3",
+    "verification.py": "eb435322047cd0671fd8fc3381d26972336dfce18a80ecba199df9423b628c00"
+  },
+  "implementation_version": "m27a-birs-statistical-engine-v1",
+  "invalid_marginal_p_values_not_repaired_by_bh": true,
+  "marginal_p_value_source": "Nuisance-adjusted efficient score test with oracle known baseline score; valid marginal p-values by construction in this family-operating-characteristic simulation.",
+  "milestone": "M27A",
+  "procedures": [
+    "unadjusted",
+    "BH",
+    "Holm",
+    "BY"
+  ],
+  "replicates_per_scenario": 500,
+  "scenarios": {
+    "mult_correlated_null_strong_dependence": {
+      "marginal_false_positive_rate_by_block": [
+        0.056,
+        0.028,
+        0.04,
+        0.042,
+        0.034,
+        0.036,
+        0.032,
+        0.024
+      ],
+      "marginal_false_positive_rate_overall_null_blocks": 0.0365,
+      "procedures": {
+        "BH": {
+          "empirical_fdr_expected_fdp": 0.05,
+          "empirical_fdr_expected_fdp_mc_se": 0.009756555783754993,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.030877502050684257,
+            0.06912249794931574
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 1.0,
+          "family_wise_error_rate": 0.05,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.049999999999954525,
+          "fw_error_wilson_95ci": [
+            0.034093745243849435,
+            0.0727681611715476
+          ],
+          "mean_discoveries": 0.2,
+          "mean_false_positives": 0.2,
+          "probability_any_active_detected": null,
+          "probability_any_null_block_declared": 0.05,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": null
+        },
+        "BY": {
+          "empirical_fdr_expected_fdp": 0.016,
+          "empirical_fdr_expected_fdp_mc_se": 0.005617036781471955,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.004990810208478188,
+            0.027009189791521813
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 1.0,
+          "family_wise_error_rate": 0.016,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.0,
+          "fw_error_wilson_95ci": [
+            0.008129253033388314,
+            0.03125110853339426
+          ],
+          "mean_discoveries": 0.042,
+          "mean_false_positives": 0.042,
+          "probability_any_active_detected": null,
+          "probability_any_null_block_declared": 0.016,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": null
+        },
+        "Holm": {
+          "empirical_fdr_expected_fdp": 0.018,
+          "empirical_fdr_expected_fdp_mc_se": 0.005951709476392708,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.006334863779824548,
+            0.02966513622017545
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 1.0,
+          "family_wise_error_rate": 0.018,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.0,
+          "fw_error_wilson_95ci": [
+            0.00949819329619708,
+            0.03385167090873928
+          ],
+          "mean_discoveries": 0.028,
+          "mean_false_positives": 0.028,
+          "probability_any_active_detected": null,
+          "probability_any_null_block_declared": 0.018,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": null
+        },
+        "unadjusted": {
+          "empirical_fdr_expected_fdp": 0.138,
+          "empirical_fdr_expected_fdp_mc_se": 0.015439843831953423,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.10773846216244841,
+            0.16826153783755163
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 1.0,
+          "family_wise_error_rate": 0.138,
+          "fdp_quantile_90": 1.0,
+          "fdp_quantile_95": 1.0,
+          "fw_error_wilson_95ci": [
+            0.1105180088988837,
+            0.17100201359528017
+          ],
+          "mean_discoveries": 0.292,
+          "mean_false_positives": 0.292,
+          "probability_any_active_detected": null,
+          "probability_any_null_block_declared": 0.138,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": null
+        }
+      },
+      "scenario": {
+        "active_blocks": [],
+        "id": "mult_correlated_null_strong_dependence",
+        "strong_dependence": true
+      }
+    },
+    "mult_global_null": {
+      "marginal_false_positive_rate_by_block": [
+        0.038,
+        0.056,
+        0.056,
+        0.052,
+        0.052,
+        0.058,
+        0.048,
+        0.04
+      ],
+      "marginal_false_positive_rate_overall_null_blocks": 0.05,
+      "procedures": {
+        "BH": {
+          "empirical_fdr_expected_fdp": 0.092,
+          "empirical_fdr_expected_fdp_mc_se": 0.012938578501027635,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.0666408521268416,
+            0.1173591478731584
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 1.0,
+          "family_wise_error_rate": 0.092,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 1.0,
+          "fw_error_wilson_95ci": [
+            0.06968272368045207,
+            0.12053873813617456
+          ],
+          "mean_discoveries": 0.186,
+          "mean_false_positives": 0.186,
+          "probability_any_active_detected": null,
+          "probability_any_null_block_declared": 0.092,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": null
+        },
+        "BY": {
+          "empirical_fdr_expected_fdp": 0.042,
+          "empirical_fdr_expected_fdp_mc_se": 0.008979602804860922,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.024400301906997744,
+            0.059599698093002265
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 1.0,
+          "family_wise_error_rate": 0.042,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.0,
+          "fw_error_wilson_95ci": [
+            0.027632310108451703,
+            0.06335158575433016
+          ],
+          "mean_discoveries": 0.064,
+          "mean_false_positives": 0.064,
+          "probability_any_active_detected": null,
+          "probability_any_null_block_declared": 0.042,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": null
+        },
+        "Holm": {
+          "empirical_fdr_expected_fdp": 0.056,
+          "empirical_fdr_expected_fdp_mc_se": 0.01029271002989587,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.03582665903808992,
+            0.07617334096191009
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 1.0,
+          "family_wise_error_rate": 0.056,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 1.0,
+          "fw_error_wilson_95ci": [
+            0.03902562068315149,
+            0.0797447936467069
+          ],
+          "mean_discoveries": 0.066,
+          "mean_false_positives": 0.066,
+          "probability_any_active_detected": null,
+          "probability_any_null_block_declared": 0.056,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": null
+        },
+        "unadjusted": {
+          "empirical_fdr_expected_fdp": 0.256,
+          "empirical_fdr_expected_fdp_mc_se": 0.019536923574747664,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.21770833342478307,
+            0.29429166657521694
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 1.0,
+          "family_wise_error_rate": 0.256,
+          "fdp_quantile_90": 1.0,
+          "fdp_quantile_95": 1.0,
+          "fw_error_wilson_95ci": [
+            0.21970770819171886,
+            0.2960129699535187
+          ],
+          "mean_discoveries": 0.4,
+          "mean_false_positives": 0.4,
+          "probability_any_active_detected": null,
+          "probability_any_null_block_declared": 0.256,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": null
+        }
+      },
+      "scenario": {
+        "active_blocks": [],
+        "id": "mult_global_null"
+      }
+    },
+    "mult_mixed_active_redundant": {
+      "marginal_false_positive_rate_by_block": [
+        0.0,
+        0.0,
+        0.058,
+        0.058,
+        0.028,
+        0.058,
+        0.054,
+        0.044
+      ],
+      "marginal_false_positive_rate_overall_null_blocks": 0.05,
+      "procedures": {
+        "BH": {
+          "empirical_fdr_expected_fdp": 0.0699,
+          "empirical_fdr_expected_fdp_mc_se": 0.009497634272819055,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.05128497888694139,
+            0.08851502111305862
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.21158129175946547,
+          "family_wise_error_rate": 0.114,
+          "fdp_quantile_90": 0.3333333333333333,
+          "fdp_quantile_95": 0.6,
+          "fw_error_wilson_95ci": [
+            0.08903690099400285,
+            0.1448490898423155
+          ],
+          "mean_discoveries": 0.898,
+          "mean_false_positives": 0.19,
+          "probability_any_active_detected": 0.464,
+          "probability_any_null_block_declared": 0.114,
+          "probability_false_redundant_declaration": 0.046,
+          "replicates": 500,
+          "true_positive_rate": 0.354
+        },
+        "BY": {
+          "empirical_fdr_expected_fdp": 0.01753333333333333,
+          "empirical_fdr_expected_fdp_mc_se": 0.005108775375600629,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.007520317592051011,
+            0.02754634907461565
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.11162790697674418,
+          "family_wise_error_rate": 0.028,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.0,
+          "fw_error_wilson_95ci": [
+            0.01675097472075645,
+            0.04644640267494888
+          ],
+          "mean_discoveries": 0.43,
+          "mean_false_positives": 0.048,
+          "probability_any_active_detected": 0.276,
+          "probability_any_null_block_declared": 0.028,
+          "probability_false_redundant_declaration": 0.012,
+          "replicates": 500,
+          "true_positive_rate": 0.191
+        },
+        "Holm": {
+          "empirical_fdr_expected_fdp": 0.014,
+          "empirical_fdr_expected_fdp_mc_se": 0.004817673246139539,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.004557533948284332,
+            0.02344246605171567
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.07207207207207207,
+          "family_wise_error_rate": 0.02,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.0,
+          "fw_error_wilson_95ci": [
+            0.010899183596210813,
+            0.036420183246879345
+          ],
+          "mean_discoveries": 0.444,
+          "mean_false_positives": 0.032,
+          "probability_any_active_detected": 0.324,
+          "probability_any_null_block_declared": 0.02,
+          "probability_false_redundant_declaration": 0.008,
+          "replicates": 500,
+          "true_positive_rate": 0.206
+        },
+        "unadjusted": {
+          "empirical_fdr_expected_fdp": 0.13976666666666668,
+          "empirical_fdr_expected_fdp_mc_se": 0.013543373259710337,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.11322214284845158,
+            0.16631119048488177
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.22935779816513763,
+          "family_wise_error_rate": 0.206,
+          "fdp_quantile_90": 0.6666666666666666,
+          "fdp_quantile_95": 1.0,
+          "fw_error_wilson_95ci": [
+            0.17285664127336728,
+            0.24362647091802545
+          ],
+          "mean_discoveries": 1.308,
+          "mean_false_positives": 0.3,
+          "probability_any_active_detected": 0.676,
+          "probability_any_null_block_declared": 0.206,
+          "probability_false_redundant_declaration": 0.058,
+          "replicates": 500,
+          "true_positive_rate": 0.504
+        }
+      },
+      "scenario": {
+        "active_blocks": [
+          0,
+          1
+        ],
+        "id": "mult_mixed_active_redundant",
+        "redundant_blocks": [
+          2,
+          3
+        ]
+      }
+    },
+    "mult_one_active": {
+      "marginal_false_positive_rate_by_block": [
+        0.0,
+        0.052,
+        0.028,
+        0.036,
+        0.04,
+        0.036,
+        0.044,
+        0.05
+      ],
+      "marginal_false_positive_rate_overall_null_blocks": 0.040857142857142856,
+      "procedures": {
+        "BH": {
+          "empirical_fdr_expected_fdp": 0.05985,
+          "empirical_fdr_expected_fdp_mc_se": 0.009410219238620557,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.04140630920567778,
+            0.07829369079432222
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.31512605042016806,
+          "family_wise_error_rate": 0.082,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.5,
+          "fw_error_wilson_95ci": [
+            0.06101908946846894,
+            0.10935485915738875
+          ],
+          "mean_discoveries": 0.476,
+          "mean_false_positives": 0.15,
+          "probability_any_active_detected": 0.326,
+          "probability_any_null_block_declared": 0.082,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": 0.326
+        },
+        "BY": {
+          "empirical_fdr_expected_fdp": 0.028333333333333332,
+          "empirical_fdr_expected_fdp_mc_se": 0.006727759487203562,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.015147167041766687,
+            0.04151949962489998
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.20863309352517986,
+          "family_wise_error_rate": 0.038,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.0,
+          "fw_error_wilson_95ci": [
+            0.024460118055830385,
+            0.05858477253064388
+          ],
+          "mean_discoveries": 0.278,
+          "mean_false_positives": 0.058,
+          "probability_any_active_detected": 0.22,
+          "probability_any_null_block_declared": 0.038,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": 0.22
+        },
+        "Holm": {
+          "empirical_fdr_expected_fdp": 0.029333333333333333,
+          "empirical_fdr_expected_fdp_mc_se": 0.007082175039878627,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.015452525322962703,
+            0.043214141343703966
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.16901408450704225,
+          "family_wise_error_rate": 0.036,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.0,
+          "fw_error_wilson_95ci": [
+            0.02289106098029272,
+            0.056184326968027755
+          ],
+          "mean_discoveries": 0.284,
+          "mean_false_positives": 0.048,
+          "probability_any_active_detected": 0.236,
+          "probability_any_null_block_declared": 0.036,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": 0.236
+        },
+        "unadjusted": {
+          "empirical_fdr_expected_fdp": 0.15533333333333332,
+          "empirical_fdr_expected_fdp_mc_se": 0.014479724996804229,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.12695359383355267,
+            0.18371307283311397
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.3583959899749373,
+          "family_wise_error_rate": 0.206,
+          "fdp_quantile_90": 0.75,
+          "fdp_quantile_95": 1.0,
+          "fw_error_wilson_95ci": [
+            0.17285664127336728,
+            0.24362647091802545
+          ],
+          "mean_discoveries": 0.798,
+          "mean_false_positives": 0.286,
+          "probability_any_active_detected": 0.512,
+          "probability_any_null_block_declared": 0.206,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": 0.512
+        }
+      },
+      "scenario": {
+        "active_blocks": [
+          0
+        ],
+        "id": "mult_one_active"
+      }
+    },
+    "mult_two_correlated_active": {
+      "marginal_false_positive_rate_by_block": [
+        0.0,
+        0.0,
+        0.076,
+        0.064,
+        0.058,
+        0.064,
+        0.056,
+        0.062
+      ],
+      "marginal_false_positive_rate_overall_null_blocks": 0.06333333333333334,
+      "procedures": {
+        "BH": {
+          "empirical_fdr_expected_fdp": 0.09042380952380952,
+          "empirical_fdr_expected_fdp_mc_se": 0.010773307925428957,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.06930851399560883,
+            0.1115391050520102
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.2755741127348643,
+          "family_wise_error_rate": 0.146,
+          "fdp_quantile_90": 0.35000000000000375,
+          "fdp_quantile_95": 0.6666666666666666,
+          "fw_error_wilson_95ci": [
+            0.11774876682646929,
+            0.1796492662203097
+          ],
+          "mean_discoveries": 0.958,
+          "mean_false_positives": 0.264,
+          "probability_any_active_detected": 0.45,
+          "probability_any_null_block_declared": 0.146,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": 0.347
+        },
+        "BY": {
+          "empirical_fdr_expected_fdp": 0.036161904761904756,
+          "empirical_fdr_expected_fdp_mc_se": 0.007338774371617643,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.02177817130286861,
+            0.0505456382209409
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.15217391304347827,
+          "family_wise_error_rate": 0.054,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.3333333333333333,
+          "fw_error_wilson_95ci": [
+            0.03737435018105752,
+            0.07742656151064709
+          ],
+          "mean_discoveries": 0.552,
+          "mean_false_positives": 0.084,
+          "probability_any_active_detected": 0.326,
+          "probability_any_null_block_declared": 0.054,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": 0.234
+        },
+        "Holm": {
+          "empirical_fdr_expected_fdp": 0.03319999999999999,
+          "empirical_fdr_expected_fdp_mc_se": 0.007133923273915398,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.019217767314653744,
+            0.04718223268534624
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.12406015037593984,
+          "family_wise_error_rate": 0.048,
+          "fdp_quantile_90": 0.0,
+          "fdp_quantile_95": 0.0,
+          "fw_error_wilson_95ci": [
+            0.03246520694135317,
+            0.07042719683589006
+          ],
+          "mean_discoveries": 0.532,
+          "mean_false_positives": 0.066,
+          "probability_any_active_detected": 0.348,
+          "probability_any_null_block_declared": 0.048,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": 0.233
+        },
+        "unadjusted": {
+          "empirical_fdr_expected_fdp": 0.17496190476190474,
+          "empirical_fdr_expected_fdp_mc_se": 0.014780654549845888,
+          "empirical_fdr_expected_fdp_normal_95ci": [
+            0.1459923541762787,
+            0.20393145534753077
+          ],
+          "empirical_fdr_ratio_false_to_discoveries": 0.2844311377245509,
+          "family_wise_error_rate": 0.26,
+          "fdp_quantile_90": 1.0,
+          "fdp_quantile_95": 1.0,
+          "fw_error_wilson_95ci": [
+            0.22348572318538285,
+            0.3001739602361623
+          ],
+          "mean_discoveries": 1.336,
+          "mean_false_positives": 0.38,
+          "probability_any_active_detected": 0.62,
+          "probability_any_null_block_declared": 0.26,
+          "probability_false_redundant_declaration": 0.0,
+          "replicates": 500,
+          "true_positive_rate": 0.478
+        }
+      },
+      "scenario": {
+        "active_blocks": [
+          0,
+          1
+        ],
+        "id": "mult_two_correlated_active"
+      }
+    }
+  },
+  "schema_version": "m27a-multiple-testing-v1",
+  "starting_checkpoint": "fe16d72224d4de3d791a4016d3ff6baf12f00451"
+}

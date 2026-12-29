@@ -1,0 +1,525 @@
+{
+  "B": 199,
+  "aggregate_only_no_patient_identifiers": true,
+  "alpha": 0.05,
+  "config_canonical_sha256": "611d59330c9ef80b068d9a5d409498100618e3386d710ac623229e9a053d2e58",
+  "config_file_sha256": "f07879971b20f54dbe9bf4cc6260cdd23331d4e6f76baff2e3f1c405ec0fa46d",
+  "config_path": "configs/m27a_birs_statistical_engine.json",
+  "deciles": 10,
+  "experiment_fingerprint": "e69ec1d1734c3a13ea21fbf78f4941d7d2a964a55f7d31b80758762e224aac5d",
+  "finite_p_formula": "(1 + count(permuted_stat >= observed_stat)) / (B + 1)",
+  "implementation_combined_sha256": "1b5224a4e7cac62e8b538caccc0570f0e6c95133e7a08e54c6ecf4d7f2233ad9",
+  "implementation_files": {
+    "__init__.py": "062eca714c55d95b57dd52fe7f41557d2be09dce3db85baa0df945c9431785ab",
+    "config.py": "9eb4b623e66d62d9d6876a5b5b2717d46ab95852fb49055b2f4674b311193d08",
+    "cox.py": "ef3cec51d228d7d9fd45a7f2b901535b498092639afaad535066d7bf1fc2c776",
+    "crossfit.py": "ee92f03667ed298cf31741dca5c9f372a96c8761bbef843a6916647b90a76973",
+    "equivalence.py": "dc47529172b8224c63370cbbb6c42523c060853b6ccad0311eae81da197aa76d",
+    "information.py": "fe9a1500def9f57eea60cd25a3c4bf32cf87ab58ed69c8373be3b7f70b89ecab",
+    "multiplicity.py": "c9e8d7d949ab3b1f0a67a50d86a3cc7baf2640185255a7de6d6fcc6ed7f2843f",
+    "permutation.py": "f662e05630b780cee02d054966cad62d54c896a2ed2467f2509f9929588c64bd",
+    "power.py": "81c2e9dae32a5ebfbaa8b5e76c29a91aa7d8a5705ca4dfb3f1dc124bc171fc30",
+    "runner.py": "27e34f46a0a283ada145ebb1e1c17b49cec34eb48b9764e5dd7dc893889735a3",
+    "simulation.py": "8d81e3daf764bdc021cb8613a804b21f9c5323af905c01d02f49afde1bb921fc",
+    "store.py": "b0d10be0dd42dec0a795980e6ad5d5befaddc27a93482950342fe519456904b3",
+    "verification.py": "eb435322047cd0671fd8fc3381d26972336dfce18a80ecba199df9423b628c00"
+  },
+  "implementation_version": "m27a-birs-statistical-engine-v1",
+  "joint_row_level_block_permutation": true,
+  "known_conditional_resampling_synthetic_only": true,
+  "milestone": "M27A",
+  "replicates_per_scenario": 80,
+  "scenarios": {
+    "perm_correlated_block_dim4": {
+      "B": 199,
+      "methods": {
+        "known_conditional_resampling": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.5518124999999999,
+          "median_p_value": 0.535,
+          "n_replicates": 80,
+          "p_max": 0.99,
+          "p_min": 0.01,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.042263247129589385,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.022891707932928895,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 0.059711594364059116
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        },
+        "unconditional": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.5541874999999999,
+          "median_p_value": 0.565,
+          "n_replicates": 80,
+          "p_max": 0.985,
+          "p_min": 0.015,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.49684289227733525,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.4778496873469759,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 3.8267584900174937e-16
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        },
+        "within_score_deciles": {
+          "empirical_rejection_rate": 0.0375,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0125,
+          "mean_p_value": 0.5505000000000001,
+          "median_p_value": 0.5375000000000001,
+          "n_replicates": 80,
+          "p_max": 0.975,
+          "p_min": 0.005,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.02572594699371512,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.02033601799705244,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 3.7661590430398984e-16
+          },
+          "rejections_at_alpha": 3,
+          "wilson_95ci": [
+            0.012834568919911402,
+            0.10454720090045115
+          ]
+        }
+      },
+      "replicates": 80,
+      "scenario": {
+        "dim": 4,
+        "id": "perm_correlated_block_dim4",
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.5
+      }
+    },
+    "perm_covariate_dependent_censoring": {
+      "B": 199,
+      "methods": {
+        "known_conditional_resampling": {
+          "empirical_rejection_rate": 0.075,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.52525,
+          "median_p_value": 0.5425,
+          "n_replicates": 80,
+          "p_max": 0.98,
+          "p_min": 0.01,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.028319384781941116,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.028319384781941116,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 0.050244079780306684
+          },
+          "rejections_at_alpha": 6,
+          "wilson_95ci": [
+            0.03482524929300515,
+            0.15412016081219287
+          ]
+        },
+        "unconditional": {
+          "empirical_rejection_rate": 0.075,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0125,
+          "mean_p_value": 0.5275624999999999,
+          "median_p_value": 0.5325,
+          "n_replicates": 80,
+          "p_max": 0.985,
+          "p_min": 0.005,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.4713778049764897,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.4713778049764897,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 5.034281732185287e-17
+          },
+          "rejections_at_alpha": 6,
+          "wilson_95ci": [
+            0.03482524929300515,
+            0.15412016081219287
+          ]
+        },
+        "within_score_deciles": {
+          "empirical_rejection_rate": 0.075,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.5361874999999999,
+          "median_p_value": 0.53,
+          "n_replicates": 80,
+          "p_max": 0.99,
+          "p_min": 0.02,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.019070697064314787,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.019070697064314787,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 3.911351573857492e-17
+          },
+          "rejections_at_alpha": 6,
+          "wilson_95ci": [
+            0.03482524929300515,
+            0.15412016081219287
+          ]
+        }
+      },
+      "replicates": 80,
+      "scenario": {
+        "censoring_block_coefficient": 0.7,
+        "dim": 1,
+        "id": "perm_covariate_dependent_censoring",
+        "score_correlation": 0.5
+      }
+    },
+    "perm_missingness_mar": {
+      "B": 199,
+      "methods": {
+        "known_conditional_resampling": {
+          "empirical_rejection_rate": 0.0625,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.4761875,
+          "median_p_value": 0.455,
+          "n_replicates": 80,
+          "p_max": 0.99,
+          "p_min": 0.02,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.03597300848417029,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.03597300848417029,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 0.061105151912027235
+          },
+          "rejections_at_alpha": 5,
+          "wilson_95ci": [
+            0.02698937567084199,
+            0.13810148767274422
+          ]
+        },
+        "unconditional": {
+          "empirical_rejection_rate": 0.025,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.025,
+          "mean_p_value": 0.5478125,
+          "median_p_value": 0.5674999999999999,
+          "n_replicates": 80,
+          "p_max": 0.995,
+          "p_min": 0.005,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.4718355289388338,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.4718355289388338,
+            "row_missing_pattern_match_fraction": 0.7390143737166326,
+            "within_block_covariance_relative_frobenius_change": 5.44191425941842e-17
+          },
+          "rejections_at_alpha": 2,
+          "wilson_95ci": [
+            0.006882893202970648,
+            0.0866443298557801
+          ]
+        },
+        "within_score_deciles": {
+          "empirical_rejection_rate": 0.025,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.025,
+          "mean_p_value": 0.5415,
+          "median_p_value": 0.5675,
+          "n_replicates": 80,
+          "p_max": 0.995,
+          "p_min": 0.005,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.02159820897116816,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.02159820897116816,
+            "row_missing_pattern_match_fraction": 0.7483572895277206,
+            "within_block_covariance_relative_frobenius_change": 5.184878540537417e-17
+          },
+          "rejections_at_alpha": 2,
+          "wilson_95ci": [
+            0.006882893202970648,
+            0.0866443298557801
+          ]
+        }
+      },
+      "replicates": 80,
+      "scenario": {
+        "dim": 1,
+        "id": "perm_missingness_mar",
+        "missing_mechanism": "mar_severity",
+        "missing_probability_max": 0.35,
+        "score_correlation": 0.5
+      }
+    },
+    "perm_nonlinear_dependence": {
+      "B": 199,
+      "methods": {
+        "known_conditional_resampling": {
+          "empirical_rejection_rate": 0.0375,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.5209375,
+          "median_p_value": 0.5425,
+          "n_replicates": 80,
+          "p_max": 0.985,
+          "p_min": 0.01,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.01975843747882113,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.01975843747882113,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 0.04232612199168906
+          },
+          "rejections_at_alpha": 3,
+          "wilson_95ci": [
+            0.012834568919911402,
+            0.10454720090045115
+          ]
+        },
+        "unconditional": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.515,
+          "median_p_value": 0.5075000000000001,
+          "n_replicates": 80,
+          "p_max": 0.97,
+          "p_min": 0.015,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.02534339239050588,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.02534339239050588,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 2.82141702434455e-17
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        },
+        "within_score_deciles": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.5078750000000001,
+          "median_p_value": 0.535,
+          "n_replicates": 80,
+          "p_max": 0.945,
+          "p_min": 0.015,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.00903674688960494,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.00903674688960494,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 2.693306824811663e-17
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        }
+      },
+      "replicates": 80,
+      "scenario": {
+        "dim": 1,
+        "id": "perm_nonlinear_dependence",
+        "nonlinear_dependence": 0.5,
+        "score_correlation": 0.5
+      }
+    },
+    "perm_pure_null": {
+      "B": 199,
+      "methods": {
+        "known_conditional_resampling": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.44543750000000004,
+          "median_p_value": 0.45,
+          "n_replicates": 80,
+          "p_max": 0.96,
+          "p_min": 0.015,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.021636526545423376,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.021636526545423376,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 0.03555767607213238
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        },
+        "unconditional": {
+          "empirical_rejection_rate": 0.075,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.44406249999999997,
+          "median_p_value": 0.445,
+          "n_replicates": 80,
+          "p_max": 0.97,
+          "p_min": 0.025,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.02319499952377397,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.02319499952377397,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 4.408007166932916e-17
+          },
+          "rejections_at_alpha": 6,
+          "wilson_95ci": [
+            0.03482524929300515,
+            0.15412016081219287
+          ]
+        },
+        "within_score_deciles": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.4360625000000001,
+          "median_p_value": 0.46499999999999997,
+          "n_replicates": 80,
+          "p_max": 0.96,
+          "p_min": 0.025,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.007200927891628128,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.007200927891628128,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 4.9836912101753304e-17
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        }
+      },
+      "replicates": 80,
+      "scenario": {
+        "dim": 1,
+        "id": "perm_pure_null",
+        "score_correlation": 0.0,
+        "within_block_correlation": 0.0
+      }
+    },
+    "perm_strong_corr_r08": {
+      "B": 199,
+      "methods": {
+        "known_conditional_resampling": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.5279999999999999,
+          "median_p_value": 0.4625,
+          "n_replicates": 80,
+          "p_max": 0.995,
+          "p_min": 0.02,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.013046353397806094,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.013046353397806094,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 0.04987494494301462
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        },
+        "unconditional": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0,
+          "mean_p_value": 0.531625,
+          "median_p_value": 0.49,
+          "n_replicates": 80,
+          "p_max": 1.0,
+          "p_min": 0.01,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.7739971309864937,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.7739971309864937,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 7.096085286152553e-17
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        },
+        "within_score_deciles": {
+          "empirical_rejection_rate": 0.05,
+          "finite_p_count": 80,
+          "fraction_p_lt_0_01": 0.0125,
+          "mean_p_value": 0.5305,
+          "median_p_value": 0.4675,
+          "n_replicates": 80,
+          "p_max": 1.0,
+          "p_min": 0.005,
+          "p_never_zero": true,
+          "preservation_metrics_mean_first20_replicates": {
+            "max_abs_baseline_corr_change": 0.031164258605445767,
+            "max_abs_column_missing_rate_change": 0.0,
+            "mean_abs_baseline_corr_change": 0.031164258605445767,
+            "row_missing_pattern_match_fraction": 1.0,
+            "within_block_covariance_relative_frobenius_change": 3.8446843971740304e-17
+          },
+          "rejections_at_alpha": 4,
+          "wilson_95ci": [
+            0.019613554535544274,
+            0.1216227620464301
+          ]
+        }
+      },
+      "replicates": 80,
+      "scenario": {
+        "dim": 1,
+        "id": "perm_strong_corr_r08",
+        "score_correlation": 0.8,
+        "within_block_correlation": 0.0
+      }
+    }
+  },
+  "schema_version": "m27a-permutation-diagnostics-v1",
+  "starting_checkpoint": "fe16d72224d4de3d791a4016d3ff6baf12f00451",
+  "statistic": "nuisance-adjusted efficient score Q at fixed fitted null baseline coefficient",
+  "within_decile_not_certified_exact_conditional": true
+}

@@ -1,0 +1,289 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "check_count": 19,
+  "checks": [
+    {
+      "abs_error": 1.1368683772161603e-13,
+      "name": "scalar_vs_vectorized_breslow_loglik_tied",
+      "passed": true,
+      "scalar_loglik": -338.12737112602593,
+      "tolerance": 1e-08,
+      "vectorized_loglik": -338.12737112602605
+    },
+    {
+      "gradient_max_abs_error": 1.4210854715202004e-14,
+      "information_max_abs_error": 1.4210854715202004e-14,
+      "name": "scalar_oracle_gradient_information",
+      "passed": true,
+      "tolerance": 1e-08
+    },
+    {
+      "beta_evaluation": [
+        0.25,
+        -0.35
+      ],
+      "gradient_max_abs_error": 4.529339125980414e-08,
+      "gradient_passed": true,
+      "gradient_scale_aware_error": 1.9806352224407284e-09,
+      "gradient_tolerance": 1e-06,
+      "information_max_abs_error": 9.308465109825192e-10,
+      "information_passed": true,
+      "information_scale_aware_error": 1.2297830490986226e-11,
+      "information_tolerance": 1e-05,
+      "name": "analytic_gradient_vs_finite_difference",
+      "passed": true
+    },
+    {
+      "beta_evaluation": [
+        0.25,
+        -0.35
+      ],
+      "gradient_max_abs_error": 4.529339125980414e-08,
+      "gradient_passed": true,
+      "gradient_scale_aware_error": 1.9806352224407284e-09,
+      "gradient_tolerance": 1e-06,
+      "information_max_abs_error": 9.308465109825192e-10,
+      "information_passed": true,
+      "information_scale_aware_error": 1.2297830490986226e-11,
+      "information_tolerance": 1e-05,
+      "name": "analytic_information_vs_finite_difference",
+      "passed": true
+    },
+    {
+      "alternative_loglik": -332.5659951510286,
+      "df": 1,
+      "name": "nested_lrt_monotonicity_and_rank_df",
+      "null_loglik": -343.7042095944874,
+      "p_value": 2.36086863387786e-06,
+      "passed": true,
+      "raw_statistic": 22.276428886917643
+    },
+    {
+      "fitted_beta": [
+        0.6141461120874125,
+        -0.3648657285321492
+      ],
+      "n": 1000,
+      "name": "hazard_ratio_recovery_synthetic_large_fixture",
+      "passed": true,
+      "tolerance_abs": 0.12,
+      "true_beta": [
+        0.55,
+        -0.3
+      ]
+    },
+    {
+      "lrt_df": 0,
+      "lrt_status": "DEGENERATE_NO_ADDED_RANK",
+      "name": "constant_predictor_structurally_excluded",
+      "passed": true,
+      "structure": {
+        "condition_number": 1.0,
+        "effective_rank": 1,
+        "exclusions": [
+          {
+            "detail": "zero variance",
+            "input_index": 1,
+            "reason": "constant"
+          }
+        ],
+        "kept_indices": [
+          0
+        ],
+        "max_vif": 1.0,
+        "n": 150,
+        "near_collinear": false,
+        "p_input": 2,
+        "scaled_condition_number": 1.0
+      }
+    },
+    {
+      "alternative_loglik_diff": 0.0,
+      "lrt_df": 1,
+      "lrt_status": "OK",
+      "name": "exact_duplicate_column_handling",
+      "passed": true,
+      "structure": {
+        "condition_number": 1.3638600114383241,
+        "effective_rank": 2,
+        "exclusions": [
+          {
+            "detail": "residual_norm_ratio=2.808e-16",
+            "input_index": 2,
+            "max_abs_normalized_correlation_with_retained": 1.0000000000000002,
+            "reason": "duplicate"
+          }
+        ],
+        "kept_indices": [
+          0,
+          1
+        ],
+        "max_vif": 1.0982373045956435,
+        "n": 150,
+        "near_collinear": false,
+        "p_input": 3,
+        "scaled_condition_number": 1.3638600114383241
+      }
+    },
+    {
+      "exact_structure": {
+        "condition_number": 1.3638600114383241,
+        "effective_rank": 2,
+        "exclusions": [
+          {
+            "detail": "residual_norm_ratio=9.973e-13",
+            "input_index": 2,
+            "max_abs_normalized_correlation_with_retained": 1.0000000000000002,
+            "reason": "duplicate"
+          }
+        ],
+        "kept_indices": [
+          0,
+          1
+        ],
+        "max_vif": 1.0982373045956435,
+        "n": 150,
+        "near_collinear": false,
+        "p_input": 3,
+        "scaled_condition_number": 1.3638600114383241
+      },
+      "name": "near_collinear_and_exact_collinear_handling",
+      "near_beta": [
+        0.6742459699901328,
+        -734.2784466693095,
+        733.7498264837017
+      ],
+      "near_fit_status": "SEPARATION_SUSPECTED",
+      "near_structure": {
+        "condition_number": 20553.12093711282,
+        "effective_rank": 3,
+        "exclusions": [],
+        "kept_indices": [
+          0,
+          1,
+          2
+        ],
+        "max_vif": 98903982.70446208,
+        "n": 150,
+        "near_collinear": true,
+        "p_input": 3,
+        "scaled_condition_number": 20553.12093711282
+      },
+      "note": "Near-collinearity is retained and flagged with VIF/condition diagnostics; it is not silently dropped. Near-singularity/separation is reported explicitly rather than hidden.",
+      "passed": true
+    },
+    {
+      "fit_status": "NO_EVENTS",
+      "lrt_status": "FAILED",
+      "name": "all_censored_zero_events_rejected",
+      "passed": true
+    },
+    {
+      "events": 10,
+      "loglik": -49.67145051975684,
+      "name": "sparse_events_fixture_finite_or_explicit_status",
+      "passed": true,
+      "status": "OK"
+    },
+    {
+      "breslow_vs_efron_abs_difference": 0.2228273138968575,
+      "name": "efron_independent_tied_sensitivity",
+      "passed": true,
+      "scalar_efron_loglik": -337.9045438121291,
+      "vectorized_efron_loglik": -337.9045438121288,
+      "vectorized_vs_scalar_abs_error": 2.8421709430404007e-13
+    },
+    {
+      "c_index": 1.0,
+      "comparable_pairs": 2,
+      "loglik": -1.9506329832317109,
+      "manual_loglik": -1.9506329832317109,
+      "name": "same_day_event_censor_convention",
+      "passed": true
+    },
+    {
+      "abs_loglik_diff": 0.0,
+      "lrt_stat_diff": 1.1368683772161603e-13,
+      "max_abs_beta_diff": 0.0,
+      "name": "row_order_and_patient_relabel_invariance",
+      "note": "Engine consumes only (time,event,design); no patient identifiers or row positions as predictors.",
+      "passed": true
+    },
+    {
+      "loglik": -0.6931471805598903,
+      "max_abs_eta": 600.0,
+      "name": "large_linear_predictor_stability",
+      "passed": true,
+      "scalar_loglik": -0.6931471805598903
+    },
+    {
+      "abs_error": 0.0,
+      "df": 1,
+      "efficient_score_statistic": 20.918238616760725,
+      "manual_statistic": 20.918238616760725,
+      "name": "efficient_score_schur_formula_manual_oracle",
+      "p_value": 4.793091854613186e-06,
+      "passed": true,
+      "unadjusted_score_statistic": 18.563456891904377
+    },
+    {
+      "lrt_statistic": 22.276428886917643,
+      "name": "wald_secondary_diagnostic_finite",
+      "passed": true,
+      "wald_p_value": 5.498645695163982e-06,
+      "wald_statistic": 20.65524126289502
+    },
+    {
+      "lifelines_status": "fitted",
+      "max_abs_coefficient_diff": 1.365931463048753e-06,
+      "name": "lifelines_no_tied_event_coefficient_comparison",
+      "no_tied_events": true,
+      "note": "lifelines default Efron equals Breslow only with no tied event times; it is never used as tied-event Breslow oracle.",
+      "our_converged": true,
+      "passed": true,
+      "tolerance": 1e-05
+    },
+    {
+      "df": null,
+      "name": "no_fabricated_p_value_on_failed_fit",
+      "p_value": null,
+      "passed": true
+    }
+  ],
+  "config_canonical_sha256": "611d59330c9ef80b068d9a5d409498100618e3386d710ac623229e9a053d2e58",
+  "config_file_sha256": "f07879971b20f54dbe9bf4cc6260cdd23331d4e6f76baff2e3f1c405ec0fa46d",
+  "config_path": "configs/m27a_birs_statistical_engine.json",
+  "deterministic_scientific_output": true,
+  "experiment_fingerprint": "e69ec1d1734c3a13ea21fbf78f4941d7d2a964a55f7d31b80758762e224aac5d",
+  "failed_checks": [],
+  "implementation_combined_sha256": "1b5224a4e7cac62e8b538caccc0570f0e6c95133e7a08e54c6ecf4d7f2233ad9",
+  "implementation_files": {
+    "__init__.py": "062eca714c55d95b57dd52fe7f41557d2be09dce3db85baa0df945c9431785ab",
+    "config.py": "9eb4b623e66d62d9d6876a5b5b2717d46ab95852fb49055b2f4674b311193d08",
+    "cox.py": "ef3cec51d228d7d9fd45a7f2b901535b498092639afaad535066d7bf1fc2c776",
+    "crossfit.py": "ee92f03667ed298cf31741dca5c9f372a96c8761bbef843a6916647b90a76973",
+    "equivalence.py": "dc47529172b8224c63370cbbb6c42523c060853b6ccad0311eae81da197aa76d",
+    "information.py": "fe9a1500def9f57eea60cd25a3c4bf32cf87ab58ed69c8373be3b7f70b89ecab",
+    "multiplicity.py": "c9e8d7d949ab3b1f0a67a50d86a3cc7baf2640185255a7de6d6fcc6ed7f2843f",
+    "permutation.py": "f662e05630b780cee02d054966cad62d54c896a2ed2467f2509f9929588c64bd",
+    "power.py": "81c2e9dae32a5ebfbaa8b5e76c29a91aa7d8a5705ca4dfb3f1dc124bc171fc30",
+    "runner.py": "27e34f46a0a283ada145ebb1e1c17b49cec34eb48b9764e5dd7dc893889735a3",
+    "simulation.py": "8d81e3daf764bdc021cb8613a804b21f9c5323af905c01d02f49afde1bb921fc",
+    "store.py": "b0d10be0dd42dec0a795980e6ad5d5befaddc27a93482950342fe519456904b3",
+    "verification.py": "eb435322047cd0671fd8fc3381d26972336dfce18a80ecba199df9423b628c00"
+  },
+  "implementation_version": "m27a-birs-statistical-engine-v1",
+  "mandatory_failure_blocks_calibration": true,
+  "milestone": "M27A",
+  "precision_limits": "Finite-difference step sizes 1e-6 (score) and 1e-5 (information); exact floating-point equality is not expected. Lifelines is compared only without event-time ties. Scalar Breslow loop is the tied-event oracle; Efron vectorized/scalar is a sensitivity check.",
+  "schema_version": "m27a-numerical-verification-v1",
+  "starting_checkpoint": "fe16d72224d4de3d791a4016d3ff6baf12f00451",
+  "status": "PASS",
+  "tolerances": {
+    "gradient_scale_aware": 1e-06,
+    "hessian_information_scale_aware": 1e-05,
+    "lifelines_no_tie_coefficient_abs": 1e-05,
+    "regular_loglik_abs": 1e-08
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "absence_never_inferred_from": [
+    "p>0.05",
+    "q>0.10",
+    "failure_to_improve_c_index",
+    "simulated_power_above_80pct"
+  ],
+  "aggregate_only_no_patient_identifiers": true,
+  "classification_rules": {
+    "INFORMATION_UNRESOLVED": "otherwise; non-rejection alone never yields absence",
+    "MATERIAL_EFFECT_EXCLUDED": "one-dimensional TOST both p<alpha and 90% CI inside (-margin, margin), or multi-column one-sided 95% upper bound tau2 < margin^2; only valid if confidence procedure holds",
+    "NULL_NOT_REJECTED": "reported as null-test decision complement; not evidence of absence",
+    "NULL_REJECTED": "two-sided marginal test p <= alpha"
+  },
+  "config_canonical_sha256": "611d59330c9ef80b068d9a5d409498100618e3386d710ac623229e9a053d2e58",
+  "config_file_sha256": "f07879971b20f54dbe9bf4cc6260cdd23331d4e6f76baff2e3f1c405ec0fa46d",
+  "config_path": "configs/m27a_birs_statistical_engine.json",
+  "experiment_fingerprint": "e69ec1d1734c3a13ea21fbf78f4941d7d2a964a55f7d31b80758762e224aac5d",
+  "implementation_combined_sha256": "1b5224a4e7cac62e8b538caccc0570f0e6c95133e7a08e54c6ecf4d7f2233ad9",
+  "implementation_files": {
+    "__init__.py": "062eca714c55d95b57dd52fe7f41557d2be09dce3db85baa0df945c9431785ab",
+    "config.py": "9eb4b623e66d62d9d6876a5b5b2717d46ab95852fb49055b2f4674b311193d08",
+    "cox.py": "ef3cec51d228d7d9fd45a7f2b901535b498092639afaad535066d7bf1fc2c776",
+    "crossfit.py": "ee92f03667ed298cf31741dca5c9f372a96c8761bbef843a6916647b90a76973",
+    "equivalence.py": "dc47529172b8224c63370cbbb6c42523c060853b6ccad0311eae81da197aa76d",
+    "information.py": "fe9a1500def9f57eea60cd25a3c4bf32cf87ab58ed69c8373be3b7f70b89ecab",
+    "multiplicity.py": "c9e8d7d949ab3b1f0a67a50d86a3cc7baf2640185255a7de6d6fcc6ed7f2843f",
+    "permutation.py": "f662e05630b780cee02d054966cad62d54c896a2ed2467f2509f9929588c64bd",
+    "power.py": "81c2e9dae32a5ebfbaa8b5e76c29a91aa7d8a5705ca4dfb3f1dc124bc171fc30",
+    "runner.py": "27e34f46a0a283ada145ebb1e1c17b49cec34eb48b9764e5dd7dc893889735a3",
+    "simulation.py": "8d81e3daf764bdc021cb8613a804b21f9c5323af905c01d02f49afde1bb921fc",
+    "store.py": "b0d10be0dd42dec0a795980e6ad5d5befaddc27a93482950342fe519456904b3",
+    "verification.py": "eb435322047cd0671fd8fc3381d26972336dfce18a80ecba199df9423b628c00"
+  },
+  "implementation_version": "m27a-birs-statistical-engine-v1",
+  "limitations": "Quadratic bootstrap intervals are conditional on fitted covariance and normal approximation; representation-invariant tau2 still depends on the chosen block scaling and conditional covariance. TOST margin is design-specific.",
+  "material_margin_log_hr": 0.1,
+  "material_margin_rationale": "Prespecified practical material effect of 0.10 log-hazard per conditional SD (HR about 1.105); design-specific, not a universal clinical threshold or HR 1.13 replacement.",
+  "material_margin_tau2": 0.010000000000000002,
+  "milestone": "M27A",
+  "multi_column": {
+    "1": {
+      "dimension": 1,
+      "empirical_classification_summary": {
+        "INFORMATION_UNRESOLVED": 107,
+        "MATERIAL_EFFECT_EXCLUDED": 93,
+        "NULL_REJECTED": 8
+      },
+      "failed": 0,
+      "margin_tau2": 0.010000000000000002,
+      "material_effect_excluded_rate": 0.465,
+      "mean_one_sided_upper_95": 0.012631067367182952,
+      "mean_tau2_estimate": 0.0019335693082694117,
+      "measure_definition": "tau2 = gamma' Cov(Z|S) gamma; bootstrap normal-draw CI conditional on fitted gamma covariance and empirical conditional block covariance",
+      "null_rejected_rate": 0.04,
+      "replicates_planned": 200,
+      "valid": 200
+    },
+    "2": {
+      "dimension": 2,
+      "empirical_classification_summary": {
+        "INFORMATION_UNRESOLVED": 200,
+        "MATERIAL_EFFECT_EXCLUDED": 0,
+        "NULL_REJECTED": 6
+      },
+      "failed": 0,
+      "margin_tau2": 0.010000000000000002,
+      "material_effect_excluded_rate": 0.0,
+      "mean_one_sided_upper_95": 0.01999214691078709,
+      "mean_tau2_estimate": 0.0036110142946505818,
+      "measure_definition": "tau2 = gamma' Cov(Z|S) gamma; bootstrap normal-draw CI conditional on fitted gamma covariance and empirical conditional block covariance",
+      "null_rejected_rate": 0.03,
+      "replicates_planned": 200,
+      "valid": 200
+    },
+    "4": {
+      "dimension": 4,
+      "empirical_classification_summary": {
+        "INFORMATION_UNRESOLVED": 200,
+        "MATERIAL_EFFECT_EXCLUDED": 0,
+        "NULL_REJECTED": 7
+      },
+      "failed": 0,
+      "margin_tau2": 0.010000000000000002,
+      "material_effect_excluded_rate": 0.0,
+      "mean_one_sided_upper_95": 0.032740843301003276,
+      "mean_tau2_estimate": 0.007481297915334064,
+      "measure_definition": "tau2 = gamma' Cov(Z|S) gamma; bootstrap normal-draw CI conditional on fitted gamma covariance and empirical conditional block covariance",
+      "null_rejected_rate": 0.035,
+      "replicates_planned": 200,
+      "valid": 200
+    }
+  },
+  "no_forced_absence_classification": true,
+  "one_dimensional": {
+    "method_D_sample_split": [
+      {
+        "ci95_coverage_true_effect": 0.9566666666666667,
+        "classification_counts": {
+          "INFORMATION_UNRESOLVED": 279,
+          "MATERIAL_EFFECT_EXCLUDED": 7,
+          "NULL_NOT_REJECTED": 286,
+          "NULL_REJECTED": 14
+        },
+        "failed": 0,
+        "material_effect_excluded_rate": 0.023333333333333334,
+        "mean_gamma_hat": -0.006272173120565374,
+        "mean_se": 0.06267218259132391,
+        "rejection_rate_alpha_0_05": 0.04666666666666667,
+        "replicates_planned": 300,
+        "true_gamma": 0.0,
+        "unresolved_rate": 0.93,
+        "valid": 300,
+        "wilson_95ci_unresolved": [
+          0.8953639895740667,
+          0.9537630551728237
+        ]
+      },
+      {
+        "ci95_coverage_true_effect": 0.9566666666666667,
+        "classification_counts": {
+          "INFORMATION_UNRESOLVED": 268,
+          "MATERIAL_EFFECT_EXCLUDED": 1,
+          "NULL_NOT_REJECTED": 269,
+          "NULL_REJECTED": 31
+        },
+        "failed": 0,
+        "material_effect_excluded_rate": 0.0033333333333333335,
+        "mean_gamma_hat": 0.04960199231551977,
+        "mean_se": 0.06299290040372436,
+        "rejection_rate_alpha_0_05": 0.10333333333333333,
+        "replicates_planned": 300,
+        "true_gamma": 0.05,
+        "unresolved_rate": 0.8933333333333333,
+        "valid": 300,
+        "wilson_95ci_unresolved": [
+          0.8532967116826325,
+          0.9234241509540578
+        ]
+      },
+      {
+        "ci95_coverage_true_effect": 0.9666666666666667,
+        "classification_counts": {
+          "INFORMATION_UNRESOLVED": 202,
+          "MATERIAL_EFFECT_EXCLUDED": 2,
+          "NULL_NOT_REJECTED": 204,
+          "NULL_REJECTED": 96
+        },
+        "failed": 0,
+        "material_effect_excluded_rate": 0.006666666666666667,
+        "mean_gamma_hat": 0.09313272569499687,
+        "mean_se": 0.06274996231537819,
+        "rejection_rate_alpha_0_05": 0.32,
+        "replicates_planned": 300,
+        "true_gamma": 0.1,
+        "unresolved_rate": 0.6733333333333333,
+        "valid": 300,
+        "wilson_95ci_unresolved": [
+          0.6183622089237593,
+          0.7239215610517313
+        ]
+      },
+      {
+        "ci95_coverage_true_effect": 0.9366666666666666,
+        "classification_counts": {
+          "INFORMATION_UNRESOLVED": 110,
+          "MATERIAL_EFFECT_EXCLUDED": 0,
+          "NULL_NOT_REJECTED": 110,
+          "NULL_REJECTED": 190
+        },
+        "failed": 0,
+        "material_effect_excluded_rate": 0.0,
+        "mean_gamma_hat": 0.14546869433453508,
+        "mean_se": 0.06334596028044491,
+        "rejection_rate_alpha_0_05": 0.6333333333333333,
+        "replicates_planned": 300,
+        "true_gamma": 0.14,
+        "unresolved_rate": 0.36666666666666664,
+        "valid": 300,
+        "wilson_95ci_unresolved": [
+          0.3141415065082282,
+          0.4225632858183173
+        ]
+      }
+    ],
+    "oracle_method_A_full_sample": [
+      {
+        "ci95_coverage_true_effect": 0.9633333333333334,
+        "classification_counts": {
+          "INFORMATION_UNRESOLVED": 135,
+          "MATERIAL_EFFECT_EXCLUDED": 154,
+          "NULL_NOT_REJECTED": 289,
+          "NULL_REJECTED": 11
+        },
+        "failed": 0,
+        "material_effect_excluded_rate": 0.5133333333333333,
+        "mean_gamma_hat": 0.002109302866679252,
+        "mean_se": 0.044069223258187906,
+        "rejection_rate_alpha_0_05": 0.03666666666666667,
+        "replicates_planned": 300,
+        "true_gamma": 0.0,
+        "unresolved_rate": 0.45,
+        "valid": 300,
+        "wilson_95ci_unresolved": [
+          0.394689901646408,
+          0.5065743954760465
+        ]
+      },
+      {
+        "ci95_coverage_true_effect": 0.9433333333333334,
+        "classification_counts": {
+          "INFORMATION_UNRESOLVED": 160,
+          "MATERIAL_EFFECT_EXCLUDED": 78,
+          "NULL_NOT_REJECTED": 238,
+          "NULL_REJECTED": 62
+        },
+        "failed": 0,
+        "material_effect_excluded_rate": 0.26,
+        "mean_gamma_hat": 0.04897546352358404,
+        "mean_se": 0.04425416942388857,
+        "rejection_rate_alpha_0_05": 0.20666666666666667,
+        "replicates_planned": 300,
+        "true_gamma": 0.05,
+        "unresolved_rate": 0.5333333333333333,
+        "valid": 300,
+        "wilson_95ci_unresolved": [
+          0.47681490758540607,
+          0.5890088943329576
+        ]
+      },
+      {
+        "ci95_coverage_true_effect": 0.94,
+        "classification_counts": {
+          "INFORMATION_UNRESOLVED": 98,
+          "MATERIAL_EFFECT_EXCLUDED": 21,
+          "NULL_NOT_REJECTED": 119,
+          "NULL_REJECTED": 181
+        },
+        "failed": 0,
+        "material_effect_excluded_rate": 0.07,
+        "mean_gamma_hat": 0.09852031244287653,
+        "mean_se": 0.04446970688472817,
+        "rejection_rate_alpha_0_05": 0.6033333333333334,
+        "replicates_planned": 300,
+        "true_gamma": 0.1,
+        "unresolved_rate": 0.32666666666666666,
+        "valid": 300,
+        "wilson_95ci_unresolved": [
+          0.2760784389482685,
+          0.3816377910762407
+        ]
+      },
+      {
+        "ci95_coverage_true_effect": 0.9733333333333334,
+        "classification_counts": {
+          "INFORMATION_UNRESOLVED": 30,
+          "MATERIAL_EFFECT_EXCLUDED": 1,
+          "NULL_NOT_REJECTED": 31,
+          "NULL_REJECTED": 269
+        },
+        "failed": 0,
+        "material_effect_excluded_rate": 0.0033333333333333335,
+        "mean_gamma_hat": 0.13996557886898828,
+        "mean_se": 0.044697429065754246,
+        "rejection_rate_alpha_0_05": 0.8966666666666666,
+        "replicates_planned": 300,
+        "true_gamma": 0.14,
+        "unresolved_rate": 0.1,
+        "valid": 300,
+        "wilson_95ci_unresolved": [
+          0.07094791459501532,
+          0.1391664623846215
+        ]
+      }
+    ]
+  },
+  "schema_version": "m27a-equivalence-assessment-v1",
+  "starting_checkpoint": "fe16d72224d4de3d791a4016d3ff6baf12f00451"
+}

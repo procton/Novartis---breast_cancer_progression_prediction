@@ -1,0 +1,163 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_canonical_sha256": "611d59330c9ef80b068d9a5d409498100618e3386d710ac623229e9a053d2e58",
+  "config_file_sha256": "f07879971b20f54dbe9bf4cc6260cdd23331d4e6f76baff2e3f1c405ec0fa46d",
+  "config_path": "configs/m27a_birs_statistical_engine.json",
+  "experiment_fingerprint": "e69ec1d1734c3a13ea21fbf78f4941d7d2a964a55f7d31b80758762e224aac5d",
+  "geometry": {
+    "method_B_fold_construction": "Deterministic patient-level stratified 5-fold within repeat; scores converted per outer validation fold to probit rank Phi^{-1}((rank-0.5)/n_fold) and averaged across 3 repeats.",
+    "method_B_outer_folds": 5,
+    "method_B_repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "method_B_repeats": 3,
+    "method_C_inner_folds": 3,
+    "method_C_inner_seed_offset": 1000,
+    "method_C_no_naive_chi_square_on_held_out_ll": true,
+    "method_C_outer_folds": 5,
+    "method_C_records": [
+      "held_out_loglik_null",
+      "held_out_loglik_expanded",
+      "held_out_loglik_improvement",
+      "held_out_c_baseline",
+      "held_out_c_expanded",
+      "held_out_delta_c",
+      "fold_complete",
+      "n_train",
+      "n_validation",
+      "events_train",
+      "events_validation"
+    ],
+    "method_C_repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "method_C_repeats": 3,
+    "method_D_primary_test": "Nested Breslow Cox LRT on held-out evaluation partition with free beta and df = structural rank difference",
+    "method_D_secondary_test": "Efficient score test on held-out evaluation partition",
+    "method_D_split": "Outcome-stratified deterministic split using independent sample_split stream; training and evaluation disjoint; preprocessing and baseline model fitted training-only; structural filtering fitted training-only.",
+    "method_D_train_fraction": 0.5,
+    "repeated_folds_not_independent": true
+  },
+  "implementation_combined_sha256": "1b5224a4e7cac62e8b538caccc0570f0e6c95133e7a08e54c6ecf4d7f2233ad9",
+  "implementation_files": {
+    "__init__.py": "062eca714c55d95b57dd52fe7f41557d2be09dce3db85baa0df945c9431785ab",
+    "config.py": "9eb4b623e66d62d9d6876a5b5b2717d46ab95852fb49055b2f4674b311193d08",
+    "cox.py": "ef3cec51d228d7d9fd45a7f2b901535b498092639afaad535066d7bf1fc2c776",
+    "crossfit.py": "ee92f03667ed298cf31741dca5c9f372a96c8761bbef843a6916647b90a76973",
+    "equivalence.py": "dc47529172b8224c63370cbbb6c42523c060853b6ccad0311eae81da197aa76d",
+    "information.py": "fe9a1500def9f57eea60cd25a3c4bf32cf87ab58ed69c8373be3b7f70b89ecab",
+    "multiplicity.py": "c9e8d7d949ab3b1f0a67a50d86a3cc7baf2640185255a7de6d6fcc6ed7f2843f",
+    "permutation.py": "f662e05630b780cee02d054966cad62d54c896a2ed2467f2509f9929588c64bd",
+    "power.py": "81c2e9dae32a5ebfbaa8b5e76c29a91aa7d8a5705ca4dfb3f1dc124bc171fc30",
+    "runner.py": "27e34f46a0a283ada145ebb1e1c17b49cec34eb48b9764e5dd7dc893889735a3",
+    "simulation.py": "8d81e3daf764bdc021cb8613a804b21f9c5323af905c01d02f49afde1bb921fc",
+    "store.py": "b0d10be0dd42dec0a795980e6ad5d5befaddc27a93482950342fe519456904b3",
+    "verification.py": "eb435322047cd0671fd8fc3381d26972336dfce18a80ecba199df9423b628c00"
+  },
+  "implementation_version": "m27a-birs-statistical-engine-v1",
+  "method_b_calibration_decision": "PASS_CALIBRATED",
+  "method_c": {
+    "all_replicates_complete": true,
+    "contributions_recorded": true,
+    "expected_folds_per_replicate": 15,
+    "fraction_folds_positive_held_out_delta_c": 0.433,
+    "fraction_folds_positive_held_out_ll_improvement": 0.42333333333333334,
+    "fraction_replicates_mean_positive_held_out_delta_c": 0.23,
+    "fraction_replicates_mean_positive_held_out_ll_improvement": 0.16,
+    "mean_fold_held_out_delta_c": -0.0006015530417878443,
+    "mean_fold_held_out_loglik_improvement": -0.1284985962340013,
+    "mean_per_rep_held_out_delta_c": -0.0006015530417878442,
+    "mean_per_rep_held_out_loglik_improvement": -0.1284985962340013,
+    "method_id": "C_strict_nested_crossfit",
+    "no_naive_chi_square_on_held_out_ll": true,
+    "note": "Held-out likelihood improvement and held-out Delta-C are predictive estimands; twice the held-out log-likelihood difference is not treated as a chi-square statistic.",
+    "quantiles_per_rep_held_out_delta_c": {
+      "q05": -0.002038547175111903,
+      "q50": -0.0007389932873925494,
+      "q95": 0.0013350238270089093
+    },
+    "quantiles_per_rep_held_out_loglik_improvement": {
+      "q05": -0.3202655319345153,
+      "q50": -0.1553260334723613,
+      "q95": 0.15424915204953513
+    },
+    "repeated_folds_not_independent": true,
+    "replicates_completed": 200,
+    "replicates_planned": 200,
+    "scenario": {
+      "dim": 1,
+      "effect_size": 0.0,
+      "family": "N3",
+      "id": "N3_estimated_crossfitted_baseline_method_C",
+      "score_correlation": 0.0,
+      "signal_pattern": "none",
+      "within_block_correlation": 0.0
+    },
+    "sd_per_rep_held_out_delta_c": 0.0010362254725323952,
+    "sd_per_rep_held_out_loglik_improvement": 0.15467562071198693,
+    "status_counts": {
+      "OK": 200
+    },
+    "total_fold_records": 3000
+  },
+  "method_d_calibration_decision": "PASS_CALIBRATED",
+  "methods_n3": {
+    "A": {
+      "calibration_decision": "PASS_CALIBRATED",
+      "empirical_type_i_error": 0.044,
+      "failed": 0,
+      "fraction_p_lt_005": 0.044,
+      "mc_se": 0.006485676526007136,
+      "mean_p_value": 0.49760185162157883,
+      "median_p_value": 0.49567836803513965,
+      "rejections": 44,
+      "valid": 1000,
+      "wilson_95ci": [
+        0.0329382145884185,
+        0.058551789150407776
+      ]
+    },
+    "B": {
+      "calibration_decision": "PASS_CALIBRATED",
+      "empirical_type_i_error": 0.044,
+      "failed": 0,
+      "fraction_p_lt_005": 0.044,
+      "mc_se": 0.006485676526007136,
+      "mean_p_value": 0.49795200786207033,
+      "median_p_value": 0.47625884628855003,
+      "rejections": 44,
+      "valid": 1000,
+      "wilson_95ci": [
+        0.0329382145884185,
+        0.058551789150407776
+      ]
+    },
+    "D": {
+      "calibration_decision": "PASS_CALIBRATED",
+      "empirical_type_i_error": 0.049,
+      "failed": 0,
+      "fraction_p_lt_005": 0.049,
+      "mc_se": 0.006826346021115542,
+      "mean_p_value": 0.49463412063611734,
+      "median_p_value": 0.4925320844552924,
+      "rejections": 49,
+      "valid": 1000,
+      "wilson_95ci": [
+        0.037261034647360615,
+        0.06419070150661013
+      ]
+    }
+  },
+  "milestone": "M27A",
+  "preferred_method_status": {
+    "candidate_id": "D_predeclared_sample_split_lrt",
+    "n3_calibration_decision": "PASS_CALIBRATED",
+    "note": "Predeclared preferred candidate; pass/fail rules applied exactly as locked before simulation."
+  },
+  "schema_version": "m27a-crossfit-calibration-v1",
+  "starting_checkpoint": "fe16d72224d4de3d791a4016d3ff6baf12f00451"
+}

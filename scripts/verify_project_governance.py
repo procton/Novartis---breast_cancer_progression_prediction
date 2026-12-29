@@ -35,6 +35,7 @@ from novartis_pfs.governance.inventory import (  # noqa: E402
     generate_all_reports,
 )
 from novartis_pfs.governance.m26x_artifacts import verify_m26x_artifacts  # noqa: E402
+from novartis_pfs.governance.m27a_artifacts import verify_m27a_deliverables  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -47,6 +48,7 @@ def run_checks(repo_root: Path) -> dict:
     startup = build_startup_readiness_report(repo_root)
     protected = build_protected_evidence_report(repo_root)
     m26x_artifacts = verify_m26x_artifacts(repo_root)
+    m27a_deliverables = verify_m27a_deliverables(repo_root, require_complete=True)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -82,6 +84,8 @@ def run_checks(repo_root: Path) -> dict:
         failures.append("protected_evidence")
     if m26x_artifacts.get("status") != "PASS" or not m26x_artifacts.get("all_checks_passed"):
         failures.append("m26x_authorized_artifacts")
+    if m27a_deliverables.get("status") != "PASS" or not m27a_deliverables.get("all_checks_passed"):
+        failures.append("m27a_deliverables")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -120,6 +124,10 @@ def run_checks(repo_root: Path) -> dict:
             "m26x_authorized_manifest_sha256": m26x_artifacts["manifest_sha256"],
             "m26x_frozen_phase1_sha256": m26x_artifacts["frozen_phase1_sha256"],
             "m26x_principal_report_sha256": m26x_artifacts["principal_report_sha256"],
+            "m27a_deliverables_status": m27a_deliverables["status"],
+            "m27a_verified_count": m27a_deliverables["verified_count"],
+            "m27a_registered_exact_count": m27a_deliverables["registered_exact_count"],
+            "m27a_verified_report_count": m27a_deliverables["verified_report_count"],
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

@@ -1,0 +1,985 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "alpha": 0.05,
+  "analytical_benchmarks": {
+    "check": {
+      "1": {
+        "abs_diff": 6.274010009732489e-05,
+        "computed_power": 0.7920627401000974,
+        "published_reference_approx": 0.792
+      },
+      "2": {
+        "abs_diff": 0.0004487227829051976,
+        "computed_power": 0.6994487227829052,
+        "published_reference_approx": 0.699
+      },
+      "3": {
+        "abs_diff": 5.735736755285714e-05,
+        "computed_power": 0.6350573573675529,
+        "published_reference_approx": 0.635
+      },
+      "6": {
+        "abs_diff": 0.00021403025541166798,
+        "computed_power": 0.5117859697445883,
+        "published_reference_approx": 0.512
+      },
+      "8": {
+        "abs_diff": 0.00044707134465077347,
+        "computed_power": 0.45855292865534925,
+        "published_reference_approx": 0.459
+      }
+    },
+    "computed": {
+      "events": 515,
+      "gamma_log_hr": 0.12221763272424924,
+      "lambda_noncentrality": 7.692632120590531,
+      "power_by_df": {
+        "1": 0.7920627401000974,
+        "2": 0.6994487227829052,
+        "3": 0.6350573573675529,
+        "6": 0.5117859697445883,
+        "8": 0.45855292865534925
+      }
+    },
+    "events_d": 515,
+    "expected_power_references": {
+      "1": 0.792,
+      "2": 0.699,
+      "3": 0.635,
+      "6": 0.512,
+      "8": 0.459
+    },
+    "gamma_reference": 0.12221763272424924,
+    "note": "Published simplified analytical benchmarks are reference checks, not required empirical simulation outcomes; HR 1.13 is not a universal threshold."
+  },
+  "conditional_variance_sensitivity": {
+    "df": 1,
+    "events": 515,
+    "formula": "lambda(r) = d * (1-r^2) * gamma_marginal^2 for standardized Z with marginal effect gamma_z and correlation r with S",
+    "gamma_reference": 0.12221763272424924,
+    "rows": [
+      {
+        "analytical_power": 0.7920627401000974,
+        "conditional_variance_fraction": 1.0,
+        "lambda": 7.692632120590531,
+        "score_correlation": 0.0
+      },
+      {
+        "analytical_power": 0.6707650895302738,
+        "conditional_variance_fraction": 0.75,
+        "lambda": 5.769474090442898,
+        "score_correlation": 0.5
+      },
+      {
+        "analytical_power": 0.3838255881378566,
+        "conditional_variance_fraction": 0.3599999999999999,
+        "lambda": 2.76934756341259,
+        "score_correlation": 0.8
+      }
+    ]
+  },
+  "config_canonical_sha256": "611d59330c9ef80b068d9a5d409498100618e3386d710ac623229e9a053d2e58",
+  "config_file_sha256": "f07879971b20f54dbe9bf4cc6260cdd23331d4e6f76baff2e3f1c405ec0fa46d",
+  "config_path": "configs/m27a_birs_statistical_engine.json",
+  "dimensions": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "effect_sizes_standardized_log_hr": [
+    0.0,
+    0.05,
+    0.08,
+    0.12221763272424924,
+    0.14,
+    0.2
+  ],
+  "empirical_mde": {
+    "method_D_grid": {
+      "1": {
+        "dim": 1,
+        "empirical_mde_log_hr_linear_interpolation": null,
+        "grid_max_effect": 0.12221763272424924,
+        "max_grid_power": 0.438,
+        "status": "ABOVE_GRID_MAX"
+      },
+      "2": {
+        "dim": 2,
+        "empirical_mde_log_hr_linear_interpolation": null,
+        "grid_max_effect": 0.12221763272424924,
+        "max_grid_power": 0.406,
+        "status": "ABOVE_GRID_MAX"
+      },
+      "4": {
+        "dim": 4,
+        "empirical_mde_log_hr_linear_interpolation": null,
+        "grid_max_effect": 0.12221763272424924,
+        "max_grid_power": 0.278,
+        "status": "ABOVE_GRID_MAX"
+      },
+      "8": {
+        "dim": 8,
+        "empirical_mde_log_hr_linear_interpolation": null,
+        "grid_max_effect": 0.12221763272424924,
+        "max_grid_power": 0.232,
+        "status": "ABOVE_GRID_MAX"
+      }
+    },
+    "oracle_method_A_grid": {
+      "1": {
+        "dim": 1,
+        "empirical_mde_log_hr_linear_interpolation": 0.12393850697674125,
+        "grid_max_effect": 0.2,
+        "max_grid_power": 0.998,
+        "status": "ESTIMATED"
+      },
+      "2": {
+        "dim": 2,
+        "empirical_mde_log_hr_linear_interpolation": 0.13499088245753502,
+        "grid_max_effect": 0.2,
+        "max_grid_power": 0.996,
+        "status": "ESTIMATED"
+      },
+      "4": {
+        "dim": 4,
+        "empirical_mde_log_hr_linear_interpolation": 0.16142857142857145,
+        "grid_max_effect": 0.2,
+        "max_grid_power": 0.962,
+        "status": "ESTIMATED"
+      },
+      "8": {
+        "dim": 8,
+        "empirical_mde_log_hr_linear_interpolation": 0.17807692307692308,
+        "grid_max_effect": 0.2,
+        "max_grid_power": 0.914,
+        "status": "ESTIMATED"
+      }
+    }
+  },
+  "experiment_fingerprint": "e69ec1d1734c3a13ea21fbf78f4941d7d2a964a55f7d31b80758762e224aac5d",
+  "hr_113_not_universal_threshold": true,
+  "implementation_combined_sha256": "1b5224a4e7cac62e8b538caccc0570f0e6c95133e7a08e54c6ecf4d7f2233ad9",
+  "implementation_files": {
+    "__init__.py": "062eca714c55d95b57dd52fe7f41557d2be09dce3db85baa0df945c9431785ab",
+    "config.py": "9eb4b623e66d62d9d6876a5b5b2717d46ab95852fb49055b2f4674b311193d08",
+    "cox.py": "ef3cec51d228d7d9fd45a7f2b901535b498092639afaad535066d7bf1fc2c776",
+    "crossfit.py": "ee92f03667ed298cf31741dca5c9f372a96c8761bbef843a6916647b90a76973",
+    "equivalence.py": "dc47529172b8224c63370cbbb6c42523c060853b6ccad0311eae81da197aa76d",
+    "information.py": "fe9a1500def9f57eea60cd25a3c4bf32cf87ab58ed69c8373be3b7f70b89ecab",
+    "multiplicity.py": "c9e8d7d949ab3b1f0a67a50d86a3cc7baf2640185255a7de6d6fcc6ed7f2843f",
+    "permutation.py": "f662e05630b780cee02d054966cad62d54c896a2ed2467f2509f9929588c64bd",
+    "power.py": "81c2e9dae32a5ebfbaa8b5e76c29a91aa7d8a5705ca4dfb3f1dc124bc171fc30",
+    "runner.py": "27e34f46a0a283ada145ebb1e1c17b49cec34eb48b9764e5dd7dc893889735a3",
+    "simulation.py": "8d81e3daf764bdc021cb8613a804b21f9c5323af905c01d02f49afde1bb921fc",
+    "store.py": "b0d10be0dd42dec0a795980e6ad5d5befaddc27a93482950342fe519456904b3",
+    "verification.py": "eb435322047cd0671fd8fc3381d26972336dfce18a80ecba199df9423b628c00"
+  },
+  "implementation_version": "m27a-birs-statistical-engine-v1",
+  "mde_analytical": {
+    "alpha": 0.05,
+    "events": 515,
+    "mde_hr_by_df": {
+      "1": 1.1313961981899776,
+      "2": 1.146573213933888,
+      "3": 1.1566168434920083,
+      "6": 1.1766244444568272,
+      "8": 1.1862415312624368
+    },
+    "mde_log_hr_by_df": {
+      "1": 0.12345244365079149,
+      "2": 0.13677767991967416,
+      "3": 0.14549922957214173,
+      "6": 0.1626496987354087,
+      "8": 0.17078993183321833
+    },
+    "target_power": 0.8
+  },
+  "mde_method_D_analytical_expected_half_events": {
+    "alpha": 0.05,
+    "events": 258,
+    "mde_hr_by_df": {
+      "1": 1.1905541411179572,
+      "2": 1.2131803794491398,
+      "4": 1.2399651007123123,
+      "8": 1.2729019328856548
+    },
+    "mde_log_hr_by_df": {
+      "1": 0.17441886354023584,
+      "2": 0.19324532414063122,
+      "4": 0.21508323463403423,
+      "8": 0.24129928038288978
+    },
+    "target_power": 0.8
+  },
+  "method_D_reference_grid": [
+    {
+      "dim": 1,
+      "effect_label": "0",
+      "effect_size_log_hr": 0.0,
+      "failed": 0,
+      "mc_se": 0.008970618707759236,
+      "mean_test_statistic": 0.9894693755960662,
+      "median_p_value": 0.48400379930688825,
+      "method": "D_predeclared_sample_split_lrt",
+      "n": 500,
+      "rate": 0.042,
+      "replicates_planned": 500,
+      "successes": 21,
+      "valid": 500,
+      "wilson_95ci": [
+        0.027632310108451703,
+        0.06335158575433016
+      ]
+    },
+    {
+      "dim": 1,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.02218810492133116,
+      "mean_test_statistic": 4.386588884244656,
+      "median_p_value": 0.07105828722747769,
+      "method": "D_predeclared_sample_split_lrt",
+      "n": 500,
+      "rate": 0.438,
+      "replicates_planned": 500,
+      "successes": 219,
+      "valid": 500,
+      "wilson_95ci": [
+        0.39514834408666566,
+        0.48179707413056694
+      ]
+    },
+    {
+      "dim": 2,
+      "effect_label": "0",
+      "effect_size_log_hr": 0.0,
+      "failed": 0,
+      "mc_se": 0.010453324829928513,
+      "mean_test_statistic": 2.065406553587478,
+      "median_p_value": 0.48827459839613774,
+      "method": "D_predeclared_sample_split_lrt",
+      "n": 500,
+      "rate": 0.058,
+      "replicates_planned": 500,
+      "successes": 29,
+      "valid": 500,
+      "wilson_95ci": [
+        0.0406837291117572,
+        0.08205618785625499
+      ]
+    },
+    {
+      "dim": 2,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.021961967125009547,
+      "mean_test_statistic": 5.937802449903893,
+      "median_p_value": 0.08108515158667398,
+      "method": "D_predeclared_sample_split_lrt",
+      "n": 500,
+      "rate": 0.406,
+      "replicates_planned": 500,
+      "successes": 203,
+      "valid": 500,
+      "wilson_95ci": [
+        0.3638304421340635,
+        0.4496029338727085
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "0",
+      "effect_size_log_hr": 0.0,
+      "failed": 0,
+      "mc_se": 0.009559916317625379,
+      "mean_test_statistic": 4.103107772284084,
+      "median_p_value": 0.4762529940542646,
+      "method": "D_predeclared_sample_split_lrt",
+      "n": 500,
+      "rate": 0.048,
+      "replicates_planned": 500,
+      "successes": 24,
+      "valid": 500,
+      "wilson_95ci": [
+        0.03246520694135317,
+        0.07042719683589006
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.020035768016225385,
+      "mean_test_statistic": 7.639551364670197,
+      "median_p_value": 0.14351488231293236,
+      "method": "D_predeclared_sample_split_lrt",
+      "n": 500,
+      "rate": 0.278,
+      "replicates_planned": 500,
+      "successes": 139,
+      "valid": 500,
+      "wilson_95ci": [
+        0.2405366075286252,
+        0.31884859963630413
+      ]
+    },
+    {
+      "dim": 8,
+      "effect_label": "0",
+      "effect_size_log_hr": 0.0,
+      "failed": 0,
+      "mc_se": 0.009559916317625379,
+      "mean_test_statistic": 8.085462653148412,
+      "median_p_value": 0.47687325546226234,
+      "method": "D_predeclared_sample_split_lrt",
+      "n": 500,
+      "rate": 0.048,
+      "replicates_planned": 500,
+      "successes": 24,
+      "valid": 500,
+      "wilson_95ci": [
+        0.03246520694135317,
+        0.07042719683589006
+      ]
+    },
+    {
+      "dim": 8,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.018877287940803362,
+      "mean_test_statistic": 12.027825051561837,
+      "median_p_value": 0.2011555157561716,
+      "method": "D_predeclared_sample_split_lrt",
+      "n": 500,
+      "rate": 0.232,
+      "replicates_planned": 500,
+      "successes": 116,
+      "valid": 500,
+      "wilson_95ci": [
+        0.19712923845271468,
+        0.2709574080346774
+      ]
+    }
+  ],
+  "milestone": "M27A",
+  "oracle_grid_method_A": [
+    {
+      "dim": 1,
+      "effect_label": "0",
+      "effect_size_log_hr": 0.0,
+      "failed": 0,
+      "mc_se": 0.009746794344808964,
+      "mean_test_statistic": 0.9447071310554911,
+      "median_p_value": 0.509280856175849,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.05,
+      "replicates_planned": 500,
+      "successes": 25,
+      "valid": 500,
+      "wilson_95ci": [
+        0.034093745243849435,
+        0.0727681611715476
+      ]
+    },
+    {
+      "dim": 1,
+      "effect_label": "0.05",
+      "effect_size_log_hr": 0.05,
+      "failed": 0,
+      "mc_se": 0.01795527777562909,
+      "mean_test_statistic": 2.3419223009027954,
+      "median_p_value": 0.21477385342254357,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.202,
+      "replicates_planned": 500,
+      "successes": 101,
+      "valid": 500,
+      "wilson_95ci": [
+        0.16914122067557874,
+        0.23940288623950645
+      ]
+    },
+    {
+      "dim": 1,
+      "effect_label": "0.08",
+      "effect_size_log_hr": 0.08,
+      "failed": 0,
+      "mc_se": 0.02223942445298439,
+      "mean_test_statistic": 4.3993755757928446,
+      "median_p_value": 0.066621544077305,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.448,
+      "replicates_planned": 500,
+      "successes": 224,
+      "valid": 500,
+      "wilson_95ci": [
+        0.4049726694186174,
+        0.4918202619893841
+      ]
+    },
+    {
+      "dim": 1,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.018278730809331373,
+      "mean_test_statistic": 8.613572431692656,
+      "median_p_value": 0.005198008686871626,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.788,
+      "replicates_planned": 500,
+      "successes": 394,
+      "valid": 500,
+      "wilson_95ci": [
+        0.7500478841824445,
+        0.8215604957117015
+      ]
+    },
+    {
+      "dim": 1,
+      "effect_label": "0.14",
+      "effect_size_log_hr": 0.14,
+      "failed": 0,
+      "mc_se": 0.012669333052690657,
+      "mean_test_statistic": 11.209147165427826,
+      "median_p_value": 0.0016725811739097618,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.912,
+      "replicates_planned": 500,
+      "successes": 456,
+      "valid": 500,
+      "wilson_95ci": [
+        0.8839235279346099,
+        0.9337940155250711
+      ]
+    },
+    {
+      "dim": 1,
+      "effect_label": "0.2",
+      "effect_size_log_hr": 0.2,
+      "failed": 0,
+      "mc_se": 0.001997998998998749,
+      "mean_test_statistic": 21.434340700739924,
+      "median_p_value": 5.0897198100595695e-06,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.998,
+      "replicates_planned": 500,
+      "successes": 499,
+      "valid": 500,
+      "wilson_95ci": [
+        0.9887592932948532,
+        0.9996468636054407
+      ]
+    },
+    {
+      "dim": 2,
+      "effect_label": "0",
+      "effect_size_log_hr": 0.0,
+      "failed": 0,
+      "mc_se": 0.00992935043192655,
+      "mean_test_statistic": 1.9991337766633641,
+      "median_p_value": 0.49052128488774005,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.052,
+      "replicates_planned": 500,
+      "successes": 26,
+      "valid": 500,
+      "wilson_95ci": [
+        0.035730265115705276,
+        0.07510114393784553
+      ]
+    },
+    {
+      "dim": 2,
+      "effect_label": "0.05",
+      "effect_size_log_hr": 0.05,
+      "failed": 0,
+      "mc_se": 0.014320893826853127,
+      "mean_test_statistic": 3.1807567219139803,
+      "median_p_value": 0.28727285395764257,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.116,
+      "replicates_planned": 500,
+      "successes": 58,
+      "valid": 500,
+      "wilson_95ci": [
+        0.09081365651103794,
+        0.1470418369634342
+      ]
+    },
+    {
+      "dim": 2,
+      "effect_label": "0.08",
+      "effect_size_log_hr": 0.08,
+      "failed": 0,
+      "mc_se": 0.021707141681944216,
+      "mean_test_statistic": 5.469224371031412,
+      "median_p_value": 0.11048735950872829,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.38,
+      "replicates_planned": 500,
+      "successes": 190,
+      "valid": 500,
+      "wilson_95ci": [
+        0.33852233078455757,
+        0.42330751092621505
+      ]
+    },
+    {
+      "dim": 2,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.02053270561811083,
+      "mean_test_statistic": 9.789320355032938,
+      "median_p_value": 0.011597074573247977,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.698,
+      "replicates_planned": 500,
+      "successes": 349,
+      "valid": 500,
+      "wilson_95ci": [
+        0.6563723120570819,
+        0.7366084491201434
+      ]
+    },
+    {
+      "dim": 2,
+      "effect_label": "0.14",
+      "effect_size_log_hr": 0.14,
+      "failed": 0,
+      "mc_se": 0.01639512122553536,
+      "mean_test_statistic": 12.371919697433622,
+      "median_p_value": 0.0031257197751973415,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.84,
+      "replicates_planned": 500,
+      "successes": 420,
+      "valid": 500,
+      "wilson_95ci": [
+        0.8052918208363085,
+        0.8695236276498359
+      ]
+    },
+    {
+      "dim": 2,
+      "effect_label": "0.2",
+      "effect_size_log_hr": 0.2,
+      "failed": 0,
+      "mc_se": 0.002822764602300377,
+      "mean_test_statistic": 22.46434247131277,
+      "median_p_value": 2.2987820044786242e-05,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.996,
+      "replicates_planned": 500,
+      "successes": 498,
+      "valid": 500,
+      "wilson_95ci": [
+        0.9855342847848231,
+        0.9989023694773173
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "0",
+      "effect_size_log_hr": 0.0,
+      "failed": 0,
+      "mc_se": 0.00992935043192655,
+      "mean_test_statistic": 4.086630491157366,
+      "median_p_value": 0.5006479297588784,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.052,
+      "replicates_planned": 500,
+      "successes": 26,
+      "valid": 500,
+      "wilson_95ci": [
+        0.035730265115705276,
+        0.07510114393784553
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "0.05",
+      "effect_size_log_hr": 0.05,
+      "failed": 0,
+      "mc_se": 0.014636666287102402,
+      "mean_test_statistic": 5.396848527899307,
+      "median_p_value": 0.3439806706368216,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.122,
+      "replicates_planned": 500,
+      "successes": 61,
+      "valid": 500,
+      "wilson_95ci": [
+        0.0961592783150937,
+        0.15360472307383977
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "0.08",
+      "effect_size_log_hr": 0.08,
+      "failed": 0,
+      "mc_se": 0.019260529587734602,
+      "mean_test_statistic": 7.280898041016999,
+      "median_p_value": 0.16994827116003058,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.246,
+      "replicates_planned": 500,
+      "successes": 123,
+      "valid": 500,
+      "wilson_95ci": [
+        0.2102809916856707,
+        0.2855921732687978
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.022152923057691506,
+      "mean_test_statistic": 11.522407641722268,
+      "median_p_value": 0.033407201059710845,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.568,
+      "replicates_planned": 500,
+      "successes": 284,
+      "valid": 500,
+      "wilson_95ci": [
+        0.5242253434338132,
+        0.6107377462634155
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "0.14",
+      "effect_size_log_hr": 0.14,
+      "failed": 0,
+      "mc_se": 0.020292855885754475,
+      "mean_test_statistic": 14.143767103053646,
+      "median_p_value": 0.009824826278848078,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.71,
+      "replicates_planned": 500,
+      "successes": 355,
+      "valid": 500,
+      "wilson_95ci": [
+        0.6687451968835135,
+        0.7480525801226344
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "0.2",
+      "effect_size_log_hr": 0.2,
+      "failed": 0,
+      "mc_se": 0.008550555537507495,
+      "mean_test_statistic": 24.089415613814708,
+      "median_p_value": 0.0001026861452656576,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.962,
+      "replicates_planned": 500,
+      "successes": 481,
+      "valid": 500,
+      "wilson_95ci": [
+        0.9414152274693561,
+        0.9755398819441696
+      ]
+    },
+    {
+      "dim": 8,
+      "effect_label": "0",
+      "effect_size_log_hr": 0.0,
+      "failed": 0,
+      "mc_se": 0.010453324829928513,
+      "mean_test_statistic": 8.138951130303482,
+      "median_p_value": 0.472286082215057,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.058,
+      "replicates_planned": 500,
+      "successes": 29,
+      "valid": 500,
+      "wilson_95ci": [
+        0.0406837291117572,
+        0.08205618785625499
+      ]
+    },
+    {
+      "dim": 8,
+      "effect_label": "0.05",
+      "effect_size_log_hr": 0.05,
+      "failed": 0,
+      "mc_se": 0.013880633991284405,
+      "mean_test_statistic": 9.444699709043208,
+      "median_p_value": 0.3750207971522082,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.108,
+      "replicates_planned": 500,
+      "successes": 54,
+      "valid": 500,
+      "wilson_95ci": [
+        0.08372280963705037,
+        0.13825467328480662
+      ]
+    },
+    {
+      "dim": 8,
+      "effect_label": "0.08",
+      "effect_size_log_hr": 0.08,
+      "failed": 0,
+      "mc_se": 0.017401379255679705,
+      "mean_test_statistic": 11.444154961019287,
+      "median_p_value": 0.21352569109347874,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.186,
+      "replicates_planned": 500,
+      "successes": 93,
+      "valid": 500,
+      "wilson_95ci": [
+        0.1543339917500702,
+        0.22245409405978459
+      ]
+    },
+    {
+      "dim": 8,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.022265848288354075,
+      "mean_test_statistic": 15.533811529835786,
+      "median_p_value": 0.07127621096527514,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.454,
+      "replicates_planned": 500,
+      "successes": 227,
+      "valid": 500,
+      "wilson_95ci": [
+        0.4108757266738578,
+        0.49782571264860515
+      ]
+    },
+    {
+      "dim": 8,
+      "effect_label": "0.14",
+      "effect_size_log_hr": 0.14,
+      "failed": 0,
+      "mc_se": 0.02189045454073533,
+      "mean_test_statistic": 17.991446356652027,
+      "median_p_value": 0.027890397365202442,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.602,
+      "replicates_planned": 500,
+      "successes": 301,
+      "valid": 500,
+      "wilson_95ci": [
+        0.5584746124497376,
+        0.6439700220961057
+      ]
+    },
+    {
+      "dim": 8,
+      "effect_label": "0.2",
+      "effect_size_log_hr": 0.2,
+      "failed": 0,
+      "mc_se": 0.01253826144248077,
+      "mean_test_statistic": 28.829154844066093,
+      "median_p_value": 0.0004682884203397755,
+      "n": 500,
+      "pattern": "one_active",
+      "rate": 0.914,
+      "replicates_planned": 500,
+      "successes": 457,
+      "valid": 500,
+      "wilson_95ci": [
+        0.8861601885014425,
+        0.9355268575963924
+      ]
+    }
+  ],
+  "schema_version": "m27a-power-analysis-v1",
+  "signal_patterns_dim4": [
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.028526141357371502,
+      "mean_test_statistic": 11.24759115105095,
+      "median_p_value": 0.031606656046555014,
+      "n": 300,
+      "pattern": "one_active",
+      "rate": 0.5766666666666667,
+      "replicates_planned": 300,
+      "successes": 173,
+      "valid": 300,
+      "wilson_95ci": [
+        0.5201332672229635,
+        0.6312614771892728
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.028070677992577286,
+      "mean_test_statistic": 12.17902598191622,
+      "median_p_value": 0.02167609761747871,
+      "n": 300,
+      "pattern": "distributed_weak",
+      "rate": 0.6166666666666667,
+      "replicates_planned": 300,
+      "successes": 185,
+      "valid": 300,
+      "wilson_95ci": [
+        0.5605031391673366,
+        0.669880167546936
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.028495613697550014,
+      "mean_test_statistic": 11.355384536713169,
+      "median_p_value": 0.03406703583494901,
+      "n": 300,
+      "pattern": "correlated_active",
+      "rate": 0.58,
+      "replicates_planned": 300,
+      "successes": 174,
+      "valid": 300,
+      "wilson_95ci": [
+        0.5234831499847111,
+        0.6344939746193615
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.027655955088404592,
+      "mean_test_statistic": 10.901424299623494,
+      "median_p_value": 0.017198195355064436,
+      "n": 300,
+      "pattern": "redundant_columns",
+      "rate": 0.6433333333333333,
+      "replicates_planned": 300,
+      "successes": 193,
+      "valid": 300,
+      "wilson_95ci": [
+        0.5876297656515226,
+        0.6954125825974409
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.02870281958017107,
+      "mean_test_statistic": 11.542574602264807,
+      "median_p_value": 0.03365587770717844,
+      "n": 300,
+      "pattern": "opposing_signs",
+      "rate": 0.5533333333333333,
+      "replicates_planned": 300,
+      "successes": 166,
+      "valid": 300,
+      "wilson_95ci": [
+        0.496755238029873,
+        0.6085628450395089
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.028360118058574725,
+      "mean_test_statistic": 14.35748308494272,
+      "median_p_value": 0.0829993157042799,
+      "n": 300,
+      "pattern": "missingness_associated",
+      "rate": 0.4066666666666667,
+      "replicates_planned": 300,
+      "successes": 122,
+      "valid": 300,
+      "wilson_95ci": [
+        0.3526017598634212,
+        0.46309159476516065
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.027975518397871192,
+      "mean_test_statistic": 11.949466909869944,
+      "median_p_value": 0.0252148316682494,
+      "n": 300,
+      "pattern": "weak_nonlinear",
+      "rate": 0.6233333333333333,
+      "replicates_planned": 300,
+      "successes": 187,
+      "valid": 300,
+      "wilson_95ci": [
+        0.5672684321681708,
+        0.6762796349297745
+      ]
+    },
+    {
+      "dim": 4,
+      "effect_label": "log(1.13)",
+      "effect_size_log_hr": 0.12221763272424924,
+      "failed": 0,
+      "mc_se": 0.013711309200802086,
+      "mean_test_statistic": 4.155526107563086,
+      "median_p_value": 0.4791125695826997,
+      "n": 300,
+      "pattern": "pure_interaction",
+      "rate": 0.06,
+      "replicates_planned": 300,
+      "successes": 18,
+      "valid": 300,
+      "wilson_95ci": [
+        0.038286369524692054,
+        0.09283944515290843
+      ]
+    }
+  ],
+  "starting_checkpoint": "fe16d72224d4de3d791a4016d3ff6baf12f00451",
+  "uncertainty": "Wilson 95% intervals for all empirical rejection rates; grid-based empirical MDEs are linear interpolations and carry Monte Carlo uncertainty not fully propagated in the point interpolation."
+}

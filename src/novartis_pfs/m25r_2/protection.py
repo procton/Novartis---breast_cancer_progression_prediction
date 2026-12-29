@@ -14,6 +14,7 @@ from novartis_pfs.governance.historical_inventory import (
     sha256_bytes,
 )
 from novartis_pfs.governance.m26x_artifacts import verify_m26x_artifacts
+from novartis_pfs.governance.m27a_artifacts import verify_m27a_deliverables
 
 from .config import (
     M23_CONFIG_SHA256,
@@ -124,6 +125,8 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
     m26x_ok = bool(m26x_result.get("status") == "PASS" and m26x_result.get("all_checks_passed") is True)
     m26x_registered_paths = set(m26x_result.get("registered_paths", [])) if m26x_ok else set()
     m26x_csv_paths = set(m26x_result.get("registered_csv_paths", [])) if m26x_ok else set()
+    m27a_result = verify_m27a_deliverables(root, require_complete=True)
+    m27a_ok = bool(m27a_result.get("status") == "PASS" and m27a_result.get("all_checks_passed") is True)
     allowed_changes = []
     migration_authorized_changes = []
     unauthorized_changes = []
@@ -150,6 +153,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(M25R3_ALLOWED_NEW_CSV)
         | set(M26_ALLOWED_NEW_CSV)
         | set(m26x_csv_paths)
+        | {"reports/m27a_method_comparison.csv"}
     )
     allowed_new_roots = (
         "src/novartis_pfs/m25r_2/",
@@ -158,6 +162,8 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         "reports/M25R_2_",
         *M25R3_AUTHORIZED_NEW_PREFIXES,
         *M26_AUTHORIZED_NEW_PREFIXES,
+        "src/novartis_pfs/m27a/",
+        "tests/test_m27a_",
     )
     allowed_new_exact = (
         set(EXPECTED_DELIVERABLES)
@@ -168,6 +174,26 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | {
             "configs/m25r_2_temporal_integrity.json",
             "scripts/run_m25r_2_campaign.py",
+            "configs/m27a_birs_statistical_engine.json",
+            "scripts/run_m27a_calibration.py",
+            *[
+                "reports/m27a_statistical_specification.md",
+                "reports/m27a_claude_proposal_reassessment.md",
+                "reports/m27a_numerical_verification.json",
+                "reports/m27a_simulation_registry.json",
+                "reports/m27a_null_calibration.json",
+                "reports/m27a_crossfit_calibration.json",
+                "reports/m27a_permutation_diagnostics.json",
+                "reports/m27a_power_analysis.json",
+                "reports/m27a_multiple_testing.json",
+                "reports/m27a_equivalence_assessment.json",
+                "reports/m27a_likelihood_vs_concordance.json",
+                "reports/m27a_method_comparison.csv",
+                "reports/m27a_proposed_m27b_protocol.md",
+                "reports/m27a_runtime_resources.json",
+                "reports/m27a_protected_evidence.json",
+                "reports/M27A_statistical_engine_and_calibration.md",
+            ],
         }
     )
     def _is_authorized_new(rel: str) -> bool:
@@ -261,6 +287,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         and no_root_submission
         and new_deliverables_ok
         and m26x_ok
+        and m27a_ok
     )
     return {
         "schema_version": "m25r-2-protected-evidence-v1",
@@ -310,5 +337,9 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         "m26x_authorized_artifacts_registered_count": int(m26x_result.get("registered_count", 0)),
         "m26x_authorized_artifacts_manifest_sha256": m26x_result.get("manifest_sha256"),
         "m26x_authorized_artifacts_exact_paths_only": True,
+        "m27a_deliverables_status": m27a_result.get("status"),
+        "m27a_verified_count": int(m27a_result.get("verified_count", 0)),
+        "m27a_registered_exact_count": int(m27a_result.get("registered_exact_count", 0)),
+        "m27a_exact_paths_only_no_arbitrary_future_report_directory": True,
         "all_checks_passed": bool(status_ok),
     }

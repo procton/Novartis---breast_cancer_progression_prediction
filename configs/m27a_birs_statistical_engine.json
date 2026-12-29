@@ -1,0 +1,788 @@
+{
+  "authorization": {
+    "commit_and_push_authorized": true,
+    "cpu_only": true,
+    "no_automatic_promotion": true,
+    "no_confirmation_access": true,
+    "no_external_data": true,
+    "no_full_data_refit": true,
+    "no_gpu_cuda_torch_tensorflow": true,
+    "no_hidden_test_access": true,
+    "no_kaggle_execution": true,
+    "no_m27b_execution": true,
+    "no_new_dependencies": true,
+    "no_notebook_generation": true,
+    "no_real_patient_birs_screening": true,
+    "no_real_patient_feature_selection": true,
+    "no_real_patient_model_fitting": true,
+    "no_real_patient_oof_hypothesis_analysis": true,
+    "no_submission_generation_or_submission": true,
+    "owner_authorized_m27a": true,
+    "synthetic_and_historical_aggregate_only": true
+  },
+  "calibration_decisions": {
+    "conservative_power_cost_disclosed": true,
+    "if_preferred_fails_fallback_status": "M27A_EXPLORATORY_DIAGNOSTIC_ONLY",
+    "material_anti_conservatism_requires_investigation": true,
+    "method_selection_hierarchy": [
+      "M27A_NUMERICAL_OR_INTEGRITY_FAILURE",
+      "M27A_BLOCKED_GOVERNANCE_CONFLICT",
+      "M27A_PARTIAL_RESOURCE_LIMIT",
+      "M27A_CALIBRATED_METHOD_IDENTIFIED_PENDING_REVIEW",
+      "M27A_EXPLORATORY_DIAGNOSTIC_ONLY",
+      "M27A_NO_VALID_METHOD_IDENTIFIED",
+      "M27A_INCONCLUSIVE_SIMULATION_RESOLUTION"
+    ],
+    "multiplicity_fdr_target": {
+      "BH_q": 0.1,
+      "global_null_fwer_max": 0.075,
+      "invalid_marginals_invalidate_bh_certification": true,
+      "marginal_calibration_required": true,
+      "target_empirical_fdr_max": 0.1,
+      "uncertainty_95_upper_max": 0.15
+    },
+    "negative_methodology_result_if_no_method_meets_requirements": true,
+    "no_post_result_threshold_or_method_change": true,
+    "nominal_alpha": 0.05,
+    "preferred_method_predeclared_candidate": "method_D_predeclared_sample_split",
+    "preferred_method_requirements": [
+      "clearly_defined_estimand",
+      "respects_training_only_isolation",
+      "defensible_theoretical_justification",
+      "acceptable_synthetic_null_calibration",
+      "justified_multiplicity_treatment",
+      "transparent_uncertainty",
+      "computationally_feasible_for_m27b",
+      "discloses_unverified_assumptions"
+    ],
+    "target_type_i_error_band": [
+      0.035,
+      0.065
+    ],
+    "type_i_rules": {
+      "FAIL_ANTICONSERVATIVE": "point > 0.065 AND 95% Wilson CI lower > 0.05",
+      "FAIL_CONSERVATIVE": "point < 0.035 AND 95% Wilson CI upper < 0.035",
+      "INCONCLUSIVE": "otherwise (including wide Monte Carlo uncertainty or borderline point outside band with interval crossing)",
+      "PASS_CALIBRATED": "point in [0.035,0.065] AND 95% Wilson CI lower >=0.025 AND upper <=0.075"
+    },
+    "type_i_wilson_ci_inclusion_for_pass": [
+      0.025,
+      0.075
+    ]
+  },
+  "candidate_id": "M27A_BIRS_STATISTICAL_ENGINE",
+  "config_version": "1",
+  "crossfit_geometry": {
+    "method_B_fold_construction": "Deterministic patient-level stratified 5-fold within repeat; scores converted per outer validation fold to probit rank Phi^{-1}((rank-0.5)/n_fold) and averaged across 3 repeats.",
+    "method_B_outer_folds": 5,
+    "method_B_repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "method_B_repeats": 3,
+    "method_C_inner_folds": 3,
+    "method_C_inner_seed_offset": 1000,
+    "method_C_no_naive_chi_square_on_held_out_ll": true,
+    "method_C_outer_folds": 5,
+    "method_C_records": [
+      "held_out_loglik_null",
+      "held_out_loglik_expanded",
+      "held_out_loglik_improvement",
+      "held_out_c_baseline",
+      "held_out_c_expanded",
+      "held_out_delta_c",
+      "fold_complete",
+      "n_train",
+      "n_validation",
+      "events_train",
+      "events_validation"
+    ],
+    "method_C_repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "method_C_repeats": 3,
+    "method_D_primary_test": "Nested Breslow Cox LRT on held-out evaluation partition with free beta and df = structural rank difference",
+    "method_D_secondary_test": "Efficient score test on held-out evaluation partition",
+    "method_D_split": "Outcome-stratified deterministic split using independent sample_split stream; training and evaluation disjoint; preprocessing and baseline model fitted training-only; structural filtering fitted training-only.",
+    "method_D_train_fraction": 0.5,
+    "repeated_folds_not_independent": true
+  },
+  "date": "2026-12-29",
+  "deliverables": [
+    "configs/m27a_birs_statistical_engine.json",
+    "src/novartis_pfs/m27a/__init__.py",
+    "src/novartis_pfs/m27a/config.py",
+    "src/novartis_pfs/m27a/cox.py",
+    "src/novartis_pfs/m27a/information.py",
+    "src/novartis_pfs/m27a/simulation.py",
+    "src/novartis_pfs/m27a/crossfit.py",
+    "src/novartis_pfs/m27a/permutation.py",
+    "src/novartis_pfs/m27a/power.py",
+    "src/novartis_pfs/m27a/multiplicity.py",
+    "src/novartis_pfs/m27a/equivalence.py",
+    "src/novartis_pfs/m27a/verification.py",
+    "src/novartis_pfs/m27a/store.py",
+    "src/novartis_pfs/m27a/runner.py",
+    "scripts/run_m27a_calibration.py",
+    "reports/m27a_statistical_specification.md",
+    "reports/m27a_claude_proposal_reassessment.md",
+    "reports/m27a_numerical_verification.json",
+    "reports/m27a_simulation_registry.json",
+    "reports/m27a_null_calibration.json",
+    "reports/m27a_crossfit_calibration.json",
+    "reports/m27a_permutation_diagnostics.json",
+    "reports/m27a_power_analysis.json",
+    "reports/m27a_multiple_testing.json",
+    "reports/m27a_equivalence_assessment.json",
+    "reports/m27a_likelihood_vs_concordance.json",
+    "reports/m27a_method_comparison.csv",
+    "reports/m27a_proposed_m27b_protocol.md",
+    "reports/m27a_runtime_resources.json",
+    "reports/m27a_protected_evidence.json",
+    "reports/M27A_statistical_engine_and_calibration.md"
+  ],
+  "description": "Locked M27A synthetic-only Block Information Resolution Study statistical engine, calibration, cross-fitting, permutation, power, multiplicity and evidence-of-absence protocol; frozen before comparative simulation results.",
+  "equivalence": {
+    "absence_never_inferred_from_p_q_cindex_or_power": true,
+    "classification_labels": [
+      "NULL_REJECTED",
+      "NULL_NOT_REJECTED",
+      "MATERIAL_EFFECT_EXCLUDED",
+      "INFORMATION_UNRESOLVED"
+    ],
+    "insufficient_confidence_remains_INFORMATION_UNRESOLVED": true,
+    "material_margin_log_hr_one_dimensional": 0.1,
+    "material_margin_rationale": "Prespecified practical material effect of 0.10 log-hazard per conditional SD (HR about 1.105); design-specific, not a universal clinical threshold or HR 1.13 replacement.",
+    "multi_column_dimensions": [
+      1,
+      2,
+      4
+    ],
+    "multi_column_measure": "conditional signal variance tau2 = gamma' Cov(Z|S) gamma (representation invariant under invertible linear reparameterization with contravariant gamma)",
+    "multi_column_replicates": 200,
+    "one_dimensional_effects": [
+      0.0,
+      0.05,
+      0.1,
+      0.14
+    ],
+    "one_dimensional_replicates": 300,
+    "one_sided_confidence": 0.95,
+    "quadratic_bootstrap_B": 500,
+    "tost_alpha": 0.05
+  },
+  "estimands": {
+    "A_conditional_model_log_hazard": "gamma_b in h(t|S,Z)=h0(t)exp(beta*S+gamma'Z), beta free; vector parameter for multi-column blocks; invariant summary tau2=gamma'Cov(Z|S)gamma.",
+    "B_incremental_predictive_information": "Expected held-out partial log-likelihood improvement from adding Z_b to a model containing S; distinct from in-sample LRT and C-index.",
+    "C_held_out_concordance": "Expected held-out Harrell C-index improvement; ranking functional sensitive to censoring/pair mix and distinct from conditional log-hazard.",
+    "D_competitive_value_under_shift": "Distribution-shift competitive value; not identifiable from synthetic or registry development data.",
+    "E_clinical_usefulness": "Clinical decision utility; not evaluated and no clinical/causal claim.",
+    "null_hypotheses": {
+      "H0_independence_stronger": "T is conditionally independent of Z given S under arbitrary function classes; NOT established or excluded by a Cox coefficient test.",
+      "H0_model_conditional": "gamma_b = 0 given fitted baseline score S with beta free."
+    }
+  },
+  "estimator_definitions": {
+    "cox_partial_likelihood": "Breslow tied-event partial likelihood with stable global log-sum-exp shift, reverse cumulative risk-set sums, analytical score and observed information.",
+    "efficient_score": "Fit null Cox model for S; evaluate score U and information I at (beta_hat_null, gamma=0); I_eff = I_ZZ - I_SZ' I_SS^{-1} I_SZ on structurally retained block columns; Q = U_Z' I_eff^+ U_Z; df = rank(I_eff); chi2 reference.",
+    "lrt": "LRT = max(0, 2*(loglik_alt - loglik_null)); nominal df = effective_rank_alt - effective_rank_null; chi2 upper-tail reference only when unpenalized and regularity conditions hold.",
+    "method_A_oracle_lrt": "Known true baseline score S, nested Breslow Cox LRT; mathematical calibration reference.",
+    "method_B_pooled_crossfitted_lrt": "Average of repeated out-of-fold baseline scores (probit-rank within fold, 3 repeats x 5 outer folds), pooled nested LRT on all patients; diagnostic only, not automatically valid.",
+    "method_C_strict_nested_crossfit": "3 repeats x 5 outer folds x 3 inner folds; inside outer-training fit baseline estimator and nested Cox models using inner cross-fitted scores; refit baseline on complete outer-training, predict outer-validation, apply frozen coefficients; record held-out LL improvement, held-out C improvement and contributions; no naive chi-square on held-out LL.",
+    "method_D_predeclared_sample_split": "Primary proposed method: fixed outcome-stratified 50/50 sample split with separate seed stream; all baseline model fitting, preprocessing, imputation, scaling and structural filtering fitted on training split only; held-out test nested Cox LRT with free beta and df equal to structural rank difference; secondary efficient score on held-out test; CI/TOST computed from held-out fit.",
+    "optimizer": "Deterministic damped Newton-Raphson with step-halving; no penalty; float64; convergence tolerance 1e-9; max iterations 100.",
+    "structural_rank": "Outcome-independent deterministic column order: keep nonconstant columns, reject exact duplicate and exact linear-dependence directions via sequential training-design residual rank tolerance 1e-8; report every excluded column and near-collinearity VIF/condition diagnostics; structural rank difference defines nominal df.",
+    "wald_secondary": "gamma_hat' Cov(gamma_hat)^{-1} gamma_hat from unpenalized alternative information inverse; secondary diagnostic only."
+  },
+  "likelihood_vs_concordance": {
+    "comparisons": [
+      "classical_nested_lrt",
+      "efficient_score_test",
+      "proposed_calibrated_information_procedure",
+      "held_out_partial_likelihood_improvement",
+      "cross_validated_c_index_improvement",
+      "paired_c_index_confidence_intervals"
+    ],
+    "independent_code_no_import_of_claude_diagnostic_script": true,
+    "realistic_censoring": {
+      "bootstrap_B": 60,
+      "cv_folds": 5,
+      "cv_paired_bootstrap_B": 40,
+      "effect_sizes": [
+        0.0,
+        0.08,
+        0.14,
+        0.2
+      ],
+      "n": 974,
+      "population_n": 4000,
+      "population_replicates": 3,
+      "replicates": 120,
+      "target_censored_fraction": 0.4712525667351129,
+      "use_population_calibration": true
+    },
+    "separate_dimensions": [
+      "statistical_sensitivity",
+      "predictive_usefulness",
+      "practical_gain",
+      "false_positive_control",
+      "computational_feasibility"
+    ],
+    "simplified_reproduction": {
+      "baseline_score_sd": 0.52,
+      "bootstrap_B": 60,
+      "censoring_exponential_scale": 2300.0,
+      "cv_folds": 5,
+      "cv_paired_bootstrap_B": 40,
+      "effect_sizes": [
+        0.0,
+        0.08,
+        0.14,
+        0.2
+      ],
+      "n": 974,
+      "population_n": 4000,
+      "population_replicates": 3,
+      "replicates": 120,
+      "target_censored_fraction_approx": 0.29,
+      "weibull_scale": 900.0,
+      "weibull_shape": 1.2
+    }
+  },
+  "milestone": "M27A",
+  "multiplicity": {
+    "active_effect_size": 0.12221763272424924,
+    "block_baseline_correlation": 0.3,
+    "block_pair_correlation": 0.5,
+    "combined_procedure_evaluated_as_whole": true,
+    "family_size": 8,
+    "invalid_marginal_p_values_not_repaired_by_bh": true,
+    "metrics": [
+      "marginal_false_positive_rate",
+      "family_wise_error_rate",
+      "empirical_fdr_expected_fdp",
+      "empirical_fdr_ratio_false_to_discoveries",
+      "false_discovery_proportion_quantiles",
+      "true_positive_rate",
+      "probability_any_active_detected",
+      "probability_false_redundant_declaration"
+    ],
+    "procedures": {
+      "BH": {
+        "q": 0.1
+      },
+      "BY": {
+        "q": 0.1
+      },
+      "Holm": {
+        "alpha": 0.05
+      },
+      "unadjusted": {
+        "alpha": 0.05
+      }
+    },
+    "redundant_block_pair_correlation": 0.9,
+    "replicates": 500,
+    "scenarios": [
+      {
+        "active_blocks": [],
+        "id": "mult_global_null"
+      },
+      {
+        "active_blocks": [
+          0
+        ],
+        "id": "mult_one_active"
+      },
+      {
+        "active_blocks": [
+          0,
+          1
+        ],
+        "id": "mult_two_correlated_active"
+      },
+      {
+        "active_blocks": [
+          0,
+          1
+        ],
+        "id": "mult_mixed_active_redundant",
+        "redundant_blocks": [
+          2,
+          3
+        ]
+      },
+      {
+        "active_blocks": [],
+        "id": "mult_correlated_null_strong_dependence",
+        "strong_dependence": true
+      }
+    ],
+    "strong_dependence_block_pair_correlation": 0.8
+  },
+  "null_scenarios": {
+    "mandatory_core": [
+      {
+        "description": "Oracle known true baseline linear predictor; independent Gaussian noise block.",
+        "dim": 1,
+        "family": "N0",
+        "id": "N0_oracle_gaussian",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 2000,
+        "score_correlation": 0.0,
+        "within_block_correlation": 0.0
+      },
+      {
+        "description": "Estimated baseline score from synthetic baseline covariates; true-null candidate independent of baseline/outcome; compare oracle, pooled cross-fitted, sample-split and nested cross-fit.",
+        "dim": 1,
+        "family": "N3",
+        "id": "N3_estimated_crossfitted_baseline",
+        "mandatory": true,
+        "methods": [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        "replicates": 1000,
+        "replicates_method_C": 200,
+        "score_correlation": 0.0,
+        "within_block_correlation": 0.0
+      }
+    ],
+    "mandatory_families": [
+      {
+        "dim": 1,
+        "family": "N1",
+        "id": "N1_correlated_r00",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 600,
+        "score_correlation": 0.0,
+        "within_block_correlation": 0.0
+      },
+      {
+        "dim": 1,
+        "family": "N1",
+        "id": "N1_correlated_r05",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 600,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.0
+      },
+      {
+        "dim": 1,
+        "family": "N1",
+        "id": "N1_correlated_r08",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 600,
+        "score_correlation": 0.8,
+        "within_block_correlation": 0.0
+      },
+      {
+        "dim": 1,
+        "family": "N2",
+        "id": "N2_block_dim1",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.4
+      },
+      {
+        "dim": 2,
+        "family": "N2",
+        "id": "N2_block_dim2",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.4
+      },
+      {
+        "dim": 4,
+        "family": "N2",
+        "id": "N2_block_dim4",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.4
+      },
+      {
+        "dim": 8,
+        "family": "N2",
+        "id": "N2_block_dim8",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.4
+      },
+      {
+        "dim": 1,
+        "family": "N4",
+        "id": "N4_missing_mcar",
+        "mandatory": true,
+        "method": "A",
+        "missing_mechanism": "mcar",
+        "missing_probability": 0.2,
+        "replicates": 400,
+        "score_correlation": 0.5
+      },
+      {
+        "dim": 1,
+        "family": "N4",
+        "id": "N4_missing_mar_severity",
+        "mandatory": true,
+        "method": "A",
+        "missing_mechanism": "mar_severity",
+        "missing_probability_max": 0.35,
+        "replicates": 400,
+        "score_correlation": 0.5
+      },
+      {
+        "dim": 1,
+        "family": "N4",
+        "id": "N4_missing_mar_treatment",
+        "mandatory": true,
+        "method": "A",
+        "missing_mechanism": "mar_treatment",
+        "missing_probability_max": 0.35,
+        "replicates": 400,
+        "score_correlation": 0.5
+      },
+      {
+        "censoring_coefficients": {
+          "baseline": 0.7,
+          "block": 0.7
+        },
+        "classification": "assumption_sensitivity",
+        "dim": 1,
+        "family": "N5",
+        "id": "N5_covariate_dependent_censoring",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 400,
+        "score_correlation": 0.5
+      },
+      {
+        "classification": "baseline_misspecification_sensitivity",
+        "dim": 1,
+        "family": "N6",
+        "id": "N6_nonproportional_baseline",
+        "mandatory": true,
+        "method": "A",
+        "nonph_effect_coefficient": 0.6,
+        "replicates": 400,
+        "score_correlation": 0.5
+      },
+      {
+        "classification": "baseline_misspecification_control",
+        "dim": 1,
+        "family": "N7",
+        "id": "N7_nonlinear_baseline",
+        "mandatory": true,
+        "methods": [
+          "A_linear_baseline",
+          "A_with_quadratic_control"
+        ],
+        "nonlinear_coefficient": 0.7,
+        "replicates": 400,
+        "score_correlation": 0.5
+      }
+    ],
+    "negative_control_stress_optional": [
+      {
+        "classification": "pure_acquisition_nuisance",
+        "dim": 1,
+        "family": "N8",
+        "id": "N8_acq_pure",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      },
+      {
+        "classification": "severity_correlated_acquisition",
+        "dim": 1,
+        "family": "N8",
+        "id": "N8_acq_severity_correlated",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      },
+      {
+        "classification": "censoring_informative_acquisition",
+        "dim": 1,
+        "family": "N8",
+        "id": "N8_acq_informative_censoring",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      },
+      {
+        "classification": "omitted_clinical_information_recovery",
+        "dim": 1,
+        "family": "N8",
+        "id": "N8_acq_recovers_omitted",
+        "mandatory": true,
+        "method": "A",
+        "replicates": 300
+      }
+    ],
+    "recovery_variant": {
+      "classification": "recovers_omitted_baseline_information_not_true_null",
+      "dim": 1,
+      "family": "N3_recovery",
+      "id": "N3_recovery_candidate",
+      "mandatory": true,
+      "method": "A",
+      "replicates": 300
+    }
+  },
+  "permutation": {
+    "B": 199,
+    "alpha": 0.05,
+    "deciles": 10,
+    "diagnostics": [
+      "baseline_block_correlation_change",
+      "within_block_covariance_change",
+      "missingness_pattern_preservation",
+      "empirical_null_rejection_rate",
+      "finite_p_never_zero",
+      "monte_carlo_uncertainty"
+    ],
+    "finite_p_formula": "(1 + count(permuted_stat >= observed_stat)) / (B + 1)",
+    "independent_column_permutation_prohibited": true,
+    "joint_row_level_block_permutation": true,
+    "methods": [
+      "unconditional",
+      "within_score_deciles",
+      "known_conditional_resampling"
+    ],
+    "no_exact_conditional_certification_from_decile_permutation": true,
+    "replicates": 80,
+    "scenarios": [
+      {
+        "dim": 1,
+        "id": "perm_pure_null",
+        "score_correlation": 0.0,
+        "within_block_correlation": 0.0
+      },
+      {
+        "dim": 1,
+        "id": "perm_strong_corr_r08",
+        "score_correlation": 0.8,
+        "within_block_correlation": 0.0
+      },
+      {
+        "dim": 4,
+        "id": "perm_correlated_block_dim4",
+        "score_correlation": 0.5,
+        "within_block_correlation": 0.5
+      },
+      {
+        "dim": 1,
+        "id": "perm_nonlinear_dependence",
+        "nonlinear_dependence": 0.5,
+        "score_correlation": 0.5
+      },
+      {
+        "censoring_block_coefficient": 0.7,
+        "dim": 1,
+        "id": "perm_covariate_dependent_censoring",
+        "score_correlation": 0.5
+      },
+      {
+        "dim": 1,
+        "id": "perm_missingness_mar",
+        "missing_mechanism": "mar_severity",
+        "missing_probability_max": 0.35,
+        "score_correlation": 0.5
+      }
+    ]
+  },
+  "population": {
+    "achieved_metrics_reported": [
+      "n",
+      "event_fraction",
+      "censoring_fraction",
+      "baseline_concordance",
+      "tied_event_frequency",
+      "feature_correlation",
+      "conditional_feature_variance",
+      "missingness",
+      "comparable_pair_count"
+    ],
+    "baseline_covariates_for_estimated_score": {
+      "estimated_baseline_fit": "Unpenalized Cox model on training baseline covariates only; no validation outcomes.",
+      "p": 5,
+      "standard_normal": true,
+      "standardized_true_weights": [
+        0.6770032003863301,
+        0.4923659639173309,
+        0.3692744729379981,
+        0.3077287274483317,
+        0.184637236468999
+      ]
+    },
+    "baseline_score_distribution": "Standard normal latent baseline score; hazard exp(theta*S + signal); theta calibrated on separate calibration population to target baseline C ~0.65.",
+    "calibration_not_used_for_favorable_evaluation_selection": true,
+    "calibration_population_n": 4000,
+    "calibration_population_seed_stream": "calibration_population",
+    "calibration_tolerances": {
+      "concordance_abs": 0.015,
+      "event_fraction_abs": 0.015
+    },
+    "censoring_family_primary": "independent exponential censoring in days calibrated to target observed event fraction; covariate-dependent exponential rate for N5",
+    "continuous_time_control": true,
+    "n": 974,
+    "positive_integer_days_primary": true,
+    "target_baseline_concordance": 0.65,
+    "target_censored": 459,
+    "target_censored_fraction": 0.4712525667351129,
+    "target_event_fraction": 0.528747433264887,
+    "target_events": 515,
+    "weibull_scale_initial_days": 900.0,
+    "weibull_shape_primary": 1.2,
+    "weibull_shapes_diagnostic": [
+      0.8,
+      1.0,
+      1.8
+    ]
+  },
+  "power": {
+    "conditional_vs_marginal_variance_reported": true,
+    "dimensions": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "effect_size_labels": [
+      "0.00",
+      "0.05",
+      "0.08",
+      "log(1.13)",
+      "0.14",
+      "0.20"
+    ],
+    "effect_sizes_standardized_log_hr": [
+      0.0,
+      0.05,
+      0.08,
+      0.12221763272424924,
+      0.14,
+      0.2
+    ],
+    "hr_113_not_universal_threshold": true,
+    "matched_total_conditional_variance": true,
+    "method_D_reference_cells": {
+      "dimensions": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "effect_sizes": [
+        0.0,
+        0.12221763272424924
+      ],
+      "replicates": 500
+    },
+    "methods_oracle_grid": [
+      "A"
+    ],
+    "minimum_detectable_effect": {
+      "alpha": 0.05,
+      "dims": [
+        1,
+        2,
+        3,
+        6,
+        8
+      ],
+      "report_analytic_and_empirical": true,
+      "target_power": 0.8
+    },
+    "noncentrality_verification": {
+      "df_benchmarks": [
+        1,
+        2,
+        3,
+        6,
+        8
+      ],
+      "events_d": 515,
+      "expected_power_references": {
+        "1": 0.792,
+        "2": 0.699,
+        "3": 0.635,
+        "6": 0.512,
+        "8": 0.459
+      },
+      "gamma_reference": 0.12221763272424924
+    },
+    "replicates_oracle_grid": 500,
+    "signal_patterns": [
+      "one_active",
+      "distributed_weak",
+      "correlated_active",
+      "redundant_columns",
+      "opposing_signs",
+      "missingness_associated",
+      "weak_nonlinear",
+      "pure_interaction"
+    ],
+    "signal_patterns_effect_size": 0.12221763272424924,
+    "signal_patterns_replicates": 300
+  },
+  "random_seeds": {
+    "master_seed": 20261229,
+    "permutation_base_seed": 20270101,
+    "seed_derivation": "Deterministic SHA-256 of pipe-joined stream identifier, scenario id, replicate index and substream label truncated to 64-bit unsigned integer; independent substreams per role.",
+    "spikein_base_seed": 20270201,
+    "streams": {
+      "bootstrap": 270008,
+      "calibration_population": 270001,
+      "censoring_times": 270004,
+      "covariates": 270002,
+      "equivalence": 270014,
+      "event_times": 270003,
+      "fold_construction": 270006,
+      "likelihood_concordance_realistic": 270013,
+      "likelihood_concordance_simplified": 270012,
+      "missingness": 270005,
+      "multiplicity": 270011,
+      "permutations": 270007,
+      "sample_split": 270010,
+      "signal_injection": 270009
+    }
+  },
+  "resource_policy": {
+    "blas_openmp_threads_per_worker": 1,
+    "checkpoint_identity_requires_config_canonical_sha_and_implementation_sha": true,
+    "deterministic_checkpoint_root": "artifacts/m27a",
+    "deterministic_outputs_exclude_volatile_runtime_measurements": true,
+    "max_cpu_workers": 4,
+    "rss_hard_ceiling_gib": 3.0,
+    "rss_target_gib": 2.0,
+    "scientific_wall_budget_seconds_excluding_regression_tests": 5400,
+    "workers_used": 1
+  },
+  "schema_version": "m27a-birs-statistical-engine-config-v1",
+  "starting_checkpoint": "fe16d72224d4de3d791a4016d3ff6baf12f00451",
+  "tie_conventions": {
+    "efron_sensitivity": "Independent Efron partial likelihood implementation compared with lifelines on tied-event fixtures; not primary.",
+    "lifelines_usage": "Coefficient comparison only on datasets with no tied event times; do not assume baseline_estimation_method='breslow' changes lifelines tied-event likelihood.",
+    "primary": "Breslow tied-event partial likelihood",
+    "same_day_event_censor": "Event and censored at same time: censored subject remains in risk set at that time; event-event ties use tied-event likelihood; event-event equal-time pairs excluded from Harrell C; event/censor equal-time comparable with censored treated as longer.",
+    "scalar_breslow_oracle": "Independent explicit event-by-event loop over sorted risk sets for verification."
+  }
+}
