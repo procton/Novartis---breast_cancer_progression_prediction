@@ -46,6 +46,7 @@ from novartis_pfs.governance.m30_artifacts import verify_m30_deliverables  # noq
 from novartis_pfs.governance.m30_1_artifacts import verify_m30_1_deliverables  # noqa: E402
 from novartis_pfs.governance.m31a_artifacts import verify_m31a_deliverables  # noqa: E402
 from novartis_pfs.governance.m31b_artifacts import verify_m31b_deliverables  # noqa: E402
+from novartis_pfs.governance.m32a_artifacts import verify_m32a_deliverables  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -69,6 +70,7 @@ def run_checks(repo_root: Path) -> dict:
     m30_1_deliverables = verify_m30_1_deliverables(repo_root, require_complete=True)
     m31a_deliverables = verify_m31a_deliverables(repo_root, require_complete=True)
     m31b_deliverables = verify_m31b_deliverables(repo_root, require_complete=True)
+    m32a_deliverables = verify_m32a_deliverables(repo_root, require_complete=True)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -147,6 +149,10 @@ def run_checks(repo_root: Path) -> dict:
         failures.extend(m31b_deliverables.get("failures", []))
         if not m31b_deliverables.get("failures"):
             failures.append("m31b_deliverables")
+    if m32a_deliverables.get("status") != "PASS" or not m32a_deliverables.get("all_checks_passed"):
+        failures.extend(m32a_deliverables.get("failures", []))
+        if not m32a_deliverables.get("failures"):
+            failures.append("m32a_deliverables")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -237,6 +243,13 @@ def run_checks(repo_root: Path) -> dict:
             "m31b_cross_report_consistency_status": m31b_deliverables["cross_report_consistency_status"],
             "m31b_protected_evidence_status": m31b_deliverables["protected_evidence_status"],
             "m31b_final_scientific_status": m31b_deliverables["final_scientific_status"],
+            "m32a_deliverables_status": m32a_deliverables["status"],
+            "m32a_verified_count": m32a_deliverables["verified_count"],
+            "m32a_registered_exact_count": m32a_deliverables["registered_exact_count"],
+            "m32a_verified_report_count": m32a_deliverables["verified_report_count"],
+            "m32a_internal_consistency_status": m32a_deliverables["internal_consistency_status"],
+            "m32a_protected_evidence_status": m32a_deliverables["protected_evidence_status"],
+            "m32a_final_status": m32a_deliverables["final_status"],
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

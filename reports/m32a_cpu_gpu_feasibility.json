@@ -1,0 +1,378 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "budget": {
+    "hard_rss_gib": 10.0,
+    "max_cpu_threads": 4,
+    "target_rss_gib": 2.0,
+    "wall_seconds": 3600
+  },
+  "catboost_accessibility_summary": {
+    "kaggle_native_status": "UNVERIFIED_REQUIRES_OWNER_READ_ONLY_DIAGNOSTIC",
+    "license": "Apache-2.0",
+    "local_existing_cpu_env": "experiments/local/m8b/venv_cpu has catboost 1.2.10 (Python 3.12.12)",
+    "main_and_native_profiles": "Absent",
+    "technical_access_without_changing_base_libs": "Conditionally possible only if Owner diagnostic shows catboost already native or Kaggle Install dependencies can provide a compatible wheel without replacing/shadowing NumPy/SciPy/pandas/XGBoost; POLICY A forbids base-library modification.",
+    "wheel_metadata": "catboost-1.2.10-cp313-cp313-manylinux2014_x86_64.whl 97,111,368 bytes; not downloaded/installed in M32A"
+  },
+  "config_file_sha256": "3165de2f1e4a5a33f3485dcb69b5f81506239228d75d0292f93e89cd9da92d8a",
+  "date": "2026-12-30",
+  "feasibility_rows": [
+    {
+      "cpu_feasibility": "Public uses CPU; plausible but unverified locally; GPU recommended by upstream for larger tables.",
+      "gpu_requirement": "Optional; CPU mode plausible for 974-row folds with small estimator counts but memory/latency unverified.",
+      "local_environment_presence": "Absent from all local environments inspected.",
+      "model_family": "Prior-fitted tabular transformer (TabPFN v2)",
+      "model_id": "TABPFN_V2",
+      "model_status": "M32A_MODEL_BLOCKED_LICENSE_OR_ASSET_CLEARANCE",
+      "native_profile_presence": "Absent from both validated native profiles.",
+      "required_packages": [
+        "tabpfn",
+        "torch>=2.5",
+        "safetensors",
+        "numpy",
+        "scipy",
+        "scikit-learn",
+        "pandas",
+        "einops",
+        "huggingface-hub",
+        "pydantic",
+        "pydantic-settings",
+        "joblib",
+        "tqdm",
+        "filelock",
+        "lightgbm",
+        "skrub",
+        "matplotlib"
+      ]
+    },
+    {
+      "cpu_feasibility": "CPU plausible for moderate tables per docs but unverified; memory 0.9B-parameter checkpoint is large.",
+      "gpu_requirement": "Recommended by upstream; not justified under non-commercial block.",
+      "local_environment_presence": "Absent.",
+      "model_family": "TabPFN v3.5 non-commercial transformer",
+      "model_id": "TABPFN_V35",
+      "model_status": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+      "native_profile_presence": "Absent.",
+      "required_packages": [
+        "tabpfn",
+        "torch",
+        "safetensors",
+        "huggingface-hub"
+      ]
+    },
+    {
+      "cpu_feasibility": "Verified CPU feasible in M8A (~0.37 s/fold inference, peak ~542 MiB) with existing isolated assets.",
+      "gpu_requirement": "Optional; CPU feasible.",
+      "local_environment_presence": "Present in isolated m8a env only (checkpoint and package).",
+      "model_family": "SurvivalPFN v0.1 synthetic-survival-prior event-time distribution transformer",
+      "model_id": "SURVIVALPFN_V01",
+      "model_status": "M32A_MODEL_ALREADY_EVALUATED_NEGATIVE",
+      "native_profile_presence": "Absent from validated native profiles.",
+      "required_packages": [
+        "survivalpfn>=0.1.0",
+        "torch>=2.15,<3",
+        "huggingface-hub",
+        "lifelines",
+        "numpy",
+        "omegaconf",
+        "scikit-learn",
+        "scipy",
+        "tqdm"
+      ]
+    },
+    {
+      "cpu_feasibility": "CPU feasible in M8A but slower/higher memory (~1.6-1.8 GiB).",
+      "gpu_requirement": "Optional; GPU reduces time.",
+      "local_environment_presence": "Present in isolated m8a env only.",
+      "model_family": "TabICLv2 in-context tabular regressor",
+      "model_id": "TABICL_V2",
+      "model_status": "M32A_MODEL_NO_NEW_JUSTIFIED_EXPERIMENT",
+      "native_profile_presence": "Absent.",
+      "required_packages": [
+        "tabicl",
+        "torch>=2.2",
+        "scikit-learn>=1.3",
+        "einops>=0.7",
+        "tokenizers>=0.20",
+        "huggingface-hub",
+        "numpy",
+        "psutil",
+        "scipy",
+        "tqdm"
+      ]
+    },
+    {
+      "cpu_feasibility": "Not CPU-feasible in practice; upstream README explicitly requires CUDA GPU.",
+      "gpu_requirement": "Required per upstream documentation; local GPU absent.",
+      "local_environment_presence": "Absent from all local environments.",
+      "model_family": "Mitra-v2 Regressor 2D transformer tabular foundation model",
+      "model_id": "MITRA_V2",
+      "model_status": "M32A_MODEL_CONDITIONAL_GPU_NOT_JUSTIFIED",
+      "native_profile_presence": "Absent; torch/CUDA not in native profiles.",
+      "required_packages": [
+        "mitra-finetune==0.3.0",
+        "torch>=2.1",
+        "numpy",
+        "scikit-learn>=1.4",
+        "autogluon.tabular[mitra]>=1.6",
+        "tabarena"
+      ]
+    },
+    {
+      "cpu_feasibility": "Verified CPU feasible locally in isolated env; synthetic-only diagnostic confirms Cox/AFT/classifier fit finite and risk direction correct.",
+      "gpu_requirement": "Optional; CPU is sufficient for planned small tables; no GPU needed.",
+      "local_environment_presence": "Present only in isolated m8b CPU env; absent from main/native profiles.",
+      "model_family": "CatBoost gradient boosting on decision trees (native survival objectives)",
+      "model_id": "CATBOOST_1_2_10",
+      "model_status": "M32A_MODEL_CONDITIONAL_DEPENDENCY_OWNER_RUNTIME_DIAGNOSTIC",
+      "native_profile_presence": "Absent from registered native profiles; actual Kaggle runtime unverified.",
+      "required_packages": [
+        "catboost==1.2.10"
+      ]
+    },
+    {
+      "cpu_feasibility": "Possible CPU but heavy; unverified.",
+      "gpu_requirement": "GPU recommended; not justified before provenance clearance.",
+      "local_environment_presence": "Absent.",
+      "model_family": "TabDPT tabular foundation model trained on real data",
+      "model_id": "TABDPT_V1_3",
+      "model_status": "M32A_MODEL_BLOCKED_DATA_PROVENANCE",
+      "native_profile_presence": "Absent.",
+      "required_packages": [
+        "tabdpt",
+        "torch>=2.6",
+        "faiss-cpu",
+        "scikit-learn",
+        "omegaconf",
+        "safetensors",
+        "huggingface-hub"
+      ]
+    },
+    {
+      "cpu_feasibility": "Large checkpoints (~0.8 GB) likely sluggish on CPU; unverified.",
+      "gpu_requirement": "Recommended; irrelevant due license block.",
+      "local_environment_presence": "Absent.",
+      "model_family": "Google TabFM 1.1.0 tabular foundation model",
+      "model_id": "TABFM_1_1",
+      "model_status": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+      "native_profile_presence": "Absent.",
+      "required_packages": [
+        "tabfm",
+        "torch",
+        "safetensors",
+        "huggingface-hub"
+      ]
+    },
+    {
+      "cpu_feasibility": "Large checkpoint and transformer likely costly on CPU; unverified.",
+      "gpu_requirement": "Likely GPU recommended; not justified before license clearance.",
+      "local_environment_presence": "Absent.",
+      "model_family": "LimiX-2 structured-data large foundation model",
+      "model_id": "LIMIX_2",
+      "model_status": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+      "native_profile_presence": "Absent.",
+      "required_packages": [
+        "ldm-limix==2.0.0",
+        "torch>=2.9.1",
+        "Python>=3.12"
+      ]
+    },
+    {
+      "cpu_feasibility": "Not feasible due embedding + 80 GB GPU recommendation.",
+      "gpu_requirement": "High-memory GPU recommended; not justified.",
+      "local_environment_presence": "Absent.",
+      "model_family": "sap-rpt-1-oss (formerly ConTextTab) tabular foundation model",
+      "model_id": "SAP_RPT_1_OSS",
+      "model_status": "M32A_MODEL_BLOCKED_DATA_PROVENANCE",
+      "native_profile_presence": "Absent.",
+      "required_packages": [
+        "sap-rpt-1-oss",
+        "torch",
+        "sentence-transformers",
+        "numpy",
+        "pandas"
+      ]
+    },
+    {
+      "cpu_feasibility": "Pure target transformation/adapters feasible in existing CPU libs; but no new model.",
+      "gpu_requirement": "Depends on wrapped model; none if wrapped CPU model.",
+      "local_environment_presence": "Absent; not needed.",
+      "model_family": "SurvFM model-agnostic RMST pseudo-observation adapter framework",
+      "model_id": "SURVFM_0_2",
+      "model_status": "M32A_MODEL_FRAMEWORK_NOT_NEW_MODEL",
+      "native_profile_presence": "Not applicable.",
+      "required_packages": [
+        "survfm-rmst",
+        "numpy",
+        "pandas",
+        "scikit-learn",
+        "torch (for some adapters)"
+      ]
+    },
+    {
+      "cpu_feasibility": "Unlikely/inefficient on CPU; unverified.",
+      "gpu_requirement": "GPU likely required for practical training/inference; not justified.",
+      "local_environment_presence": "Absent.",
+      "model_family": "CARTE graph-transformer tabular foundation model with metadata",
+      "model_id": "CARTE_0_0_26",
+      "model_status": "M32A_MODEL_NO_NEW_JUSTIFIED_EXPERIMENT",
+      "native_profile_presence": "Absent.",
+      "required_packages": [
+        "carte-ai",
+        "torch",
+        "torch-geometric",
+        "torcheval",
+        "fasttext",
+        "category-encoders",
+        "tabpfn",
+        "xgboost",
+        "catboost"
+      ]
+    },
+    {
+      "cpu_feasibility": "CPU-feasible for 974 patients x 15 folds with small-to-moderate kernels; memory/time unverified on real folds and must be predeclared",
+      "gpu_requirement": "Not required",
+      "local_environment_presence": "numpy/scipy present in main .venv and both native profiles",
+      "model_family": "Model-free kernel spectral Cox/pairwise ranking",
+      "model_id": "KERNEL_SAFE_PUBLIC_METHODOLOGY",
+      "model_status": "M32A_MODEL_IMMEDIATELY_CPU_TESTABLE",
+      "native_profile_presence": "numpy/scipy native; no new package",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    }
+  ],
+  "gpu_assessment": {
+    "gpu_justified_for_any_candidate": false,
+    "local_gpu_present": false,
+    "mitra_v2": "Apache-2.0 but upstream explicitly requires CUDA GPU; historical fine-tune/8-fold overhead unresolved, no affirmative evidence, below threshold.",
+    "others": "TabPFN/others optional GPU but blocked or unjustified; CPU preferred under POLICY C.",
+    "sap_rpt_1_oss": "Blocked provenance/license scope and recommends >=80 GB GPU."
+  },
+  "implementation_combined_sha256": "935cedd69f08a1303b36b6056cf727b26ec8f4f00084677adb05e2d9d972ef98",
+  "implementation_version": "m32a-foundation-dependency-reassessment-v1",
+  "local_environments": [
+    {
+      "environment_id": "MAIN_VENV",
+      "native_profile_registered": false,
+      "notes": "Main authorized local runtime; no sklearn, torch, catboost or foundation packages.",
+      "packages": {
+        "lifelines": "0.30.3",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "xgboost_distribution": "xgboost-cpu==3.5.0",
+        "xgboost_module": "3.5.0"
+      },
+      "present_foundation_or_optional": {},
+      "python_version": "3.13.7",
+      "relative_path": ".venv/bin/python"
+    },
+    {
+      "environment_id": "M8A_ISOLATED_VENV",
+      "native_profile_registered": false,
+      "notes": "Existing isolated research runtime; no xgboost, catboost, tabpfn, mitra, autogluon or tabarena.",
+      "packages": {
+        "huggingface_hub": "2.8.0",
+        "lifelines": "0.30.3",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit_learn": "1.8.0",
+        "scipy": "1.18.1",
+        "torch": "2.16.0+cpu",
+        "torch_cuda_available": false
+      },
+      "present_foundation_or_optional": {
+        "survivalpfn": "0.1.0 (local clone)",
+        "tabicl": "2.2.1 (local clone)"
+      },
+      "python_version": "3.13.7",
+      "relative_path": "experiments/local/m8a/venv/bin/python"
+    },
+    {
+      "environment_id": "M8B_CPU_ISOLATED_VENV",
+      "native_profile_registered": false,
+      "notes": "Existing isolated CPU environment with CatBoost; no lifelines, torch or foundation packages.",
+      "packages": {
+        "catboost": "1.2.10",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit_learn": "1.9.1",
+        "scikit_survival": "0.28.0",
+        "scipy": "1.18.1",
+        "xgboost_distribution": "xgboost-cpu==3.5.0"
+      },
+      "present_foundation_or_optional": {
+        "catboost": "1.2.10"
+      },
+      "python_version": "3.12.12",
+      "relative_path": "experiments/local/m8b/venv_cpu/bin/python"
+    },
+    {
+      "environment_id": "K04_1_NATIVE_PROFILE_VENV",
+      "native_profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1181-xgboost350-cpu-v1",
+      "native_profile_registered": true,
+      "notes": "Registered native profile 1; no sklearn, torch, catboost or foundation packages.",
+      "packages": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "xgboost_distribution": "xgboost-cpu==3.5.0",
+        "xgboost_module": "3.5.0"
+      },
+      "present_foundation_or_optional": {},
+      "python_version": "3.13.7",
+      "relative_path": "experiments/local/k04_1/venv_kaggle_native/bin/python"
+    },
+    {
+      "environment_id": "K04_1A_NATIVE_PROFILE_VENV",
+      "native_profile_id": "kaggle-native-python313-numpy213-pandas233-scipy1163-xgboost341-cpu-v1",
+      "native_profile_registered": true,
+      "notes": "Registered native profile 2; no sklearn, torch, catboost or foundation packages.",
+      "packages": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3",
+        "xgboost_distribution": "xgboost-cpu==3.4.1",
+        "xgboost_module": "3.4.1"
+      },
+      "present_foundation_or_optional": {},
+      "python_version": "3.13.7",
+      "relative_path": "experiments/local/k04_1a/venv_kaggle_native_341/bin/python"
+    }
+  ],
+  "local_hardware": {
+    "cuda_available_observed": false,
+    "logical_cpu_count": 8,
+    "mem_total_gib_approx": 14.9,
+    "mem_total_kib": 15625680,
+    "nvidia_gpu_detected": false,
+    "platform": "Linux x86_64",
+    "python_version_main_venv": "3.13.7",
+    "sensitive_machine_identifiers_omitted": true
+  },
+  "milestone": "M32A",
+  "registry_profiles_observed": "Two independently validated CPU native profiles; no sklearn/torch/catboost/foundation packages; Kaggle Install dependencies expected empty.",
+  "schema_version": "m32a-cpu-gpu-feasibility-v1",
+  "starting_checkpoint": "13ef8ab7f1bba74ba7506fb553766807b87f647d",
+  "synthetic_catboost_probe": {
+    "aft_fit_ok": true,
+    "aft_negative_time_corr_true_risk": 0.9022808505,
+    "aft_predictions_finite": true,
+    "classifier_fit_ok": true,
+    "classifier_proba_corr_true_risk": 0.7024205292,
+    "classifier_probability_finite": true,
+    "cox_fit_ok": true,
+    "cox_predictions_finite": true,
+    "cox_risk_corr_true_risk": 0.9208139167,
+    "existing_isolated_env": "experiments/local/m8b/venv_cpu/bin/python",
+    "features": 4,
+    "n_synthetic_rows": 64,
+    "network_used": false,
+    "package_installation": false,
+    "real_patient_data_used": false,
+    "status": "PASS_SYNTHETIC_ONLY",
+    "synthetic_only": true
+  }
+}

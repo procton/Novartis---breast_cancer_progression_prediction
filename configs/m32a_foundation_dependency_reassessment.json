@@ -1,0 +1,178 @@
+{
+  "allowed_statuses": [
+    "M32A_IMMEDIATELY_EXECUTABLE_OPPORTUNITY_IDENTIFIED",
+    "M32A_CONDITIONAL_DEPENDENCY_OPPORTUNITY",
+    "M32A_CONDITIONAL_GPU_OPPORTUNITY",
+    "M32A_LICENSE_OR_ASSET_CLEARANCE_REQUIRED",
+    "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED",
+    "M32A_NO_MATERIAL_NEW_OPPORTUNITY",
+    "M32A_PARTIAL_EXTERNAL_VERIFICATION",
+    "M32A_BLOCKED"
+  ],
+  "config_version": "1",
+  "date": "2026-12-30",
+  "deliverable_paths": [
+    "configs/m32a_foundation_dependency_reassessment.json",
+    "scripts/run_m32a_audit.py",
+    "reports/M32A_foundation_dependency_reassessment.md",
+    "reports/m32a_public_component_inventory.json",
+    "reports/m32a_tabpfn_assessment.md",
+    "reports/m32a_survivalpfn_assessment.md",
+    "reports/m32a_tabicl_mitra_reassessment.md",
+    "reports/m32a_catboost_assessment.md",
+    "reports/m32a_kernel_methodology_comparison.json",
+    "reports/m32a_additional_model_shortlist.csv",
+    "reports/m32a_survival_target_matrix.csv",
+    "reports/m32a_dependency_compatibility_matrix.csv",
+    "reports/m32a_dependency_graph.json",
+    "reports/m32a_license_and_eligibility_matrix.csv",
+    "reports/m32a_cpu_gpu_feasibility.json",
+    "reports/m32a_ranked_opportunities.json",
+    "reports/m32a_governance_policy_reassessment.md",
+    "reports/m32a_kaggle_native_runtime_diagnostic.py",
+    "reports/m32b_proposed_protocol.json",
+    "reports/m32a_primary_sources.json",
+    "reports/m32a_audit_coverage.json",
+    "reports/m32a_runtime_resources.json",
+    "reports/m32a_protected_evidence.json"
+  ],
+  "expected_public_notebooks": {
+    "other/23-recipe73.ipynb": "8ad92624b656612ee9a30e3cc780b3b11b675e0e047d9f2f00491fcda41b1bda",
+    "other/day-99-a-second-opinion-beyond-0-73.ipynb": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "other/novartis-bc-day-99-no-test-row-fits-lb-0-74.ipynb": "930bd134cbded6b6e46cd2e39b891435456f1fe4d89cac853a63d7f7378e563c"
+  },
+  "governance_policies": {
+    "POLICY_A": "Kaggle Native Runtime First is permanent: never replace, upgrade, shadow or force-modify preinstalled native libraries; leave Install dependencies empty when native libraries suffice; unknown/mismatched profiles fail before training and escalate to Architect.",
+    "POLICY_B": "Optional compatible dependencies require scientific justification, native-runtime compatibility (without modifying Kaggle base libraries), legal/competition eligibility, offline availability, pinned provenance, independent testing and explicit Owner authorization.",
+    "POLICY_C": "CPU is preferred; GPU execution is allowed only when conditionally documented, scientifically justified, explicitly authorized and compatible with Kaggle native availability; local work remains CPU-only unless separately authorized.",
+    "POLICY_D": "External pretrained models require exact artifact identity (filename, repository/revision, size, SHA-256), license and competition eligibility, access conditions, offline availability, runtime dependencies, pretraining-data provenance, privacy, reproducibility and redistribution review; blocked models remain blocked during M32A."
+  },
+  "historical_reference": {
+    "m16_2_public_methodology_audit_sha256": "7a199bfed0e6256fbe4dc1ed2a59b422567230017b96be79e76263540a8a03df",
+    "m31b_status": "M31B_NO_COMPETITIVE_ARCHITECTURE_IDENTIFIED",
+    "ref_k05_p3_clean": 0.6521840059161509,
+    "ref_k06_clean": 0.6537023243669238
+  },
+  "milestone": "M32A",
+  "mission": "Foundation models and competitive dependency reassessment",
+  "model_status_tokens": [
+    "M32A_MODEL_IMMEDIATELY_CPU_TESTABLE",
+    "M32A_MODEL_CONDITIONAL_DEPENDENCY_OWNER_RUNTIME_DIAGNOSTIC",
+    "M32A_MODEL_CONDITIONAL_GPU_NOT_JUSTIFIED",
+    "M32A_MODEL_BLOCKED_LICENSE_OR_ASSET_CLEARANCE",
+    "M32A_MODEL_BLOCKED_DATA_PROVENANCE",
+    "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+    "M32A_MODEL_NO_NEW_JUSTIFIED_EXPERIMENT",
+    "M32A_MODEL_ALREADY_EVALUATED_NEGATIVE",
+    "M32A_MODEL_FRAMEWORK_NOT_NEW_MODEL",
+    "M32A_MODEL_CPU_FEASIBLE_DEPENDENCY_UNVERIFIED"
+  ],
+  "proposed_protocol": {
+    "max_materially_distinct_hypotheses": 3,
+    "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED"
+  },
+  "rubric": {
+    "conditional_min_score": 60,
+    "criteria_weights": {
+      "cpu_gpu_feasibility": 10,
+      "evidence_of_complementary_signal": 15,
+      "implementation_risk": 5,
+      "license_and_competition_eligibility": 15,
+      "material_novelty_vs_historical_research": 15,
+      "native_runtime_compatibility": 10,
+      "reproducibility_and_offline_deployment": 10,
+      "scientific_relevance_to_censored_outcomes": 20
+    },
+    "hard_blocker_override": true,
+    "immediate_cpu_min_score": 70,
+    "predeclared_before_scoring": true,
+    "scale": "0-100 per candidate; hard blockers override score-based ranking",
+    "sensitivity_scenarios": {
+      "baseline": "declared weights",
+      "compliance_risk_penalized": "double license_and_competition_eligibility and native_runtime_compatibility, renormalized",
+      "evidence_and_novelty_doubled": "double evidence_of_complementary_signal and material_novelty_vs_historical_research, renormalized",
+      "native_runtime_doubled": "double native_runtime_compatibility and halve implementation_risk, renormalized"
+    }
+  },
+  "runtime_limits": {
+    "hard_rss_gib": 10.0,
+    "max_cpu_threads": 4,
+    "target_rss_gib": 2.0,
+    "wall_budget_seconds": 3600
+  },
+  "schema_version": "m32a-foundation-dependency-reassessment-config-v1",
+  "scope": {
+    "aggregate_only_no_patient_identifiers": true,
+    "authorized": [
+      "repository and historical-evidence inspection",
+      "public documentation, literature, package-metadata and checkpoint-metadata inspection",
+      "static analysis of local third-party reference notebooks without execution or import",
+      "existing local environment inspection without modification",
+      "independent mathematical and synthetic-only diagnostics",
+      "bounded aggregate-only reports, standalone read-only runtime diagnostic script, governance and tests",
+      "normal private commit and push"
+    ],
+    "cpu_only": true,
+    "external_public_metadata_retrieval_to_tmp_only": true,
+    "no_external_asset_download_or_execution": true,
+    "no_new_dependencies": true,
+    "no_real_patient_training": true,
+    "prohibited": [
+      "M32B execution",
+      "package installation, upgrade, shadowing or environment modification",
+      "checkpoint download or deserialization of new external assets",
+      "license or data-use agreement acceptance on behalf of the Owner",
+      "restricted repository access, credential use or account actions",
+      "real-patient model training, feature search or inference",
+      "GPU or CUDA execution",
+      "notebook generation or execution",
+      "Kaggle execution, submission or leaderboard probing",
+      "confirmation or hidden-test access",
+      "modification of raw CSVs, historical artifacts, K01-K06, runtime profile registry, third-party notebooks or external local asset fingerprints"
+    ],
+    "public_metadata_access_date": "2026-12-30"
+  },
+  "starting_checkpoint": "13ef8ab7f1bba74ba7506fb553766807b87f647d",
+  "status_precedence": [
+    {
+      "condition": "integrity, hash, protected-evidence, source-verification or internal-consistency failure",
+      "rank": 1,
+      "status": "M32A_BLOCKED"
+    },
+    {
+      "condition": "a hard-blocker-free candidate has baseline rubric total >= 70, is CPU-executable with already accepted runtime/dependencies and requires neither new optional-dependency authorization nor Owner runtime diagnostics",
+      "rank": 2,
+      "status": "M32A_IMMEDIATELY_EXECUTABLE_OPPORTUNITY_IDENTIFIED"
+    },
+    {
+      "condition": "a hard-blocker-free, license-clear candidate has baseline rubric total >= 60 and requires GPU execution while CPU is infeasible",
+      "rank": 3,
+      "status": "M32A_CONDITIONAL_GPU_OPPORTUNITY"
+    },
+    {
+      "condition": "a hard-blocker-free, license-clear candidate has baseline rubric total >= 60, local CPU feasibility is verified in an existing isolated environment, and Kaggle native availability or Install-dependencies compatibility is unverified and requires Owner read-only diagnostics before dependency authorization",
+      "rank": 4,
+      "status": "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED"
+    },
+    {
+      "condition": "a hard-blocker-free candidate has baseline rubric total >= 60, runtime compatibility is already established, and POLICY B optional-dependency authorization is required",
+      "rank": 5,
+      "status": "M32A_CONDITIONAL_DEPENDENCY_OPPORTUNITY"
+    },
+    {
+      "condition": "no candidate qualifies at ranks 2-5 and the only material opportunity is blocked on unresolved license, asset identity or competition-eligibility clearance",
+      "rank": 6,
+      "status": "M32A_LICENSE_OR_ASSET_CLEARANCE_REQUIRED"
+    },
+    {
+      "condition": "no candidate qualifies at ranks 2-6 and at least one external verification item is incomplete",
+      "rank": 7,
+      "status": "M32A_PARTIAL_EXTERNAL_VERIFICATION"
+    },
+    {
+      "condition": "external verification is complete and no candidate qualifies at ranks 2-7",
+      "rank": 8,
+      "status": "M32A_NO_MATERIAL_NEW_OPPORTUNITY"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "access_date": "2026-12-30",
+  "aggregate_only_no_patient_identifiers": true,
+  "config_file_sha256": "3165de2f1e4a5a33f3485dcb69b5f81506239228d75d0292f93e89cd9da92d8a",
+  "date": "2026-12-30",
+  "external_retrieved_count": 20,
+  "implementation_combined_sha256": "935cedd69f08a1303b36b6056cf727b26ec8f4f00084677adb05e2d9d972ef98",
+  "implementation_version": "m32a-foundation-dependency-reassessment-v1",
+  "limitations": [
+    "Public metadata was fetched to a temporary directory outside the repository; no raw third-party documents or checkpoints committed.",
+    "Live Kaggle competition rules/overview pages returned shell HTML only without login; official terms text could not be independently verified.",
+    "Exact Kaggle Models attachment filenames/revisions/SHA-256 and preinstalled package versions require Owner-side read-only diagnostic."
+  ],
+  "local_evidence_count": 9,
+  "milestone": "M32A",
+  "schema_version": "m32a-primary-sources-v1",
+  "source_count": 30,
+  "sources": [
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Model table lists TabPFN v2 max 10,000 rows/500 cols; v2.5/v2.6 100k/2k; v3 1M/2k; v3.5 1M/20k; v4 API-only default.",
+        "v2 weights Prior Labs License 1.1; v2.5/v2.6/v3/v3.5 non-commercial; v3.5 license last revised 2026-09-09.",
+        "CPU moderate datasets up to ~5,000 samples for v3/v3.5; older versions up to ~1,000; GPU recommended ~8 GB min/16 GB large."
+      ],
+      "organization": "Prior Labs",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABPFN_DOCS_MODELS",
+      "source_type": "official documentation",
+      "url": "https://docs.priorlabs.ai/models"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Model weight access requires sign-in/acceptance and token environment variables; offline cache via TABPFN_MODEL_CACHE_DIR supported after same package/dependencies.",
+        "No credentials or license acceptance performed in M32A."
+      ],
+      "organization": "Prior Labs",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABPFN_ACCESS_DOCS",
+      "source_type": "official documentation",
+      "url": "https://docs.priorlabs.ai/models/accessing-model-weights"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Latest tabpfn 10.5.0 uploaded 2026-12-16; Python >=3.10.",
+        "Requires torch>=2.5, safetensors>=0.4, numpy>=1.21.6, scikit-learn>=1.2.0, scipy>=1.11.1, pandas>=1.4.0, einops>=0.4, huggingface-hub>=0.23, pydantic>=2.8, pydantic-settings, joblib, tqdm, filelock, lightgbm>=4.4, skrub<0.11,>=0.7, matplotlib>=3.6.1; optional flash-attn/wandb."
+      ],
+      "organization": "PyPI",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABPFN_PYPI",
+      "source_type": "package metadata",
+      "url": "https://pypi.org/pypi/tabpfn/json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Files tabpfn-v2-regressor.ckpt and tabpfn-v2-regressor-v2_default.ckpt both 44,390,977 bytes, SHA-256 2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736.",
+        "Model card license field is 'other' (Prior Labs License 1.1)."
+      ],
+      "organization": "Hugging Face / Prior Labs",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABPFN_HF_V2_REG",
+      "source_type": "model metadata",
+      "url": "https://huggingface.co/api/models/Prior-Labs/TabPFN-v2-reg"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "tabpfn-v2-classifier.ckpt 29,016,968 bytes SHA-256 f65a35685aeef42e31b796d9bfa34e68d6fc780bc98e7bff7763802964cf435f.",
+        "tabpfn-v2-classifier-v2_default.ckpt 29,009,539 bytes SHA-256 cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49.",
+        "Alias gn2p4bpt listed 12,926,661 bytes SHA de01a095...; M8A historically recorded a different v2-default classifier size/hash; exact Kaggle Models attachment requires Owner verification."
+      ],
+      "organization": "Hugging Face / Prior Labs",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABPFN_HF_V2_CLF",
+      "source_type": "model metadata",
+      "url": "https://huggingface.co/api/models/Prior-Labs/TabPFN-v2-clf"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Files tabpfn-v3.5-20260909.safetensors 876,027,932 bytes; tabpfn-v3.5-20260909_multiclass.safetensors; tabpfn-v3.5-fast-20260909.safetensors 334,181,708 bytes.",
+        "TABPFN-3.5 Non-Commercial License v1.0 (last revised 2026-09-09); prohibits commercial/production use and competitive model training/distillation."
+      ],
+      "organization": "Hugging Face / Prior Labs",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABPFN_HF_V35",
+      "source_type": "model metadata and license",
+      "url": "https://huggingface.co/api/models/Prior-Labs/tabpfn_3_5"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Source code Apache-2.0 since tabpfn 9.0.0; API examples use create_default_for_version and ModelVersion constants.",
+        "Current default local version V3_5."
+      ],
+      "organization": "GitHub / Prior Labs",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABPFN_GITHUB",
+      "source_type": "source repository and license",
+      "url": "https://github.com/PriorLabs/TabPFN"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Apache-2.0 license; README describes in-context survival prediction and synthetic right-censored prior."
+      ],
+      "organization": "GitHub / rgklab",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_SURVIVALPFN_GITHUB",
+      "source_type": "source repository and license",
+      "url": "https://github.com/rgklab/SurvivalPFN"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Latest survivalpfn 0.1.0 uploaded 2026-12-03; Python>=3.11; torch<3,>=2.15, huggingface-hub, lifelines, numpy, omegaconf, scikit-learn, scipy, tqdm."
+      ],
+      "organization": "PyPI",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_SURVIVALPFN_PYPI",
+      "source_type": "package metadata",
+      "url": "https://pypi.org/pypi/survivalpfn/json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Apache-2.0 license; revision a4ccf9950c73723ca20296f624e649f344e2165a; only survivalpfn_v0.1.pt 75,435,990 bytes SHA-256 a7b844809ad2dc5a675384704f7b6d85dfb88e96b82031c4542ce90a4fd439bb; no newer checkpoint listed."
+      ],
+      "organization": "Hugging Face / shi-ang",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_SURVIVALPFN_HF",
+      "source_type": "model metadata and checkpoint index",
+      "url": "https://huggingface.co/api/models/shi-ang/SurvivalPFN"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "BSD-3-Clause; PyPI tabicl 2.2.1 uploaded 2026-12-04; Python>=3.10; torch>=2.2, scikit-learn>=1.3, einops>=0.7, tokenizers>=0.20, huggingface-hub, numpy, psutil, scipy, tqdm."
+      ],
+      "organization": "GitHub / soda-inria; PyPI",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABICL_GITHUB_PYPI",
+      "source_type": "source repository, license and package metadata",
+      "url": "https://github.com/soda-inria/tabicl"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "BSD-3-Clause; revision 4dcd344ece2c00be9e831fdd35bed57b5ad83e19; tabicl-regressor-v2-20260212.ckpt 114,324,594 bytes SHA-256 0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a."
+      ],
+      "organization": "Hugging Face / jingang",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABICL_HF",
+      "source_type": "model metadata",
+      "url": "https://huggingface.co/api/models/jingang/TabICL"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "mitra-finetune 0.3.0 uploaded 2026-10-08; Apache-2.0; Python>=3.11; numpy, scikit-learn>=1.4, torch>=2.1.",
+        "README requires Python 3.11-3.13 and a CUDA GPU; 50-step full fine-tune lr 1e-5 warmup 10 weight decay 0.3, 8-fold AutoGluon bagged fit, time_limit 3600s, support caps 16,384/32,768.",
+        "M8B provenance: checkpoint model.safetensors 306,776,952 bytes SHA-256 8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c revision 246c7d310fff04296a2388df5f448e3ffe809283."
+      ],
+      "organization": "PyPI / Hugging Face autogluon",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_MITRA_PYPI_HF",
+      "source_type": "package metadata and model README",
+      "url": "https://pypi.org/pypi/mitra-finetune/json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Latest CatBoost 1.2.10 uploaded 2026-02-18; Apache-2.0; cp313 manylinux2014 x86_64 wheel catboost-1.2.10-cp313-cp313-manylinux2014_x86_64.whl size 97,111,368 bytes.",
+        "No pretrained weights; local isolated m8b CPU environment already contains catboost 1.2.10; main/native profiles do not."
+      ],
+      "organization": "PyPI",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_CATBOOST_PYPI",
+      "source_type": "package metadata",
+      "url": "https://pypi.org/pypi/catboost/json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "tabdpt 1.3.2 uploaded 2026-11-02; Apache-2.0; torch>=2.6, faiss-cpu, scikit-learn, omegaconf, safetensors, huggingface-hub.",
+        "HF Layer6/TabDPT checkpoint tabdpt1_3.safetensors 252,233,296 bytes; model trained on real-world data per paper; provenance/overlap unresolved."
+      ],
+      "organization": "PyPI / Hugging Face Layer6",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABDPT_PYPI_HF",
+      "source_type": "package metadata and model metadata",
+      "url": "https://pypi.org/pypi/tabdpt/json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Source Apache-2.0; weights TabFM Non-Commercial License v1.0; classification model.safetensors 820,550,772 bytes, regression 824,695,714 bytes.",
+        "PyPI tabfm 1.0.1 noted; direct PyPI JSON retrieval was empty/unavailable in M32A snapshot."
+      ],
+      "organization": "Hugging Face Google",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_TABFM_HF",
+      "source_type": "model metadata and license",
+      "url": "https://huggingface.co/api/models/google/tabfm-1.1.0-pytorch"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Stable AI Technology Co., Ltd. License Version 1.0 September 2026 (Apache-2.0-derived with additional Section 10 restrictions); README indicates LimiX-2 usage subject to StableAI LimiX Non-Commercial License; earlier LimiX V1 Apache-2.0 history noted.",
+        "Python>=3.12, torch>=2.9.1, PyPI ldm-limix 2.0.0; checkpoint LimiX-2.ckpt 1,625,774,719 bytes."
+      ],
+      "organization": "GitHub limix-ldm-ai / Hugging Face",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_LIMIX_GITHUB_HF",
+      "source_type": "source repository, license and model metadata",
+      "url": "https://github.com/limix-ldm-ai/LimiX"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Formerly ConTextTab; HF Apache-2.0 tag but gated auto access; revision bc2c99cc541eeac9d1e10ae79da192d38b9fb27b; checkpoint 2025-11-04_sap-rpt-one-oss.pt 64,580,423 bytes.",
+        "README states checkpoints trained on T4/TabLib and inherit restrictions, intended for research purposes only; requires LLM embeddings/sentence-transformers and recommends >=80 GB GPU/context 8192."
+      ],
+      "organization": "GitHub SAP-samples / Hugging Face SAP",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_SAP_RPT_GITHUB_HF",
+      "source_type": "source repository, model metadata and README",
+      "url": "https://huggingface.co/api/models/SAP/sap-rpt-1-oss"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "MIT license; survfm-rmst 0.2.0 uploaded 2026-08-14; model-agnostic RMST pseudo-observation adapter for TabPFN/TabICL/TabDPT/TabH2O/Mitra; no new checkpoint."
+      ],
+      "organization": "GitHub yuelyu21 / PyPI",
+      "retrieval_status": "retrieved",
+      "source_id": "SRC_SURVFM_GITHUB_PYPI",
+      "source_type": "source repository and package metadata",
+      "url": "https://pypi.org/pypi/survfm-rmst/json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "README badge BSD-3-Clause; PyPI carte-ai 0.0.26; requires torch-geometric/torcheval/fasttext/category-encoders/tabpfn/xgboost/catboost; graph transformer with metadata; no native survival.",
+        "License file fetch at attempted main-path returned HTTP 404; code license confirmed only via README badge/repository metadata."
+      ],
+      "organization": "GitHub soda-inria / PyPI",
+      "retrieval_status": "retrieved_with_license_path_404_limit",
+      "source_id": "SRC_CARTE_GITHUB",
+      "source_type": "source repository and package metadata",
+      "url": "https://github.com/soda-inria/carte"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Anonymous fetch returned only page shell/title metadata, no actionable official terms text.",
+        "Local docs/COMPETITION.md records external resources subject to competition rules/accessibility/licensing/reasonableness and winner reproducibility/license obligations; live official terms cannot be independently verified in M32A."
+      ],
+      "organization": "Kaggle",
+      "retrieval_status": "shell_html_only_terms_unavailable_without_login",
+      "source_id": "SRC_KAGGLE_RULES_SHELL",
+      "source_type": "competition page",
+      "url": "https://www.kaggle.com/competitions/novartis-breastcancer/rules"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Competition prize context and external-resource constraints recorded historically; all data competition-use only; no external patient data."
+      ],
+      "organization": "Local project evidence",
+      "retrieval_status": "local_read",
+      "source_id": "SRC_LOCAL_COMPETITION_DOC",
+      "source_type": "project documentation",
+      "url": "docs/COMPETITION.md"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "TabPFN v2 blocked pending approval; SurvivalPFN/TabICL Apache/BSD checkpoint records; M8A SurvivalPFN compact 0.607937; TabICL 0.642491."
+      ],
+      "organization": "Local project evidence",
+      "retrieval_status": "local_read",
+      "source_id": "SRC_LOCAL_M8A_PROVENANCE",
+      "source_type": "historical aggregate report",
+      "url": "reports/m8a_model_provenance_registry.json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "CPU CatBoost AFT/Cox eligible local isolated; Mitra v2 Apache-2.0 GPU recipe; survival forest GPL-3.0; TabICL BSD-3-Clause."
+      ],
+      "organization": "Local project evidence",
+      "retrieval_status": "local_read",
+      "source_id": "SRC_LOCAL_M8B_PROVENANCE",
+      "source_type": "historical aggregate report",
+      "url": "reports/m8b_model_provenance_registry.json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "CatBoost AFT compact 0.643688; CatBoost Cox compact 0.636307; B15 Cox ensemble 0.651883333417 (+0.001956, CI [-0.001016,+0.004770]); no route qualification."
+      ],
+      "organization": "Local project evidence",
+      "retrieval_status": "local_read",
+      "source_id": "SRC_LOCAL_M9_3_COMPARISON",
+      "source_type": "historical aggregate CSV",
+      "url": "reports/m9_3_candidate_comparison.csv"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "M16.2 implemented poly2/linear kernels, rank-Gaussian eps 1e-6 without clip, absolute eigen threshold 1e-8, L-BFGS options; public active K block differs materially in poly3/RBF/additive, preprocessing, eigen threshold and ensemble role."
+      ],
+      "organization": "Local project evidence",
+      "retrieval_status": "local_read",
+      "source_id": "SRC_LOCAL_M16_2_PUBLIC_AUDIT",
+      "source_type": "historical audit report",
+      "url": "reports/m16_2_public_notebook_methodology_audit.json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "TabPFN v2 blocked pending license/asset; SurvivalPFN prior negative standalone; TabICL prior negative; CatBoost blocked dependency; other models audited."
+      ],
+      "organization": "Local project evidence",
+      "retrieval_status": "local_read",
+      "source_id": "SRC_LOCAL_M31A_FOUNDATION",
+      "source_type": "historical audit report",
+      "url": "reports/m31a_foundation_model_assessment.json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Two independently validated CPU profiles only: numpy 2.1.3, pandas 2.3.3, scipy 1.18.1/1.16.3, xgboost 3.5.0/3.4.1; no sklearn/torch/catboost/foundation packages; Install dependencies empty."
+      ],
+      "organization": "Local project evidence",
+      "retrieval_status": "local_read",
+      "source_id": "SRC_LOCAL_NATIVE_PROFILES",
+      "source_type": "runtime profile registry",
+      "url": "configs/kaggle_native_runtime_profile_registry.json"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "Hashes verified: LB0.74 930bd134..., SECOND_OPINION 6c4853ff..., RECIPE73 8ad92624....",
+        "Public code uses TabPFN v2 via ModelVersion.V2 and offline runtime wheel installation, SurvivalPFN trial Day100, CatBoost AFT/Cox/horizon/interval, kernel poly2/poly3/RBF/additive, transductive rank01, public-board-derived weights."
+      ],
+      "organization": "Local untracked third-party reference notebooks",
+      "retrieval_status": "static_analysis_only",
+      "source_id": "SRC_LOCAL_PUBLIC_NOTEBOOKS",
+      "source_type": "static third-party source (never executed/imported)",
+      "url": "other/novartis-bc-day-99-no-test-row-fits-lb-0-74.ipynb"
+    },
+    {
+      "accessed": "2026-12-30",
+      "key_facts": [
+        "M16.2 kernel supports linear and polynomial degree-2 only; rank-Gaussian eps 1e-6 without \u00b14 clip; eigen threshold absolute 1e-8; Breslow Cox and uniform pairwise objectives normalized by events."
+      ],
+      "organization": "Local project source",
+      "retrieval_status": "local_read",
+      "source_id": "SRC_LOCAL_M16_2_IMPLEMENTATION",
+      "source_type": "source code static comparison",
+      "url": "src/novartis_pfs/m16_2/kernels.py; src/novartis_pfs/m16_2/preprocessing.py"
+    }
+  ],
+  "starting_checkpoint": "13ef8ab7f1bba74ba7506fb553766807b87f647d"
+}

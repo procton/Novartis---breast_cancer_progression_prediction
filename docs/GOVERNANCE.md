@@ -174,6 +174,18 @@ diagnostics and request Architect review. The registry contains the accepted K04
 K04.1a profiles; local CPU environments are preserved separately and adapted to Kaggle,
 never vice versa.
 
+M32A policy clarification (ADR-107) keeps POLICY A permanent and records conditional
+interpretations: optional compatible dependencies under POLICY B require scientific
+justification, native-runtime compatibility without modifying/shadowing base libraries,
+legal/competition eligibility, offline pinned provenance, independent testing and explicit
+Owner authorization; POLICY C prefers CPU with GPU only conditionally documented,
+scientifically justified and explicitly authorized; external pretrained models under
+POLICY D require exact artifact identity (filename/repository/revision/size/SHA-256),
+license and competition eligibility, access conditions, offline availability, runtime
+dependencies, pretraining-data provenance, privacy, reproducibility and redistribution
+review. No model asset or dependency was authorized or installed by M32A; details are in
+`reports/m32a_governance_policy_reassessment.md`.
+
 ## 11. Notebook generation, readability and release registry
 
 Permanent K01.2-style requirements apply to every current/future notebook: plain

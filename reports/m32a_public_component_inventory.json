@@ -1,0 +1,479 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "component_count": 21,
+  "components": [
+    {
+      "component_id": "PUBLIC_TABPFN_V2_REGRESSOR_MARTINGALE",
+      "external_assets": [
+        "tabpfn-v2-regressor checkpoint",
+        "offline tabpfn wheels"
+      ],
+      "family": "TabPFN v2 P block",
+      "governance_notes": "Public offline wheelhouse and runtime pip install conflict with POLICY A; exact v2 checkpoint filename/SHA mismatch requires Owner attachment metadata.",
+      "license_status": "Code Apache-2.0; v2 weights Prior Labs License 1.1 (additional attribution/naming obligations); current package default v3.5 weights non-commercial.",
+      "m32a_disposition": "BLOCKED_PENDING_LICENSE_AND_ASSET_CLEARANCE_AND_OWNER_RUNTIME_DIAGNOSTIC",
+      "native_runtime_status": "Not present in main .venv or either validated native Kaggle profile.",
+      "prior_project_evidence": "M8A blocked pending approval; never downloaded/executed; M18D static audit flagged license and runtime install.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "Member of P block (P block nominal weight 1.0 inside K/W/P ranking; outer public weights vary and include negative coefficients).",
+      "required_packages": [
+        "tabpfn",
+        "torch",
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_TABPFN_V2_REGRESSOR_RANK",
+      "external_assets": [
+        "tabpfn-v2-regressor checkpoint"
+      ],
+      "family": "TabPFN v2 P block",
+      "governance_notes": "Regression on censored-survival pseudo-target; not native survival model.",
+      "license_status": "Same as PUBLIC_TABPFN_V2_REGRESSOR_MARTINGALE.",
+      "m32a_disposition": "BLOCKED_PENDING_LICENSE_AND_ASSET_CLEARANCE_AND_OWNER_RUNTIME_DIAGNOSTIC",
+      "native_runtime_status": "Not present in validated native profiles.",
+      "prior_project_evidence": "No project empirical evaluation.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "Member of P block regression PFN targets.",
+      "required_packages": [
+        "tabpfn",
+        "torch"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_TABPFN_V2_REGRESSOR_LOGTIME",
+      "external_assets": [
+        "tabpfn-v2-regressor checkpoint"
+      ],
+      "family": "TabPFN v2 P block",
+      "governance_notes": "Negated KM log-time pseudo-target; not native censoring likelihood.",
+      "license_status": "Same as PUBLIC_TABPFN_V2_REGRESSOR_MARTINGALE.",
+      "m32a_disposition": "BLOCKED_PENDING_LICENSE_AND_ASSET_CLEARANCE_AND_OWNER_RUNTIME_DIAGNOSTIC",
+      "native_runtime_status": "Not present in validated native profiles.",
+      "prior_project_evidence": "No project empirical evaluation.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "Member of P block regression PFN targets.",
+      "required_packages": [
+        "tabpfn",
+        "torch"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_TABPFN_V2_CLASSIFIER_HORIZONS",
+      "external_assets": [
+        "tabpfn-v2-classifier checkpoint",
+        "offline tabpfn wheels"
+      ],
+      "family": "TabPFN v2 P block",
+      "governance_notes": "Censored-before-horizon rows excluded; multiple-testing/transductive rank aggregation remains sensitive.",
+      "license_status": "Same as PUBLIC_TABPFN_V2_REGRESSOR_MARTINGALE.",
+      "m32a_disposition": "BLOCKED_PENDING_LICENSE_AND_ASSET_CLEARANCE_AND_OWNER_RUNTIME_DIAGNOSTIC",
+      "native_runtime_status": "Not present in validated native profiles.",
+      "prior_project_evidence": "No project empirical evaluation.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "Multi-horizon classifier (250/400/600/900) inside P block.",
+      "required_packages": [
+        "tabpfn",
+        "torch"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_SURVIVALPFN_DAY100_TRIAL",
+      "external_assets": [
+        "survivalpfn_v0.1.pt checkpoint"
+      ],
+      "family": "SurvivalPFN v0.1 trial Day100 component",
+      "governance_notes": "Public landmark_table includes governance-sensitive visit/missingness features; training-only contract required.",
+      "license_status": "Apache-2.0 code and checkpoint; synthetic survival-prior pretraining documented.",
+      "m32a_disposition": "NO_NEW_JUSTIFIED_EXPERIMENT_PUBLIC_ROLE_DIFFERENT_BUT_NO_AFFIRMATIVE_SIGNAL",
+      "native_runtime_status": "Local m8a isolated CPU env has torch CPU + survivalpfn 0.1.0 + verified checkpoint; not in validated native profiles.",
+      "prior_project_evidence": "M8A standalone compact 0.607937 / transfer SVD99 0.590102 vs K03 0.649927; all conversions below K03 and negative robustness.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "Trial-only 0.35 of Day100 component; Day100 is 0.21 trial share in seven-ranker blend.",
+      "required_packages": [
+        "survivalpfn",
+        "torch",
+        "huggingface-hub",
+        "lifelines",
+        "scikit-learn"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_CATBOOST_AFT_SURVIVAL",
+      "external_assets": [],
+      "family": "CatBoost survival family",
+      "governance_notes": "Public parameterization differs from M9.3; categorical/signed-target/discrete-hazard variants not yet tested under safe P3 features.",
+      "license_status": "Apache-2.0; no external checkpoint.",
+      "m32a_disposition": "CONDITIONAL_DEPENDENCY_AND_OWNER_RUNTIME_DIAGNOSTIC_REQUIRED",
+      "native_runtime_status": "Not present in validated native profiles; present in isolated m8b CPU env (1.2.10).",
+      "prior_project_evidence": "M9.3 standalone compact 0.643688 (delta vs K03 -0.006240); B15 ensemble 0.651566 (+0.001639, CI crosses zero).",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "CatBoost AFT member in K and W blocks and ScaledTimes/ClinicalTrio patterns; public weights vary.",
+      "required_packages": [
+        "catboost"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_CATBOOST_COX_SURVIVAL",
+      "external_assets": [],
+      "family": "CatBoost survival family",
+      "governance_notes": "Public signed time label (event positive, censor negative) matches historical M9.3 convention; exact public hyperparameters and views not tested.",
+      "license_status": "Apache-2.0.",
+      "m32a_disposition": "CONDITIONAL_DEPENDENCY_AND_OWNER_RUNTIME_DIAGNOSTIC_REQUIRED",
+      "native_runtime_status": "Not present in validated native profiles; present in isolated m8b CPU env.",
+      "prior_project_evidence": "M9.3 standalone compact 0.636307 (delta -0.013620); B15 ensemble 0.651883 (+0.001956, CI [-0.001016,+0.004770]).",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "CatBoost Cox in ClinicalTrio and public variants.",
+      "required_packages": [
+        "catboost"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_CATBOOST_HORIZON_CLASSIFIERS",
+      "external_assets": [],
+      "family": "CatBoost survival family",
+      "governance_notes": "Horizon binary targets require censoring exclusion/weights; sample_weight logic from public notebook uses inverse probability of still being watched and needs independent safe re-specification.",
+      "license_status": "Apache-2.0.",
+      "m32a_disposition": "CONDITIONAL_DEPENDENCY_AND_OWNER_RUNTIME_DIAGNOSTIC_REQUIRED",
+      "native_runtime_status": "Not present in validated native profiles; present in isolated m8b CPU env.",
+      "prior_project_evidence": "Not directly tested; M9.3 tested Cox/AFT continuous survival only.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "ByDay horizons 249/399/639 inside ClinicalTrio and related branches.",
+      "required_packages": [
+        "catboost"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_CATBOOST_INTERVAL_HAZARD",
+      "external_assets": [],
+      "family": "CatBoost survival family",
+      "governance_notes": "Interval-index-as-feature and share weights need independent temporal/censoring validation; no masked codes.",
+      "license_status": "Apache-2.0.",
+      "m32a_disposition": "CONDITIONAL_DEPENDENCY_AND_OWNER_RUNTIME_DIAGNOSTIC_REQUIRED",
+      "native_runtime_status": "Not present in validated native profiles; present in isolated m8b CPU env.",
+      "prior_project_evidence": "Not directly tested under this discrete-hazard coding.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "IntervalHazard edges [0,90,180,365,540,730,1095,1825,inf], 320 trees, interval index appended as feature.",
+      "required_packages": [
+        "catboost"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_KERNEL_POLY2_COX",
+      "external_assets": [],
+      "family": "Kernel K block",
+      "governance_notes": "Public uses transductive within-batch rank01 and raw wide features; safe re-specification must be training-only and P3-safe.",
+      "license_status": "Original/third-party notebook methodology; reimplementable from mathematical specification; no third-party code copied.",
+      "m32a_disposition": "MODEL_FREE_PUBLIC_METHODOLOGY_CORRECTION_SAFE_SUBSET_CPU_EXECUTABLE",
+      "native_runtime_status": "numpy/scipy present in main .venv and both validated native profiles.",
+      "prior_project_evidence": "M16.2 tested polynomial kernel degree 2 coefficient 0.3 with different preprocessing/threshold/L-BFGS options; all candidates negative vs K03 (kernel Cox 0.634416, delta -0.022097).",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "K block member 0.20; poly2 g=0.3 Breslow Cox.",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_KERNEL_POLY2_PAIRWISE_RANK",
+      "external_assets": [],
+      "family": "Kernel K block",
+      "governance_notes": "Uniform pairwise comparable pairs over official event/censor convention; no transductive query ranks.",
+      "license_status": "Reimplementable mathematical methodology.",
+      "m32a_disposition": "MODEL_FREE_PUBLIC_METHODOLOGY_CORRECTION_SAFE_SUBSET_CPU_EXECUTABLE",
+      "native_runtime_status": "numpy/scipy present in main .venv and native profiles.",
+      "prior_project_evidence": "M16.2 kernel pairwise rank 0.637646 (delta -0.018866) with different preprocessing/options.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "K block member 0.20; poly2 pairwise ranking g=0.3.",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_KERNEL_POLY3",
+      "external_assets": [],
+      "family": "Kernel K block",
+      "governance_notes": "Degree-3 local kernel; PSD on positive-input feature-space; monotone risk direction requires validation.",
+      "license_status": "Reimplementable mathematical methodology.",
+      "m32a_disposition": "MODEL_FREE_PUBLIC_METHODOLOGY_CORRECTION_SAFE_SUBSET_CPU_EXECUTABLE",
+      "native_runtime_status": "numpy/scipy present in native profiles.",
+      "prior_project_evidence": "Never tested in project (M16.2 only linear and degree-2 polynomial).",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "K block member 0.10; poly3 g=0.5 l2=0.02.",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_KERNEL_RBF",
+      "external_assets": [],
+      "family": "Kernel K block",
+      "governance_notes": "PSD RBF kernel; matches public formula exp(-g*||x-y||^2/p).",
+      "license_status": "Reimplementable mathematical methodology.",
+      "m32a_disposition": "MODEL_FREE_PUBLIC_METHODOLOGY_CORRECTION_SAFE_SUBSET_CPU_EXECUTABLE",
+      "native_runtime_status": "numpy/scipy present in native profiles.",
+      "prior_project_evidence": "Never tested in project.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "K block member 0.15; RBF g=0.2 l2=0.004.",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_KERNEL_ADDITIVE_PAIR",
+      "external_assets": [],
+      "family": "Kernel K block",
+      "governance_notes": "Additive kernel is PSD and feature-separable; differs materially from M16.2 polynomial/linear basis.",
+      "license_status": "Reimplementable mathematical methodology.",
+      "m32a_disposition": "MODEL_FREE_PUBLIC_METHODOLOGY_CORRECTION_SAFE_SUBSET_CPU_EXECUTABLE",
+      "native_runtime_status": "numpy/scipy present in native profiles.",
+      "prior_project_evidence": "Never tested in project.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "K block member 0.15; additive per-feature RBF plus linear, g=0.5 l2=0.015.",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_KERNEL_LINEAR_RBF",
+      "external_assets": [],
+      "family": "Public kernel catalog",
+      "governance_notes": "Not part of active public K block.",
+      "license_status": "Reimplementable mathematical methodology.",
+      "m32a_disposition": "INACTIVE_PUBLIC_CATALOG_ENTRY",
+      "native_runtime_status": "numpy/scipy present.",
+      "prior_project_evidence": "Not active publicly; M16.2 linear kernel controls tested.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "Defined in public kernel family but inactive in active K/W blocks.",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_WIDE_COX_RIDGE",
+      "external_assets": [],
+      "family": "Wide W block",
+      "governance_notes": "Included in public epistemic context, not a new opportunity.",
+      "license_status": "Original methodology.",
+      "m32a_disposition": "ALREADY_EXTENSIVELY_TESTED_NOT_NEW_FOUNDATION_MODEL",
+      "native_runtime_status": "numpy/scipy present.",
+      "prior_project_evidence": "Ridge Cox extensively tested M4-M31B.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "W block linear member; public weights board-derived.",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_WIDE_XGBCOX",
+      "external_assets": [],
+      "family": "Wide W block",
+      "governance_notes": "Not a foundation-model opportunity.",
+      "license_status": "Apache-2.0 dependency in native profiles.",
+      "m32a_disposition": "ALREADY_EXTENSIVELY_TESTED_NOT_NEW_FOUNDATION_MODEL",
+      "native_runtime_status": "xgboost-cpu present in .venv and both native profiles.",
+      "prior_project_evidence": "Tested extensively through M6-M31B.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "W block tree member.",
+      "required_packages": [
+        "xgboost"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_WIDE_ET_MARTINGALE",
+      "external_assets": [],
+      "family": "Wide W block",
+      "governance_notes": "No new model family.",
+      "license_status": "BSD-3-Clause dependency.",
+      "m32a_disposition": "ALREADY_EXTENSIVELY_TESTED_NOT_NEW_FOUNDATION_MODEL",
+      "native_runtime_status": "Not present in main .venv/native profiles; present in isolated m8a/m8b envs.",
+      "prior_project_evidence": "Tested M16.2/M31B (negative).",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "W block ExtraTrees martingale member.",
+      "required_packages": [
+        "scikit-learn"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_WIDE_LINEAR_KERNEL",
+      "external_assets": [],
+      "family": "Wide W block",
+      "governance_notes": "Context entry; no new dependency.",
+      "license_status": "Reimplementable.",
+      "m32a_disposition": "MODEL_FREE_PUBLIC_METHODOLOGY_CORRECTION_SAFE_SUBSET_CPU_EXECUTABLE",
+      "native_runtime_status": "numpy/scipy present.",
+      "prior_project_evidence": "Linear kernel controls tested M16.2.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "W block linear kernel l2=0.03.",
+      "required_packages": [
+        "numpy",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_PROGRESSION_FREE_TIME_RMST12",
+      "external_assets": [],
+      "family": "RMST multi-horizon regressors",
+      "governance_notes": "No external pretrained weights; no new opportunity.",
+      "license_status": "Original reimplementation published; M30 reconstructed independently.",
+      "m32a_disposition": "ALREADY_EVALUATED_NEGATIVE_M30",
+      "native_runtime_status": "scikit-learn not in native profiles; existing m8a env has 1.8.0.",
+      "prior_project_evidence": "M30 evaluated independently across 3 representations; all below REF_K06 and no route qualification.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "Public ProgressionFreeTime branch using Ridge/ExtraTrees/HistGradientBoosting/SVR.",
+      "required_packages": [
+        "scikit-learn",
+        "numpy",
+        "pandas",
+        "scipy"
+      ]
+    },
+    {
+      "component_id": "PUBLIC_DOMAIN_RAW_FEATURES",
+      "external_assets": [],
+      "family": "Public feature representation",
+      "governance_notes": "Safe re-specifications must exclude acquisition/missingness proxies, masked identity mappings and inference-time batch fitting.",
+      "license_status": "Competition data derivations; third-party feature logic not copied.",
+      "m32a_disposition": "GOVERNANCE_SENSITIVE_NOT_ADOPTABLE_AS_IS",
+      "native_runtime_status": "Core libraries present in native profiles.",
+      "prior_project_evidence": "M18D/M31A flagged visit-count/missingness/acquisition proxies, masked-code mapping and transductive rank features as governance-sensitive.",
+      "public_notebooks": [
+        "LB0.74",
+        "SECOND_OPINION",
+        "RECIPE73"
+      ],
+      "public_role_weight": "DOM/V1/WIDE input tables for K/W/P and CatBoost blocks.",
+      "required_packages": [
+        "numpy",
+        "pandas",
+        "scipy"
+      ]
+    }
+  ],
+  "composition_summary": {
+    "catboost_components": 4,
+    "kernel_components": 5,
+    "other_components": 7,
+    "survivalpfn_components": 1,
+    "tabpfn_v2_p_block_components": 4
+  },
+  "config_file_sha256": "3165de2f1e4a5a33f3485dcb69b5f81506239228d75d0292f93e89cd9da92d8a",
+  "date": "2026-12-30",
+  "family_counts": {
+    "CatBoost survival family": 4,
+    "Kernel K block": 5,
+    "Public feature representation": 1,
+    "Public kernel catalog": 1,
+    "RMST multi-horizon regressors": 1,
+    "SurvivalPFN v0.1 trial Day100 component": 1,
+    "TabPFN v2 P block": 4,
+    "Wide W block": 4
+  },
+  "implementation_combined_sha256": "935cedd69f08a1303b36b6056cf727b26ec8f4f00084677adb05e2d9d972ef98",
+  "implementation_version": "m32a-foundation-dependency-reassessment-v1",
+  "milestone": "M32A",
+  "public_weight_warnings": [
+    "Public notebook weights are board-derived; nominal weights are not causal or identifiable contribution shares.",
+    "LB0.74 P block missing raises RuntimeError in study_predictions; SurvivalPFN missing fails loudly in active path; recipe73 has partial fallbacks.",
+    "Within-batch rank01/probit transforms are transductive and not admissible in project validation/production.",
+    "Public feature tables include acquisition/visit-frequency/missingness proxies and masked-code-derived features incompatible with project policy."
+  ],
+  "schema_version": "m32a-public-component-inventory-v1",
+  "starting_checkpoint": "13ef8ab7f1bba74ba7506fb553766807b87f647d",
+  "static_analysis_only": true,
+  "third_party_notebooks": {
+    "other/23-recipe73.ipynb": "8ad92624b656612ee9a30e3cc780b3b11b675e0e047d9f2f00491fcda41b1bda",
+    "other/day-99-a-second-opinion-beyond-0-73.ipynb": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+    "other/novartis-bc-day-99-no-test-row-fits-lb-0-74.ipynb": "930bd134cbded6b6e46cd2e39b891435456f1fe4d89cac853a63d7f7378e563c"
+  },
+  "third_party_notebooks_executed_or_imported": false
+}

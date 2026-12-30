@@ -1,0 +1,126 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "authorization": {
+    "no_automatic_execution": true,
+    "no_submission_or_production_notebook": true,
+    "requires_architect_review": true,
+    "requires_license_asset_clearance_before_h3": true,
+    "requires_owner_authorization": true,
+    "requires_owner_runtime_diagnostic_before_h1_or_h3": true
+  },
+  "config_file_sha256": "3165de2f1e4a5a33f3485dcb69b5f81506239228d75d0292f93e89cd9da92d8a",
+  "date": "2026-12-30",
+  "hypotheses": [
+    {
+      "approvals_required": [
+        "Owner read-only Kaggle runtime diagnostic",
+        "Architect technical/legal review",
+        "Explicit Owner M32B authorization",
+        "POLICY B dependency authorization if CatBoost not already native"
+      ],
+      "ensemble_role": "Evaluate standalone matched against same-feature controls and as a predeclared fixed small-weight complement to REF_K06/T02 (e.g., single fixed weight sweep predeclared and treated as exploratory, not tuned on validation); no automatic K06/K07 promotion.",
+      "exact_model_identity": "catboost==1.2.10 Apache-2.0; candidate classes CatBoostRegressor(loss_function='Cox'), CatBoostRegressor(loss_function='SurvivalAft:dist=Normal;scale=...'), CatBoostClassifier horizon/interval hazard; fixed seeds predeclared.",
+      "falsification_criteria": "Reject if clean primary does not exceed REF_K06/T02 by predeclared margin, if route guards fail, if any stress/temporal/leakage check fails, if runtime/memory budget exceeded, or if CatBoost adds no complementarity beyond matched XGBoost controls.",
+      "features": "Use accepted P3-safe representations only: compact 26 neutral/30 raw, extended 141 P3 transfer, or modestly extended P3-safe clinical features without acquisition/visit-frequency/missingness proxies or masked identity inference; categorical fields only documented competition categories.",
+      "hypothesis_id": "H1_CATBOOST_PUBLIC_VARIANTS_SAFE",
+      "matched_controls": "Same feature representation with existing XGBoost Cox/AFT and Ridge/pairwise models; same-fold same-preprocessing controls; ablation of CatBoost-only vs existing reference; test categorical handling with/without category features as predeclared.",
+      "preprocessing": "Fold-local training-only imputation/encoding/standardization; all preprocessing fit inside outer-training folds; no inference-time batch fitting; deterministic seeds; no hyperparameter search.",
+      "prerequisite": "Owner runtime diagnostic confirms Kaggle native/Install-dependencies CatBoost availability without modifying base libraries; Architect/Owner authorize POLICY B/C dependency and experiment.",
+      "risk_conversion": "Predeclared per model: negative predicted survival time for AFT, native margin for Cox, calibrated hazard/RMST conversion for discrete hazard; fixed before outcomes; higher = earlier risk.",
+      "runtime": "CPU-only; isolated existing environment first for feasibility and model behavior; final notebook compatibility only after Owner diagnostic and POLICY B approval; 4 threads max; no runtime pip installs.",
+      "scientific_hypothesis": "CatBoost native survival objectives (Cox, SurvivalAft, discrete interval hazard) with exact public-like hyperparameters but independently re-specified P3-safe training-only features can add complementary ranking signal beyond REF_K06/T02, primarily through nonlinear interactions and native censoring objectives not captured by XGBoost/Ridge components.",
+      "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED",
+      "targets_and_censoring": "Cox signed time label (event +T, censor -T); SurvivalAft lower/upper target with upper=-1 for censored; horizon classifiers exclude censored-before-horizon and use independently specified weights only if predeclared; interval hazard uses fixed intervals and censoring likelihood, not arbitrary appended interval index without validation.",
+      "temporal_safeguards": "Fail-closed P3 validator; all predictors available by Day 99 inclusive; no post-Day-99 values, future starts or linked future ends; no identifiers/outcomes/STUDYTYPE/row-order; no masked-code mappings.",
+      "title": "CatBoost native survival variants under safe P3/training-only encodings",
+      "validation_design": "Frozen 974-patient/15 outer-fold/3 inner-fold M3 development partition only; evaluate clean and all 45 stress states; paired bootstrap B=2000 seed=3201; transfer-proxy and schedule groups; no confirmation/hidden access.",
+      "why_fail": "M9.3 standalone CatBoost was clearly below K03 and ensemble CI crossed zero; public feature/categorical gains may not transfer under safe P3 features; CatBoost may not be Kaggle-native available; added complexity may regress stress robustness.",
+      "why_materially_distinct": "Public notebook uses CatBoost categorical/Cox/AFT/discrete-hazard variants with hyperparameters and multi-seed aggregation not tested in M9.3; M9.3 tested compact/transfer M5 encodings and did not test discrete hazard/horizon classifiers.",
+      "why_outperform": "Native CatBoost ordered boosting/categorical handling and discrete-hazard coding can capture nonlinear/high-cardinality interactions differently from XGBoost/Ridge; M9.3 ensemble signal was slightly positive though uncertain."
+    },
+    {
+      "approvals_required": [
+        "Explicit Owner M32B authorization",
+        "Architect review of safe feature/preprocessing specification"
+      ],
+      "ensemble_role": "Standalone kernels and predeclared fixed arithmetic blends with REF_K06 or matched existing K06 components using fixed equal/declared weights; no validation-tuned weights; no automatic K06/K07 promotion.",
+      "exact_model_identity": "Original pure NumPy/SciPy implementation of kernel spectral Cox (Breslow normalized by events) and pairwise ranking (uniform comparable-pair softplus), kernels poly2(l+g*l^2), poly3(l+g*l^2+g^2*l^3), RBF exp(-g*||x-y||^2/p), additive-pair (sum_j exp(-g*delta_j^2)+linear)/p; fixed L2 values and deterministic L-BFGS-B.",
+      "falsification_criteria": "Reject if any kernel fails PSD/eigen/objective gradient checks, if clean primary fails predeclared margin vs REF_K06/T02 and matched controls, if stress/temporal checks fail, or if M16.2-style negative result repeats.",
+      "features": "P3-safe extended/compact representations only; no transductive batch rank01; no acquisition-frequency/missingness proxies; no masked identity features.",
+      "hypothesis_id": "H2_PUBLIC_KERNEL_METHODOLOGY_CORRECTION_SAFE",
+      "matched_controls": "M16.2 poly2/linear kernel replicates with old preprocessing/options as matched comparator; same preprocessing with linear kernel; same kernels on standard preprocessing; same kernels with and without \u00b14 clipping as predeclared; CatBoost AFT excluded to isolate kernel methodology.",
+      "preprocessing": "Fold-local training-only rank-Gaussian on raw/encoded continuous columns with >10 distinct training values using predeclared public-style midrank `(left+0.5*(right-left)+0.5)/(n+1)` clipped `[1e-3,1-1e-3]` then training-mean/std standardization and optional \u00b14 clip as predeclared; no validation/test references; binary/ordinal/categorical semantics preserved.",
+      "prerequisite": "No new dependency or runtime; immediately executable CPU with existing main .venv numpy/scipy/xgboost. Needs explicit Owner M32B authorization and P3-safe feature definition.",
+      "risk_conversion": "Kernel Cox RKHS linear log-risk; kernel pairwise rank score; higher = earlier progression risk; fixed sign convention.",
+      "runtime": "CPU-only with main .venv numpy/scipy/xgboost; estimate <1-2 GiB and modest wall time for 974 patients (predeclared budget and hard limits); 4 threads max; no installs.",
+      "scientific_hypothesis": "The exact public active K-block kernel family (poly2/poly3/RBF/additive-pair with training-only rank-Gaussian preprocessing and relative eigen threshold) can improve ranking over M16.2 polynomial-only kernels and add complementary signal to K06/T02, even though M16.2 was negative.",
+      "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED",
+      "targets_and_censoring": "Native censored survival objectives: Breslow partial likelihood with tied-event risk sets and uniform comparable-pair ranking; censored-before-event pairs excluded; no horizon pseudo-targets.",
+      "temporal_safeguards": "Same fail-closed P3 temporal validator; Day-99 inclusive; no future/post-Day-99 data; no row-order or study-type predictors; no masked-code inference.",
+      "title": "Model-free public kernel methodology correction (poly3/RBF/additive/preprocessing)",
+      "validation_design": "Frozen 974-patient/15-fold/3-inner-fold M3 development partition; clean + 45 stress states; paired bootstrap B=2000 seed=3201; transfer-proxy and schedule; no confirmation/hidden access.",
+      "why_fail": "M16.2 kernels were uniformly negative vs K03 and matched linear controls; public K block gains may come from governance-sensitive features, transductive rank transforms, CatBoost member and board-derived weights rather than kernels; exact public kernel variants may again trail REF_K06.",
+      "why_materially_distinct": "M16.2 used only linear/poly2 kernels, different rank-Gaussian clipping/eps/midrank, absolute eigen threshold and different L-BFGS settings; public active K block uses poly3, RBF and additive-pair kernels with different preprocessing and relative eigen cutoff, and CatBoost AFT as an ensemble member (CatBoost excluded from this model-free hypothesis).",
+      "why_outperform": "Nonlinear RBF/additive-pair kernels and corrected preprocessing may capture interactions missed by poly2 linear kernels; public active K block uses these variants and reports competitive leaderboard evidence but attribution impossible due public weights/other branches."
+    },
+    {
+      "approvals_required": [
+        "Architect/Owner license and asset clearance under POLICY D",
+        "Owner Kaggle runtime/asset diagnostic",
+        "Explicit Owner M32B authorization"
+      ],
+      "ensemble_role": "Standalone matched control and predeclared fixed small-weight complement; no automatic K06/K07 promotion; no public board-derived weights.",
+      "exact_model_identity": "Precise pinned TabPFN v2 regressor/classifier checkpoint(s) and exact tabpfn package version compatible with both checkpoint and Kaggle native runtime; unknown until Owner asset catalogue and runtime diagnostic.",
+      "falsification_criteria": "Do not run until all clearances pass; after run reject on budget/leakage/license failure or if clean/route/matched-control criteria fail.",
+      "features": "P3-safe compact/extended features only; no transductive rank; no raw public domain proxies; no masked mappings.",
+      "hypothesis_id": "H3_CONDITIONAL_TABPFN_V2_IF_CLEARED",
+      "matched_controls": "Same features/targets with existing XGBoost/Ridge/ExtraTrees regressors and existing RMST/horizon methods; preprocessing and transductive-rank ablations as predeclared.",
+      "preprocessing": "Fold-local training-only imputation/rank/standardization with fixed seeds; no validation/test batch statistics; no runtime downloads.",
+      "prerequisite": "Exact v2 checkpoint filename/revision/SHA and license compatibility cleared by Architect/Owner; POLICY D approval; offline package/wheel profile validated by Owner runtime diagnostic; no runtime install; explicit M32B authorization.",
+      "risk_conversion": "Predeclared monotone transformation from predicted pseudo-target/probability to risk; sign fixed before outcomes; aggregate horizons only by predeclared rule.",
+      "runtime": "Conditional on Owner runtime diagnostic; if cleared, CPU mode must pass memory/wall budget without installing/replacing native libs; otherwise GPU path requires separate POLICY C justification/authorization.",
+      "scientific_hypothesis": "If a specific TabPFN v2 checkpoint and compatible runtime are legally and technically cleared, an independently specified training-only pseudo-target and horizon-classifier branch might add prior-driven in-context nonlinear tabular signal distinct from tree/linear/kernel families.",
+      "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED_CONDITIONAL_ON_CLEARANCE",
+      "targets_and_censoring": "Predeclared training-only pseudo-targets (e.g., martingale and/or RMST pseudo-observations) and/or horizon classifiers with censored-before-horizon exclusion; no native censoring likelihood claim; predeclare exact target definitions.",
+      "temporal_safeguards": "Fail-closed P3; Day-99 inclusive; no future/post-Day-99 values; no identifiers/outcomes/study type/row order; no masked-code mappings.",
+      "title": "Conditional TabPFN v2 pseudo-target/horizon branch only if license, asset and runtime cleared",
+      "validation_design": "Frozen 974/15/3 M3 development partition; clean + 45 stress states; paired bootstrap B=2000 seed=3201; transfer/schedule; no confirmation/hidden access.",
+      "why_fail": "Hard-blocked on custom license and asset identity/runtime policy; even if cleared, prior negative foundation-model results and transductive public pipeline may not translate to inductive safe use; runtime may be infeasible.",
+      "why_materially_distinct": "TabPFN has never been evaluated in-project; public uses it heavily, but public weights/asset versions/license and transductive rank aggregation are unresolved.",
+      "why_outperform": "TabPFN's prior-fitted transformer may capture nonlinear tabular patterns complementary to tree/linear/kernel models; public usage suggests relevance but cannot attribute performance."
+    }
+  ],
+  "hypothesis_count": 3,
+  "implementation_combined_sha256": "935cedd69f08a1303b36b6056cf727b26ec8f4f00084677adb05e2d9d972ef98",
+  "implementation_version": "m32a-foundation-dependency-reassessment-v1",
+  "max_materially_distinct_hypotheses": 3,
+  "milestone": "M32A",
+  "not_allowed_in_m32b_without_new_authorization": [
+    "H3 if license/asset/runtime not cleared",
+    "any GPU execution",
+    "any TabPFN v3.5 noncommercial weights",
+    "any extra model beyond proposed hypotheses"
+  ],
+  "recommended_order": [
+    "OWNER_RUNTIME_DIAGNOSTIC_AND_ASSET_CATALOGUE",
+    "H1_CATBOOST_PUBLIC_VARIANTS_SAFE_IF_AUTHORIZED",
+    "H2_PUBLIC_KERNEL_METHODOLOGY_CORRECTION_SAFE",
+    "H3_CONDITIONAL_TABPFN_V2_IF_CLEARED"
+  ],
+  "schema_version": "m32b-proposed-protocol-v1",
+  "shared_contract": {
+    "comparators": "REF_K06 and REF_K05_P3 plus matched same-feature controls; M29.1/M30.1 evidence contracts; no confirmation/hidden-test access.",
+    "distinction": "Registry development evidence only; scientific ranking improvement, plausible transportability (registry stress proxies only) and future experimental Kaggle submission are distinct decisions. No automatic K06 ensemble, K07, full-data refit, notebook or submission.",
+    "hard_guards": "No hyperparameter/seed/weight search after outcomes; no leaderboard tuning; no test/pseudo-label inference; no GPU unless separately justified/authorized; no new dependency installation or runtime pip; fail-closed checks; negative/inconclusive results reported honestly.",
+    "preprocessing": "Fold-local training-only preprocessing; fail-closed Day-99 temporal validation; P3 PriorMED policy; no acquisition/visit-frequency/missingness proxies; no masked identity inference; no transductive query-batch fitting.",
+    "references": {
+      "REF_K05_P3_clean": 0.6521840059161509,
+      "REF_K06_clean": 0.6537023243669238,
+      "m31b_best_candidate": "C1 0.647613138555 (negative vs REF_K06)"
+    },
+    "statistics": "Paired bootstrap B=2000 seed=3201 fixed OOF common patient weights; 45 stress states; transfer-proxy 8; schedule 7; aggregate-only reports; uncertainty intervals not posterior probabilities.",
+    "validation_partition": "Frozen M3 974-patient development partition (515 events / 459 censored), 15 outer folds (5 folds x seeds 2027/2028/2029), 3 inner folds."
+  },
+  "starting_checkpoint": "13ef8ab7f1bba74ba7506fb553766807b87f647d",
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED"
+}

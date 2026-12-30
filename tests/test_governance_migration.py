@@ -102,6 +102,12 @@ from novartis_pfs.governance.m31b_artifacts import (
     M31B_AUTHORIZED_REPORT_PATHS,
     verify_m31b_deliverables,
 )
+from novartis_pfs.governance.m32a_artifacts import (
+    M32A_AUTHORIZED_EXACT,
+    M32A_AUTHORIZED_NEW_PREFIXES,
+    M32A_AUTHORIZED_REPORT_PATHS,
+    verify_m32a_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -235,6 +241,7 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
         "ADR-104": "HISTORICAL_MILESTONE",
         "ADR-105": "HISTORICAL_MILESTONE",
         "ADR-106": "HISTORICAL_MILESTONE",
+        "ADR-107": "HISTORICAL_MILESTONE",
     }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
@@ -335,6 +342,21 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert m31b_check["verified_report_count"] == len(M31B_AUTHORIZED_REPORT_PATHS)
     assert m31b_check["cross_report_consistency_status"] == "PASS"
     assert m31b_check["protected_evidence_status"] == "PASS"
+    m32a_check = verify_m32a_deliverables(ROOT, require_complete=True)
+    assert m32a_check["status"] == "PASS" and m32a_check["all_checks_passed"] is True
+    assert m32a_check["verified_report_count"] == len(M32A_AUTHORIZED_REPORT_PATHS)
+    assert m32a_check["internal_consistency_status"] == "PASS"
+    assert m32a_check["protected_evidence_status"] == "PASS"
+    assert m32a_check["final_status"] in {
+        "M32A_IMMEDIATELY_EXECUTABLE_OPPORTUNITY_IDENTIFIED",
+        "M32A_CONDITIONAL_DEPENDENCY_OPPORTUNITY",
+        "M32A_CONDITIONAL_GPU_OPPORTUNITY",
+        "M32A_LICENSE_OR_ASSET_CLEARANCE_REQUIRED",
+        "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED",
+        "M32A_NO_MATERIAL_NEW_OPPORTUNITY",
+        "M32A_PARTIAL_EXTERNAL_VERIFICATION",
+        "M32A_BLOCKED",
+    }
     assert m31b_check["final_scientific_status"] in {
         "M31B_MULTIPLE_COMPETITIVE_ARCHITECTURES_IDENTIFIED",
         "M31B_REGISTRY_IMPROVEMENT_IDENTIFIED",
@@ -384,6 +406,9 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "reports/m31b_proposed_protocol.json",
         "configs/m31b_independent_study_ensembles.json",
         "scripts/run_m31b_campaign.py",
+        "configs/m32a_foundation_dependency_reassessment.json",
+        "scripts/run_m32a_audit.py",
+        "reports/m32b_proposed_protocol.json",
         K06_AUTHORIZED_NOTEBOOK_PATH,
     }
     allowed_prefixes = (
@@ -400,6 +425,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "src/novartis_pfs/m30_1/", "tests/test_m30_1_", "reports/m30_1_", "reports/M30_1_",
         "src/novartis_pfs/m31a/", "tests/test_m31a_", "reports/m31a_", "reports/M31A_",
         "src/novartis_pfs/m31b/", "tests/test_m31b_", "reports/m31b_", "reports/M31B_",
+        "src/novartis_pfs/m32a/", "tests/test_m32a_", "reports/m32a_", "reports/M32A_",
     )
     unauthorized = []
     for rel in changed:
@@ -429,6 +455,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M31A_AUTHORIZED_NEW_PREFIXES)
             or rel in M31B_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M31B_AUTHORIZED_NEW_PREFIXES)
+            or rel in M32A_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M32A_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
@@ -476,6 +504,20 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "M31B_PORTABILITY_CANDIDATE_IDENTIFIED",
         "M31B_EXPERIMENTAL_SUBMISSION_REVIEW_RECOMMENDED",
         "M31B_NO_COMPETITIVE_ARCHITECTURE_IDENTIFIED",
+    }
+    assert payload["summary"]["m32a_deliverables_status"] == "PASS"
+    assert payload["summary"]["m32a_verified_report_count"] == len(M32A_AUTHORIZED_REPORT_PATHS)
+    assert payload["summary"]["m32a_internal_consistency_status"] == "PASS"
+    assert payload["summary"]["m32a_protected_evidence_status"] == "PASS"
+    assert payload["summary"]["m32a_final_status"] in {
+        "M32A_IMMEDIATELY_EXECUTABLE_OPPORTUNITY_IDENTIFIED",
+        "M32A_CONDITIONAL_DEPENDENCY_OPPORTUNITY",
+        "M32A_CONDITIONAL_GPU_OPPORTUNITY",
+        "M32A_LICENSE_OR_ASSET_CLEARANCE_REQUIRED",
+        "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED",
+        "M32A_NO_MATERIAL_NEW_OPPORTUNITY",
+        "M32A_PARTIAL_EXTERNAL_VERIFICATION",
+        "M32A_BLOCKED",
     }
 
 

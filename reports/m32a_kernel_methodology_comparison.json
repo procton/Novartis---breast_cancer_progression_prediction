@@ -1,0 +1,271 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "conclusion": "M16.2 differs materially from the actual public kernel implementation in kernel family, rank-Gaussian preprocessing, eigen cutoff and ensemble role. The public kernel contribution is not identifiable from leaderboard weights, and M16.2 negative evidence argues for low priority; a safe model-free methodology correction remains the best immediately CPU-runnable candidate but scores below immediate competitive threshold (68/100).",
+  "config_file_sha256": "3165de2f1e4a5a33f3485dcb69b5f81506239228d75d0292f93e89cd9da92d8a",
+  "date": "2026-12-30",
+  "implementation_combined_sha256": "935cedd69f08a1303b36b6056cf727b26ec8f4f00084677adb05e2d9d972ef98",
+  "implementation_differences": {
+    "centering_and_eigen": {
+      "centering_formula": "Algebraically equivalent double-centering for train/query; synthetic max diff 0.0.",
+      "eigenvector_sign_canonicalization": "M16.2 canonicalizes signs; public does not",
+      "m16_2_eigen_threshold": "absolute 1e-8",
+      "material_difference": "threshold/sign handling differs though synthetic test did not change kept dimension count",
+      "public_eigen_threshold": "relative w_max*1e-7"
+    },
+    "ensemble_role": "M16.2 evaluated standalone kernel candidates and fixed blends with K03; public active K block is a six-member weighted rank blend (poly2 Cox, poly2 pair, poly3, RBF, additive pair, CatBoost AFT).",
+    "feature_tables": "Public K/W/P blocks consume DOM/V1/WIDE tables with visit/missingness/acquisition proxies and transductive rank01; project-safe reimplementation must use P3-safe training-only features.",
+    "kernel_family": {
+      "m16_2": [
+        "linear",
+        "polynomial degree 2 with coefficient 0.3"
+      ],
+      "material_difference": true,
+      "public_active_k_block": [
+        "poly2 g=0.3",
+        "poly3 g=0.5",
+        "rbf g=0.2",
+        "additive_pair g=0.5"
+      ],
+      "public_catalog_inactive": [
+        "laplacian",
+        "linear+rbf"
+      ]
+    },
+    "objective_and_optimizer": {
+      "cox_objective": "Breslow partial likelihood normalized by training events with L2 (both); M16.2 explicit ftol/gtol/maxls; public maxiter=300 style options",
+      "one_hot_categorical_difference": "Public K block adds CatBoost AFT member and within-batch rank01 weighted aggregates; M16.2 has no CatBoost member or multi-kernel blend",
+      "pairwise_objective": "uniform softplus over comparable pairs plus l2 (both)"
+    },
+    "preprocessing": {
+      "m16_2": {
+        "application": "M5-encoded numeric columns with >10 distinct training values",
+        "eps": 1e-06,
+        "midrank": "(left + 0.5*n_equal)/n",
+        "postprocessing": "train mean/std ddof=0; no clip"
+      },
+      "material_difference": true,
+      "public": {
+        "application": "raw columns with >10 unique values, median filled before rank",
+        "eps": 0.001,
+        "midrank": "r=0.5*(left+right); p=(r+0.5)/(n+1)",
+        "postprocessing": "train mean/std then clip +-4"
+      }
+    }
+  },
+  "implementation_version": "m32a-foundation-dependency-reassessment-v1",
+  "m16_2_historical_evidence": {
+    "all_stage_c1_candidates_negative_vs_k03": true,
+    "full_15_fold_reconstructed_k03_clean": 0.6499275292421289,
+    "route_qualification": "none",
+    "stage_c1_5_fold_repeat_2027_reference_k03": 0.6565124612100831,
+    "stage_c1_kernel_cox": 0.6344157384162508,
+    "stage_c1_kernel_cox_delta_vs_k03": -0.022096722793832346,
+    "stage_c1_kernel_rank": 0.6376463683520213,
+    "stage_c1_kernel_rank_delta_vs_k03": -0.018866092858061845,
+    "stage_c1_martingale_xgb": 0.6462258829201847,
+    "stage_c1_martingale_xgb_delta_vs_k03": -0.01028657828989843
+  },
+  "milestone": "M32A",
+  "purpose": "Static and synthetic comparison of M16.2 kernel methodology against active public K-block implementation formulas.",
+  "schema_version": "m32a-kernel-methodology-comparison-v1",
+  "starting_checkpoint": "13ef8ab7f1bba74ba7506fb553766807b87f647d",
+  "synthetic_diagnostics": {
+    "catboost_synthetic_probe": {
+      "aft_fit_ok": true,
+      "aft_negative_time_corr_true_risk": 0.9022808505,
+      "aft_predictions_finite": true,
+      "classifier_fit_ok": true,
+      "classifier_proba_corr_true_risk": 0.7024205292,
+      "classifier_probability_finite": true,
+      "cox_fit_ok": true,
+      "cox_predictions_finite": true,
+      "cox_risk_corr_true_risk": 0.9208139167,
+      "existing_isolated_env": "experiments/local/m8b/venv_cpu/bin/python",
+      "features": 4,
+      "n_synthetic_rows": 64,
+      "network_used": false,
+      "package_installation": false,
+      "real_patient_data_used": false,
+      "status": "PASS_SYNTHETIC_ONLY",
+      "synthetic_only": true
+    },
+    "centering_equivalence_max_abs_diff": 0.0,
+    "date": "2026-12-30",
+    "eigen_threshold_comparison": {
+      "centered_train_eigenvalue_max": 13.400182347469022,
+      "centered_train_eigenvalue_min": -2.13240545234487e-15,
+      "dimension_count_differs": false,
+      "m16_2_absolute_threshold": 1e-08,
+      "m16_2_kept_dimensions": 28,
+      "public_kept_dimensions": 28,
+      "public_relative_threshold": "w_max * 1e-7",
+      "public_threshold_value": 1.3400182347469022e-06
+    },
+    "kernel_catalog_comparison": {
+      "m16_2_supported": [
+        "linear",
+        "polynomial_degree2"
+      ],
+      "public_active_k_block": [
+        "poly2",
+        "poly3",
+        "rbf",
+        "additive_pair"
+      ],
+      "public_catalog_inactive": [
+        "laplacian",
+        "linear_plus_rbf"
+      ],
+      "public_w_block": [
+        "linear_kernel",
+        "wide_models"
+      ]
+    },
+    "kernels": {
+      "additive_pair": {
+        "finite": true,
+        "max_eigenvalue": 25.174994105349704,
+        "min_eigenvalue": 2.118273756090485e-05,
+        "psd_tolerance_1e_8": true,
+        "query_train_shape": [
+          12,
+          40
+        ],
+        "symmetric": true,
+        "train_shape": [
+          40,
+          40
+        ]
+      },
+      "laplacian": {
+        "finite": true,
+        "max_eigenvalue": 31.686150803437005,
+        "min_eigenvalue": 0.02465055221104762,
+        "psd_tolerance_1e_8": true,
+        "query_train_shape": [
+          12,
+          40
+        ],
+        "symmetric": true,
+        "train_shape": [
+          40,
+          40
+        ]
+      },
+      "linear": {
+        "finite": true,
+        "max_eigenvalue": 12.262314623087708,
+        "min_eigenvalue": -3.1714612743175614e-15,
+        "psd_tolerance_1e_8": true,
+        "query_train_shape": [
+          12,
+          40
+        ],
+        "symmetric": true,
+        "train_shape": [
+          40,
+          40
+        ]
+      },
+      "poly2": {
+        "finite": true,
+        "max_eigenvalue": 13.432155985024254,
+        "min_eigenvalue": -2.306785306226198e-15,
+        "psd_tolerance_1e_8": true,
+        "query_train_shape": [
+          12,
+          40
+        ],
+        "symmetric": true,
+        "train_shape": [
+          40,
+          40
+        ]
+      },
+      "poly3": {
+        "finite": true,
+        "max_eigenvalue": 25.51522034312452,
+        "min_eigenvalue": 0.005696700486974092,
+        "psd_tolerance_1e_8": true,
+        "query_train_shape": [
+          12,
+          40
+        ],
+        "symmetric": true,
+        "train_shape": [
+          40,
+          40
+        ]
+      },
+      "rbf": {
+        "finite": true,
+        "max_eigenvalue": 26.936514963056986,
+        "min_eigenvalue": 0.0004009236919080891,
+        "psd_tolerance_1e_8": true,
+        "query_train_shape": [
+          12,
+          40
+        ],
+        "symmetric": true,
+        "train_shape": [
+          40,
+          40
+        ]
+      }
+    },
+    "m16_2_missing_kernel_differences": {
+      "additive_pair": {
+        "implemented_in_m16_2": false,
+        "implemented_in_public_active_k_block": true,
+        "max_abs_diff_vs_m16_2_poly2": 3.206828070317126
+      },
+      "poly3": {
+        "implemented_in_m16_2": false,
+        "implemented_in_public_active_k_block": true,
+        "max_abs_diff_vs_m16_2_poly2": 15.932301251328866
+      },
+      "rbf": {
+        "implemented_in_m16_2": false,
+        "implemented_in_public_active_k_block": true,
+        "max_abs_diff_vs_m16_2_poly2": 6.95152568619887
+      }
+    },
+    "m16_2_poly2_equivalence_max_abs_diff": 0.0,
+    "milestone": "M32A",
+    "no_new_dependencies_installed": true,
+    "no_real_patient_training": true,
+    "objective_gradient_checks": {
+      "breslow_cox_finite_difference_max_error": 6.946468899073162e-08,
+      "cox_event_normalization_formula": "negative partial log-likelihood divided by training events plus 0.5*l2*||beta||^2",
+      "cox_gradient_norm_at_zero": 0.9376680240907924,
+      "gradients_pass_tolerance_1e_5": true,
+      "pairwise_comparable_pairs": 243,
+      "pairwise_gradient_norm_at_zero": 0.5563004792057419,
+      "pairwise_loss_formula": "mean softplus(-(eta_i-eta_j)) over comparable event-earlier pairs plus 0.5*l2*||beta||^2",
+      "pairwise_softplus_finite_difference_max_error": 1.873796971197928e-08
+    },
+    "rank_gaussian_comparison": {
+      "m16_2": {
+        "eps": 1e-06,
+        "formula": "midrank/n then ndtri then train mean/std ddof=0; no clip"
+      },
+      "m16_2_uses_encoded_columns_gt_10_distinct": true,
+      "public": {
+        "eps": 0.001,
+        "formula": "(0.5*(left+right)+0.5)/(n+1) then ndtri then mean/std then clip +-4"
+      },
+      "public_train_clip_fraction": 0.0,
+      "public_uses_raw_columns_before_encoding": true,
+      "query_max_abs_diff": 0.06391977175929897,
+      "query_order_preserved_both": true,
+      "train_max_abs_diff": 0.154395255394832
+    },
+    "schema_version": "m32a-synthetic-diagnostics-v1",
+    "synthetic_only_no_real_patient_data": true,
+    "transductive_rank01_batch_dependence": {
+      "max_abs_change_in_existing_rows_after_appending_batch": 0.5,
+      "safe_m32b_policy": "Never use query-batch statistics or within-batch ranks; use training-only references and per-row predictions.",
+      "transductive_public_rank01_used": true
+    }
+  }
+}

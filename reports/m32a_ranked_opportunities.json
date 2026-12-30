@@ -1,0 +1,697 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "baseline_rank_blocked": [
+    "TABPFN_V2",
+    "TABDPT_V1_3",
+    "TABPFN_V35",
+    "TABFM_1_1",
+    "LIMIX_2",
+    "SAP_RPT_1_OSS"
+  ],
+  "baseline_rank_non_blocked": [
+    "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+    "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+    "SURVFM_0_2",
+    "SURVIVALPFN_V01",
+    "TABICL_V2",
+    "MITRA_V2",
+    "CARTE_0_0_26"
+  ],
+  "candidates": [
+    {
+      "baseline_total": 71.0,
+      "candidate_id": "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+      "category": "conditional_dependency",
+      "cpu_infeasible": false,
+      "hard_blocker": false,
+      "hard_blocker_reason": null,
+      "local_cpu_feasible": true,
+      "model_id": "CATBOOST_1_2_10",
+      "model_status": "M32A_MODEL_CONDITIONAL_DEPENDENCY_OWNER_RUNTIME_DIAGNOSTIC",
+      "rationale": "Apache-2.0 native survival objectives with existing isolated CPU package and positive weak M9.3 ensemble signal; exact public variants untested, but Kaggle runtime availability is unverified and POLICY B approval absent.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": true,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 9,
+        "evidence_of_complementary_signal": 9,
+        "implementation_risk": 3,
+        "license_and_competition_eligibility": 15,
+        "material_novelty_vs_historical_research": 10,
+        "native_runtime_compatibility": 2,
+        "reproducibility_and_offline_deployment": 5,
+        "scientific_relevance_to_censored_outcomes": 18
+      }
+    },
+    {
+      "baseline_total": 68.0,
+      "candidate_id": "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+      "category": "model_free_public_methodology_correction",
+      "cpu_infeasible": false,
+      "hard_blocker": false,
+      "hard_blocker_reason": null,
+      "local_cpu_feasible": true,
+      "model_id": "KERNEL_SAFE_PUBLIC_METHODOLOGY",
+      "model_status": "M32A_MODEL_IMMEDIATELY_CPU_TESTABLE",
+      "rationale": "Model-free kernel methodology correction is immediately CPU-runnable with existing numpy/scipy in main .venv and native profiles, but M16.2 prior evidence is uniformly negative and public kernel variants/additive-pair/preprocessing differences are material without affirmative signal; baseline score below immediate competitive threshold.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": false,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": true,
+      "scores": {
+        "cpu_gpu_feasibility": 8,
+        "evidence_of_complementary_signal": 3,
+        "implementation_risk": 2,
+        "license_and_competition_eligibility": 15,
+        "material_novelty_vs_historical_research": 8,
+        "native_runtime_compatibility": 10,
+        "reproducibility_and_offline_deployment": 8,
+        "scientific_relevance_to_censored_outcomes": 14
+      }
+    },
+    {
+      "baseline_total": 59.0,
+      "candidate_id": "SURVIVALPFN_V01",
+      "category": "historically_negative",
+      "cpu_infeasible": false,
+      "hard_blocker": false,
+      "hard_blocker_reason": null,
+      "local_cpu_feasible": true,
+      "model_id": "SURVIVALPFN_V01",
+      "model_status": "M32A_MODEL_ALREADY_EVALUATED_NEGATIVE",
+      "rationale": "Permissive Apache-2.0 native survival distribution model with existing verified checkpoint, but same checkpoint/implementation already negative standalone (0.607937 compact, 0/15 wins); public role difference is real but low expected value and external runtime not native.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 8,
+        "evidence_of_complementary_signal": 3,
+        "implementation_risk": 3,
+        "license_and_competition_eligibility": 15,
+        "material_novelty_vs_historical_research": 5,
+        "native_runtime_compatibility": 2,
+        "reproducibility_and_offline_deployment": 6,
+        "scientific_relevance_to_censored_outcomes": 17
+      }
+    },
+    {
+      "baseline_total": 51.0,
+      "candidate_id": "TABICL_V2",
+      "category": "historically_negative",
+      "cpu_infeasible": false,
+      "hard_blocker": false,
+      "hard_blocker_reason": null,
+      "local_cpu_feasible": true,
+      "model_id": "TABICL_V2",
+      "model_status": "M32A_MODEL_NO_NEW_JUSTIFIED_EXPERIMENT",
+      "rationale": "BSD-3-Clause but not public-used and historically negative in M8A/M9.1/M9.2; no new release or role.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 6,
+        "evidence_of_complementary_signal": 2,
+        "implementation_risk": 3,
+        "license_and_competition_eligibility": 15,
+        "material_novelty_vs_historical_research": 3,
+        "native_runtime_compatibility": 2,
+        "reproducibility_and_offline_deployment": 6,
+        "scientific_relevance_to_censored_outcomes": 14
+      }
+    },
+    {
+      "baseline_total": 59.0,
+      "candidate_id": "SURVFM_0_2",
+      "category": "framework_not_new_model",
+      "cpu_infeasible": false,
+      "hard_blocker": false,
+      "hard_blocker_reason": null,
+      "local_cpu_feasible": true,
+      "model_id": "SURVFM_0_2",
+      "model_status": "M32A_MODEL_FRAMEWORK_NOT_NEW_MODEL",
+      "rationale": "MIT framework encapsulates RMST pseudo-observation adapters; not a new model asset and methodology already covered by M30/M31B/history.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": false,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": true,
+      "scores": {
+        "cpu_gpu_feasibility": 7,
+        "evidence_of_complementary_signal": 2,
+        "implementation_risk": 4,
+        "license_and_competition_eligibility": 15,
+        "material_novelty_vs_historical_research": 2,
+        "native_runtime_compatibility": 10,
+        "reproducibility_and_offline_deployment": 7,
+        "scientific_relevance_to_censored_outcomes": 12
+      }
+    },
+    {
+      "baseline_total": 56.0,
+      "candidate_id": "TABPFN_V2",
+      "category": "blocked",
+      "cpu_infeasible": false,
+      "hard_blocker": true,
+      "hard_blocker_reason": "Prior Labs License 1.1 weight terms and exact asset/wheel identity unresolved; runtime policy conflict and no local package.",
+      "local_cpu_feasible": true,
+      "model_id": "TABPFN_V2",
+      "model_status": "M32A_MODEL_BLOCKED_LICENSE_OR_ASSET_CLEARANCE",
+      "rationale": "Highest theoretical relevance/novelty but hard-blocked on license/asset clearance and runtime; hard blocker overrides score.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": true,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 5,
+        "evidence_of_complementary_signal": 12,
+        "implementation_risk": 1,
+        "license_and_competition_eligibility": 2,
+        "material_novelty_vs_historical_research": 14,
+        "native_runtime_compatibility": 0,
+        "reproducibility_and_offline_deployment": 2,
+        "scientific_relevance_to_censored_outcomes": 20
+      }
+    },
+    {
+      "baseline_total": 51.0,
+      "candidate_id": "TABPFN_V35",
+      "category": "blocked",
+      "cpu_infeasible": false,
+      "hard_blocker": true,
+      "hard_blocker_reason": "TABPFN-3.5 non-commercial license prohibits commercial/production/competitive distillation use.",
+      "local_cpu_feasible": true,
+      "model_id": "TABPFN_V35",
+      "model_status": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+      "rationale": "Hard-blocked non-commercial weights.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 5,
+        "evidence_of_complementary_signal": 10,
+        "implementation_risk": 1,
+        "license_and_competition_eligibility": 0,
+        "material_novelty_vs_historical_research": 13,
+        "native_runtime_compatibility": 0,
+        "reproducibility_and_offline_deployment": 2,
+        "scientific_relevance_to_censored_outcomes": 20
+      }
+    },
+    {
+      "baseline_total": 44.0,
+      "candidate_id": "MITRA_V2",
+      "category": "conditional_gpu_not_justified",
+      "cpu_infeasible": true,
+      "hard_blocker": false,
+      "hard_blocker_reason": null,
+      "local_cpu_feasible": false,
+      "model_id": "MITRA_V2",
+      "model_status": "M32A_MODEL_CONDITIONAL_GPU_NOT_JUSTIFIED",
+      "rationale": "Apache-2.0 but upstream explicitly requires CUDA GPU; no GPU locally/authorized; historical M8B.1d overhead unresolved; no affirmative signal; percentile-based score below conditional threshold.",
+      "requires_gpu": true,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 1,
+        "evidence_of_complementary_signal": 3,
+        "implementation_risk": 2,
+        "license_and_competition_eligibility": 15,
+        "material_novelty_vs_historical_research": 6,
+        "native_runtime_compatibility": 0,
+        "reproducibility_and_offline_deployment": 3,
+        "scientific_relevance_to_censored_outcomes": 14
+      }
+    },
+    {
+      "baseline_total": 52.0,
+      "candidate_id": "TABDPT_V1_3",
+      "category": "blocked",
+      "cpu_infeasible": false,
+      "hard_blocker": true,
+      "hard_blocker_reason": "Trained on real-world data; pretraining-dataset provenance and competition-overlap/license chain unresolved.",
+      "local_cpu_feasible": true,
+      "model_id": "TABDPT_V1_3",
+      "model_status": "M32A_MODEL_BLOCKED_DATA_PROVENANCE",
+      "rationale": "Hard-blocked data provenance under POLICY D.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 4,
+        "evidence_of_complementary_signal": 6,
+        "implementation_risk": 2,
+        "license_and_competition_eligibility": 15,
+        "material_novelty_vs_historical_research": 8,
+        "native_runtime_compatibility": 0,
+        "reproducibility_and_offline_deployment": 2,
+        "scientific_relevance_to_censored_outcomes": 15
+      }
+    },
+    {
+      "baseline_total": 37.0,
+      "candidate_id": "TABFM_1_1",
+      "category": "blocked",
+      "cpu_infeasible": false,
+      "hard_blocker": true,
+      "hard_blocker_reason": "TabFM Non-Commercial License v1.0 for weights.",
+      "local_cpu_feasible": true,
+      "model_id": "TABFM_1_1",
+      "model_status": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+      "rationale": "Hard-blocked non-commercial weights.",
+      "requires_gpu": false,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 5,
+        "evidence_of_complementary_signal": 5,
+        "implementation_risk": 2,
+        "license_and_competition_eligibility": 0,
+        "material_novelty_vs_historical_research": 8,
+        "native_runtime_compatibility": 0,
+        "reproducibility_and_offline_deployment": 2,
+        "scientific_relevance_to_censored_outcomes": 15
+      }
+    },
+    {
+      "baseline_total": 36.0,
+      "candidate_id": "LIMIX_2",
+      "category": "blocked",
+      "cpu_infeasible": false,
+      "hard_blocker": true,
+      "hard_blocker_reason": "Stable AI custom Apache-2.0-derived license plus README non-commercial indication for LimiX-2; 1.6 GB checkpoint and torch>=2.9.1.",
+      "local_cpu_feasible": true,
+      "model_id": "LIMIX_2",
+      "model_status": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+      "rationale": "Hard-blocked custom/non-commercial license.",
+      "requires_gpu": true,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 4,
+        "evidence_of_complementary_signal": 5,
+        "implementation_risk": 2,
+        "license_and_competition_eligibility": 0,
+        "material_novelty_vs_historical_research": 8,
+        "native_runtime_compatibility": 1,
+        "reproducibility_and_offline_deployment": 1,
+        "scientific_relevance_to_censored_outcomes": 15
+      }
+    },
+    {
+      "baseline_total": 33.0,
+      "candidate_id": "SAP_RPT_1_OSS",
+      "category": "blocked",
+      "cpu_infeasible": true,
+      "hard_blocker": true,
+      "hard_blocker_reason": "T4/TabLib real-data provenance and research-only checkpoint scope unresolved; gated access; >=80 GB GPU recommendation.",
+      "local_cpu_feasible": false,
+      "model_id": "SAP_RPT_1_OSS",
+      "model_status": "M32A_MODEL_BLOCKED_DATA_PROVENANCE",
+      "rationale": "Hard-blocked data provenance/scope and GPU.",
+      "requires_gpu": true,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 1,
+        "evidence_of_complementary_signal": 4,
+        "implementation_risk": 1,
+        "license_and_competition_eligibility": 5,
+        "material_novelty_vs_historical_research": 7,
+        "native_runtime_compatibility": 0,
+        "reproducibility_and_offline_deployment": 1,
+        "scientific_relevance_to_censored_outcomes": 14
+      }
+    },
+    {
+      "baseline_total": 36.0,
+      "candidate_id": "CARTE_0_0_26",
+      "category": "not_justified",
+      "cpu_infeasible": true,
+      "hard_blocker": false,
+      "hard_blocker_reason": null,
+      "local_cpu_feasible": false,
+      "model_id": "CARTE_0_0_26",
+      "model_status": "M32A_MODEL_NO_NEW_JUSTIFIED_EXPERIMENT",
+      "rationale": "No native survival, heavy graph/torch/text/tabpfn dependency stack, model checkpoint terms unverified; below threshold.",
+      "requires_gpu": true,
+      "requires_new_optional_dependency_authorization": true,
+      "requires_owner_runtime_diagnostic": false,
+      "runtime_known": false,
+      "scores": {
+        "cpu_gpu_feasibility": 2,
+        "evidence_of_complementary_signal": 2,
+        "implementation_risk": 1,
+        "license_and_competition_eligibility": 15,
+        "material_novelty_vs_historical_research": 5,
+        "native_runtime_compatibility": 0,
+        "reproducibility_and_offline_deployment": 1,
+        "scientific_relevance_to_censored_outcomes": 10
+      }
+    }
+  ],
+  "category_answers": {
+    "best_conditional_dependency": {
+      "baseline_total": 71.0,
+      "candidate_id": "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+      "interpretation": "CatBoost exact public-like survival variants are Apache-2.0, locally CPU-feasible in existing isolated env and score 71 (>=60), but Kaggle runtime/Policy B eligibility is unverified; requires Owner read-only diagnostic before authorization.",
+      "requires_owner_runtime_diagnostic": true
+    },
+    "best_conditional_gpu": {
+      "candidate_id": "MITRA_V2",
+      "interpretation": "No GPU opportunity qualifies; Mitra v2 is Apache-2.0 but requires CUDA GPU per upstream, has unresolved fine-tuning overhead and no affirmative signal; POLICY C CPU preference stands and GPU access is not scientifically justified.",
+      "qualified": false
+    },
+    "best_immediately_executable_cpu": {
+      "baseline_total": 68.0,
+      "candidate_id": "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+      "interpretation": "Model-free public kernel methodology correction is immediately runnable with existing CPU native numpy/scipy, but scores 68 (<70 immediate threshold) and M16.2 prior evidence is negative; it is a fallback methodology correction, not a material competitive foundation-model breakthrough.",
+      "qualifies_immediate_status": false
+    },
+    "model_free_public_methodology_correction": {
+      "baseline_total": 68.0,
+      "candidate_id": "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+      "summary": "Public active K block differs materially from M16.2 (poly3/RBF/additive kernels, raw-column rank-Gaussian eps 1e-3 with clip, relative eigen threshold, multi-kernel/CatBoost blend); safe CPU re-test is possible but low expected value after M16.2 negative."
+    },
+    "scientifically_interesting_but_blocked": {
+      "baseline_total": 56.0,
+      "candidate_id": "TABPFN_V2",
+      "hard_blocker_reason": "Prior Labs License 1.1 weight terms and exact asset/wheel identity unresolved; runtime policy conflict and no local package.",
+      "interpretation": "TabPFN v2 has highest theoretical relevance/novelty but is hard-blocked on Prior Labs License 1.1 weight terms, exact asset/wheel mismatch and policy/runtime conflict; v3.5 is non-commercial."
+    }
+  },
+  "config_file_sha256": "3165de2f1e4a5a33f3485dcb69b5f81506239228d75d0292f93e89cd9da92d8a",
+  "date": "2026-12-30",
+  "final_status": "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED",
+  "hard_blocker_override_applied": true,
+  "implementation_combined_sha256": "935cedd69f08a1303b36b6056cf727b26ec8f4f00084677adb05e2d9d972ef98",
+  "implementation_version": "m32a-foundation-dependency-reassessment-v1",
+  "milestone": "M32A",
+  "model_specific_statuses": {
+    "CARTE_0_0_26": "M32A_MODEL_NO_NEW_JUSTIFIED_EXPERIMENT",
+    "CATBOOST_1_2_10": "M32A_MODEL_CONDITIONAL_DEPENDENCY_OWNER_RUNTIME_DIAGNOSTIC",
+    "KERNEL_SAFE_PUBLIC_METHODOLOGY": "M32A_MODEL_IMMEDIATELY_CPU_TESTABLE",
+    "LIMIX_2": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+    "MITRA_V2": "M32A_MODEL_CONDITIONAL_GPU_NOT_JUSTIFIED",
+    "SAP_RPT_1_OSS": "M32A_MODEL_BLOCKED_DATA_PROVENANCE",
+    "SURVFM_0_2": "M32A_MODEL_FRAMEWORK_NOT_NEW_MODEL",
+    "SURVIVALPFN_V01": "M32A_MODEL_ALREADY_EVALUATED_NEGATIVE",
+    "TABDPT_V1_3": "M32A_MODEL_BLOCKED_DATA_PROVENANCE",
+    "TABFM_1_1": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE",
+    "TABICL_V2": "M32A_MODEL_NO_NEW_JUSTIFIED_EXPERIMENT",
+    "TABPFN_V2": "M32A_MODEL_BLOCKED_LICENSE_OR_ASSET_CLEARANCE",
+    "TABPFN_V35": "M32A_MODEL_BLOCKED_NONCOMMERCIAL_OR_CUSTOM_LICENSE"
+  },
+  "no_automatic_k06_ensemble_or_promotion": true,
+  "no_automatic_m32b_execution": true,
+  "rubric": {
+    "predeclared_before_scoring": true,
+    "scale": "raw criterion points 0..weight summing to 100; hard blockers override",
+    "status_precedence": [
+      "M32A_BLOCKED",
+      "M32A_IMMEDIATELY_EXECUTABLE_OPPORTUNITY_IDENTIFIED",
+      "M32A_CONDITIONAL_GPU_OPPORTUNITY",
+      "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED",
+      "M32A_CONDITIONAL_DEPENDENCY_OPPORTUNITY",
+      "M32A_LICENSE_OR_ASSET_CLEARANCE_REQUIRED",
+      "M32A_PARTIAL_EXTERNAL_VERIFICATION",
+      "M32A_NO_MATERIAL_NEW_OPPORTUNITY"
+    ],
+    "weights": {
+      "cpu_gpu_feasibility": 10,
+      "evidence_of_complementary_signal": 15,
+      "implementation_risk": 5,
+      "license_and_competition_eligibility": 15,
+      "material_novelty_vs_historical_research": 15,
+      "native_runtime_compatibility": 10,
+      "reproducibility_and_offline_deployment": 10,
+      "scientific_relevance_to_censored_outcomes": 20
+    }
+  },
+  "schema_version": "m32a-ranked-opportunities-v1",
+  "sensitivity": {
+    "baseline": {
+      "normalized_weights": {
+        "cpu_gpu_feasibility": 10.0,
+        "evidence_of_complementary_signal": 15.0,
+        "implementation_risk": 5.0,
+        "license_and_competition_eligibility": 15.0,
+        "material_novelty_vs_historical_research": 15.0,
+        "native_runtime_compatibility": 10.0,
+        "reproducibility_and_offline_deployment": 10.0,
+        "scientific_relevance_to_censored_outcomes": 20.0
+      },
+      "rank_all_candidates": [
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "SURVFM_0_2",
+        "SURVIVALPFN_V01",
+        "TABPFN_V2",
+        "TABDPT_V1_3",
+        "TABICL_V2",
+        "TABPFN_V35",
+        "MITRA_V2",
+        "TABFM_1_1",
+        "CARTE_0_0_26",
+        "LIMIX_2",
+        "SAP_RPT_1_OSS"
+      ],
+      "rank_non_blocked": [
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "SURVFM_0_2",
+        "SURVIVALPFN_V01",
+        "TABICL_V2",
+        "MITRA_V2",
+        "CARTE_0_0_26"
+      ],
+      "totals": {
+        "CARTE_0_0_26": 36.0,
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE": 71.0,
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE": 68.0,
+        "LIMIX_2": 36.0,
+        "MITRA_V2": 44.0,
+        "SAP_RPT_1_OSS": 33.0,
+        "SURVFM_0_2": 59.0,
+        "SURVIVALPFN_V01": 59.0,
+        "TABDPT_V1_3": 52.0,
+        "TABFM_1_1": 37.0,
+        "TABICL_V2": 51.0,
+        "TABPFN_V2": 56.0,
+        "TABPFN_V35": 51.0
+      }
+    },
+    "compliance_risk_penalized": {
+      "normalized_weights": {
+        "cpu_gpu_feasibility": 8.0,
+        "evidence_of_complementary_signal": 12.0,
+        "implementation_risk": 4.0,
+        "license_and_competition_eligibility": 24.0,
+        "material_novelty_vs_historical_research": 12.0,
+        "native_runtime_compatibility": 16.0,
+        "reproducibility_and_offline_deployment": 8.0,
+        "scientific_relevance_to_censored_outcomes": 16.0
+      },
+      "rank_all_candidates": [
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+        "SURVFM_0_2",
+        "SURVIVALPFN_V01",
+        "TABICL_V2",
+        "TABDPT_V1_3",
+        "MITRA_V2",
+        "TABPFN_V2",
+        "CARTE_0_0_26",
+        "TABPFN_V35",
+        "SAP_RPT_1_OSS",
+        "LIMIX_2",
+        "TABFM_1_1"
+      ],
+      "rank_non_blocked": [
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+        "SURVFM_0_2",
+        "SURVIVALPFN_V01",
+        "TABICL_V2",
+        "MITRA_V2",
+        "CARTE_0_0_26"
+      ],
+      "totals": {
+        "CARTE_0_0_26": 40.8,
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE": 70.4,
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE": 74.4,
+        "LIMIX_2": 29.6,
+        "MITRA_V2": 47.2,
+        "SAP_RPT_1_OSS": 30.4,
+        "SURVFM_0_2": 67.2,
+        "SURVIVALPFN_V01": 60.8,
+        "TABDPT_V1_3": 53.6,
+        "TABFM_1_1": 29.6,
+        "TABICL_V2": 54.4,
+        "TABPFN_V2": 46.4,
+        "TABPFN_V35": 40.8
+      }
+    },
+    "evidence_and_novelty_doubled": {
+      "normalized_weights": {
+        "cpu_gpu_feasibility": 7.692308,
+        "evidence_of_complementary_signal": 23.076923,
+        "implementation_risk": 3.846154,
+        "license_and_competition_eligibility": 11.538462,
+        "material_novelty_vs_historical_research": 23.076923,
+        "native_runtime_compatibility": 7.692308,
+        "reproducibility_and_offline_deployment": 7.692308,
+        "scientific_relevance_to_censored_outcomes": 15.384615
+      },
+      "rank_all_candidates": [
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+        "TABPFN_V2",
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "TABPFN_V35",
+        "SURVIVALPFN_V01",
+        "TABDPT_V1_3",
+        "SURVFM_0_2",
+        "TABICL_V2",
+        "MITRA_V2",
+        "TABFM_1_1",
+        "LIMIX_2",
+        "SAP_RPT_1_OSS",
+        "CARTE_0_0_26"
+      ],
+      "rank_non_blocked": [
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "SURVIVALPFN_V01",
+        "SURVFM_0_2",
+        "TABICL_V2",
+        "MITRA_V2",
+        "CARTE_0_0_26"
+      ],
+      "totals": {
+        "CARTE_0_0_26": 33.076923,
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE": 69.230769,
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE": 60.769231,
+        "LIMIX_2": 37.692308,
+        "MITRA_V2": 40.769231,
+        "SAP_RPT_1_OSS": 33.846154,
+        "SURVFM_0_2": 48.461538,
+        "SURVIVALPFN_V01": 51.538462,
+        "TABDPT_V1_3": 50.769231,
+        "TABFM_1_1": 38.461538,
+        "TABICL_V2": 43.076923,
+        "TABPFN_V2": 63.076923,
+        "TABPFN_V35": 56.923077
+      }
+    },
+    "native_runtime_doubled": {
+      "normalized_weights": {
+        "cpu_gpu_feasibility": 9.302326,
+        "evidence_of_complementary_signal": 13.953488,
+        "implementation_risk": 2.325581,
+        "license_and_competition_eligibility": 13.953488,
+        "material_novelty_vs_historical_research": 13.953488,
+        "native_runtime_compatibility": 18.604651,
+        "reproducibility_and_offline_deployment": 9.302326,
+        "scientific_relevance_to_censored_outcomes": 18.604651
+      },
+      "rank_all_candidates": [
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+        "SURVFM_0_2",
+        "SURVIVALPFN_V01",
+        "TABPFN_V2",
+        "TABICL_V2",
+        "TABDPT_V1_3",
+        "TABPFN_V35",
+        "MITRA_V2",
+        "LIMIX_2",
+        "TABFM_1_1",
+        "CARTE_0_0_26",
+        "SAP_RPT_1_OSS"
+      ],
+      "rank_non_blocked": [
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+        "SURVFM_0_2",
+        "SURVIVALPFN_V01",
+        "TABICL_V2",
+        "MITRA_V2",
+        "CARTE_0_0_26"
+      ],
+      "totals": {
+        "CARTE_0_0_26": 33.023256,
+        "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE": 66.511628,
+        "KERNEL_METHODOLOGY_CORRECTION_SAFE": 71.627907,
+        "LIMIX_2": 33.488372,
+        "MITRA_V2": 40.0,
+        "SAP_RPT_1_OSS": 30.232558,
+        "SURVFM_0_2": 62.325581,
+        "SURVIVALPFN_V01": 55.348837,
+        "TABDPT_V1_3": 47.44186,
+        "TABFM_1_1": 33.488372,
+        "TABICL_V2": 47.906977,
+        "TABPFN_V2": 51.627907,
+        "TABPFN_V35": 46.976744
+      }
+    }
+  },
+  "sensitivity_rank_stability": {
+    "best_immediately_cpu_runnable_nonblocked": {
+      "baseline": "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+      "by_scenario": {
+        "baseline": "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "compliance_risk_penalized": "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "evidence_and_novelty_doubled": "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+        "native_runtime_doubled": "KERNEL_METHODOLOGY_CORRECTION_SAFE"
+      }
+    },
+    "catboost_rank_among_nonblocked": {
+      "baseline": 1,
+      "compliance_risk_penalized": 2,
+      "evidence_and_novelty_doubled": 1,
+      "native_runtime_doubled": 2
+    },
+    "top_non_blocked_candidate_by_scenario": {
+      "baseline": "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+      "compliance_risk_penalized": "KERNEL_METHODOLOGY_CORRECTION_SAFE",
+      "evidence_and_novelty_doubled": "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE",
+      "native_runtime_doubled": "KERNEL_METHODOLOGY_CORRECTION_SAFE"
+    }
+  },
+  "starting_checkpoint": "13ef8ab7f1bba74ba7506fb553766807b87f647d",
+  "status_selection": {
+    "explanation": "CatBoost is the only non-hard-blocked candidate >=60 that is locally CPU feasible, license-clear and scientifically material; its Kaggle runtime availability is unverified and requires Owner read-only diagnostics. No candidate reaches the immediate-executable threshold of 70 with runtime already accepted; no GPU candidate qualifies. TabPFN remains blocked on license/asset clearance; SurvivalPFN/TabICL negative; additional models blocked/unjustified.",
+    "external_verification_incomplete": true,
+    "final_status": "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED",
+    "status_token": "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED",
+    "trace": [
+      {
+        "condition": "non-blocked candidate total>=70, CPU-executable with accepted runtime and no new dependency/runtime gates",
+        "matched": false,
+        "matching_candidates": [],
+        "status": "M32A_IMMEDIATELY_EXECUTABLE_OPPORTUNITY_IDENTIFIED"
+      },
+      {
+        "condition": "non-blocked licensee-clear candidate total>=60 requires GPU and CPU infeasible",
+        "matched": false,
+        "matching_candidates": [],
+        "status": "M32A_CONDITIONAL_GPU_OPPORTUNITY"
+      },
+      {
+        "condition": "non-blocked license-clear candidate total>=60 is locally CPU-feasible but Kaggle runtime availability is unverified",
+        "matched": true,
+        "matching_candidates": [
+          "CATBOOST_EXACT_PUBLIC_VARIANTS_SAFE"
+        ],
+        "status": "M32A_OWNER_RUNTIME_DIAGNOSTICS_REQUIRED"
+      }
+    ]
+  }
+}
