@@ -1,0 +1,136 @@
+{
+  "allowed_statuses": [
+    "M30_1_CORRECTED_DECISION_UNCHANGED",
+    "M30_1_CORRECTED_DECISION_CHANGED",
+    "M30_1_CORRECTION_BLOCKED"
+  ],
+  "bootstrap_contract": {
+    "chunk_size": 100,
+    "common_patient_weights": true,
+    "equal_scenario_weighting": true,
+    "fixed_oof_no_refit": true,
+    "no_retraining": true,
+    "no_weight_or_threshold_changes": true,
+    "preserved_original_panel_rows": 12,
+    "preserved_reference_ids": [
+      "REF_K05_P3",
+      "REF_K06"
+    ],
+    "preserved_transfer_proxy_scenarios": [
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "M12C_S_TOXICITY_ABSENT",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ],
+    "replicates": 2000,
+    "resampling_unit": "patient",
+    "seed": 3201,
+    "stratification": "event status x five frozen observed-time strata within 974-patient development partition"
+  },
+  "config_version": "1",
+  "date": "2026-12-30",
+  "expected_defect": {
+    "affected_record_count": 32,
+    "affected_record_types": {
+      "transfer_proxy_mean_absolute_observed": 12,
+      "transfer_proxy_mean_delta_vs_REF_K05_P3_observed": 10,
+      "transfer_proxy_mean_delta_vs_REF_K06_observed": 10
+    },
+    "architect_examples": {
+      "ENS_K06_RMST_COMPACT": {
+        "correct_transfer_mean_delta_vs_REF_K06": 0.00048278915035039616,
+        "incorrect_bootstrap_observed_delta_vs_REF_K06": -0.0006093179980587449
+      },
+      "ENS_K06_RMST_PUBLIC": {
+        "correct_transfer_mean_delta_vs_REF_K06": 0.00016630506079634566,
+        "incorrect_bootstrap_observed_delta_vs_REF_K06": -0.0006780071278219557
+      }
+    },
+    "functions": [
+      "run_m30_bootstrap",
+      "_obs_map"
+    ],
+    "root_cause_id": "M30_DEFECT_001_SCENARIO_ARGUMENT_IGNORED_IN_OBSERVED_STATISTICS",
+    "source_file": "src/novartis_pfs/m30/evaluation.py",
+    "unaffected": [
+      "bootstrap replicate distributions and confidence intervals if independently confirmed scenario-aware",
+      "clean observed statistics",
+      "route qualification decisions computed from scenario primaries",
+      "robustness and transfer_proxy reports computed from scenario primaries",
+      "thresholds, panel, feature representations, folds and candidate definitions"
+    ]
+  },
+  "governance_contract": {
+    "confirmation_access_authorized": false,
+    "cross_report_consistency_requirement": "Permanent numerical evidence consistency contract registered by ADR-104; all future milestone numerical reports must pass independent cross-report identity verification before commit.",
+    "historical_reports_rewritten": false,
+    "training_authorized": false
+  },
+  "historical_reporting_audit_scope": [
+    "M27B",
+    "M28",
+    "M29",
+    "M29.1",
+    "M30"
+  ],
+  "m30_frozen_evidence_sha256": {
+    "reports/M30_competitive_reference_reconstruction.md": "8cb728439904c68bac1b55c79ec1487286f87ee8fcd9cb862edd400b498b575b",
+    "reports/m30_candidate_comparison.csv": "a479ef3ed9cd42b654c19e16c605c1b9c5e562dfec4df30cc8265865c2b27d2e",
+    "reports/m30_complementarity.json": "7e180301cd2bd1a520c74522b5603b91de6c4aacd613c97bf9b94c843a0ce6ca",
+    "reports/m30_component_diagnostics.json": "af87ca9f50f40d6008397e35a93e244edeef5981ca67fa15eb179e3e1f75da0d",
+    "reports/m30_cv_results.json": "306a09416c0389189883455313858b98346be007b312dbae20b2a99f12c38600",
+    "reports/m30_decision.json": "e9b8f0c83f9f7bc3805d6c9591d56f9dced8f1ba7e9ee6c1e8e70d1311674a70",
+    "reports/m30_feature_manifest.json": "433669b4e3ac8ab44528be87435086c170c4d12feadf728b2469227b18892b29",
+    "reports/m30_methodology_difference_matrix.csv": "d8b44b97eb3a472efa047fc5ea47ee4afd215eebcad2d641de968da6c06fe2d4",
+    "reports/m30_paired_comparisons.json": "927817b97c6bcb180bce8e6f70d22274143d2f19824803b210b753e6bff815c9",
+    "reports/m30_protected_evidence.json": "d1e65bed72cf2680f5de4245be1ecaeac06d1b6b2d62dfc2976c2d3451abf429",
+    "reports/m30_public_methodology_audit.json": "709c2e32242e1caea9da21d093b337074dcbeb3820c349303079f2ba619a3e04",
+    "reports/m30_public_notebook_inventory.json": "b29a3a89523065a503d4c44c8a9c393069a46ac392b30f69b413c515f509d65a",
+    "reports/m30_reference_verification.json": "3f2a41d5854a0ed3b3b690d2bae39fdc8c87fb2bfdce020897ed608761cd3e3a",
+    "reports/m30_rmst_numerical_verification.json": "9275a88879463851547701fce96c1b2dca899d43a5b50ae05132a229fe477285",
+    "reports/m30_robustness_results.json": "87aa8e360ca9dda4747315da3cd586a4eb6a0c91cf509c340238fa97c5d28247",
+    "reports/m30_runtime_resources.json": "425e297b04d098db1fc8d1bf91540a89b270e61be2aea5a2ba8c8fe9786df479",
+    "reports/m30_transfer_proxy_results.json": "77642e19071399abefef3dea1006f9027a5d405fbbad6a06c83db4669ea95af1"
+  },
+  "m30_locked_identity": {
+    "checkpoint_schema": "m30-fold-checkpoint-v1",
+    "config_file_sha256": "8ce35b6b47892428bc3dbf41d2d110eba8d760f6a0a0d43b7cd9caf7685cb2da",
+    "config_path": "configs/m30_competitive_reconstruction.json",
+    "expected_clean_primaries": {
+      "REF_K05_P3": 0.6521840059161509,
+      "REF_K06": 0.6537023243669238
+    },
+    "expected_fold_count": 15,
+    "experiment_fingerprint": "b60cc703b3fe885f3926069f046566429aafe6a6425bfb73c4e4b4489c34cf2d",
+    "implementation_combined_sha256": "9242ebf8a8696aea220f5bf9be97720910545ade7d97570de0f2658e21c5fb5d",
+    "implementation_version": "m30-competitive-reconstruction-v1",
+    "private_artifacts_root": "artifacts/m30/m30-b60cc703b3fe885f"
+  },
+  "milestone": "M30.1",
+  "output_paths": {
+    "corrected_candidate_comparison_csv": "reports/m30_1_corrected_candidate_comparison.csv",
+    "corrected_paired_comparisons": "reports/m30_1_corrected_paired_comparisons.json",
+    "cross_report_consistency": "reports/m30_1_cross_report_consistency.json",
+    "decision": "reports/m30_1_decision.json",
+    "defect_inventory": "reports/m30_1_defect_inventory.json",
+    "historical_reporting_audit": "reports/m30_1_historical_reporting_audit.json",
+    "independent_oracle": "reports/m30_1_independent_oracle.json",
+    "markdown_report": "reports/M30_1_bootstrap_reporting_correction.md",
+    "protected_evidence": "reports/m30_1_protected_evidence.json",
+    "runtime_resources": "reports/m30_1_runtime_resources.json"
+  },
+  "schema_version": "m30_1-bootstrap-reporting-correction-config-v1",
+  "starting_checkpoint": "23cf0edda8f791a39c4428f4ad7b99473dd4b6b7",
+  "tolerances": {
+    "bootstrap_ci_percentiles_abs": 1e-10,
+    "bootstrap_independent_abs": 1e-10,
+    "deterministic_aggregate_abs": 1e-10,
+    "serialized_csv_12dp_abs": 5e-13,
+    "serialized_markdown_12dp_abs": 5e-13,
+    "serialized_markdown_6dp_abs": 5e-07
+  }
+}

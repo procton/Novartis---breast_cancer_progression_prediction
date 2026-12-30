@@ -107,7 +107,9 @@ def verify_m30_deliverables(repo_root: str | Path = ".", *, require_complete: bo
     reports = root / "reports"
     if reports.is_dir():
         for p in sorted(reports.iterdir()):
-            if p.name.startswith("m30_") or p.name.startswith("M30_"):
+            if (p.name.startswith("m30_") or p.name.startswith("M30_")) and not (
+                p.name.startswith("m30_1_") or p.name.startswith("M30_1_")
+            ):
                 rel = p.relative_to(root).as_posix()
                 if rel not in M30_AUTHORIZED_REPORT_PATHS:
                     unexpected.append(rel)
@@ -129,7 +131,8 @@ def verify_m30_deliverables(repo_root: str | Path = ".", *, require_complete: bo
                 if rel.startswith(("reports/m30_", "reports/M30_")) or rel in M30_AUTHORIZED_EXACT:
                     failures.append(f"symlink_rejected:{rel}")
                 continue
-            if rel.startswith(("reports/m30_", "reports/M30_")) or rel in M30_AUTHORIZED_EXACT or rel.startswith("tests/test_m30_") or rel.startswith("src/novartis_pfs/m30/"):
+            is_m301 = rel.startswith(("reports/m30_1_", "reports/M30_1_", "tests/test_m30_1_", "src/novartis_pfs/m30_1/"))
+            if (rel.startswith(("reports/m30_", "reports/M30_")) and not is_m301) or rel in M30_AUTHORIZED_EXACT or (rel.startswith("tests/test_m30_") and not rel.startswith("tests/test_m30_1_")) or (rel.startswith("src/novartis_pfs/m30/") and not rel.startswith("src/novartis_pfs/m30_1/")):
                 if rel.lower().endswith(PROHIBITED_SUFFIXES) and rel not in M30_ALLOWED_NEW_CSV:
                     failures.append(f"prohibited_suffix:{rel}")
     privacy_hits: list[str] = []

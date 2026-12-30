@@ -200,7 +200,9 @@ M24A, M24B, M24B.1, M25A, M25B, M25R, M25R.2) remain documented in reports and A
 Report aggregate metrics with units, provenance, fold detail, comparable-pair counts,
 paired deltas and uncertainty; distinguish exploratory from locked confirmation evidence.
 Bootstrap frequencies are descriptive, not posterior probabilities; intervals including
-zero do not establish significance or superiority. Preserve honest limitations (repeated
+zero do not establish significance or superiority. Cross-report numerical evidence consistency (delta, aggregation,
+scenario, bootstrap, route and Markdown/CSV identities) must be verified by the reusable
+verifier before commit (ADR-104). Preserve honest limitations (repeated
 fold dependence, selection optimism, documentation-driven signals, registry-to-trial
 transportability, missing-modality effects). No causal or clinical claims. Distinguish
 clean ranking from hypothetical stress scenarios and registry proxies from trial outcomes.
