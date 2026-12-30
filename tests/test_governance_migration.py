@@ -96,6 +96,12 @@ from novartis_pfs.governance.m31a_artifacts import (
     M31A_AUTHORIZED_REPORT_PATHS,
     verify_m31a_deliverables,
 )
+from novartis_pfs.governance.m31b_artifacts import (
+    M31B_AUTHORIZED_EXACT,
+    M31B_AUTHORIZED_NEW_PREFIXES,
+    M31B_AUTHORIZED_REPORT_PATHS,
+    verify_m31b_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -228,6 +234,7 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
         "ADR-103": "HISTORICAL_MILESTONE",
         "ADR-104": "HISTORICAL_MILESTONE",
         "ADR-105": "HISTORICAL_MILESTONE",
+        "ADR-106": "HISTORICAL_MILESTONE",
     }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
@@ -323,6 +330,18 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert m31a_check["verified_report_count"] == len(M31A_AUTHORIZED_REPORT_PATHS)
     assert m31a_check["internal_consistency_enforced"] is True
     assert m31a_check["protected_evidence_enforced"] is True
+    m31b_check = verify_m31b_deliverables(ROOT, require_complete=True)
+    assert m31b_check["status"] == "PASS" and m31b_check["all_checks_passed"] is True
+    assert m31b_check["verified_report_count"] == len(M31B_AUTHORIZED_REPORT_PATHS)
+    assert m31b_check["cross_report_consistency_status"] == "PASS"
+    assert m31b_check["protected_evidence_status"] == "PASS"
+    assert m31b_check["final_scientific_status"] in {
+        "M31B_MULTIPLE_COMPETITIVE_ARCHITECTURES_IDENTIFIED",
+        "M31B_REGISTRY_IMPROVEMENT_IDENTIFIED",
+        "M31B_PORTABILITY_CANDIDATE_IDENTIFIED",
+        "M31B_EXPERIMENTAL_SUBMISSION_REVIEW_RECOMMENDED",
+        "M31B_NO_COMPETITIVE_ARCHITECTURE_IDENTIFIED",
+    }
     baseline = MIGRATION_STARTING_CHECKPOINT
     diff = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--name-only", baseline, "--", "."],
@@ -363,6 +382,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "configs/m31a_competitive_architecture_audit.json",
         "scripts/run_m31a_audit.py",
         "reports/m31b_proposed_protocol.json",
+        "configs/m31b_independent_study_ensembles.json",
+        "scripts/run_m31b_campaign.py",
         K06_AUTHORIZED_NOTEBOOK_PATH,
     }
     allowed_prefixes = (
@@ -378,6 +399,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "src/novartis_pfs/m30/", "tests/test_m30_", "reports/m30_", "reports/M30_",
         "src/novartis_pfs/m30_1/", "tests/test_m30_1_", "reports/m30_1_", "reports/M30_1_",
         "src/novartis_pfs/m31a/", "tests/test_m31a_", "reports/m31a_", "reports/M31A_",
+        "src/novartis_pfs/m31b/", "tests/test_m31b_", "reports/m31b_", "reports/M31B_",
     )
     unauthorized = []
     for rel in changed:
@@ -405,6 +427,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M30_1_AUTHORIZED_NEW_PREFIXES)
             or rel in M31A_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M31A_AUTHORIZED_NEW_PREFIXES)
+            or rel in M31B_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M31B_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
@@ -442,6 +466,17 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert payload["summary"]["m31a_verified_report_count"] == len(M31A_AUTHORIZED_REPORT_PATHS)
     assert payload["summary"]["m31a_internal_consistency_status"] == "PASS"
     assert payload["summary"]["m31a_protected_evidence_status"] == "PASS"
+    assert payload["summary"]["m31b_deliverables_status"] == "PASS"
+    assert payload["summary"]["m31b_verified_report_count"] == len(M31B_AUTHORIZED_REPORT_PATHS)
+    assert payload["summary"]["m31b_cross_report_consistency_status"] == "PASS"
+    assert payload["summary"]["m31b_protected_evidence_status"] == "PASS"
+    assert payload["summary"]["m31b_final_scientific_status"] in {
+        "M31B_MULTIPLE_COMPETITIVE_ARCHITECTURES_IDENTIFIED",
+        "M31B_REGISTRY_IMPROVEMENT_IDENTIFIED",
+        "M31B_PORTABILITY_CANDIDATE_IDENTIFIED",
+        "M31B_EXPERIMENTAL_SUBMISSION_REVIEW_RECOMMENDED",
+        "M31B_NO_COMPETITIVE_ARCHITECTURE_IDENTIFIED",
+    }
 
 
 def test_m27ar_artifact_registration_rejects_unknown_mutated_and_symlinked_paths(tmp_path: Path) -> None:

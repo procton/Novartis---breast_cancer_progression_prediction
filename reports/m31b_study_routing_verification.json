@@ -1,0 +1,143 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "checks": {
+    "input_arrays_not_mutated": true,
+    "invalid_routing_fail_closed": true,
+    "no_real_patient_routing_score_computed": true,
+    "routing_does_not_modify_other_patient_predictions": true,
+    "synthetic_fixtures_pass": true
+  },
+  "contract": {
+    "fail_closed": "missing/invalid/unknown/boolean/NaN -> fail closed for whole request",
+    "feature_exclusion": "STUDYPE absent from every model/preprocessor/normalizer/feature matrix",
+    "registry_study_type": "STUDYPE=2 -> registry-rich branch",
+    "scope": "no production routing implemented and no hidden-test inference",
+    "trial_study_type": "STUDYPE=1 -> trial-portable branch"
+  },
+  "fixtures": [
+    {
+      "expected_predictions": [
+        0.11,
+        0.82,
+        0.33,
+        0.64
+      ],
+      "fixture": "mixed_int_registry_trial",
+      "passed": true,
+      "routed_predictions": [
+        0.11,
+        0.82,
+        0.33,
+        0.64
+      ],
+      "study_types": [
+        2,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "expected_predictions": [
+        0.91,
+        0.22,
+        0.73,
+        0.44
+      ],
+      "fixture": "mixed_string_trial_registry",
+      "passed": true,
+      "routed_predictions": [
+        0.91,
+        0.22,
+        0.73,
+        0.44
+      ],
+      "study_types": [
+        "1",
+        "2",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "expected_predictions": [
+        0.11,
+        0.22,
+        0.33,
+        0.44
+      ],
+      "fixture": "all_registry",
+      "passed": true,
+      "routed_predictions": [
+        0.11,
+        0.22,
+        0.33,
+        0.44
+      ],
+      "study_types": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "expected_predictions": [
+        0.91,
+        0.82,
+        0.73,
+        0.64
+      ],
+      "fixture": "all_trial",
+      "passed": true,
+      "routed_predictions": [
+        0.91,
+        0.82,
+        0.73,
+        0.64
+      ],
+      "study_types": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "invalid_cases": [
+    {
+      "case": "missing_none",
+      "error": "Missing STUDYTPE value",
+      "rejected": true
+    },
+    {
+      "case": "unknown_3",
+      "error": "Unknown STUDYTPE value: 3",
+      "rejected": true
+    },
+    {
+      "case": "empty_string",
+      "error": "Unknown/missing STUDYTPE value: ''",
+      "rejected": true
+    },
+    {
+      "case": "boolean",
+      "error": "Boolean STUDYTPE value rejected",
+      "rejected": true
+    },
+    {
+      "case": "nan",
+      "error": "Invalid STUDYTPE value: nan",
+      "rejected": true
+    },
+    {
+      "case": "length_mismatch",
+      "error": "Routing input lengths differ",
+      "rejected": true
+    }
+  ],
+  "schema_version": "m31b-study-routing-verification-v1",
+  "scope_statement": "Synthetic routing verification only. R1/R2/T1/T2 are evaluated independently on all 15 real registry folds; genuine local STUDYTPE=2 would always select R and cannot measure routing benefit. No routed score is computed on real patients or reported.",
+  "status": "PASS"
+}

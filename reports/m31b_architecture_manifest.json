@@ -1,0 +1,1068 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "architecture_b": {
+    "R_and_T_evaluated_independently_on_all_15_registry_folds": true,
+    "STUDYTPE_never_a_model_predictor": true,
+    "both_trained_only_on_registry_labels": true,
+    "name": "study-specialized R/T branches with synthetic-verified fail-closed dispatch",
+    "registry_branch": [
+      "R1_REGISTRY_RICH_NEUTRAL",
+      "R2_REGISTRY_RICH_TREATMENT",
+      "R1_REGISTRY_RICH_STEP"
+    ],
+    "registry_rich_families": [
+      "R_A compact AFT/Cox+burden",
+      "R_B extended Ridge/pairwise",
+      "R_C ET martingale",
+      "R_D HistGB/SVR RMST365/730/1095"
+    ],
+    "routing_tested_only_with_synthetic_fixtures": true,
+    "trial_portable_branch": [
+      "T1_TRIAL_PORTABLE_NEUTRAL",
+      "T2_TRIAL_PORTABLE_TREATMENT",
+      "T1_TRIAL_PORTABLE_STEP"
+    ],
+    "trial_portable_families": [
+      "T_A compact AFT/Cox+burden",
+      "T_B portable Ridge/pairwise",
+      "T_C HistGB/SVR RMST365/730/1095"
+    ]
+  },
+  "architecture_c": {
+    "C1": "C-A neutral AFT + treatment-aware AFT + neutral Cox+tox; C-B extended Ridge + projected pairwise P3 neutral; C-C ET extended martingale; C-D RMST6; equal 0.25 family weights and equal member weights",
+    "C2": "identical component states, features, targets and weights as C1; only step ECDF normalization differs",
+    "independent_projection_C1_pairwise_p3_neutral": true,
+    "name": "unified independent multi-family challenger with continuous vs matched step normalization",
+    "no_K05_or_K06_fitted_component_or_family_weight_copied": true
+  },
+  "bootstrap_contract": {
+    "chunk_size": 100,
+    "common_weights": true,
+    "fixed_oof": true,
+    "replicates": 2000,
+    "seed": 3201
+  },
+  "budget": {
+    "hard_rss_gib": 10.0,
+    "max_cpu_threads": 4,
+    "target_rss_gib": 2.0,
+    "wall_seconds": 7200
+  },
+  "candidate_aggregation_rule": "fixed predeclared normalized-risk arithmetic mean; family weights equal and member weights equal within family; no outcome-derived tuning",
+  "candidate_aggregation_weights": {
+    "C1_INDEPENDENT_CONTINUOUS": {
+      "C1_PAIRWISE_P3_NEUTRAL": 0.125,
+      "R1_AFT": 0.08333333333333333,
+      "R1_COX": 0.08333333333333333,
+      "R1_ET_EXT": 0.25,
+      "R1_RIDGE_EXT": 0.125,
+      "R1_RMST_HIST_H1": 0.041666666666666664,
+      "R1_RMST_HIST_H2": 0.041666666666666664,
+      "R1_RMST_HIST_H3": 0.041666666666666664,
+      "R1_RMST_SVR_H1": 0.041666666666666664,
+      "R1_RMST_SVR_H2": 0.041666666666666664,
+      "R1_RMST_SVR_H3": 0.041666666666666664,
+      "R2_AFT": 0.08333333333333333
+    },
+    "C2_INDEPENDENT_STEP": {
+      "C1_PAIRWISE_P3_NEUTRAL": 0.125,
+      "R1_AFT": 0.08333333333333333,
+      "R1_COX": 0.08333333333333333,
+      "R1_ET_EXT": 0.25,
+      "R1_RIDGE_EXT": 0.125,
+      "R1_RMST_HIST_H1": 0.041666666666666664,
+      "R1_RMST_HIST_H2": 0.041666666666666664,
+      "R1_RMST_HIST_H3": 0.041666666666666664,
+      "R1_RMST_SVR_H1": 0.041666666666666664,
+      "R1_RMST_SVR_H2": 0.041666666666666664,
+      "R1_RMST_SVR_H3": 0.041666666666666664,
+      "R2_AFT": 0.08333333333333333
+    },
+    "R1_REGISTRY_RICH_NEUTRAL": {
+      "R1_AFT": 0.125,
+      "R1_COX": 0.125,
+      "R1_ET_EXT": 0.25,
+      "R1_PAIRWISE_EXT": 0.125,
+      "R1_RIDGE_EXT": 0.125,
+      "R1_RMST_HIST_H1": 0.041666666666666664,
+      "R1_RMST_HIST_H2": 0.041666666666666664,
+      "R1_RMST_HIST_H3": 0.041666666666666664,
+      "R1_RMST_SVR_H1": 0.041666666666666664,
+      "R1_RMST_SVR_H2": 0.041666666666666664,
+      "R1_RMST_SVR_H3": 0.041666666666666664
+    },
+    "R1_REGISTRY_RICH_STEP": {
+      "R1_AFT": 0.125,
+      "R1_COX": 0.125,
+      "R1_ET_EXT": 0.25,
+      "R1_PAIRWISE_EXT": 0.125,
+      "R1_RIDGE_EXT": 0.125,
+      "R1_RMST_HIST_H1": 0.041666666666666664,
+      "R1_RMST_HIST_H2": 0.041666666666666664,
+      "R1_RMST_HIST_H3": 0.041666666666666664,
+      "R1_RMST_SVR_H1": 0.041666666666666664,
+      "R1_RMST_SVR_H2": 0.041666666666666664,
+      "R1_RMST_SVR_H3": 0.041666666666666664
+    },
+    "R2_REGISTRY_RICH_TREATMENT": {
+      "R2_AFT": 0.125,
+      "R2_COX": 0.125,
+      "R2_ET_EXT": 0.25,
+      "R2_PAIRWISE_EXT": 0.125,
+      "R2_RIDGE_EXT": 0.125,
+      "R2_RMST_HIST_H1": 0.041666666666666664,
+      "R2_RMST_HIST_H2": 0.041666666666666664,
+      "R2_RMST_HIST_H3": 0.041666666666666664,
+      "R2_RMST_SVR_H1": 0.041666666666666664,
+      "R2_RMST_SVR_H2": 0.041666666666666664,
+      "R2_RMST_SVR_H3": 0.041666666666666664
+    },
+    "T1_TRIAL_PORTABLE_NEUTRAL": {
+      "T1_AFT": 0.16666666666666666,
+      "T1_COX": 0.16666666666666666,
+      "T1_PAIRWISE_PORTABLE": 0.16666666666666666,
+      "T1_RIDGE_PORTABLE": 0.16666666666666666,
+      "T1_RMST_HIST_H1": 0.05555555555555555,
+      "T1_RMST_HIST_H2": 0.05555555555555555,
+      "T1_RMST_HIST_H3": 0.05555555555555555,
+      "T1_RMST_SVR_H1": 0.05555555555555555,
+      "T1_RMST_SVR_H2": 0.05555555555555555,
+      "T1_RMST_SVR_H3": 0.05555555555555555
+    },
+    "T1_TRIAL_PORTABLE_STEP": {
+      "T1_AFT": 0.16666666666666666,
+      "T1_COX": 0.16666666666666666,
+      "T1_PAIRWISE_PORTABLE": 0.16666666666666666,
+      "T1_RIDGE_PORTABLE": 0.16666666666666666,
+      "T1_RMST_HIST_H1": 0.05555555555555555,
+      "T1_RMST_HIST_H2": 0.05555555555555555,
+      "T1_RMST_HIST_H3": 0.05555555555555555,
+      "T1_RMST_SVR_H1": 0.05555555555555555,
+      "T1_RMST_SVR_H2": 0.05555555555555555,
+      "T1_RMST_SVR_H3": 0.05555555555555555
+    },
+    "T2_TRIAL_PORTABLE_TREATMENT": {
+      "T2_AFT": 0.16666666666666666,
+      "T2_COX": 0.16666666666666666,
+      "T2_PAIRWISE_PORTABLE": 0.16666666666666666,
+      "T2_RIDGE_PORTABLE": 0.16666666666666666,
+      "T2_RMST_HIST_H1": 0.05555555555555555,
+      "T2_RMST_HIST_H2": 0.05555555555555555,
+      "T2_RMST_HIST_H3": 0.05555555555555555,
+      "T2_RMST_SVR_H1": 0.05555555555555555,
+      "T2_RMST_SVR_H2": 0.05555555555555555,
+      "T2_RMST_SVR_H3": 0.05555555555555555
+    }
+  },
+  "candidate_rows": [
+    "R1_REGISTRY_RICH_NEUTRAL",
+    "R2_REGISTRY_RICH_TREATMENT",
+    "T1_TRIAL_PORTABLE_NEUTRAL",
+    "T2_TRIAL_PORTABLE_TREATMENT",
+    "C1_INDEPENDENT_CONTINUOUS",
+    "C2_INDEPENDENT_STEP",
+    "R1_REGISTRY_RICH_STEP",
+    "T1_TRIAL_PORTABLE_STEP"
+  ],
+  "component_count": 43,
+  "component_count_by_environment": {
+    "main_venv_xgboost_numpy": 17,
+    "worker_sklearn_m8a": 26
+  },
+  "component_count_by_kind": {
+    "extra_trees_martingale": 2,
+    "histgb_rmst": 12,
+    "projected_pairwise": 5,
+    "ridge_cox": 4,
+    "svr_rmst": 12,
+    "xgboost_aft": 4,
+    "xgboost_cox": 4
+  },
+  "components": [
+    {
+      "component_id": "R1_AFT",
+      "family": "R_A",
+      "model_kind": "xgboost_aft",
+      "params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 5.0,
+        "nthread": 1,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "representation": "COMPACT_NEUTRAL",
+      "worker": false
+    },
+    {
+      "component_id": "R1_COX",
+      "family": "R_A",
+      "model_kind": "xgboost_cox",
+      "params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 1,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "representation": "COMPACT_NEUTRAL_TOX",
+      "worker": false
+    },
+    {
+      "component_id": "R1_RIDGE_EXT",
+      "family": "R_B",
+      "model_kind": "ridge_cox",
+      "params": {
+        "penalizer": 1.0
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": false
+    },
+    {
+      "component_id": "R1_PAIRWISE_EXT",
+      "family": "R_B",
+      "model_kind": "projected_pairwise",
+      "params": {
+        "categorical_mode": "neutral",
+        "l2": 1.0,
+        "max_iter": 400
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": false
+    },
+    {
+      "component_id": "R1_ET_EXT",
+      "family": "R_C",
+      "model_kind": "extra_trees_martingale",
+      "params": {
+        "max_features": 0.3,
+        "min_samples_leaf": 20,
+        "n_estimators": 500,
+        "n_jobs": 1,
+        "random_state": 73
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "R1_RMST_HIST_H1",
+      "family": "R_D",
+      "horizon_index": 0,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 19,
+        "random_state_base": 19
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "R1_RMST_HIST_H2",
+      "family": "R_D",
+      "horizon_index": 1,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 20,
+        "random_state_base": 19
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "R1_RMST_HIST_H3",
+      "family": "R_D",
+      "horizon_index": 2,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 21,
+        "random_state_base": 19
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "R1_RMST_SVR_H1",
+      "family": "R_D",
+      "horizon_index": 0,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "R1_RMST_SVR_H2",
+      "family": "R_D",
+      "horizon_index": 1,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "R1_RMST_SVR_H3",
+      "family": "R_D",
+      "horizon_index": 2,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "EXTENDED_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "R2_AFT",
+      "family": "R_A",
+      "model_kind": "xgboost_aft",
+      "params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 5.0,
+        "nthread": 1,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "representation": "COMPACT_TREATMENT",
+      "worker": false
+    },
+    {
+      "component_id": "R2_COX",
+      "family": "R_A",
+      "model_kind": "xgboost_cox",
+      "params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 1,
+        "num_boost_round": 100,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "representation": "COMPACT_TREATMENT_TOX",
+      "worker": false
+    },
+    {
+      "component_id": "R2_RIDGE_EXT",
+      "family": "R_B",
+      "model_kind": "ridge_cox",
+      "params": {
+        "penalizer": 1.0
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": false
+    },
+    {
+      "component_id": "R2_PAIRWISE_EXT",
+      "family": "R_B",
+      "model_kind": "projected_pairwise",
+      "params": {
+        "categorical_mode": "treatment",
+        "l2": 1.0,
+        "max_iter": 400
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": false
+    },
+    {
+      "component_id": "R2_ET_EXT",
+      "family": "R_C",
+      "model_kind": "extra_trees_martingale",
+      "params": {
+        "max_features": 0.3,
+        "min_samples_leaf": 20,
+        "n_estimators": 500,
+        "n_jobs": 1,
+        "random_state": 73
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "R2_RMST_HIST_H1",
+      "family": "R_D",
+      "horizon_index": 0,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 19,
+        "random_state_base": 19
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "R2_RMST_HIST_H2",
+      "family": "R_D",
+      "horizon_index": 1,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 20,
+        "random_state_base": 19
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "R2_RMST_HIST_H3",
+      "family": "R_D",
+      "horizon_index": 2,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 21,
+        "random_state_base": 19
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "R2_RMST_SVR_H1",
+      "family": "R_D",
+      "horizon_index": 0,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "R2_RMST_SVR_H2",
+      "family": "R_D",
+      "horizon_index": 1,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "R2_RMST_SVR_H3",
+      "family": "R_D",
+      "horizon_index": 2,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "EXTENDED_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "T1_AFT",
+      "family": "T_A",
+      "model_kind": "xgboost_aft",
+      "params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.03,
+        "max_depth": 2,
+        "min_child_weight": 8.0,
+        "nthread": 1,
+        "num_boost_round": 120,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "representation": "COMPACT_NEUTRAL",
+      "worker": false
+    },
+    {
+      "component_id": "T1_COX",
+      "family": "T_A",
+      "model_kind": "xgboost_cox",
+      "params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.03,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 1,
+        "num_boost_round": 120,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "representation": "COMPACT_NEUTRAL_TOX",
+      "worker": false
+    },
+    {
+      "component_id": "T1_RIDGE_PORTABLE",
+      "family": "T_B",
+      "model_kind": "ridge_cox",
+      "params": {
+        "penalizer": 0.3
+      },
+      "representation": "PORTABLE_NEUTRAL",
+      "worker": false
+    },
+    {
+      "component_id": "T1_PAIRWISE_PORTABLE",
+      "family": "T_B",
+      "model_kind": "projected_pairwise",
+      "params": {
+        "categorical_mode": "neutral",
+        "l2": 1.5,
+        "max_iter": 400
+      },
+      "representation": "PORTABLE_NEUTRAL",
+      "worker": false
+    },
+    {
+      "component_id": "T1_RMST_HIST_H1",
+      "family": "T_C",
+      "horizon_index": 0,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 19,
+        "random_state_base": 19
+      },
+      "representation": "PORTABLE_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "T1_RMST_HIST_H2",
+      "family": "T_C",
+      "horizon_index": 1,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 20,
+        "random_state_base": 19
+      },
+      "representation": "PORTABLE_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "T1_RMST_HIST_H3",
+      "family": "T_C",
+      "horizon_index": 2,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 21,
+        "random_state_base": 19
+      },
+      "representation": "PORTABLE_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "T1_RMST_SVR_H1",
+      "family": "T_C",
+      "horizon_index": 0,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "PORTABLE_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "T1_RMST_SVR_H2",
+      "family": "T_C",
+      "horizon_index": 1,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "PORTABLE_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "T1_RMST_SVR_H3",
+      "family": "T_C",
+      "horizon_index": 2,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "PORTABLE_NEUTRAL",
+      "worker": true
+    },
+    {
+      "component_id": "T2_AFT",
+      "family": "T_A",
+      "model_kind": "xgboost_aft",
+      "params": {
+        "aft_loss_distribution": "normal",
+        "aft_loss_distribution_scale": 1.0,
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.03,
+        "max_depth": 2,
+        "min_child_weight": 8.0,
+        "nthread": 1,
+        "num_boost_round": 120,
+        "reg_alpha": 0.0,
+        "reg_lambda": 5.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "representation": "COMPACT_TREATMENT",
+      "worker": false
+    },
+    {
+      "component_id": "T2_COX",
+      "family": "T_A",
+      "model_kind": "xgboost_cox",
+      "params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.03,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 1,
+        "num_boost_round": 120,
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "representation": "COMPACT_TREATMENT_TOX",
+      "worker": false
+    },
+    {
+      "component_id": "T2_RIDGE_PORTABLE",
+      "family": "T_B",
+      "model_kind": "ridge_cox",
+      "params": {
+        "penalizer": 0.3
+      },
+      "representation": "PORTABLE_TREATMENT",
+      "worker": false
+    },
+    {
+      "component_id": "T2_PAIRWISE_PORTABLE",
+      "family": "T_B",
+      "model_kind": "projected_pairwise",
+      "params": {
+        "categorical_mode": "treatment",
+        "l2": 1.5,
+        "max_iter": 400
+      },
+      "representation": "PORTABLE_TREATMENT",
+      "worker": false
+    },
+    {
+      "component_id": "T2_RMST_HIST_H1",
+      "family": "T_C",
+      "horizon_index": 0,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 19,
+        "random_state_base": 19
+      },
+      "representation": "PORTABLE_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "T2_RMST_HIST_H2",
+      "family": "T_C",
+      "horizon_index": 1,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 20,
+        "random_state_base": 19
+      },
+      "representation": "PORTABLE_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "T2_RMST_HIST_H3",
+      "family": "T_C",
+      "horizon_index": 2,
+      "model_kind": "histgb_rmst",
+      "params": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": 21,
+        "random_state_base": 19
+      },
+      "representation": "PORTABLE_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "T2_RMST_SVR_H1",
+      "family": "T_C",
+      "horizon_index": 0,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "PORTABLE_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "T2_RMST_SVR_H2",
+      "family": "T_C",
+      "horizon_index": 1,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "PORTABLE_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "T2_RMST_SVR_H3",
+      "family": "T_C",
+      "horizon_index": 2,
+      "model_kind": "svr_rmst",
+      "params": {
+        "C": 0.35,
+        "epsilon": 0.12
+      },
+      "representation": "PORTABLE_TREATMENT",
+      "worker": true
+    },
+    {
+      "component_id": "C1_PAIRWISE_P3_NEUTRAL",
+      "family": "C_B",
+      "model_kind": "projected_pairwise",
+      "params": {
+        "categorical_mode": "neutral",
+        "l2": 1.0,
+        "max_iter": 400
+      },
+      "representation": "TRANSFER_NEUTRAL",
+      "worker": false
+    }
+  ],
+  "config_file_sha256": "342f20f46b003e0cc40b97f2b0a22cc2ae4e78fc1a0212c800dd232deb4f3187",
+  "config_path": "configs/m31b_independent_study_ensembles.json",
+  "controller_never_uses_studytype_as_predictor": true,
+  "date": "2026-12-30",
+  "experiment_fingerprint": "6f2c8d56c31496291922b9b35d1a79c75689be05a066c9470e3d895d4f6fcab9",
+  "families": {
+    "C_B": [
+      "C1_PAIRWISE_P3_NEUTRAL"
+    ],
+    "R_A": [
+      "R1_AFT",
+      "R1_COX",
+      "R2_AFT",
+      "R2_COX"
+    ],
+    "R_B": [
+      "R1_PAIRWISE_EXT",
+      "R1_RIDGE_EXT",
+      "R2_PAIRWISE_EXT",
+      "R2_RIDGE_EXT"
+    ],
+    "R_C": [
+      "R1_ET_EXT",
+      "R2_ET_EXT"
+    ],
+    "R_D": [
+      "R1_RMST_HIST_H1",
+      "R1_RMST_HIST_H2",
+      "R1_RMST_HIST_H3",
+      "R1_RMST_SVR_H1",
+      "R1_RMST_SVR_H2",
+      "R1_RMST_SVR_H3",
+      "R2_RMST_HIST_H1",
+      "R2_RMST_HIST_H2",
+      "R2_RMST_HIST_H3",
+      "R2_RMST_SVR_H1",
+      "R2_RMST_SVR_H2",
+      "R2_RMST_SVR_H3"
+    ],
+    "T_A": [
+      "T1_AFT",
+      "T1_COX",
+      "T2_AFT",
+      "T2_COX"
+    ],
+    "T_B": [
+      "T1_PAIRWISE_PORTABLE",
+      "T1_RIDGE_PORTABLE",
+      "T2_PAIRWISE_PORTABLE",
+      "T2_RIDGE_PORTABLE"
+    ],
+    "T_C": [
+      "T1_RMST_HIST_H1",
+      "T1_RMST_HIST_H2",
+      "T1_RMST_HIST_H3",
+      "T1_RMST_SVR_H1",
+      "T1_RMST_SVR_H2",
+      "T1_RMST_SVR_H3",
+      "T2_RMST_HIST_H1",
+      "T2_RMST_HIST_H2",
+      "T2_RMST_HIST_H3",
+      "T2_RMST_SVR_H1",
+      "T2_RMST_SVR_H2",
+      "T2_RMST_SVR_H3"
+    ]
+  },
+  "forbidden_or_excluded_predictors": [
+    "USUBJID",
+    "STUDYTYPE",
+    "PROGRESS",
+    "PROGRESSDAY",
+    "qrsinterv",
+    "printerv"
+  ],
+  "implementation": {
+    "combined_sha256": "289cdf1b0ce1e0b13eac787f25c607c922be1704ca542b84f7520a3c8667371b",
+    "files": {
+      "components.py": "246c76fddb51bc95d1eee366c97df8cb269b82eb0c217d66ff126f46aabac8ef",
+      "config.py": "c8cd8c9ff0cff0fb5dc317c48512db528c9dbc06e0decd796ce056bcbbb0f9e9",
+      "evaluation.py": "ffb331fad31269507d3ee46813e04c2da4dcb8c7ebad4c55e5e56e1cbfd21c4e",
+      "features.py": "5df75fc6eb435c4c8e4f0abe5528cb92578149a26029b9a3ad79a6dcd6c36e27",
+      "normalization.py": "82b175546f1e8a13e41a8a50262d99d85c8c4e1af118cd2989c761dcaa88cb8b",
+      "references.py": "7e6c986ae03ae0c484899130f8435c75a84b94755737f9d83ea9c12cc82e54ab",
+      "reports.py": "fa73cb6103beb80c52636f468cd7e58720b9400ad452a63e0907fea8565ddb41",
+      "routing.py": "7e22dbb2a65e151b96823fc96ea169c6554b163940866b8adbc538d82fd1ccf6",
+      "runner.py": "747aca7805d3d8251cee66634a76374807719a272223a4c620a3bd0b240c1cff",
+      "store.py": "2a6413b1ada411e0a5fbb28cb3b7617c3882fa11a01e6732a66ef6103d971ccd",
+      "verification.py": "7ed024bc7e7e8415eed9db8581477ddf08206a4d9aad7f55cad9d7d0d7e48610",
+      "worker.py": "243442c56821ce81cbcf210917435ae0335a629c96e53eb5e9a34356fbc81974",
+      "worker_client.py": "cf8b2698146a83d70456f148ac9c032e9d3014358a1bea0362b5f7b56a353ee3"
+    },
+    "implementation_version": "m31b-independent-study-ensembles-v1"
+  },
+  "milestone": "M31B",
+  "milestone_scope": {
+    "development_only_974_patients_15_outer_folds_3_inner_folds": true,
+    "no_confirmation_or_hidden_test_access": true,
+    "no_full_1146_refit": true,
+    "no_notebook_k07_or_kaggle_execution_or_submission": true,
+    "no_production_routing_or_generalization_claim": true,
+    "registry_outcome_evidence_only_no_trial_score": true
+  },
+  "normalization_modes": {
+    "C1_INDEPENDENT_CONTINUOUS": "continuous",
+    "C2_INDEPENDENT_STEP": "step",
+    "R1_REGISTRY_RICH_NEUTRAL": "continuous",
+    "R1_REGISTRY_RICH_STEP": "step",
+    "R2_REGISTRY_RICH_TREATMENT": "continuous",
+    "T1_TRIAL_PORTABLE_NEUTRAL": "continuous",
+    "T1_TRIAL_PORTABLE_STEP": "step",
+    "T2_TRIAL_PORTABLE_TREATMENT": "continuous"
+  },
+  "panel_rows": [
+    {
+      "candidate_id": "REF_K05_P3",
+      "role": "secondary_reference",
+      "row": 1
+    },
+    {
+      "candidate_id": "REF_K06",
+      "role": "primary_reference",
+      "row": 2
+    },
+    {
+      "candidate_id": "R1_REGISTRY_RICH_NEUTRAL",
+      "role": "registry_rich_neutral_candidate",
+      "row": 3
+    },
+    {
+      "candidate_id": "R2_REGISTRY_RICH_TREATMENT",
+      "role": "registry_rich_treatment_aware_candidate",
+      "row": 4
+    },
+    {
+      "candidate_id": "T1_TRIAL_PORTABLE_NEUTRAL",
+      "role": "trial_portable_neutral_candidate",
+      "row": 5
+    },
+    {
+      "candidate_id": "T2_TRIAL_PORTABLE_TREATMENT",
+      "role": "trial_portable_treatment_aware_candidate",
+      "row": 6
+    },
+    {
+      "candidate_id": "C1_INDEPENDENT_CONTINUOUS",
+      "role": "independent_challenger_continuous",
+      "row": 7
+    },
+    {
+      "candidate_id": "C2_INDEPENDENT_STEP",
+      "role": "normalization_control_step",
+      "row": 8
+    },
+    {
+      "candidate_id": "R1_REGISTRY_RICH_STEP",
+      "role": "normalization_control_step",
+      "row": 9
+    },
+    {
+      "candidate_id": "T1_TRIAL_PORTABLE_STEP",
+      "role": "normalization_control_step",
+      "row": 10
+    }
+  ],
+  "recommendation_rules": {
+    "A_best_registry_candidate": "If Route A qualifiers nonempty: sort by (clean_delta_vs_REF_K06 descending, mean_transfer_proxy_delta_vs_REF_K06 descending, worst_frozen_delta_vs_REF_K06 descending, candidate_id ascending); choose first. Else NO_CANDIDATE_QUALIFIES_ROUTE_A.",
+    "B_most_plausible_portable_candidate": "If Route B qualifiers nonempty: sort by (mean_transfer_proxy_delta_vs_REF_K06 descending, clean_delta_vs_REF_K06 descending, worst_frozen_delta_vs_REF_K06 descending, candidate_id ascending); choose first. Else NO_CANDIDATE_QUALIFIES_ROUTE_B.",
+    "C_strongest_independent_challenger": "If C1_INDEPENDENT_CONTINUOUS qualifies Route A/B/C: recommend C1; else NO_INDEPENDENT_CHALLENGER_QUALIFIES.",
+    "D_future_study_specialized_release_review": "RECOMMEND_REVIEW if any of R1/R2/T1/T2 qualifies Route A or Route B; else NO.",
+    "E_future_unified_independent_release_review": "RECOMMEND_REVIEW if C1 qualifies Route A, B or C; else NO."
+  },
+  "reference_rows": [
+    "REF_K05_P3",
+    "REF_K06"
+  ],
+  "routes": {
+    "route_a": {
+      "clean_delta_vs_ref_min": 0.002,
+      "mean_schedule_delta_min": -0.002,
+      "mean_transfer_proxy_delta_min": -0.001,
+      "nonnegative_folds_min": 9,
+      "positive_clean_repeat_deltas_min": 2,
+      "worst_frozen_delta_min": -0.003
+    },
+    "route_b": {
+      "clean_delta_vs_ref_min": -0.002,
+      "mean_schedule_delta_min": -0.001,
+      "mean_transfer_proxy_delta_min": 0.0025,
+      "positive_transfer_proxy_repeat_deltas_min": 2,
+      "worst_frozen_delta_min": 0.0
+    },
+    "route_c": {
+      "clean_delta_vs_ref_min": -0.0015,
+      "clean_repeat_deltas_ge_minus_0_002_count_min": 2,
+      "comparable_pair_disagreement_vs_ref_min": 0.05,
+      "mean_schedule_delta_min": -0.002,
+      "mean_transfer_proxy_delta_min": -0.0005,
+      "mean_within_fold_spearman_vs_ref_max": 0.98,
+      "worst_frozen_delta_min": -0.003
+    }
+  },
+  "schema_version": "m31b-architecture-manifest-v1",
+  "starting_checkpoint": "bc58c5ddf81552f7700eb711b0caa63cd109ba7c",
+  "status_precedence": [
+    "M31B_BLOCKED_INTEGRITY_OR_RUNTIME",
+    "M31B_PARTIAL_CAMPAIGN_RESUMABLE",
+    "M31B_MULTIPLE_COMPETITIVE_ARCHITECTURES_IDENTIFIED",
+    "M31B_REGISTRY_IMPROVEMENT_IDENTIFIED",
+    "M31B_PORTABILITY_CANDIDATE_IDENTIFIED",
+    "M31B_EXPERIMENTAL_SUBMISSION_REVIEW_RECOMMENDED",
+    "M31B_NO_COMPETITIVE_ARCHITECTURE_IDENTIFIED"
+  ],
+  "validation_contract": {
+    "development_censored": 459,
+    "development_events": 515,
+    "development_n": 974,
+    "folds_per_seed": 5,
+    "inner_folds": 3,
+    "outer_folds": 15,
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ]
+  }
+}
