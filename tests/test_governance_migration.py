@@ -108,6 +108,12 @@ from novartis_pfs.governance.m32a_artifacts import (
     M32A_AUTHORIZED_REPORT_PATHS,
     verify_m32a_deliverables,
 )
+from novartis_pfs.governance.m32b_artifacts import (
+    M32B_AUTHORIZED_EXACT,
+    M32B_AUTHORIZED_NEW_PREFIXES,
+    M32B_AUTHORIZED_REPORT_PATHS,
+    verify_m32b_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -242,6 +248,7 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
         "ADR-105": "HISTORICAL_MILESTONE",
         "ADR-106": "HISTORICAL_MILESTONE",
         "ADR-107": "HISTORICAL_MILESTONE",
+        "ADR-108": "HISTORICAL_MILESTONE",
     }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
@@ -347,6 +354,20 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert m32a_check["verified_report_count"] == len(M32A_AUTHORIZED_REPORT_PATHS)
     assert m32a_check["internal_consistency_status"] == "PASS"
     assert m32a_check["protected_evidence_status"] == "PASS"
+    m32b_check = verify_m32b_deliverables(ROOT, require_complete=True)
+    assert m32b_check["status"] == "PASS" and m32b_check["all_checks_passed"] is True
+    assert m32b_check["verified_report_count"] == len(M32B_AUTHORIZED_REPORT_PATHS)
+    assert m32b_check["internal_consistency_status"] == "PASS"
+    assert m32b_check["protected_evidence_status"] == "PASS"
+    assert m32b_check["final_status"] in {
+        "M32B_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
+        "M32B_REGISTRY_IMPROVEMENT_IDENTIFIED",
+        "M32B_PORTABILITY_CANDIDATE_IDENTIFIED",
+        "M32B_EXPERIMENTAL_SUBMISSION_REVIEW_RECOMMENDED",
+        "M32B_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
+        "M32B_PARTIAL_CAMPAIGN_RESUMABLE",
+        "M32B_BLOCKED_INTEGRITY_OR_RUNTIME",
+    }
     assert m32a_check["final_status"] in {
         "M32A_IMMEDIATELY_EXECUTABLE_OPPORTUNITY_IDENTIFIED",
         "M32A_CONDITIONAL_DEPENDENCY_OPPORTUNITY",
@@ -409,6 +430,9 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "configs/m32a_foundation_dependency_reassessment.json",
         "scripts/run_m32a_audit.py",
         "reports/m32b_proposed_protocol.json",
+        "configs/m32b_catboost_kernel_competitive.json",
+        "configs/kaggle_native_runtime_owner_observations.json",
+        "scripts/run_m32b_campaign.py",
         K06_AUTHORIZED_NOTEBOOK_PATH,
     }
     allowed_prefixes = (
@@ -426,6 +450,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "src/novartis_pfs/m31a/", "tests/test_m31a_", "reports/m31a_", "reports/M31A_",
         "src/novartis_pfs/m31b/", "tests/test_m31b_", "reports/m31b_", "reports/M31B_",
         "src/novartis_pfs/m32a/", "tests/test_m32a_", "reports/m32a_", "reports/M32A_",
+        "src/novartis_pfs/m32b/", "tests/test_m32b_", "reports/m32b_", "reports/M32B_",
     )
     unauthorized = []
     for rel in changed:
@@ -457,6 +482,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M31B_AUTHORIZED_NEW_PREFIXES)
             or rel in M32A_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M32A_AUTHORIZED_NEW_PREFIXES)
+            or rel in M32B_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M32B_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
@@ -518,6 +545,17 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "M32A_NO_MATERIAL_NEW_OPPORTUNITY",
         "M32A_PARTIAL_EXTERNAL_VERIFICATION",
         "M32A_BLOCKED",
+    }
+    assert payload["summary"]["m32b_deliverables_status"] == "PASS"
+    assert payload["summary"]["m32b_verified_report_count"] == len(M32B_AUTHORIZED_REPORT_PATHS)
+    assert payload["summary"]["m32b_internal_consistency_status"] == "PASS"
+    assert payload["summary"]["m32b_protected_evidence_status"] == "PASS"
+    assert payload["summary"]["m32b_final_scientific_status"] in {
+        "M32B_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
+        "M32B_REGISTRY_IMPROVEMENT_IDENTIFIED",
+        "M32B_PORTABILITY_CANDIDATE_IDENTIFIED",
+        "M32B_EXPERIMENTAL_SUBMISSION_REVIEW_RECOMMENDED",
+        "M32B_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
     }
 
 

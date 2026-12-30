@@ -1,0 +1,171 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "all_checks_passed": true,
+  "checks": {
+    "aft_fit_finite": true,
+    "aft_label_semantics": "lower observed/censor time, upper observed time for event and -1 for censored",
+    "aft_negative_time_corr_true_risk": 0.952550618779489,
+    "batch_composition_inference_max_abs_diff": 0.0,
+    "catboost_info_directory_absent": true,
+    "catboost_task_type": "CPU",
+    "categorical_missing_unseen_checks": true,
+    "cox_fit_finite": true,
+    "cox_risk_corr_true_risk": 0.9446820085562295,
+    "cox_signed_label_semantics": "positive observed time event, negative time censored",
+    "determinism_same_seed_max_abs_diff": 0.0,
+    "hazard_checks": {
+      "all_rows_have_patient_interval_nonnegative": true,
+      "censored_before_first_boundary_no_rows": true,
+      "censored_partial_second_interval_only_first_negative": true,
+      "event_after_last_boundary_all_event_free": true,
+      "event_in_interval_six_earlier_negative_current_positive": true,
+      "no_partial_censored_negative_label": true
+    },
+    "hazard_fit_finite_bounded_0_1": true,
+    "hazard_meta": {
+      "boundaries": [
+        0.0,
+        90.0,
+        180.0,
+        365.0,
+        540.0,
+        730.0,
+        1095.0
+      ],
+      "interval_count": 6,
+      "interval_support": [
+        {
+          "events": 47,
+          "interval": 0,
+          "n": 319,
+          "non_events": 272
+        },
+        {
+          "events": 46,
+          "interval": 1,
+          "n": 270,
+          "non_events": 224
+        },
+        {
+          "events": 99,
+          "interval": 2,
+          "n": 220,
+          "non_events": 121
+        },
+        {
+          "events": 35,
+          "interval": 3,
+          "n": 117,
+          "non_events": 82
+        },
+        {
+          "events": 28,
+          "interval": 4,
+          "n": 79,
+          "non_events": 51
+        },
+        {
+          "events": 19,
+          "interval": 5,
+          "n": 43,
+          "non_events": 24
+        }
+      ],
+      "label_semantics": "earlier intervals negative; event interval positive; partial censored interval omitted; administrative truncation at last boundary treated event-free through all intervals",
+      "n_interval_models": 6,
+      "risk_direction": "cumulative incidence by last boundary = 1 - prod(1-h_j); higher = risk",
+      "seed": 300
+    },
+    "hazard_risk_corr_true_risk": 0.8303244211536432,
+    "horizon_fit_finite_bounded_0_1": true,
+    "horizon_meta": {
+      "censoring_policy": "censored before horizon excluded for that horizon; no IPCW; events after horizon and censor after horizon known negative",
+      "horizon_count": 3,
+      "horizons": [
+        180.0,
+        365.0,
+        730.0
+      ],
+      "n_horizon_models": 3,
+      "risk_direction": "mean predicted progression probability across fixed horizons; higher = risk",
+      "seed": 300,
+      "support_records": [
+        {
+          "events_by_horizon": 93,
+          "excluded_censored_before_horizon": 3,
+          "horizon": 180.0,
+          "known_event_free": 224,
+          "n_known": 317
+        },
+        {
+          "events_by_horizon": 192,
+          "excluded_censored_before_horizon": 7,
+          "horizon": 365.0,
+          "known_event_free": 121,
+          "n_known": 313
+        },
+        {
+          "events_by_horizon": 255,
+          "excluded_censored_before_horizon": 14,
+          "horizon": 730.0,
+          "known_event_free": 51,
+          "n_known": 306
+        }
+      ]
+    },
+    "horizon_risk_corr_true_risk": 0.9320309271575314,
+    "horizon_support_and_exclusions": [
+      {
+        "excluded_censored_before": 3,
+        "horizon": 180,
+        "known": 317,
+        "negative": 224,
+        "positive": 93
+      },
+      {
+        "excluded_censored_before": 7,
+        "horizon": 365,
+        "known": 313,
+        "negative": 121,
+        "positive": 192
+      },
+      {
+        "excluded_censored_before": 14,
+        "horizon": 730,
+        "known": 306,
+        "negative": 51,
+        "positive": 255
+      }
+    ],
+    "numeric_missingness_handled": true,
+    "row_order_inference_max_abs_diff": 0.0,
+    "unseen_category_prediction_finite": true
+  },
+  "config_file_sha256": "4892a0e66713b02d64ab1923bed425a7938fa035ac36df1c483ca2f15e0815ab",
+  "date": "2026-12-30",
+  "experiment_fingerprint": "8be19d4d04a1820f18f810859826ef66e5d589f628cc9b218f061905d87f3e95",
+  "failures": [],
+  "implementation_combined_sha256": "2bc1cd6afecbdf954b2d3ffffa647d8b515bf4bbd22c0f85cc98285cb171ade4",
+  "implementation_version": "m32b-catboost-kernel-competitive-v1",
+  "milestone": "M32B",
+  "owner_runtime_distinction": "Owner diagnostic established native import compatibility only; worker environment here is existing isolated M8B CPU environment, not full numerical parity proof",
+  "schema_version": "m32b-catboost-objective-verification-v1",
+  "starting_checkpoint": "ee1ec71ba31020c820522ec761c051a6fde02cf9",
+  "status": "PASS",
+  "synthetic_only_no_real_patient_data": true,
+  "worker_environment": {
+    "catboost_distribution_version": "1.2.10",
+    "catboost_module_path": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/experiments/local/m8b/venv_cpu/lib/python3.12/site-packages/catboost/__init__.py",
+    "catboost_module_version": "1.2.10",
+    "executable": "/home/paogia/Documents/kaggle/Novartis - Breast Cancer Progression Prediction/Novartis - breast_cancer_progression_prediction/experiments/local/m8b/venv_cpu/bin/python",
+    "numpy_version": "2.5.5",
+    "pandas_version": "2.3.3",
+    "python_version": "3.12.12",
+    "scipy_version": "1.18.1",
+    "task_type": "CPU",
+    "tensorflow_imported": false,
+    "torch_imported": false,
+    "xgboost_imported": false
+  },
+  "worker_run_location": "existing isolated local M8B CPU environment; no package installation/environment modification"
+}

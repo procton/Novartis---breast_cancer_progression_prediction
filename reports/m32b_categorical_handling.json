@@ -1,0 +1,283 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "bootstrap_95_ci": [
+    -0.010331251943603102,
+    0.012385956301306136
+  ],
+  "categorical_clean_c_index": 0.6356716023766589,
+  "categorical_feature_width_range": [
+    34,
+    34
+  ],
+  "categorical_minus_numeric_clean_delta": 0.0008974259826637354,
+  "conclusion": "Native categorical handling did not establish a positive clean registry gain (bootstrap 95% CI includes zero or median delta non-positive).",
+  "config_file_sha256": "4892a0e66713b02d64ab1923bed425a7938fa035ac36df1c483ca2f15e0815ab",
+  "date": "2026-12-30",
+  "declared_nominal_columns": [
+    "age_group",
+    "menopausal_status",
+    "ethnicity",
+    "stage_initial",
+    "stage_baseline",
+    "metastatic_location_slot_1",
+    "metastatic_location_slot_2",
+    "metastatic_location_slot_3",
+    "metastatic_location_slot_4",
+    "metastatic_location_slot_5",
+    "metastatic_location_slot_6",
+    "receptor_status_slot_1",
+    "receptor_status_slot_2",
+    "receptor_status_slot_3",
+    "ecog_baseline"
+  ],
+  "experiment_fingerprint": "8be19d4d04a1820f18f810859826ef66e5d589f628cc9b218f061905d87f3e95",
+  "identical_underlying_clinical_inputs": "F2_COMPACT_NEUTRAL_TOX 34 raw fields; same fold-local numeric column median/standardization; difference only nominal categorical representation (native CatBoost categorical vs training-only one-hot numeric encoding)",
+  "implementation_combined_sha256": "2bc1cd6afecbdf954b2d3ffffa647d8b515bf4bbd22c0f85cc98285cb171ade4",
+  "implementation_version": "m32b-catboost-kernel-competitive-v1",
+  "matched_comparison": {
+    "bootstrap_clean_delta": {
+      "bootstrap_ci_95_high": 0.012385956301306136,
+      "bootstrap_ci_95_low": -0.010331251943603102,
+      "bootstrap_mean": 0.000830775541778061,
+      "bootstrap_probability_positive_not_posterior": 0.545,
+      "bootstrap_sd": 0.00572244388150255,
+      "candidate": "CB_COX_CATEGORICAL",
+      "comparator": "CB_COX_NUMERIC",
+      "comparison_type": "clean_delta",
+      "invalid_or_skipped_replicates": 0,
+      "observed": 0.0008974259826637354,
+      "pair_role": "matched_comparison",
+      "requested_replicates": 2000,
+      "valid_replicates": 2000
+    },
+    "bootstrap_transfer_mean_delta": {
+      "aggregation": "mean_over_8_scenarios",
+      "bootstrap_ci_95_high": 0.0110184866943694,
+      "bootstrap_ci_95_low": -0.01098729279536816,
+      "bootstrap_mean": -2.9459050045388457e-05,
+      "bootstrap_probability_positive_not_posterior": 0.491,
+      "bootstrap_sd": 0.005449273671421486,
+      "candidate": "CB_COX_CATEGORICAL",
+      "comparator": "CB_COX_NUMERIC",
+      "comparison_type": "transfer_proxy_mean_delta",
+      "invalid_or_skipped_replicates": 0,
+      "observed": 5.0667513936231146e-05,
+      "pair_role": "matched_comparison",
+      "requested_replicates": 2000,
+      "scenario_set": [
+        "S05c_ecg_and_qol_absent",
+        "S05d_longitudinal_absent",
+        "S05e_prior_history_absent",
+        "M12C_S_TOXICITY_ABSENT",
+        "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+        "HO06_SPARSE_FOLLOWUP_COMBINATION",
+        "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+        "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+      ],
+      "valid_replicates": 2000
+    },
+    "candidate": "CB_COX_CATEGORICAL",
+    "candidate_clean_primary": 0.6356716023766589,
+    "changed_row_instance_fraction": 0.9928131416837782,
+    "comparable_pair_instances_total_15repeated_folds": 183536,
+    "comparator": "CB_COX_NUMERIC",
+    "comparator_clean_primary": 0.6347741763939951,
+    "disagreement_pair_concordance_candidate": 0.5017425007328274,
+    "disagreement_pair_concordance_reference": 0.49835520958863955,
+    "event_censor_concordance": {
+      "candidate": 0.6652541564068793,
+      "delta": 0.001608162018744393,
+      "reference": 0.6636459943881349
+    },
+    "event_event_concordance": {
+      "candidate": 0.596009294293913,
+      "delta": -0.0008189644226618249,
+      "reference": 0.5968282587165749
+    },
+    "fold_deltas": {
+      "2027:0": -0.013779680809653638,
+      "2027:1": -0.019835178153025712,
+      "2027:2": 0.021134916039374563,
+      "2027:3": 0.023183796451288985,
+      "2027:4": -0.009070294784580546,
+      "2028:0": -0.0029386745031320105,
+      "2028:1": -0.0010440089945390474,
+      "2028:2": -0.02507965035536308,
+      "2028:3": 0.0029316791298436007,
+      "2028:4": 0.04167019564665031,
+      "2029:0": -0.009197910982929214,
+      "2029:1": -0.018890675241157617,
+      "2029:2": -0.007525562372188155,
+      "2029:3": 0.0004232983406705637,
+      "2029:4": 0.03147914032869792
+    },
+    "fold_losses": 9,
+    "fold_ties": 0,
+    "fold_wins": 6,
+    "high_risk_quartile_jaccard_mean_15folds": 0.5984687167389837,
+    "matched_id": "catboost_categorical_vs_numeric_control",
+    "matched_role": "catboost_categorical_vs_numeric_control",
+    "max_abs_prediction_difference_clean": 0.7263427109974425,
+    "max_fold_delta": 0.04167019564665031,
+    "mean_abs_prediction_difference_clean": 0.11808770353791095,
+    "min_fold_delta": -0.02507965035536308,
+    "net_equivalent_pair_improvement": 104.0,
+    "nonnegative_fold_count": 6,
+    "observed_primary_delta": 0.0008974259826637354,
+    "pair_count_note": "Sum over 15 repeated outer folds; descriptive repeated-fold pair instances, not independent patient evidence.",
+    "performance_by_followup_time_interval": {
+      "(1095,1460]": {
+        "candidate": 0.5176032412785653,
+        "delta": -0.014833902551857792,
+        "reference": 0.5324371438304231
+      },
+      "(1460,inf]": {
+        "candidate": 0.5879441236879821,
+        "delta": 0.01701477060412826,
+        "reference": 0.5709293530838538
+      },
+      "(365,730]": {
+        "candidate": 0.6053663968217712,
+        "delta": -0.0025513617030691327,
+        "reference": 0.6079177585248403
+      },
+      "(730,1095]": {
+        "candidate": 0.6125027968181495,
+        "delta": 0.008610740787998283,
+        "reference": 0.6038920560301512
+      },
+      "(99,365]": {
+        "candidate": 0.681842794453824,
+        "delta": 0.0022165247892751427,
+        "reference": 0.6796262696645489
+      }
+    },
+    "performance_by_observed_gap": {
+      "gt_365": {
+        "candidate": 0.6642389513150763,
+        "delta": -8.843774474953658e-05,
+        "reference": 0.6643273890598258
+      },
+      "le_365": {
+        "candidate": 0.5717996546176052,
+        "delta": 0.0029527736656645986,
+        "reference": 0.5688468809519406
+      }
+    },
+    "positive_repeat_delta_count": 2,
+    "ranking_disagreement_count": 30703,
+    "ranking_disagreement_fraction_pooled_repeated_folds": 0.1672859820416703,
+    "reference": "CB_COX_NUMERIC",
+    "repeat_mean_deltas": {
+      "2027": 0.0003267117486807303,
+      "2028": 0.0031079081846919544,
+      "2029": -0.0007423419853813007
+    },
+    "tie_adjusted_lost_equivalent_pairs": 15051.5,
+    "tie_adjusted_recovered_equivalent_pairs": 15155.5,
+    "within_fold_kendall_tau_b_mean": 0.6724134752477222,
+    "within_fold_spearman_max": 0.9015562292385817,
+    "within_fold_spearman_mean": 0.8536342670935613,
+    "within_fold_spearman_min": 0.7899710915470056
+  },
+  "matched_pair": [
+    "CB_COX_CATEGORICAL",
+    "CB_COX_NUMERIC"
+  ],
+  "milestone": "M32B",
+  "missing_unseen_handling": "Fold-local training vocabulary; __MISSING__ explicit; unseen numeric one-hot all-zero; native CatBoost unseen category handling; synthetic worker verification PASS.",
+  "native_categorical_improved_clean_significantly": false,
+  "numeric_clean_c_index": 0.6347741763939951,
+  "numeric_control_feature_width_range": [
+    72,
+    74
+  ],
+  "per_fold_per_seed_variation": {
+    "first_fold_summary": {
+      "categorical_cox": {
+        "n_models": 2,
+        "per_seed_valid_clean_max_abs_diff_first_pair": 2.502305834160971,
+        "per_seed_valid_clean_std_mean": 0.43519081316272934,
+        "seeds": [
+          512,
+          539
+        ]
+      },
+      "numeric_cox": {
+        "n_models": 2,
+        "per_seed_valid_clean_max_abs_diff_first_pair": 0.22836901134729615,
+        "per_seed_valid_clean_std_mean": 0.4841017983603838,
+        "seeds": [
+          512,
+          539
+        ]
+      }
+    },
+    "fold_count": 15,
+    "seed_selection_never_used": true
+  },
+  "schema_version": "m32b-categorical-handling-v1",
+  "starting_checkpoint": "ee1ec71ba31020c820522ec761c051a6fde02cf9",
+  "train_category_cardinality_range_by_column": {
+    "age_group": [
+      5,
+      5
+    ],
+    "ecog_baseline": [
+      5,
+      5
+    ],
+    "ethnicity": [
+      4,
+      5
+    ],
+    "menopausal_status": [
+      3,
+      3
+    ],
+    "metastatic_location_slot_1": [
+      2,
+      2
+    ],
+    "metastatic_location_slot_2": [
+      2,
+      2
+    ],
+    "metastatic_location_slot_3": [
+      2,
+      2
+    ],
+    "metastatic_location_slot_4": [
+      2,
+      2
+    ],
+    "metastatic_location_slot_5": [
+      2,
+      2
+    ],
+    "metastatic_location_slot_6": [
+      2,
+      2
+    ],
+    "receptor_status_slot_1": [
+      3,
+      3
+    ],
+    "receptor_status_slot_2": [
+      3,
+      3
+    ],
+    "receptor_status_slot_3": [
+      3,
+      3
+    ],
+    "stage_baseline": [
+      6,
+      8
+    ],
+    "stage_initial": [
+      8,
+      8
+    ]
+  }
+}

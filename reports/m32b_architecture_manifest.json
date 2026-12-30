@@ -1,0 +1,807 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "aggregate_rows": {
+    "CB_SURVIVAL_TRIO": {
+      "CB_AFT": 0.3333333333333333,
+      "CB_COX_CATEGORICAL": 0.3333333333333333,
+      "CB_DISCRETE_HAZARD": 0.3333333333333333
+    },
+    "INDEPENDENT_CB_KERNEL": {
+      "CB_SURVIVAL_TRIO": 0.5,
+      "KERNEL_COMPOSITE": 0.5
+    },
+    "K06_CB_KERNEL_COMPLEMENT": {
+      "INDEPENDENT_CB_KERNEL": 0.25,
+      "REF_K06": 0.75
+    },
+    "KERNEL_COMPOSITE": {
+      "KERNEL_ADDITIVE": 0.3333333333333333,
+      "KERNEL_POLY3": 0.3333333333333333,
+      "KERNEL_RBF": 0.3333333333333333
+    }
+  },
+  "bootstrap": {
+    "chunk_size": 100,
+    "common_patient_weights": true,
+    "fixed_oof": true,
+    "replicates": 2000,
+    "seed": 3201,
+    "stratified_patient_level": true
+  },
+  "candidate_aggregation": {
+    "CB_AFT": {
+      "CB_AFT": 1.0
+    },
+    "CB_COX_CATEGORICAL": {
+      "CB_COX_CATEGORICAL": 1.0
+    },
+    "CB_COX_NUMERIC": {
+      "CB_COX_NUMERIC": 1.0
+    },
+    "CB_DISCRETE_HAZARD": {
+      "CB_DISCRETE_HAZARD": 1.0
+    },
+    "CB_HORIZON": {
+      "CB_HORIZON": 1.0
+    },
+    "CB_SURVIVAL_TRIO": {
+      "CB_AFT": 0.3333333333333333,
+      "CB_COX_CATEGORICAL": 0.3333333333333333,
+      "CB_DISCRETE_HAZARD": 0.3333333333333333
+    },
+    "CTRL_KERNEL_M16": {
+      "CTRL_KERNEL_M16": 1.0
+    },
+    "CTRL_XGB_MATCHED": {
+      "CTRL_XGB_MATCHED": 1.0
+    },
+    "INDEPENDENT_CB_KERNEL": {
+      "CB_SURVIVAL_TRIO": 0.5,
+      "KERNEL_COMPOSITE": 0.5
+    },
+    "K06_CB_KERNEL_COMPLEMENT": {
+      "INDEPENDENT_CB_KERNEL": 0.25,
+      "REF_K06": 0.75
+    },
+    "KERNEL_ADDITIVE": {
+      "KERNEL_ADDITIVE": 1.0
+    },
+    "KERNEL_COMPOSITE": {
+      "KERNEL_ADDITIVE": 0.3333333333333333,
+      "KERNEL_POLY3": 0.3333333333333333,
+      "KERNEL_RBF": 0.3333333333333333
+    },
+    "KERNEL_POLY3": {
+      "KERNEL_POLY3": 1.0
+    },
+    "KERNEL_RBF": {
+      "KERNEL_RBF": 1.0
+    },
+    "REF_K05_P3": {
+      "source": "M30_REF_K05_P3_checkpoint",
+      "type": "reference"
+    },
+    "REF_K06": {
+      "source": "M30_REF_K06_checkpoint",
+      "type": "reference"
+    }
+  },
+  "candidate_ids": [
+    "CB_COX_NUMERIC",
+    "CB_COX_CATEGORICAL",
+    "CB_AFT",
+    "CB_DISCRETE_HAZARD",
+    "CB_HORIZON",
+    "KERNEL_POLY3",
+    "KERNEL_RBF",
+    "KERNEL_ADDITIVE",
+    "CB_SURVIVAL_TRIO",
+    "KERNEL_COMPOSITE",
+    "INDEPENDENT_CB_KERNEL",
+    "K06_CB_KERNEL_COMPLEMENT"
+  ],
+  "categorical_handling_contract": {
+    "identical_clinical_inputs": "both use F2_COMPACT_NEUTRAL_TOX raw fields; numeric control uses fold-local one-hot encoding for declared categorical fields and standardized numeric fields; categorical version passes raw documented category strings for the same fields as CatBoost native categorical features with identical numeric columns and scaling",
+    "matched_pair": [
+      "CB_COX_NUMERIC",
+      "CB_COX_CATEGORICAL"
+    ],
+    "missing_category": "__MISSING__",
+    "not_all_low_cardinality": "only the 15 predeclared nominal fields in categorical_columns are native categorical; ordinal/continuous low-cardinality fields remain numeric",
+    "unseen_category": "native CatBoost unseen category handling; one-hot numeric unseen maps all-zero without validation-derived vocabulary"
+  },
+  "config_file_sha256": "4892a0e66713b02d64ab1923bed425a7938fa035ac36df1c483ca2f15e0815ab",
+  "config_path": "configs/m32b_catboost_kernel_competitive.json",
+  "control_ids": [
+    "CTRL_XGB_MATCHED",
+    "CTRL_KERNEL_M16"
+  ],
+  "date": "2026-12-30",
+  "experiment_fingerprint": "8be19d4d04a1820f18f810859826ef66e5d589f628cc9b218f061905d87f3e95",
+  "feature_representations": {
+    "F1_COMPACT_NEUTRAL": {
+      "description": "Accepted K06 treatment-neutral compact clinical and ECOG representation",
+      "expected_raw_columns": 26,
+      "source_rep": "COMPACT_NEUTRAL"
+    },
+    "F2_COMPACT_NEUTRAL_TOX": {
+      "description": "F1 plus eight documented M22 toxicity-burden features verified in M31B",
+      "expected_raw_columns": 34,
+      "source_rep": "COMPACT_NEUTRAL_TOX"
+    },
+    "F3_TRANSFER_NEUTRAL": {
+      "description": "Accepted P3-safe treatment-neutral transfer space",
+      "expected_raw_columns": 141,
+      "source_rep": "TRANSFER_NEUTRAL"
+    },
+    "F4_KERNEL_PUBLIC_SAFE": {
+      "description": "Bounded 44-column public-kernel-safe landmark/physiology representation from M30 public-safe reconstruction: neutral (treatment excluded), P3 linked PriorMED response/reason excluded, no visit/acquisition/missingness proxy, no masked identity mapping; differs from F1/F2/F3",
+      "expected_raw_columns": 44,
+      "source_rep": "PUBLIC_SAFE_NEUTRAL"
+    }
+  },
+  "horizons": [
+    180,
+    365,
+    730
+  ],
+  "implementation": {
+    "combined_sha256": "2bc1cd6afecbdf954b2d3ffffa647d8b515bf4bbd22c0f85cc98285cb171ade4",
+    "file_count": 14,
+    "files": [
+      {
+        "relative_path": "src/novartis_pfs/m32b/__init__.py",
+        "sha256": "278b18bf7b37b9c374344df65b54dfe221bc9b7aedfc943ea484b4c2d4680ec7"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/catboost_worker.py",
+        "sha256": "dcb29780296dd53f1eefd972fa80ba414f023f94a1cd32497dbca4646f22b464"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/components.py",
+        "sha256": "2f8c8052d1b231b12e3e8b7594999b1443ec0dc4db1c8b776d82ef3728d424a1"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/config.py",
+        "sha256": "9e9421811121b593e912db8f95bb0e87431aa49ddbbd652aefa991622dc9520f"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/evaluation.py",
+        "sha256": "0848a468e7157488c8c909b4af3d1a097c8afdc49580bd7ec7863c19dc787b88"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/features.py",
+        "sha256": "181dbcfbd23e0222f032d8355dded8549b223c229dda1621f80994e9965a42d0"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/kernels.py",
+        "sha256": "63e5525991f85754ee6aaca0a22396514a46843abf25f138bb512c47b877f402"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/preprocessing.py",
+        "sha256": "1024d38f734f6b79383d4b7a098a65617513f5302a9552967d35d5418a3dcaf7"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/references.py",
+        "sha256": "8386d19d43cb1855a30f18e9f2b171a0860dff39dd979dfbb148379df7468e3c"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/reports.py",
+        "sha256": "02d4e14681dc38f2522176ec65ed7a27593832276576dc8abdaf536c42ecb96b"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/runner.py",
+        "sha256": "3f11943a1128ccffa6a77a712e4c9604ad85d62652778e4283470a6ba1929cb4"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/store.py",
+        "sha256": "7bee55522f8a9eb4d99b881145f4ac9685efb84c98642e3095be1e82c2c0a25a"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/verification.py",
+        "sha256": "ca4ea0cd7e68c22d470734873a09173b15e1f14e1a85d516612c7f8757798cad"
+      },
+      {
+        "relative_path": "src/novartis_pfs/m32b/worker_client.py",
+        "sha256": "e8595695508eadec582be939e1add463a971cb32367632b925c98159c531323a"
+      }
+    ],
+    "implementation_version": "m32b-catboost-kernel-competitive-v1"
+  },
+  "interval_boundaries": [
+    0,
+    90,
+    180,
+    365,
+    540,
+    730,
+    1095
+  ],
+  "kernel_definitions": {
+    "additive_pair": "K(x,y)=(sum_j exp(-g*(x_j-y_j)^2) + x.y)/p, g=0.5, l2=0.015",
+    "objectives": {
+      "pairwise_ranking": "implemented and verification-tested uniform softplus over official comparable pairs; non-selectable diagnostic only",
+      "selectable": "spectral kernel Cox Breslow normalized by events plus 0.5*l2*||beta||^2; deterministic SciPy L-BFGS-B maxiter 300"
+    },
+    "poly2": "K(x,y)=L + g*L^2, L=x.y/p, g=0.3, l2=0.015 (M16 control uses M16-style prep/absolute threshold)",
+    "poly3": "K(x,y)=L + g*L^2 + g^2*L^3, g=0.5, l2=0.02",
+    "public_prep_for_selectable": "public_kernel_prep",
+    "rbf": "K(x,y)=exp(-g*||x-y||^2/p), g=0.2, l2=0.004",
+    "selectable_kernel_representation": "F4_KERNEL_PUBLIC_SAFE",
+    "spectral": "training-only double centering (K - col_mean - row_mean + total_mean); np.linalg.eigh ascending; public relative threshold w>w[-1]*1e-7; M16 control absolute 1e-8; out-of-sample centering K_q - train_col_mean - query_row_mean + train_total_mean; reject material non-PSD (min eigenvalue < -1e-8)"
+  },
+  "milestone": "M32B",
+  "normalization": {
+    "component_scale": "finite [0,1] risk scores; higher = earlier progression risk; common risk direction verified; scale alignment between inner and outer fits documented",
+    "framework": "accepted cross-fitted training-reference normalization from M31B; exactly one inner-OOF prediction per outer-training patient through 3 frozen inner folds",
+    "no_post_final_ensemble_normalization": true,
+    "no_test_row_distribution_fit": true,
+    "no_validation_batch_normalization": true,
+    "primary": "step_ecdf_midrank",
+    "reference_fit_split": "inner-training only; normalization reference fit on aligned inner-OOF predictions; outer model aligned by outer-training train raw prediction mean/std; validation scenarios transformed by training-reference step ECDF only",
+    "reference_rows": "REF_K06 and REF_K05_P3 remain raw reference predictions for C-index; step-normalized REF_K06 is used only in predeclared row 16 complement; identical component states reused in all applicable rows"
+  },
+  "owner_runtime_observation": {
+    "additive_companion_registry": "configs/kaggle_native_runtime_owner_observations.json",
+    "historical_registry_preserved": "configs/kaggle_native_runtime_profile_registry.json",
+    "imports_verified": [
+      "numpy_scipy_numerical_apis_pass",
+      "scikit_learn_apis_pass",
+      "catboost_apis_pass"
+    ],
+    "independent_numerical_compatibility_status": "NOT_YET_ESTABLISHED_FUTURE_REQUIRED",
+    "kaggle_install_dependencies": "must_remain_completely_empty",
+    "missing_packages": [
+      "tabpfn",
+      "tabicl",
+      "survivalpfn"
+    ],
+    "observed": {
+      "catboost": "1.2.10",
+      "cuda": "unavailable",
+      "lightgbm": "4.6.0",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "platform": "Linux x86_64 glibc 2.39",
+      "python": "3.13.18",
+      "scikit_learn": "1.6.1",
+      "scipy": "1.16.3",
+      "torch": "2.11.0+cpu",
+      "xgboost": "3.4.1"
+    },
+    "observed_status": "OWNER_OBSERVED_IMPORT_COMPATIBILITY",
+    "record_path": "reports/m32b_owner_runtime_observation.json"
+  },
+  "panel_rows": [
+    {
+      "candidate_id": "REF_K06",
+      "role": "reference",
+      "row": 1
+    },
+    {
+      "candidate_id": "REF_K05_P3",
+      "role": "reference",
+      "row": 2
+    },
+    {
+      "candidate_id": "CTRL_XGB_MATCHED",
+      "role": "control",
+      "row": 3
+    },
+    {
+      "candidate_id": "CB_COX_NUMERIC",
+      "role": "candidate",
+      "row": 4
+    },
+    {
+      "candidate_id": "CB_COX_CATEGORICAL",
+      "role": "candidate",
+      "row": 5
+    },
+    {
+      "candidate_id": "CB_AFT",
+      "role": "candidate",
+      "row": 6
+    },
+    {
+      "candidate_id": "CB_DISCRETE_HAZARD",
+      "role": "candidate",
+      "row": 7
+    },
+    {
+      "candidate_id": "CB_HORIZON",
+      "role": "candidate",
+      "row": 8
+    },
+    {
+      "candidate_id": "CTRL_KERNEL_M16",
+      "role": "control",
+      "row": 9
+    },
+    {
+      "candidate_id": "KERNEL_POLY3",
+      "role": "candidate",
+      "row": 10
+    },
+    {
+      "candidate_id": "KERNEL_RBF",
+      "role": "candidate",
+      "row": 11
+    },
+    {
+      "candidate_id": "KERNEL_ADDITIVE",
+      "role": "candidate",
+      "row": 12
+    },
+    {
+      "candidate_id": "CB_SURVIVAL_TRIO",
+      "role": "candidate",
+      "row": 13
+    },
+    {
+      "candidate_id": "KERNEL_COMPOSITE",
+      "role": "candidate",
+      "row": 14
+    },
+    {
+      "candidate_id": "INDEPENDENT_CB_KERNEL",
+      "role": "candidate",
+      "row": 15
+    },
+    {
+      "candidate_id": "K06_CB_KERNEL_COMPLEMENT",
+      "role": "candidate",
+      "row": 16
+    }
+  ],
+  "prohibited_feature_token_categories": [
+    "patient_identifier",
+    "study_type",
+    "outcome_event",
+    "outcome_day"
+  ],
+  "raw_component_count": 10,
+  "raw_component_ids": [
+    "CTRL_XGB_MATCHED",
+    "CB_COX_NUMERIC",
+    "CB_COX_CATEGORICAL",
+    "CB_AFT",
+    "CB_DISCRETE_HAZARD",
+    "CB_HORIZON",
+    "CTRL_KERNEL_M16",
+    "KERNEL_POLY3",
+    "KERNEL_RBF",
+    "KERNEL_ADDITIVE"
+  ],
+  "raw_components": [
+    {
+      "component_id": "CTRL_XGB_MATCHED",
+      "component_type": "raw_model",
+      "model_kind": "xgboost_cox",
+      "normalization": "step",
+      "params": {
+        "colsample_bytree": 0.8,
+        "device": "cpu",
+        "eta": 0.05,
+        "max_depth": 2,
+        "min_child_weight": 10.0,
+        "nthread": 1,
+        "num_boost_round": 100,
+        "objective": "survival:cox",
+        "reg_alpha": 0.0,
+        "reg_lambda": 10.0,
+        "seed": 0,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "verbosity": 0
+      },
+      "preprocessing": "matched_numeric_one_hot_fold_local",
+      "representation": "COMPACT_NEUTRAL_TOX",
+      "risk_conversion": "native XGBoost Cox margin; higher = risk",
+      "role": "matched_control"
+    },
+    {
+      "component_id": "CB_COX_NUMERIC",
+      "component_type": "raw_model",
+      "model_kind": "catboost_cox_numeric",
+      "normalization": "step",
+      "params": {
+        "allow_writing_files": false,
+        "bagging_temperature": 1.0,
+        "bootstrap_type": "Bayesian",
+        "depth": 4,
+        "iterations": 420,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.035,
+        "loss_function": "Cox",
+        "random_seeds": [
+          512,
+          539
+        ],
+        "task_type": "CPU",
+        "thread_count": 1,
+        "verbose": false
+      },
+      "preprocessing": "matched_numeric_one_hot_fold_local",
+      "representation": "COMPACT_NEUTRAL_TOX",
+      "risk_conversion": "mean raw CatBoost Cox margin across predeclared seeds; higher = risk",
+      "role": "h1_candidate"
+    },
+    {
+      "component_id": "CB_COX_CATEGORICAL",
+      "component_type": "raw_model",
+      "model_kind": "catboost_cox_categorical",
+      "normalization": "step",
+      "params": {
+        "allow_writing_files": false,
+        "bagging_temperature": 1.0,
+        "bootstrap_type": "Bayesian",
+        "categorical_columns": [
+          "age_group",
+          "menopausal_status",
+          "ethnicity",
+          "stage_initial",
+          "stage_baseline",
+          "metastatic_location_slot_1",
+          "metastatic_location_slot_2",
+          "metastatic_location_slot_3",
+          "metastatic_location_slot_4",
+          "metastatic_location_slot_5",
+          "metastatic_location_slot_6",
+          "receptor_status_slot_1",
+          "receptor_status_slot_2",
+          "receptor_status_slot_3",
+          "ecog_baseline"
+        ],
+        "depth": 4,
+        "iterations": 420,
+        "l2_leaf_reg": 12.0,
+        "learning_rate": 0.035,
+        "loss_function": "Cox",
+        "random_seeds": [
+          512,
+          539
+        ],
+        "task_type": "CPU",
+        "thread_count": 1,
+        "verbose": false
+      },
+      "preprocessing": "matched_native_categorical_fold_local",
+      "representation": "COMPACT_NEUTRAL_TOX",
+      "risk_conversion": "mean raw CatBoost Cox margin across predeclared seeds; higher = risk",
+      "role": "h1_candidate"
+    },
+    {
+      "component_id": "CB_AFT",
+      "component_type": "raw_model",
+      "model_kind": "catboost_aft",
+      "normalization": "step",
+      "params": {
+        "allow_writing_files": false,
+        "depth": 2,
+        "iterations": 600,
+        "l2_leaf_reg": 30.0,
+        "learning_rate": 0.02,
+        "loss_function": "SurvivalAft:dist=Normal;scale=0.75",
+        "random_seeds": [
+          100,
+          101
+        ],
+        "rsm": 0.35,
+        "subsample": 0.75,
+        "task_type": "CPU",
+        "thread_count": 1,
+        "verbose": false
+      },
+      "preprocessing": "matched_numeric_one_hot_fold_local",
+      "representation": "COMPACT_NEUTRAL",
+      "risk_conversion": "negative mean predicted survival time across predeclared seeds; higher = risk",
+      "role": "h1_candidate"
+    },
+    {
+      "component_id": "CB_DISCRETE_HAZARD",
+      "component_type": "raw_model",
+      "interval_boundaries": [
+        0,
+        90,
+        180,
+        365,
+        540,
+        730,
+        1095
+      ],
+      "model_kind": "catboost_discrete_hazard",
+      "normalization": "step",
+      "params": {
+        "allow_writing_files": false,
+        "depth": 3,
+        "iterations": 180,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.05,
+        "loss_function": "Logloss",
+        "random_seeds": [
+          300
+        ],
+        "task_type": "CPU",
+        "thread_count": 1,
+        "verbose": false
+      },
+      "partial_censoring_policy": "fully observed event-free intervals with upper<=censor time included as negative; partial censored interval omitted (no fabricated non-event label); administrative truncation at 1095 days",
+      "preprocessing": "matched_numeric_one_hot_fold_local",
+      "representation": "COMPACT_NEUTRAL_TOX",
+      "risk_conversion": "cumulative incidence by 1095 days = 1 - product_j(1 - h_j(x)); higher = risk",
+      "role": "h1_candidate"
+    },
+    {
+      "censoring_policy": "censored patients before a horizon are excluded for that horizon (no invented event-free outcome); no IPCW used; censored after horizon and events after horizon are known negative",
+      "component_id": "CB_HORIZON",
+      "component_type": "raw_model",
+      "horizons": [
+        180,
+        365,
+        730
+      ],
+      "model_kind": "catboost_horizon",
+      "normalization": "step",
+      "params": {
+        "allow_writing_files": false,
+        "depth": 3,
+        "iterations": 180,
+        "l2_leaf_reg": 6.0,
+        "learning_rate": 0.05,
+        "loss_function": "Logloss",
+        "random_seeds": [
+          300
+        ],
+        "task_type": "CPU",
+        "thread_count": 1,
+        "verbose": false
+      },
+      "preprocessing": "matched_numeric_one_hot_fold_local",
+      "representation": "COMPACT_NEUTRAL",
+      "risk_conversion": "mean predicted progression probability across fixed horizons; higher = risk",
+      "role": "h1_candidate"
+    },
+    {
+      "component_id": "CTRL_KERNEL_M16",
+      "component_type": "raw_model",
+      "eigen_threshold": "absolute_1e-8",
+      "g": 0.3,
+      "kernel_type": "poly2",
+      "l2": 0.015,
+      "model_kind": "kernel_cox_m16",
+      "normalization": "step",
+      "objective": "cox_breslow",
+      "preprocessing": "m16_style_rank_gaussian",
+      "representation": "KERNEL_PUBLIC_SAFE",
+      "role": "matched_control",
+      "selectable": false
+    },
+    {
+      "component_id": "KERNEL_POLY3",
+      "component_type": "raw_model",
+      "eigen_threshold": "relative_wmax_1e-7",
+      "g": 0.5,
+      "kernel_type": "poly3",
+      "l2": 0.02,
+      "model_kind": "kernel_cox_public",
+      "normalization": "step",
+      "objective": "cox_breslow",
+      "preprocessing": "public_rank_gaussian_clip4",
+      "representation": "KERNEL_PUBLIC_SAFE",
+      "role": "h2_candidate",
+      "selectable": true
+    },
+    {
+      "component_id": "KERNEL_RBF",
+      "component_type": "raw_model",
+      "eigen_threshold": "relative_wmax_1e-7",
+      "g": 0.2,
+      "kernel_type": "rbf",
+      "l2": 0.004,
+      "model_kind": "kernel_cox_public",
+      "normalization": "step",
+      "objective": "cox_breslow",
+      "preprocessing": "public_rank_gaussian_clip4",
+      "representation": "KERNEL_PUBLIC_SAFE",
+      "role": "h2_candidate",
+      "selectable": true
+    },
+    {
+      "component_id": "KERNEL_ADDITIVE",
+      "component_type": "raw_model",
+      "eigen_threshold": "relative_wmax_1e-7",
+      "g": 0.5,
+      "kernel_type": "additive_pair",
+      "l2": 0.015,
+      "model_kind": "kernel_cox_public",
+      "normalization": "step",
+      "objective": "cox_breslow",
+      "preprocessing": "public_rank_gaussian_clip4",
+      "representation": "KERNEL_PUBLIC_SAFE",
+      "role": "h2_candidate",
+      "selectable": true
+    }
+  ],
+  "recommendation_rules": {
+    "A": "if Route A qualifiers nonempty sort by (clean_delta desc, mean_transfer_proxy_delta desc, worst_frozen_delta desc, candidate_id asc) else NO_CANDIDATE_QUALIFIES_ROUTE_A",
+    "B": "if Route B qualifiers nonempty sort by (mean_transfer_proxy_delta desc, clean_delta desc, worst_frozen_delta desc, candidate_id asc) else NO_CANDIDATE_QUALIFIES_ROUTE_B",
+    "C": "if Route C qualifiers nonempty sort by (clean_delta desc, mean_transfer_proxy_delta desc, worst_frozen_delta desc, candidate_id asc) else NO_CANDIDATE_QUALIFIES_ROUTE_C"
+  },
+  "reference_ids": [
+    "REF_K06",
+    "REF_K05_P3"
+  ],
+  "resource_limits": {
+    "catboost_allow_writing_files": false,
+    "catboost_task_type": "CPU",
+    "catboost_thread_count": 1,
+    "catboost_worker_catboost_distribution": "catboost==1.2.10",
+    "catboost_worker_catboost_module": "1.2.10",
+    "catboost_worker_environment": "experiments/local/m8b/venv_cpu/bin/python",
+    "catboost_worker_python_version": "3.12.12",
+    "first_fold_feasibility_probe_complete_all_families_and_45_states": true,
+    "hard_rss_gib": 10.0,
+    "main_environment": ".venv/bin/python",
+    "main_worker_threads": 1,
+    "max_cpu_threads": 4,
+    "no_gpu": true,
+    "no_nested_oversubscription": true,
+    "no_package_installation": true,
+    "resumable_checksum_checkpoints": true,
+    "target_rss_gib": 2.0,
+    "wall_budget_seconds": 7200
+  },
+  "routes": {
+    "route_a": {
+      "clean_delta_vs_ref_min": 0.002,
+      "mean_schedule_delta_min": -0.002,
+      "mean_transfer_proxy_delta_min": -0.001,
+      "nonnegative_folds_min": 9,
+      "positive_clean_repeat_deltas_min": 2,
+      "worst_frozen_delta_min": -0.003
+    },
+    "route_b": {
+      "clean_delta_vs_ref_min": -0.002,
+      "mean_schedule_delta_min": -0.001,
+      "mean_transfer_proxy_delta_min": 0.0025,
+      "positive_transfer_proxy_repeat_deltas_min": 2,
+      "worst_frozen_delta_min": 0.0
+    },
+    "route_c": {
+      "clean_delta_vs_ref_min": -0.0015,
+      "clean_repeat_deltas_ge_minus_0_002_count_min": 2,
+      "comparable_pair_disagreement_vs_ref_min": 0.05,
+      "mean_schedule_delta_min": -0.002,
+      "mean_transfer_proxy_delta_min": -0.0005,
+      "mean_within_fold_spearman_vs_ref_max": 0.98,
+      "worst_frozen_delta_min": -0.003
+    }
+  },
+  "schema_version": "m32b-architecture-manifest-v1",
+  "scope": {
+    "h1_catboost_native_survival_and_categorical_modeling": true,
+    "h2_materially_different_public_kernel_reconstruction": true,
+    "h3_tabpfn_still_blocked_not_input": true,
+    "lightgbm_historical_novelty_review_only_no_training": true,
+    "no_automatic_promotion": true,
+    "no_confirmation_or_hidden_test_access": true,
+    "no_external_pretrained_models": true,
+    "no_full_data_refit": true,
+    "no_gpu": true,
+    "no_kaggle_notebook_execution_or_submission": true,
+    "no_lightgbm_training": true,
+    "no_new_dependencies": true,
+    "no_package_installation": true,
+    "no_public_notebook_execution": true
+  },
+  "starting_checkpoint": "ee1ec71ba31020c820522ec761c051a6fde02cf9",
+  "status_precedence": [
+    "M32B_BLOCKED_INTEGRITY_OR_RUNTIME",
+    "M32B_PARTIAL_CAMPAIGN_RESUMABLE",
+    "M32B_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
+    "M32B_REGISTRY_IMPROVEMENT_IDENTIFIED",
+    "M32B_PORTABILITY_CANDIDATE_IDENTIFIED",
+    "M32B_EXPERIMENTAL_SUBMISSION_REVIEW_RECOMMENDED",
+    "M32B_NO_COMPETITIVE_CANDIDATE_IDENTIFIED"
+  ],
+  "validation": {
+    "all_15_folds_without_performance_gate": true,
+    "development_censored": 459,
+    "development_events": 515,
+    "development_n": 974,
+    "folds_per_seed": 5,
+    "frozen_13": [
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY"
+    ],
+    "inner_folds": 3,
+    "mandatory_m29_1_fail_closed_dispatch": true,
+    "mandatory_m30_1_cross_report_verification": true,
+    "no_confirmation_access": true,
+    "outer_folds": 15,
+    "repeat_seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "schedule_7": [
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT"
+    ],
+    "stress_states": [
+      "clean",
+      "S01",
+      "S02_75pct",
+      "S02_50pct",
+      "S04",
+      "S05a_ecg_absent",
+      "S05b_qol_absent",
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "S03_input_ablation",
+      "K01_S_ECOG_DROPOUT",
+      "K01_S_ECOG_BASELINE_ONLY",
+      "K01_S_ECOG_FOLLOWUP_ONLY",
+      "M12C_S_TOX_DETAIL_UNAVAILABLE",
+      "M12C_S_TOXICITY_ABSENT",
+      "M12C_S_MH_DETAIL_ABSENT",
+      "M12C_S_CM_DETAIL_ABSENT",
+      "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+      "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+      "SCHED_28D_CADENCE",
+      "SCHED_56D_CADENCE",
+      "SCHED_EARLY_FOLLOWUP_RETAINED",
+      "SCHED_LATE_FOLLOWUP_RETAINED",
+      "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+      "SCHED_MISSING_LATE_FOLLOWUP",
+      "SCHED_COMPLETE_QOL_DROPOUT",
+      "M21_S_RECEPTOR_UNKNOWN",
+      "M21_S_METASTATIC_UNKNOWN",
+      "M21_S_THERAPY_UNKNOWN",
+      "M21_S_STAGE_HISTORY_UNKNOWN",
+      "T01_CTC_DETAIL_ABSENT",
+      "T02_SAE_DETAIL_ABSENT",
+      "T03_SOC_ONLY",
+      "T04_HLG_ONLY",
+      "T05_RARE_DETAIL_PRUNED",
+      "T06_DETERMINISTIC_DETAIL_THINNING",
+      "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+      "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+      "HO03_EARLY_OBSERVATION_CONCENTRATION",
+      "HO04_LATE_OBSERVATION_CONCENTRATION",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ],
+    "stress_validation_features_only_clean_fitted_states": true,
+    "transfer_proxy_8": [
+      "S05c_ecg_and_qol_absent",
+      "S05d_longitudinal_absent",
+      "S05e_prior_history_absent",
+      "M12C_S_TOXICITY_ABSENT",
+      "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+      "HO06_SPARSE_FOLLOWUP_COMBINATION",
+      "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+      "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"
+    ]
+  }
+}

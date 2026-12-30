@@ -186,6 +186,16 @@ dependencies, pretraining-data provenance, privacy, reproducibility and redistri
 review. No model asset or dependency was authorized or installed by M32A; details are in
 `reports/m32a_governance_policy_reassessment.md`.
 
+M32B records the Owner-observed Kaggle native runtime as an additive versioned companion
+`configs/kaggle_native_runtime_owner_observations.json` with classification
+`OWNER_OBSERVED_IMPORT_COMPATIBILITY` (Python 3.13.18, CatBoost 1.2.10, LightGBM 4.6.0,
+XGBoost 3.4.1, sklearn 1.6.1, NumPy 2.1.3, pandas 2.3.3, SciPy 1.16.3, torch 2.11.0+cpu,
+CUDA unavailable; import checks pass; tabpfn/tabicl/survivalpfn missing; Install dependencies
+empty). The historical `configs/kaggle_native_runtime_profile_registry.json` remains
+byte-identical and existing compatibility requirements are not weakened; independent
+numerical compatibility/deployment parity is NOT established by import checks and requires
+future verification under explicit authorization.
+
 ## 11. Notebook generation, readability and release registry
 
 Permanent K01.2-style requirements apply to every current/future notebook: plain
