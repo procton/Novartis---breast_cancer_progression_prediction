@@ -403,7 +403,7 @@ def test_k06_notebook_provenance_runtime_resources_decision_and_governance() -> 
     assert ver["registered_exact_count"] == len(K06_AUTHORIZED_EXACT)
     assert ver["privacy_scan_standalone_16hex_clean"] is True
     payload, registry_sha = load_release_registry(REPO_ROOT / REGISTRY_PATH)
-    assert len(payload["entries"]) == 13
+    assert len(payload["entries"]) == 15
     registry = verify_release_registry(REPO_ROOT)
     assert registry["status"] == "PASS" and registry["all_checks_passed"] is True
     k06 = registry["entries"]["K06_TREATMENT_NEUTRAL_THREE_FAMILY_ENSEMBLE"]
@@ -415,7 +415,7 @@ def test_k06_notebook_provenance_runtime_resources_decision_and_governance() -> 
     assert registry["tracked_notebook_count"] == 12
     assert registry["counts_by_category"] == {
         "HISTORICAL_SUBMISSION": 6, "CURRENT_CALIBRATION": 2,
-        "RESEARCH": 4, "THIRD_PARTY_REFERENCE": 1,
+        "RESEARCH": 4, "THIRD_PARTY_REFERENCE": 3,
     }
     assert sha256_file(REPO_ROOT / "notebooks/releases/k05_enhanced_three_family_ensemble.ipynb") == "d73237c883c1233f4fb5fc80daaff5d958c4dac6c523a28c89cd9c87a5976a45"
     assert sha256_file(REPO_ROOT / "configs/k05_experimental_calibration.json") == "6f1fa38e37175896203fdaad7980d7af8c6eabb3fda83bfd8068131f6ffb6d75"

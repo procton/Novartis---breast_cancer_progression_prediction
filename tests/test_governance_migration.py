@@ -78,6 +78,12 @@ from novartis_pfs.governance.k06_artifacts import (
     K06_AUTHORIZED_REPORT_PATHS,
     verify_k06_deliverables,
 )
+from novartis_pfs.governance.m30_artifacts import (
+    M30_AUTHORIZED_EXACT,
+    M30_AUTHORIZED_NEW_PREFIXES,
+    M30_AUTHORIZED_REPORT_PATHS,
+    verify_m30_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -207,6 +213,7 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
         "ADR-100": "HISTORICAL_MILESTONE",
         "ADR-101": "HISTORICAL_MILESTONE",
         "ADR-102": "HISTORICAL_MILESTONE",
+        "ADR-103": "HISTORICAL_MILESTONE",
     }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
@@ -290,6 +297,9 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     k06_check = verify_k06_deliverables(ROOT, require_complete=True)
     assert k06_check["status"] == "PASS" and k06_check["all_checks_passed"] is True
     assert k06_check["verified_report_count"] == len(K06_AUTHORIZED_REPORT_PATHS)
+    m30_check = verify_m30_deliverables(ROOT, require_complete=True)
+    assert m30_check["status"] == "PASS" and m30_check["all_checks_passed"] is True
+    assert m30_check["verified_report_count"] == len(M30_AUTHORIZED_REPORT_PATHS)
     baseline = MIGRATION_STARTING_CHECKPOINT
     diff = subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--name-only", baseline, "--", "."],
@@ -323,6 +333,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "scripts/generate_k06_notebook.py",
         "scripts/verify_k06_parity.py",
         "scripts/audit_k06_release.py",
+        "configs/m30_competitive_reconstruction.json",
+        "scripts/run_m30_campaign.py",
         K06_AUTHORIZED_NOTEBOOK_PATH,
     }
     allowed_prefixes = (
@@ -335,6 +347,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "src/novartis_pfs/m29/", "tests/test_m29_", "reports/m29_", "reports/M29_",
         "src/novartis_pfs/m29_1/", "tests/test_m29_1_", "reports/m29_1_", "reports/M29_1_",
         "src/novartis_pfs/deployment/k06_", "tests/test_k06_", "reports/k06_", "reports/K06_",
+        "src/novartis_pfs/m30/", "tests/test_m30_", "reports/m30_", "reports/M30_",
     )
     unauthorized = []
     for rel in changed:
@@ -356,6 +369,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M29_1_AUTHORIZED_NEW_PREFIXES)
             or rel in K06_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in K06_AUTHORIZED_NEW_PREFIXES)
+            or rel in M30_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M30_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
@@ -374,7 +389,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     payload = json.loads(proc.stdout)
     assert payload["status"] == "PASS" and payload["all_checks_passed"] is True
     assert payload["summary"]["migration_entries"] == 24
-    assert payload["summary"]["registered_notebooks"] == 13
+    assert payload["summary"]["registered_notebooks"] == 15
     assert payload["summary"]["onboarding_questions_answered"] == 20
     assert payload["summary"]["m27b_deliverables_status"] == "PASS"
     assert payload["summary"]["m28_deliverables_status"] == "PASS"
@@ -383,6 +398,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert payload["summary"]["k06_deliverables_status"] == "PASS"
     assert payload["summary"]["k06_verified_report_count"] == len(K06_AUTHORIZED_REPORT_PATHS)
     assert payload["summary"]["k06_registry_entry_verified"] is True
+    assert payload["summary"]["m30_deliverables_status"] == "PASS"
+    assert payload["summary"]["m30_verified_report_count"] == len(M30_AUTHORIZED_REPORT_PATHS)
 
 
 def test_m27ar_artifact_registration_rejects_unknown_mutated_and_symlinked_paths(tmp_path: Path) -> None:

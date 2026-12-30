@@ -1,0 +1,207 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "date": "2026-12-30",
+  "m30_source_usage_statement": "M30 independently reimplemented only the verified statistical methodology; no third-party source code, checkpoints, weights or outputs were imported, executed or committed. The unavailable two-study LB 0.71 notebook was not reconstructed.",
+  "milestone": "M30",
+  "missing_expected_notebook": {
+    "availability": "MISSING_LOCALLY",
+    "expected_filename": "novartis-bc-two-study-survival-blend-lb-0-71.ipynb",
+    "key": "two_study_survival_blend_lb071",
+    "statement": "No matching local notebook file exists under other/. Its methodology was not reconstructed or inspected. The available goodpjw2008 no-test-row-fits LB 0.74 notebook credits this source and contains [goodpjw2008] edits, but is a distinct pipeline and is not a reconstruction of the two-study blend notebook.",
+    "title": "goodpjw2008 \u2014 Two-study survival blend LB 0.71",
+    "url": "https://www.kaggle.com/code/goodpjw2008/novartis-bc-two-study-survival-blend-lb-0-71"
+  },
+  "notebooks": {
+    "no_test_row_fits_lb074": {
+      "adverse_event_handling": "Raw-main totals/sparse slots and toxicity counts in feature tables; no inferred individual grades/onset; not central to ProgressionFreeTime.",
+      "available": true,
+      "censoring_handling": "Family-specific right-censoring conventions; ProgressionFreeTime uses KM jackknife pseudo-observations with t=max(PROGRESSDAY-99,0); no clipping.",
+      "clinical_feature_transformations": "Physiological ratios and derived clinical composites; explicitly marks two [goodpjw2008] changes removing h081 and prior_records test-row fitting; still includes masked-code identity mappings elsewhere (not copied).",
+      "computational_requirements": "CPU, Kaggle internet off, 3-4 attachments; ~2,531 s recorded prior run; preview fixture only.",
+      "dependence_on_public_leaderboard_feedback": "HIGH/EXPLICIT: public scope weights, live trial solver and published public-board comparisons; never used in M30.",
+      "ensemble_construction": "Multi-component public blend incl. free-time component; two test-row student steps removed ([goodpjw2008] h081 left out; [goodpjw2008] prior_records left out); public leaderboard experiments in panel A/B show local registry gain did not transfer to public board.",
+      "external_model_requirements": "TabPFN v2 classifier/regressor, TabPFN offline wheels, SurvivalPFN weights, torch, CatBoost, sklearn; Kaggle attachments required.",
+      "feature_extraction": "Same broad public feature suite as second-opinion plus ProgressionFreeTime TIME_COLUMNS and physiology_table; landmark_table, probit_table, domain_features, recency_table, trio_tables; includes documented physiological/ECOG/QoL/prior aggregates and some masked-code identity inference.",
+      "hyperparameters": "Hard-coded public settings; ProgressionFreeTime exact parameters match recipe73 verification; other recipes include CatBoost/TabPFN settings; no fold-local tuning.",
+      "longitudinal_feature_construction": "Trajectory/early-late windows and landmark_table windows; pooled VS/ECG rate; weight/BMI/QoL burden changes.",
+      "missing_value_handling": "Heterogeneous: ProgressionFreeTime 15% nonmissing/nunique clip/median/std; probit Preps rank-Gauss/median/std; other components own Scaler/Prep policies.",
+      "model_families": "Same large public family set: PublicBlend/StudyEnsemble seven rankers, Cox trio, clinical panel, probit ensemble, SurvivalPFN, ProgressionFreeTime Ridge/ExtraTrees/HistGB/SVR, CatBoost, TabPFN, kernel/pairwise/hazard models.",
+      "potential_leakage": "Full 1,146 training without frozen partition; transductive within-study ranks and live trial weight solver; prior-linked features not P3-safe; masked-code inference; public-board-derived weights; notebook notes local-vs-public disagreement and private-board instability.",
+      "prediction_normalization": "Within-study rank normalization (transductive); fixed published CORE_WEIGHTS/G_STEP; final day99_final capped rank adjustment; no inductive training-reference ECDF.",
+      "prior_treatment_handling": "PriorMED/RAD/SUR counts, recency, response/reason, duration; public ProgressionFreeTime uses `pd` derived from linked response/reason (not P3-safe). No test-time prior_records student in this edition (removed [goodpjw2008]).",
+      "progression_free_time_component": {
+        "note": "Primary M30 methodology source verified in both recipe73 and LB 0.74 notebooks; M30 rewrites independently and replaces transductive within-batch ranks with inductive training-reference ECDF.",
+        "preprocessing_verified": true,
+        "regressor_count": 12,
+        "risks": "mean over 12 of rank01(-predicted pseudo-RMST) within prediction batch; source identical to recipe73 ProgressionFreeTime",
+        "verified_in_source": true
+      },
+      "ranking_transformations": "rank01 within study, scores_of normal scores, probit, capped final corrections (0.12 registry / 0.22 trial) with agreement rules.",
+      "regularization": "L2/Tree/CatBoost regularizers as in public recipes; no outer-fold selection.",
+      "sha256": "930bd134cbded6b6e46cd2e39b891435456f1fe4d89cac853a63d7f7378e563c",
+      "structure": "42 cells (12 Markdown/30 code); recorded prior CPU/internet-off papermill execution ~2,531 s; one figure cell + 2,067 s main fit + 442 s prediction; saved 6-row placeholder outputs only.",
+      "study_specific_behavior": "Explicit trial/registry split with different public WEIGHTS/G_STEP/CORE_WEIGHTS, trial live solver and study-specific final adjustment; public features study-specific (trial vs registry time_tables).",
+      "target_definitions": "PROGRESSDAY/PROGRESS directly; components include seven-rankers, probit ensemble, SurvivalPFN, ProgressionFreeTime RMST pseudo-observations (365/730/1095), interval hazard, Cox trio, TabPFN, experimental adjustment models.",
+      "temporal_landmark": "Day-99 landmark throughout; public physiology_table windows [-45,14] and [56,99]; landmark/time features are landmark-relative; some helper tables rely on data day<=99 contract.",
+      "training_population_and_eligibility": "Reads 1,146 training patients and 6-row test placeholder in saved run; no frozen development/confirmation partition; no outer cross-validation with held-out selection.",
+      "weight_provenance": "Published public recipe weights + public leaderboard-derived coefficients (CORE_WEIGHTS, G_STEP, L26 etc.) and study-specific trial adjustment; weight optimization histories tied to public scores."
+    },
+    "recipe73": {
+      "adverse_event_handling": "Raw-main totals SAECOUNT/CTCCOUNT/MHCOUNT/CMCOUNT and masked sparse slot counts enter feature tables and some component models; no inferred individual grades/onset (per M12A.1 schema semantics); no AE identity inference.",
+      "available": true,
+      "censoring_handling": "PROGRESS=0 treated as right-censored by KM/Cox/AFT/pairwise conventions; RMST pseudo-observations rely on marginal non-informative censoring; no censored-to-event conversion.",
+      "clinical_feature_transformations": "Documented physiological ratios (pulse pressure, mean arterial pressure, shock index, BMI, QTc correction), scaled QoL composites, ECOG/wt changes and prior-therapy recency/duration summaries; some recipe components also contain masked-code clinical identity guesses and should be rejected.",
+      "computational_requirements": "CPU; full 1,146 training; external attachments; M30 did not execute; declared environment internet off, accelerator none. Full-notebook runtime unverified by M30.",
+      "dependence_on_public_leaderboard_feedback": "HIGH: explicit public board weights, public score-driven resolved weights and negative coefficients; author warns against final use on held-out patients. Never used as optimization target in M30.",
+      "ensemble_construction": "Weighted sums of publicly supplied rankings/scores: seven-ranker blend, probit ensemble, public recipe blend, and resolved weights including ProgressionFreeTime. Public RESOLVED weights include negative coefficients.",
+      "external_model_requirements": "Requires TabPFN v2 regressor/classifier checkpoints (Prior Labs License), SurvivalPFN offline dataset/weights, offline TabPFN wheels; embedded module attempts runtime pip install --no-index --no-deps from attached wheels; uses torch and CatBoost.",
+      "feature_extraction": "Hundreds of deterministic patient/visit/prior-therapy features: patient baseline/staging/site/receptor/therapy, trajectory summaries for VS/ECOG/ECG/QS1/QS2, prior medication/radiotherapy/surgery aggregates, physiology_table (early/late medians of pulse, arterial pressure, shock index, BMI, QTc, pooled heart rate), landmark_table scaled ECOG/QoL burden/weight change/prior aggregates, probit_table, clinical-trio tables, domain-pair and recency tables.",
+      "hyperparameters": "Varies per recipe and embedded public source; ProgressionFreeTime verified exactly: Ridge(alpha=25.0); ExtraTreesRegressor(n_estimators=160, min_samples_leaf=10, max_features=0.7, random_state=19+horizon_index); HistGradientBoostingRegressor(max_iter=130, max_leaf_nodes=7, min_samples_leaf=25, learning_rate=0.04, l2_regularization=7.0, random_state=19+horizon_index); SVR(C=0.35, epsilon=0.12).",
+      "longitudinal_feature_construction": "Trajectory() per-patient first/last/min/max/mean/slope per 30 days, baseline nearest day0<=14, late>=day56; landmark_table uses only [-45,14] and [56,99] median windows to limit visit-count effects.",
+      "missing_value_handling": "Heterogeneous: component-specific median fill, optional missingness flags in ForkClinical/ETMart Scaler, ProgressionFreeTime 15% nonmissing support + 1st/99th percentile clipping + median fill + standardization; missing values never zero-filled globally.",
+      "model_families": "Heterogeneous public recipes: CoxRidge, XGBCox, ExtraTreesRegressor(martingale), CatBoost survival AFT/Cox/classifiers, polynomial/RBF/additive kernel Cox/pairwise rankers, sparse/spline pairwise rankers, probit ensemble, interval hazard, seven-ranker blend, TabPFN v2 regressor/classifier, SurvivalPFN, and ProgressionFreeTime (Ridge, ExtraTreesRegressor, HistGradientBoostingRegressor, SVR).",
+      "potential_leakage": "Full 1,146 training without frozen 974/172 separation; transductive test-batch ranking and alignment; some prior features rely on dataset day<=99 contract without local explicit guard; self/cohort-dependent feature normalization in some recipes; public-score dependence in weights; public notebook's own markdown warns weights overfit public board and perform worse on held-out patients.",
+      "prediction_normalization": "Transductive within-test/study rank normalization (rank01) and normal-score arithmetic; final output rank-based in (0,1]. ProgressionFreeTime risk() averages 12 within-batch rank01(-prediction) values.",
+      "prior_treatment_handling": "PriorMED/PriorRAD/PriorSUR grouped by patient; class/setting/response/reason counts, recency, duration, free interval; ProgressionFreeTime landmark_table filters PriorMED start<=0 and uses PTMEDBRESP/PTMEDREAS for a `pd` feature; public implementation is NOT P3 complete linked-field exclusion.",
+      "progression_free_time_component": {
+        "preprocessing_verified": "X columns with nunique()>1 and X.notna().mean()>=0.15; 1st/99th quantile clip; median impute; mean/std (pandas std ddof=1); std==0 replaced by 1; final fillna(0). Source lacks explicit inf guard; M30 adds finite-value protection.",
+        "regressor_count": 12,
+        "risks": "mean over 12 of rank01(-predicted pseudo-RMST) within prediction batch",
+        "study_views": "trial uses landmark_table TIME_COLUMNS only; registry adds physiology_table; M30 uses unified registry-view P3-safe features for all patients without STUDYTYPE routing.",
+        "verified_in_source": true
+      },
+      "ranking_transformations": "rank01() within prediction batch; scores_of() normal scores via ndtri((rankdata(r)-0.5)/n); probit() normal scores; within-study rank averaging.",
+      "regularization": "L2 penalties in Ridge/Cox/pairwise/kernel models, tree complexity constraints, CatBoost regularizers, rank-Gaussian preprocessing for high-cardinality columns; weights used in final blends are not cross-validated inside an outer fold.",
+      "sha256": "8ad92624b656612ee9a30e3cc780b3b11b675e0e047d9f2f00491fcda41b1bda",
+      "structure": "4 cells: one detailed attribution/usage Markdown plus 3 code cells; cell 2 embeds a 103,976-character adaptedly named public_recipe73 module loaded via in-memory exec/compile; cell 3 locates train/test splits and writes submission.csv.",
+      "study_specific_behavior": "Explicit STUDYTYPE=1 trial vs STUDYTYPE=2 registry split with different feature tables (trial uses compact landmark table; registry adds physiology_table) and different ensemble weight dictionaries.",
+      "target_definitions": "PROGRESSDAY and PROGRESS observed directly. ProgressionFreeTime target = landmark-relative Kaplan-Meier jackknife RMST pseudo-observations at horizons 365, 730, 1095 days: t=max(PROGRESSDAY-99,0), e=PROGRESS bool, Y_i(h)=[n*RMST_full(h)-(n-1)*RMST_without_i(h)]/h. No clipping. Other components use Cox partial likelihood, AFT, pairwise, martingale, interval-hazard binary, rank/log-time/martingale TabPFN targets.",
+      "temporal_landmark": "Uses landmark-relative t=PROGRESSDAY-99 for ProgressionFreeTime; landmark_table uses windows [-45,14] and [56,99]; trajectory/visit blocks may rely on supplied dataset all-day<=99 contract without explicit upper filter in every helper; public notebook not executed by M30.",
+      "training_population_and_eligibility": "Reads train.csv and all train supplementary tables (1,146 labeled registry patients, STUDYTYPE=2). No frozen 974/172 development/confirmation partition or outer-fold validation; target test/confirmation is not opened.",
+      "weight_provenance": "Weights declared as obtained from public leaderboard scores of earlier submissions and/or published public notebooks; explicitly fitted/selected on public leaderboard feedback and influenced by public-board ordering. Some weights are hard-coded from prior public recipes, not learned on frozen development outer-training folds."
+    },
+    "second_opinion_beyond_073": {
+      "adverse_event_handling": "Uses raw-main totals/sparse slots and masked code columns in feature tables; no documented identity inference for toxicity slots except rejected masked mapping elsewhere.",
+      "available": true,
+      "censoring_handling": "Right-censoring handled by family-specific objectives; all 1,146 used for model fitting/selection.",
+      "clinical_feature_transformations": "Derived physiological ratios and clinical composites; M18D audit documented masked METALOC/RECSTATUS/PTMEDNAM identity mappings that violate project governance; also documented within-cohort percentile rank features (CTC/SAE/MH counts) computed transductively.",
+      "computational_requirements": "CPU, Kaggle internet off, 4 external attachments; papermill executed in 2,605 s; preview fixture only.",
+      "dependence_on_public_leaderboard_feedback": "HIGH/EXPLICIT: public scores embedded, board order constraints, solved weights and live test-cohort weight solver; author's own notes warn of overfitting faster.",
+      "ensemble_construction": "Public seven-model/other recipe blend with normal scores, registry pull, trial consensus and fixed G-step; fallback try/except route can export reduced model.",
+      "external_model_requirements": "TabPFN v2 weights/wheels (Prior Labs License; blocked), SurvivalPFN weights (Apache-2.0; evaluated negatively), torch, CatBoost, sklearn; runtime offline wheel installation present.",
+      "feature_extraction": "506-column wide feature table (363 usable used in M18D audit) incl. patient/visit/prior therapy blocks, physiological ratios, public recipe tables and multi-view landmark/recent/domain/probit tables; includes masked-code clinical identity mappings (M18D audit REJECTED).",
+      "hyperparameters": "Many hard-coded public recipe settings; ProbitEnsemble uses repeated internal bagging (5 repeats x 5 folds) for bagging; CatBoost multi-seed/scales; not outer-fold locked.",
+      "longitudinal_feature_construction": "Trajectory and window features across VS/ECOG/ECG/QS1/QS2; visit-count features; recent/landmark views.",
+      "missing_value_handling": "Heterogeneous per-component median fill, optional missing flags, rank-Gaussian transforms for >10-level columns, quantile clipping.",
+      "model_families": "Ridge Cox, XGBoost Cox, ExtraTrees martingale, CatBoost Cox/AFT/classifiers, kernel/pairwise/spline/sparse rankers, interval/bagged hazard, TabPFN v2, SurvivalPFN, multiple public blends.",
+      "potential_leakage": "Test-row fitting (h081 student, prior_records student), within-cohort feature percentile ranks, transductive live weight solver on hidden trial rows, full 1,146 train without frozen partition, public-score weights, masked-code identity inference, broad fallback; M18D audit verdict REFERENCE_ONLY_REJECTED_FOR_DIRECT_ADOPTION.",
+      "prediction_normalization": "Within-batch/study rank normalization; live trial solver uses observed correlation matrix of hidden trial rows (shrink .85/.15 toward stored reference) and SLSQP weight optimization; fallback to stored sent weight vector.",
+      "prior_treatment_handling": "PriorMED/RAD/SUR counts, recency, response/reason, duration; includes test-time prior_records student and h081 view-blind student fitted on test rows.",
+      "progression_free_time_component": {
+        "note": "Same public ProgressionFreeTime recipe appears in later no-test-row-fits LB 0.74 notebook (cell 26).",
+        "verified_in_source": true
+      },
+      "ranking_transformations": "Within-study rank01, normal scores, probit; PairEngine computes Harrell C per batch.",
+      "regularization": "L2 penalties, tree depth/leaf/round limits, column subsampling, CatBoost l2/depth/rsm; rank-Gaussian scaling; no outer-fold hyperparameter selection.",
+      "sha256": "6c4853ff2fc67a0dcab6cc63366caf7c18c8ae9fc8f1029c7b06d02c4a2ec076",
+      "structure": "42 cells (17 Markdown/25 code); recorded prior CPU/internet-off papermill execution ~2,605 s; includes saved outputs from a 6-row placeholder test run only.",
+      "study_specific_behavior": "Separate registry and trial weight dictionaries/rankings; live trial weight optimization only when trial rows>=100 and correlation>=.90; registry adjustment 0.08 pull.",
+      "target_definitions": "PROGRESSDAY/PROGRESS directly; multiple survival objectives incl. Cox partial likelihood, AFT, pairwise ranking, martingale residual, interval hazard, pseudo-RMST, TabPFN/SurvivalPFN targets.",
+      "temporal_landmark": "Day-99 landmark features; some public helpers rely on supplied data day<=99 contract; separate secondary inputs path filters visit days <=99. M18D aggregate static check found all raw test/train day columns <=99 in data, but not every builder enforces it.",
+      "training_population_and_eligibility": "Reads 1,146 training rows; no frozen 974/172 development-confirmation split; internal folds only for bagging, not selection or outer validation.",
+      "weight_provenance": "Offline weights solved from own public scores and prior public recipes; embedded public score intervals/order constraints, Gibbs sampler for latent levels and SLSQP trial weight solver; explicit public-board feedback dependence."
+    }
+  },
+  "progression_free_time_source_verification": {
+    "horizons_days": [
+      365.0,
+      730.0,
+      1095.0
+    ],
+    "landmark_day": 99.0,
+    "m30_inductive_replacement": "Same 12 regressors on training-only features; per-regressor training-reference step ECDF midrank of -prediction from inner cross-fitted outer-training OOF predictions; apply unchanged to validation; equal-weight arithmetic mean or probit aggregation; final training-reference component ECDF for ensemble-compatible scale.",
+    "preprocessing": {
+      "clip_quantiles": [
+        0.01,
+        0.99
+      ],
+      "final_fill": "fillna(0) after standardization",
+      "finite_protection_in_public_source": "Not explicit; M30 adds finite-value guard (replace non-finite with NaN before stats; fail closed if still non-finite).",
+      "imputation": "median",
+      "standardization": "pandas mean and std (ddof=1), zero std -> 1",
+      "support": "X.columns[(X.nunique() > 1) & (X.notna().mean() >= 0.15)]"
+    },
+    "public_risk_definition": "mean over 12 of rank01(-model.predict(scaled_features)); higher risk = earlier progression; within-batch ranks are transductive.",
+    "regressors_verified": {
+      "ExtraTreesRegressor": {
+        "max_features": 0.7,
+        "min_samples_leaf": 10,
+        "n_estimators": 160,
+        "random_state": "19 + horizon_index"
+      },
+      "HistGradientBoostingRegressor": {
+        "l2_regularization": 7.0,
+        "learning_rate": 0.04,
+        "max_iter": 130,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 25,
+        "random_state": "19 + horizon_index"
+      },
+      "Ridge": {
+        "alpha": 25.0
+      },
+      "SVR": {
+        "C": 0.35,
+        "epsilon": 0.12
+      }
+    },
+    "source_files": [
+      {
+        "location": "cell 2 embedded public_recipe73 module: rmst_targets + ProgressionFreeTime + time_tables",
+        "path": "other/23-recipe73.ipynb",
+        "sha256": "8ad92624b656612ee9a30e3cc780b3b11b675e0e047d9f2f00491fcda41b1bda"
+      },
+      {
+        "location": "cell 26 ProgressionFreeTime + time_tables",
+        "path": "other/novartis-bc-day-99-no-test-row-fits-lb-0-74.ipynb",
+        "sha256": "930bd134cbded6b6e46cd2e39b891435456f1fe4d89cac853a63d7f7378e563c"
+      }
+    ],
+    "target_formula": "t=max(PROGRESSDAY-99,0); e=PROGRESS bool; when=unique(t[e]); risk/fails vectorized KM; Y_i(h)=(n*RMST_full(h)-(n-1)*RMST_without_i(h))/h; no clipping"
+  },
+  "schema_version": "m30-public-methodology-audit-v1",
+  "technique_categories": {
+    "A_legitimate_predictive_modeling": [
+      "Multi-horizon Kaplan-Meier jackknife RMST pseudo-observation target (365/730/1095 days) with landmark-relative time and no clipping.",
+      "Ridge regression, ExtraTreesRegressor, HistGradientBoostingRegressor and SVR equal-weight risk ensemble on the shared training features.",
+      "Training-only 15% support/nunique>1/1-99 percentile clipping/median imputation/standardization preprocessing.",
+      "Documented physiological summaries (pulse pressure, mean arterial pressure, shock index, BMI, QTc, heart rate), landmark early/late medians and changes.",
+      "Direction-scaled QoL burden base/last/change, ECOG landmark summary, relative weight change, prior-record aggregates within Day-99 temporal contract.",
+      "Fixed-weight equal aggregation and Gaussian/probit normal-score aggregation when implemented inductively with training-reference normalization."
+    ],
+    "B_scientifically_valid_but_incompatible_with_current_environment": [
+      "CatBoost survival AFT/Cox and interval-hazard classifiers (not installed in main authorized runtime; CatBoost absent).",
+      "Experimental kernel Cox/pairwise methods requiring heavier matrix optimization and public recipe specifics; independent reimplementation feasible but outside bounded panel.",
+      "Full public 1,146-training layered ensembles (compute and pipeline scope differ; M30 frozen development only)."
+    ],
+    "C_requiring_additional_license_or_dependency_review": [
+      "TabPFN v2 checkpoints/wheels (Prior Labs License; project blocked pending approval).",
+      "SurvivalPFN offline dataset weights (Apache-2.0 but packed dataset license noted unchecked; previously evaluated negatively).",
+      "Torch runtime and CatBoost/sklearn dependency availability for external public pipelines; M30 uses existing local sklearn only."
+    ],
+    "D_leaderboard_optimized_or_unreliable": [
+      "Public-leaderboard-solved ensemble weights, including negative coefficients and weights fitted to public scores.",
+      "Live trial transductive weight solver using hidden test-row correlations, Gibbs/SLSQP optimization and published board order/score constraints.",
+      "Hard-coded published public-board weight dictionaries and registry/trial pull constants tuned by public feedback.",
+      "Within-test-batch rank normalization that depends on test cohort composition (non-invariant to batch composition even if C-index monotone within study).",
+      "Public markdown admits weights fit public part and degrade on held-out patients; public board comparison of chumajin blend shows local gain did not transfer."
+    ],
+    "E_prohibited_or_temporally_unsafe": [
+      "Masked-code identity inference (METALOC liver/bone/visceral, RECSTATUS ER/PR, PTMEDNAM endocrine/chemo class mappings) - prohibited by governance.",
+      "Test-row fitting / transductive model fitting on test features (h081 student, prior_records check) - prohibited and removed in LB 0.74 [goodpjw2008] edits.",
+      "Using PriorMED linked response/reason fields (public `pd`, last response/reason) contrary to P3 complete linked-field exclusion.",
+      "Runtime pip install of offline wheels, external checkpoints requires network/attachment and violates Kaggle Native Runtime First / no-install authorization.",
+      "Any use of confirmation/test outcomes or public leaderboard probing as tuning feedback; any full-data 1,146 research refit; STUDYTPE routing or production study-specific calibration."
+    ]
+  }
+}

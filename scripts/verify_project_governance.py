@@ -42,6 +42,7 @@ from novartis_pfs.governance.m28_artifacts import verify_m28_deliverables  # noq
 from novartis_pfs.governance.m29_artifacts import verify_m29_deliverables  # noqa: E402
 from novartis_pfs.governance.m29_1_artifacts import verify_m29_1_deliverables  # noqa: E402
 from novartis_pfs.governance.k06_artifacts import verify_k06_deliverables  # noqa: E402
+from novartis_pfs.governance.m30_artifacts import verify_m30_deliverables  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -61,6 +62,7 @@ def run_checks(repo_root: Path) -> dict:
     m29_deliverables = verify_m29_deliverables(repo_root, require_complete=True)
     m29_1_deliverables = verify_m29_1_deliverables(repo_root, require_complete=True)
     k06_deliverables = verify_k06_deliverables(repo_root, require_complete=True)
+    m30_deliverables = verify_m30_deliverables(repo_root, require_complete=True)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -123,6 +125,10 @@ def run_checks(repo_root: Path) -> dict:
         failures.extend(k06_deliverables.get("failures", []))
         if not k06_deliverables.get("failures"):
             failures.append("k06_deliverables")
+    if m30_deliverables.get("status") != "PASS" or not m30_deliverables.get("all_checks_passed"):
+        failures.extend(m30_deliverables.get("failures", []))
+        if not m30_deliverables.get("failures"):
+            failures.append("m30_deliverables")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -190,6 +196,10 @@ def run_checks(repo_root: Path) -> dict:
             "k06_registered_exact_count": k06_deliverables["registered_exact_count"],
             "k06_verified_report_count": k06_deliverables["verified_report_count"],
             "k06_registry_entry_verified": bool(k06_registry_entry.get("pass") is True),
+            "m30_deliverables_status": m30_deliverables["status"],
+            "m30_verified_count": m30_deliverables["verified_count"],
+            "m30_registered_exact_count": m30_deliverables["registered_exact_count"],
+            "m30_verified_report_count": m30_deliverables["verified_report_count"],
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

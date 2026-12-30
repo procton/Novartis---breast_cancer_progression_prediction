@@ -42,6 +42,11 @@ from novartis_pfs.governance.k06_artifacts import (
     K06_AUTHORIZED_NOTEBOOK_PATH as K06_AUTHORIZED_NOTEBOOK_PATH,
     K06_ALLOWED_NEW_CSV as K06_ALLOWED_NEW_CSV,
 )
+from novartis_pfs.governance.m30_artifacts import (
+    M30_AUTHORIZED_EXACT as M30_AUTHORIZED_EXACT,
+    M30_AUTHORIZED_NEW_PREFIXES as M30_AUTHORIZED_NEW_PREFIXES,
+    M30_ALLOWED_NEW_CSV as M30_ALLOWED_NEW_CSV,
+)
 
 from .config import (
     M23_CONFIG_SHA256,
@@ -188,6 +193,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(M29_ALLOWED_NEW_CSV)
         | set(M29_1_ALLOWED_NEW_CSV)
         | set(K06_ALLOWED_NEW_CSV)
+        | set(M30_ALLOWED_NEW_CSV)
     )
     allowed_new_roots = (
         "src/novartis_pfs/m25r_2/",
@@ -203,6 +209,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         *M29_AUTHORIZED_NEW_PREFIXES,
         *M29_1_AUTHORIZED_NEW_PREFIXES,
         *K06_AUTHORIZED_NEW_PREFIXES,
+        *M30_AUTHORIZED_NEW_PREFIXES,
     )
     allowed_new_exact = (
         set(EXPECTED_DELIVERABLES)
@@ -216,6 +223,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(M29_AUTHORIZED_EXACT)
         | set(M29_1_AUTHORIZED_EXACT)
         | set(K06_AUTHORIZED_EXACT)
+        | set(M30_AUTHORIZED_EXACT)
         | {M27AR_MANIFEST_PATH, "src/novartis_pfs/governance/m27ar_artifacts.py"}
         | {
             "configs/m25r_2_temporal_integrity.json",

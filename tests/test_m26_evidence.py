@@ -304,7 +304,7 @@ def test_reports_aggregate_only_no_patient_identifiers_and_protected_evidence() 
     assert not (ROOT / "submission.csv").exists()
     # Live notebook registry unchanged and valid; no M26 notebook was produced.
     registry = verify_release_registry(ROOT)
-    assert registry["status"] == "PASS" and registry["registered_entry_count"] == 13
+    assert registry["status"] == "PASS" and registry["registered_entry_count"] == 15
     assert registry["tracked_notebook_count"] == 12
     assert not list(ROOT.glob("notebooks/**/*m26*"))
     # Raw CSVs count unchanged and no new dependencies declared in M26 config/runner.
@@ -319,7 +319,7 @@ def test_reports_aggregate_only_no_patient_identifiers_and_protected_evidence() 
     payload = json.loads(proc.stdout)
     assert payload["status"] == "PASS" and payload["all_checks_passed"] is True
     assert payload["summary"]["migration_entries"] == 24
-    assert payload["summary"]["registered_notebooks"] == 13
+    assert payload["summary"]["registered_notebooks"] == 15
     assert payload["summary"]["onboarding_questions_answered"] == 20
 
 

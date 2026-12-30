@@ -1,0 +1,2136 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_file_sha256": "8ce35b6b47892428bc3dbf41d2d110eba8d760f6a0a0d43b7cd9caf7685cb2da",
+  "date": "2026-12-30",
+  "experiment_fingerprint": "b60cc703b3fe885f3926069f046566429aafe6a6425bfb73c4e4b4489c34cf2d",
+  "implementation_combined_sha256": "9242ebf8a8696aea220f5bf9be97720910545ade7d97570de0f2658e21c5fb5d",
+  "implementation_version": "m30-competitive-reconstruction-v1",
+  "milestone": "M30",
+  "prohibited_inputs_absent": {
+    "checked_in_all_representations": true,
+    "columns": [
+      "USUBJID",
+      "STUDYTYPE",
+      "PROGRESS",
+      "PROGRESSDAY",
+      "row_order",
+      "file_path",
+      "split_membership"
+    ]
+  },
+  "representations": {
+    "F1_COMPACT": {
+      "block_map": {
+        "age_group": "clinical_baseline",
+        "ecog_baseline": "ecog",
+        "ecog_best": "ecog",
+        "ecog_change": "ecog",
+        "ecog_improved": "ecog",
+        "ecog_latest": "ecog",
+        "ecog_worsened": "ecog",
+        "ecog_worst": "ecog",
+        "ethnicity": "clinical_baseline",
+        "histologic_grade_ordinal": "clinical_baseline",
+        "histologic_grade_unknown": "clinical_baseline",
+        "locoregional_indicator": "clinical_baseline",
+        "menopausal_status": "clinical_baseline",
+        "metastatic_indicator": "clinical_baseline",
+        "metastatic_location_slot_1": "clinical_baseline",
+        "metastatic_location_slot_2": "clinical_baseline",
+        "metastatic_location_slot_3": "clinical_baseline",
+        "metastatic_location_slot_4": "clinical_baseline",
+        "metastatic_location_slot_5": "clinical_baseline",
+        "metastatic_location_slot_6": "clinical_baseline",
+        "receptor_status_slot_1": "clinical_baseline",
+        "receptor_status_slot_2": "clinical_baseline",
+        "receptor_status_slot_3": "clinical_baseline",
+        "stage_baseline": "clinical_baseline",
+        "stage_initial": "clinical_baseline",
+        "therapy_class_chemotherapy": "clinical_baseline",
+        "therapy_class_nsai": "clinical_baseline",
+        "therapy_class_sai": "clinical_baseline",
+        "therapy_class_serd": "clinical_baseline",
+        "time_since_initial_diagnosis_days": "clinical_baseline"
+      },
+      "raw_columns": [
+        "age_group",
+        "menopausal_status",
+        "ethnicity",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "metastatic_indicator",
+        "locoregional_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst",
+        "ecog_improved",
+        "ecog_worsened"
+      ],
+      "raw_feature_count": 30,
+      "source": "accepted M28/M29 compact clinical_baseline + ecog representation (30 columns)",
+      "temporal_policy": "accepted M25R.2 P3 transfer contract where applicable; clinical/ECOG features baseline/Day<=99 only"
+    },
+    "F2_SHARED_TRANSFER": {
+      "features": [
+        {
+          "block": "clinical_baseline",
+          "name": "age_group",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "menopausal_status",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "ethnicity",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "stage_initial",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "stage_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "time_since_initial_diagnosis_days",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "metastatic_indicator",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "locoregional_indicator",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "metastatic_location_slot_1",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "metastatic_location_slot_2",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "metastatic_location_slot_3",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "metastatic_location_slot_4",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "metastatic_location_slot_5",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "metastatic_location_slot_6",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "receptor_status_slot_1",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "receptor_status_slot_2",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "receptor_status_slot_3",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "histologic_grade_ordinal",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "histologic_grade_unknown",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "therapy_class_serd",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "therapy_class_nsai",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "therapy_class_sai",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_baseline",
+          "name": "therapy_class_chemotherapy",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_enhancements",
+          "name": "metastatic_site_count",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_enhancements",
+          "name": "stage_initial_baseline_gap",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_enhancements",
+          "name": "therapy_class_count",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "clinical_enhancements",
+          "name": "age_group_x_metastatic",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecog",
+          "name": "ecog_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecog",
+          "name": "ecog_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecog",
+          "name": "ecog_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecog",
+          "name": "ecog_best",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecog",
+          "name": "ecog_worst",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecog",
+          "name": "ecog_improved",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecog",
+          "name": "ecog_worsened",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_hrtrate_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_hrtrate_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_hrtrate_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_diabp_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_diabp_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_diabp_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_sysbp_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_sysbp_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_sysbp_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_weight_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_weight_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_weight_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_height_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_bmi_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_bmi_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_bmi_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_pulse_pressure_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_pulse_pressure_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_pulse_pressure_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_hrtrate_rel_change_pct",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_hrtrate_slope_per_day",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_hrtrate_median",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_diabp_rel_change_pct",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_diabp_slope_per_day",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_diabp_median",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_sysbp_rel_change_pct",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_sysbp_slope_per_day",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_sysbp_median",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_weight_rel_change_pct",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_weight_slope_per_day",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_weight_median",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_weight_min",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "vitals",
+          "name": "vs_weight_max",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_global_health_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_global_health_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_global_health_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_function_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_function_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_function_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_symptom_burden_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_symptom_burden_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_symptom_burden_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_global_health_worst",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_global_health_best",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_function_worst",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_function_best",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_symptom_burden_worst",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs1",
+          "name": "qs1_symptom_burden_best",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_symptoms_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_symptoms_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_symptoms_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_function_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_function_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_function_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_symptoms_worst",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_symptoms_best",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_function_worst",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "qs2",
+          "name": "qs2_function_best",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_qtcftime_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_qtcftime_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_qtcftime_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_qtinterv_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_qtinterv_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_qtinterv_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_qtc_category_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_qtc_category_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_rrinterv_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_rrinterv_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_rrinterv_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_egheartrat_baseline",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_egheartrat_latest",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "ecg",
+          "name": "ecg_egheartrat_change",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_class_1",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_class_2",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_class_3",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_class_4",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_class_5",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_class_6",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_recorded_class_count",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_setting_adjuvant",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_setting_neoadjuvant",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_setting_other",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_response_favorable",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_response_progression",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_response_stable",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_reason_progression_induced",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_valid_duration_max_days",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_valid_duration_median_days",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_days_since_latest_known_end",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_med",
+          "name": "priormed_days_since_earliest_known_start",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_recorded_start_day_count",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_distinct_location_count",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_multiple_recorded_locations",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_setting_adjuvant",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_setting_neoadjuvant",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_setting_other",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_location_1",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_location_2",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_location_3",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_location_4",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_location_5",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_location_6",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_valid_duration_max_days",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_valid_duration_median_days",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_days_since_latest_known_end",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_rad",
+          "name": "priorrad_days_since_earliest_known_start",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_sur",
+          "name": "priorsurgery_recorded_day_count",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_sur",
+          "name": "priorsurgery_days_since_latest_surgery",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_sur",
+          "name": "priorsurgery_residual_no_disease",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_sur",
+          "name": "priorsurgery_residual_yes_disease",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_sur",
+          "name": "priorsurgery_residual_not_applicable_98",
+          "representation": "F2_SHARED_TRANSFER"
+        },
+        {
+          "block": "prior_sur",
+          "name": "priorsurgery_residual_unknown_99",
+          "representation": "F2_SHARED_TRANSFER"
+        }
+      ],
+      "raw_columns": [
+        "age_group",
+        "menopausal_status",
+        "ethnicity",
+        "stage_initial",
+        "stage_baseline",
+        "time_since_initial_diagnosis_days",
+        "metastatic_indicator",
+        "locoregional_indicator",
+        "metastatic_location_slot_1",
+        "metastatic_location_slot_2",
+        "metastatic_location_slot_3",
+        "metastatic_location_slot_4",
+        "metastatic_location_slot_5",
+        "metastatic_location_slot_6",
+        "receptor_status_slot_1",
+        "receptor_status_slot_2",
+        "receptor_status_slot_3",
+        "histologic_grade_ordinal",
+        "histologic_grade_unknown",
+        "therapy_class_serd",
+        "therapy_class_nsai",
+        "therapy_class_sai",
+        "therapy_class_chemotherapy",
+        "metastatic_site_count",
+        "stage_initial_baseline_gap",
+        "therapy_class_count",
+        "age_group_x_metastatic",
+        "ecog_baseline",
+        "ecog_latest",
+        "ecog_change",
+        "ecog_best",
+        "ecog_worst",
+        "ecog_improved",
+        "ecog_worsened",
+        "vs_hrtrate_baseline",
+        "vs_hrtrate_latest",
+        "vs_hrtrate_change",
+        "vs_diabp_baseline",
+        "vs_diabp_latest",
+        "vs_diabp_change",
+        "vs_sysbp_baseline",
+        "vs_sysbp_latest",
+        "vs_sysbp_change",
+        "vs_weight_baseline",
+        "vs_weight_latest",
+        "vs_weight_change",
+        "vs_height_baseline",
+        "vs_bmi_baseline",
+        "vs_bmi_latest",
+        "vs_bmi_change",
+        "vs_pulse_pressure_baseline",
+        "vs_pulse_pressure_latest",
+        "vs_pulse_pressure_change",
+        "vs_hrtrate_rel_change_pct",
+        "vs_hrtrate_slope_per_day",
+        "vs_hrtrate_median",
+        "vs_diabp_rel_change_pct",
+        "vs_diabp_slope_per_day",
+        "vs_diabp_median",
+        "vs_sysbp_rel_change_pct",
+        "vs_sysbp_slope_per_day",
+        "vs_sysbp_median",
+        "vs_weight_rel_change_pct",
+        "vs_weight_slope_per_day",
+        "vs_weight_median",
+        "vs_weight_min",
+        "vs_weight_max",
+        "qs1_global_health_baseline",
+        "qs1_global_health_latest",
+        "qs1_global_health_change",
+        "qs1_function_baseline",
+        "qs1_function_latest",
+        "qs1_function_change",
+        "qs1_symptom_burden_baseline",
+        "qs1_symptom_burden_latest",
+        "qs1_symptom_burden_change",
+        "qs1_global_health_worst",
+        "qs1_global_health_best",
+        "qs1_function_worst",
+        "qs1_function_best",
+        "qs1_symptom_burden_worst",
+        "qs1_symptom_burden_best",
+        "qs2_symptoms_baseline",
+        "qs2_symptoms_latest",
+        "qs2_symptoms_change",
+        "qs2_function_baseline",
+        "qs2_function_latest",
+        "qs2_function_change",
+        "qs2_symptoms_worst",
+        "qs2_symptoms_best",
+        "qs2_function_worst",
+        "qs2_function_best",
+        "ecg_qtcftime_baseline",
+        "ecg_qtcftime_latest",
+        "ecg_qtcftime_change",
+        "ecg_qtinterv_baseline",
+        "ecg_qtinterv_latest",
+        "ecg_qtinterv_change",
+        "ecg_qtc_category_baseline",
+        "ecg_qtc_category_latest",
+        "ecg_rrinterv_baseline",
+        "ecg_rrinterv_latest",
+        "ecg_rrinterv_change",
+        "ecg_egheartrat_baseline",
+        "ecg_egheartrat_latest",
+        "ecg_egheartrat_change",
+        "priormed_class_1",
+        "priormed_class_2",
+        "priormed_class_3",
+        "priormed_class_4",
+        "priormed_class_5",
+        "priormed_class_6",
+        "priormed_recorded_class_count",
+        "priormed_setting_adjuvant",
+        "priormed_setting_neoadjuvant",
+        "priormed_setting_other",
+        "priormed_response_favorable",
+        "priormed_response_progression",
+        "priormed_response_stable",
+        "priormed_reason_progression_induced",
+        "priormed_valid_duration_max_days",
+        "priormed_valid_duration_median_days",
+        "priormed_days_since_latest_known_end",
+        "priormed_days_since_earliest_known_start",
+        "priorrad_recorded_start_day_count",
+        "priorrad_distinct_location_count",
+        "priorrad_multiple_recorded_locations",
+        "priorrad_setting_adjuvant",
+        "priorrad_setting_neoadjuvant",
+        "priorrad_setting_other",
+        "priorrad_location_1",
+        "priorrad_location_2",
+        "priorrad_location_3",
+        "priorrad_location_4",
+        "priorrad_location_5",
+        "priorrad_location_6",
+        "priorrad_valid_duration_max_days",
+        "priorrad_valid_duration_median_days",
+        "priorrad_days_since_latest_known_end",
+        "priorrad_days_since_earliest_known_start",
+        "priorsurgery_recorded_day_count",
+        "priorsurgery_days_since_latest_surgery",
+        "priorsurgery_residual_no_disease",
+        "priorsurgery_residual_yes_disease",
+        "priorsurgery_residual_not_applicable_98",
+        "priorsurgery_residual_unknown_99"
+      ],
+      "raw_feature_count": 146,
+      "source": "accepted F_SHARED_TRANSFER_V2 under M25R.2 P3 temporal contract",
+      "temporal_policy": "P3 complete linked PriorMED response/reason exclusion; explicit future starts rejected; Day<=99 inclusive"
+    },
+    "F3_PUBLIC_REFERENCE_SAFE": {
+      "assessment": {
+        "anthropometric_transformations": "Included: BMI with documented HEIGHT 125-215 filter and relative weight change; no fabricated height/weight.",
+        "baseline_and_follow_up_differences": "Included: public landmark weights, ECOG, QoL burden, physiology and weight early/late differences; missing endpoints preserved.",
+        "blood_pressure_and_pulse_derived_measures": "Included: pulse pressure, mean arterial pressure, shock index, QTc corrected interval and pooled heart rate; documented physiological formulas.",
+        "ecog_evolution": "Partially included: public landmark_table ECOG_base/ECOG_last scaled by 1/4; public ECOG_change is not part of ProgressionFreeTime TIME_COLUMNS and was not added.",
+        "exclusions_vs_public": [
+          "Excluded public `pd` feature because it encodes PriorMED linked PTMEDREAS==1 or PTMEDBRESP==4, both blanked under P3 complete linked-field exclusion.",
+          "Excluded study-specific trial/registry feature table split: a single unified registry-view physiology representation is applied to all patients; STUDYTYPE is never a predictor or routing input.",
+          "Excluded transductive within-batch ranking and public-score weights; finalized predictions use inductive training-reference ECDF normalization only.",
+          "Excluded public feature components with masked identity inference or non-documented clinical composites (METALOC/RECSTATUS/PTMEDNAM class-to-organ/drug identity mappings)."
+        ],
+        "explicit_clinical_interactions": "Assessed: public probit_table contains documented product terms (e.g. age x menopausal, ECOG x shock, grade x treatment recency) outside ProgressionFreeTime; they were not added to preserve the verified ProgressionFreeTime source contract. No masked-identity or P3-linked interactions were created.",
+        "fit_scope": "F3 features are fixed deterministic transformations with no training statistics; training-only support/clip/median/standardization is fitted inside each outer fold by the RMST12 preprocessor.",
+        "physiological_summaries": "Included: early/late/change medians for pulse, arterial pressure, shock index, BMI, QTc and pooled heart rate from public physiology_table; windows [-45,14] and [56,99] match verified source.",
+        "prior_treatment_aggregates": "Included: prior-record flag and distinct opaque class count; linked PTMEDBRESP/PTMEDREAS excluded under P3; public `pd` feature excluded; free interval from eligible end<=0 preserved.",
+        "qol_summaries": "Included: public 5-score direction-scaled QoL burden base/last/change from QS1/QS2; missing skipna semantics preserved.",
+        "toxicity_summaries": "Assessed: ProgressionFreeTime TIME_COLUMNS contains no raw-main toxicity features; public toxicity totals/sparse slots and probit-table toxicity counts belong to other components and are not part of this locked F3 RMST12 representation. Raw-main toxicity stresses are legitimate representation no-ops for F3."
+      },
+      "feature_specs": [
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline documented age group category",
+          "name": "f3_age_group",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:AGEGROUP",
+          "temporal_or_semantic_note": "categorical/ordinal opaque group; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline documented menopausal category",
+          "name": "f3_menopausal_status",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:MENOSTAT",
+          "temporal_or_semantic_note": "documented category; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline documented indicator",
+          "name": "f3_metastatic_indicator",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:META",
+          "temporal_or_semantic_note": "documented semantics"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline documented indicator",
+          "name": "f3_locoregional_indicator",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:LOC",
+          "temporal_or_semantic_note": "documented semantics"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline histologic grade 1-4; high=grade>=3; 99/missing preserved",
+          "name": "f3_grade_high",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:HISTGRAD",
+          "temporal_or_semantic_note": "documented grade semantics"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "stage==8 de novo; missing preserved",
+          "name": "f3_denovo",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:STAGEINIT",
+          "temporal_or_semantic_note": "documented stage category"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "count of positive masked metastatic location slots",
+          "name": "f3_n_mloc",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:METALOC1-6",
+          "temporal_or_semantic_note": "masked opaque slots; count only"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked location slot",
+          "name": "f3_metastatic_location_slot_1",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:METALOC1",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked location slot",
+          "name": "f3_metastatic_location_slot_2",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:METALOC2",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked location slot",
+          "name": "f3_metastatic_location_slot_3",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:METALOC3",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked location slot",
+          "name": "f3_metastatic_location_slot_4",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:METALOC4",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked location slot",
+          "name": "f3_metastatic_location_slot_5",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:METALOC5",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked location slot",
+          "name": "f3_metastatic_location_slot_6",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:METALOC6",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked receptor slot",
+          "name": "f3_receptor_status_slot_1",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:RECSTATUS1",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked receptor slot",
+          "name": "f3_receptor_status_slot_2",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:RECSTATUS2",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline masked receptor slot",
+          "name": "f3_receptor_status_slot_3",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:RECSTATUS3",
+          "temporal_or_semantic_note": "masked opaque; no identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline current therapy indicator",
+          "name": "f3_therapy_serd",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:THERAPY1",
+          "temporal_or_semantic_note": "documented SERD/Fulvestrant semantics"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline current therapy indicator",
+          "name": "f3_therapy_nsai",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:THERAPY2",
+          "temporal_or_semantic_note": "documented non-steroidal AI semantics"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline current therapy indicator",
+          "name": "f3_therapy_sai",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:THERAPY3",
+          "temporal_or_semantic_note": "documented steroidal AI semantics"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "baseline current therapy indicator",
+          "name": "f3_therapy_chemotherapy",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:THERAPY4",
+          "temporal_or_semantic_note": "documented chemotherapy semantics"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "log1p(max(-STAGEINITDAY,0)/365.25); baseline history",
+          "name": "f3_since_log_years",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "main:STAGEINITDAY",
+          "temporal_or_semantic_note": "negative/prior days allowed; temporal-safe"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "any prior medication row with start <= 0",
+          "name": "f3_prior",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "PriorMED",
+          "temporal_or_semantic_note": "P3 source; start<=0; no future start"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "distinct opaque class count among start<=0 rows",
+          "name": "f3_n_prior_med_classes",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "PriorMED:PTMEDNAM",
+          "temporal_or_semantic_note": "count only; no class identity inference"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "log1p(-max end<=0/365.25) among start<=0 rows",
+          "name": "f3_free_log_years",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "PriorMED:PTMEDENDDAY",
+          "temporal_or_semantic_note": "P3 source; future/positive end unused; missing preserved"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median ECOG/4 clipped [0,1] in days [-45,14]",
+          "name": "f3_ecog_base",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "ECOG:ECOGDAY/ECOG",
+          "temporal_or_semantic_note": "public landmark scaling; missing preserved"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median ECOG/4 clipped [0,1] in days [56,99]",
+          "name": "f3_ecog_last",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "ECOG:ECOGDAY/ECOG",
+          "temporal_or_semantic_note": "public landmark scaling; missing preserved"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "mean of 5 direction-scaled QoL scores (0 well-1 ill) in [-45,14]",
+          "name": "f3_burden_base",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "QS1/QS2",
+          "temporal_or_semantic_note": "documented direction; missing skipna"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "mean of 5 direction-scaled QoL scores in [56,99]",
+          "name": "f3_burden_last",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "QS1/QS2",
+          "temporal_or_semantic_note": "documented direction; missing skipna"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "mean of per-score late-minus-early changes",
+          "name": "f3_burden_change",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "QS1/QS2",
+          "temporal_or_semantic_note": "missing endpoint preserved"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "(late median - early median)/early median",
+          "name": "f3_weight_change",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:WEIGHT",
+          "temporal_or_semantic_note": "early [-45,14], late [56,99]"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [-45,14]",
+          "name": "f3_pulse_early",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:SYSBP-DIABP (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [56,99]",
+          "name": "f3_pulse_late",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:SYSBP-DIABP (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "late minus early",
+          "name": "f3_pulse_change",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:SYSBP-DIABP (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [-45,14]",
+          "name": "f3_arterial_early",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:(SYSBP+2*DIABP)/3 (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [56,99]",
+          "name": "f3_arterial_late",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:(SYSBP+2*DIABP)/3 (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "late minus early",
+          "name": "f3_arterial_change",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:(SYSBP+2*DIABP)/3 (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [-45,14]",
+          "name": "f3_shock_early",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:HRTRATE/SYSBP (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [56,99]",
+          "name": "f3_shock_late",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:HRTRATE/SYSBP (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "late minus early",
+          "name": "f3_shock_change",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:HRTRATE/SYSBP (SYSBP>DIABP)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [-45,14]",
+          "name": "f3_bmi_early",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:WEIGHT/(HEIGHT/100)^2 (HEIGHT 125-215)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [56,99]",
+          "name": "f3_bmi_late",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:WEIGHT/(HEIGHT/100)^2 (HEIGHT 125-215)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "late minus early",
+          "name": "f3_bmi_change",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:WEIGHT/(HEIGHT/100)^2 (HEIGHT 125-215)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [-45,14]",
+          "name": "f3_qtc_early",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "ECG:QTc formula/fallback",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [56,99]",
+          "name": "f3_qtc_late",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "ECG:QTc formula/fallback",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "late minus early",
+          "name": "f3_qtc_change",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "ECG:QTc formula/fallback",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [-45,14]",
+          "name": "f3_rate_early",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:HRTRATE + ECG:EGHEARTRAT pooled (35-180)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "median in days [56,99]",
+          "name": "f3_rate_late",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:HRTRATE + ECG:EGHEARTRAT pooled (35-180)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        },
+        {
+          "fit_type": "fixed_rule_no_training_statistics",
+          "forbidden_identifiers_or_outcomes": false,
+          "formula_or_window": "late minus early",
+          "name": "f3_rate_change",
+          "p3_compliant": true,
+          "representation": "F3_PUBLIC_REFERENCE_SAFE",
+          "source": "VS:HRTRATE + ECG:EGHEARTRAT pooled (35-180)",
+          "temporal_or_semantic_note": "public physiology_table formula; finite/inf protected"
+        }
+      ],
+      "p3_exclusions": [
+        "public `pd` feature excluded (linked PriorMED response/reason blanked under P3)"
+      ],
+      "public_source_notebook_sha256": "8ad92624b656612ee9a30e3cc780b3b11b675e0e047d9f2f00491fcda41b1bda",
+      "raw_columns": [
+        "f3_age_group",
+        "f3_menopausal_status",
+        "f3_metastatic_indicator",
+        "f3_locoregional_indicator",
+        "f3_grade_high",
+        "f3_denovo",
+        "f3_n_mloc",
+        "f3_metastatic_location_slot_1",
+        "f3_metastatic_location_slot_2",
+        "f3_metastatic_location_slot_3",
+        "f3_metastatic_location_slot_4",
+        "f3_metastatic_location_slot_5",
+        "f3_metastatic_location_slot_6",
+        "f3_receptor_status_slot_1",
+        "f3_receptor_status_slot_2",
+        "f3_receptor_status_slot_3",
+        "f3_therapy_serd",
+        "f3_therapy_nsai",
+        "f3_therapy_sai",
+        "f3_therapy_chemotherapy",
+        "f3_since_log_years",
+        "f3_prior",
+        "f3_n_prior_med_classes",
+        "f3_free_log_years",
+        "f3_ecog_base",
+        "f3_ecog_last",
+        "f3_burden_base",
+        "f3_burden_last",
+        "f3_burden_change",
+        "f3_weight_change",
+        "f3_pulse_early",
+        "f3_pulse_late",
+        "f3_pulse_change",
+        "f3_arterial_early",
+        "f3_arterial_late",
+        "f3_arterial_change",
+        "f3_shock_early",
+        "f3_shock_late",
+        "f3_shock_change",
+        "f3_bmi_early",
+        "f3_bmi_late",
+        "f3_bmi_change",
+        "f3_qtc_early",
+        "f3_qtc_late",
+        "f3_qtc_change",
+        "f3_rate_early",
+        "f3_rate_late",
+        "f3_rate_change"
+      ],
+      "raw_feature_count": 48,
+      "scenario_frame_metadata": {
+        "HO01_HISTORICAL_TIMING_UNCERTAINTY": {
+          "build_seconds": 0.15270691500018074,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "cfd5a0276148fb159698b1ffff173935ffee39ed0dfc84f4f12ba0111d369e49",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "HO01_HISTORICAL_TIMING_UNCERTAINTY",
+          "source_provenance": "m24b.transform_frames[heldout][HO01_HISTORICAL_TIMING_UNCERTAINTY].sources"
+        },
+        "HO02_COMBINED_TEMPORAL_UNCERTAINTY": {
+          "build_seconds": 0.1507538409996414,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "cfd5a0276148fb159698b1ffff173935ffee39ed0dfc84f4f12ba0111d369e49",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "HO02_COMBINED_TEMPORAL_UNCERTAINTY",
+          "source_provenance": "m24b.transform_frames[heldout][HO02_COMBINED_TEMPORAL_UNCERTAINTY].sources"
+        },
+        "HO03_EARLY_OBSERVATION_CONCENTRATION": {
+          "build_seconds": 0.13941517600005682,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "f811f7cd4922e302f6b5e2ad013b5f2e18354ea00109d3c7edfa490b3f653d40",
+          "missing_cells": 16271,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "HO03_EARLY_OBSERVATION_CONCENTRATION",
+          "source_provenance": "m24b.transform_frames[heldout][HO03_EARLY_OBSERVATION_CONCENTRATION].sources"
+        },
+        "HO04_LATE_OBSERVATION_CONCENTRATION": {
+          "build_seconds": 0.13491624299967953,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "8a2207b4f0efd224d614227508a7ab1a7a718a6a34c954de7738df1ecf9f399f",
+          "missing_cells": 9935,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "HO04_LATE_OBSERVATION_CONCENTRATION",
+          "source_provenance": "m24b.transform_frames[heldout][HO04_LATE_OBSERVATION_CONCENTRATION].sources"
+        },
+        "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION": {
+          "build_seconds": 0.12032809100037412,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "dd5157cd01803b46eab3e87056e21adbb06fe79cfbbeff522c0144d43f68f7ed",
+          "missing_cells": 11656,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION",
+          "source_provenance": "m24b.transform_frames[heldout][HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION].sources"
+        },
+        "HO06_SPARSE_FOLLOWUP_COMBINATION": {
+          "build_seconds": 0.1323591329996816,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "2417a1f61e81803fde208c8b83a70ce6149c5cab635b48dd0118ad4b2a849993",
+          "missing_cells": 12395,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "HO06_SPARSE_FOLLOWUP_COMBINATION",
+          "source_provenance": "m24b.transform_frames[heldout][HO06_SPARSE_FOLLOWUP_COMBINATION].sources"
+        },
+        "HO07_TOXICITY_LONGITUDINAL_REDUCTION": {
+          "build_seconds": 0.11494832000016686,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "b213fc8c76f916d04aeab6f94fb6e070592e27b8b88befcf282b5686d847df00",
+          "missing_cells": 18506,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "HO07_TOXICITY_LONGITUDINAL_REDUCTION",
+          "source_provenance": "m24b.transform_frames[heldout][HO07_TOXICITY_LONGITUDINAL_REDUCTION].sources"
+        },
+        "HO08_EARLY_HISTORY_MODALITY_DISRUPTION": {
+          "build_seconds": 0.13730154299992137,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "68a8c06cae8aa61e1843200ddb316c65da180e1f04b118df7a7a7b4256e00241",
+          "missing_cells": 10945,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "HO08_EARLY_HISTORY_MODALITY_DISRUPTION",
+          "source_provenance": "m24b.transform_frames[heldout][HO08_EARLY_HISTORY_MODALITY_DISRUPTION].sources"
+        },
+        "K01_S_ECOG_BASELINE_ONLY": {
+          "build_seconds": 0.1481346760001543,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "244ff20f79dc7226995161e92fb7dcac7db5fa58c40f1fdafae3d3f127bb0cef",
+          "missing_cells": 9827,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "K01_S_ECOG_BASELINE_ONLY",
+          "source_provenance": "m24b.m21.stress_inputs[K01_S_ECOG_BASELINE_ONLY].sources"
+        },
+        "K01_S_ECOG_DROPOUT": {
+          "build_seconds": 0.14523679000012635,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "a66c42c7e6431eb02889abf4183172563bc665f8f7c01f4e9fb166cd9cb377ad",
+          "missing_cells": 10683,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "K01_S_ECOG_DROPOUT",
+          "source_provenance": "m24b.m21.stress_inputs[K01_S_ECOG_DROPOUT].sources"
+        },
+        "K01_S_ECOG_FOLLOWUP_ONLY": {
+          "build_seconds": 0.15067415199973766,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "14abb09f06e78b7e35b10bd239c628eafb2ca8f7b70ec63acc89d9ea257f6df9",
+          "missing_cells": 9670,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "K01_S_ECOG_FOLLOWUP_ONLY",
+          "source_provenance": "m24b.m21.stress_inputs[K01_S_ECOG_FOLLOWUP_ONLY].sources"
+        },
+        "M12C_S_CM_DETAIL_ABSENT": {
+          "build_seconds": 0.1550069939999048,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M12C_S_CM_DETAIL_ABSENT",
+          "source_provenance": "m24b.m21.stress_inputs[M12C_S_CM_DETAIL_ABSENT].sources"
+        },
+        "M12C_S_MH_DETAIL_ABSENT": {
+          "build_seconds": 0.1567713909998929,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M12C_S_MH_DETAIL_ABSENT",
+          "source_provenance": "m24b.m21.stress_inputs[M12C_S_MH_DETAIL_ABSENT].sources"
+        },
+        "M12C_S_PRIOR_MODALITIES_UNAVAILABLE": {
+          "build_seconds": 0.13721894099990095,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "c5e27d35bc25a977f44a8851198b460b46b9c7f0db7dbbb831bbf7aad5bc15b5",
+          "missing_cells": 9602,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M12C_S_PRIOR_MODALITIES_UNAVAILABLE",
+          "source_provenance": "m24b.m21.stress_inputs[M12C_S_PRIOR_MODALITIES_UNAVAILABLE].sources"
+        },
+        "M12C_S_PRIOR_SEQUENCE_DEGRADED": {
+          "build_seconds": 0.1519335759999194,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "370fdb73b2e4dd8373ec2452206c0e0e80fb8ad32075561193bd5c58c90e3eb9",
+          "missing_cells": 9121,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M12C_S_PRIOR_SEQUENCE_DEGRADED",
+          "source_provenance": "m24b.m21.stress_inputs[M12C_S_PRIOR_SEQUENCE_DEGRADED].sources"
+        },
+        "M12C_S_TOXICITY_ABSENT": {
+          "build_seconds": 0.1537666489998628,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M12C_S_TOXICITY_ABSENT",
+          "source_provenance": "m24b.m21.stress_inputs[M12C_S_TOXICITY_ABSENT].sources"
+        },
+        "M12C_S_TOX_DETAIL_UNAVAILABLE": {
+          "build_seconds": 0.15178967300016666,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M12C_S_TOX_DETAIL_UNAVAILABLE",
+          "source_provenance": "m24b.m21.stress_inputs[M12C_S_TOX_DETAIL_UNAVAILABLE].sources"
+        },
+        "M21_S_METASTATIC_UNKNOWN": {
+          "build_seconds": 0.15446885199980898,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "3385ba1accfa98415a02f2a51ea09a66ce33a42ccc4978ad3c7194f4ae500d29",
+          "missing_cells": 15925,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M21_S_METASTATIC_UNKNOWN",
+          "source_provenance": "m21_blanked_main[M21_S_METASTATIC_UNKNOWN]"
+        },
+        "M21_S_RECEPTOR_UNKNOWN": {
+          "build_seconds": 0.15545637400009582,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "8fea7305c8e804ceba9f35835e77920da60cfbc23f0d0c7f835b4a2e957b3486",
+          "missing_cells": 11756,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M21_S_RECEPTOR_UNKNOWN",
+          "source_provenance": "m21_blanked_main[M21_S_RECEPTOR_UNKNOWN]"
+        },
+        "M21_S_STAGE_HISTORY_UNKNOWN": {
+          "build_seconds": 0.15595184999983758,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "889a852773bf219b8de78c0537d062225c7fab8cf0f08021a9de134d9e95ab8f",
+          "missing_cells": 10032,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M21_S_STAGE_HISTORY_UNKNOWN",
+          "source_provenance": "m21_blanked_main[M21_S_STAGE_HISTORY_UNKNOWN]"
+        },
+        "M21_S_THERAPY_UNKNOWN": {
+          "build_seconds": 0.15503696299992953,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "5a59feed9b420231fa759e1dd78c1e14167d9f4f8ece84a73b742081d38ed032",
+          "missing_cells": 13003,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "M21_S_THERAPY_UNKNOWN",
+          "source_provenance": "m21_blanked_main[M21_S_THERAPY_UNKNOWN]"
+        },
+        "S01": {
+          "build_seconds": 0.15272064300006605,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S01",
+          "source_provenance": "m24b.m21.stress_inputs[S01].sources"
+        },
+        "S02_50pct": {
+          "build_seconds": 0.13048714500018832,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "c8ce65887e385d802761870d5bb42edc47e64c0d6b58a592e33f89f9a5684072",
+          "missing_cells": 15436,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S02_50pct",
+          "source_provenance": "m24b.m21.stress_inputs[S02_50pct].sources"
+        },
+        "S02_75pct": {
+          "build_seconds": 0.14214975400000185,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "4d0951b888dc89d8b6000c3b5eb36e21819cd8d8a443b12f393172ef91c79374",
+          "missing_cells": 11769,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S02_75pct",
+          "source_provenance": "m24b.m21.stress_inputs[S02_75pct].sources"
+        },
+        "S03_input_ablation": {
+          "build_seconds": 0.15281271100002414,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S03_input_ablation",
+          "source_provenance": "m24b.m21.stress_inputs[S03_input_ablation].sources"
+        },
+        "S04": {
+          "build_seconds": 0.15217600400001174,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S04",
+          "source_provenance": "m24b.m21.stress_inputs[S04].sources"
+        },
+        "S05a_ecg_absent": {
+          "build_seconds": 0.1437756690002061,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "e21d9ec0488c62d2f126cf546121af073d8bb786bbb53b344c645ce5a01d0ced",
+          "missing_cells": 10225,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S05a_ecg_absent",
+          "source_provenance": "m24b.m21.stress_inputs[S05a_ecg_absent].sources"
+        },
+        "S05b_qol_absent": {
+          "build_seconds": 0.13164043500000844,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "647e46679d17b388fd85560ca8f1d68ad72375e60b140467b6413d6bd2c8adfd",
+          "missing_cells": 10538,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S05b_qol_absent",
+          "source_provenance": "m24b.m21.stress_inputs[S05b_qol_absent].sources"
+        },
+        "S05c_ecg_and_qol_absent": {
+          "build_seconds": 0.12155146499981129,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "dd5157cd01803b46eab3e87056e21adbb06fe79cfbbeff522c0144d43f68f7ed",
+          "missing_cells": 11656,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S05c_ecg_and_qol_absent",
+          "source_provenance": "m24b.m21.stress_inputs[S05c_ecg_and_qol_absent].sources"
+        },
+        "S05d_longitudinal_absent": {
+          "build_seconds": 0.07525994999969043,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "93327d5e0d8b041af390fc14208462dd0043c2e6f6aa533e661f935b5900e344",
+          "missing_cells": 24283,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S05d_longitudinal_absent",
+          "source_provenance": "m24b.m21.stress_inputs[S05d_longitudinal_absent].sources"
+        },
+        "S05e_prior_history_absent": {
+          "build_seconds": 0.1346035770002345,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "c5e27d35bc25a977f44a8851198b460b46b9c7f0db7dbbb831bbf7aad5bc15b5",
+          "missing_cells": 9602,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "S05e_prior_history_absent",
+          "source_provenance": "m24b.m21.stress_inputs[S05e_prior_history_absent].sources"
+        },
+        "SCHED_28D_CADENCE": {
+          "build_seconds": 0.1463570650003021,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "074e3fa80c75ae7f45a191ea126115d60bebdadba5362c253085d69c645b9cde",
+          "missing_cells": 9567,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "SCHED_28D_CADENCE",
+          "source_provenance": "m24b.m21.stress_inputs[SCHED_28D_CADENCE].sources"
+        },
+        "SCHED_56D_CADENCE": {
+          "build_seconds": 0.14290311500008102,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "8b67c5ff589c1e74140d859f81510b18655526a55bbbf1329216cc3fd4eaeeb6",
+          "missing_cells": 9519,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "SCHED_56D_CADENCE",
+          "source_provenance": "m24b.m21.stress_inputs[SCHED_56D_CADENCE].sources"
+        },
+        "SCHED_COMPLETE_QOL_DROPOUT": {
+          "build_seconds": 0.132564081000055,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "647e46679d17b388fd85560ca8f1d68ad72375e60b140467b6413d6bd2c8adfd",
+          "missing_cells": 10538,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "SCHED_COMPLETE_QOL_DROPOUT",
+          "source_provenance": "m24b.m21.stress_inputs[SCHED_COMPLETE_QOL_DROPOUT].sources"
+        },
+        "SCHED_EARLY_FOLLOWUP_RETAINED": {
+          "build_seconds": 0.1311911030002193,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "d0990eb72eaaf65fa1dad0eb956d2b86f7e33cf3f6fc14a12df5603405167717",
+          "missing_cells": 17685,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "SCHED_EARLY_FOLLOWUP_RETAINED",
+          "source_provenance": "m24b.m21.stress_inputs[SCHED_EARLY_FOLLOWUP_RETAINED].sources"
+        },
+        "SCHED_LATE_FOLLOWUP_RETAINED": {
+          "build_seconds": 0.13737906500000463,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "aeb444e6950642c0c54a75629e3b47dda803b8af9fb74c28aac99c7f2835dba8",
+          "missing_cells": 10508,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "SCHED_LATE_FOLLOWUP_RETAINED",
+          "source_provenance": "m24b.m21.stress_inputs[SCHED_LATE_FOLLOWUP_RETAINED].sources"
+        },
+        "SCHED_MISSING_LATE_FOLLOWUP": {
+          "build_seconds": 0.1474359789999653,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "a46531dd94f0b4bbcfa8550b5f2571bae1c9a5a6fba0176dc55afc00646d5559",
+          "missing_cells": 12787,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "SCHED_MISSING_LATE_FOLLOWUP",
+          "source_provenance": "m24b.m21.stress_inputs[SCHED_MISSING_LATE_FOLLOWUP].sources"
+        },
+        "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY": {
+          "build_seconds": 0.142173257000195,
+          "changed_vs_clean": true,
+          "columns": 48,
+          "frame_sha256": "70fd7cb4b1ee49aab293125d85f7ae1d1148080657737ab9e95e631b12d04867",
+          "missing_cells": 13653,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY",
+          "source_provenance": "m24b.m21.stress_inputs[SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY].sources"
+        },
+        "T01_CTC_DETAIL_ABSENT": {
+          "build_seconds": 0.15362892800021655,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "T01_CTC_DETAIL_ABSENT",
+          "source_provenance": "toxicity_stress_noop_for_f3[T01_CTC_DETAIL_ABSENT]"
+        },
+        "T02_SAE_DETAIL_ABSENT": {
+          "build_seconds": 0.15353912700038563,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "T02_SAE_DETAIL_ABSENT",
+          "source_provenance": "toxicity_stress_noop_for_f3[T02_SAE_DETAIL_ABSENT]"
+        },
+        "T03_SOC_ONLY": {
+          "build_seconds": 0.15199707599958856,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "T03_SOC_ONLY",
+          "source_provenance": "toxicity_stress_noop_for_f3[T03_SOC_ONLY]"
+        },
+        "T04_HLG_ONLY": {
+          "build_seconds": 0.1517055290000826,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "T04_HLG_ONLY",
+          "source_provenance": "toxicity_stress_noop_for_f3[T04_HLG_ONLY]"
+        },
+        "T05_RARE_DETAIL_PRUNED": {
+          "build_seconds": 0.15295617499987202,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "T05_RARE_DETAIL_PRUNED",
+          "source_provenance": "toxicity_stress_noop_for_f3[T05_RARE_DETAIL_PRUNED]"
+        },
+        "T06_DETERMINISTIC_DETAIL_THINNING": {
+          "build_seconds": 0.15225127699977747,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "T06_DETERMINISTIC_DETAIL_THINNING",
+          "source_provenance": "toxicity_stress_noop_for_f3[T06_DETERMINISTIC_DETAIL_THINNING]"
+        },
+        "clean": {
+          "build_seconds": 0.15316395300033037,
+          "changed_vs_clean": false,
+          "columns": 48,
+          "frame_sha256": "f4d7a91ccfc30829804a9d630e385b1cbee00feab6e2797eddae2d21efa733bb",
+          "missing_cells": 9107,
+          "outcomes_unchanged": true,
+          "p3_policy": "P3_COMPLETE_LINKED_EXCLUSION",
+          "p3_status": "PASS",
+          "rows": 974,
+          "scenario_id": "clean",
+          "source_provenance": "m24b.m21.dev_sources[clean]"
+        }
+      },
+      "source": "independent clean-room reconstruction of public ProgressionFreeTime landmark_table TIME_COLUMNS (30 retained of 31) + physiology_table (18)"
+    }
+  },
+  "schema_version": "m30-feature-manifest-v1",
+  "starting_checkpoint": "da9f176ec6bbfd71c3d5efeed8471d5756550171",
+  "training_only_preprocessing": {
+    "clip_quantiles": [
+      0.01,
+      0.99
+    ],
+    "constant_removal": "nunique > 1",
+    "finite_value_protection": true,
+    "fit_scope": "outer-training partition for final fold model; inner-training per inner fold for cross-fitted training-reference ECDF",
+    "median_imputation": true,
+    "standardization": true,
+    "support_threshold": 0.15
+  }
+}
