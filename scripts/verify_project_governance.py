@@ -44,6 +44,7 @@ from novartis_pfs.governance.m29_1_artifacts import verify_m29_1_deliverables  #
 from novartis_pfs.governance.k06_artifacts import verify_k06_deliverables  # noqa: E402
 from novartis_pfs.governance.m30_artifacts import verify_m30_deliverables  # noqa: E402
 from novartis_pfs.governance.m30_1_artifacts import verify_m30_1_deliverables  # noqa: E402
+from novartis_pfs.governance.m31a_artifacts import verify_m31a_deliverables  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -65,6 +66,7 @@ def run_checks(repo_root: Path) -> dict:
     k06_deliverables = verify_k06_deliverables(repo_root, require_complete=True)
     m30_deliverables = verify_m30_deliverables(repo_root, require_complete=True)
     m30_1_deliverables = verify_m30_1_deliverables(repo_root, require_complete=True)
+    m31a_deliverables = verify_m31a_deliverables(repo_root, require_complete=True)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -135,6 +137,10 @@ def run_checks(repo_root: Path) -> dict:
         failures.extend(m30_1_deliverables.get("failures", []))
         if not m30_1_deliverables.get("failures"):
             failures.append("m30_1_deliverables")
+    if m31a_deliverables.get("status") != "PASS" or not m31a_deliverables.get("all_checks_passed"):
+        failures.extend(m31a_deliverables.get("failures", []))
+        if not m31a_deliverables.get("failures"):
+            failures.append("m31a_deliverables")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -212,6 +218,12 @@ def run_checks(repo_root: Path) -> dict:
             "m30_1_verified_report_count": m30_1_deliverables["verified_report_count"],
             "m30_1_cross_report_consistency_status": m30_1_deliverables["cross_report_consistency_status"],
             "m30_1_cross_report_consistency_contract_enforced": m30_1_deliverables["cross_report_consistency_contract_enforced"],
+            "m31a_deliverables_status": m31a_deliverables["status"],
+            "m31a_verified_count": m31a_deliverables["verified_count"],
+            "m31a_registered_exact_count": m31a_deliverables["registered_exact_count"],
+            "m31a_verified_report_count": m31a_deliverables["verified_report_count"],
+            "m31a_internal_consistency_status": m31a_deliverables["internal_consistency_status"],
+            "m31a_protected_evidence_status": m31a_deliverables["protected_evidence_status"],
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

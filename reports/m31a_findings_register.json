@@ -1,0 +1,185 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_file_sha256": "3a0d4c949d052ff4cfda3d30d0f82f4cf22c0f81d46ad24f2786ab9e66ad9c72",
+  "date": "2026-12-30",
+  "final_status_token": "M31A_CONDITIONAL_OPPORTUNITY_REQUIRES_GOVERNANCE_REVIEW",
+  "finding_count": 15,
+  "findings": [
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "other/novartis-bc-day-99-no-test-row-fits-lb-0-74.ipynb cells 13,17,19,24,26,28,30,31,33,34,36,39"
+      ],
+      "finding_id": "M31A-F01",
+      "implication": "Public LB0.74 is an architecture-level combination far beyond the M30 RMST12 component; isolated M30 result does not test it.",
+      "statement": "The primary LB0.74 notebook is a complete hierarchical study-specific ensemble with seven-component first-stage blend, probit/kernel/TabPFN/SurvivalPFN/CatBoost blocks, ProgressionFreeTime RMST12, public-board-solved weights (RESOLVED/CORE_WEIGHTS/G_STEP), a trial live weight solver and capped final adjustments."
+    },
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "LB0.74 cells 1,28,30,31",
+        "recipe73 cell0 markdown",
+        "second-opinion cell0/39"
+      ],
+      "finding_id": "M31A-F02",
+      "implication": "A faithful reproduction of LB0.74 including these elements is neither scientifically valid nor allowed; the public 0.74 score is substantially entangled with leaderboard optimization and cannot be treated as clean architecture evidence.",
+      "statement": "Public LB0.74 relies on public-leaderboard-derived coefficients and a test-trial-row correlation solver with fixed public score intervals/order; recipe73 author explicitly warns public-fitted weights do worse on held-out patients, and LB0.74 attributes/test shows public-private disagreement."
+    },
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "LB0.74 cells 32,33,34",
+        "source title no-test-row-fits"
+      ],
+      "finding_id": "M31A-F03",
+      "implication": "No-test-row-fits does not mean batch-invariant or free of public-board tuning; do not conflate.",
+      "statement": "LB0.74 uses transductive within-study rank/probit normalization before ensembling and removes only two test-row fitted students (h081, prior_records); dead h081/prior_records functions remain in source but are not called. Other public transductive/batch-rank operations remain active."
+    },
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "m30_public_notebook_inventory.json",
+        "m31a notebook inventory"
+      ],
+      "finding_id": "M31A-F04",
+      "implication": "Primary reference is complete; LB0.71 claims and missing-source components remain unverified; source-coverage limitation disclosed.",
+      "statement": "Local source coverage: three notebooks available (recipe73, second-opinion, LB0.74), each SHA-256 verified; the goodpjw2008 two-study LB0.71 notebook is missing locally and not reconstructed; external assets are not present/authorized in M31A."
+    },
+    {
+      "classification": "MATHEMATICAL_CONSEQUENCE",
+      "confidence": "HIGH",
+      "evidence": [
+        "docs/COMPETITION.md",
+        "m31a study-specific mathematics synthetic diagnostics"
+      ],
+      "finding_id": "M31A-F05",
+      "implication": "Fixed per-study post-ensemble monotone transforms are harmless/cosmetic; pre-ensemble test-batch ranks can change rankings under cohort composition changes and are the real concern.",
+      "statement": "Official combined metric 0.5*(C_trial+C_registry) is invariant to any fixed strictly increasing within-study transformation of final predictions, but not invariant to batch-dependent rank normalization applied to components before ensembling."
+    },
+    {
+      "classification": "EMPIRICAL_EVIDENCE",
+      "confidence": "MEDIUM_HIGH",
+      "evidence": [
+        "m31a study-specific mathematics synthetic diagnostics",
+        "docs/STATUS.md registry-only outcomes"
+      ],
+      "finding_id": "M31A-F06",
+      "implication": "Study-specific architecture is technically defensible but must be predeclared as transportability hypothesis trained on registry labels; no trial performance claim.",
+      "statement": "Synthetic study-specialized training improves average within-study C-index over pooled model when study data-generating directions differ; however local project has zero trial outcome labels, so a trial-supervised branch cannot be trained or validated locally."
+    },
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "configs/k06_treatment_neutral_ensemble.json",
+        "LB0.74 cells 18,19,26,28,30,34,36"
+      ],
+      "finding_id": "M31A-F07",
+      "implication": "Study-specific routing and treatment-aware/documented wider features are the largest legitimate architectural differences to review.",
+      "statement": "K05/K06 use unified non-study-specific inference; K06 T02 treatment-neutral 26-feature AFT + burden Cox + P3 transfer pairwise equal thirds; public notebooks explicitly branch feature tables, component mixes, weights and final adjustments by study and use direct/derived therapy extensively."
+    },
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "M31 brief/strategic context",
+        "reports/M30",
+        "docs/STATUS.md"
+      ],
+      "finding_id": "M31A-F08",
+      "implication": "Small local registry gains have not translated to visible public improvement; the gap likely involves architecture/feature/domain/pretraining differences and public/private noise, not just registry CV.",
+      "statement": "K03, K04.1a, K05 and K06 all display public score 0.70 (Owner-reported), while local registry REF_K05_P3=0.652184 and REF_K06=0.653702; public max 0.86 Owner-reported unverified. Public score is rounded to two decimals and feedback is not a tuning oracle."
+    },
+    {
+      "classification": "EMPIRICAL_EVIDENCE",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "m31a_governance_restriction_review.csv",
+        "m31a_feature_difference_matrix.csv",
+        "M29/M25R2/M30 reports"
+      ],
+      "finding_id": "M31A-F09",
+      "implication": "Architect should prioritize governance review of study routing and treatment-aware branch; retain temporal/privacy/batch-integrity constraints.",
+      "statement": "Listed self-imposed restrictions most consequential for competitive performance are: (1) ban on study-specific routing/weights, (2) treatment-feature exclusion in K06, (3) exclusion of acquisition/visit-frequency/missingness proxies, (4) step ECDF normalization/limited treatment of raw C7, (5) external model/runtime blockers. Temporal P3 and no-test-batch invariance should remain."
+    },
+    {
+      "classification": "EMPIRICAL_EVIDENCE",
+      "confidence": "MEDIUM_HIGH",
+      "evidence": [
+        "LB0.74 cells 0,1,24,28,30,31,36",
+        "recipe73 markdown"
+      ],
+      "finding_id": "M31A-F10",
+      "implication": "Do not infer feature/model value from public weights; predeclare controlled ablations/matched controls in M31B; do not chase public 0.86.",
+      "statement": "Public LB0.74's score cannot be attributed to any single component from weights alone: public weights have negative coefficients, missing-asset fallback reallocates weights, and test-batch rank transformations interact nonlinearly; public notebook's own figure shows local registry gain from chumajin did not transfer public."
+    },
+    {
+      "classification": "PLAUSIBLE_HYPOTHESIS",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "LB0.74 cells 13,17,19,22,23,24",
+        "M8A/M18D",
+        "m31a_foundation_model_assessment.json"
+      ],
+      "finding_id": "M31A-F11",
+      "implication": "Faithful safe A has low feasibility; external model review should be separate and explicit; recommended B/C do not require them.",
+      "statement": "Public LB0.74 score likely depends materially on external pretrained models (TabPFN v2, SurvivalPFN) and unavailable CatBoost blocks, in addition to public-board weight optimization and study-specific tuning; a safe reconstruction without them may not reach public 0.74."
+    },
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "reports/M8A_foundation_model_research.md",
+        "reports/M18D_public_notebook_static_methodology_audit.md",
+        "M31A foundation assessment"
+      ],
+      "finding_id": "M31A-F12",
+      "implication": "Do not treat TabICL/SurvivalPFN negative as TabPFN evidence; do not download/execute assets; reconcile only with explicit license/dependency authorization.",
+      "statement": "TabPFN v2 is BLOCKED_PENDING_APPROVAL (Prior Labs License 1.1/pinned asset) and never empirically tested; SurvivalPFN v0.1 Apache-2.0 was evaluated standalone negative in M8A (0.6079/0.5901 vs K03 0.6499) but public ensemble role differs; CatBoost absent in authorized main environment."
+    },
+    {
+      "classification": "UNSUPPORTED_SPECULATION",
+      "confidence": "LOW",
+      "evidence": [
+        "M31A constraint no real-patient training/leaderboard probing"
+      ],
+      "finding_id": "M31A-F13",
+      "implication": "Provide transparent hypotheses and falsification criteria; no expected score numbers; M31B must test predeclared hypotheses.",
+      "statement": "Any claim that removing one specific public restriction will yield a specific leaderboard increase (e.g., +0.01 or reaching 0.71) is unsupported by available local evidence or static source analysis."
+    },
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "m31a_historical_coverage_matrix.csv",
+        "reports/M30_methodology_difference_matrix.csv",
+        "reports/M16_2/M13/M9.3 reports"
+      ],
+      "finding_id": "M31A-F14",
+      "implication": "Reopen bounded architecture-level hypotheses without abandoning scientific safeguards; do not overclaim historical negative results.",
+      "statement": "Historical coverage shows many public techniques were tested only as isolated or approximate components with different targets/features/inference; exact public architecture-level branches (seven-rank blend, CatBoost Cox trio, kernel blocks, full public TabPFN/SurvivalPFN role, study-specific routing) were not reproduced, and some prior negative results are false equivalence for exact public branches."
+    },
+    {
+      "classification": "VERIFIED_IMPLEMENTATION_FACT",
+      "confidence": "HIGH",
+      "evidence": [
+        "reports/M30_1_bootstrap_reporting_correction.md",
+        "reports/m30_1_cross_report_consistency.json",
+        "ADR-104"
+      ],
+      "finding_id": "M31A-F15",
+      "implication": "M31A/M31B reporting must pass cross-report consistency; no historical M30 rewrite.",
+      "statement": "M30.1 correction verified M30 bootstrap observed-statistic reporting defect (32 records) with unchanged scientific decision; permanent cross-report numerical consistency contract now enforced."
+    }
+  ],
+  "implementation_combined_sha256": "236526ac5c84f3dd682c88c033da2cba4948c3cb4adc84318d4697691a3fead8",
+  "implementation_version": "m31a-competitive-architecture-audit-v1",
+  "milestone": "M31A",
+  "no_expectation_of_specific_leaderboard_gain": true,
+  "schema_version": "m31a-findings-register-v1",
+  "starting_checkpoint": "3c847e34620f2717f53495d53960a1abe10899f5"
+}

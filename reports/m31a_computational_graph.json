@@ -1,0 +1,646 @@
+{
+  "active_vs_dead_code": {
+    "LB0.74_active_entrypoint": "StackedBlend.fit -> prepare -> study_predictions -> save_submission (cells 38-40)",
+    "LB0.74_dead_or_unreachable": [
+      "h081_* test-row student functions (cell 32)",
+      "prior_records student (cell 33)",
+      "stack fallback (unreachable for both known studies because solved uses RESOLVED)",
+      "cell 0 diagnostic figure only"
+    ],
+    "recipe73_active_entrypoint": "public_recipe73.answer(train,tabs,test,test_tabs) (cell 3)",
+    "second_opinion_active_entrypoint": "Cox backup -> PublicBlend/OldRankings -> WEIGHTS/l26/registry_adjust -> export (cells 35-39)"
+  },
+  "aggregate_only_no_patient_identifiers": true,
+  "config_file_sha256": "3a0d4c949d052ff4cfda3d30d0f82f4cf22c0f81d46ad24f2786ab9e66ad9c72",
+  "date": "2026-12-30",
+  "edges": [
+    {
+      "from": "RAW_TRAIN_TEST",
+      "label": "read + Day<=99 feature construction",
+      "to": "TEMPORAL_FEATURE_TABLES"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "six component feature views",
+      "to": "SEVEN_RANKER_BLEND"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "landmark_table + physiology_table (study-specific)",
+      "to": "PFT_FREE_TIME"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "component features",
+      "to": "L074_CORE_CLINICAL_PANEL"
+    },
+    {
+      "from": "L074_CORE_CLINICAL_PANEL",
+      "label": "rank01 component -> SHARES",
+      "to": "SEVEN_RANKER_BLEND"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "component features",
+      "to": "L074_CORE_COX_TRIO"
+    },
+    {
+      "from": "L074_CORE_COX_TRIO",
+      "label": "rank01 component -> SHARES",
+      "to": "SEVEN_RANKER_BLEND"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "component features",
+      "to": "L074_CORE_DAY100"
+    },
+    {
+      "from": "L074_CORE_DAY100",
+      "label": "rank01 component -> SHARES",
+      "to": "SEVEN_RANKER_BLEND"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "component features",
+      "to": "L074_CORE_PROBIT"
+    },
+    {
+      "from": "L074_CORE_PROBIT",
+      "label": "rank01 component -> SHARES",
+      "to": "SEVEN_RANKER_BLEND"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "component features",
+      "to": "L074_CORE_CLINICAL_PAIRS"
+    },
+    {
+      "from": "L074_CORE_CLINICAL_PAIRS",
+      "label": "rank01 component -> SHARES",
+      "to": "SEVEN_RANKER_BLEND"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "component features",
+      "to": "L074_CORE_STUDY_MODEL"
+    },
+    {
+      "from": "L074_CORE_STUDY_MODEL",
+      "label": "rank01 component -> SHARES",
+      "to": "SEVEN_RANKER_BLEND"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "DOM/V1/WIDE table",
+      "to": "L074_KERNEL_K_BLOCK"
+    },
+    {
+      "from": "L074_KERNEL_K_BLOCK",
+      "label": "rank01 weighted block",
+      "to": "K_W_P_RANKINGS"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "DOM/V1/WIDE table",
+      "to": "L074_WIDE_W_BLOCK"
+    },
+    {
+      "from": "L074_WIDE_W_BLOCK",
+      "label": "rank01 weighted block",
+      "to": "K_W_P_RANKINGS"
+    },
+    {
+      "from": "TEMPORAL_FEATURE_TABLES",
+      "label": "DOM/V1/WIDE table",
+      "to": "L074_P_TABPFN_BLOCK"
+    },
+    {
+      "from": "L074_P_TABPFN_BLOCK",
+      "label": "rank01 weighted block",
+      "to": "K_W_P_RANKINGS"
+    },
+    {
+      "from": "SEVEN_RANKER_BLEND",
+      "label": "ranking vote blend",
+      "to": "RESOLVED_V15"
+    },
+    {
+      "from": "PFT_FREE_TIME",
+      "label": "Free time ranking",
+      "to": "RESOLVED_V15"
+    },
+    {
+      "from": "K_W_P_RANKINGS",
+      "label": "K/W/P rankings",
+      "to": "RESOLVED_V15"
+    },
+    {
+      "from": "RESOLVED_V15",
+      "label": "fixed core -> trial live solver / checks; registry unchanged",
+      "to": "TRIAL_LIVE_SOLVER"
+    },
+    {
+      "from": "TRIAL_LIVE_SOLVER",
+      "label": "G stage + v17 + Free time",
+      "to": "FINAL_DAY99_ADJUSTMENT"
+    },
+    {
+      "from": "FINAL_DAY99_ADJUSTMENT",
+      "label": "rank01 within study",
+      "to": "SUBMISSION"
+    }
+  ],
+  "fallback_behavior": {
+    "LB0.74_TabPFN_missing": "fit_blocks drops P block with warning, but study_predictions raises RuntimeError if P absent -> final submission requires P/TabPFN.",
+    "SurvivalPFN_missing_LB074": "No try/except around StudyEnsemble SurvivalPFN fit/predict in active path; missing asset fails loudly.",
+    "recipe73_TabPFN_missing": "P block dropped; stack/solved adds P weight to K; SurvivalPFN missing warns and shifts share; still completes.",
+    "second_opinion_backup": "Baseline Ridge Cox always fitted/exported as backup; progressive overrides by PublicBlend/OldRankings; final warnings if reduced model used."
+  },
+  "implementation_combined_sha256": "236526ac5c84f3dd682c88c033da2cba4948c3cb4adc84318d4697691a3fead8",
+  "implementation_version": "m31a-competitive-architecture-audit-v1",
+  "intermediate_ensembles": [
+    {
+      "effective_linear_coefficients_valid": true,
+      "ensemble_id": "SEVEN_RANKER_BLEND",
+      "inputs": [
+        "Clinical panel",
+        "Cox trio",
+        "Day 100",
+        "Probit",
+        "Interval hazard",
+        "Clinical pairs",
+        "Study model"
+      ],
+      "linear_space": "within-study rank01 component space; not raw model outputs",
+      "nonlinearity_note": "Each component is independently rank01/within-batch transformed before this linear sum; raw-output linear coefficients not unique.",
+      "transformation": "rank01 component scores then weighted sum then rank01",
+      "weights_registry": [
+        0.39,
+        0.2,
+        0.19,
+        0.1,
+        0.05,
+        0.03,
+        0.04
+      ],
+      "weights_trial": [
+        0.42,
+        0.21,
+        0.21,
+        0.08,
+        0.04,
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "effective_linear_coefficients_valid": true,
+      "ensemble_id": "PROBIT_ENSEMBLE",
+      "inputs": [
+        "kernel",
+        "kernel far pairs",
+        "splines",
+        "elastic net",
+        "Ridge Cox",
+        "CatBoost failure time"
+      ],
+      "linear_space": "probit normal-score space of members; nonlinear rank/probit before stacking",
+      "nonlinearity_note": "No single raw-prediction linear coefficient; bag/half-weight probit composition is nonlinear.",
+      "transformation": "probit(within-batch rank) per bagged/full member then weighted sum then rank01",
+      "weights": [
+        0.26,
+        0.16,
+        0.1,
+        0.08,
+        0.1,
+        0.3
+      ]
+    },
+    {
+      "effective_linear_coefficients_valid": true,
+      "ensemble_id": "K_BLOCK",
+      "inputs": [
+        "poly2 Cox",
+        "poly2 pair",
+        "poly3",
+        "RBF",
+        "additive pair",
+        "CatBoost AFT"
+      ],
+      "linear_space": "rank01 member space",
+      "nonlinearity_note": "Kernel matrices and rank transforms are nonlinear in raw predictions.",
+      "transformation": "member rank01 then weighted sum then rank01",
+      "weights": [
+        0.2,
+        0.2,
+        0.1,
+        0.15,
+        0.15,
+        0.2
+      ]
+    },
+    {
+      "effective_linear_coefficients_valid": true,
+      "ensemble_id": "W_BLOCK",
+      "inputs": [
+        "Ridge Cox",
+        "XGBoost Cox",
+        "ExtraTrees martingale",
+        "linear kernel",
+        "CatBoost AFT"
+      ],
+      "linear_space": "rank01 member space",
+      "nonlinearity_note": "Rank/martingale transforms nonlinear in raw outcomes.",
+      "transformation": "member rank01 then weighted sum then rank01",
+      "weights": [
+        0.2,
+        0.2,
+        0.15,
+        0.2,
+        0.25
+      ]
+    },
+    {
+      "effective_linear_coefficients_valid": true,
+      "ensemble_id": "P_BLOCK",
+      "inputs": [
+        "PFN martingale clinical",
+        "PFN martingale patient/prior",
+        "PFN rank DOM",
+        "PFN logt DOM",
+        "PFNC horizon classifier"
+      ],
+      "linear_space": "rank01 member space",
+      "nonlinearity_note": "PFN target transforms and within-batch rank are nonlinear; fallback missing P reallocates to K outside P ensemble.",
+      "transformation": "mean member rank01 across PFN seeds then weighted sum then rank01",
+      "weights": {
+        "classifier": 0.165,
+        "per_seed": [
+          0.25,
+          0.25,
+          0.17,
+          0.165
+        ],
+        "pfn_seed_weight": 0.5,
+        "pfn_seeds": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "effective_linear_coefficients_valid": true,
+      "ensemble_id": "RESOLVED_V15",
+      "inputs": [
+        "blend",
+        "F",
+        "V1",
+        "Y",
+        "K",
+        "P",
+        "Free time",
+        "C",
+        "W",
+        "M",
+        "V1LP"
+      ],
+      "linear_space": "normal-score space of rankings; effective influence on final ranks depends on nonlinear downstream checks/final cap",
+      "nonlinearity_note": "Weights are public-board-derived and not science-identified; nominal coefficients do not equal feature/model importance.",
+      "transformation": "scores_of(rank) normal scores then linear combination then rank01",
+      "weights_registry": {
+        "F": 0.223,
+        "Free time": 0.202,
+        "K": -0.383,
+        "P": -0.157,
+        "V1": -0.6,
+        "Y": 0.181,
+        "blend": 1.535
+      },
+      "weights_trial": {
+        "C": 0.732,
+        "Free time": 0.323,
+        "K": -0.523,
+        "P": -0.31,
+        "V1": -0.137,
+        "W": -0.23,
+        "blend": 1.144
+      }
+    },
+    {
+      "effective_linear_coefficients_valid": true,
+      "ensemble_id": "CORE_WEIGHTS_STACK",
+      "inputs": [
+        "blend",
+        "F",
+        "V1",
+        "M",
+        "Y",
+        "K",
+        "P",
+        "C",
+        "W",
+        "V1LP"
+      ],
+      "linear_space": "normal-score ranking space before trial live solver/G/final",
+      "nonlinearity_note": "Negative public-board coefficients; trial live solver and checks are nonlinear/data-dependent.",
+      "transformation": "probit normal scores linear combination then rank01; trial subsequent live solver replaces/updates",
+      "weights_registry": {
+        "F": 0.106,
+        "K": -0.631,
+        "M": 1.008,
+        "P": -0.256,
+        "V1": -0.588,
+        "Y": -0.304,
+        "blend": 1.665
+      },
+      "weights_trial": {
+        "C": 1.622,
+        "F": -0.605,
+        "K": 0.232,
+        "M": -1.805,
+        "P": -0.134,
+        "V1": 0.849,
+        "V1LP": -1.056,
+        "W": -0.222,
+        "Y": -0.177,
+        "blend": 2.297
+      }
+    },
+    {
+      "effective_linear_coefficients_valid": false,
+      "ensemble_id": "G_STEP_AND_FINAL",
+      "inputs": [
+        "core/checks ranking",
+        "Free time",
+        "v17 (trial agreement)"
+      ],
+      "linear_space": "no single effective linear coefficient due clipping/median/branching and subsequent rank01",
+      "nonlinearity_note": "Capped and trial median-agreement operations make local derivative input/state-dependent; avoid single linear attribution.",
+      "transformation": "normal-score additive G step, then capped/median shift, then rank01",
+      "weights": "G_STEP public weights per study; final shift caps 0.12*(\u00b10.75) registry and 0.22*(\u00b10.50) trial median agreement"
+    }
+  ],
+  "milestone": "M31A",
+  "nodes": [
+    {
+      "active": true,
+      "label": "Competition train/test CSVs + 8 supplemental tables",
+      "node_id": "RAW_TRAIN_TEST",
+      "stage": "raw_inputs"
+    },
+    {
+      "active": true,
+      "label": "Public feature tables (wide, probit, trio, domain_pair, recency, landmark, physiology, reduced)",
+      "node_id": "TEMPORAL_FEATURE_TABLES",
+      "stage": "feature_extraction"
+    },
+    {
+      "active": true,
+      "label": "StudyEnsemble seven-ranker blended ranking",
+      "node_id": "SEVEN_RANKER_BLEND",
+      "stage": "intermediate_ensemble"
+    },
+    {
+      "active": true,
+      "label": "ProgressionFreeTime RMST12 ranking",
+      "node_id": "PFT_FREE_TIME",
+      "stage": "prediction_branch"
+    },
+    {
+      "active": true,
+      "label": "Kernel K, Wide W, TabPFN P rankings",
+      "node_id": "K_W_P_RANKINGS",
+      "stage": "intermediate_ranking"
+    },
+    {
+      "active": true,
+      "label": "RESOLVED public-board stack v15",
+      "node_id": "RESOLVED_V15",
+      "stage": "intermediate_ensemble"
+    },
+    {
+      "active": true,
+      "label": "Trial live weight solver / fixed core / checks",
+      "node_id": "TRIAL_LIVE_SOLVER",
+      "stage": "study_specific_branch"
+    },
+    {
+      "active": true,
+      "label": "day99_final capped registry shift / trial median agreement",
+      "node_id": "FINAL_DAY99_ADJUSTMENT",
+      "stage": "final_ranking"
+    },
+    {
+      "active": true,
+      "label": "USUBJID,prediction submission.csv",
+      "node_id": "SUBMISSION",
+      "stage": "submission"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "SHARES Clinical panel: 0.39 registry / 0.42 trial of seven-ranker blend; then blend is one ranking in outer stacks",
+      "cell_or_region": "cell 11 (ForkClinical), cell 19, cell 18 SHARES",
+      "external_asset_requirements": "xgboost, scikit-learn",
+      "label": "Clinical panel (bagged Cox/XGBoost/ExtraTrees domain blend + clinical-only XGBoost)",
+      "node_id": "L074_CORE_CLINICAL_PANEL",
+      "stage": "prediction_branch",
+      "study_applicability": "Both; same fitted models, different downstream weight"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "SHARES Cox trio: 0.20 registry / 0.21 trial of 'blend'",
+      "cell_or_region": "cell 17 ClinicalTrio, cell 19, cell 18 SHARES",
+      "external_asset_requirements": "catboost, xgboost",
+      "label": "Cox trio (CatBoost Cox, horizon CatBoost classifiers, linear Cox, XGBoost tree, raw Cox)",
+      "node_id": "L074_CORE_COX_TRIO",
+      "stage": "prediction_branch",
+      "study_applicability": "Both with distinct registry/trial view mix"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "SHARES Day 100: 0.19 registry / 0.21 trial of 'blend'",
+      "cell_or_region": "cells 19/17/26, cell 18 SHARES",
+      "external_asset_requirements": "SurvivalPFN v0.1 weights/code/torch (trial path)",
+      "label": "Day 100 / landmark component (registry annual horizon classifiers vs trial landmark blend with SurvivalPFN)",
+      "node_id": "L074_CORE_DAY100",
+      "stage": "prediction_branch",
+      "study_applicability": "Both, materially different model path by study"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "SHARES Probit: 0.10 registry / 0.08 trial of 'blend'",
+      "cell_or_region": "cells 12/13 ProbitEnsemble, cell 19, cell 18 SHARES",
+      "external_asset_requirements": "catboost (and sklearn/scipy)",
+      "label": "Probit ensemble component (six rankers averaged as normal scores)",
+      "node_id": "L074_CORE_PROBIT",
+      "stage": "prediction_branch",
+      "study_applicability": "Both"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "SHARES Clinical pairs: 0.03 registry / 0.02 trial of 'blend'",
+      "cell_or_region": "cell 19 pair_cox/pair_trees, cell 18 SHARES",
+      "external_asset_requirements": "scikit-learn/xgboost-free",
+      "label": "Clinical pairs component (Ridge Cox + ExtraTrees martingale on domain_pair_table)",
+      "node_id": "L074_CORE_CLINICAL_PAIRS",
+      "stage": "prediction_branch",
+      "study_applicability": "Both"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "SHARES Study model: 0.04 registry / 0.02 trial of 'blend'",
+      "cell_or_region": "cell 19 extra path, cell 18 SHARES",
+      "external_asset_requirements": "catboost",
+      "label": "Study model component (registry recent-state CatBoost/full/pairwise vs trial opponents/pairs/horizons)",
+      "node_id": "L074_CORE_STUDY_MODEL",
+      "stage": "prediction_branch",
+      "study_applicability": "Strongly study-specific branch"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "1.0 into rankings['blend']",
+      "cell_or_region": "cell 18 SHARES, cell 19 prediction",
+      "external_asset_requirements": "Inherited",
+      "label": "Seven-ranker study-specific linear blend of components",
+      "node_id": "L074_SHARES_SEVEN_BLEND",
+      "stage": "prediction_branch",
+      "study_applicability": "Both with different share vectors"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "Six member weights inside Probit component",
+      "cell_or_region": "cell 13 ProbitEnsemble.members",
+      "external_asset_requirements": "catboost",
+      "label": "Probit ensemble six member estimators (kernel, far-pair kernel, splines, elastic net, Ridge Cox, CatBoost failure-time)",
+      "node_id": "L074_PROBIT_MEMBERS",
+      "stage": "prediction_branch",
+      "study_applicability": "Both"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "K ranking weight: RESOLVED registry -0.383 / trial -0.523; CORE_WEIGHTS -0.631/+0.232; WEIGHTS -0.463/-0.367; G_STEP +0.084/+0.019; fallback when P absent P weight added to K",
+      "cell_or_region": "cells 21/22/24 blocks K",
+      "external_asset_requirements": "catboost, scipy",
+      "label": "Kernel K block (six members on domain table: poly2 Cox/pair, poly3, RBF, additive pair, CatBoost AFT)",
+      "node_id": "L074_KERNEL_K_BLOCK",
+      "stage": "prediction_branch",
+      "study_applicability": "Both"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "W weight: RESOLVED trial -0.230; CORE_WEIGHTS trial -0.222; WEIGHTS trial -0.103; G_STEP trial -0.115; not in registry stacks",
+      "cell_or_region": "cells 21/24 blocks W",
+      "external_asset_requirements": "catboost, xgboost, scikit-learn",
+      "label": "Wide W block (five members: Ridge Cox, XGBoost Cox, ExtraTrees martingale, linear kernel, CatBoost AFT on wide/near-all columns)",
+      "node_id": "L074_WIDE_W_BLOCK",
+      "stage": "prediction_branch",
+      "study_applicability": "Trial heavy; registry unused in public weights"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "P weight: RESOLVED registry -0.157 / trial -0.310; CORE_WEIGHTS -0.256/-0.134; G_STEP -0.037 registry; WEIGHTS -0.202/-0.307; fallback P->K when missing in recipe73",
+      "cell_or_region": "cells 23 PFN/PFNC, 24 blocks P",
+      "external_asset_requirements": "tabpfn package, TabPFN v2 regressor + classifier checkpoints, offline wheels, Prior Labs License 1.1",
+      "label": "TabPFN v2 P block (regressors on martingale/rank/logt targets and multi-horizon classifiers)",
+      "node_id": "L074_P_TABPFN_BLOCK",
+      "stage": "prediction_branch",
+      "study_applicability": "Both"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "RESOLVED coefficients applied to rankings; feeds v17, live solver, core/G/final",
+      "cell_or_region": "cell 28 RESOLVED/solved/WEIGHTS/stack, cell 34 public_stages",
+      "external_asset_requirements": "None directly",
+      "label": "Public solved stack weights (RESOLVED v15; stack WEIGHTS fallback; registry/trial variant)",
+      "node_id": "L074_STACK_WEIGHTS_V15",
+      "stage": "prediction_branch",
+      "study_applicability": "Study-specific coefficient sets"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "CORE_WEIGHTS coefficients; trial output used as fallback/init for live solver",
+      "cell_or_region": "cell 30 CORE_WEIGHTS, cell 34 public_stages",
+      "external_asset_requirements": "None directly",
+      "label": "Fixed core stack (CORE_WEIGHTS) over ten rankings",
+      "node_id": "L074_STACK_CORE_WEIGHTS",
+      "stage": "prediction_branch",
+      "study_applicability": "Both with distinct weights"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "Trial stages v17 and day99_final median input",
+      "cell_or_region": "cell 34 public_stages",
+      "external_asset_requirements": "None",
+      "label": "Trial v17 blend adjustment toward seven-ranker blend",
+      "node_id": "L074_TRIAL_V17",
+      "stage": "prediction_branch",
+      "study_applicability": "Trial only"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "Overrides trial fixed score via l26_apply; fallback fixed weights if refused",
+      "cell_or_region": "cell 31 l26_apply/l26_levels/l26_weights, cell 34",
+      "external_asset_requirements": "scipy.optimize",
+      "label": "Trial live weight solver (public-score Bayesian levels + SLSQP on test-row vote correlations)",
+      "node_id": "L074_TRIAL_LIVE_SOLVER",
+      "stage": "prediction_branch",
+      "study_applicability": "Trial only (test rows)"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "Sequential rank adjustments and G_STEP fixed coefficients",
+      "cell_or_region": "cell 33 checks, cell 34 public_stages",
+      "external_asset_requirements": "None",
+      "label": "Trial post-checks (late_visits, old_therapy, early_state, last_regimen) and G step",
+      "node_id": "L074_TRIAL_CHECKS",
+      "stage": "prediction_branch",
+      "study_applicability": "Trial only"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "Final output; nonlinear, no single effective linear coefficient",
+      "cell_or_region": "cell 36 day99_final, cell 39",
+      "external_asset_requirements": "None",
+      "label": "Final capped adjustment toward progression-free time model with trial agreement rule",
+      "node_id": "L074_FINAL_ADJUSTMENT",
+      "stage": "prediction_branch",
+      "study_applicability": "Study-specific formulas"
+    },
+    {
+      "active": true,
+      "aggregation_weight": "Free time weight in RESOLVED reg0.202/trial0.323; CORE_WEIGHTS none? RESOLVED includes; G_STEP reg0.101/trial0.231; WEIGHTS stack FREE_TIME share0.30; final adjustment",
+      "cell_or_region": "cell 26 ProgressionFreeTime/time_tables/physiology_table, cell 28",
+      "external_asset_requirements": "scikit-learn",
+      "label": "Progression-free time RMST12 (4 regressors x 3 horizons; registry adds physiology; study-specific tables)",
+      "node_id": "L074_PFT_RMST12",
+      "stage": "prediction_branch",
+      "study_applicability": "Separate fitted model per study view (trial compact; registry physiology-enriched)"
+    }
+  ],
+  "nominal_vs_effective_weight_warnings": [
+    "Public weights are optimized/fitted using public leaderboard feedback and negative coefficients; they are not scientifically interpretable coefficients.",
+    "Normalization/fallback/downstream rank transforms mean nominal component weights are not direct contribution shares; probe missing TabPFN reallocates P weight to K in recipe73 only.",
+    "Trial live solver updates weights from test trial row vote correlations; effective coefficients vary across hidden cohorts and cannot be fixed constants.",
+    "Do not estimate predictive contribution from model weights alone; use controlled ablations/matched controls."
+  ],
+  "primary_reference_notebook": "other/novartis-bc-day-99-no-test-row-fits-lb-0-74.ipynb",
+  "schema_version": "m31a-computational-graph-v1",
+  "source_coverage": {
+    "available_notebooks": [
+      "other/23-recipe73.ipynb",
+      "other/day-99-a-second-opinion-beyond-0-73.ipynb",
+      "other/novartis-bc-day-99-no-test-row-fits-lb-0-74.ipynb"
+    ],
+    "missing_expected_notebook": "other/novartis-bc-two-study-survival-blend-lb-0-71.ipynb"
+  },
+  "starting_checkpoint": "3c847e34620f2717f53495d53960a1abe10899f5",
+  "study_specific_behavior": {
+    "optimization_metric": "Official score 0.5*C_trial + 0.5*C_registry; studies scored separately never pooled",
+    "public_study_branches": "Registry and trial differ in feature tables (PFT trial landmark vs registry +physiology), seven-rank SHARES, Cox trio mix, Day100 path (registry annual vs trial SurvivalPFN), WEIGHTS/RESOLVED/CORE/G_STEP coefficients, trial live solver/checks, final adjustment formula"
+  },
+  "trace": [
+    "Raw competition inputs -> table loading (thread pool) -> Day<=99 temporal/feature extraction (wide/probit/trio/domain_pair/recency/landmark/physiology/reduced)",
+    "Target construction -> 7-rank blend, ProbitEnsemble, interval hazard, Cox trio, SurvivalPFN Day100, kernel K/W/P blocks, ProgressionFreeTime RMST12",
+    "Within-study rank01/probit normalization -> published study-specific stacks (SHARES, WEIGHTS/RESOLVED, CORE_WEIGHTS) -> trial live solver/checks -> G_STEP -> day99_final capped registry or trial median agreement -> rank01 per study -> submission.csv"
+  ]
+}

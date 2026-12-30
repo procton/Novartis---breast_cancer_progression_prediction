@@ -1,0 +1,156 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "authorization": {
+    "explicit_governance_decisions_required": [
+      "Authorize documented STUDYTPE-conditioned routing of two predeclared inductive branches (QUALITATIVE_DECISION_1).",
+      "Authorize or reject treatment-aware component view alongside treatment-neutral view (QUALITATIVE_DECISION_2); default is neutral-only if rejected."
+    ],
+    "if_study_routing_not_authorized": "Do not execute Architecture B; fallback to Architecture C unified independent challenger under separate M31B authorization.",
+    "no_confirmation_or_hidden_access": true,
+    "no_external_pretrained_models_authorized_by_this_protocol": true,
+    "no_kaggle_execution_or_submission_in_M31B_protocol_only": true,
+    "no_real_patient_training_in_M31A": true,
+    "requires_architect_review": true,
+    "requires_owner_authorization": true
+  },
+  "budget": {
+    "cpu_threads_max": 4,
+    "first_fold_feasibility_before_remaining_folds": true,
+    "hard_memory_gib": 10.0,
+    "no_new_dependencies": true,
+    "resumable_checkpoints_required": true,
+    "target_memory_gib": 2.0,
+    "wall_seconds_max": 3600
+  },
+  "config_file_sha256": "3a0d4c949d052ff4cfda3d30d0f82f4cf22c0f81d46ad24f2786ab9e66ad9c72",
+  "date": "2026-12-30",
+  "evaluation_contract": {
+    "primary_metric": "Frozen 15-fold registry primary C-index, repeat means, fold wins/losses/ties, paired bootstrap vs references and matched controls",
+    "reporting": "Aggregate-only; no patient IDs/predictions in committed reports; private checkpoints only under ignored artifacts/m31b/; cross-report consistency verifier PASS required.",
+    "secondary_metrics": "40/44 stress states, 8 transfer-proxy mean/worst/frozen/schedule deltas, M8C pseudo-domain diagnostics, ranking diversity (within-fold Spearman, disagreement, net equivalent pairs), component/leave-one-family-out diagnostics, treatment ablation if authorized",
+    "trial_limitation_statement": "No labeled trial outcomes exist locally; trial branch cannot be scored on trial C-index. All reported results are registry development evidence and stress proxies only; no official combined or trial score claim."
+  },
+  "feature_and_model_contract": {
+    "normalization": "Continuous/midrank training-reference ECDF per component; final fixed monotone rank only after ensembling; compare step ECDF matched control.",
+    "registry_branch_features": "Accepted P3 transfer 146 (treatment-neutral 141 or treatment-aware 146 as authorized), public-safe landmark/physiology F3 48, fixed-window documented trajectory/vital/ECG/QoL features, documented toxicity totals/burden, small fixed P3-safe interactions; no masked identities, test-batch ranks, linked P3-unsafe fields, visit-frequency proxies in primary.",
+    "registry_branch_models": "XGBoost AFT neutral, XGBoost Cox neutral+burden, Ridge Cox extended, ExtraTrees martingale, HistGBR/SVR RMST, projected pairwise Ridge; fixed equal/fixed family weights predeclared.",
+    "study_routing": "Documented STUDYTYPE metadata selects branch; never a model predictor; deterministic; missing/unknown study must fail loudly or route to predeclared fallback (predeclare fail-closed).",
+    "trial_branch_features": "Portable subset: neutral compact 26 (or treatment-aware 30 if authorized), accepted P3 baseline/prior-history/ECOG/QoL/toxicity-burden subset (predeclared \u2264~90 columns), public-safe landmark/physiology only where Day<=99 available, no visit-frequency/missingness/schedule proxies, no test-row fitted features.",
+    "trial_branch_models": "XGBoost AFT treatment-neutral, XGBoost Cox treatment-neutral, Ridge Cox portable, HistGBR/SVR RMST, projected pairwise Ridge; stronger regularization/simpler tree depth predeclared.",
+    "weights": "Fixed predeclared weights only; no public leaderboard optimization or outer-validation weight search."
+  },
+  "frozen_population_and_validation": {
+    "batch_invariance_tests_required": true,
+    "bootstrap": {
+      "method": "paired patient-level stratified fixed-OOF common-weight; fixed OOF; no refit; frequencies descriptive not posterior",
+      "replicates": 2000,
+      "seed": 3201
+    },
+    "confirmation_partition": "Not accessed/reopened; consumed M9.4B",
+    "deterministic_reproduction_required": true,
+    "development_partition": "Frozen M3 974 registry patients (515 events/459 censored), 15 outer folds (3 seeds x 5), 3 inner folds",
+    "no_test_row_fitting": true,
+    "no_within_test_batch_ranks_pre_ensemble": true,
+    "oracle": "Independent concordance/aggregation/oracle path as in M30.1 cross-report consistency contract",
+    "states": "All 45 accepted states (clean + 44 stresses), M29.1/M30.1 corrected fail-closed scenario dispatch"
+  },
+  "implementation_combined_sha256": "236526ac5c84f3dd682c88c033da2cba4948c3cb4adc84318d4697691a3fead8",
+  "implementation_version": "m31a-competitive-architecture-audit-v1",
+  "locked_candidate_panel": [
+    {
+      "description": "Current K06 T02 equal-third three-family ensemble (immutable comparator)",
+      "role": "primary_reference",
+      "row_id": "REF_K06"
+    },
+    {
+      "description": "Accepted K05 P3 comparator",
+      "role": "secondary_reference",
+      "row_id": "REF_K05_P3"
+    },
+    {
+      "description": "Registry branch R1 (P3+public-safe physiology/trajectory/burden, 4-family mix) routed to registry; trial branch T1 (treatment-neutral compact+portable subset, 3-family mix) routed to trial",
+      "role": "primary_study_specialized_candidate",
+      "row_id": "B1_STUDY_SPECIALIZED_NEUTRAL"
+    },
+    {
+      "description": "B1 plus treatment-aware view in both branches (only if QUALITATIVE_DECISION_2 approved)",
+      "role": "treatment_aware_variant_pending_review",
+      "row_id": "B2_STUDY_SPECIALIZED_WITH_THERAPY"
+    },
+    {
+      "description": "Apply registry-rich pipeline identically to both studies (isolates routing vs content)",
+      "role": "matched_unified_control",
+      "row_id": "U_R_UNIFIED_REGISTRY_RICH"
+    },
+    {
+      "description": "Apply trial-portable pipeline identically to both studies (isolates portable-content vs routing)",
+      "role": "matched_unified_control",
+      "row_id": "U_T_UNIFIED_TRIAL_PORTABLE"
+    },
+    {
+      "description": "B1 with step ECDF instead of continuous training-reference normalization",
+      "role": "normalization_control",
+      "row_id": "B1_STEP_ECDF_CONTROL"
+    },
+    {
+      "description": "Architecture C independent rank-calibrated multi-family challenger (not executed unless B routing rejected and separate authorization given)",
+      "role": "fallback_unified_challenger_if_governance_rejects_routing",
+      "row_id": "C1_UNIFIED_INDEPENDENT_FALLBACK"
+    }
+  ],
+  "milestone": "M31A",
+  "proposal_id": "M31B_STUDY_SPECIALIZED_SURVIVAL_ARCHITECTURE_V1",
+  "schema_version": "m31b-proposed-protocol-v1",
+  "scientific_hypotheses": [
+    "H1: A registry-rich neutral/treatment-aware multi-family branch can improve registry clean/stress ranking over REF_K06.",
+    "H2: A trial-oriented portable branch (portable P3/clinical/ECOG/QoL features, stronger regularization) has better documentation-shift stability than registry-rich branch and does not require trial labels to be fitted (trained on registry labels).",
+    "H3: Study-specific routing improves matched average within-study ranking over unified control pipelines; this can be tested only on registry outcomes/stress proxies locally, not on real trial outcomes.",
+    "H4: Continuous training-reference component normalization improves over step ECDF without test-batch rank dependence.",
+    "H5: Treatment-aware view adds incremental value over matched treatment-neutral view without degrading stress/transport proxies (only if authorized)."
+  ],
+  "starting_checkpoint": "3c847e34620f2717f53495d53960a1abe10899f5",
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "stop_conditions": [
+    "No explicit Owner authorization for study-specific routing -> do not execute B; escalate and await fallback decision.",
+    "Trial outcome access/confirmation/hidden labels needed -> stop (unavailable/prohibited).",
+    "External model/runtime install required -> stop unless separately authorized; default no.",
+    "Any P3/temporal/batch invariance/privacy failure -> stop/block.",
+    "First fold feasibility exceeds budget/memory or runtime -> stop/rescale with Architect approval.",
+    "Cross-report consistency/oracle/protected evidence failure -> block and report."
+  ],
+  "three_distinct_decisions": {
+    "decision_1_registry_predictive_improvement": {
+      "criteria": {
+        "matched_control_clean_delta_min": 0.001,
+        "matched_control_note": "Primary B1 vs U_R unified control clean delta >=+0.001 (predeclared); bootstrap 95% CI reported; if CI contains zero, label result exploratory/inconclusive, not proof of no effect",
+        "route_a_vs_ref_k06": "Unchanged Route A: clean delta >= +0.002, positive repeat deltas >=2/3, nonnegative folds >=9/15, mean transfer-proxy delta >=0, worst frozen delta >=-0.003, mean schedule delta >=-0.002",
+        "threshold_justification": "Historical Route A retained unchanged to preserve comparability; matched-control +0.001 follows historical exploratory signal scale (~0.0015 T02) and is low bar for attributing routing/content incremental value; not a significance claim."
+      },
+      "definition": "Evidence that primary registry branch improves frozen registry performance over REF_K06 and matched unified control under locked thresholds."
+    },
+    "decision_2_plausible_transportability": {
+      "criteria": {
+        "ho05_ho08_portable_branch_stability": "Trial-branch configuration evaluated on registry HO05 simplified trial-like documentation and HO08 early-history disruption must have mean stress delta vs REF_K06 >=0 or paired CI not clearly negative; report rank Spearman/stability",
+        "mean_schedule_delta_vs_ref_k06_min": -0.002,
+        "threshold_justification": "Reuses historical Route A transport guardrails; no trial outcome claim; stability criteria predeclared to avoid post-hoc trial fiction.",
+        "transfer_proxy_mean_delta_vs_ref_k06_min": 0.0,
+        "trial_branch_clean_registry_non_inferiority": "Trial branch predictions applied to registry clean should not fall >0.005 below REF_K06 (portable branch is not a registry champion); this is a sanity floor, not trial validation",
+        "worst_frozen_delta_vs_ref_k06_min": -0.003
+      },
+      "definition": "Evidence that trial-oriented portable branch is plausibly more transportable to trial documentation patterns, assessed only on registry stress proxies."
+    },
+    "decision_3_future_experimental_kaggle_submission": {
+      "automatic_K07": false,
+      "automatic_submission": false,
+      "criteria": [
+        "Decisions 1 and 2 both PASS",
+        "Independent oracle PASS, cross-report consistency PASS, protected evidence PASS",
+        "Batch invariance, deterministic rerun, dynamic cohort, submission schema and governance tests PASS",
+        "No public-leaderboard tuning; notebook generation and submission separately authorized by Owner",
+        "Explicit caveat that trial branch is unvalidated locally and public score is not a tuning oracle"
+      ],
+      "definition": "Justification for a separate future experimental notebook/submission campaign (K07 or equivalent) only after Architect review and Owner authorization."
+    },
+    "decision_interdependence": "Decisions 1 and 2 are separate; passing registry improvement does not establish transportability; passing transport proxies does not establish trial performance; Decision 3 is never automatic and requires separate governance authorization."
+  }
+}

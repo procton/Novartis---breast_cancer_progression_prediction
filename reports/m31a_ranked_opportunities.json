@@ -1,0 +1,344 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_file_sha256": "3a0d4c949d052ff4cfda3d30d0f82f4cf22c0f81d46ad24f2786ab9e66ad9c72",
+  "date": "2026-12-30",
+  "implementation_combined_sha256": "236526ac5c84f3dd682c88c033da2cba4948c3cb4adc84318d4697691a3fead8",
+  "implementation_version": "m31a-competitive-architecture-audit-v1",
+  "milestone": "M31A",
+  "opportunities": [
+    {
+      "architecture": "B",
+      "compliance_status": "REQUIRES_GOVERNANCE_REVIEW",
+      "description": "Distinct registry-rich and trial-portable inductive branches trained on registry labels with fixed predeclared routing by documented STUDYTYPE",
+      "evidence_strength": "Source-supported architecture difference; synthetic math confirms feasibility; no local trial validation",
+      "expected_upside": "Highest architectural alignment with official separate-study metric and public LB0.74; plausible registry/trial tailoring",
+      "opportunity_id": "OPP_STUDY_SPECIALIZED_ROUTING",
+      "precondition": "Authorize study routing and branch contract; no public-LB tuning",
+      "rank": 1
+    },
+    {
+      "architecture": "C",
+      "compliance_status": "WITHIN_CURRENT_GOVERNANCE_WITH_TREATMENT_VIEW_REVIEW",
+      "description": "Independent multi-family/multi-target ensemble with continuous training-reference normalization and treatment-neutral+aware views",
+      "evidence_strength": "Component evidence mixed; continuous normalization/M30 probit weak positive; M29 treatment-neutral small gain",
+      "expected_upside": "Moderate; fixes normalization resolution/component diversity within current rules",
+      "opportunity_id": "OPP_INDEPENDENT_RANK_CALIBRATED_CHALLENGER",
+      "precondition": "Separate M31B authorization if B rejected; predeclare panel/weights",
+      "rank": 2
+    },
+    {
+      "architecture": "A",
+      "compliance_status": "COMPLIANT_SUBSET_POSSIBLE_HIGH_COMPLEXITY",
+      "description": "Reconstruct broader public-safe physiology/trajectory/burden/clinical interaction blocks and multi-family ensemble without prohibited behavior",
+      "evidence_strength": "Public source rich but safe reconstruction not validated; M30 F3 RMST alone below K06",
+      "expected_upside": "Uncertain; broad feature coverage may help but dependencies/public weights unavailable",
+      "opportunity_id": "OPP_SAFE_PUBLIC_FEATURE_RECONSTRUCTION",
+      "precondition": "Only as part of A/C; no CatBoost/TabPFN/runtime installs",
+      "rank": 3
+    },
+    {
+      "architecture": "A/C/B",
+      "compliance_status": "LOW_RISK_WITHIN_GOVERNANCE",
+      "description": "Replace step ECDF with continuous/midrank training-reference normalization per component",
+      "evidence_strength": "M30 probit vs arithmetic +0.00125 on RMST12_PUBLIC_SAFE but below K06; M23 normalization historical; K06 final tie fraction 0 due raw C7",
+      "expected_upside": "Small-to-moderate ranking resolution improvement",
+      "opportunity_id": "OPP_CONTINUOUS_NORMALIZATION",
+      "precondition": "Predeclared matched control; no test-batch fitting",
+      "rank": 4
+    },
+    {
+      "architecture": "B/C",
+      "compliance_status": "REQUIRES_TREATMENT_FEATURE_REVIEW",
+      "description": "Include treatment-aware components alongside treatment-neutral matched controls",
+      "evidence_strength": "Public uses THERAPY heavily; M29 T02 neutral +0.0015 vs REF but no broad treatment-aware vs neutral matched test",
+      "expected_upside": "Potential registry signal recovery/diversity",
+      "opportunity_id": "OPP_TREATMENT_AWARE_BRANCH",
+      "precondition": "Predeclared neutral-matched control; portability stress",
+      "rank": 5
+    },
+    {
+      "architecture": "B registry branch only",
+      "compliance_status": "CONDITIONAL_GOVERNANCE_AND_PORTABILITY_RISK",
+      "description": "Diagnostic visit-frequency/missingness block only in registry branch with schedule stress",
+      "evidence_strength": "M5 acquisition-aware nominal gain; public uses heavily; stress sensitivity",
+      "expected_upside": "May recover registry documentation signal but high portability risk",
+      "opportunity_id": "OPP_DOCUMENTED_ACQUISITION_PROXY_DIAGNOSTIC",
+      "precondition": "Not for trial branch; explicit stress rejection criteria",
+      "rank": 6
+    },
+    {
+      "architecture": "Not recommended",
+      "compliance_status": "LICENSE_DEPENDENCY_BLOCKED",
+      "description": "TabPFN v2/CatBoost/SurvivalPFN faithful components",
+      "evidence_strength": "TabPFN blocked never tested; SurvivalPFN negative standalone; CatBoost blocked dependency",
+      "expected_upside": "Public LB0.74 uses them heavily; unknown safe gain",
+      "opportunity_id": "OPP_EXTERNAL_FOUNDATION_MODELS",
+      "precondition": "Separate Owner license/dependency authorization; not in M31B default",
+      "rank": 7
+    }
+  ],
+  "ranking_basis": "Architecture rubric weighted 100-point score; sensitivity to compliance/evidence/feasibility weight changes reported separately.",
+  "ranking_interpretation": {
+    "baseline_rank_order": [
+      "B",
+      "C",
+      "A"
+    ],
+    "baseline_scores_0_to_100": {
+      "A": 62.0,
+      "B": 81.0,
+      "C": 78.0
+    },
+    "conditional_note": "Baseline rubric ranks B first (weighted score 0-100: B 81.0, C 78.0, A 62.0). If compliance/governance risk weight is doubled, C ranks first because B requires an explicit study-routing governance reversal. B is therefore a conditional opportunity requiring Architect/Owner review; C is the highest-ranked architecture executable within current rules if routing is rejected.",
+    "winner": "B"
+  },
+  "recommended_architecture": "B",
+  "recommended_architecture_id": "ARCHITECTURE_B_STUDY_SPECIALIZED_SOLUTION",
+  "recommended_opportunity": "Study-specialized registry-rich/trial-portable inductive routing (Architecture B), conditional on explicit Architect review and Owner authorization of documented study routing; fallback Architecture C within current rules if routing rejected.",
+  "rubric_results": {
+    "baseline": {
+      "A": {
+        "rationale": {
+          "competition_alignment": "Public-like ensemble aligns with competition task but not explicitly with separate-study weighting after removing study-specific branches.",
+          "complementarity_novelty_vs_k06": "High architecture-level divergence: 7 families, public-safe physiology/trajectory, multi-target; M30 only tested RMST component.",
+          "compliance_governance_risk": "Many public elements are prohibited; even safe reconstruction risks accidental inference/treatment/feature-rule conflicts; medium-high risk.",
+          "cpu_dependency_feasibility": "CPU runtime high (~1200-2400 s) and exact public components need blocked dependencies.",
+          "legitimate_predictive_evidence": "Public LB 0.74 exists but is public-board-fitted/unverified; safe reconstruction strips weights and depends on unavailable external models; most components have weak/negative isolated local evidence.",
+          "plausible_domain_portability": "Public-safe P3 features improve portability but removing study-specific adaptation and using broad public features leaves mixed portability.",
+          "reproducibility_implementation_readiness": "Large multi-component clean-room implementation, CatBoost/TabPFN unavailable, many substitutions break faithful reproduction."
+        },
+        "scores": {
+          "competition_alignment": 4,
+          "complementarity_novelty_vs_k06": 5,
+          "compliance_governance_risk": 2,
+          "cpu_dependency_feasibility": 2,
+          "legitimate_predictive_evidence": 3,
+          "plausible_domain_portability": 3,
+          "reproducibility_implementation_readiness": 2
+        },
+        "weighted_score_0_to_100": 62.0,
+        "weighted_score_1_to_5": 3.1
+      },
+      "B": {
+        "rationale": {
+          "competition_alignment": "Directly aligns with official 0.5*(C_trial+C_registry) objective and separate within-study ranking; strongest alignment.",
+          "complementarity_novelty_vs_k06": "Never-tested study-specific architecture; treatment-aware/neutral dual branch and continuous normalization add distinctiveness.",
+          "compliance_governance_risk": "Requires explicit governance change for documented study routing and possibly treatment-aware branch; currently prohibited, so high risk until reviewed/approved.",
+          "cpu_dependency_feasibility": "Existing CPU stack only; moderate runtime/memory within limits.",
+          "legitimate_predictive_evidence": "Public LB0.74 uses explicit study-specific branches and weights; synthetic math shows separate models can help when study directions differ; registry branch evidence is plausible but trial branch untested locally.",
+          "plausible_domain_portability": "Designed explicitly for transportability with portable trial branch and P3 safe features; risk of unverified trial assumptions acknowledged.",
+          "reproducibility_implementation_readiness": "Two simple existing-dependency branches, explicit routing contract, stress proxies and matched unified controls implementable in M31B; clear falsification gates."
+        },
+        "scores": {
+          "competition_alignment": 5,
+          "complementarity_novelty_vs_k06": 5,
+          "compliance_governance_risk": 2,
+          "cpu_dependency_feasibility": 4,
+          "legitimate_predictive_evidence": 4,
+          "plausible_domain_portability": 4,
+          "reproducibility_implementation_readiness": 4
+        },
+        "weighted_score_0_to_100": 81.0,
+        "weighted_score_1_to_5": 4.05
+      },
+      "C": {
+        "rationale": {
+          "competition_alignment": "Evaluated on registry CV/stresses only, same as K06; study-agnostic may underuse separate-study metric.",
+          "complementarity_novelty_vs_k06": "Independent components no K05/K06 reuse; continuous normalization and multi-target design likely diverse.",
+          "compliance_governance_risk": "Low within current governance (no study routing, external models, leaderboard weights); treatment-aware block needs explicit disclosure/approval but likely reviewable.",
+          "cpu_dependency_feasibility": "Existing CPU deps, moderate runtime/memory; feasible.",
+          "legitimate_predictive_evidence": "Individual components historically modest/some negative; public insights support multi-family/rank normalization but no direct trial evidence; plausible not proven.",
+          "plausible_domain_portability": "P3 safe features, neutral+therapy views and stress guardrails support portability; unified model avoids routing assumptions.",
+          "reproducibility_implementation_readiness": "7-8 components and normalization comparisons substantial but straightforward with existing code patterns and deterministic evaluation."
+        },
+        "scores": {
+          "competition_alignment": 3,
+          "complementarity_novelty_vs_k06": 5,
+          "compliance_governance_risk": 5,
+          "cpu_dependency_feasibility": 4,
+          "legitimate_predictive_evidence": 3,
+          "plausible_domain_portability": 4,
+          "reproducibility_implementation_readiness": 4
+        },
+        "weighted_score_0_to_100": 78.0,
+        "weighted_score_1_to_5": 3.9000000000000004
+      }
+    },
+    "baseline_rank_order": [
+      "B",
+      "C",
+      "A"
+    ],
+    "sensitivity": {
+      "compliance_risk_weight_x2": {
+        "normalized_weights": {
+          "competition_alignment": 0.09090909090909091,
+          "complementarity_novelty_vs_k06": 0.13636363636363635,
+          "compliance_governance_risk": 0.18181818181818182,
+          "cpu_dependency_feasibility": 0.09090909090909091,
+          "legitimate_predictive_evidence": 0.22727272727272727,
+          "plausible_domain_portability": 0.18181818181818182,
+          "reproducibility_implementation_readiness": 0.09090909090909091
+        },
+        "rank_order": [
+          "C",
+          "B",
+          "A"
+        ],
+        "weighted_scores_0_to_100": {
+          "A": 60.0,
+          "B": 77.27272727272727,
+          "C": 80.0
+        },
+        "weighted_scores_1_to_5": {
+          "A": 3.0,
+          "B": 3.8636363636363638,
+          "C": 4.0
+        }
+      },
+      "evidence_and_portability_plus_10pp": {
+        "normalized_weights": {
+          "competition_alignment": 0.09523809523809523,
+          "complementarity_novelty_vs_k06": 0.09523809523809523,
+          "compliance_governance_risk": 0.09523809523809523,
+          "cpu_dependency_feasibility": 0.09523809523809523,
+          "legitimate_predictive_evidence": 0.2857142857142857,
+          "plausible_domain_portability": 0.23809523809523808,
+          "reproducibility_implementation_readiness": 0.09523809523809523
+        },
+        "rank_order": [
+          "B",
+          "C",
+          "A"
+        ],
+        "weighted_scores_0_to_100": {
+          "A": 60.0,
+          "B": 80.0,
+          "C": 76.19047619047619
+        },
+        "weighted_scores_1_to_5": {
+          "A": 3.0,
+          "B": 4.0,
+          "C": 3.8095238095238093
+        }
+      },
+      "feasibility_weight_x2": {
+        "normalized_weights": {
+          "competition_alignment": 0.045454545454545456,
+          "complementarity_novelty_vs_k06": 0.13636363636363635,
+          "compliance_governance_risk": 0.09090909090909091,
+          "cpu_dependency_feasibility": 0.18181818181818182,
+          "legitimate_predictive_evidence": 0.22727272727272727,
+          "plausible_domain_portability": 0.18181818181818182,
+          "reproducibility_implementation_readiness": 0.13636363636363635
+        },
+        "rank_order": [
+          "B",
+          "C",
+          "A"
+        ],
+        "weighted_scores_0_to_100": {
+          "A": 58.18181818181818,
+          "B": 80.0,
+          "C": 79.0909090909091
+        },
+        "weighted_scores_1_to_5": {
+          "A": 2.909090909090909,
+          "B": 4.0,
+          "C": 3.9545454545454546
+        }
+      }
+    }
+  },
+  "rubric_weights": {
+    "competition_alignment": 0.1,
+    "complementarity_novelty_vs_k06": 0.15,
+    "compliance_governance_risk": 0.1,
+    "cpu_dependency_feasibility": 0.1,
+    "legitimate_predictive_evidence": 0.25,
+    "plausible_domain_portability": 0.2,
+    "reproducibility_implementation_readiness": 0.1
+  },
+  "schema_version": "m31a-ranked-opportunities-v1",
+  "sensitivity_analysis": {
+    "compliance_risk_weight_x2": {
+      "normalized_weights": {
+        "competition_alignment": 0.09090909090909091,
+        "complementarity_novelty_vs_k06": 0.13636363636363635,
+        "compliance_governance_risk": 0.18181818181818182,
+        "cpu_dependency_feasibility": 0.09090909090909091,
+        "legitimate_predictive_evidence": 0.22727272727272727,
+        "plausible_domain_portability": 0.18181818181818182,
+        "reproducibility_implementation_readiness": 0.09090909090909091
+      },
+      "rank_order": [
+        "C",
+        "B",
+        "A"
+      ],
+      "weighted_scores_0_to_100": {
+        "A": 60.0,
+        "B": 77.27272727272727,
+        "C": 80.0
+      },
+      "weighted_scores_1_to_5": {
+        "A": 3.0,
+        "B": 3.8636363636363638,
+        "C": 4.0
+      }
+    },
+    "evidence_and_portability_plus_10pp": {
+      "normalized_weights": {
+        "competition_alignment": 0.09523809523809523,
+        "complementarity_novelty_vs_k06": 0.09523809523809523,
+        "compliance_governance_risk": 0.09523809523809523,
+        "cpu_dependency_feasibility": 0.09523809523809523,
+        "legitimate_predictive_evidence": 0.2857142857142857,
+        "plausible_domain_portability": 0.23809523809523808,
+        "reproducibility_implementation_readiness": 0.09523809523809523
+      },
+      "rank_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "weighted_scores_0_to_100": {
+        "A": 60.0,
+        "B": 80.0,
+        "C": 76.19047619047619
+      },
+      "weighted_scores_1_to_5": {
+        "A": 3.0,
+        "B": 4.0,
+        "C": 3.8095238095238093
+      }
+    },
+    "feasibility_weight_x2": {
+      "normalized_weights": {
+        "competition_alignment": 0.045454545454545456,
+        "complementarity_novelty_vs_k06": 0.13636363636363635,
+        "compliance_governance_risk": 0.09090909090909091,
+        "cpu_dependency_feasibility": 0.18181818181818182,
+        "legitimate_predictive_evidence": 0.22727272727272727,
+        "plausible_domain_portability": 0.18181818181818182,
+        "reproducibility_implementation_readiness": 0.13636363636363635
+      },
+      "rank_order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "weighted_scores_0_to_100": {
+        "A": 58.18181818181818,
+        "B": 80.0,
+        "C": 79.0909090909091
+      },
+      "weighted_scores_1_to_5": {
+        "A": 2.909090909090909,
+        "B": 4.0,
+        "C": 3.9545454545454546
+      }
+    }
+  },
+  "starting_checkpoint": "3c847e34620f2717f53495d53960a1abe10899f5"
+}
