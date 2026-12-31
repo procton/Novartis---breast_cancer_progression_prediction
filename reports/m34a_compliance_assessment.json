@@ -1,0 +1,511 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "any_material_compliance_blocker": true,
+  "config_sha256": "2b36108ddc09daa1b114aa4d4306ce353843b5069571f218b00ba741d1b198c0",
+  "experiment_identity": "m34a-replication-audit",
+  "findings": [
+    {
+      "assessment": "No new weight optimization was performed by the Executor; exact published constants are documented and extracted. Their public-board provenance, negative coefficients, disclosure/licensing and competition compliance are unresolved for a K07 release and require explicit Architect/Owner decision.",
+      "cells": [
+        18,
+        28,
+        30
+      ],
+      "evidence": "SHARES; WEIGHTS; FREE_TIME=0.30; RESOLVED (with negative V1/K/P coefficients); CORE_WEIGHTS; G_STEP are hardcoded fixed constants described in source as published/caoyupeng/prvsiyan/Siem Mebrahtu/public-board-solved weights. Source does not optimize these at runtime except L26 constants.",
+      "finding_id": "C01",
+      "required_action": "Architect/Owner compliance ruling on each fixed coefficient table; do not replace/challenge coefficients silently; document attribution/disclosure if allowed.",
+      "rules": "M34A prompt requires separate compliance review of published fixed coefficients; AGENTS.md sections 10/17 prohibit public leaderboard as tuning oracle and new public-score-based weight optimization; competition rules allow public resources subject to rules/licensing/reasonableness.",
+      "severity": "HIGH",
+      "status": "UNRESOLVED_REQUIRES_ARCHITECT_OWNER_REVIEW",
+      "symbols": [
+        "SHARES",
+        "WEIGHTS",
+        "FREE_TIME",
+        "RESOLVED",
+        "CORE_WEIGHTS",
+        "G_STEP"
+      ],
+      "title": "Fixed published public-board-derived coefficients and shares"
+    },
+    {
+      "assessment": "No network/leaderboard probe or hidden outcome is accessed; however this operation adapts ensemble weights using public-score information and hidden test feature correlations at inference. It is an unresolved material compliance issue and is not executed in M34A.",
+      "cells": [
+        31,
+        34
+      ],
+      "evidence": "L26_apply is active for trial rows >=100 and computes test-trial rank correlations, calls Gibbs public-score interval posterior and SLSQP weight optimization, with fallback L26_SENT[0]. It embeds 15 public scores, order constraints, 2 sent weight vectors and correlation matrices.",
+      "finding_id": "C02",
+      "required_action": "Isolate and escalate to Architect/Owner. Do not execute or include in K07 unless explicitly cleared; do not silently replace with fixed weights and claim exact reproduction.",
+      "rules": "M34A prompt: review public-score optimization and reconstruction of hidden outcomes; do not implement leaderboard probing, hidden-outcome reconstruction or new public-score-based weight optimization; AGENTS.md section 10/17. Competition allows public resources but project prohibits public-board tuning oracle.",
+      "severity": "BLOCKING",
+      "status": "UNRESOLVED_MATERIAL_COMPLIANCE_ESCALATION",
+      "symbols": [
+        "L26_SCORES",
+        "L26_ORDER",
+        "L26_SENT",
+        "L26_PRIOR",
+        "L26_R",
+        "L26_T",
+        "l26_levels",
+        "l26_weights",
+        "l26_apply",
+        "public_stages"
+      ],
+      "title": "Live trial public-score weight solver and public leaderboard priors"
+    },
+    {
+      "assessment": "Runtime pip install is prohibited; removing it changes only delivery mechanism, not scientific formula, but exact package pin/version cannot be established and package is absent natively.",
+      "cells": [
+        23
+      ],
+      "evidence": "Cell 23 runs sys.executable -m pip install -q --no-index --no-deps over matching /kaggle/input/**/*.whl files.",
+      "finding_id": "C03",
+      "required_action": "Do not execute source cell 23. If K07 is ever authorized, either remove pip install and import an explicitly approved preattached pinned package under a narrowly scoped Owner exception (not yet granted) or block. Preserve exact package version/hashes.",
+      "rules": "AGENTS.md sections 14/15 and governance Kaggle Native Runtime First: never runtime pip installers, custom wheelhouses or overlays; Kaggle Install dependencies must remain empty when native libraries suffice; no runtime dependency installation.",
+      "severity": "BLOCKING",
+      "status": "UNRESOLVED_MATERIAL_COMPLIANCE_ESCALATION",
+      "symbols": [
+        "subprocess.run",
+        "pip",
+        "wheels"
+      ],
+      "title": "Runtime pip installation from offline wheelhouse"
+    },
+    {
+      "assessment": "P block is required by study_predictions; cannot reproduce complete ensemble without exact approved TabPFN assets and package. No substitution or asset download is authorized.",
+      "cells": [
+        23,
+        24,
+        38,
+        39
+      ],
+      "evidence": "No local tabpfn package/wheels/checkpoints; public code requires tabpfn-v2-classifier.ckpt and tabpfn-v2-regressor.ckpt; no local wheels; native Kaggle observed environment lists tabpfn missing; Prior Labs License 1.1 additional attribution/naming terms unresolved; checkpoint SHA not verified by source; model attachment ID 617924 not inspected.",
+      "finding_id": "C04",
+      "required_action": "Owner catalogues exact Kaggle model attachment files/revisions/SHA-256 and offline wheel filenames/versions/hashes; Architect reviews Prior Labs License 1.1 compatibility and redistribution; Owner grants explicit POLICY B/D exception; then add SHA verification before load.",
+      "rules": "AGENTS.md section 12; governance POLICY D external pretrained models require exact identity/SHA/license/access/offline/authorization; sections 14/15 native runtime; M34A Stage C/D.",
+      "severity": "BLOCKING",
+      "status": "BLOCKED_LICENSE_AND_ASSET_CLEARANCE",
+      "symbols": [
+        "find_tabpfn_ckpt",
+        "PFN",
+        "PFNC",
+        "blocks",
+        "fit_blocks",
+        "study_predictions"
+      ],
+      "title": "TabPFN v2 package, offline wheels, and classifier/regressor checkpoints"
+    },
+    {
+      "assessment": "Technically available in existing local isolated CPU env, but native Kaggle package absent and external model/package authorization unresolved; no execution performed.",
+      "cells": [
+        15,
+        19
+      ],
+      "evidence": "Local ignored checkpoint survivalpfn_v0.1.pt matches size 75,435,990 and SHA-256 a7b84480...; upstream clone commit cbf8578... Apache-2.0; but survivalpfn package is not in observed native Kaggle runtime; source inserts dataset path into sys.path and imports survivalpfn; packed Kaggle dataset license not independently verified; no external-model authorization for K07 reproduction.",
+      "finding_id": "C05",
+      "required_action": "Owner/Architect authorize exact offline SurvivalPFN package source + checkpoint attachment and license/attribution; decide policy exception for non-native package; no download/acceptance by Executor.",
+      "rules": "AGENTS.md section 12; governance POLICY B/D; M34A Stage C/D; M32A reported Apache-2.0 checkpoint and prior negative standalone experiment but M34A exact public role differs.",
+      "severity": "HIGH",
+      "status": "EXTERNAL_AUTHORIZATION_UNRESOLVED",
+      "symbols": [
+        "SurvivalPFN",
+        "StudyEnsemble"
+      ],
+      "title": "SurvivalPFN v0.1 external package, code import and checkpoint"
+    },
+    {
+      "assessment": "No de-anonymization, external linkage or explicit identity label mapping was performed; whether opaque raw code categories are permissible in K07 must be decided by Architect. Preserve exact source only if cleared.",
+      "cells": [
+        9,
+        12,
+        14,
+        21,
+        28,
+        33
+      ],
+      "evidence": "Feature blocks consume METALOC1-6, RECSTATUS1-3, PriorMED PTMEDNAM class codes 1-6, AEACNRIB, ETHNIC/THERAPY and sparse slots as opaque code columns/counts. This LB0.74 source does not explicitly map code names to liver/bone/PR/ER labels, unlike rejected M18D second-opinion mapping, but project AGENTS.md section 11 prohibits identity inference and restricts masked-code use to documented semantics; M31A flagged masked-code concerns.",
+      "finding_id": "C06",
+      "required_action": "Architect ruling on opaque masked fields and sparse slot features; no silent replacement with clinical identities or drop-and-claim-exact.",
+      "rules": "AGENTS.md section 11; docs/DATA_SCHEMA.md; M12A.1 semantic erratum; M31A restriction review.",
+      "severity": "HIGH",
+      "status": "UNRESOLVED_REQUIRES_ARCHITECT_REVIEW",
+      "symbols": [
+        "patient_block",
+        "probit_table",
+        "trio_tables",
+        "domain_pair_table",
+        "recency_table",
+        "landmark_table",
+        "domain_features",
+        "history_rank"
+      ],
+      "title": "Masked-code and opaque field use"
+    },
+    {
+      "assessment": "Competition data documented with masked dates/response/reason after Day 99, but project governance requires fail-closed temporal validation and careful linked-field provenance. Any change to P3 or removal of linked fields is a scientific deviation requiring Architect review, not silent adaptation.",
+      "cells": [
+        9,
+        12,
+        14,
+        21,
+        28,
+        26,
+        33
+      ],
+      "evidence": "Source uses PriorMED PTMEDENDDAY, PTMEDBRESP, PTMEDREAS and dates/durations/recency; landmark_table uses pd derived from response/reason and med start<=0; no fail-closed validator rejects explicit future start/linked future end; source reads all raw day rows relying on competition masking; P1 minimum mandatory guard and P2/P3 policy not implemented.",
+      "finding_id": "C07",
+      "required_action": "Architect review of exact reproduction under P1/P2/P3; approve explicit temporal validator and linked-field policy or require documented deviation; no silent changes.",
+      "rules": "AGENTS.md section 8; docs/GOVERNANCE.md section 7; M25R.2 P1/P2/P3; M12A.1; M31A restriction R11.",
+      "severity": "HIGH",
+      "status": "UNRESOLVED_REQUIRES_ARCHITECT_REVIEW",
+      "symbols": [
+        "prior_block",
+        "probit_table",
+        "trio_tables",
+        "recency_table",
+        "landmark_table",
+        "history_rank",
+        "TIME_COLUMNS",
+        "time_tables",
+        "old_therapy",
+        "last_regimen"
+      ],
+      "title": "PriorMED linked fields and missing fail-closed Day-99 temporal validator"
+    },
+    {
+      "assessment": "Measured explicitly on synthetic cohort (see numerical parity report); hidden Kaggle cohort composition changes predictions, including trial threshold. This is intentional public architecture behavior, not hidden-label leakage; requires compliance/disclosure decision.",
+      "cells": [
+        11,
+        13,
+        14,
+        19,
+        23,
+        24,
+        28,
+        34,
+        39
+      ],
+      "evidence": "rank01/scores_of/probit operate within each test study batch; domain_pair_table ranks CTCCOUNT/SAECOUNT/MHCOUNT with rank(pct=True) on the supplied cohort, so test features depend on test cohort composition; model component ranks and blends therefore depend on cohort composition; L26 live solver uses test trial rank correlations.",
+      "finding_id": "C08",
+      "required_action": "Architect/Owner accept documented cohort dependence or require documented deviation; do not impose K06 batch invariance silently; no test-row fit activation.",
+      "rules": "M34A prompt requires reproduce and measure cohort-composition dependence subject to compliance review and not automatic K06 invariance rejection; AGENTS.md/docs/VALIDATION historically prefer batch invariance for deployment but competition does not explicitly ban transductive ranks.",
+      "severity": "HIGH",
+      "status": "DOCUMENTED_COHORT_DEPENDENCE_REQUIRES_COMPLIANCE_REVIEW",
+      "symbols": [
+        "rank01",
+        "scores_of",
+        "probit",
+        "domain_pair_table",
+        "raw_votes",
+        "public_stages",
+        "study_predictions"
+      ],
+      "title": "Transductive within-study ranking, probit transforms and test-cohort percentiles"
+    },
+    {
+      "assessment": "Not active in execution graph and not executed. Dead definitions remain in source snapshot as historical evidence only; must not be included/enabled in K07.",
+      "cells": [
+        32,
+        33,
+        34
+      ],
+      "evidence": "Both functions are defined in cells 32/33, but calls are removed in public_stages cell 34 with [goodpjw2008] comments; stages['student'] simply copies current after live solver and no prior_records call occurs.",
+      "finding_id": "C09",
+      "required_action": "Keep disabled/omit from any K07; no claim of exact source if source includes dead definitions? Document as isolated dead code with no active behavior; tests guard.",
+      "rules": "M34A prompt: no test-row fitting/leakage; goodpjw2008 no-test-row-fits edition; AGENTS.md leakage/temporal rules.",
+      "severity": "MEDIUM",
+      "status": "ISOLATED_DEAD_SOURCE_MUST_REMAIN_DISABLED",
+      "symbols": [
+        "h081_z",
+        "h081_view_blind",
+        "h081_nuisance",
+        "h081_residual",
+        "h081_student",
+        "h081_dose",
+        "h081_apply",
+        "prior_records",
+        "public_stages"
+      ],
+      "title": "Dead test-row fitting students h081_* and prior_records"
+    },
+    {
+      "assessment": "No local trial outcome validation exists; study-specific branch is exact public architecture and must remain identifiable. Any K07 deployment requires review; no trial performance claim.",
+      "cells": [
+        19,
+        28,
+        30,
+        34,
+        39
+      ],
+      "evidence": "Test grouped by STUDYTYPE {1:trial,2:registry}; distinct per-study component constructions, filter views, weights and ranking; STUDYTPE not used as feature; M34A prompt explicitly requires verifying study-specific operations and preserving them.",
+      "finding_id": "C10",
+      "required_action": "Architect confirm study-specific reproduction scope; maintain explicit separation and registry-only local evaluation; no production routing claim.",
+      "rules": "AGENTS.md section 6 prohibits STUDYTYPE as predictor; section 10 separate study metric; project history R06/R07 restricts production study-specific routing; M34A prompt authorizes reproduction verification subject to compliance.",
+      "severity": "MEDIUM",
+      "status": "AUTHORIZED_FOR_M34A_REPRODUCTION_REVIEW_REQUIRED",
+      "symbols": [
+        "StudyEnsemble",
+        "ClinicalTrio",
+        "StackedBlend",
+        "public_stages",
+        "study_predictions"
+      ],
+      "title": "Study-specific routing and separate model/weight branches"
+    },
+    {
+      "assessment": "TabPFN checkpoint and wheel provenance/integrity cannot be established; SurvivalPFN code origin in packed Kaggle dataset not independently verified in this coarse snapshot though local clone commit is known.",
+      "cells": [
+        15,
+        23,
+        38
+      ],
+      "evidence": "SurvivalPFN verifies weights SHA-256 and sets TORCH_FORCE_WEIGHTS_ONLY_LOAD=1, but inserts dataset path into sys.path and imports survivalpfn from attached dataset; TabPFN find_tabpfn_ckpt loads any matching .ckpt path without SHA-256 verification; weights/revisions/wheels not local or hash-pinned.",
+      "finding_id": "C11",
+      "required_action": "Require exact hashes and trusted pre-review before loading; no checkpoint deserialization in M34A; Owner/Architect clear external asset integrity.",
+      "rules": "M34A Stage B untrusted serialization/checkpoint; AGENTS.md external assets; M32A POLICY D exact identity.",
+      "severity": "HIGH",
+      "status": "EXTERNAL_CHECKPOINT_INTEGRITY_REVIEW_REQUIRED",
+      "symbols": [
+        "SurvivalPFN",
+        "find_tabpfn_ckpt",
+        "PFN",
+        "PFNC"
+      ],
+      "title": "Untrusted serialization and runtime external code loading"
+    },
+    {
+      "assessment": "No new public score query/tuning; diagnostic only, shows public/private overfit warning. Omit/neutralize from K07 to avoid unnecessary public-board dependence/reporting.",
+      "cells": [
+        0,
+        1
+      ],
+      "evidence": "Cell 0 plots 300-patient holdout sensitivity and 29-30 Dec 2026 public scores 0.74/0.73/0.72 for chumajin shares; cell 1 markdown documents public board ~35% split and tuning warning. Figure not used in prediction.",
+      "finding_id": "C12",
+      "required_action": "No prediction impact; exclude diagnostic display from K07 if generated.",
+      "rules": "M34A prompt every use of previously published leaderboard information; AGENTS.md section 10 public feedback supplementary only; no public-board tuning or probing.",
+      "severity": "LOW",
+      "status": "NON_PREDICTIVE_DIAGNOSTIC_REVIEW",
+      "symbols": [
+        "HOLDOUT",
+        "PUBLIC",
+        "BOTH"
+      ],
+      "title": "Public leaderboard diagnostic figure and published score narrative"
+    },
+    {
+      "assessment": "Source static contract is sound for active output; does not by itself enforce non-Boolean dtype but rank01 yields float; no hidden test IDs printed.",
+      "cells": [
+        6,
+        40
+      ],
+      "evidence": "Cell 6 checks exact header, unique nonnull IDs, test/sample equality, nonempty, STUDYTPE in {1,2}; cell 40 maps by ID, checks finite/in [0,1], writes UTF-8 temp, reads back and asserts header/order/array values before atomic replace.",
+      "finding_id": "C13",
+      "required_action": "Preserve exact validation in any future notebook; dry-run not executed in M34A.",
+      "rules": "AGENTS.md section 9; docs/COMPETITION.md; M34A Stage F.",
+      "severity": "INFO",
+      "status": "STATIC_PASS",
+      "symbols": [
+        "save_submission"
+      ],
+      "title": "Submission contract validation"
+    },
+    {
+      "assessment": "Apache-2.0 cannot be assumed to cover TabPFN weights or packed dataset; K07 cannot be generated/released until licenses/attribution/redistribution confirmed; no third-party code committed.",
+      "cells": [
+        1,
+        3,
+        41
+      ],
+      "evidence": "Notebook embeds Apache-2.0 text and credits many upstream notebooks; TabPFN v2 weights Prior Labs License 1.1 with additional Paragraph 10 attribution/naming obligations; SurvivalPFN code/checkpoint Apache-2.0; packed SurvivalPFN Kaggle dataset license not independently verified; TabPFN offline wheelhouse/dependencies license closure not reviewed; third-party notebook is untracked reference and not committed.",
+      "finding_id": "C14",
+      "required_action": "Architect/Owner legal/license review and attribution notices; do not accept licenses for Owner; no commit of untracked third-party notebook/assets.",
+      "rules": "M34A Stage B licenses/redistribution; AGENTS.md sections 12/16; M32A POLICY D; competition winner disclosure/license obligations.",
+      "severity": "MEDIUM",
+      "status": "LICENSE_AND_ATTRIBUTION_REVIEW_REQUIRED",
+      "symbols": [
+        "license_markdown"
+      ],
+      "title": "Apache-2.0 notebook source vs external weights and dataset resources"
+    },
+    {
+      "assessment": "Local execution of full fit is not authorized/not performed; public notebook source preserves intended full-data release behavior; trial branch cannot be validated locally.",
+      "cells": [
+        5,
+        38
+      ],
+      "evidence": "Source fits StackedBlend on all 1,146 registry training patients; no local validation split or trial outcomes; placeholder test 6 rows in saved outputs.",
+      "finding_id": "C15",
+      "required_action": "Only manual Kaggle execution after qualification; no local full-data campaign; no confirmation access.",
+      "rules": "M34A prompt permits full-data training inside reviewed Kaggle notebook for intended manual reproduction; prohibits separate local full-data production campaign; AGENTS.md sections 6/7/13.",
+      "severity": "INFO",
+      "status": "POLICY_BOUNDARY_DOCUMENTED",
+      "symbols": [
+        "train",
+        "StackedBlend",
+        "model"
+      ],
+      "title": "Full-data training only inside manually executed K07 if qualified"
+    },
+    {
+      "assessment": "Only unsafe operation found is runtime pip install; filesystem writes are submission temp/output only; no network/credential access; dynamic loading of external code via sys.path is flagged C11.",
+      "cells": [
+        4,
+        5,
+        15,
+        23,
+        38,
+        40
+      ],
+      "evidence": "Static scan: network_imports_detected=0; direct_network_calls_detected=0; dynamic_execution_calls_detected=0; runtime_pip_install_detected=true (cell 23); file_write_operations=['to_csv' cell 40]; no credential/secret pattern detected; environment variables set HF_HUB_OFFLINE/TABPFN_DISABLE_TELEMETRY/OMP/OPENBLAS.",
+      "finding_id": "C16",
+      "required_action": "Preserve offline/telemetry settings; remove/forbid runtime pip; verify external code assets.",
+      "rules": "M34A Stage B; AGENTS.md sections 11-14; docs/SECURITY.md.",
+      "severity": "INFO",
+      "status": "STATIC_PASS_WITH_FINDINGS",
+      "symbols": [
+        "os.environ",
+        "glob",
+        "subprocess",
+        "to_csv"
+      ],
+      "title": "Static safety scan: network, credentials, filesystem, dynamic execution"
+    }
+  ],
+  "implementation_combined_sha256": "322c0df661ed7b5e90ac98ab9ebd06584b6b6550d155b28c2121bd17cc6c1cb9",
+  "k07_not_generated": true,
+  "material_compliance_blocker_reason": "Live trial public-score solver, runtime pip install, TabPFN license/assets, SurvivalPFN external authorization, masked/linked/temporal and transductive/cohort compliance require Architect/Owner review before exact K07 reproduction.",
+  "material_unresolved_finding_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C11",
+    "C14"
+  ],
+  "milestone": "M34A",
+  "no_network_or_credentials_detected": true,
+  "outputs_aggregate_only": true,
+  "schema_version": "m34a-compliance-assessment-v1",
+  "source_not_executed": true,
+  "starting_checkpoint": "d4d9dc64b397cf40399ffead9639bbab3266dae5",
+  "static_scan": {
+    "checked_cells": [
+      0,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      26,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      36,
+      38,
+      39,
+      40
+    ],
+    "credential_or_secret_literal_patterns": [],
+    "direct_network_calls_detected": [],
+    "dynamic_execution_calls_detected": [],
+    "environment_variable_access": [
+      {
+        "cell": 4,
+        "line": 6
+      },
+      {
+        "cell": 4,
+        "line": 7
+      },
+      {
+        "cell": 4,
+        "line": 4
+      },
+      {
+        "cell": 4,
+        "line": 5
+      },
+      {
+        "cell": 5,
+        "line": 24
+      },
+      {
+        "cell": 15,
+        "line": 196
+      },
+      {
+        "cell": 15,
+        "line": 192
+      },
+      {
+        "cell": 23,
+        "line": 75
+      },
+      {
+        "cell": 23,
+        "line": 110
+      },
+      {
+        "cell": 23,
+        "line": 14
+      }
+    ],
+    "file_write_operations": [
+      {
+        "call": "to_csv",
+        "cell": 40,
+        "line": 7
+      }
+    ],
+    "network_imports_detected": [],
+    "runtime_pip_evidence": [
+      {
+        "cell": 23,
+        "line": 5,
+        "snippet": "subprocess.run(\n        [sys.executable, \"-m\", \"pip\", \"install\", \"-q\", \"--no-index\", \"--no-deps\", *wheels], check=False\n    )"
+      },
+      {
+        "cell": 23,
+        "kind": "source_string_contains_pip_install",
+        "line": 1
+      }
+    ],
+    "runtime_pip_or_subprocess_install_detected": true
+  },
+  "status_counts": {
+    "AUTHORIZED_FOR_M34A_REPRODUCTION_REVIEW_REQUIRED": 1,
+    "BLOCKED_LICENSE_AND_ASSET_CLEARANCE": 1,
+    "DOCUMENTED_COHORT_DEPENDENCE_REQUIRES_COMPLIANCE_REVIEW": 1,
+    "EXTERNAL_AUTHORIZATION_UNRESOLVED": 1,
+    "EXTERNAL_CHECKPOINT_INTEGRITY_REVIEW_REQUIRED": 1,
+    "ISOLATED_DEAD_SOURCE_MUST_REMAIN_DISABLED": 1,
+    "LICENSE_AND_ATTRIBUTION_REVIEW_REQUIRED": 1,
+    "NON_PREDICTIVE_DIAGNOSTIC_REVIEW": 1,
+    "POLICY_BOUNDARY_DOCUMENTED": 1,
+    "STATIC_PASS": 1,
+    "STATIC_PASS_WITH_FINDINGS": 1,
+    "UNRESOLVED_MATERIAL_COMPLIANCE_ESCALATION": 2,
+    "UNRESOLVED_REQUIRES_ARCHITECT_OWNER_REVIEW": 1,
+    "UNRESOLVED_REQUIRES_ARCHITECT_REVIEW": 2
+  }
+}

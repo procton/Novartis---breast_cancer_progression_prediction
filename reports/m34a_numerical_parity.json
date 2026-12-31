@@ -1,0 +1,176 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "branch_statuses": [
+    {
+      "branch": "deterministic_math_rank_probit_pair_rmst_final_adjustment",
+      "evidence": "synthetic deterministic parity checks passed",
+      "executed": true,
+      "status": "EXACT_PARITY"
+    },
+    {
+      "branch": "source_constant_and_weight_tables",
+      "evidence": "AST literal extraction matches locked contracts",
+      "executed": true,
+      "status": "EXACT_PARITY"
+    },
+    {
+      "branch": "feature_engineering_tables",
+      "evidence": "source preserved; synthetic table construction not executed",
+      "executed": false,
+      "status": "SOURCE_PRESERVED_EXECUTION_PENDING"
+    },
+    {
+      "branch": "ForkClinical_clinical_panel",
+      "evidence": "native XGBoost/CatBoost/sklearn available but no training executed",
+      "executed": false,
+      "status": "SOURCE_PRESERVED_EXECUTION_PENDING"
+    },
+    {
+      "branch": "ClinicalTrio",
+      "evidence": "native CatBoost/XGBoost/sklearn available but no training executed",
+      "executed": false,
+      "status": "SOURCE_PRESERVED_EXECUTION_PENDING"
+    },
+    {
+      "branch": "ProbitEnsemble",
+      "evidence": "depends on torch/CatBoost/sklearn and repeated bagging; no training executed",
+      "executed": false,
+      "status": "SOURCE_PRESERVED_EXECUTION_PENDING"
+    },
+    {
+      "branch": "IntervalHazard_BaggedHazard",
+      "evidence": "CatBoost native observed; no training executed",
+      "executed": false,
+      "status": "SOURCE_PRESERVED_EXECUTION_PENDING"
+    },
+    {
+      "branch": "StudyEnsemble_study_model",
+      "evidence": "native branches present; study-specific trial branch includes SurvivalPFN",
+      "executed": false,
+      "status": "SOURCE_PRESERVED_EXECUTION_PENDING"
+    },
+    {
+      "branch": "K_W_kernel_and_tree_blocks",
+      "evidence": "CatBoost/XGBoost/sklearn/NumPy/SciPy; no training executed",
+      "executed": false,
+      "status": "SOURCE_PRESERVED_EXECUTION_PENDING"
+    },
+    {
+      "branch": "P_TabPFN_v2_block",
+      "evidence": "tabpfn package/wheels/checkpoints unavailable locally and not native; Prior Labs License 1.1 unresolved",
+      "executed": false,
+      "status": "BLOCKED"
+    },
+    {
+      "branch": "SurvivalPFN_v01_trial_Day100",
+      "evidence": "checkpoint SHA verified Apache-2.0 locally but survivalpfn package non-native and external-model authorization unresolved; no torch execution performed",
+      "executed": false,
+      "status": "BLOCKED"
+    },
+    {
+      "branch": "ProgressionFreeTime_RMST12",
+      "evidence": "RMST target formula synthetically verified; sklearn regressor fitting not executed",
+      "executed": false,
+      "status": "SOURCE_PRESERVED_EXECUTION_PENDING"
+    },
+    {
+      "branch": "stacked_public_stages_trial_solver",
+      "evidence": "public-board weights/trial solver compliance unresolved; no execution",
+      "executed": false,
+      "status": "BLOCKED"
+    },
+    {
+      "branch": "full_study_predictions_and_submission",
+      "evidence": "requires P block/TabPFN plus SurvivalPFN and unresolved compliance clearances",
+      "executed": false,
+      "status": "BLOCKED"
+    }
+  ],
+  "checks": {
+    "all_source_constant_checks_passed": true,
+    "blocks_exact": true,
+    "cohort_composition_dependence_detected": true,
+    "cohort_composition_max_rank_diff": 0.25,
+    "core_stack_exact": true,
+    "core_weights_present": true,
+    "day99_final_registry_finite": true,
+    "day99_final_registry_max_error": 0.0,
+    "day99_final_registry_shift_exact": true,
+    "day99_final_trial_finite": true,
+    "day99_final_trial_max_error": 0.0,
+    "day99_final_trial_shift_exact": true,
+    "free_time_exact": true,
+    "g_step_exact": true,
+    "g_step_present": true,
+    "km_monotone": true,
+    "l26_headers_exact": true,
+    "l26_mix_exact": true,
+    "l26_prior_exact": true,
+    "martingale_oracle_max_error": 0.0,
+    "pair_engine_no_comparable_half": true,
+    "pair_engine_oracle_max_error": 0.0,
+    "pair_engine_tie_half": true,
+    "probit_columns_count": 140,
+    "probit_columns_nonempty": true,
+    "probit_large_exact_max_error": 0.0,
+    "probit_small_centered_ranks_exact": true,
+    "rank01_ties_average": true,
+    "rank01_values_exact": true,
+    "resolved_exact": true,
+    "rmst_target_150_max_error": 6.661338147750939e-16,
+    "rmst_target_300_max_error": 1.1102230246251565e-15,
+    "scores_of_finite": true,
+    "scores_of_ties_equal": true,
+    "shares_blend_exact": true,
+    "shares_registry_exact": true,
+    "signed_blend_exact": true,
+    "target_logt_finite": true,
+    "target_rank_finite": true,
+    "target_rmst_finite": true,
+    "time_columns_count": 31,
+    "time_columns_exact_count": true,
+    "v17_registry_identity": true,
+    "v17_trial_exact": true
+  },
+  "cohort_composition_probe": {
+    "interpretation": "Within-batch rank/probit transformations are transductive: adding patients changes component rank scales and can change final ordering of unchanged patients; this is documented behavior, not automatically rejected for M34A.",
+    "max_abs_final_rank01_difference_shared": 0.25,
+    "max_abs_rank_position_change_shared": 1.0,
+    "n_added_patients": 2,
+    "n_shared_patients": 4,
+    "order_changed_shared": true,
+    "spearman_shared_full_vs_subset": 0.7999999999999999,
+    "synthetic_only": true
+  },
+  "config_sha256": "2b36108ddc09daa1b114aa4d4306ce353843b5069571f218b00ba741d1b198c0",
+  "deterministic_math_all_checks_passed": true,
+  "documented_tolerance": 1e-10,
+  "experiment_identity": "m34a-replication-audit",
+  "failures": [],
+  "implementation_combined_sha256": "322c0df661ed7b5e90ac98ab9ebd06584b6b6550d155b28c2121bd17cc6c1cb9",
+  "max_abs_numeric_error": 1.1102230246251565e-15,
+  "milestone": "M34A",
+  "no_real_patient_data_used": true,
+  "no_third_party_notebook_executed": true,
+  "overall_reproduction_parity_reason": "Deterministic contracts achieve parity, but full reference pipeline requires blocked TabPFN/SurvivalPFN assets plus unresolved compliance clearances; no model branch parity is claimed.",
+  "overall_reproduction_parity_status": "BLOCKED",
+  "schema_version": "m34a-numerical-parity-v1",
+  "source_constant_checks": {
+    "all_source_constant_checks_passed": true,
+    "blocks_exact": true,
+    "core_weights_present": true,
+    "free_time_exact": true,
+    "g_step_present": true,
+    "l26_headers_exact": true,
+    "l26_mix_exact": true,
+    "l26_prior_exact": true,
+    "probit_columns_count": 140,
+    "probit_columns_nonempty": true,
+    "resolved_exact": true,
+    "shares_registry_exact": true,
+    "time_columns_count": 31,
+    "time_columns_exact_count": true
+  },
+  "starting_checkpoint": "d4d9dc64b397cf40399ffead9639bbab3266dae5",
+  "synthetic_only": true
+}

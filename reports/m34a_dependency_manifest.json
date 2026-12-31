@@ -1,0 +1,405 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "2b36108ddc09daa1b114aa4d4306ce353843b5069571f218b00ba741d1b198c0",
+  "dependencies": [
+    {
+      "dependency_id": "DEP-01",
+      "kaggle_native_status": "PRESENT_NATIVE",
+      "license": "PSF",
+      "local_isolated_m8a_cpu": "3.13.7",
+      "local_isolated_m8b_cpu": "3.12.12",
+      "local_main_venv": "3.13.7",
+      "native_compatibility_assessment": "3.13.18 native observed; local 3.13.7/m8b 3.12.12 differences",
+      "notes": "No environment changes; K07 must discover native profile before training.",
+      "observed_kaggle_native_cpu": "3.13.18",
+      "package": "Python",
+      "policy_decision": "PRESERVE_NATIVE",
+      "role_in_reference": "runtime language",
+      "source_cells": [
+        4,
+        5,
+        38
+      ]
+    },
+    {
+      "dependency_id": "DEP-02",
+      "kaggle_native_status": "PRESENT_NATIVE",
+      "license": "BSD-3-Clause",
+      "local_isolated_m8a_cpu": "2.5.5",
+      "local_isolated_m8b_cpu": "2.5.5",
+      "local_main_venv": "2.5.5",
+      "native_compatibility_assessment": "API compatible likely; local 2.5.5 differs from native 2.1.3",
+      "notes": "Do not replace base library.",
+      "observed_kaggle_native_cpu": "2.1.3",
+      "package": "numpy",
+      "policy_decision": "PRESERVE_NATIVE",
+      "role_in_reference": "arrays/linear algebra/random",
+      "source_cells": [
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        16,
+        17,
+        19,
+        21,
+        22,
+        23,
+        26,
+        28,
+        31,
+        32,
+        33,
+        40
+      ]
+    },
+    {
+      "dependency_id": "DEP-03",
+      "kaggle_native_status": "PRESENT_NATIVE",
+      "license": "BSD-3-Clause",
+      "local_isolated_m8a_cpu": "2.3.3",
+      "local_isolated_m8b_cpu": "2.3.3",
+      "local_main_venv": "2.3.3",
+      "native_compatibility_assessment": "Same 2.3.3 observed native and local",
+      "notes": "Native.",
+      "observed_kaggle_native_cpu": "2.3.3",
+      "package": "pandas",
+      "policy_decision": "PRESERVE_NATIVE",
+      "role_in_reference": "dataframes/IO",
+      "source_cells": [
+        5,
+        6,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        21,
+        26,
+        28,
+        33,
+        34,
+        40
+      ]
+    },
+    {
+      "dependency_id": "DEP-04",
+      "kaggle_native_status": "PRESENT_NATIVE",
+      "license": "BSD-3-Clause",
+      "local_isolated_m8a_cpu": "1.18.1",
+      "local_isolated_m8b_cpu": "1.18.1",
+      "local_main_venv": "1.18.1",
+      "native_compatibility_assessment": "Native 1.16.3; local 1.18.1; API likely compatible but not parity-verified",
+      "notes": "Do not upgrade/downgrade native.",
+      "observed_kaggle_native_cpu": "1.16.3",
+      "package": "scipy",
+      "policy_decision": "PRESERVE_NATIVE",
+      "role_in_reference": "optimize/special/stats/spatial",
+      "source_cells": [
+        11,
+        13,
+        21,
+        23,
+        24,
+        28,
+        31,
+        32,
+        36
+      ]
+    },
+    {
+      "dependency_id": "DEP-05",
+      "kaggle_native_status": "PRESENT_NATIVE",
+      "license": "BSD-3-Clause",
+      "local_isolated_m8a_cpu": "1.8.0",
+      "local_isolated_m8b_cpu": "1.9.1",
+      "local_main_venv": null,
+      "native_compatibility_assessment": "Native 1.6.1; local main absent; isolated 1.8.0/1.9.1 differ; no local execution",
+      "notes": "Use native sklearn 1.6.1 in K07 if authorized; do not install/replace.",
+      "observed_kaggle_native_cpu": "1.6.1",
+      "package": "scikit-learn",
+      "policy_decision": "PRESERVE_NATIVE",
+      "role_in_reference": "ExtraTrees/HistGB/SVR/Ridge/SplineTransformer/RepeatedStratifiedKFold",
+      "source_cells": [
+        11,
+        13,
+        15,
+        16,
+        26
+      ]
+    },
+    {
+      "dependency_id": "DEP-06",
+      "kaggle_native_status": "PRESENT_NATIVE",
+      "license": "Apache-2.0",
+      "local_isolated_m8a_cpu": null,
+      "local_isolated_m8b_cpu": null,
+      "local_main_venv": "3.5.0 (distribution xgboost-cpu)",
+      "native_compatibility_assessment": "Native 3.4.1; local main xgboost-cpu 3.5.0; API compatibility not parity-verified",
+      "notes": "Do not modify base xgboost; no local training executed.",
+      "observed_kaggle_native_cpu": "3.4.1",
+      "package": "xgboost",
+      "policy_decision": "PRESERVE_NATIVE",
+      "role_in_reference": "XGBoost Cox models",
+      "source_cells": [
+        11,
+        17,
+        19,
+        22,
+        24
+      ]
+    },
+    {
+      "dependency_id": "DEP-07",
+      "kaggle_native_status": "PRESENT_NATIVE_OBSERVED_IMPORT_ONLY",
+      "license": "Apache-2.0",
+      "local_isolated_m8a_cpu": null,
+      "local_isolated_m8b_cpu": "1.2.10",
+      "local_main_venv": null,
+      "native_compatibility_assessment": "Native observed 1.2.10; local m8b isolated env has 1.2.10 but Python 3.12.12; no local training executed",
+      "notes": "Use native CatBoost observed; no installation; synthetic API probe was historical M32B only.",
+      "observed_kaggle_native_cpu": "1.2.10",
+      "package": "catboost",
+      "policy_decision": "PRESERVE_NATIVE",
+      "role_in_reference": "CatBoost Cox/AFT/classifiers/interval hazard",
+      "source_cells": [
+        13,
+        15,
+        16,
+        17,
+        19,
+        22,
+        24
+      ]
+    },
+    {
+      "dependency_id": "DEP-08",
+      "kaggle_native_status": "PRESENT_NATIVE_CPU_OBSERVED",
+      "license": "BSD-3-Clause",
+      "local_isolated_m8a_cpu": "2.16.0+cpu",
+      "local_isolated_m8b_cpu": null,
+      "local_main_venv": null,
+      "native_compatibility_assessment": "Native 2.11.0+cpu; local main absent; m8a isolated 2.16.0+cpu; local Torch execution prohibited/not performed",
+      "notes": "K07 native CPU could execute torch if other blockers cleared; no local Torch execution in M34A.",
+      "observed_kaggle_native_cpu": "2.11.0+cpu",
+      "package": "torch",
+      "policy_decision": "PRESERVE_NATIVE_LOCAL_EXECUTION_PENDING",
+      "role_in_reference": "PyTorch CPU for PolyPairs and external model inference",
+      "source_cells": [
+        13,
+        15,
+        23,
+        38
+      ]
+    },
+    {
+      "dependency_id": "DEP-09",
+      "kaggle_native_status": "ABSENT_NATIVE",
+      "license": "Apache-2.0 source; Prior Labs License 1.1 weights",
+      "local_isolated_m8a_cpu": null,
+      "local_isolated_m8b_cpu": null,
+      "local_main_venv": null,
+      "native_compatibility_assessment": "Not installed; public runtime pip install prohibited; wheel version/API/checkpoint mismatch unresolved",
+      "notes": "Requires exact offline wheels/package, prior license clearance, checkpoint hashes, Owner exception; no download/install.",
+      "observed_kaggle_native_cpu": "ABSENT",
+      "package": "tabpfn",
+      "policy_decision": "BLOCKED_POLICY_B_D_AND_RUNTIME",
+      "role_in_reference": "P block TabPFN v2 regressor/classifier",
+      "source_cells": [
+        23,
+        24,
+        38,
+        39
+      ]
+    },
+    {
+      "dependency_id": "DEP-10",
+      "kaggle_native_status": "ABSENT_NATIVE",
+      "license": "Apache-2.0 code/checkpoint (packed dataset license unverified)",
+      "local_isolated_m8a_cpu": "0.1.0",
+      "local_isolated_m8b_cpu": null,
+      "local_main_venv": null,
+      "native_compatibility_assessment": "Not installed in native observed env; local isolated m8a has 0.1.0 editable clone; source inserts dataset path into sys.path; torch dependency",
+      "notes": "Requires Owner/Architect authorization and exact package/checkpoint attachment; no local execution.",
+      "observed_kaggle_native_cpu": "ABSENT",
+      "package": "survivalpfn",
+      "policy_decision": "BLOCKED_POLICY_B_D_AND_EXTERNAL_AUTH",
+      "role_in_reference": "SurvivalPFN v0.1 inference package/code",
+      "source_cells": [
+        15,
+        19,
+        26
+      ]
+    },
+    {
+      "dependency_id": "DEP-11",
+      "kaggle_native_status": "PRESENT_NATIVE_LIKELY_BUT_NOT_DIAGNOSTICALLY_VERIFIED",
+      "license": "PSF-based",
+      "local_isolated_m8a_cpu": null,
+      "local_isolated_m8b_cpu": null,
+      "local_main_venv": "3.11.2",
+      "native_compatibility_assessment": "Not used in prediction; not in environment observation list explicitly",
+      "notes": "Cell 0 is diagnostic only; omit from K07 if needed.",
+      "observed_kaggle_native_cpu": "EXPECTED_NATIVE",
+      "package": "matplotlib",
+      "policy_decision": "PRESERVE_OR_OMIT_DIAGNOSTIC",
+      "role_in_reference": "diagnostic figure only",
+      "source_cells": [
+        0
+      ]
+    },
+    {
+      "dependency_id": "DEP-12",
+      "kaggle_native_status": "PRESENT_NOTEBOOK_RUNTIME_LIKELY_NOT_OBSERVED",
+      "license": "BSD-3-Clause",
+      "local_isolated_m8a_cpu": null,
+      "local_isolated_m8b_cpu": null,
+      "local_main_venv": null,
+      "native_compatibility_assessment": "Display only, non-predictive",
+      "notes": "No scientific effect; standard Jupyter display.",
+      "observed_kaggle_native_cpu": "EXPECTED_NATIVE_NOTEBOOK_RUNTIME",
+      "package": "IPython",
+      "policy_decision": "PRESERVE_OR_OMIT_DISPLAY",
+      "role_in_reference": "display in cell 5/18",
+      "source_cells": [
+        5,
+        18
+      ]
+    },
+    {
+      "dependency_id": "DEP-13",
+      "kaggle_native_status": "PRESENT_NATIVE_OBSERVED",
+      "license": "MIT",
+      "local_isolated_m8a_cpu": "0.30.3",
+      "local_isolated_m8b_cpu": null,
+      "local_main_venv": "0.30.3",
+      "native_compatibility_assessment": "Transitive only; not imported by notebook source directly",
+      "notes": "Only needed if survivalpfn import closure demands it.",
+      "observed_kaggle_native_cpu": "PRESENT_NATIVE_OBSERVED",
+      "package": "lifelines",
+      "policy_decision": "NO_DIRECT_USE",
+      "role_in_reference": "not directly imported; transitive survivalpfn dependency",
+      "source_cells": []
+    },
+    {
+      "dependency_id": "DEP-14",
+      "kaggle_native_status": "ABSENT_LOCAL_AND_NOT_VERIFIED",
+      "license": "Transitive package licenses unresolved",
+      "local_isolated_m8a_cpu": "NOT_PRESENT",
+      "local_isolated_m8b_cpu": "NOT_PRESENT",
+      "local_main_venv": "NOT_PRESENT",
+      "native_compatibility_assessment": "Cannot verify wheel filenames/versions/SHA/import closure",
+      "notes": "Need exact list + hashes + approved non-pip attachment exception.",
+      "observed_kaggle_native_cpu": "NOT_ATTACHED_IN_OBSERVATION",
+      "package": "offline TabPFN wheelhouse",
+      "policy_decision": "BLOCKED_AND_RUNTIME_PIP_PROHIBITED",
+      "role_in_reference": "wheel files installed at runtime",
+      "source_cells": [
+        23
+      ]
+    },
+    {
+      "dependency_id": "DEP-15",
+      "kaggle_native_status": "LOCAL_IGNORED_CHECKPOINT_VERIFIED_PACKAGE_ABSENT_NATIVE",
+      "license": "Apache-2.0 per M8A/M32A; packed dataset license unverified",
+      "local_isolated_m8a_cpu": "editable source package present",
+      "local_isolated_m8b_cpu": "checkpoint local only",
+      "local_main_venv": "checkpoint present ignored",
+      "native_compatibility_assessment": "Checkpoint SHA matches; code commit matches local clone; package import path injection",
+      "notes": "Do not commit checkpoint/code; Owner attaches exact dataset.",
+      "observed_kaggle_native_cpu": "NOT_ATTACHED_IN_OBSERVATION",
+      "package": "offline SurvivalPFN dataset",
+      "policy_decision": "EXTERNAL_ASSET_AUTHORIZATION_REQUIRED",
+      "role_in_reference": "source code + checkpoint in dataset",
+      "source_cells": [
+        15
+      ]
+    }
+  ],
+  "exact_kaggle_install_dependencies_required_for_exact_current_reference": "BLOCKED: native profile does not supply tabpfn or survivalpfn; runtime pip/wheelhouse prohibited; narrow execution/asset exception required before exact execution",
+  "experiment_identity": "m34a-replication-audit",
+  "external_asset_dependencies": [
+    "tabpfn package/wheels/checkpoints",
+    "survivalpfn package source/checkpoint"
+  ],
+  "implementation_combined_sha256": "322c0df661ed7b5e90ac98ab9ebd06584b6b6550d155b28c2121bd17cc6c1cb9",
+  "local_environment_observations": {
+    "isolated_m8a_cpu_venv": {
+      "note": "Existing unchanged environment; no execution in M34A and no Torch execution under current local policy.",
+      "packages": {
+        "catboost": null,
+        "lifelines": "0.30.3",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit_learn": "1.8.0",
+        "scipy": "1.18.1",
+        "survivalpfn": "0.1.0",
+        "tabpfn": null,
+        "torch": "2.16.0+cpu",
+        "xgboost": null
+      },
+      "python": "3.13.7"
+    },
+    "isolated_m8b_cpu_venv": {
+      "note": "Existing unchanged environment; no execution in M34A.",
+      "packages": {
+        "catboost": "1.2.10",
+        "lifelines": null,
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scikit_learn": "1.9.1",
+        "scipy": "1.18.1",
+        "survivalpfn": null,
+        "tabpfn": null,
+        "torch": null,
+        "xgboost": null
+      },
+      "python": "3.12.12"
+    },
+    "main_venv_packages": {
+      "catboost": null,
+      "ipython": null,
+      "lifelines": "0.30.3",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scikit_learn": null,
+      "scipy": "1.18.1",
+      "survivalpfn": null,
+      "tabpfn": null,
+      "torch": null,
+      "xgboost": "3.5.0 (distribution xgboost-cpu)"
+    },
+    "main_venv_python": "3.13.7"
+  },
+  "milestone": "M34A",
+  "native_base_libraries_must_remain_unchanged": true,
+  "observed_native_runtime": {
+    "catboost": "1.2.10",
+    "cuda_available": false,
+    "kaggle_install_dependencies": "must_remain_completely_empty",
+    "lightgbm": "4.6.0",
+    "missing_native_packages": [
+      "tabpfn",
+      "tabicl",
+      "survivalpfn"
+    ],
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.16.3",
+    "source_record": "configs/kaggle_native_runtime_owner_observations.json (Owner-observed import compatibility; independent numerical parity not established)",
+    "torch": "2.11.0+cpu",
+    "xgboost": "3.4.1"
+  },
+  "runtime_pip_install_found": true,
+  "schema_version": "m34a-dependency-manifest-v1",
+  "source_not_executed": true,
+  "starting_checkpoint": "d4d9dc64b397cf40399ffead9639bbab3266dae5"
+}

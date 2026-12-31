@@ -126,6 +126,12 @@ from novartis_pfs.governance.m33b_artifacts import (
     M33B_AUTHORIZED_REPORT_PATHS,
     verify_m33b_deliverables,
 )
+from novartis_pfs.governance.m34a_artifacts import (
+    M34A_AUTHORIZED_EXACT,
+    M34A_AUTHORIZED_NEW_PREFIXES,
+    M34A_AUTHORIZED_REPORT_PATHS,
+    verify_m34a_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -263,6 +269,7 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
         "ADR-108": "HISTORICAL_MILESTONE",
         "ADR-109": "HISTORICAL_MILESTONE",
         "ADR-110": "HISTORICAL_MILESTONE",
+        "ADR-111": "HISTORICAL_MILESTONE",
     }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
@@ -396,6 +403,18 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "M33B_PARTIAL_CAMPAIGN_RESUMABLE",
         "M33B_BLOCKED_INTEGRITY_OR_RUNTIME",
     }
+    m34a_check = verify_m34a_deliverables(ROOT, require_complete=True)
+    assert m34a_check["status"] == "PASS" and m34a_check["all_checks_passed"] is True
+    assert m34a_check["verified_report_count"] == len(M34A_AUTHORIZED_REPORT_PATHS)
+    assert m34a_check["internal_consistency_status"] == "PASS"
+    assert m34a_check["protected_evidence_status"] == "PASS"
+    assert m34a_check["final_status"] in {
+        "M34A_EXACT_REPLICATION_READY_FOR_MANUAL_KAGGLE_EXECUTION",
+        "M34A_REPLICATION_READY_WITH_DOCUMENTED_DEVIATIONS",
+        "M34A_BLOCKED_ASSET_OR_RUNTIME_REQUIREMENT",
+        "M34A_BLOCKED_COMPLIANCE_OR_AUTHORIZATION",
+        "M34A_REPLICATION_PARITY_FAILED",
+    }
     assert m32b_check["final_status"] in {
         "M32B_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
         "M32B_REGISTRY_IMPROVEMENT_IDENTIFIED",
@@ -472,6 +491,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "scripts/run_m32b_campaign.py",
         *M33A_AUTHORIZED_EXACT,
         *M33B_AUTHORIZED_EXACT,
+        *M34A_AUTHORIZED_EXACT,
         K06_AUTHORIZED_NOTEBOOK_PATH,
     }
     allowed_prefixes = (
@@ -492,6 +512,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "src/novartis_pfs/m32b/", "tests/test_m32b_", "reports/m32b_", "reports/M32B_",
         *M33A_AUTHORIZED_NEW_PREFIXES,
         *M33B_AUTHORIZED_NEW_PREFIXES,
+        *M34A_AUTHORIZED_NEW_PREFIXES,
     )
     unauthorized = []
     for rel in changed:
@@ -529,6 +550,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M33A_AUTHORIZED_NEW_PREFIXES)
             or rel in M33B_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M33B_AUTHORIZED_NEW_PREFIXES)
+            or rel in M34A_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M34A_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
@@ -622,6 +645,18 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "M33B_TEMPORAL_SIGNAL_EXPLAINED_BY_CONTROLS",
         "M33B_PARTIAL_CAMPAIGN_RESUMABLE",
         "M33B_BLOCKED_INTEGRITY_OR_RUNTIME",
+    }
+    assert payload["summary"]["m34a_deliverables_status"] == "PASS"
+    assert payload["summary"]["m34a_verified_report_count"] == len(M34A_AUTHORIZED_REPORT_PATHS)
+    assert payload["summary"]["m34a_internal_consistency_status"] == "PASS"
+    assert payload["summary"]["m34a_protected_evidence_status"] == "PASS"
+    assert payload["summary"]["m34a_k07_generated"] is False
+    assert payload["summary"]["m34a_final_status"] in {
+        "M34A_EXACT_REPLICATION_READY_FOR_MANUAL_KAGGLE_EXECUTION",
+        "M34A_REPLICATION_READY_WITH_DOCUMENTED_DEVIATIONS",
+        "M34A_BLOCKED_ASSET_OR_RUNTIME_REQUIREMENT",
+        "M34A_BLOCKED_COMPLIANCE_OR_AUTHORIZATION",
+        "M34A_REPLICATION_PARITY_FAILED",
     }
 
 

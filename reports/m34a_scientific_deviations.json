@@ -1,0 +1,67 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "2b36108ddc09daa1b114aa4d4306ce353843b5069571f218b00ba741d1b198c0",
+  "deviations_applied": [],
+  "exact_reference_scientific_behavior": "Preserved in static source audit; no runtime code was generated/modified; K07 not generated because blockers unresolved.",
+  "experiment_identity": "m34a-replication-audit",
+  "implementation_combined_sha256": "322c0df661ed7b5e90ac98ab9ebd06584b6b6550d155b28c2121bd17cc6c1cb9",
+  "milestone": "M34A",
+  "no_clean_room_reimplementation_claimed_as_exact": true,
+  "potential_changes_if_clearance_granted": [
+    {
+      "description": "Resolve competition root directly to /kaggle/input/competitions/novartis-breastcancer with fail-loud check instead of first glob hit; same data/order.",
+      "id": "DEV-T01",
+      "status": "NOT_APPLIED",
+      "type": "TECHNICAL_ADAPTATION_ONLY"
+    },
+    {
+      "description": "Omit non-predictive diagnostic figure/public leadboard narrative cell 0 from K07; prediction path unchanged.",
+      "id": "DEV-T02",
+      "status": "NOT_APPLIED",
+      "type": "TECHNICAL_ADAPTATION_ONLY"
+    },
+    {
+      "description": "Do not execute runtime pip install; use only an explicitly approved, pinned, hash-verified preattached package exception if granted; no scientific formula change.",
+      "id": "DEV-T03",
+      "status": "NOT_APPLIED",
+      "type": "TECHNICAL_ADAPTATION_ONLY"
+    },
+    {
+      "description": "Cap torch thread count at 4 under current Owner CPU policy instead of os.cpu_count(); no model formula change.",
+      "id": "DEV-T04",
+      "status": "NOT_APPLIED",
+      "type": "TECHNICAL_ADAPTATION_ONLY"
+    },
+    {
+      "description": "If compliance forbids live l26 public-score solver or public-board-derived coefficients, replacing/removing them changes final predictions and is NOT exact; requires Architect approval and explicit deviation status.",
+      "id": "DEV-S01",
+      "status": "NOT_APPLIED_BLOCKED",
+      "type": "SCIENTIFIC_DEVIATION_REQUIRES_ARCHITECT_REVIEW"
+    },
+    {
+      "description": "If compliance requires P3 linked-field exclusion/fail-closed temporal validator or changes masked-code feature handling, feature matrices and predictions change; requires Architect approval.",
+      "id": "DEV-S02",
+      "status": "NOT_APPLIED_BLOCKED",
+      "type": "SCIENTIFIC_DEVIATION_REQUIRES_ARCHITECT_REVIEW"
+    },
+    {
+      "description": "If TabPFN/SurvivalPFN assets cannot be cleared, dropping either model block materially changes the ensemble; no substitution or claim of exactness is permitted.",
+      "id": "DEV-S03",
+      "status": "NOT_APPLIED_BLOCKED",
+      "type": "SCIENTIFIC_DEVIATION_REQUIRES_ARCHITECT_REVIEW"
+    },
+    {
+      "description": "Replacing transductive within-study rank/probit or domain_pair cohort percentiles with inductive normalization changes architecture; not authorized in M34A.",
+      "id": "DEV-S04",
+      "status": "NOT_APPLIED_BLOCKED",
+      "type": "SCIENTIFIC_DEVIATION_REQUIRES_ARCHITECT_REVIEW"
+    }
+  ],
+  "schema_version": "m34a-scientific-deviations-v1",
+  "scientific_status_fields": {
+    "k07_notebook_generated": true,
+    "no_silent_replacement": true,
+    "source_architecture_preserved_in_audit": true
+  },
+  "starting_checkpoint": "d4d9dc64b397cf40399ffead9639bbab3266dae5"
+}

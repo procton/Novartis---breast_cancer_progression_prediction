@@ -1,0 +1,743 @@
+{
+  "active_submission_path_nodes": [
+    "DATA-COMP",
+    "CELL-5",
+    "CELL-9",
+    "TABLE-PROBIT",
+    "TABLE-TRIO",
+    "TABLE-PAIR",
+    "TABLE-RECENT",
+    "TABLE-LANDMARK",
+    "CELL-11",
+    "CELL-13",
+    "CELL-15",
+    "CELL-16",
+    "CELL-17",
+    "CELL-19",
+    "COMP-SEVEN",
+    "CELL-21",
+    "TABLE-DOM",
+    "CELL-22",
+    "CELL-23",
+    "COMP-P",
+    "CELL-24",
+    "COMP-K",
+    "COMP-W",
+    "CELL-26",
+    "COMP-FREETIME",
+    "CELL-28",
+    "VOTES",
+    "CELL-30",
+    "CELL-31",
+    "CELL-34",
+    "STAGE-G",
+    "CELL-36",
+    "FINAL-PRED",
+    "CELL-39",
+    "CELL-40",
+    "OUT-SUBMISSION"
+  ],
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "2b36108ddc09daa1b114aa4d4306ce353843b5069571f218b00ba741d1b198c0",
+  "dead_or_unreachable_node_ids": [
+    "CELL-0",
+    "DEAD-H081",
+    "DEAD-PRIOR",
+    "DEAD-STACK"
+  ],
+  "edges": [
+    {
+      "relation": "loads",
+      "source": "DATA-COMP",
+      "target": "CELL-5"
+    },
+    {
+      "relation": "provides checkpoint/code",
+      "source": "DATA-ASSET-SPFN",
+      "target": "CELL-15"
+    },
+    {
+      "relation": "fit SurvivalPFN branch",
+      "source": "DATA-ASSET-SPFN",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "runtime wheel source",
+      "source": "DATA-ASSET-TABPFN-WHEELS",
+      "target": "CELL-23"
+    },
+    {
+      "relation": "checkpoint source",
+      "source": "DATA-ASSET-TABPFN-MODEL",
+      "target": "CELL-23"
+    },
+    {
+      "relation": "environment setup",
+      "source": "CELL-4",
+      "target": "CELL-5"
+    },
+    {
+      "relation": "offline env",
+      "source": "CELL-4",
+      "target": "CELL-23"
+    },
+    {
+      "relation": "offline env",
+      "source": "CELL-4",
+      "target": "CELL-38"
+    },
+    {
+      "relation": "train/test tables",
+      "source": "CELL-5",
+      "target": "CELL-6"
+    },
+    {
+      "relation": "baseline+visit+prior tables",
+      "source": "CELL-5",
+      "target": "CELL-9"
+    },
+    {
+      "relation": "baseline+tables",
+      "source": "CELL-5",
+      "target": "CELL-12"
+    },
+    {
+      "relation": "baseline+tables",
+      "source": "CELL-5",
+      "target": "CELL-14"
+    },
+    {
+      "relation": "wide features",
+      "source": "CELL-5",
+      "target": "CELL-21"
+    },
+    {
+      "relation": "baseline+tables",
+      "source": "CELL-5",
+      "target": "CELL-26"
+    },
+    {
+      "relation": "sample order",
+      "source": "CELL-6",
+      "target": "CELL-40"
+    },
+    {
+      "relation": "build",
+      "source": "CELL-9",
+      "target": "TABLES-WIDE"
+    },
+    {
+      "relation": "reuses trajectory/patient block",
+      "source": "CELL-9",
+      "target": "CELL-12"
+    },
+    {
+      "relation": "reuses trajectory/build_features",
+      "source": "CELL-9",
+      "target": "CELL-14"
+    },
+    {
+      "relation": "panel/cox/ET learners",
+      "source": "CELL-11",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "build",
+      "source": "CELL-12",
+      "target": "TABLE-PROBIT"
+    },
+    {
+      "relation": "ProbitEnsemble",
+      "source": "CELL-13",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "build",
+      "source": "CELL-14",
+      "target": "TABLE-TRIO"
+    },
+    {
+      "relation": "build",
+      "source": "CELL-14",
+      "target": "TABLE-PAIR"
+    },
+    {
+      "relation": "build",
+      "source": "CELL-14",
+      "target": "TABLE-RECENT"
+    },
+    {
+      "relation": "build",
+      "source": "CELL-14",
+      "target": "TABLE-LANDMARK"
+    },
+    {
+      "relation": "line/horizon/CatBoost/SurvivalPFN learners",
+      "source": "CELL-15",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "IntervalHazard/BaggedHazard",
+      "source": "CELL-16",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "ClinicalTrio",
+      "source": "CELL-17",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "SHARES matrix",
+      "source": "CELL-18",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "wide/clinical features",
+      "source": "TABLES-WIDE",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "probit/hazard features",
+      "source": "TABLE-PROBIT",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "trio views",
+      "source": "TABLE-TRIO",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "pair Cox/trees",
+      "source": "TABLE-PAIR",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "study compact/full models",
+      "source": "TABLE-RECENT",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "SurvivalPFN",
+      "source": "TABLE-LANDMARK",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "PFT time table",
+      "source": "TABLE-LANDMARK",
+      "target": "CELL-26"
+    },
+    {
+      "relation": "panel/trio/cox/opponents/pairs/annual/pfn/probit/hazard/pair/horizon/study components",
+      "source": "CELL-19",
+      "target": "COMP-SEVEN"
+    },
+    {
+      "relation": "domain features",
+      "source": "CELL-21",
+      "target": "TABLE-DOM"
+    },
+    {
+      "relation": "night_tables feeds K/W/P",
+      "source": "CELL-21",
+      "target": "CELL-22"
+    },
+    {
+      "relation": "domain_features input",
+      "source": "TABLES-WIDE",
+      "target": "CELL-21"
+    },
+    {
+      "relation": "K members",
+      "source": "CELL-22",
+      "target": "COMP-K"
+    },
+    {
+      "relation": "W members",
+      "source": "CELL-22",
+      "target": "COMP-W"
+    },
+    {
+      "relation": "PFN/PFNC members",
+      "source": "CELL-23",
+      "target": "COMP-P"
+    },
+    {
+      "relation": "block spec/fit",
+      "source": "CELL-24",
+      "target": "COMP-K"
+    },
+    {
+      "relation": "block spec/fit",
+      "source": "CELL-24",
+      "target": "COMP-W"
+    },
+    {
+      "relation": "block spec/fit",
+      "source": "CELL-24",
+      "target": "COMP-P"
+    },
+    {
+      "relation": "DOM table",
+      "source": "TABLE-DOM",
+      "target": "CELL-24"
+    },
+    {
+      "relation": "V1/WIDE tables",
+      "source": "TABLES-WIDE",
+      "target": "CELL-24"
+    },
+    {
+      "relation": "RMST12 fit/predict",
+      "source": "CELL-26",
+      "target": "COMP-FREETIME"
+    },
+    {
+      "relation": "StackedBlend.rankings",
+      "source": "CELL-28",
+      "target": "VOTES"
+    },
+    {
+      "relation": "blend",
+      "source": "COMP-SEVEN",
+      "target": "VOTES"
+    },
+    {
+      "relation": "K",
+      "source": "COMP-K",
+      "target": "VOTES"
+    },
+    {
+      "relation": "W",
+      "source": "COMP-W",
+      "target": "VOTES"
+    },
+    {
+      "relation": "P (required)",
+      "source": "COMP-P",
+      "target": "VOTES"
+    },
+    {
+      "relation": "Free time",
+      "source": "COMP-FREETIME",
+      "target": "VOTES"
+    },
+    {
+      "relation": "CORE_WEIGHTS/G_STEP",
+      "source": "CELL-30",
+      "target": "CELL-34"
+    },
+    {
+      "relation": "solved/WEIGHTS",
+      "source": "CELL-28",
+      "target": "CELL-34"
+    },
+    {
+      "relation": "votes/raw votes",
+      "source": "CELL-28",
+      "target": "CELL-36"
+    },
+    {
+      "relation": "l26_apply trial live",
+      "source": "CELL-31",
+      "target": "CELL-34"
+    },
+    {
+      "relation": "public stages input",
+      "source": "VOTES",
+      "target": "CELL-34"
+    },
+    {
+      "relation": "stages G",
+      "source": "CELL-34",
+      "target": "STAGE-G"
+    },
+    {
+      "relation": "g",
+      "source": "STAGE-G",
+      "target": "CELL-36"
+    },
+    {
+      "relation": "stages/votes z",
+      "source": "CELL-34",
+      "target": "CELL-36"
+    },
+    {
+      "relation": "day99_final",
+      "source": "CELL-36",
+      "target": "FINAL-PRED"
+    },
+    {
+      "relation": "fit StackedBlend",
+      "source": "CELL-38",
+      "target": "CELL-19"
+    },
+    {
+      "relation": "prepare test raw votes",
+      "source": "CELL-38",
+      "target": "CELL-28"
+    },
+    {
+      "relation": "import/check TabPFN checkpoints",
+      "source": "CELL-38",
+      "target": "CELL-23"
+    },
+    {
+      "relation": "fitted model/test",
+      "source": "CELL-38",
+      "target": "CELL-39"
+    },
+    {
+      "relation": "per-study predictions",
+      "source": "FINAL-PRED",
+      "target": "CELL-39"
+    },
+    {
+      "relation": "prediction array",
+      "source": "CELL-39",
+      "target": "CELL-40"
+    },
+    {
+      "relation": "atomic validated CSV",
+      "source": "CELL-40",
+      "target": "OUT-SUBMISSION"
+    }
+  ],
+  "experiment_identity": "m34a-replication-audit",
+  "final_output_contract": "UTF-8 submission.csv exact header USUBJID,prediction, one finite numeric non-Boolean/non-complex risk per test patient, exact sample ID alignment, values in (0,1].",
+  "implementation_combined_sha256": "322c0df661ed7b5e90ac98ab9ebd06584b6b6550d155b28c2121bd17cc6c1cb9",
+  "k07_generation": "BLOCKED_NOT_GENERATED",
+  "milestone": "M34A",
+  "nodes": [
+    {
+      "active": true,
+      "external": false,
+      "label": "Competition CSVs (train/test/8 long/sample)",
+      "node_id": "DATA-COMP",
+      "type": "input"
+    },
+    {
+      "active": true,
+      "external": true,
+      "label": "SurvivalPFN offline dataset + checkpoint",
+      "node_id": "DATA-ASSET-SPFN",
+      "type": "input"
+    },
+    {
+      "active": true,
+      "external": true,
+      "label": "TabPFN offline wheels dataset",
+      "node_id": "DATA-ASSET-TABPFN-WHEELS",
+      "type": "input"
+    },
+    {
+      "active": true,
+      "external": true,
+      "label": "TabPFN v2 classifier/regressor checkpoints",
+      "node_id": "DATA-ASSET-TABPFN-MODEL",
+      "type": "input"
+    },
+    {
+      "active": true,
+      "label": "environment controls",
+      "node_id": "CELL-4",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "load train/test and 8 tables",
+      "node_id": "CELL-5",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "submission schema assertions",
+      "node_id": "CELL-6",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "wide patient/visit/prior feature blocks",
+      "node_id": "CELL-9",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "wide CORE/NOSCHED/V1 feature frame",
+      "node_id": "TABLES-WIDE",
+      "type": "feature_table"
+    },
+    {
+      "active": true,
+      "label": "PROBIT_COLUMNS/probit_table",
+      "node_id": "CELL-12",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "140-column probit table",
+      "node_id": "TABLE-PROBIT",
+      "type": "feature_table"
+    },
+    {
+      "active": true,
+      "label": "trio/domain_pair/recency/landmark feature tables",
+      "node_id": "CELL-14",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "trio views core/full/compact/tree/raw",
+      "node_id": "TABLE-TRIO",
+      "type": "feature_table"
+    },
+    {
+      "active": true,
+      "label": "43-column clinical pair table with cohort rank percentiles",
+      "node_id": "TABLE-PAIR",
+      "type": "feature_table"
+    },
+    {
+      "active": true,
+      "label": "recent table (43 disease/therapy + 14 measured)",
+      "node_id": "TABLE-RECENT",
+      "type": "feature_table"
+    },
+    {
+      "active": true,
+      "label": "landmark table (trial compact + linked pd)",
+      "node_id": "TABLE-LANDMARK",
+      "type": "feature_table"
+    },
+    {
+      "active": true,
+      "label": "clinical panel/base learners",
+      "node_id": "CELL-11",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "ProbitEnsemble members",
+      "node_id": "CELL-13",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "line models/horizon/CatBoost/SurvivalPFN learners",
+      "node_id": "CELL-15",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "IntervalHazard/BaggedHazard",
+      "node_id": "CELL-16",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "ClinicalTrio",
+      "node_id": "CELL-17",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "SHARES fixed seven-ranker shares",
+      "node_id": "CELL-18",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "StudyEnsemble fit/predict and component rank matrix",
+      "node_id": "CELL-19",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "seven ranker components + SHARES -> blend",
+      "node_id": "COMP-SEVEN",
+      "type": "component"
+    },
+    {
+      "active": true,
+      "label": "domain_features/night_tables",
+      "node_id": "CELL-21",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "DOM table",
+      "node_id": "TABLE-DOM",
+      "type": "feature_table"
+    },
+    {
+      "active": true,
+      "label": "Prep/kern/KR/CatAFT",
+      "node_id": "CELL-22",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "TabPFN wheel install + PFN/PFNC",
+      "node_id": "CELL-23",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "blocked": true,
+      "label": "TabPFN P block (9 members)",
+      "node_id": "COMP-P",
+      "type": "component"
+    },
+    {
+      "active": true,
+      "label": "K/W/P block specs + fit_blocks",
+      "node_id": "CELL-24",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "kernel/CatBoost K block (6 members)",
+      "node_id": "COMP-K",
+      "type": "component"
+    },
+    {
+      "active": true,
+      "label": "wide W block (5 members)",
+      "node_id": "COMP-W",
+      "type": "component"
+    },
+    {
+      "active": true,
+      "label": "RMST targets + ProgressionFreeTime 12 regressors",
+      "node_id": "CELL-26",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "Free time ranking",
+      "node_id": "COMP-FREETIME",
+      "type": "component"
+    },
+    {
+      "active": true,
+      "label": "votes/StackedBlend/rankings/RESOLVED",
+      "node_id": "CELL-28",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "study-specific vote dictionary",
+      "node_id": "VOTES",
+      "type": "component"
+    },
+    {
+      "active": true,
+      "label": "CORE_WEIGHTS/G_STEP constants",
+      "node_id": "CELL-30",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "L26 public-score solver",
+      "node_id": "CELL-31",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "public_stages (v15/v17/fixed/live/checks/core/G)",
+      "node_id": "CELL-34",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "G stage scores",
+      "node_id": "STAGE-G",
+      "type": "component"
+    },
+    {
+      "active": true,
+      "label": "day99_final capped/median adjustment",
+      "node_id": "CELL-36",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "final per-study rank01 predictions",
+      "node_id": "FINAL-PRED",
+      "type": "component"
+    },
+    {
+      "active": true,
+      "label": "study_predictions",
+      "node_id": "CELL-39",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "save_submission.csv",
+      "node_id": "CELL-40",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "/kaggle/working/submission.csv",
+      "node_id": "OUT-SUBMISSION",
+      "type": "output"
+    },
+    {
+      "active": false,
+      "label": "diagnostic figure",
+      "node_id": "CELL-0",
+      "type": "code_cell"
+    },
+    {
+      "active": false,
+      "label": "h081 test-row student definitions",
+      "node_id": "DEAD-H081",
+      "reachable_from_submission": false,
+      "type": "dead_code"
+    },
+    {
+      "active": false,
+      "label": "prior_records test-row student definition",
+      "node_id": "DEAD-PRIOR",
+      "reachable_from_submission": false,
+      "type": "dead_code"
+    },
+    {
+      "active": false,
+      "label": "WEIGHTS/stack unreachable fallback",
+      "node_id": "DEAD-STACK",
+      "reachable_from_submission": false,
+      "type": "dead_code"
+    },
+    {
+      "active": false,
+      "label": "dead h081 test-row student definitions",
+      "node_id": "CELL-32",
+      "reachable_from_submission": false,
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "trial checks + dead prior_records definition",
+      "node_id": "CELL-33",
+      "type": "code_cell"
+    },
+    {
+      "active": true,
+      "label": "fit StackedBlend + prepare test",
+      "node_id": "CELL-38",
+      "type": "code_cell"
+    }
+  ],
+  "required_assets": [
+    "DATA-COMP",
+    "DATA-ASSET-SPFN",
+    "DATA-ASSET-TABPFN-WHEELS",
+    "DATA-ASSET-TABPFN-MODEL"
+  ],
+  "schema_version": "m34a-execution-graph-v1",
+  "source_execution": "STATICALLY_RECONSTRUCTED_NOT_EXECUTED",
+  "starting_checkpoint": "d4d9dc64b397cf40399ffead9639bbab3266dae5",
+  "unreachable_active_edges_to_output": []
+}
