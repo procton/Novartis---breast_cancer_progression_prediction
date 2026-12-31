@@ -49,6 +49,7 @@ from novartis_pfs.governance.m31b_artifacts import verify_m31b_deliverables  # n
 from novartis_pfs.governance.m32a_artifacts import verify_m32a_deliverables  # noqa: E402
 from novartis_pfs.governance.m32b_artifacts import verify_m32b_deliverables  # noqa: E402
 from novartis_pfs.governance.m33a_artifacts import verify_m33a_deliverables  # noqa: E402
+from novartis_pfs.governance.m33b_artifacts import verify_m33b_deliverables  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -75,6 +76,7 @@ def run_checks(repo_root: Path) -> dict:
     m32a_deliverables = verify_m32a_deliverables(repo_root, require_complete=True)
     m32b_deliverables = verify_m32b_deliverables(repo_root, require_complete=True)
     m33a_deliverables = verify_m33a_deliverables(repo_root, require_complete=True)
+    m33b_deliverables = verify_m33b_deliverables(repo_root, require_complete=True)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -165,6 +167,10 @@ def run_checks(repo_root: Path) -> dict:
         failures.extend(m33a_deliverables.get("failures", []))
         if not m33a_deliverables.get("failures"):
             failures.append("m33a_deliverables")
+    if m33b_deliverables.get("status") != "PASS" or not m33b_deliverables.get("all_checks_passed"):
+        failures.extend(m33b_deliverables.get("failures", []))
+        if not m33b_deliverables.get("failures"):
+            failures.append("m33b_deliverables")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -274,6 +280,13 @@ def run_checks(repo_root: Path) -> dict:
             "m33a_registered_exact_count": m33a_deliverables["registered_exact_count"],
             "m33a_verified_report_count": m33a_deliverables["verified_report_count"],
             "m33a_final_status": m33a_deliverables["final_status"],
+            "m33b_deliverables_status": m33b_deliverables["status"],
+            "m33b_verified_count": m33b_deliverables["verified_count"],
+            "m33b_registered_exact_count": m33b_deliverables["registered_exact_count"],
+            "m33b_verified_report_count": m33b_deliverables["verified_report_count"],
+            "m33b_internal_consistency_status": m33b_deliverables["internal_consistency_status"],
+            "m33b_protected_evidence_status": m33b_deliverables["protected_evidence_status"],
+            "m33b_final_status": m33b_deliverables["final_status"],
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

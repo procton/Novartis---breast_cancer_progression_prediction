@@ -120,6 +120,12 @@ from novartis_pfs.governance.m33a_artifacts import (
     M33A_AUTHORIZED_REPORT_PATHS,
     verify_m33a_deliverables,
 )
+from novartis_pfs.governance.m33b_artifacts import (
+    M33B_AUTHORIZED_EXACT,
+    M33B_AUTHORIZED_NEW_PREFIXES,
+    M33B_AUTHORIZED_REPORT_PATHS,
+    verify_m33b_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -256,6 +262,7 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
         "ADR-107": "HISTORICAL_MILESTONE",
         "ADR-108": "HISTORICAL_MILESTONE",
         "ADR-109": "HISTORICAL_MILESTONE",
+        "ADR-110": "HISTORICAL_MILESTONE",
     }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
@@ -376,6 +383,19 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "M33A_INSUFFICIENT_LONGITUDINAL_SUPPORT",
         "M33A_BLOCKED_INTEGRITY_OR_BUDGET",
     }
+    m33b_check = verify_m33b_deliverables(ROOT, require_complete=True)
+    assert m33b_check["status"] == "PASS" and m33b_check["all_checks_passed"] is True
+    assert m33b_check["verified_report_count"] == len(M33B_AUTHORIZED_REPORT_PATHS)
+    assert m33b_check["internal_consistency_status"] == "PASS"
+    assert m33b_check["protected_evidence_status"] == "PASS"
+    assert m33b_check["final_status"] in {
+        "M33B_TEMPORAL_PREDICTIVE_SIGNAL_IDENTIFIED",
+        "M33B_SECONDARY_TEMPORAL_SIGNAL_REQUIRES_REVIEW",
+        "M33B_DISTINCT_INFORMATION_WITHOUT_COMPETITIVE_GAIN",
+        "M33B_TEMPORAL_SIGNAL_EXPLAINED_BY_CONTROLS",
+        "M33B_PARTIAL_CAMPAIGN_RESUMABLE",
+        "M33B_BLOCKED_INTEGRITY_OR_RUNTIME",
+    }
     assert m32b_check["final_status"] in {
         "M32B_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
         "M32B_REGISTRY_IMPROVEMENT_IDENTIFIED",
@@ -451,6 +471,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "configs/kaggle_native_runtime_owner_observations.json",
         "scripts/run_m32b_campaign.py",
         *M33A_AUTHORIZED_EXACT,
+        *M33B_AUTHORIZED_EXACT,
         K06_AUTHORIZED_NOTEBOOK_PATH,
     }
     allowed_prefixes = (
@@ -470,6 +491,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "src/novartis_pfs/m32a/", "tests/test_m32a_", "reports/m32a_", "reports/M32A_",
         "src/novartis_pfs/m32b/", "tests/test_m32b_", "reports/m32b_", "reports/M32B_",
         *M33A_AUTHORIZED_NEW_PREFIXES,
+        *M33B_AUTHORIZED_NEW_PREFIXES,
     )
     unauthorized = []
     for rel in changed:
@@ -505,6 +527,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M32B_AUTHORIZED_NEW_PREFIXES)
             or rel in M33A_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M33A_AUTHORIZED_NEW_PREFIXES)
+            or rel in M33B_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M33B_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
@@ -586,6 +610,18 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "M33A_TEMPORAL_INFORMATION_ALREADY_REPRESENTED",
         "M33A_INSUFFICIENT_LONGITUDINAL_SUPPORT",
         "M33A_BLOCKED_INTEGRITY_OR_BUDGET",
+    }
+    assert payload["summary"]["m33b_deliverables_status"] == "PASS"
+    assert payload["summary"]["m33b_verified_report_count"] == len(M33B_AUTHORIZED_REPORT_PATHS)
+    assert payload["summary"]["m33b_internal_consistency_status"] == "PASS"
+    assert payload["summary"]["m33b_protected_evidence_status"] == "PASS"
+    assert payload["summary"]["m33b_final_status"] in {
+        "M33B_TEMPORAL_PREDICTIVE_SIGNAL_IDENTIFIED",
+        "M33B_SECONDARY_TEMPORAL_SIGNAL_REQUIRES_REVIEW",
+        "M33B_DISTINCT_INFORMATION_WITHOUT_COMPETITIVE_GAIN",
+        "M33B_TEMPORAL_SIGNAL_EXPLAINED_BY_CONTROLS",
+        "M33B_PARTIAL_CAMPAIGN_RESUMABLE",
+        "M33B_BLOCKED_INTEGRITY_OR_RUNTIME",
     }
 
 

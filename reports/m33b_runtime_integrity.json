@@ -1,0 +1,317 @@
+{
+  "G_available": true,
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "976d013455cbfa0f34671042b770ef7b843794a179909fee1d289f6f9d49502d",
+  "cpu_only": true,
+  "crossfit_verification_summary": {
+    "all_checks_passed": true,
+    "checks": {
+      "all_15_outer_folds_verified": true,
+      "all_45_states_verified": true,
+      "all_inner_folds_equal_3": true,
+      "every_outer_training_patient_exactly_one_inner_oof": true,
+      "inner_folds_per_outer": {
+        "2027:0": 3,
+        "2027:1": 3,
+        "2027:2": 3,
+        "2027:3": 3,
+        "2027:4": 3,
+        "2028:0": 3,
+        "2028:1": 3,
+        "2028:2": 3,
+        "2028:3": 3,
+        "2028:4": 3,
+        "2029:0": 3,
+        "2029:1": 3,
+        "2029:2": 3,
+        "2029:3": 3,
+        "2029:4": 3
+      },
+      "inner_split_disjoint_cover_outer_training": true,
+      "inner_split_disjoint_from_outer_validation_and_confirmation": true,
+      "no_in_sample_k06_training_predictions": true,
+      "no_k05_inner_substitution": true,
+      "no_pooled_outer_oof_shortcut": true,
+      "outer_fold_count": 15,
+      "reference_k06_outer_primary_exact": true
+    },
+    "status": "PASS"
+  },
+  "data_csv_count": 19,
+  "date": "2026-12-31",
+  "environment_modified": false,
+  "experiment_fingerprint": "6b0b65b42d88a8f33ac326eb9d6170fa7a122f1060f71b075ee8c88eaa52801d",
+  "final_status": "M33B_DISTINCT_INFORMATION_WITHOUT_COMPETITIVE_GAIN",
+  "implementation": {
+    "combined_sha256": "f26918b1556e00f55606fc1db1d238fb55c96977496763395bd572d32d84f989",
+    "files": {
+      "scripts/run_m33b_temporal_campaign.py": "e14b3bd5c055d22c6b20c87b36e4ff655888cc9ccc22e7d5cd50192aa2c70160",
+      "src/novartis_pfs/m33b/__init__.py": "0913c6fa644fc49c73bfbf5221266946dc0fa43c4b6bcc058ecd964d49859903",
+      "src/novartis_pfs/m33b/config.py": "380cfb4819443ae51e7c2c4438bc0f6e688e6ba63f90f5daae852be1b046e5e6",
+      "src/novartis_pfs/m33b/crossfit.py": "6f345ab6451650a1b0f58af9f375d3abc703da45617696a703982530ae5ea7d5",
+      "src/novartis_pfs/m33b/evaluation.py": "dc25ee8029af983c02f2c218a687f22b243ad9d21ae6f9305979c443ad32784c",
+      "src/novartis_pfs/m33b/features.py": "017836e3563f1eac37a6fab04b119666763722a989584cae957666c336aef1de",
+      "src/novartis_pfs/m33b/model.py": "2d4225913c0800a4111d547a47edfa19d869c7156361e14cf39a3575dc25cb3a",
+      "src/novartis_pfs/m33b/runner.py": "c606d2fee35004a13e0fb163be3431e54741095258cf1c48f3b9e226791b013b",
+      "src/novartis_pfs/m33b/store.py": "b130d20ce895b86e411388689f0661eef9a9dfcaf10c635ad23542c4283aa444",
+      "src/novartis_pfs/m33b/verification.py": "3a3967bbc11b13219cd479f18929e2d8b24a8e54add5e78d931f8d0c273ba267"
+    },
+    "implementation_version": "m33b-temporal-survival-correction-v1"
+  },
+  "integrity_failures": [],
+  "invariance_checks": {
+    "batch_composition_invariant_standardizer_transform": true,
+    "row_and_patient_order_invariant_temporal_features": true,
+    "row_order_equivariant_standardizer_transform": true
+  },
+  "milestone": "M33B",
+  "modality_removal_checks": {
+    "DIAG_REMOVE_ECG": {
+      "accepted_S05a_ecg_absent_temporal_features_equal_clean": true,
+      "all_correction_terms_exactly_equal_clean": true,
+      "temporal_features_exactly_equal_clean": true
+    },
+    "DIAG_REMOVE_ECOG": {
+      "p01_features_all_missing": true,
+      "p01_only_candidate_corrections_exactly_zero": true,
+      "p07_destroyed_features_exactly_preserved_vs_clean": true,
+      "p07_features_exactly_preserved_vs_clean": true,
+      "p07_only_candidate_correction_exactly_preserved_vs_clean": true
+    },
+    "DIAG_REMOVE_VS": {
+      "all_candidates_equal_stressed_k06": true,
+      "all_model_corrections_exactly_zero": true,
+      "all_temporal_features_missing": true,
+      "max_abs_correction": 0.0
+    }
+  },
+  "no_confirmation_or_hidden_access": true,
+  "no_full_data_refit": true,
+  "no_gpu": true,
+  "no_new_dependencies": true,
+  "no_notebook_or_submission": true,
+  "privacy_scan": {
+    "clean": true,
+    "standalone_16hex_identifier_hits": 0,
+    "targets": [
+      "reports/m33b_feature_support.json",
+      "reports/m33b_crossfit_verification.json",
+      "reports/m33b_candidate_comparison.csv",
+      "reports/m33b_paired_comparisons.json",
+      "reports/m33b_temporal_destruction.json",
+      "reports/m33b_robustness.json",
+      "reports/m33b_feature_contribution.json",
+      "reports/m33b_qualification_decision.json"
+    ]
+  },
+  "protected_evidence": {
+    "private_m9_4b_artifacts_verified_hash_only": 4,
+    "raw_csv_count": 19,
+    "raw_csv_unchanged": true,
+    "root_submission_csv_absent": true,
+    "status": "PASS",
+    "third_party_notebook_unchanged": true
+  },
+  "runtime": {
+    "hard_rss_gib": 10.0,
+    "max_cpu_threads": 4,
+    "peak_rss_gib": 1.0858955383300781,
+    "peak_rss_kib": 1138644,
+    "per_fold_timings": [
+      {
+        "fold_key": "2027:0",
+        "fold_total_seconds": 12.219383115996607,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2027:1",
+        "fold_total_seconds": 12.030412510997849,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2027:2",
+        "fold_total_seconds": 12.7625931520015,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2027:3",
+        "fold_total_seconds": 15.373364023995236,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2027:4",
+        "fold_total_seconds": 11.662078955996549,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2028:0",
+        "fold_total_seconds": 11.450473206001334,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2028:1",
+        "fold_total_seconds": 12.425538980998681,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2028:2",
+        "fold_total_seconds": 11.50729922899336,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2028:3",
+        "fold_total_seconds": 12.362498511996819,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2028:4",
+        "fold_total_seconds": 12.834142017993145,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2029:0",
+        "fold_total_seconds": 11.868595191001077,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2029:1",
+        "fold_total_seconds": 12.994751388992881,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2029:2",
+        "fold_total_seconds": 9.570051582006272,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2029:3",
+        "fold_total_seconds": 11.650800250004977,
+        "loaded_from_checkpoint": false
+      },
+      {
+        "fold_key": "2029:4",
+        "fold_total_seconds": 11.039487194997491,
+        "loaded_from_checkpoint": false
+      }
+    ],
+    "stage_timings_seconds": {
+      "bootstrap_seconds": 4.221740107997903,
+      "campaign_wall_seconds": 477.1196199780097,
+      "context_build_seconds": 126.1580904089933,
+      "correction_fitting_and_stress_prediction_seconds": 187.59961825200298,
+      "correction_fitting_recorded_seconds_total": 179.32165726998937,
+      "evaluation_bootstrap_robustness_seconds": 32.52852516499115,
+      "feature_contribution_seconds": 0.7883793189976132,
+      "fold_computation_recorded_seconds_total": 181.75146931197378,
+      "inner_crossfit_recorded_fit_predict_seconds_total": 52.04001196005265,
+      "inner_crossfit_seconds": 52.13523892698868,
+      "paired_comparisons_and_robustness_seconds": 2.495091605000198,
+      "reference_reconstruction_seconds": 0.8303367220069049,
+      "stage_a_feature_support_seconds": 0.39295458399283234,
+      "stress_inference_recorded_seconds_total": 2.0241175509727327,
+      "synthetic_verification_seconds": 0.02478227599931415,
+      "temporal_destruction_precompute_seconds": 55.88607403606875,
+      "temporal_feature_and_destruction_precompute_seconds": 70.29109311099455,
+      "temporal_feature_construction_seconds": 14.404710532995523,
+      "verification_checks_seconds": 3.484395854000468
+    },
+    "target_rss_gib": 2.0,
+    "wall_budget_seconds": 2400,
+    "wall_seconds": 477.12,
+    "within_hard_rss_limit": true,
+    "within_target_rss": true,
+    "within_wall_budget": true
+  },
+  "schema_version": "m33b-runtime-integrity-v1",
+  "starting_checkpoint": "9c725a3ffbe4d1aad77f4196ab786b150ae90a0e",
+  "status_token": "M33B_DISTINCT_INFORMATION_WITHOUT_COMPETITIVE_GAIN",
+  "stress_specific_checks": {
+    "S05d_longitudinal_absent__CTRL_AVAILABILITY_ONLY__equal_k06": true,
+    "S05d_longitudinal_absent__CTRL_MARGINAL_CHANGE__equal_k06": true,
+    "S05d_longitudinal_absent__CTRL_TEMPORAL_DESTRUCTION__equal_k06": true,
+    "S05d_longitudinal_absent__REF_K06__equal_k06": true,
+    "S05d_longitudinal_absent__TEMPORAL_COMBINED__equal_k06": true,
+    "S05d_longitudinal_absent__TEMPORAL_EXCESS__equal_k06": true,
+    "S05d_longitudinal_absent__TEMPORAL_P01__equal_k06": true,
+    "S05d_longitudinal_absent__TEMPORAL_P07__equal_k06": true
+  },
+  "synthetic_numerical_verification": {
+    "aggregate_only_no_patient_identifiers": true,
+    "all_checks_passed": true,
+    "parts": {
+      "comparable_pair_model": {
+        "all_checks_passed": true,
+        "checks": {
+          "analytic_gradient_fd_pass": true,
+          "analytic_gradient_max_abs_fd_error": 2.797431175594056e-10,
+          "deterministic_refit_exact": true,
+          "fit_converged": true,
+          "fit_grad_inf": 1.802848583056371e-08,
+          "fixed_lambda": 0.1,
+          "fixed_temperature": 0.1,
+          "stable_extreme_objective_finite": true,
+          "synthetic_parameter_recovery_max_abs_error": 0.009287574158798106,
+          "synthetic_parameter_recovery_pass": true
+        },
+        "status": "PASS"
+      },
+      "excess_concordance_oracle": {
+        "all_checks_passed": true,
+        "checks": {
+          "constant_sequence_zero_contribution": true,
+          "direct_oracle_value_max_abs_error": 5.551115123125783e-17,
+          "exhaustive_expected_mean_excess_zero_max_abs_error": 5.551115123125783e-17,
+          "exhaustive_expected_zero_met": true,
+          "j09_direct_equivalence": true,
+          "permutation_marginal_violations": 0,
+          "permutations_preserve_marginal_sign_counts": true,
+          "simultaneous_sign_reversal_invariant": true,
+          "simultaneous_sign_reversal_max_abs_error": 0.0,
+          "single_modality_reversal_flips_sign": true,
+          "single_modality_reversal_sign_flip_max_abs_error": 1.1102230246251565e-16,
+          "support_rule_m_lt_2_undefined": true
+        },
+        "status": "PASS"
+      },
+      "standardization_contract": {
+        "all_checks_passed": true,
+        "checks": {
+          "missing_values_mapped_to_zero": true,
+          "train_observed_column_mean_zero": true,
+          "validation_extreme_does_not_change_train_mean_sd": true,
+          "validation_transform_uses_train_only": true,
+          "zero_variance_column_zero_contribution_train": true,
+          "zero_variance_column_zero_contribution_validation": true
+        },
+        "status": "PASS"
+      },
+      "temporal_destruction_synthetic": {
+        "all_checks_passed": true,
+        "checks": {
+          "deterministic_same_seed_sequence": true,
+          "m_lt2_identity_behavior_reported": true,
+          "marginal_preservation_exact": true,
+          "marginal_preservation_violations": 0,
+          "patients_pair_ge2_intervals": {
+            "P01": 2,
+            "P07": 2
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    "schema_version": "m33b-numerical-verification-v1",
+    "status": "PASS"
+  },
+  "temporal_destruction_reporting_arithmetic": {
+    "F_minus_mean_H_matches_arithmetic": true,
+    "F_minus_mean_H_observed_delta": -0.00017415743475224232,
+    "bootstrap_h_observed": 0.651141157495686,
+    "bootstrap_h_observed_matches_primary": true,
+    "h_scenario_primary_from_fold_scores": 0.651141157495686,
+    "max_abs_difference": 0.0,
+    "mean_h_realization_primaries": 0.651141157495686,
+    "mean_realization_equals_mean_over_realizations_primary": true,
+    "note": "mean over realizations of per-realization concordance is preserved in bootstrap via mean-over-realizations concordance units with common comparable-pair denominators; no prediction averaging is used"
+  }
+}

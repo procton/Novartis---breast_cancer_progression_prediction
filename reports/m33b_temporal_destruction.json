@@ -1,0 +1,138 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "config_sha256": "976d013455cbfa0f34671042b770ef7b843794a179909fee1d289f6f9d49502d",
+  "correction_control_performance": {
+    "F_clean_primary": 0.6509670000609338,
+    "F_minus_mean_H": -0.00017415743475224232,
+    "F_realizations_exceeded": 10,
+    "F_realizations_total": 20,
+    "do_not_select_best_or_worst_realization": true,
+    "h_clean_realization_primaries": [
+      0.6512236512490959,
+      0.651915687680452,
+      0.6502123774088241,
+      0.6507452693360524,
+      0.650228475179297,
+      0.651559574457136,
+      0.6506897412263887,
+      0.651938519245116,
+      0.6504701872085404,
+      0.6518441564638738,
+      0.6506321756904141,
+      0.6517208403280873,
+      0.6507197106365321,
+      0.6505752509783732,
+      0.650491944128686,
+      0.6525351599608251,
+      0.6518253509382913,
+      0.6514716391894086,
+      0.6498957538092832,
+      0.6521276847990435
+    ],
+    "h_clean_summary": {
+      "iqr": 0.0012756280537354892,
+      "max": 0.6525351599608251,
+      "mean": 0.651141157495686,
+      "median": 0.6509844602925741,
+      "min": 0.6498957538092832,
+      "n": 20,
+      "sd": 0.0007601032967251261
+    },
+    "not_independent_clinical_datasets_or_formal_significance_test": true
+  },
+  "date": "2026-12-31",
+  "experiment_fingerprint": "6b0b65b42d88a8f33ac326eb9d6170fa7a122f1060f71b075ee8c88eaa52801d",
+  "feature_level_clean_diagnostics": {
+    "identity_permutation_count": 3703,
+    "m_lt2_patient_realization_count": 9680,
+    "marginal_preservation_exact": true,
+    "marginal_preservation_violations_clean": 0,
+    "number_patients_genuinely_altered": 432,
+    "number_patients_synchronization_can_change": {
+      "P01": 623,
+      "P07": 583,
+      "either": 684
+    },
+    "number_patients_unchanged_all_realizations": 542,
+    "per_feature": {
+      "P01_J01": {
+        "changed_patient_realization_fraction": 0.030903490759753627,
+        "changed_patients_per_realization_max": 36,
+        "changed_patients_per_realization_median": 30.5,
+        "changed_patients_per_realization_min": 22,
+        "patients_changed_any_realization": 68,
+        "patients_unchanged_all_realizations": 906,
+        "proportion_unchanged_control_feature": 0.9690965092402464
+      },
+      "P01_J03": {
+        "changed_patient_realization_fraction": 0.03870636550308004,
+        "changed_patients_per_realization_max": 45,
+        "changed_patients_per_realization_median": 37.5,
+        "changed_patients_per_realization_min": 31,
+        "patients_changed_any_realization": 91,
+        "patients_unchanged_all_realizations": 883,
+        "proportion_unchanged_control_feature": 0.96129363449692
+      },
+      "P01_J11": {
+        "changed_patient_realization_fraction": 0.031519507186858364,
+        "changed_patients_per_realization_max": 37,
+        "changed_patients_per_realization_median": 30.5,
+        "changed_patients_per_realization_min": 25,
+        "patients_changed_any_realization": 71,
+        "patients_unchanged_all_realizations": 903,
+        "proportion_unchanged_control_feature": 0.9684804928131416
+      },
+      "P07_J09": {
+        "changed_patient_realization_fraction": 0.21406570841889117,
+        "changed_patients_per_realization_max": 223,
+        "changed_patients_per_realization_median": 210.5,
+        "changed_patients_per_realization_min": 194,
+        "patients_changed_any_realization": 414,
+        "patients_unchanged_all_realizations": 560,
+        "proportion_unchanged_control_feature": 0.7859342915811088
+      },
+      "P07_J10": {
+        "changed_patient_realization_fraction": 0.36745379876796713,
+        "changed_patients_per_realization_max": 381,
+        "changed_patients_per_realization_median": 357.0,
+        "changed_patients_per_realization_min": 347,
+        "patients_changed_any_realization": 458,
+        "patients_unchanged_all_realizations": 516,
+        "proportion_unchanged_control_feature": 0.6325462012320329
+      }
+    },
+    "realizations": 20,
+    "unit_scale_feature_level_report_only": true
+  },
+  "independent_training_and_validation_permutations": true,
+  "marginal_preservation_checks": {
+    "exact_multiset_preservation": true,
+    "identity_permutation_count": 157201,
+    "interval_count_preserved": true,
+    "m_lt2_patient_realization_count": 555980,
+    "marginal_means_abs_changes_sign_counts_preserved_by_permutation": true,
+    "reported_across_scenarios_ge2_either_max": 684,
+    "reported_across_scenarios_ge2_either_min": 0,
+    "total_violations_across_45_scenarios_all_realizations": 0
+  },
+  "milestone": "M33B",
+  "rule": {
+    "do_not_select_best_or_worst": true,
+    "features_destroyed": [
+      "P07_J09",
+      "P07_J10",
+      "P01_J11",
+      "P01_J03",
+      "P01_J01"
+    ],
+    "independent_training_and_validation_permutations": true,
+    "modality_choice_rule": "even k permutes first pair modality; odd k permutes second pair modality",
+    "not_independent_clinical_datasets": true,
+    "realizations": 20,
+    "rule": "operate only on mathematical interval changes: preserve per-modality change multiset, number of intervals, marginal means, absolute changes, sign counts; permute one modality's changes across matched intervals relative to the other; preserve original J09 eligible-interval mask; recompute five shortlisted concepts; m<2 identity unavoidable and reported",
+    "seed_base": 3301,
+    "seed_sequence_description": "realization k uses seed_base + seed_step*k; per-patient permutation RNG seed derived from sha256(f'{realization_seed}:{pair_id}:{patient_key}') first 8 bytes",
+    "seed_step": 37
+  },
+  "schema_version": "m33b-temporal-destruction-v1"
+}

@@ -1,0 +1,267 @@
+{
+  "schema_version": "m33b-temporal-survival-correction-config-v1",
+  "config_version": "1",
+  "milestone": "M33B",
+  "title": "Cross-Modal Temporal Survival Signal and Incremental Risk Correction",
+  "date": "2026-12-31",
+  "starting_checkpoint": "9c725a3ffbe4d1aad77f4196ab786b150ae90a0e",
+  "accepted_previous_status": "M33A_DISTINCT_TEMPORAL_INFORMATION_IDENTIFIED",
+  "scope": {
+    "development_patients": 974,
+    "observed_progression_events": 515,
+    "right_censored": 459,
+    "outer_folds": 15,
+    "inner_folds_per_outer": 3,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "cpu_only": true,
+    "max_cpu_threads": 4,
+    "no_gpu": true,
+    "no_new_dependencies": true,
+    "no_environment_modification": true,
+    "no_confirmation_access": true,
+    "no_hidden_test_access": true,
+    "no_full_data_refit": true,
+    "no_kaggle_execution": true,
+    "no_notebook_generation": true,
+    "no_submission": true,
+    "no_m34_advancement": true,
+    "preserve_historical_artifacts": true,
+    "preserve_k06_architecture_unchanged": true,
+    "preserve_p3_temporal_contract": true,
+    "no_outcome_informed_thresholds": true,
+    "aggregate_only_committed_reports": true
+  },
+  "resource_limits": {
+    "target_rss_gib": 2.0,
+    "hard_rss_gib": 10.0,
+    "wall_budget_seconds": 2400
+  },
+  "reference_k06": {
+    "expected_clean_primary": 0.6537023243669238,
+    "primary_tolerance": 1e-10,
+    "prediction_tolerance": 1e-12,
+    "m29_1_checkpoint_root": "artifacts/m29_1/m29_1-e83fc8a06bc5cab3",
+    "m29_1_config_sha256": "cd49f49606dd6c1d6f6ffb2d491148e7986426400f9aa535dc2fdf620483a6da",
+    "m29_1_experiment_fingerprint": "e83fc8a06bc5cab35b6746b8883d1c61a86502cc00bdc803dabf53666cb5d4c5",
+    "m29_1_panel_id": "T02_COMPLETE_BASELINE_THERAPY_ABLATION",
+    "k06_config_path": "configs/k06_treatment_neutral_ensemble.json",
+    "k06_production_architecture_preserved": true,
+    "inner_oof_method": "fit accepted K06 pipeline from scratch on each frozen inner-training partition and predict its disjoint frozen inner-validation partition using clean frames and frozen M3 inner folds",
+    "no_substitute_k05_inner": true,
+    "no_in_sample_k06_training_predictions": true,
+    "no_pooled_outer_oof_shortcut": true
+  },
+  "m33a_reference_contract": {
+    "m33a_config_path": "configs/m33a_temporal_information.json",
+    "m33a_config_sha256": "80356f3384620d579b0fe26a86d0fbc60ad8cf646d5113d6b62fd8866b202c03",
+    "primary_tolerance_days": 7.0,
+    "expected_pair_coverage_7d": {
+      "P01": {"n_at_least_1_matched": 855, "n_baseline_matched_and_followup": 664, "n_sufficient_repeated_states": 623},
+      "P07": {"n_at_least_1_matched": 835, "n_baseline_matched_and_followup": 636, "n_sufficient_repeated_states": 583}
+    },
+    "expected_feature_support": {
+      "P07_J09": {"nonmissing": 539, "nontrivial": 539},
+      "P07_J10": {"nonmissing": 686, "nontrivial": 677},
+      "P01_J11": {"nonmissing": 716, "nontrivial": 414},
+      "P01_J03": {"nonmissing": 716, "nontrivial": 64},
+      "P01_J01": {"nonmissing": 716, "nontrivial": 51}
+    }
+  },
+  "matching": {
+    "modalities": [
+      {"id": "M01", "key": "ecog", "table": "ECOG", "day_column": "ECOGDAY", "measurement_column": "ECOG", "aggregation": "ordinal_conflict", "allowed_values": ["0", "1", "2", "3", "4"], "orientation_sign": 1, "direction_type": "documented_higher_worse", "deadband": 0.5},
+      {"id": "M02", "key": "weight", "table": "VS", "day_column": "VSTESTDAY", "measurement_column": "WEIGHT", "aggregation": "continuous_median", "allowed_values": null, "orientation_sign": -1, "direction_type": "directional_hypothesis_weight_loss_worse", "deadband": 0.1},
+      {"id": "M03", "key": "heart_rate", "table": "VS", "day_column": "VSTESTDAY", "measurement_column": "HRTRATE", "aggregation": "continuous_median", "allowed_values": null, "orientation_sign": 0, "direction_type": "signed_physiological_no_universal_direction", "deadband": 1.0}
+    ],
+    "pairs": [
+      {"id": "P01", "a": "M01", "b": "M02", "label": "ECOG x weight", "concepts": ["P01_J11", "P01_J03", "P01_J01"], "n_original_concepts": 3},
+      {"id": "P07", "a": "M02", "b": "M03", "label": "Weight x heart rate", "concepts": ["P07_J09", "P07_J10"], "n_original_concepts": 2}
+    ],
+    "primary_tolerance_days": 7.0,
+    "baseline_rule": "valid patient-day observations day <= 0; latest distinct valid day <=0 is baseline state",
+    "followup_rule": "valid patient-day observations 0 < day <= 99",
+    "day99_fail_closed": true,
+    "duplicate_policy": "accepted M5/M2 patient-day aggregation: continuous same-day duplicates median; conflicting ordinal ECOG same-day values ambiguous/missing; no forward/backward fill, interpolation or fabrication",
+    "matching_rule": "deterministic one-to-one matching separately baseline and post-baseline; maximize matched pairs then minimize total absolute day separation with deterministic lower day-sum/index tie-break; no measurement reuse"
+  },
+  "features": {
+    "locked_shortlist": {
+      "P07_J09": {"pair": "P07", "definition": "mean 1[sign(weight change)==sign(heart-rate change)] over matched intervals where both raw changes are finite and nonzero; missing if no eligible interval"},
+      "P07_J10": {"pair": "P07", "definition": "mean over consecutive matched intervals of sqrt((delta_weight/scale_weight)^2+(delta_hr/scale_hr)^2); measurement scales fitted on outer-training clean resolved patient-day values only; missing if no intervals"},
+      "P01_J11": {"pair": "P01", "definition": "1 iff any interval has oriented ECOG change >0 and |oriented weight change| <= 0.5/0.1 deadband respectively (or opposite assignment); else 0; missing if no intervals"},
+      "P01_J03": {"pair": "P01", "definition": "1 iff any interval has oriented nonzero changes of opposite sign (ECOG orientation +1 documented; weight orientation -1 as weight-loss-worse modeling hypothesis); else 0; missing if no intervals"},
+      "P01_J01": {"pair": "P01", "definition": "1 iff any interval has oriented ECOG change >0 and oriented weight change >0; else 0; missing if no intervals"},
+      "P07_J09_EXCESS": {"pair": "P07", "definition": "over matched intervals with both weight and heart-rate changes finite and nonzero, C_obs=mean(1[sign(W_i)==sign(H_i)]), pW=mean(1[W_i>0]), pH=mean(1[H_i>0]), C_exp=pW*pH+(1-pW)*(1-pH), excess=C_obs-C_exp; requires m>=2; if either sign sequence constant deterministic zero contribution and flag in diagnostics (not predictor); undefined if m<2"}
+    },
+    "feature_columns": {
+      "P07_J09": "P07_J09",
+      "P07_J10": "P07_J10",
+      "P01_J11": "P01_J11",
+      "P01_J03": "P01_J03",
+      "P01_J01": "P01_J01",
+      "P07_J09_EXCESS": "P07_J09_EXCESS"
+    },
+    "excess_concordance_support_gate": {
+      "min_patients_at_least_two_eligible_intervals": 100,
+      "min_patients_nonzero_excess": 50,
+      "require_sign_variation_in_both_sequences_for_nonzero": true
+    },
+    "marginal_control_features": {
+      "P01": [
+        "P01_ecog_marginal_mean_signed_change", "P01_ecog_marginal_mean_abs_change",
+        "P01_ecog_marginal_prop_positive", "P01_ecog_marginal_prop_negative",
+        "P01_weight_marginal_mean_signed_change", "P01_weight_marginal_mean_abs_change",
+        "P01_weight_marginal_prop_positive", "P01_weight_marginal_prop_negative"
+      ],
+      "P07": [
+        "P07_weight_marginal_mean_signed_change", "P07_weight_marginal_mean_abs_change",
+        "P07_weight_marginal_prop_positive", "P07_weight_marginal_prop_negative",
+        "P07_hr_marginal_mean_signed_change", "P07_hr_marginal_mean_abs_change",
+        "P07_hr_marginal_prop_positive", "P07_hr_marginal_prop_negative"
+      ],
+      "P07_expected_concordance_control": [
+        "P07_marginal_expected_concordance", "P07_marginal_prop_weight_positive", "P07_marginal_prop_hr_positive"
+      ],
+      "definition": "for all matched consecutive intervals with finite changes in each modality: four fixed marginal summaries per modality (mean signed, mean absolute, proportion positive, proportion negative); expected concordance is C_exp from the J09-excess eligible-interval set"
+    },
+    "availability_features": {
+      "P01": [
+        "P01_avail_n_matched_states", "P01_avail_n_eligible_intervals",
+        "P01_avail_fraction_original_concepts_computable", "P01_avail_matched_observation_span_days"
+      ],
+      "P07": [
+        "P07_avail_n_matched_states", "P07_avail_n_eligible_intervals",
+        "P07_avail_fraction_original_concepts_computable", "P07_avail_matched_observation_span_days"
+      ],
+      "definition": "valid matched state count; consecutive positive-separation matched interval count; fraction of pair original locked concepts computable; matched-state midpoint span in days; all availability features undefined when no matched state exists so complete longitudinal absence yields exactly zero correction",
+      "diagnostic_only_not_selectable": true
+    },
+    "standardization": {
+      "fit_partition": "outer-training only for each outer fold (training-only measurement scales for J10; training-only feature location/scale for every correction candidate and realization)",
+      "location": "mean of observed finite training values",
+      "scale": "population standard deviation ddof=0 of observed finite training values",
+      "zero_variance_behavior": "transform to zero contribution deterministically",
+      "missing_or_undefined_behavior": "map to zero standardized value",
+      "no_missingness_indicator_predictors": true,
+      "no_validation_batch_statistics": true,
+      "all_temporal_unavailable_implies_exact_k06": true,
+      "report_exact_zero_correction_fraction": true
+    }
+  },
+  "temporal_destruction": {
+    "realizations": 20,
+    "seed_base": 3301,
+    "seed_step": 37,
+    "seed_sequence_description": "realization k uses seed_base + seed_step*k; per-patient permutation RNG seed derived from sha256(f'{realization_seed}:{pair_id}:{patient_key}') first 8 bytes",
+    "modality_choice_rule": "even k permutes first pair modality; odd k permutes second pair modality",
+    "rule": "operate only on mathematical interval changes: preserve per-modality change multiset, number of intervals, marginal means, absolute changes, sign counts; permute one modality's changes across matched intervals relative to the other; preserve original J09 eligible-interval mask; recompute five shortlisted concepts; m<2 identity unavoidable and reported",
+    "features_destroyed": ["P07_J09", "P07_J10", "P01_J11", "P01_J03", "P01_J01"],
+    "independent_training_and_validation_permutations": true,
+    "do_not_select_best_or_worst": true,
+    "not_independent_clinical_datasets": true
+  },
+  "correction_model": {
+    "formula": "r_new(x) = r_K06(x) + beta^T z(x); d_ij = (r_K06(i)-r_K06(j)) + beta^T(z(i)-z(j)) for comparable pair i earlier progression event",
+    "loss": "mean_over_comparable_pairs log(1+exp(-d_ij/temperature)) + lambda/2*||beta||^2",
+    "temperature": 0.10,
+    "lambda": 0.10,
+    "k06_coefficient_fixed": 1.0,
+    "intercept": false,
+    "pair_loss_mean_not_sum": true,
+    "optimizer": {"method": "L-BFGS-B", "jac": true, "gtol": 1e-8, "ftol": 1e-14, "maxiter": 1000, "deterministic_x0": "zeros"},
+    "gradient": "analytic stable softplus/sigmoid gradient; synthetic finite-difference verification mandatory",
+    "no_tuning": true,
+    "comparable_pair_convention": "accepted M6/M27B build_comparable_pairs: i is observed event; j is event strictly later or censored at time >= time_i; event-event ties and censored-censored excluded"
+  },
+  "panel": [
+    {"row": "A", "id": "REF_K06", "role": "reference", "selectable": false, "features": [], "description": "unchanged accepted K06 reference"},
+    {"row": "B", "id": "CTRL_MARGINAL_CHANGE", "role": "diagnostic_control", "selectable": false, "features_source": "all_marginal_change", "description": "K06 plus P01 and P07 marginal-only correction"},
+    {"row": "C", "id": "CTRL_AVAILABILITY_ONLY", "role": "diagnostic_control_permanently_non_selectable", "selectable": false, "features_source": "all_availability", "description": "K06 plus availability-only correction; never deployable"},
+    {"row": "D", "id": "TEMPORAL_P07", "role": "experimental_candidate", "selectable": true, "features": ["P07_J09", "P07_J10"], "description": "K06 plus P07 synchronized temporal correction"},
+    {"row": "E", "id": "TEMPORAL_P01", "role": "experimental_candidate", "selectable": true, "features": ["P01_J11", "P01_J03", "P01_J01"], "description": "K06 plus P01 synchronized temporal correction"},
+    {"row": "F", "id": "TEMPORAL_COMBINED", "role": "experimental_candidate", "selectable": true, "features": ["P07_J09", "P07_J10", "P01_J11", "P01_J03", "P01_J01"], "description": "K06 plus all five original shortlisted temporal concepts"},
+    {"row": "G", "id": "TEMPORAL_EXCESS", "role": "experimental_candidate_conditional", "selectable": true, "features": ["P07_J09_EXCESS"], "conditional_on_excess_support_gate": true, "description": "K06 plus P07 excess concordance only if predeclared support gate passes"},
+    {"row": "H", "id": "CTRL_TEMPORAL_DESTRUCTION", "role": "negative_control_non_selectable", "selectable": false, "features": ["P07_J09", "P07_J10", "P01_J11", "P01_J03", "P01_J01"], "destruction_realizations": 20, "description": "K06 plus five temporally disrupted concepts averaged over 20 deterministic realizations"}
+  ],
+  "diagnostic_controls": [
+    {"id": "DIAG_P01_MARGINAL", "features_source": "P01_marginal", "description": "P01 marginal-change diagnostic control for E comparison"},
+    {"id": "DIAG_P07_MARGINAL", "features_source": "P07_marginal", "description": "P07 marginal-change diagnostic control for D comparison"},
+    {"id": "DIAG_P07_EXPECTED_CONCORDANCE", "features_source": "P07_expected_concordance_control", "description": "marginal expected-concordance diagnostic control for G comparison"}
+  ],
+  "evaluation": {
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 3201,
+    "bootstrap_chunk_size": 100,
+    "bootstrap_scheme": "paired patient-level stratified fixed-OOF, common weights across candidates/repeats/scenarios; H mean-over-realizations metric preserved per replicate",
+    "frozen_13": ["S01", "S02_75pct", "S02_50pct", "S04", "S05a_ecg_absent", "S05b_qol_absent", "S05c_ecg_and_qol_absent", "S05d_longitudinal_absent", "S05e_prior_history_absent", "S03_input_ablation", "K01_S_ECOG_DROPOUT", "K01_S_ECOG_BASELINE_ONLY", "K01_S_ECOG_FOLLOWUP_ONLY"],
+    "schedule_7": ["SCHED_28D_CADENCE", "SCHED_56D_CADENCE", "SCHED_EARLY_FOLLOWUP_RETAINED", "SCHED_LATE_FOLLOWUP_RETAINED", "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY", "SCHED_MISSING_LATE_FOLLOWUP", "SCHED_COMPLETE_QOL_DROPOUT"],
+    "transfer_proxy_8": ["S05c_ecg_and_qol_absent", "S05d_longitudinal_absent", "S05e_prior_history_absent", "M12C_S_TOXICITY_ABSENT", "HO05_SIMPLIFIED_TRIAL_LIKE_DOCUMENTATION", "HO06_SPARSE_FOLLOWUP_COMBINATION", "HO07_TOXICITY_LONGITUDINAL_REDUCTION", "HO08_EARLY_HISTORY_MODALITY_DISRUPTION"],
+    "worst_frozen_definition": "minimum candidate-minus-reference paired delta over frozen_13 stress states",
+    "worst_frozen_group": "frozen_13",
+    "modality_removal_checks": ["DIAG_REMOVE_VS", "DIAG_REMOVE_ECOG", "DIAG_REMOVE_ECG"],
+    "required_comparisons": {
+      "primary": [["TEMPORAL_COMBINED", "REF_K06"]],
+      "secondary": [["TEMPORAL_P07", "REF_K06"], ["TEMPORAL_P01", "REF_K06"], ["TEMPORAL_EXCESS", "REF_K06"]],
+      "attribution": [["TEMPORAL_COMBINED", "CTRL_MARGINAL_CHANGE"], ["TEMPORAL_COMBINED", "CTRL_AVAILABILITY_ONLY"], ["TEMPORAL_COMBINED", "CTRL_TEMPORAL_DESTRUCTION"], ["TEMPORAL_P07", "DIAG_P07_MARGINAL"], ["TEMPORAL_P01", "DIAG_P01_MARGINAL"], ["TEMPORAL_EXCESS", "DIAG_P07_EXPECTED_CONCORDANCE"], ["TEMPORAL_P07", "CTRL_AVAILABILITY_ONLY"], ["TEMPORAL_P07", "CTRL_TEMPORAL_DESTRUCTION"], ["TEMPORAL_P01", "CTRL_AVAILABILITY_ONLY"], ["TEMPORAL_P01", "CTRL_TEMPORAL_DESTRUCTION"], ["TEMPORAL_EXCESS", "CTRL_AVAILABILITY_ONLY"], ["TEMPORAL_EXCESS", "CTRL_TEMPORAL_DESTRUCTION"]]
+    }
+  },
+  "decision_criteria": {
+    "primary_temporal_evidence_for_F": {
+      "clean_delta_vs_k06_min": 0.0015,
+      "positive_clean_repeat_deltas_min": 2,
+      "nonnegative_folds_min": 9,
+      "clean_above_marginal_control": true,
+      "clean_above_availability_control": true,
+      "clean_above_mean_temporal_destruction_control": true,
+      "outperform_destruction_realizations_min": 16,
+      "mean_transfer_proxy_delta_min": 0.0,
+      "mean_schedule_delta_min": -0.001,
+      "worst_frozen_delta_min": -0.002
+    },
+    "secondary_temporal_evidence_for_D_E_G": {
+      "clean_delta_vs_k06_min": 0.002,
+      "positive_clean_repeat_deltas_min": 3,
+      "nonnegative_folds_min": 9,
+      "positive_net_equivalent_pair_improvement": true,
+      "clean_above_corresponding_marginal_control": true,
+      "clean_above_availability_control": true,
+      "clean_above_mean_temporal_destruction_control": true,
+      "mean_transfer_proxy_delta_min": 0.0,
+      "mean_schedule_delta_min": -0.001,
+      "worst_frozen_delta_min": -0.002
+    }
+  },
+  "status_precedence": [
+    "M33B_BLOCKED_INTEGRITY_OR_RUNTIME",
+    "M33B_PARTIAL_CAMPAIGN_RESUMABLE",
+    "M33B_TEMPORAL_PREDICTIVE_SIGNAL_IDENTIFIED",
+    "M33B_SECONDARY_TEMPORAL_SIGNAL_REQUIRES_REVIEW",
+    "M33B_TEMPORAL_SIGNAL_EXPLAINED_BY_CONTROLS",
+    "M33B_DISTINCT_INFORMATION_WITHOUT_COMPETITIVE_GAIN"
+  ],
+  "status_rules": {
+    "M33B_BLOCKED_INTEGRITY_OR_RUNTIME": "any mandatory reference identity, numerical verification, cross-fitting isolation, temporal-integrity, regex privacy, protected-evidence or hard runtime/memory integrity check fails",
+    "M33B_PARTIAL_CAMPAIGN_RESUMABLE": "campaign stopped before complete 15-fold panel evaluation due to wall budget or incomplete resumable checkpoints with no integrity failure",
+    "M33B_TEMPORAL_PREDICTIVE_SIGNAL_IDENTIFIED": "primary candidate F passes all primary temporal evidence criteria",
+    "M33B_SECONDARY_TEMPORAL_SIGNAL_REQUIRES_REVIEW": "F fails primary and at least one available D/E/G passes all secondary temporal evidence criteria",
+    "M33B_TEMPORAL_SIGNAL_EXPLAINED_BY_CONTROLS": "no temporal candidate qualifies and the best available temporal candidate clean primary is <= the maximum clean primary among B, C and mean H, or no temporal candidate is available",
+    "M33B_DISTINCT_INFORMATION_WITHOUT_COMPETITIVE_GAIN": "no temporal candidate qualifies but best available temporal candidate exceeds B, C and mean H controls"
+  },
+  "deliverables": [
+    "configs/m33b_temporal_survival_correction.json",
+    "scripts/run_m33b_temporal_campaign.py",
+    "src/novartis_pfs/m33b/",
+    "reports/M33B_temporal_survival_correction.md",
+    "reports/m33b_feature_support.json",
+    "reports/m33b_crossfit_verification.json",
+    "reports/m33b_candidate_comparison.csv",
+    "reports/m33b_paired_comparisons.json",
+    "reports/m33b_temporal_destruction.json",
+    "reports/m33b_robustness.json",
+    "reports/m33b_feature_contribution.json",
+    "reports/m33b_qualification_decision.json",
+    "reports/m33b_runtime_integrity.json",
+    "tests/test_m33b_*.py"
+  ],
+  "private_artifacts_root": "artifacts/m33b"
+}

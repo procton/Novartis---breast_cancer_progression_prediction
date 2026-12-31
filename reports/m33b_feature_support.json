@@ -1,0 +1,395 @@
+{
+  "aggregate_only_no_patient_identifiers": true,
+  "availability_definition": {
+    "P01": [
+      "P01_avail_n_matched_states",
+      "P01_avail_n_eligible_intervals",
+      "P01_avail_fraction_original_concepts_computable",
+      "P01_avail_matched_observation_span_days"
+    ],
+    "P07": [
+      "P07_avail_n_matched_states",
+      "P07_avail_n_eligible_intervals",
+      "P07_avail_fraction_original_concepts_computable",
+      "P07_avail_matched_observation_span_days"
+    ],
+    "definition": "valid matched state count; consecutive positive-separation matched interval count; fraction of pair original locked concepts computable; matched-state midpoint span in days; all availability features undefined when no matched state exists so complete longitudinal absence yields exactly zero correction",
+    "diagnostic_only_not_selectable": true
+  },
+  "config_sha256": "976d013455cbfa0f34671042b770ef7b843794a179909fee1d289f6f9d49502d",
+  "date": "2026-12-31",
+  "excess_support_gate": {
+    "min_nonzero": 50,
+    "min_patients_ge2": 100,
+    "passes": true
+  },
+  "excess_support_gate_available": true,
+  "experiment_fingerprint": "6b0b65b42d88a8f33ac326eb9d6170fa7a122f1060f71b075ee8c88eaa52801d",
+  "feature_definitions": {
+    "P01_J01": {
+      "definition": "1 iff any interval has oriented ECOG change >0 and oriented weight change >0; else 0; missing if no intervals",
+      "pair": "P01"
+    },
+    "P01_J03": {
+      "definition": "1 iff any interval has oriented nonzero changes of opposite sign (ECOG orientation +1 documented; weight orientation -1 as weight-loss-worse modeling hypothesis); else 0; missing if no intervals",
+      "pair": "P01"
+    },
+    "P01_J11": {
+      "definition": "1 iff any interval has oriented ECOG change >0 and |oriented weight change| <= 0.5/0.1 deadband respectively (or opposite assignment); else 0; missing if no intervals",
+      "pair": "P01"
+    },
+    "P07_J09": {
+      "definition": "mean 1[sign(weight change)==sign(heart-rate change)] over matched intervals where both raw changes are finite and nonzero; missing if no eligible interval",
+      "pair": "P07"
+    },
+    "P07_J09_EXCESS": {
+      "definition": "over matched intervals with both weight and heart-rate changes finite and nonzero, C_obs=mean(1[sign(W_i)==sign(H_i)]), pW=mean(1[W_i>0]), pH=mean(1[H_i>0]), C_exp=pW*pH+(1-pW)*(1-pH), excess=C_obs-C_exp; requires m>=2; if either sign sequence constant deterministic zero contribution and flag in diagnostics (not predictor); undefined if m<2",
+      "pair": "P07"
+    },
+    "P07_J10": {
+      "definition": "mean over consecutive matched intervals of sqrt((delta_weight/scale_weight)^2+(delta_hr/scale_hr)^2); measurement scales fitted on outer-training clean resolved patient-day values only; missing if no intervals",
+      "pair": "P07"
+    }
+  },
+  "m33a_interpretation_corrections": {
+    "historical_preservation": "M33A historical evidence and M33A configuration/reports remain byte-identical and unchanged; M33A interpretation corrections are documented here without altering historical evidence.",
+    "j09_support": "M33A 539 nontrivial P07:J09 patients mean computable concordance; M33B reports J09=0, mixed 0<J09<1, J09=1, and eligible-interval counts separately.",
+    "outcome_independent_scaling": "M33A development-wide scales were descriptive only; M33B refits all J10 measurement scales and every feature standardization exclusively on the applicable outer-training partition, never using development-wide or validation statistics in held-out survival evaluation.",
+    "residual_variance_fraction": "M33A residual_variance_fraction = SSE/SST = 1 - cross_fitted_R2; values >1 indicate negative cross-fitted R2 and must never be interpreted as >100% independent information; low predictive reconstruction performance is not proof of statistical independence.",
+    "temporal_destruction_sensitivity": "M33A continuous-metric sensitivity = mean absolute perturbation divided by original standard deviation, capped at one; a value such as 0.966 is not the proportion of patients containing useful temporal information."
+  },
+  "marginal_control_definition": {
+    "P01": [
+      "P01_ecog_marginal_mean_signed_change",
+      "P01_ecog_marginal_mean_abs_change",
+      "P01_ecog_marginal_prop_positive",
+      "P01_ecog_marginal_prop_negative",
+      "P01_weight_marginal_mean_signed_change",
+      "P01_weight_marginal_mean_abs_change",
+      "P01_weight_marginal_prop_positive",
+      "P01_weight_marginal_prop_negative"
+    ],
+    "P07": [
+      "P07_weight_marginal_mean_signed_change",
+      "P07_weight_marginal_mean_abs_change",
+      "P07_weight_marginal_prop_positive",
+      "P07_weight_marginal_prop_negative",
+      "P07_hr_marginal_mean_signed_change",
+      "P07_hr_marginal_mean_abs_change",
+      "P07_hr_marginal_prop_positive",
+      "P07_hr_marginal_prop_negative"
+    ],
+    "P07_expected_concordance_control": [
+      "P07_marginal_expected_concordance",
+      "P07_marginal_prop_weight_positive",
+      "P07_marginal_prop_hr_positive"
+    ],
+    "definition": "for all matched consecutive intervals with finite changes in each modality: four fixed marginal summaries per modality (mean signed, mean absolute, proportion positive, proportion negative); expected concordance is C_exp from the J09-excess eligible-interval set"
+  },
+  "milestone": "M33B",
+  "schema_version": "m33b-feature-support-v1",
+  "stage": "STAGE_A_OUTCOME_BLIND_COMPLETED_BEFORE_SURVIVAL_EVALUATION",
+  "support_report": {
+    "all_m33a_support_reproduced": true,
+    "coverage": {
+      "P01": {
+        "n_at_least_1_matched": 855,
+        "n_at_least_2_matched": 716,
+        "n_at_least_3_matched": 623,
+        "n_baseline_and_aligned_followup": 690,
+        "n_baseline_matched_and_followup": 664,
+        "n_sufficient_repeated_states": 623
+      },
+      "P07": {
+        "n_at_least_1_matched": 835,
+        "n_at_least_2_matched": 686,
+        "n_at_least_3_matched": 583,
+        "n_baseline_and_aligned_followup": 636,
+        "n_baseline_matched_and_followup": 636,
+        "n_sufficient_repeated_states": 583
+      }
+    },
+    "coverage_checks": {
+      "P01": {
+        "n_at_least_1_matched": {
+          "expected": 855,
+          "match": true,
+          "observed": 855
+        },
+        "n_baseline_matched_and_followup": {
+          "expected": 664,
+          "match": true,
+          "observed": 664
+        },
+        "n_sufficient_repeated_states": {
+          "expected": 623,
+          "match": true,
+          "observed": 623
+        }
+      },
+      "P07": {
+        "n_at_least_1_matched": {
+          "expected": 835,
+          "match": true,
+          "observed": 835
+        },
+        "n_baseline_matched_and_followup": {
+          "expected": 636,
+          "match": true,
+          "observed": 636
+        },
+        "n_sufficient_repeated_states": {
+          "expected": 583,
+          "match": true,
+          "observed": 583
+        }
+      }
+    },
+    "feature_support": {
+      "P01_J01": {
+        "iqr": 0.0,
+        "max": 1.0,
+        "mean": 0.0712290502793296,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 716,
+        "nonzero_count": 51,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p95": 1.0,
+        "std": 0.2573868641019655,
+        "unique_count": 2
+      },
+      "P01_J03": {
+        "iqr": 0.0,
+        "max": 1.0,
+        "mean": 0.0893854748603352,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 716,
+        "nonzero_count": 64,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p95": 1.0,
+        "std": 0.28549877740651247,
+        "unique_count": 2
+      },
+      "P01_J11": {
+        "iqr": 1.0,
+        "max": 1.0,
+        "mean": 0.5782122905027933,
+        "median": 1.0,
+        "min": 0.0,
+        "n": 716,
+        "nonzero_count": 414,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p75": 1.0,
+        "p95": 1.0,
+        "std": 0.49419017846583,
+        "unique_count": 2
+      },
+      "P07_J09": {
+        "iqr": 0.8,
+        "max": 1.0,
+        "mean": 0.5229437229437229,
+        "median": 0.5,
+        "min": 0.0,
+        "n": 539,
+        "nonzero_count": 408,
+        "p05": 0.0,
+        "p25": 0.2,
+        "p75": 1.0,
+        "p95": 1.0,
+        "std": 0.37794181731200743,
+        "unique_count": 11
+      },
+      "P07_J09_EXCESS": {
+        "iqr": 0.15999999999999992,
+        "max": 0.5,
+        "mean": 0.0010762899651788427,
+        "median": 0.0,
+        "min": -0.5,
+        "n": 351,
+        "nonzero_count": 182,
+        "p05": -0.5,
+        "p25": -0.07999999999999996,
+        "p75": 0.07999999999999996,
+        "p95": 0.5,
+        "std": 0.24715580099540718,
+        "unique_count": 21
+      },
+      "P07_J10": {
+        "iqr": 5.388330275048093,
+        "max": 58.0,
+        "mean": 8.239046788142703,
+        "median": 7.2,
+        "min": 0.0,
+        "n": 686,
+        "nonzero_count": 677,
+        "p05": 1.8074038404500958,
+        "p25": 4.735088573638022,
+        "p75": 10.123418848686114,
+        "p95": 18.0,
+        "std": 5.707782181476656,
+        "unique_count": 595
+      }
+    },
+    "j09_distribution": {
+      "count_between_0_and_1": 251,
+      "count_equal_0": 131,
+      "count_equal_1": 157,
+      "eligible_intervals_distribution_all_matched": {
+        "0": 435,
+        "1": 188,
+        "2": 152,
+        "3": 112,
+        "4": 55,
+        "5": 31,
+        "6": 1
+      },
+      "eligible_intervals_distribution_computable": {
+        "0": 0,
+        "1": 188,
+        "2": 152,
+        "3": 112,
+        "4": 55,
+        "5": 31,
+        "6": 1
+      },
+      "n_computable": 539
+    },
+    "j09_excess_support": {
+      "distribution_by_eligible_interval_count": {
+        "0": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n_finite": 0,
+          "n_nonzero": 0,
+          "n_patients": 623,
+          "std": null
+        },
+        "2": {
+          "max": 0.5,
+          "mean": -0.006578947368421052,
+          "min": -0.5,
+          "n_finite": 152,
+          "n_nonzero": 44,
+          "n_patients": 152,
+          "std": 0.2698223729258472
+        },
+        "3": {
+          "max": 0.4444444444444444,
+          "mean": 0.01587301587301584,
+          "min": -0.4444444444444445,
+          "n_finite": 112,
+          "n_nonzero": 70,
+          "n_patients": 112,
+          "std": 0.23996122794052427
+        },
+        "4": {
+          "max": 0.5,
+          "mean": 0.0,
+          "min": -0.5,
+          "n_finite": 55,
+          "n_nonzero": 40,
+          "n_patients": 55,
+          "std": 0.23447143077964072
+        },
+        "5": {
+          "max": 0.32000000000000006,
+          "mean": -0.012903225806451623,
+          "min": -0.32,
+          "n_finite": 31,
+          "n_nonzero": 28,
+          "n_patients": 31,
+          "std": 0.18136875049443876
+        },
+        "6": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n_finite": 1,
+          "n_nonzero": 0,
+          "n_patients": 1,
+          "std": 0.0
+        }
+      },
+      "n_patients_constant_sequence_flag": 158,
+      "n_patients_excess_finite": 351,
+      "n_patients_ge2_eligible_intervals": 351,
+      "n_patients_nonzero_excess": 182,
+      "n_patients_variation_both_sign_sequences": 193,
+      "support_gate": {
+        "min_nonzero": 50,
+        "min_patients_ge2": 100,
+        "passes": true
+      },
+      "unique_value_count": 21
+    },
+    "m33a_feature_checks": {
+      "P01_J01": {
+        "expected_nonmissing": 716,
+        "expected_nontrivial": 51,
+        "nonmissing_match": true,
+        "nontrivial_match": true,
+        "observed_nonmissing": 716,
+        "observed_nontrivial": 51
+      },
+      "P01_J03": {
+        "expected_nonmissing": 716,
+        "expected_nontrivial": 64,
+        "nonmissing_match": true,
+        "nontrivial_match": true,
+        "observed_nonmissing": 716,
+        "observed_nontrivial": 64
+      },
+      "P01_J11": {
+        "expected_nonmissing": 716,
+        "expected_nontrivial": 414,
+        "nonmissing_match": true,
+        "nontrivial_match": true,
+        "observed_nonmissing": 716,
+        "observed_nontrivial": 414
+      },
+      "P07_J09": {
+        "expected_nonmissing": 539,
+        "expected_nontrivial": 539,
+        "nonmissing_match": true,
+        "nontrivial_match": true,
+        "observed_nonmissing": 539,
+        "observed_nontrivial": 539
+      },
+      "P07_J10": {
+        "expected_nonmissing": 686,
+        "expected_nontrivial": 677,
+        "nonmissing_match": true,
+        "nontrivial_match": true,
+        "observed_nonmissing": 686,
+        "observed_nontrivial": 677
+      }
+    },
+    "note": "M33A J10 values used development-wide scales; M33B support reproduction checks only computability/nontrivial counts. M33B survival features always refit scales on outer-training partitions only."
+  },
+  "synthetic_excess_oracle": {
+    "all_checks_passed": true,
+    "checks": {
+      "constant_sequence_zero_contribution": true,
+      "direct_oracle_value_max_abs_error": 5.551115123125783e-17,
+      "exhaustive_expected_mean_excess_zero_max_abs_error": 5.551115123125783e-17,
+      "exhaustive_expected_zero_met": true,
+      "j09_direct_equivalence": true,
+      "permutation_marginal_violations": 0,
+      "permutations_preserve_marginal_sign_counts": true,
+      "simultaneous_sign_reversal_invariant": true,
+      "simultaneous_sign_reversal_max_abs_error": 0.0,
+      "single_modality_reversal_flips_sign": true,
+      "single_modality_reversal_sign_flip_max_abs_error": 1.1102230246251565e-16,
+      "support_rule_m_lt_2_undefined": true
+    },
+    "status": "PASS"
+  }
+}
