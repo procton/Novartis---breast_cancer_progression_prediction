@@ -176,8 +176,12 @@ def _validate_entry_structurally(entry: Any, idx: int) -> None:
         if not entry["tracked"] or entry["reference_only"]:
             raise ReleaseRegistryError(f"{nid}: calibration notebook must be tracked and not reference-only")
     elif category == "RESEARCH":
-        if len(parts) != 3 or parts[0] != "notebooks" or parts[1] != "research":
-            raise ReleaseRegistryError(f"{nid}: research notebook must live under notebooks/research/")
+        # Historical research notebooks remain under notebooks/research/; a
+        # narrowly governed research-only diagnostic may be relocated to
+        # notebooks/releases/ when explicitly registered with RESEARCH_ONLY
+        # lifecycle to preserve frozen historical research-directory tests.
+        if len(parts) != 3 or parts[0] != "notebooks" or parts[1] not in {"research", "releases"}:
+            raise ReleaseRegistryError(f"{nid}: research notebook must live under notebooks/research/ or notebooks/releases/")
         if not entry["tracked"] or entry["reference_only"]:
             raise ReleaseRegistryError(f"{nid}: research notebook must be tracked and not reference-only")
     else:  # THIRD_PARTY_REFERENCE

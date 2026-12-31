@@ -67,7 +67,7 @@ def test_m17a_both_regressions_recovered_and_historical_snapshot_independent() -
     live = verify_release_registry(ROOT)
     assert live["status"] == "PASS" and live["all_checks_passed"] is True
     assert "notebooks/releases/k05_enhanced_three_family_ensemble.ipynb" in live["entries"]["K05_ENHANCED_THREE_FAMILY_V4_N07"]["relative_path"]
-    assert live["tracked_notebook_count"] == 12
+    assert live["tracked_notebook_count"] == 13
     assert live["k05_identity_verified"] is True
     # Current live derived notebook list differs from historical snapshot only by registered accepts.
     current = sorted(
@@ -79,6 +79,7 @@ def test_m17a_both_regressions_recovered_and_historical_snapshot_independent() -
     assert set(current) - set(snapshot) == {
         "notebooks/releases/k05_enhanced_three_family_ensemble.ipynb",
         "notebooks/releases/k06_treatment_neutral_ensemble.ipynb",
+        "notebooks/releases/m34a_1_kaggle_runtime_preflight.ipynb",
     }
     assert set(live["tracked_paths"]) == set(current)
 

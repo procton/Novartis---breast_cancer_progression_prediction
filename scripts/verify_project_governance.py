@@ -51,6 +51,7 @@ from novartis_pfs.governance.m32b_artifacts import verify_m32b_deliverables  # n
 from novartis_pfs.governance.m33a_artifacts import verify_m33a_deliverables  # noqa: E402
 from novartis_pfs.governance.m33b_artifacts import verify_m33b_deliverables  # noqa: E402
 from novartis_pfs.governance.m34a_artifacts import verify_m34a_deliverables  # noqa: E402
+from novartis_pfs.governance.m34a_1_artifacts import verify_m34a_1_deliverables  # noqa: E402
 from novartis_pfs.governance.release_registry import verify_release_registry  # noqa: E402
 
 
@@ -79,6 +80,7 @@ def run_checks(repo_root: Path) -> dict:
     m33a_deliverables = verify_m33a_deliverables(repo_root, require_complete=True)
     m33b_deliverables = verify_m33b_deliverables(repo_root, require_complete=True)
     m34a_deliverables = verify_m34a_deliverables(repo_root, require_complete=True)
+    m34a_1_deliverables = verify_m34a_1_deliverables(repo_root, require_complete=True)
     # Legacy M25B.1 inventory compatibility: preserved historical evidence must still verify.
     legacy_ok = None
     legacy_error = None
@@ -177,6 +179,10 @@ def run_checks(repo_root: Path) -> dict:
         failures.extend(m34a_deliverables.get("failures", []))
         if not m34a_deliverables.get("failures"):
             failures.append("m34a_deliverables")
+    if m34a_1_deliverables.get("status") != "PASS" or not m34a_1_deliverables.get("all_checks_passed"):
+        failures.extend(m34a_1_deliverables.get("failures", []))
+        if not m34a_1_deliverables.get("failures"):
+            failures.append("m34a_1_deliverables")
     if legacy_ok is not True:
         failures.append("legacy_release_inventory_compatibility")
     return {
@@ -301,6 +307,16 @@ def run_checks(repo_root: Path) -> dict:
             "m34a_protected_evidence_status": m34a_deliverables["protected_evidence_status"],
             "m34a_final_status": m34a_deliverables["final_status"],
             "m34a_k07_generated": m34a_deliverables["k07_generated"],
+            "m34a_1_deliverables_status": m34a_1_deliverables["status"],
+            "m34a_1_verified_count": m34a_1_deliverables["verified_count"],
+            "m34a_1_registered_exact_count": m34a_1_deliverables["registered_exact_count"],
+            "m34a_1_verified_report_count": m34a_1_deliverables["verified_report_count"],
+            "m34a_1_internal_consistency_status": m34a_1_deliverables["internal_consistency_status"],
+            "m34a_1_protected_evidence_status": m34a_1_deliverables["protected_evidence_status"],
+            "m34a_1_final_status": m34a_1_deliverables["final_status"],
+            "m34a_1_notebook_sha256": m34a_1_deliverables["notebook_sha256"],
+            "m34a_1_execution_modes_supported": m34a_1_deliverables["execution_modes_supported"],
+            "m34a_1_actual_local_pretrained_stack_verified": m34a_1_deliverables["actual_local_pretrained_stack_verified"],
         },
         "legacy_inventory_error": legacy_error,
         "aggregate_only_no_patient_identifiers": True,

@@ -87,6 +87,12 @@ from novartis_pfs.governance.m34a_artifacts import (
     M34A_AUTHORIZED_NEW_PREFIXES as M34A_AUTHORIZED_NEW_PREFIXES,
     M34A_ALLOWED_NEW_CSV as M34A_ALLOWED_NEW_CSV,
 )
+from novartis_pfs.governance.m34a_1_artifacts import (
+    M34A_1_AUTHORIZED_EXACT as M34A_1_AUTHORIZED_EXACT,
+    M34A_1_AUTHORIZED_NEW_PREFIXES as M34A_1_AUTHORIZED_NEW_PREFIXES,
+    M34A_1_ALLOWED_NEW_CSV as M34A_1_ALLOWED_NEW_CSV,
+    M34A_1_NOTEBOOK_PATH as M34A_1_NOTEBOOK_PATH,
+)
 
 from .config import (
     M23_CONFIG_SHA256,
@@ -242,6 +248,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(M33A_ALLOWED_NEW_CSV)
         | set(M33B_ALLOWED_NEW_CSV)
         | set(M34A_ALLOWED_NEW_CSV)
+        | set(M34A_1_ALLOWED_NEW_CSV)
     )
     allowed_new_roots = (
         "src/novartis_pfs/m25r_2/",
@@ -266,6 +273,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         *M33A_AUTHORIZED_NEW_PREFIXES,
         *M33B_AUTHORIZED_NEW_PREFIXES,
         *M34A_AUTHORIZED_NEW_PREFIXES,
+        *M34A_1_AUTHORIZED_NEW_PREFIXES,
     )
     allowed_new_exact = (
         set(EXPECTED_DELIVERABLES)
@@ -288,6 +296,7 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         | set(M33A_AUTHORIZED_EXACT)
         | set(M33B_AUTHORIZED_EXACT)
         | set(M34A_AUTHORIZED_EXACT)
+        | set(M34A_1_AUTHORIZED_EXACT)
         | {M27AR_MANIFEST_PATH, "src/novartis_pfs/governance/m27ar_artifacts.py"}
         | {
             "configs/m25r_2_temporal_integrity.json",
@@ -321,8 +330,8 @@ def verify_protected_evidence(repo_root: str | Path = ".", *, include_new_delive
         x for x in new_candidates
         if not _is_authorized_new(x)
         or x.startswith("data/")
-        or (x.startswith("notebooks/") and x != K06_AUTHORIZED_NOTEBOOK_PATH)
-        or (x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv and x != K06_AUTHORIZED_NOTEBOOK_PATH)
+        or (x.startswith("notebooks/") and x not in {K06_AUTHORIZED_NOTEBOOK_PATH, M34A_1_NOTEBOOK_PATH})
+        or (x.endswith(PROHIBITED_NEW_SUFFIXES) and x not in allowed_new_csv and x not in {K06_AUTHORIZED_NOTEBOOK_PATH, M34A_1_NOTEBOOK_PATH})
         or x == "submission.csv"
         or x.startswith("artifacts/")
     )

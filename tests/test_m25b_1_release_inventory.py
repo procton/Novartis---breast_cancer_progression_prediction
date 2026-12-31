@@ -93,6 +93,7 @@ def test_release_notebook_directory_and_inventory_exact() -> None:
     assert sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "notebooks/releases").glob("*.ipynb")) == [
         K05_RELEASE_NOTEBOOK_PATH,
         "notebooks/releases/k06_treatment_neutral_ensemble.ipynb",
+        "notebooks/releases/m34a_1_kaggle_runtime_preflight.ipynb",
     ]
     verification = verify_release_inventory(REPO_ROOT)
     assert verification["status"] == "PASS" and verification["all_checks_passed"] is True
@@ -101,7 +102,10 @@ def test_release_notebook_directory_and_inventory_exact() -> None:
     assert verification["research_inventory_exact"] is True
     assert verification["release_directory_exact"] is True
     assert verification["entries"]["K05_ENHANCED_THREE_FAMILY_V4_N07"]["pass"] is True
-    assert verification["live_registry_future_release_notebook_paths"] == ["notebooks/releases/k06_treatment_neutral_ensemble.ipynb"]
+    assert verification["live_registry_future_release_notebook_paths"] == [
+        "notebooks/releases/k06_treatment_neutral_ensemble.ipynb",
+        "notebooks/releases/m34a_1_kaggle_runtime_preflight.ipynb",
+    ]
 
 
 def test_release_inventory_mutations_rejected_and_release_policy_documented() -> None:

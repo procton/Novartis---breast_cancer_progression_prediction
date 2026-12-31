@@ -114,15 +114,15 @@ def test_actual_release_registry_passes_all_strict_checks() -> None:
     assert payload["registry_version"] == "1"
     assert payload["policy"]["strict_exact_inventory"] is True
     assert payload["policy"]["wildcard_acceptance"] is False
-    assert len(payload["entries"]) == 15
+    assert len(payload["entries"]) == 16
     verification = verify_release_registry(REPO_ROOT)
     assert verification["status"] == "PASS" and verification["all_checks_passed"] is True
-    assert verification["registered_entry_count"] == 15
-    assert verification["tracked_notebook_count"] == 12
+    assert verification["registered_entry_count"] == 16
+    assert verification["tracked_notebook_count"] == 13
     assert verification["counts_by_category"] == {
         "HISTORICAL_SUBMISSION": 6,
         "CURRENT_CALIBRATION": 2,
-        "RESEARCH": 4,
+        "RESEARCH": 5,
         "THIRD_PARTY_REFERENCE": 3,
     }
     assert verification["k05_identity_verified"] is True

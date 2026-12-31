@@ -35,6 +35,21 @@ M34A_REPORT_PATHS = (
     "reports/m34a_manual_kaggle_instructions.md",
 )
 M34A_AUTHORIZED_REPORT_PATHS = M34A_REPORT_PATHS
+# Exact M34A.1 runtime-preflight reports are owned and exactly verified by
+# the versioned M34A.1 verifier; the historical M34A verifier must not
+# misclassify these explicitly registered companion reports as unexpected
+# M34A report paths, while still rejecting any other `m34a_*`/`M34A_*` path.
+M34A_1_RESERVED_REPORT_PATHS = frozenset({
+    "reports/M34A_1_runtime_enablement.md",
+    "reports/m34a_1_asset_qualification.json",
+    "reports/m34a_1_dependency_resolution.json",
+    "reports/m34a_1_license_assessment.json",
+    "reports/m34a_1_runtime_exception.json",
+    "reports/m34a_1_local_verification.json",
+    "reports/m34a_1_manual_kaggle_instructions.md",
+    "reports/m34a_1_decision.json",
+    "reports/m34a_1_notebook_provenance.json",
+})
 M34A_AUTHORIZED_EXACT = (
     M34A_CONFIG_PATH,
     M34A_SCRIPT_PATH,
@@ -153,7 +168,7 @@ def verify_m34a_deliverables(repo_root: str | Path = ".", *, require_complete: b
             name = p.name
             if name.startswith("m34a_") or name.startswith("M34A_"):
                 rel = p.relative_to(root).as_posix()
-                if rel not in M34A_REPORT_PATHS:
+                if rel not in M34A_REPORT_PATHS and rel not in M34A_1_RESERVED_REPORT_PATHS:
                     unexpected.append(rel)
                 if p.is_symlink():
                     failures.append(f"symlink_rejected:{rel}")
