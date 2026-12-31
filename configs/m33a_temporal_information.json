@@ -1,0 +1,269 @@
+{
+  "schema_version": "m33a-temporal-information-config-v1",
+  "milestone": "M33A",
+  "title": "Cross-Modal Temporal Information Discovery",
+  "date": "2026-12-31",
+  "starting_checkpoint": "c40331487b8e5da2ebea7dd1e2706b1341b941e6",
+  "status": "LOCKED_BEFORE_ANALYSIS",
+  "scope": {
+    "development_patients": 974,
+    "development_membership_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122",
+    "outcome_blind": true,
+    "no_outcome_columns_loaded": true,
+    "no_confirmation_or_hidden_test_access": true,
+    "no_external_data": true,
+    "no_model_training": true,
+    "no_predictive_feature_selection": true,
+    "cpu_only": true,
+    "no_new_dependencies": true,
+    "no_environment_modification": true,
+    "no_production_pipeline_changes": true,
+    "preserve_day99_temporal_eligibility": true,
+    "preserve_p3_prior_med_policy": true,
+    "aggregate_only_committed_reports": true
+  },
+  "membership": {
+    "mechanism": "read only development_ids from existing private frozen M9.4 reference-split membership artifact; never read event/time arrays; verify exact frozen development membership SHA-256; verify membership plausible against non-outcome ID column of training table",
+    "private_npz_path": "artifacts/m9_4/reference_split/reference_split.npz",
+    "npz_key": "development_ids",
+    "expected_count": 974,
+    "expected_sha256": "f99c6515f5000e2e1153e25591063e1bb707816d609e7ea617552d9610cfa122"
+  },
+  "resource_limits": {
+    "cpu_only": true,
+    "max_cpu_threads": 4,
+    "target_rss_gib": 2.0,
+    "hard_rss_gib": 10.0,
+    "wall_budget_seconds": 1200,
+    "permutation_count_max": 100
+  },
+  "modalities": [
+    {
+      "id": "M01", "key": "ecog", "label": "ECOG grade", "table": "ECOG",
+      "day_column": "ECOGDAY", "measurement_columns": ["ECOG"], "aggregation": "ordinal_conflict",
+      "allowed_values": ["0", "1", "2", "3", "4"], "unit": "ordinal grade 0-4",
+      "direction_type": "documented", "orientation_sign": 1, "worst_direction": "higher",
+      "deadband": 0.5
+    },
+    {
+      "id": "M02", "key": "weight", "label": "Weight", "table": "VS",
+      "day_column": "VSTESTDAY", "measurement_columns": ["WEIGHT"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "kg",
+      "direction_type": "directional_hypothesis", "orientation_sign": -1, "worst_direction": "lower_weight_loss_hypothesis",
+      "deadband": 0.1
+    },
+    {
+      "id": "M03", "key": "heart_rate", "label": "Heart rate", "table": "VS",
+      "day_column": "VSTESTDAY", "measurement_columns": ["HRTRATE"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "bpm",
+      "direction_type": "no_universal_direction", "orientation_sign": 0, "worst_direction": null,
+      "deadband": 1.0
+    },
+    {
+      "id": "M04", "key": "systolic_bp", "label": "Systolic blood pressure", "table": "VS",
+      "day_column": "VSTESTDAY", "measurement_columns": ["SYSBP"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "mmHg",
+      "direction_type": "no_universal_direction", "orientation_sign": 0, "worst_direction": null,
+      "deadband": 1.0
+    },
+    {
+      "id": "M05", "key": "diastolic_bp", "label": "Diastolic blood pressure", "table": "VS",
+      "day_column": "VSTESTDAY", "measurement_columns": ["DIABP"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "mmHg",
+      "direction_type": "no_universal_direction", "orientation_sign": 0, "worst_direction": null,
+      "deadband": 1.0
+    },
+    {
+      "id": "M06", "key": "pulse_pressure", "label": "Pulse pressure", "table": "VS",
+      "day_column": "VSTESTDAY", "measurement_columns": ["SYSBP", "DIABP"], "aggregation": "paired_same_day_difference",
+      "allowed_values": null, "unit": "mmHg",
+      "direction_type": "no_universal_direction", "orientation_sign": 0, "worst_direction": null,
+      "deadband": 1.0
+    },
+    {
+      "id": "M07", "key": "qtcf", "label": "Eligible QTcF", "table": "ECG",
+      "day_column": "ECGDAY", "measurement_columns": ["QTCFTIME"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "ms",
+      "direction_type": "no_universal_direction", "orientation_sign": 0, "worst_direction": null,
+      "deadband": 1.0,
+      "eligibility_rule": "finite numeric nonblank QTCFTIME; extreme documented QTcF values retained without clipping; QRS/PR never used"
+    },
+    {
+      "id": "M08", "key": "qs1_global_health", "label": "QS1 global health/QoL", "table": "QS1",
+      "day_column": "QSDAY", "measurement_columns": ["SCORE1"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "0-100 points",
+      "direction_type": "documented", "orientation_sign": -1, "worst_direction": "lower",
+      "deadband": 1.0
+    },
+    {
+      "id": "M09", "key": "qs1_function", "label": "QS1 function", "table": "QS1",
+      "day_column": "QSDAY", "measurement_columns": ["SCORE2"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "0-100 points",
+      "direction_type": "documented", "orientation_sign": -1, "worst_direction": "lower",
+      "deadband": 1.0
+    },
+    {
+      "id": "M10", "key": "qs1_symptom_burden", "label": "QS1 symptom burden", "table": "QS1",
+      "day_column": "QSDAY", "measurement_columns": ["SCORE3"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "0-100 points",
+      "direction_type": "documented", "orientation_sign": 1, "worst_direction": "higher",
+      "deadband": 1.0
+    },
+    {
+      "id": "M11", "key": "qs2_symptoms", "label": "QS2 symptom burden", "table": "QS2",
+      "day_column": "QSDAY", "measurement_columns": ["SCORE4"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "0-100 points",
+      "direction_type": "documented", "orientation_sign": 1, "worst_direction": "higher",
+      "deadband": 1.0
+    },
+    {
+      "id": "M12", "key": "qs2_function", "label": "QS2 function", "table": "QS2",
+      "day_column": "QSDAY", "measurement_columns": ["SCORE5"], "aggregation": "continuous_median",
+      "allowed_values": null, "unit": "0-100 points",
+      "direction_type": "documented", "orientation_sign": -1, "worst_direction": "lower",
+      "deadband": 1.0
+    }
+  ],
+  "primary_pairs": [
+    {"id": "P01", "a": "M01", "b": "M02", "label": "ECOG x weight"},
+    {"id": "P02", "a": "M01", "b": "M03", "label": "ECOG x heart rate"},
+    {"id": "P03", "a": "M01", "b": "M08", "label": "ECOG x QS1 global health"},
+    {"id": "P04", "a": "M01", "b": "M09", "label": "ECOG x QS1 function"},
+    {"id": "P05", "a": "M01", "b": "M10", "label": "ECOG x QS1 symptom burden"},
+    {"id": "P06", "a": "M02", "b": "M08", "label": "Weight x QS1 global health"},
+    {"id": "P07", "a": "M02", "b": "M03", "label": "Weight x heart rate"},
+    {"id": "P08", "a": "M01", "b": "M06", "label": "ECOG x pulse pressure"},
+    {"id": "P09", "a": "M01", "b": "M07", "label": "ECOG x QTcF"},
+    {"id": "P10", "a": "M02", "b": "M11", "label": "Weight x QS2 symptoms"}
+  ],
+  "triple_combinations": [
+    {"id": "T01", "modalities": ["M01", "M02", "M03"], "label": "ECOG x weight x heart rate"},
+    {"id": "T02", "modalities": ["M01", "M02", "M08"], "label": "ECOG x weight x QS1 global health"},
+    {"id": "T03", "modalities": ["M01", "M02", "M10"], "label": "ECOG x weight x QS1 symptom burden"},
+    {"id": "T04", "modalities": ["M01", "M02", "M06"], "label": "ECOG x weight x pulse pressure"}
+  ],
+  "tolerances_days": [0, 3, 7, 14],
+  "primary_tolerance_days": 7,
+  "temporal_rules": {
+    "baseline": "valid patient-day observation with day <= 0; latest distinct valid day <=0 is the baseline state",
+    "on_treatment": "valid patient-day observation with 0 < day <= 99",
+    "late_followup_window": [70, 99],
+    "treatment_windows": [[1, 28], [29, 56], [57, 84], [85, 99]],
+    "fail_closed_day_rule": "reject blank, nonnumeric, nonfinite or >99 day observations before construction; negative days allowed",
+    "duplicate_policy": "authoritative M5/M2 patient-day aggregation: continuous same-day duplicates median; conflicting ordinal ECOG same-day values ambiguous/missing; never row-order chosen; no forward/backward fill, interpolation or fabrication",
+    "matching_rule": "deterministic one-to-one bipartite matching separately within baseline (<=0) and post-baseline (>0) observations; maximize matched pair count, then minimize total absolute day separation, then deterministic lower day-sum tie-break; no observation reused; triple matching requires max pairwise day separation <= tolerance and minimizes total max-range",
+    "minimum_rate_segment_separation_days": 7.0,
+    "minimum_state_interval_separation_days": 0.0
+  },
+  "concepts": [
+    {"id": "J01", "name": "Simultaneous directional deterioration", "support_rule": "simple", "requires_both_directional": true, "definition": "patient=1 iff at least one consecutive matched interval has oriented change > 0 in both modalities (strict sign; measurement deadband sensitivity reported separately)"},
+    {"id": "J02", "name": "Simultaneous directional improvement", "support_rule": "simple", "requires_both_directional": true, "definition": "patient=1 iff at least one consecutive matched interval has oriented change < 0 in both modalities (strict sign)"},
+    {"id": "J03", "name": "Opposing directional changes", "support_rule": "simple", "requires_both_directional": true, "definition": "patient=1 iff at least one consecutive matched interval has oriented changes of opposite nonzero sign (one >0, other <0)"},
+    {"id": "J04", "name": "Persistent joint deterioration across successive matched intervals", "support_rule": "repeated", "requires_both_directional": true, "definition": "patient=1 iff at least two consecutive matched intervals each have oriented change >0 in both modalities"},
+    {"id": "J05", "name": "Recovery following previous joint deterioration", "support_rule": "repeated", "requires_both_directional": true, "definition": "patient=1 iff an interval has oriented change >0 in both modalities and the immediately next valid interval has oriented change <0 in both modalities"},
+    {"id": "J06", "name": "Late worsening following earlier stability", "support_rule": "repeated", "requires_both_directional": true, "definition": "patient=1 iff an interval has both absolute oriented changes <= predeclared measurement deadbands (earlier stability) and the immediately next interval has oriented change >0 in both modalities"},
+    {"id": "J07", "name": "Difference between early and late joint change rates", "support_rule": "repeated", "requires_both_directional": false, "definition": "for patients with >=3 matched states, split timeline at interior state closest to midpoint time (tie earlier); early and late segment rates use standardized oriented change per day (mean across two modalities) for two directional modalities, or standardized absolute change per day for pairs with a signed-only modality; require each segment separation >=7 days; value=late_rate-early_rate"},
+    {"id": "J08", "name": "Temporal separation between modality-specific largest changes", "support_rule": "repeated", "requires_both_directional": false, "definition": "for patients with >=2 valid consecutive intervals and nonzero change in each modality, locate earliest interval of maximum absolute raw change per modality using interval midpoint time; value=absolute difference in those two midpoint times in days; 0 if same interval"},
+    {"id": "J09", "name": "Concordance of signed interval changes", "support_rule": "simple", "requires_both_directional": false, "definition": "among consecutive intervals with both raw signed changes nonzero, fraction with same sign; missing if none; range [0,1]"},
+    {"id": "J10", "name": "Cross-modal change magnitude", "support_rule": "simple", "requires_both_directional": false, "definition": "mean over consecutive matched intervals of sqrt((delta_A/scale_A)^2 + (delta_B/scale_B)^2), where scale is the development-cohort population SD of resolved patient-day values for each modality; unitless"},
+    {"id": "J11", "name": "Deterioration in one modality with stability in the other", "support_rule": "simple", "requires_both_directional": true, "definition": "patient=1 iff at least one interval has oriented change >0 in one modality and absolute oriented change <= measurement deadband in the other modality (either orientation)"},
+    {"id": "J12", "name": "Reversal of previous directional agreement", "support_rule": "repeated", "requires_both_directional": true, "definition": "patient=1 iff two consecutive intervals have oriented changes with the same nonzero sign in both modalities and the immediately next interval reverses both signs"}
+  ],
+  "support_rules": {
+    "simple": {
+      "min_valid_matched_baseline_and_followup_patients": 200,
+      "min_nontrivial_patients": 50,
+      "tolerance_days": 7,
+      "require_not_algebraically_identical_to_k06": true
+    },
+    "repeated": {
+      "min_sufficient_aligned_repeated_state_patients": 100,
+      "min_nontrivial_patients": 30,
+      "tolerance_days": 7,
+      "require_actual_temporal_order_required": true,
+      "require_not_algebraically_identical_to_k06": true
+    },
+    "sufficient_repeated_state_definition": "at least 3 temporally matched states with at least 2 strictly positive-separation consecutive intervals",
+    "nontrivial_definitions": {
+      "binary_concepts": "value == 1",
+      "J07": "finite and abs(value) > 0",
+      "J08": "finite and value > 0",
+      "J09": "finite and at least one interval has both raw changes nonzero",
+      "J10": "finite and value > 0"
+    }
+  },
+  "deadband_sensitivity": {
+    "label": "exploratory measurement-resolution deadbands, not clinical significance thresholds",
+    "rule": "direction sensitivity uses strict deadband: change > deadband or < -deadband; deadband values are modality-specific measurement-resolution units in modalities list"
+  },
+  "redundancy_audit": {
+    "k06_config_path": "configs/k06_treatment_neutral_ensemble.json",
+    "m31b_feature_manifest_path": "reports/m31b_feature_manifest.json",
+    "crossfit_folds": 5,
+    "crossfit_seed": 20270331,
+    "ridge_alpha": 1.0,
+    "matched_neighborhood_radius_standardized": 0.5,
+    "material_difference_threshold_std": 0.1,
+    "min_nonmissing_for_correlation": 30,
+    "availability_features": ["n_obs_A", "n_distinct_days_A", "n_obs_B", "n_distinct_days_B", "n_matched_states", "n_post_matched_states", "baseline_available_A", "baseline_available_B", "earliest_day_A", "earliest_day_B", "latest_day_A", "latest_day_B", "history_length_A", "history_length_B"],
+    "documentation_classification_thresholds": {
+      "availability_r2_low": 0.25,
+      "availability_r2_high": 0.50,
+      "A_genuine_value_dependent": "availability cross-fitted R2 < 0.25 and temporal destruction sensitivity >= 0.05 and not algebraically identical",
+      "B_observation_frequency_driven": "availability cross-fitted R2 >= 0.50",
+      "C_inseparable": "otherwise"
+    }
+  },
+  "temporal_destruction": {
+    "seed": 20270331,
+    "max_permutations_per_patient": 100,
+    "modes": ["full_followup", "interior_only_preserve_first_last"],
+    "interior_only_min_followup_observations": 4,
+    "preserve": ["measurement_value_multiset", "observation_day_set", "baseline_observations", "missingness_day_pattern"],
+    "permute_one_modality_at_a_time": true,
+    "report": ["joint_metric_changes", "ordinary_summary_sensitivity", "nontrivial_possible_counts"]
+  },
+  "schedule_and_documentation_sensitivity": {
+    "accepted_schedule_stresses": ["SCHED_28D_CADENCE", "SCHED_56D_CADENCE", "SCHED_EARLY_FOLLOWUP_RETAINED", "SCHED_LATE_FOLLOWUP_RETAINED", "SCHED_ONE_FOLLOWUP_PER_TABLE_MODALITY", "SCHED_MISSING_LATE_FOLLOWUP", "SCHED_COMPLETE_QOL_DROPOUT"],
+    "additional_scenarios": ["REMOVE_LATEST_FOLLOWUP"],
+    "measure": "nontrivial patient count and support retention vs clean at primary 7-day tolerance"
+  },
+  "shortlist_rubric": {
+    "max_recommended": 5,
+    "unique_concept_ids": true,
+    "weights": {
+      "patient_coverage": 0.15,
+      "informative_changes": 0.10,
+      "mathematical_novelty": 0.20,
+      "independence_from_marginal_summaries": 0.20,
+      "temporal_synchronization_dependence": 0.15,
+      "schedule_robustness": 0.10,
+      "measurement_interpretability": 0.05,
+      "implementation_simplicity": 0.05
+    },
+    "minimum_composite_score": 55.0,
+    "minimum_independence_residual_variance_fraction": 0.20,
+    "minimum_temporal_destruction_sensitivity": 0.05,
+    "minimum_schedule_robustness": 0.30,
+    "disallow_documentation_class_B": true,
+    "interpretability_base_scores": {"J01": 1.0, "J02": 1.0, "J03": 0.9, "J04": 1.0, "J05": 1.0, "J06": 0.9, "J07": 0.8, "J08": 0.8, "J09": 0.8, "J10": 0.6, "J11": 0.9, "J12": 0.9},
+    "implementation_simplicity_scores": {"J01": 1.0, "J02": 1.0, "J03": 1.0, "J04": 1.0, "J05": 1.0, "J06": 1.0, "J07": 0.6, "J08": 0.6, "J09": 0.9, "J10": 0.8, "J11": 0.9, "J12": 0.9},
+    "note": "outcome-free ranking only; satisfying support thresholds is computational feasibility, not evidence of prognostic utility"
+  },
+  "status_rule": {
+    "M33A_DISTINCT_TEMPORAL_INFORMATION_IDENTIFIED": "at least one concept passes the predeclared shortlist gates and has a distinct residual after K06 summaries plus temporal-destruction sensitivity and documentation class A or C not B",
+    "M33A_LIMITED_TEMPORAL_INFORMATION_IDENTIFIED": "at least one concept is not algebraically identical to K06 and has positive residual information but no concept passes all shortlist gates",
+    "M33A_TEMPORAL_INFORMATION_ALREADY_REPRESENTED": "all evaluated concepts are algebraically identical to or fully reconstructable from existing K06 summaries (cross-fitted residual variance fraction <= 0 for every concept)",
+    "M33A_INSUFFICIENT_LONGITUDINAL_SUPPORT": "no primary pair reaches the simple support baseline of 200 matched baseline-and-follow-up patients or no concept reaches the required nontrivial patient support",
+    "M33A_BLOCKED_INTEGRITY_OR_BUDGET": "any protected-evidence, temporal-integrity, membership or runtime-budget check fails"
+  },
+  "deliverables": [
+    "configs/m33a_temporal_information.json",
+    "scripts/run_m33a_temporal_audit.py",
+    "reports/M33A_temporal_information_discovery.md",
+    "reports/m33a_temporal_coverage.csv",
+    "reports/m33a_information_diagnostics.json",
+    "reports/m33a_shortlist.json",
+    "tests/test_m33a_temporal_audit.py"
+  ]
+}

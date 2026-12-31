@@ -114,6 +114,12 @@ from novartis_pfs.governance.m32b_artifacts import (
     M32B_AUTHORIZED_REPORT_PATHS,
     verify_m32b_deliverables,
 )
+from novartis_pfs.governance.m33a_artifacts import (
+    M33A_AUTHORIZED_EXACT,
+    M33A_AUTHORIZED_NEW_PREFIXES,
+    M33A_AUTHORIZED_REPORT_PATHS,
+    verify_m33a_deliverables,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -249,6 +255,7 @@ def test_governance_inventory_complete_classified_and_destinations_exist() -> No
         "ADR-106": "HISTORICAL_MILESTONE",
         "ADR-107": "HISTORICAL_MILESTONE",
         "ADR-108": "HISTORICAL_MILESTONE",
+        "ADR-109": "HISTORICAL_MILESTONE",
     }
     assert historical_classes.keys().isdisjoint(extension)
     assert live_classes == historical_classes | extension
@@ -359,6 +366,16 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
     assert m32b_check["verified_report_count"] == len(M32B_AUTHORIZED_REPORT_PATHS)
     assert m32b_check["internal_consistency_status"] == "PASS"
     assert m32b_check["protected_evidence_status"] == "PASS"
+    m33a_check = verify_m33a_deliverables(ROOT, require_complete=True)
+    assert m33a_check["status"] == "PASS" and m33a_check["all_checks_passed"] is True
+    assert m33a_check["verified_report_count"] == len(M33A_AUTHORIZED_REPORT_PATHS)
+    assert m33a_check["final_status"] in {
+        "M33A_DISTINCT_TEMPORAL_INFORMATION_IDENTIFIED",
+        "M33A_LIMITED_TEMPORAL_INFORMATION_IDENTIFIED",
+        "M33A_TEMPORAL_INFORMATION_ALREADY_REPRESENTED",
+        "M33A_INSUFFICIENT_LONGITUDINAL_SUPPORT",
+        "M33A_BLOCKED_INTEGRITY_OR_BUDGET",
+    }
     assert m32b_check["final_status"] in {
         "M32B_MULTIPLE_COMPETITIVE_CANDIDATES_IDENTIFIED",
         "M32B_REGISTRY_IMPROVEMENT_IDENTIFIED",
@@ -433,6 +450,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "configs/m32b_catboost_kernel_competitive.json",
         "configs/kaggle_native_runtime_owner_observations.json",
         "scripts/run_m32b_campaign.py",
+        *M33A_AUTHORIZED_EXACT,
         K06_AUTHORIZED_NOTEBOOK_PATH,
     }
     allowed_prefixes = (
@@ -451,6 +469,7 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "src/novartis_pfs/m31b/", "tests/test_m31b_", "reports/m31b_", "reports/M31B_",
         "src/novartis_pfs/m32a/", "tests/test_m32a_", "reports/m32a_", "reports/M32A_",
         "src/novartis_pfs/m32b/", "tests/test_m32b_", "reports/m32b_", "reports/M32B_",
+        *M33A_AUTHORIZED_NEW_PREFIXES,
     )
     unauthorized = []
     for rel in changed:
@@ -484,6 +503,8 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
             or any(rel.startswith(p) for p in M32A_AUTHORIZED_NEW_PREFIXES)
             or rel in M32B_AUTHORIZED_EXACT
             or any(rel.startswith(p) for p in M32B_AUTHORIZED_NEW_PREFIXES)
+            or rel in M33A_AUTHORIZED_EXACT
+            or any(rel.startswith(p) for p in M33A_AUTHORIZED_NEW_PREFIXES)
         ):
             continue
         unauthorized.append(rel)
@@ -556,6 +577,15 @@ def test_working_tree_changes_against_starting_checkpoint_are_authorized_only() 
         "M32B_PORTABILITY_CANDIDATE_IDENTIFIED",
         "M32B_EXPERIMENTAL_SUBMISSION_REVIEW_RECOMMENDED",
         "M32B_NO_COMPETITIVE_CANDIDATE_IDENTIFIED",
+    }
+    assert payload["summary"]["m33a_deliverables_status"] == "PASS"
+    assert payload["summary"]["m33a_verified_report_count"] == len(M33A_AUTHORIZED_REPORT_PATHS)
+    assert payload["summary"]["m33a_final_status"] in {
+        "M33A_DISTINCT_TEMPORAL_INFORMATION_IDENTIFIED",
+        "M33A_LIMITED_TEMPORAL_INFORMATION_IDENTIFIED",
+        "M33A_TEMPORAL_INFORMATION_ALREADY_REPRESENTED",
+        "M33A_INSUFFICIENT_LONGITUDINAL_SUPPORT",
+        "M33A_BLOCKED_INTEGRITY_OR_BUDGET",
     }
 
 
